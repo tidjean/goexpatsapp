@@ -1,0 +1,62 @@
+<view class="container">
+
+  <view id="menu">
+    <view bindtap="goPlaces" class="menu-item">
+      <image src="../../pictures/places.png"></image>
+      <text class="text_link">Places</text>
+    </view>
+    <view bindtap="goEvents" class="menu-item">
+      <image src="../../pictures/events.png"></image>
+      <text class="text_link">Events</text>
+    </view>
+    <view bindtap="goReviews" class="menu-item">
+      <image src="../../pictures/reviews.png"></image>
+      <text class="text_link">Reviews</text>
+    </view>
+    <view bindtap="goTickets" class="menu-item">
+      <image src="../../pictures/tickets.png"></image>
+      <text class="text_link">Tickets</text>
+    </view>
+    <view bindtap="goShares" class="menu-item">
+      <image src="../../pictures/share.png"></image>
+      <text class="text_link">Share</text>
+    </view>
+  </view>
+   <view class="ad">
+    <view class="ad-title">
+      <text>{{gal.txt}}</text>
+    </view>
+    <view class="ad-image">
+      <image src="{{gal.img}}"></image>
+    </view>
+  </view>
+  <view>List Places</view>
+  <view class="categories_cont">
+    <view class="category" wx:for="{{mainCategories}}" wx:key="art.id" wx:for-item="art">
+      <image wx:if="{{lastCategory != art.id}}" src="../../pictures/places_categories/{{art.img}}.jpg" bindtap="selectCategoryIcone" data-id="{{art.id}}"></image>
+      <image wx:if="{{lastCategory == art.id}}" src="../../pictures/places_categories/{{art.img}}-off.jpg" bindtap="selectCategoryIcone" data-id="{{art.id}}"></image>
+    </view>
+  </view>
+  <view style="width:100%">
+    <form bindsubmit = "formSubmit" bindreset = "formReset">
+      <picker  value="{{category}}" range="{{categories}}" range-key="name" class="placeholder" bindchange="selectCategory">
+        <view class="btn" >{{categories[category].name}}</view>
+      </picker>
+      <picker value="{{distric}}" range="{{disctrics.name}}" bindchange="selectDistrict"><view>{{disctrics[disctric]}}</view></picker>
+      <input class="btn" placeholder="Or type here to find a place" confirm-type="search" bindconfirm="searchName" value="{{name}}"/>
+    </form>
+  </view>
+  <view class="art-list">
+    <view wx:for="{{places}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.id}}" bindtap="goto">
+      <view class="art-img flex-item">
+        <image src="http://www.tianjinexpats.com/{{art.img}}"></image>
+      </view>
+      <view class="art-text flex-item">
+        <text class="">{{art.title}}</text>
+          <view class="">
+            <image class="image_rating" src="../../pictures/stars/{{art.user_rating_png}}.png"></image> ({{art.user_rating}})
+         </view>
+      </view>
+    </view>
+  </view>
+</view>

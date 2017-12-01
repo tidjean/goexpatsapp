@@ -1,0 +1,60 @@
+<!--event.wxml-->
+<view class="container" wx:if="{{event.title}}">
+  <view id="menu">
+    <view bindtap="goPlaces" class="menu-item">
+      <image src="../../pictures/places.png"></image>
+      <text class="text_link">Places</text>
+    </view>
+    <view bindtap="goEvents" class="menu-item">
+      <image src="../../pictures/events.png"></image>
+      <text class="text_link">Events</text>
+    </view>
+    <view bindtap="goReviews" class="menu-item">
+      <image src="../../pictures/reviews.png"></image>
+      <text class="text_link">Reviews</text>
+    </view>
+    <view bindtap="goTickets" class="menu-item">
+      <image src="../../pictures/tickets.png"></image>
+      <text class="text_link">Tickets</text>
+    </view>
+    <view bindtap="goShares" class="menu-item">
+      <image src="../../pictures/share.png"></image>
+      <text class="text_link">Share</text>
+    </view>
+  </view>
+  <view  style="width:100%"  wx:if="{{event.images.length}}" bindtap="showPicture">
+    <swiper autoplay circular>
+      <swiper-item  wx:for="{{event.images}}"  wx:for-item="picture">
+        <image style="width:100%" src="http://www.tianjinexpats.com/{{picture}}"></image>
+      </swiper-item>
+    </swiper>
+  </view>
+  <view class="title">
+    <text>{{event.title}}</text>
+  </view>
+  <view style="width:100%">
+    <text>Start : {{event.start}}</text>
+  </view>
+  <view style="width:100%" wx:if="{{event.end}}">
+   <text>End : {{event.end}}</text>
+  </view>
+  <view style="width:100%;padding:10px 0px;">
+    Venue : {{event.location.name}}
+  </view>
+  <view class="icon-map" data-id="{{event.location.id}}" bindtap="gotoPlace">
+    <image src="../../pictures/venueinfo.png"></image>
+  </view>
+  <view class="ad">
+      <view class="ad-title">
+        <text>{{gal.introtext}}</text>
+      </view>
+      <view class="ad-image">
+        <image src="{{gal.img}}"></image>
+      </view>
+    </view>
+    
+   <view>
+    <rich-text nodes="{{event.introtext}}">
+    </rich-text>
+  </view>
+</view>

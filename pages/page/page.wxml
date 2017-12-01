@@ -1,0 +1,39 @@
+<!--article.wxml-->
+<view class="container" wx:if="{{article.title}}">
+  <view id="menu">
+    <view bindtap="goPlaces" class="menu-item">
+      <image src="../../pictures/places.png"></image>
+      <text class="text_link">Places</text>
+    </view>
+    <view bindtap="goEvents" class="menu-item">
+      <image src="../../pictures/events.png"></image>
+      <text class="text_link">Events</text>
+    </view>
+    <view bindtap="goReviews" class="menu-item">
+      <image src="../../pictures/reviews.png"></image>
+      <text class="text_link">Reviews</text>
+    </view>
+    <view bindtap="goTickets" class="menu-item">
+      <image src="../../pictures/tickets.png"></image>
+      <text class="text_link">Tickets</text>
+    </view>
+    <view bindtap="goShares" class="menu-item">
+      <image src="../../pictures/share.png"></image>
+      <text class="text_link">Share</text>
+    </view>
+  </view>
+  <view class="ad">
+    <view class="ad-title">
+        <text>{{gal.txt}}</text>
+      </view>
+      <view class="ad-image">
+        <image src="{{gal.img}}"></image>
+    </view>
+  </view>
+  
+  <view class="title">
+    <text>{{article.title}}</text>
+  </view>
+  <rich-text nodes="{{article.introtext}}">
+  </rich-text>
+</view>

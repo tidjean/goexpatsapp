@@ -1,0 +1,159 @@
+Page({
+
+  /**
+   * 页面的初始数据
+   */
+  data: {
+    event: {},
+    gal: {}
+  },
+  goGroup: function () {
+    wx.redirectTo({
+      url: '../page/artipagecle?id=3156'
+    })
+  },
+  goShares: function () {
+    wx.redirectTo({
+      url: '../page/page?id=3193'
+    })
+  },
+  goPlaces: function (event) {
+    wx.redirectTo({
+      url: '../places/places'
+    })
+  },
+  goEvents: function (event) {
+    wx.redirectTo({
+      url: '../events/events'
+    })
+  },
+  goReviews: function (event) {
+    wx.redirectTo({
+      url: '../reviews/reviews'
+    })
+  },
+  goTickets: function (event) {
+    wx.redirectTo({
+      url: '../tickets/tikets'
+    })
+  },
+  showmap: function () {
+    var that = this;
+    wx.openLocation({ latitude: that.data.place.jr_latitude, longitude: that.data.place.jr_longitude, scale: 28 })
+  },
+  gotoPlace: function (event) {
+    wx.navigateTo({
+      url: '../places/place?id=' + event.currentTarget.dataset.id
+    })
+  },
+  showPicture: function () {
+    var urls = [];
+    this.data.event.images.forEach(function (e, i) {
+      console.log(e);
+      urls.push("http://www.tianjinexpats.com/" + e.replace('_50_50', ''));
+    });
+    wx.previewImage({
+      current: '', // 当前显示图片的http链接
+      urls: urls // 需要预览的图片http链接列表 
+    })
+  },
+  showmap: function () {
+    var that = this;
+    wx.openLocation({
+      latitude: parseFloat(that.data.event.location.jr_latitude),
+      longitude: parseFloat(that.data.event.location.jr_longitude),
+      scale: 28,
+      name: that.data.event.location.name,
+      address: that.data.event.location.address
+    });
+  },
+  GotoAddress: function (event) {
+    var where = event.currentTarget.dataset.where;
+    if (where == 'home') {
+      where = 'index';
+    }
+    wx.redirectTo({
+      url: '../' + where + '/' + where
+    });
+  },
+  /**
+   * 生命周期函数--监听页面加载
+   */
+  onLoad: function (options) {
+    console.log('id:::', options.id);
+    var that = this;
+    wx.showLoading({ title: 'Loading ....', });
+    wx.request({
+      url: 'https://www.tianjinexpats.com/api2.php?action=event&id=' + options.id,
+      success: function (res) {
+        console.log(res.data)
+        that.setData({
+          event: res.data.obj,
+        });
+        wx.hideLoading();
+      }
+    });
+    wx.request({
+      url: 'https://www.tianjinexpats.com/api.php?action=ad',
+      success: function (res) {
+        that.setData({
+          gal: res.data.obj
+        });
+      }
+    })
+  },
+
+  /**
+   * 生命周期函数--监听页面初次渲染完成
+   */
+  onReady: function () {
+
+  },
+
+  /**
+   * 生命周期函数--监听页面显示
+   */
+  onShow: function () {
+
+  },
+
+  /**
+   * 生命周期函数--监听页面隐藏
+   */
+  onHide: function () {
+
+  },
+
+  /**
+   * 生命周期函数--监听页面卸载
+   */
+  onUnload: function () {
+
+  },
+
+  /**
+   * 页面相关事件处理函数--监听用户下拉动作
+   */
+  onPullDownRefresh: function () {
+
+  },
+
+  /**
+   * 页面上拉触底事件的处理函数
+   */
+  onReachBottom: function () {
+
+  },
+
+  /**
+   * 用户点击右上角分享
+   */
+  onShareAppMessage: function () {
+    console.log('iii', this.data.event.id);
+    return {
+      title: this.data.event.title, path: '/pages/events/event?id=' + this.data.event.id,
+      success: function (res) { },
+      fail: function (res) { }
+    }
+  }
+})

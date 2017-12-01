@@ -1,0 +1,25 @@
+/* places.wxss */
+.categories_cont{
+   width:100%;
+  /* background-image: url('../../pictures/places_categories/fond.png');  */
+  /* background-size: 100% 100%; */
+  padding:10px 0px;
+}
+.category{
+  width:25%;
+  text-align: center;
+  background: none;
+  /* color: white;  */
+  float:left;
+  font-size:12px;
+  /* height: 90px; */
+}
+.category image{
+  width:25vw;
+  height:25vw;
+  display: block;
+  margin:auto;
+}
+.placeholder {
+  color:gray;
+}

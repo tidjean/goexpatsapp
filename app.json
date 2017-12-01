@@ -1,0 +1,18 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/page/page",
+    "pages/places/places",
+    "pages/places/place",
+    "pages/events/events",
+    "pages/events/event",
+    "pages/tickets/tikets",
+    "pages/reviews/reviews"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "Tianjin Expats",
+    "navigationBarTextStyle": "black"
+  }
+}
