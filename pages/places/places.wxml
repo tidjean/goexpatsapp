@@ -22,14 +22,14 @@
       <text class="text_link">Share</text>
     </view>
   </view>
-   <view class="ad">
-    <view class="ad-title">
-      <text>{{gal.txt}}</text>
+    <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
+      <view class="ad-title">
+        <text>{{gal.title}}</text>
+      </view>
+      <view class="ad-image">
+        <image src="https://www.tianjinexpats.com/{{gal.img}}"></image>
+      </view>
     </view>
-    <view class="ad-image">
-      <image src="{{gal.img}}"></image>
-    </view>
-  </view>
   <view>List Places</view>
   <view class="categories_cont">
     <view class="category" wx:for="{{mainCategories}}" wx:key="art.id" wx:for-item="art">

@@ -44,16 +44,16 @@
   <view class="icon-map" data-id="{{event.location.id}}" bindtap="gotoPlace">
     <image src="../../pictures/venueinfo.png"></image>
   </view>
-  <view class="ad">
-      <view class="ad-title">
-        <text>{{gal.introtext}}</text>
-      </view>
-      <view class="ad-image">
-        <image src="{{gal.img}}"></image>
-      </view>
+  <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
+    <view class="ad-title">
+      <text>{{gal.title}}</text>
     </view>
+    <view class="ad-image">
+      <image src="https://www.tianjinexpats.com/{{gal.img}}"></image>
+    </view>
+  </view>
     
-   <view>
+  <view>
     <rich-text nodes="{{event.introtext}}">
     </rich-text>
   </view>

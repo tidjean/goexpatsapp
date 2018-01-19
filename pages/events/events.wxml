@@ -21,14 +21,14 @@
       <text class="text_link">Share</text>
     </view>
   </view>
-  <view class="ad">
-      <view class="ad-title">
-        <text>{{gal.txt}}</text>
-      </view>
-      <view class="ad-image">
-        <image src="{{gal.img}}"></image>
-      </view>
+  <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
+    <view class="ad-title">
+      <text>{{gal.title}}</text>
     </view>
+    <view class="ad-image">
+      <image src="https://www.tianjinexpats.com/{{gal.img}}"></image>
+    </view>
+  </view>
     
   <view>Incoming Events</view>
   <view class="art-list">

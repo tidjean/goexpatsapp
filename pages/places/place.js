@@ -5,14 +5,14 @@ Page({
    * 页面的初始数据
    */
   data: {
-    place: {},
-    markers:[],
-    desc_active: '',
-    infos_active: 'active',
-    desc_active: '',
-    desc_active:'',
     currentTab: 'infos',
-    gal: {}
+    desc_active: '',
+    id:0,
+    infos_active: 'active',
+    gal: {},
+    markers:[],
+    place: {},
+    user:{}
   },
   goGroup: function () {
     wx.redirectTo({
@@ -42,6 +42,11 @@ Page({
   goTickets: function (event) {
     wx.redirectTo({
       url: '../tickets/tikets'
+    })
+  },
+  goTo: function (event) {
+    wx.navigateTo({
+      url: '../' + event.currentTarget.dataset.url
     })
   },
   showmap: function (){
@@ -106,6 +111,11 @@ Page({
       url: '../' + where + '/' + where
     });
   },
+  postReview: function () {
+    wx.redirectTo({
+      url: '../places/review_post?id=' + this.data.id
+    });
+  },
   /**
    * 生命周期函数--监听页面加载
    */
@@ -113,30 +123,36 @@ Page({
     console.log('id:::', options.id);
     var that = this;
     wx.showLoading({ title: 'Loading ....', });
-    wx.request({
-      url: 'https://www.tianjinexpats.com/api2.php?action=place&id=' + options.id,
-      success: function (res) {
-        that.setData({
-          place: res.data.obj,
-        });
-        that.data.markers.push({
-          longitude: res.data.obj.jr_longitude,
-          latitude: res.data.obj.jr_latitude
-        });
-        that.setData({
-          markers: that.data.markers,
-        });
-        wx.hideLoading();
+
+    wx.getUserInfo({
+      success: function (usr) { 
+      wx.request({
+        url: 'https://www.tianjinexpats.com/api.php?action=place&id=' + options.id + "&alias=" +     usr.userInfo.nickName,
+        success: function (res) {
+          that.setData({
+            place: res.data.obj,
+            id: options.id
+          });
+          that.data.markers.push({
+            longitude: res.data.obj.jr_longitude,
+            latitude: res.data.obj.jr_latitude
+          });
+          that.setData({
+            markers: that.data.markers,
+          });
+          wx.hideLoading();
+        }
+      });
+      wx.request({
+        url: 'https://www.tianjinexpats.com/api.php?action=gallery',
+        success: function (res) {
+          that.setData({
+            gal: res.data.obj
+          });
+        }
+      })
       }
     });
-    wx.request({
-      url: 'https://www.tianjinexpats.com/api.php?action=ad',
-      success: function (res) {
-        that.setData({
-          gal: res.data.obj
-        });
-      }
-    })
   },
 
   /**

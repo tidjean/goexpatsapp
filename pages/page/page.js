@@ -38,6 +38,11 @@ Page({
       url: '../tickets/tikets'
     })
   },
+  goTo: function (event) {
+    wx.navigateTo({
+      url: '../' + event.currentTarget.dataset.url
+    })
+  },
   /**
    * 生命周期函数--监听页面加载
    */
@@ -55,7 +60,7 @@ Page({
       }
     });
     wx.request({
-      url: 'https://www.tianjinexpats.com/api.php?action=ad',
+      url: 'https://www.tianjinexpats.com/api.php?action=gallery',
       success: function (res) {
         that.setData({
           gal: res.data.obj

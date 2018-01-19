@@ -43,7 +43,11 @@ Page({
       url: '../events/event?id=' + event.currentTarget.dataset.id
     })
   },
-
+  goTo: function (event) {
+    wx.navigateTo({
+      url: '../' + event.currentTarget.dataset.url
+    })
+  },
   GotoAddress: function (event) {
     var where = event.currentTarget.dataset.where;
     if (where == 'home') {
@@ -60,7 +64,7 @@ Page({
     var that = this;
     wx.showLoading({ title: 'Loading ....', });
     wx.request({
-      url: 'https://www.tianjinexpats.com/api2.php?action=events',
+      url: 'https://www.tianjinexpats.com/api.php?action=events',
       success: function (res) {
         that.setData({
           events: res.data.obj,
@@ -69,7 +73,7 @@ Page({
       }
     });
     wx.request({
-      url: 'https://www.tianjinexpats.com/api.php?action=ad',
+      url: 'https://www.tianjinexpats.com/api.php?action=gallery',
       success: function (res) {
         that.setData({
           gal: res.data.obj

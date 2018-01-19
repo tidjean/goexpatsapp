@@ -37,6 +37,11 @@ Page({
       url: '../tickets/tikets'
     })
   },
+  goTo: function (event) {
+    wx.navigateTo({
+      url: '../' + event.currentTarget.dataset.url
+    })
+  },
   goFeed:function (event) {
     switch(event.currentTarget.dataset.type) {
       case 'event':
@@ -54,8 +59,9 @@ Page({
   onLoad: function () {
     var that = this;
     wx.showShareMenu({ withShareTicket: true });
+    wx.getUserInfo();
     wx.request({
-      url: 'https://www.tianjinexpats.com/api2.php?action=feed',
+      url: 'https://www.tianjinexpats.com/api.php?action=feed',
       success: function (res) {
         that.setData({
           feed: res.data.obj
@@ -63,7 +69,7 @@ Page({
       }
     });
     wx.request({
-      url: 'https://www.tianjinexpats.com/api.php?action=ad',
+      url: 'https://www.tianjinexpats.com/api.php?action=gallery',
       success: function (res) {
         that.setData({
           gal: res.data.obj

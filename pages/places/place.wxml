@@ -36,6 +36,11 @@
   <view class="note">
     Rating : <image class="image_rating" src="../../pictures/stars/{{place.user_rating_png}}.png"></image> ({{place.user_rating}}) from {{place.user_rating_count}} member(s)
   </view>
+  <view bindtap='postReview' wx:if="{{!place.reviewed}}">
+  <button>
+    Add my review
+  </button>
+  </view>
 
   <view class="tabs flex-wrp">
     <view wx:if="{{currentTab != 'desc'}}" class="flex-item tab " data-tab="desc" bindtap="tab"><image src="../../pictures/menu_icon/desc.png"></image>Description</view>
@@ -80,12 +85,12 @@
       <image class="icon" src="../../pictures/infos_icons/http.png"></image>  {{place.jr_websiteurl}}
     </view>
     
-    <view class="ad">
+    <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
       <view class="ad-title">
-        <text>{{gal.txt}}</text>
+        <text>{{gal.title}}</text>
       </view>
       <view class="ad-image">
-        <image src="{{gal.img}}"></image>
+        <image src="https://www.tianjinexpats.com/{{gal.img}}"></image>
       </view>
     </view>
 
@@ -103,12 +108,12 @@
 
   <view style="width:100%" wx:if = "{{currentTab == 'events'}}">
 
-    <view class="ad">
+    <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
       <view class="ad-title">
-        <text>{{gal.txt}}</text>
+        <text>{{gal.title}}</text>
       </view>
       <view class="ad-image">
-        <image src="{{gal.img}}"></image>
+        <image src="https://www.tianjinexpats.com/{{gal.img}}"></image>
       </view>
     </view>
     
@@ -134,12 +139,12 @@
 
   <view style="width:100%" wx:if = "{{currentTab == 'reviews'}}">
 
-    <view class="ad">
+    <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
       <view class="ad-title">
-        <text>{{gal.txt}}</text>
+        <text>{{gal.title}}</text>
       </view>
       <view class="ad-image">
-        <image src="{{gal.img}}"></image>
+        <image src="https://www.tianjinexpats.com/{{gal.img}}"></image>
       </view>
     </view>
     
@@ -162,12 +167,12 @@
 
   <view id="desc" wx:if = "{{currentTab == 'desc'}}">
 
-    <view class="ad">
+    <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
       <view class="ad-title">
-        <text>{{gal.txt}}</text>
+        <text>{{gal.title}}</text>
       </view>
       <view class="ad-image">
-        <image src="{{gal.img}}"></image>
+        <image src="https://www.tianjinexpats.com/{{gal.img}}"></image>
       </view>
     </view>
     
