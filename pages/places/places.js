@@ -5,12 +5,14 @@ Page({
     place: '',
     page : 1,
     category: 0,
-    categories: [{id:0,name:'Pick up a category'}],
+    //categories: [{id:0,name:'Pick up a category'}],
+    categories: [{ id: 95, name: 'All' }],
     district:0,
     lastCategory:100,
     name: '',
     districts: ['districts'],
     gal: {},
+    /*
     mainCategories : [
       {
         id: 100,
@@ -73,6 +75,7 @@ Page({
         img: 'others'
       }
     ]
+    */
   },
   goGroup: function () {
     wx.redirectTo({
@@ -168,7 +171,6 @@ Page({
     });
     var that = this;
     wx.showLoading({ title: 'Loading ....', });
-
     wx.request({
       url: 'https://www.tianjinexpats.com/api.php?action=places&category=' +
       event.currentTarget.dataset.id +
@@ -212,8 +214,8 @@ Page({
     wx.showLoading({ title: 'Loading ....', });    
     wx.request({
       url: 'https://www.tianjinexpats.com/api.php?action=places&page='
-       + that.data.page + '&category=' + that.data.lastCategory 
-       + '&dis=' +that.data.districts[that.data.district]
+       + that.data.page + '&category=95' + /*that.data.lastCategory 
+       + */'&dis=' +that.data.districts[that.data.district]
       + '&name=' + that.data.place,
       success: function (res) {
         that.setData({
@@ -233,7 +235,7 @@ Page({
       });
     }
     wx.request({
-      url: 'https://www.tianjinexpats.com/api.php?action=places&category=' + that.data.lastCategory,
+      url: 'https://www.tianjinexpats.com/api.php?action=places&category=95' /*+ that.data.lastCategory*/,
       success: function (res) {
         that.setData({
           places: res.data.obj,
@@ -249,7 +251,7 @@ Page({
           gal: res.data.obj
         });
       }
-    })
+    });
   },
   GotoAddress: function (event) {
     var where = event.currentTarget.dataset.where;
@@ -269,7 +271,7 @@ Page({
           name = e.name;
         }
       });
-    } 
+    }
     return {
       title: 'Tianjin expats - ' + name, path: '/pages/places/places?id=' + this.data.lastCategory,
       success: function (res) { },
