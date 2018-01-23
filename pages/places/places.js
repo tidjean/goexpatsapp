@@ -217,6 +217,7 @@ Page({
       + '&name=' + that.data.place,
       success: function (res) {
         that.setData({
+          page: that.data.page+1,
           places: that.data.places.concat(res.data.obj),
         });
         wx.hideLoading();
