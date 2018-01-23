@@ -39,11 +39,11 @@
   </view>
   <view style="width:100%">
     <form bindsubmit = "formSubmit" bindreset = "formReset">
-      <picker  value="{{category}}" range="{{categories}}" range-key="name" class="placeholder" bindchange="selectCategory">
+      <!-- <picker  value="{{category}}" range="{{categories}}" range-key="name" class="placeholder" bindchange="selectCategory">
         <view class="btn" >{{categories[category].name}}</view>
-      </picker>
+      </picker> -->
       <picker value="{{distric}}" range="{{disctrics.name}}" bindchange="selectDistrict"><view>{{disctrics[disctric]}}</view></picker>
-      <input class="btn" placeholder="Or type here to find a place" confirm-type="search" bindconfirm="searchName" value="{{name}}"/>
+      <input class="btn" placeholder="Type here to find a place" confirm-type="search" bindconfirm="searchName" value="{{name}}"/>
     </form>
   </view>
   <view class="art-list">
