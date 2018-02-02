@@ -6,9 +6,10 @@ Page({
     page : 1,
     category: 0,
     //categories: [{id:0,name:'Pick up a category'}],
-    categories: [{ id: 95, name: 'All' }],
+    tags: [{ id: 49, text: 'All' }],
+    tag: 0,
     district:0,
-    lastCategory:100,
+    lastCategory:18800,
     name: '',
     districts: ['districts'],
     gal: {},
@@ -116,10 +117,7 @@ Page({
     var that = this;
     wx.showLoading({ title: 'Loading ....', });
     wx.request({
-      url: 'https://www.tianjinexpats.com/api.php?action=places&category=' +
-      that.data.categories[that.data.category].id +
-      '&dis=' + that.data.districts[that.data.district] +
-      '&name=' + event.detail.value,
+      url: 'https://www.tianjinexpats.com/api.php?action=places&name=' + event.detail.value,
       success: function (res) {
         that.setData({
           places: res.data.obj,
@@ -130,34 +128,44 @@ Page({
     });
   },
   selectCategory: function (event) {
+    console.log(event.detail.value)
     var that = this;
     this.setData({
-      category: event.detail.value,
+      tag: event.detail.value,
     });
     this.setData({
-      lastCategory: that.data.categories[that.data.category].id
+      lastCategory: that.data.tags[that.data.tag].value
     });
     var that = this;
     wx.showLoading({ title: 'Loading ....', });
     
     if (that.data.lastCategory == 0) {
       this.setData({
-        lastCategory: 95
+        lastCategory: 49
       });
     }
+    console.log(this.data.lastCategory)
+    // lorsque recherche par nom, recherche sur toutm remettre all
     wx.request({
       url: 'https://www.tianjinexpats.com/api.php?action=places&category=' + 
-      that.data.lastCategory +
-      '&dis=' + that.data.districts[that.data.district],
+      that.data.lastCategory, //+
+      //'&dis=' + that.data.districts[that.data.district],
       success: function (res) {
         var cats = [];
-        cats.push({ id: 0, name: 'Select sub-category' });
-        cats.push({id:95,name:'All'});
-        cats = cats.concat(res.data.options.categories);
+        if (that.data.lastCategory==49) {
+          cats.push({ value: 49, text: 'Select category' });
+        }
+        else {
+          cats.push({ value: 0, text: 'Select sub-category' });
+          cats.push({ value: 49, text: 'All' });
+        }
+        
+        cats = cats.concat(res.data.options.tags);
+        console.log(cats)
         that.setData({
           places: res.data.obj,
-          categories:cats,
-          category:1,
+          tags:cats,
+          tag:0,
           name:''
         });
         wx.hideLoading();
@@ -214,7 +222,7 @@ Page({
     wx.showLoading({ title: 'Loading ....', });    
     wx.request({
       url: 'https://www.tianjinexpats.com/api.php?action=places&page='
-       + that.data.page + '&category=95' + /*that.data.lastCategory 
+       + that.data.page + '&category=49' + /*that.data.lastCategory 
        + */'&dis=' +that.data.districts[that.data.district]
       + '&name=' + that.data.place,
       success: function (res) {
@@ -235,11 +243,11 @@ Page({
       });
     }
     wx.request({
-      url: 'https://www.tianjinexpats.com/api.php?action=places&category=95' /*+ that.data.lastCategory*/,
+      url: 'https://www.tianjinexpats.com/api.php?action=places&category=49' /*+ that.data.lastCategory*/,
       success: function (res) {
         that.setData({
           places: res.data.obj,
-          categories: that.data.categories.concat(res.data.options.categories)
+          tags: res.data.options.tags
         });
         wx.hideLoading();
       }

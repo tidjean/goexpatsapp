@@ -23,3 +23,16 @@
 .placeholder {
   color:gray;
 }
+
+.selectCategory {
+  padding-bottom: 10px;
+  text-align: center;
+  background-color: grey;
+  color: white; 
+}
+
+.research {
+  text-align: center;
+  background-color: grey;
+  color: white; 
+}

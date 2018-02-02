@@ -85,6 +85,7 @@ Page({
   showPicture: function (){
     var urls = [];
     this.data.place.pictures.forEach(function(e, i){
+      // http simple, not https
       urls.push("http://www.tianjinexpats.com/media/reviews/photos/" + e);
     });
     wx.previewImage({
