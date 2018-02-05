@@ -167,6 +167,9 @@
 
   <view id="desc" wx:if = "{{currentTab == 'desc'}}">
 
+    <button data-value="{{tag.value}}" wx:for="{{place.tags}}" wx:key="tag.value" wx:for-item="tag" bindtap='searchTag'>
+      {{tag.text}}
+    </button>
     <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
       <view class="ad-title">
         <text>{{gal.title}}</text>

@@ -22,24 +22,24 @@
       <text class="text_link">Share</text>
     </view>
   </view>
-    <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
-      <view class="ad-title">
+    <view class="gal" data-url="{{gal.url}}" bindtap="goTo">
+      <view class="gal-title">
         <text>{{gal.title}}</text>
       </view>
-      <view class="ad-image">
+      <view class="gal-image">
         <image src="https://www.tianjinexpats.com/{{gal.img}}"></image>
       </view>
     </view>
   <view>List Places</view>
-  <view class="categories_cont">
-    <view class="category" wx:for="{{mainCategories}}" wx:key="art.id" wx:for-item="art">
-      <image wx:if="{{lastCategory != art.id}}" src="../../pictures/places_categories/{{art.img}}.jpg" bindtap="selectCategoryIcone" data-id="{{art.id}}"></image>
-      <image wx:if="{{lastCategory == art.id}}" src="../../pictures/places_categories/{{art.img}}-off.jpg" bindtap="selectCategoryIcone" data-id="{{art.id}}"></image>
+  <view class="tags_cont">
+    <view class="tag" wx:for="{{mainTags}}" wx:key="art.id" wx:for-item="art">
+      <image wx:if="{{lastTag != art.id}}" src="../../pictures/places_tags/{{art.img}}.jpg" bindtap="selectTagIcone" data-id="{{art.id}}"></image>
+      <image wx:if="{{lastTag == art.id}}" src="../../pictures/places_tags/{{art.img}}-off.jpg" bindtap="selectTagIcone" data-id="{{art.id}}"></image>
     </view>
   </view>
   <view style="width:100%">
     <form bindsubmit = "formSubmit" bindreset = "formReset">
-      <picker value="{{tag}}" range="{{tags}}" range-key="text" class="placeholder" bindchange="selectCategory">
+      <picker value="{{tag}}" range="{{tags}}" range-key="text" class="placeholder" bindchange="selectTag">
         <view class="btn research" >{{tags[tag].text}}</view>
       </picker>
       <picker value="{{distric}}" range="{{disctrics.name}}" bindchange="selectDistrict"><view>{{disctrics[disctric]}}</view></picker>

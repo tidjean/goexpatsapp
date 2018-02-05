@@ -1,11 +1,9 @@
 /* places.wxss */
-.categories_cont{
+.tags_cont{
    width:100%;
-  /* background-image: url('../../pictures/places_categories/fond.png');  */
-  /* background-size: 100% 100%; */
   padding:10px 0px;
 }
-.category{
+.tag{
   width:25%;
   text-align: center;
   background: none;
@@ -14,7 +12,7 @@
   font-size:12px;
   /* height: 90px; */
 }
-.category image{
+.tag image{
   width:25vw;
   height:25vw;
   display: block;
@@ -24,15 +22,16 @@
   color:gray;
 }
 
-.selectCategory {
-  padding-bottom: 10px;
+.selectTag {
   text-align: center;
-  background-color: grey;
-  color: white; 
+  margin-bottom: 10px;  
 }
 
 .research {
   text-align: center;
-  background-color: grey;
-  color: white; 
+  border: 1px solid grey;
+  width:80%;
+  margin:auto;
+  color: grey;
+  margin-bottom: 10px;  
 }

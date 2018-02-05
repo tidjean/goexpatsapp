@@ -117,6 +117,11 @@ Page({
       url: '../places/review_post?id=' + this.data.id
     });
   },
+  searchTag: function (event) {
+    wx.redirectTo({
+      url: '../places/places?tag=' + event.currentTarget.dataset.value
+    })
+  },
   /**
    * 生命周期函数--监听页面加载
    */
