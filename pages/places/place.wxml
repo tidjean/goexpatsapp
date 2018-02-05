@@ -72,9 +72,17 @@
       <view class="subaddress">{{place.jr_localaddress}}</view>
       <view  class="subaddress">District : {{place.district}}</view>
     </view>
+    
+      <view class="tags infos">
+        <button data-value="{{tag.value}}" wx:for="{{place.tags}}" wx:key="tag.value" wx:for-item="tag" bindtap='searchTag'>
+          {{tag.text}}
+        </button>
+      </view>
+    
     <view class="infos" wx:if="{{place.jr_telephone}}" bindtap="makecall">
       <image class="icon" src="../../pictures/infos_icons/phone.png"></image>  {{place.jr_telephone}}
     </view>
+    
     <view class="infos" wx:if="{{place.jr_email}}" bindtap="copyMail">
       <image class="icon" src="../../pictures/infos_icons/mail.png"></image>  {{place.jr_email}}
     </view>
@@ -166,10 +174,6 @@
   </view>
 
   <view id="desc" wx:if = "{{currentTab == 'desc'}}">
-
-    <button data-value="{{tag.value}}" wx:for="{{place.tags}}" wx:key="tag.value" wx:for-item="tag" bindtap='searchTag'>
-      {{tag.text}}
-    </button>
     <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
       <view class="ad-title">
         <text>{{gal.title}}</text>

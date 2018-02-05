@@ -18,7 +18,7 @@ Page({
         img: 'restaurant'
       },
       {
-        id: "nigthlife",
+        id: "nightlife",
         name: "Nightlife Bar",
         img: 'night'
       },
@@ -218,7 +218,6 @@ Page({
     var that = this;
     wx.showLoading({ title: 'Loading ....', });
     if (typeof options.tag != 'undefined' && options.tag != '') {
-      console.log('+++++++++++++', options.tag)
       that.setData({
         lastTag:options.tag
       });

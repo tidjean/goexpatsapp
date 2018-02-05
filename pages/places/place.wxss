@@ -131,3 +131,8 @@
 .subaddress {
   padding-left:30px;
 }
+.tags button{
+  font-size:10px;
+  display:inline;
+  margin-right:5px;
+} 

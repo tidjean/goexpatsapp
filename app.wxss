@@ -59,14 +59,14 @@ view {
   font-weight: bold;
 }
 
-.ad {
+.gal {
   width:100%;
 }
-.ad-title {
+.gal-title {
   text-align: center;
   color:gray;
 }
-.ad-image image{
+.gal-image image{
   width:100%;
   height: 150px;
 }
