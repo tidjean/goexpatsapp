@@ -1,8 +1,9 @@
 
 <?php
-error_reporting(0);
+//error_reporting(0);
 
 require 'configuration.php';
+
 $jm = new JConfig();
 $action = $_GET['action'];
 
@@ -17,13 +18,20 @@ function hitpp($conn, $cid, $old_hit, $old_fake)
     $fake_hit = rand(0, 2);
     $new_hit = $old_hit + $fake_hit + 1;
     $new_fake = $old_fake + $fake_hit;
+    //    $new_hit = $old_hit + rand(1, 3);
     $sql = "UPDATE `bak_content` SET `hits` = '" . $new_hit . "'  WHERE `bak_content`.`id` = " . $cid . ";";
+    //   $sql2 = "UPDATE `bak_content` SET  `fakehits` = '18'    WHERE `bak_content`.`id` = ".$cid.";";
+
     $sql2 = "UPDATE `bak_content` SET  `fakehits` = '" . $new_fake . "'    WHERE `bak_content`.`id` = " . $cid . ";";
     $sql3 = "UPDATE `bak_content` SET  `appview` = `appview`+1    WHERE `bak_content`.`id` = " . $cid . ";";
 
+    //  $sql = "UPDATE `bak_content` SET `fakehits` = '".$fake_it."' WHERE `bak_content`.`id` = ".$cid.";";
+
     $conn->query($sql);
     $conn->query($sql2);
+
     $conn->query($sql3);
+
 }
 
 function utf8ize($d)
@@ -145,6 +153,25 @@ function getUid($conn)
     return $uid;
 }
 
+function getSubCategories($conn, $cats)
+{
+    $sql = "SELECT id FROM `bak_categories` WHERE `parent_id` IN (" . implode($cats, ',') . ')';
+    $result = $conn->query($sql);
+    $ret = $cats;
+    while ($row = $result->fetch_assoc()) {
+        if (!in_array($row['id'], $ret)) {
+            $ret[] = $row['id'];
+        }
+    }
+    if (count($ret) != count($cats)) {
+        return getSubCategories($conn, $ret);
+    } else {
+        return $ret;
+    }
+}
+
+
+// Can return the list of the main tags
 function getMainTags($conn, $id)
 {
     $sql = "SELECT text, value
@@ -154,7 +181,7 @@ function getMainTags($conn, $id)
     $tags = array();
 
     while ($row = $result->fetch_assoc()) {
-        $tags[] = $row;
+		$tags[] = $row;
     }
     return $tags;
 }
@@ -164,106 +191,150 @@ function getSubTags($conn, $value)
     $sql = "SELECT text, value
 	FROM `bak_jreviews_fieldoptions`
 	WHERE control_value like '*" . $value . "*'";
+//echo $sql;
     $result = $conn->query($sql);
     $tags = array();
 
     while ($row = $result->fetch_assoc()) {
-        $tags[] = $row;
+		$tags[] = $row;
     }
     return $tags;
 }
 
-function getTagsColumns($conn)
-{
-    $sql = "SELECT name
-	FROM `bak_jreviews_fields`
+function getTagsColumns ($conn){
+	$sql = "SELECT name
+	FROM `bak_jreviews_fields` 
 	WHERE name LIKE '%type'";
 
-    $result = $conn->query($sql);
-    $tagsColumns = array('jr_keywords', 'jr_services', 'jr_selling', 'jr_sport', 'jr_culturalinterest');
+	$result = $conn->query($sql);
+    $tagsColumns = array();
 
     while ($row = $result->fetch_assoc()) {
-        $tagsColumns[] = $row["name"];
+		$tagsColumns[] = $row["name"];
     }
     return $tagsColumns;
 }
 
 function filterTags($conn)
 {
-
+	
     $sql = "SELECT *
 	FROM `bak_jreviews_content` as jc
 	LEFT JOIN `bak_content` as c ON jc.contentid = c.id
 	LEFT JOIN `bak_jreviews_listing_totals` as r ON r.listing_id = c.id
 	WHERE state = 1";
 
-    if ($_GET["tag"] == 49 || !isset($_GET['tag'])) {
-        $tags = getMainTags($conn, 49);
-        $sql .= " AND (";
-        foreach ($tags as $k => $tag) {
-            if ($k == 0) {
-                $sql .= " jr_businesstype like '%" . $tag["value"] . "%'";
-            } else {
-                $sql .= " OR jr_businesstype like '%" . $tag["value"] . "%'";
-            }
-        }
-        $sql .= ")";
+	if ($_GET["category"] == 49){
+		$tags = getMainTags($conn, 49);
+		$sql .= " AND (";
+		foreach ($tags as $k => $tag){
+			if ($k == 0){
+				$sql .= " jr_businesstype like '*" . $tag["value"] . "*'";
+			} else {
+				$sql .= " OR jr_businesstype like '*" . $tag["value"] . "*'";
+			}
+		}
+		$sql .= ")";
+/*
+//	if (isset($_GET['name'])) {
+  //      $sql .= " WHERE c.title LIKE '%" . $_GET['name'] . "%' AND  state = 1";
+   // } else {
+    //    $sql .= " WHERE state = 1";
+   // }
+    // $sql .= ' ORDER BY c.`modified` DESC
+    $sql .= ' ORDER BY jc.featured DESC, r.user_rating DESC, r.user_rating_count DESC
+    LIMIT ' . $page . ', 20';
+    $ret = array();
+    $result = $conn->query($sql);
+*/
 
-        if (isset($_GET['name'])) {
-            $sql .= " AND c.title LIKE '%" . $_GET['name'] . "%'";
-        }
-    } else {
-        $sql .= " AND ( jr_businesstype like '*" . $_GET["tag"] . "*'";
-        $tagsColumns = getTagsColumns($conn);
-        foreach ($tagsColumns as $columns) {
-            $sql .= " OR " . $columns . " like '%" . $_GET["tag"] . "%'";
-        }
-        $sql .= ")";
-    }
+	} else {
+		$tagsColumns = getTagsColumns($conn);	
+		$sql .= " AND ( jr_businesstype like '*" . $_GET["category"] . "*'";		
+		foreach($tagsColumns as $columns){
+			$sql .= " OR " . $columns . " like '%" . $_GET["category"] . "%'";
+		};
+		$sql .= ")";
+	}
 
-    if (!isset($_GET['page'])) {
-        $_GET['page'] = 0;
-    }
-    $page = $_GET['page'] * 20;
-    $sql .= " ORDER BY jc.featured DESC, r.user_rating DESC, r.user_rating_count DESC
-	LIMIT " . $page . ",20";
+	$sql .= " ORDER BY jc.featured DESC, r.user_rating DESC, r.user_rating_count DESC
+	LIMIT 0,20";
 
     $result = $conn->query($sql);
     $results = array();
 
+//echo $sql;
+
     while ($row = $result->fetch_assoc()) {
-        $results[] = $row;
+		$results[] = $row;
     }
 
-    return $results;
+	return $results;
+
 }
+
 
 switch ($action) {
     case 'feed':
+        // $sql = "SELECT * FROM `bak_content`
+        // WHERE `catid` = 57
+        // OR `catid` = 56
+        // OR `catid` = 65
+        // ORDER BY `bak_content`.`modified` DESC
+        // LIMIT 5";
+        // $ret = array();
+        // $result = $conn->query($sql);
+        // output data of each row
+        // while ($row = $result->fetch_assoc()) {
+        //     $tmp = array();
+        //     $tmp['title'] = $row['title'];
+        //     $tmp['id'] = $row['id'];
+        //     preg_match('/<img.+src=[\'"](?P<src>.+?)[\'"].*>/i', $row['introtext'], $image);
+        //     if ($image == false) {
+        //         $tmp['img'] = '/miniapp/default.gif';
+        //     } else {
+        //         $tmp['img'] = $image['src'];
+        //     }
+        //     $dest = explode('.', $tmp['img']);
+        //     $dest[count($dest) - 2] = $dest[count($dest) - 2] . '_50_50';
+        //     $dest = implode('.', $dest);
+        //     image_resize($tmp['img'], $dest, 50, 50, 1);
+        //     $tmp['img'] = image_resize($tmp['img'], $dest, 50, 50, 1);
+        //     switch ($row['catid']) {
+        //         case 57:
+        //             $tmp['type'] = 'lifestyle';
+        //             break;
+        //         case 56:
+        //             $tmp['type'] = 'business';
+        //             break;
+        //         case 65:
+        //             $tmp['type'] = 'howto';
+        //             break;
+        //     }
+        //     $tmp['color'] = 'jaune';
+        //     $tmp['date'] = $row['modified'];
+        //     $ret[] = $tmp;
+        // }
+
 
         //get the places
+        $cats = getSubCategories($conn, array(95));
+
         $sql = 'SELECT * FROM bak_jreviews_content as jc
         LEFT JOIN bak_content as c ON jc.contentid = c.id
         LEFT JOIN bak_jreviews_listing_totals as r ON r.listing_id = c.id
-        WHERE  state = 1';
-        $tags = getMainTags($conn, 49);
-        $sql .= " AND (";
-        foreach ($tags as $k => $tag) {
-            if ($k == 0) {
-                $sql .= " jr_businesstype like '%" . $tag["value"] . "%'";
-            } else {
-                $sql .= " OR jr_businesstype like '%" . $tag["value"] . "%'";
-            }
-        }
-        $sql .= ")";
-        $sql .= 'ORDER BY c.`modified` DESC LIMIT 5';
+        WHERE c.catid in (' . implode($cats, ',') . ') AND  state = 1
+        ORDER BY c.`modified` DESC
+        LIMIT 5';
+
         $result = $conn->query($sql);
+	
 
         while ($row = $result->fetch_assoc()) {
             $tmp = array();
             $tmp['title'] = $row['title'];
             $tmp['id'] = $row['id'];
-            $tmp['user_rating_png'] = round($row['user_rating'] * 2, 0) / 2;
+            $tmp['user_rating_png'] = round($row['user_rating'] * 2, 0) / 2; //substr($row['user_rating'],0,3);
             $tmp['user_rating'] = substr($row['user_rating'], 0, 3);
             $image = json_decode($row['images'])->image_fulltext;
             if ($image == false) {
@@ -278,7 +349,7 @@ switch ($action) {
             $tmp['type'] = 'place';
             $tmp['date'] = $row['modified'];
             $tmp['color'] = 'marron';
-            $places[] = $tmp;
+            $ret[] = $tmp;
         }
 
         //get the events
@@ -294,7 +365,7 @@ switch ($action) {
             $tmp = array();
             $tmp['title'] = $row['title'];
             $tmp['id'] = $row['id'];
-            $tmp['user_rating_png'] = round($row['user_rating'] * 2, 0) / 2;
+            $tmp['user_rating_png'] = round($row['user_rating'] * 2, 0) / 2; //substr($row['user_rating'],0,3);
             $tmp['user_rating'] = substr($row['user_rating'], 0, 3);
             $image = json_decode($row['images'])->image_fulltext;
             if ($image == false) {
@@ -323,7 +394,12 @@ switch ($action) {
             $events[] = $tmp;
         }
 
-        $tmp = $places;
+        $tmp = array();
+        foreach ($ret as $e) {
+            $tmp[$e['date']] = $e;
+        }
+        $tmp = array_slice($tmp, 0, 10);
+        sort($tmp);
         $tmp = array_reverse($tmp);
         $ret = array();
         foreach ($events as $k => $e) {
@@ -458,8 +534,27 @@ switch ($action) {
         if (!isset($_GET['page'])) {
             $_GET['page'] = 0;
         }
+//die($_GET['category');
+//        if (!isset($_GET['category']) || $_GET['category'] == 0) {
+ //           $_GET['category'] = 100;
+//        }
+/*
+        $cats = array($_GET['category']);
+        //$cats = getSubCategories($conn, $cats);
 
-        $result = filterTags($conn);
+        $page = $_GET['page'] * 20;
+        $sql = 'SELECT * FROM bak_jreviews_content as jc
+        LEFT JOIN bak_content as c ON jc.contentid = c.id
+        LEFT JOIN bak_jreviews_listing_totals as r ON r.listing_id = c.id';
+        /*if ($cats) {
+            $sql .= " WHERE c.catid in (" . implode($cats, ',') . ") AND state = 1";
+            if (isset($_GET['name'])) {
+                $sql .= " AND c.title LIKE '%" . $_GET['name'] . "%'";
+            }
+        } else*/
+
+		
+		$result = filterTags($conn);
 
         foreach ($result as $row) {
             $tmp = array();
@@ -480,17 +575,42 @@ switch ($action) {
             $ret[] = $tmp;
         }
 
-        //get tags
-        if (isset($_GET['tag'])) {
-            $pid = $_GET['tag'];
+/////////////////////////////////////////////////////
+/////////////////////////////////////////////////////
+/*
+        //get categories
+        if (isset($_GET['category'])) {
+            $pid = $_GET['category'];
+        } else {
+            $pid = 95;
+        }
+        $sql = "SELECT * FROM `bak_categories` WHERE `parent_id` = " . $pid . " AND `published` = 1";
+        $result = $conn->query($sql);
+        $categories = array();
+        while ($row = $result->fetch_assoc()) {
+            $tmp = array();
+            $tmp['id'] = $row['id'];
+            $tmp['name'] = $row['title'];
+            $categories[] = $tmp;
+        }
+
+        echo json_encode(
+            array('success' => true, 'obj' => utf8ize($ret), 'options' => array(
+                'categories' => $categories,
+            )), JSON_UNESCAPED_UNICODE);
+        break;
+*/
+        //get categories
+        if (isset($_GET['category'])) {
+            $pid = $_GET['category'];
         } else {
             $pid = 49;
         }
-        if ($pid == 49) {
-            $tags = getMainTags($conn, $pid);
-        } else {
-            $tags = getSubTags($conn, $pid);
-        }
+	if ($pid == 49) {
+	    $tags = getMainTags($conn, $pid);
+	} else {
+		$tags = getSubTags($conn, $pid);
+	}
 
         echo json_encode(
             array('success' => true, 'obj' => utf8ize($ret), 'options' => array(
@@ -498,35 +618,17 @@ switch ($action) {
             )), JSON_UNESCAPED_UNICODE);
         break;
 
+/////////////////////////////////////////////////////
+/////////////////////////////////////////////////////
     case 'place':
         $sql = "SELECT * FROM bak_jreviews_content as jc
         LEFT JOIN bak_content as c ON jc.contentid = c.id
         LEFT JOIN bak_jreviews_listing_totals as r ON r.listing_id = c.id
         WHERE c.`id` = " . $_GET['id'];
         $result = $conn->query($sql);
+
         $ret = array();
         while ($row = $result->fetch_assoc()) {
-            //get the tags
-            $listTags = array();
-            $tagsColumns = getTagsColumns($conn);
-            foreach ($tagsColumns as $column) {
-                $tmp = explode('*', $row[$column]);
-                foreach ($tmp as $t) {
-                    if ($t != '') {
-                        $listTags[] = "'" . $t . "'";
-                    }
-                }
-
-            }
-            $listTags = implode(',', $listTags);
-            $sql = "SELECT text, value FROM `bak_jreviews_fieldoptions` WHERE `value` in (" . $listTags . ")";
-            $result2 = $conn->query($sql);
-            $row['tags'] = array();
-            while ($row2 = $result2->fetch_assoc()) {
-                $row['tags'][] = $row2;
-            }
-
-            //user rating
             hitpp($conn, $_GET['id'], $row['hits'], $row['fakehits']);
             $row['user_rating_png'] = round($row['user_rating'] * 2, 0) / 2; //substr($row['user_rating'],0,3);
             $row['user_rating'] = substr($row['user_rating'], 0, 3);
@@ -605,6 +707,13 @@ switch ($action) {
     case 'events':
         if (!isset($_GET['page'])) {
             $_GET['page'] = 0;
+        }
+
+        if (isset($_GET['category']) && $_GET['category'] !== 0) {
+            $cats = array($_GET['category']);
+            $cats = getSubCategories($conn, $cats);
+        } else {
+            $cats = false;
         }
 
         $page = $_GET['page'] * 20;
@@ -799,7 +908,7 @@ switch ($action) {
          VALUES (NULL, '" . $_POST['place_id'] . "', '1', 'com_content', NOW(), NOW(), '" . $uid . "', '" . $_POST['alias'] . "', '" . $_POST['alias'] . "', 'wechat@wechat.cn', '', '" . $_POST['title'] . "', '" . $_POST['comment'] . "', '0', '" . $average . "', '0', '', '0', '', NOW(), '0', '', '0', '0', '', '0', '0', '0', '0', '0');";
         $conn->query($sql);
         $cid = $conn->insert_id;
-
+        
         //insert criterias
         $sql = "INSERT INTO `bak_jreviews_review_ratings` (`listing_id`, `review_id`, `extension`, `criteria_id`, `rating`)
          VALUES ('" . $_POST['place_id'] . "', '" . $cid . "', 'com_content', '1', '" . $_POST['environment'] . "'); ";
