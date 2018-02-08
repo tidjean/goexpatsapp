@@ -63,13 +63,13 @@ Page({
         img: 'religion'
       },
       {
-        id: "gouvernement-business",
+        id: "governement-business",
         name: "Governement Business",
         img: 'gov'
       },
       {
-        id: 49,
-        name: "All",
+        id: "districts-areas",
+        name: "Districts Areas",
         img: 'others'
       }
     ]

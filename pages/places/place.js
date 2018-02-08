@@ -122,6 +122,11 @@ Page({
       url: '../places/places?tag=' + event.currentTarget.dataset.value
     })
   },
+  goDesc: function () {
+    wx.navigateTo({
+      url: '../page/description?id=' + this.data.place.contentid
+    })
+  },
   /**
    * 生命周期函数--监听页面加载
    */

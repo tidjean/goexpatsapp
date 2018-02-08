@@ -42,10 +42,10 @@ Page({
       url: '../' + event.currentTarget.dataset.url
     })
   },
-  showmap: function () {
-    var that = this;
-    wx.openLocation({ latitude: that.data.place.jr_latitude, longitude: that.data.place.jr_longitude, scale: 28 })
-  },
+  // showmap: function () {
+  //   var that = this;
+  //   wx.openLocation({ latitude: that.data.place.jr_latitude, longitude: that.data.place.jr_longitude, scale: 28 })
+  // },
   gotoPlace: function (event) {
     wx.navigateTo({
       url: '../places/place?id=' + event.currentTarget.dataset.id
@@ -80,6 +80,11 @@ Page({
     wx.redirectTo({
       url: '../' + where + '/' + where
     });
+  },
+  goDesc: function () {
+    wx.navigateTo({
+      url: '../page/description?id=' + this.data.event.id
+    })
   },
   /**
    * 生命周期函数--监听页面加载

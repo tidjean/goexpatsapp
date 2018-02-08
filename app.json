@@ -8,7 +8,8 @@
     "pages/events/event",
     "pages/tickets/tikets",
     "pages/reviews/reviews",
-    "pages/places/review_post"
+    "pages/places/review_post",
+    "pages/page/description"
   ],
   "window": {
     "backgroundTextStyle": "light",

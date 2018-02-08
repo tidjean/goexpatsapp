@@ -173,7 +173,7 @@
     </view>
   </view>
 
-  <view id="desc" wx:if = "{{currentTab == 'desc'}}">
+   <view id="desc" wx:if = "{{currentTab == 'desc'}}">
     <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
       <view class="ad-title">
         <text>{{gal.title}}</text>
@@ -183,7 +183,8 @@
       </view>
     </view>
     
-    <rich-text nodes="{{place.introtext}}">
-    </rich-text>
-  </view>
+     <rich-text nodes="{{place.introtext}}" bindtap="goDesc"> 
+     </rich-text> 
+      <button bindtap='goDesc' bindtap="goDesc">Read more</button>
+  </view> 
 </view>

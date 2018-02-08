@@ -53,8 +53,9 @@
     </view>
   </view>
     
-  <view>
-    <rich-text nodes="{{event.introtext}}">
-    </rich-text>
+  <view bindtap='goDesc'>
+     <rich-text nodes="{{event.introtext}}"> 
+     </rich-text> 
+    <button bindtap='goDesc'>Read more</button>
   </view>
 </view>

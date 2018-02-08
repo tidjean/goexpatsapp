@@ -1,0 +1,1 @@
+<web-view src="https://www.tianjinexpats.com/api.php?action=description&id={{id}}"></web-view>
