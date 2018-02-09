@@ -36,7 +36,7 @@
   <view class="note">
     Rating : <image class="image_rating" src="../../pictures/stars/{{place.user_rating_png}}.png"></image> ({{place.user_rating}}) from {{place.user_rating_count}} member(s)
   </view>
-  <view bindtap='postReview' wx:if="{{!place.reviewed}}">
+  <view bindtap='postReview' wx:if="{{!place.reviewed && user!='anonymous'}}">
   <button>
     Add my review
   </button>

@@ -12,7 +12,7 @@ Page({
     gal: {},
     markers:[],
     place: {},
-    user:{}
+    user:""
   },
   goGroup: function () {
     wx.redirectTo({
@@ -127,6 +127,26 @@ Page({
       url: '../page/description?id=' + this.data.place.contentid
     })
   },
+  getPlace:function (id, alias) {
+    var that = this;
+    wx.request({
+      url: 'https://www.tianjinexpats.com/api.php?action=place&id=' + id + "&alias=" + alias,
+      success: function (res) {
+        that.setData({
+          place: res.data.obj,
+          id: id
+        });
+        that.data.markers.push({
+          longitude: res.data.obj.jr_longitude,
+          latitude: res.data.obj.jr_latitude
+        });
+        that.setData({
+          markers: that.data.markers,
+        });
+        wx.hideLoading();
+      }
+    });
+  } ,
   /**
    * 生命周期函数--监听页面加载
    */
@@ -134,34 +154,26 @@ Page({
     console.log('id:::', options.id);
     var that = this;
     wx.showLoading({ title: 'Loading ....', });
-
     wx.getUserInfo({
-      success: function (usr) { 
-      wx.request({
-        url: 'https://www.tianjinexpats.com/api.php?action=place&id=' + options.id + "&alias=" +     usr.userInfo.nickName,
-        success: function (res) {
-          that.setData({
-            place: res.data.obj,
-            id: options.id
-          });
-          that.data.markers.push({
-            longitude: res.data.obj.jr_longitude,
-            latitude: res.data.obj.jr_latitude
-          });
-          that.setData({
-            markers: that.data.markers,
-          });
-          wx.hideLoading();
-        }
-      });
-      wx.request({
-        url: 'https://www.tianjinexpats.com/api.php?action=gallery',
-        success: function (res) {
-          that.setData({
-            gal: res.data.obj
-          });
-        }
-      })
+      success: function (usr) {
+        getPlace(options.id, usr.userInfo.nickName);
+        that.setData({
+          user:usr.userInfo.nickName
+        })
+      },
+      fail: function () {
+        that.getPlace(options.id, "anonymous");
+        that.setData({
+          user: "anonymous"
+        })
+      }
+    });
+    wx.request({
+      url: 'https://www.tianjinexpats.com/api.php?action=gallery',
+      success: function (res) {
+        that.setData({
+          gal: res.data.obj
+        });
       }
     });
   },

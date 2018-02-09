@@ -133,6 +133,6 @@
 }
 .tags button{
   font-size:10px;
-  display:inline;
+  display:inline-block;
   margin-right:5px;
 } 
