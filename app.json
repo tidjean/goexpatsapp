@@ -9,7 +9,12 @@
     "pages/tickets/tikets",
     "pages/reviews/reviews",
     "pages/places/review_post",
-    "pages/page/description"
+    "pages/page/description",
+    "pages/business/business",
+    "pages/community/community",
+    "pages/howto/howto",
+    "pages/lifestyles/lifestyles",
+    "pages/inquiries/inquiries"
   ],
   "window": {
     "backgroundTextStyle": "light",

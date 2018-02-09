@@ -56,6 +56,31 @@ Page({
         break;
     }
   },
+  goBusiness: function (event) {
+    wx.navigateTo({
+      url: '../business/business'
+    });
+  },
+  goCommunity: function (event) {
+    wx.navigateTo({
+      url: '../community/community'
+    });
+  },
+  goHowto: function (event) {
+    wx.navigateTo({
+      url: '../howto/howto'
+    });
+  },
+  goInquiries: function (event) {
+    wx.navigateTo({
+      url: '../inquiries/inquiries'
+    });
+  },
+  goLifestyles: function (event) {
+    wx.navigateTo({
+      url: '../lifestyles/lifestyles'
+    });
+  },
   onLoad: function () {
     var that = this;
     wx.showShareMenu({ withShareTicket: true });

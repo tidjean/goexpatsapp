@@ -21,6 +21,26 @@
       <image src="../../pictures/share.png"></image>
       <text class="text_link">Share</text>
     </view>
+    <view bindtap="goBusiness" class="menu-item">
+      <image src="../../pictures/business.png"></image>
+      <text class="text_link">Business</text>
+    </view>
+    <view bindtap="goCommunity" class="menu-item">
+      <image src="../../pictures/community.png"></image>
+      <text class="text_link">Community</text>
+    </view>
+    <view bindtap="goHowto" class="menu-item">
+      <image src="../../pictures/howto.png"></image>
+      <text class="text_link">Howto</text>
+    </view>
+    <view bindtap="goInquiries" class="menu-item">
+      <image src="../../pictures/inquiries.png"></image>
+      <text class="text_link">Inquiries</text>
+    </view>
+    <view bindtap="goLifestyles" class="menu-item">
+      <image src="../../pictures/lifestyle.png"></image>
+      <text class="text_link">Lifestyles</text>
+    </view>
   </view>
   <view wx:if="{{feed.length > 0}}">
     <view class="block_list">
