@@ -156,7 +156,7 @@ Page({
     wx.showLoading({ title: 'Loading ....', });
     wx.getUserInfo({
       success: function (usr) {
-        getPlace(options.id, usr.userInfo.nickName);
+        that.getPlace(options.id, usr.userInfo.nickName);
         that.setData({
           user:usr.userInfo.nickName
         })
