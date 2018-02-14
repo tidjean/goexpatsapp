@@ -30,3 +30,6 @@
 .container {
   padding:0px 10px;
 }
+.infos {
+  width:100%;
+}

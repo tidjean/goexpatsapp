@@ -42,8 +42,8 @@ Page({
       url: '../' + event.currentTarget.dataset.url
     })
   },
-  goFeed:function (event) {
-    switch(event.currentTarget.dataset.type) {
+  goFeed: function (event) {
+    switch (event.currentTarget.dataset.type) {
       case 'event':
         wx.navigateTo({
           url: '../events/event?id=' + event.currentTarget.dataset.id

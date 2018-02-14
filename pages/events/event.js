@@ -61,6 +61,29 @@ Page({
       urls: urls // 需要预览的图片http链接列表 
     })
   },
+  makecall: function () {
+    wx.makePhoneCall({
+      phoneNumber: this.data.event.contact_tel
+    });
+  },
+  copyMail: function () {
+    wx.setClipboardData({
+      data: this.data.event.contact_email,
+    });
+    wx.showToast({ title: 'Copy email into clipboard.', icon: 'success', duration: 2000 })
+  },
+  copyWechat: function () {
+    wx.setClipboardData({
+      data: this.data.event.contact_wechat,
+    });
+    wx.showToast({ title: 'Copy wechat into clipboard.', icon: 'success', duration: 2000 })
+  },
+  openUrl: function () {
+    wx.setClipboardData({
+      data: this.data.event.contact_we,
+    });
+    wx.showToast({ title: 'Copy URL into clipboard.', icon: 'success', duration: 2000 })
+  },
   showmap: function () {
     var that = this;
     wx.openLocation({
