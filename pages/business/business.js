@@ -5,13 +5,75 @@ Page({
    * 页面的初始数据
    */
   data: {
+    page: 1,
+    business: []
   
+  },
+
+  goGroup: function () {
+    wx.redirectTo({
+      url: '../page/artipagecle?id=3156'
+    })
+  },
+  goShares: function () {
+    wx.redirectTo({
+      url: '../page/page?id=3193'
+    })
+  },
+  goPlaces: function (event) {
+    wx.redirectTo({
+      url: '../places/places'
+    })
+  },
+  goEvents: function (event) {
+    wx.redirectTo({
+      url: '../events/events'
+    })
+  },
+  goReviews: function (event) {
+    wx.redirectTo({
+      url: '../reviews/reviews'
+    })
+  },
+  goTickets: function (event) {
+    wx.redirectTo({
+      url: '../tickets/tikets'
+    })
+  },
+  goto: function (event) {
+    wx.navigateTo({
+      url: '../places/place?id=' + event.currentTarget.dataset.id
+    })
+  },
+  goTo: function (event) {
+    wx.navigateTo({
+      url: '../page/page?id=' + event.currentTarget.dataset.id
+    })
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad: function (options) {
+    var that = this;
+    wx.showLoading({ title: 'Loading ....', });
+    wx.request({
+      url: 'http://127.0.0.1:8888/api.php?action=business&page=0',
+      success: function (res) {
+        that.setData({
+          business: res.data.obj,
+        });
+        wx.hideLoading();
+      }
+    });
+    wx.request({
+      url: 'https://www.tianjinexpats.com/api.php?action=gallery',
+      success: function (res) {
+        that.setData({
+          gal: res.data.obj
+        });
+      }
+    })
   
   },
 
@@ -53,7 +115,24 @@ Page({
   /**
    * 页面上拉触底事件的处理函数
    */
-  onReachBottom: function () {
+  onReachBottom: function (event) {
+    var that = this;
+    wx.showLoading({ title: 'Loading ....', });
+    wx.request({
+      url: 'https://www.tianjinexpats.com/api.php?action=businesss&page=' +
+      that.data.page,
+      success: function (res) {
+        that.setData({
+          page: that.data.page + 1,
+        });
+        if (typeof res.data.obj != null && res.data.obj != null) {
+          that.setData({
+            business: that.data.business.concat(res.data.obj),
+          });
+        }
+        wx.hideLoading();
+      }
+    });
   
   },
 
