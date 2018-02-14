@@ -44,6 +44,13 @@
   <view class="icon-map" data-id="{{event.location.id}}" bindtap="gotoPlace">
     <image src="../../pictures/venueinfo.png"></image>
   </view>
+  <view style="width:100%" wx:if = "{{event.pictures.length}}" bindtap="showPicture">
+    <swiper autoplay circular>
+      <swiper-item  wx:for="{{event.pictures}}"  wx:for-item="picture">
+        <image style="width:100%" src="http://www.tianjinexpats.com/media/reviews/photos/{{picture}}"></image>
+      </swiper-item>
+    </swiper>
+  </view>
   <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
     <view class="ad-title">
       <text>{{gal.title}}</text>

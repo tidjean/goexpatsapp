@@ -53,8 +53,7 @@ Page({
   },
   showPicture: function () {
     var urls = [];
-    this.data.event.images.forEach(function (e, i) {
-      console.log(e);
+    this.data.event.pictures.forEach(function (e, i) {
       urls.push("http://www.tianjinexpats.com/" + e.replace('_50_50', ''));
     });
     wx.previewImage({
