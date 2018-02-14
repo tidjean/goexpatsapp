@@ -58,7 +58,7 @@ Page({
     var that = this;
     wx.showLoading({ title: 'Loading ....', });
     wx.request({
-      url: 'http://127.0.0.1:8888/api.php?action=business&page=0',
+      url: 'https://www.tianjinexpats.com/api.php?action=business&page=0',
       success: function (res) {
         that.setData({
           business: res.data.obj,
