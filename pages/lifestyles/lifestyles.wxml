@@ -22,7 +22,7 @@
       <text class="text_link">Share</text>
     </view>
   </view>
-  <text>Lifestyle available.</text>
+  <text>Lifestyle available </text>
 
 
 
@@ -41,7 +41,7 @@
 
       <view class="art-text flex-item">
         <view>
-          {{art.id}} :{{art.catid}}: {{art.title}}
+          {{art.title}}
           <image class="image_rating" src="../../pictures/stars/{{art.img}}.png"></image>
         </view>
       </view>
