@@ -44,9 +44,9 @@
   </view>
 
   <view class="tabs flex-wrp">
-    <view wx:if="{{currentTab != 'desc'}}" class="flex-item tab " data-tab="desc" bindtap="tab">
+    <view wx:if="{{currentTab != 'desc'}}" class="flex-item tab " data-tab="desc" bindtap="goDesc">
       <image src="../../pictures/menu_icon/desc.png"></image>Description</view>
-    <view wx:if="{{currentTab == 'desc'}}" class="flex-item tab " data-tab="desc" bindtap="tab">
+    <view wx:if="{{currentTab == 'desc'}}" class="flex-item tab " data-tab="desc" bindtap="goDesc">
       <image src="../../pictures/menu_icon/desc-on.png"></image>Description</view>
     <view wx:if="{{currentTab != 'infos'}}" class="flex-item tab" data-tab="infos" bindtap="tab">
       <image src="../../pictures/menu_icon/info.png"></image>Infos</view>

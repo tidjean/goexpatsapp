@@ -5,7 +5,8 @@ Page({
    */
   data: {
     event: {},
-    gal: {}
+    gal: {},
+    currentTab: 'infos'
   },
   goGroup: function () {
     wx.redirectTo({

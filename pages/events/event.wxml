@@ -30,6 +30,20 @@
       <image src="https://www.tianjinexpats.com/{{gal.img}}"></image>
     </view>
   </view>
+
+  <view class="separator"></view>  
+  <view class="tabs">
+    <view class="flex-item tab " data-tab="desc" bindtap="goDesc">
+      <image src="../../pictures/menu_icon/desc.png"></image>
+      Description
+    </view>
+    <view class="flex-item tab" data-tab="infos">
+      <image src="../../pictures/menu_icon/info-on.png"></image>
+      Infos
+    </view>
+  </view>
+  <view class="separator"></view>
+
   <view class="title">
     <text>{{event.title}}</text>
   </view>
@@ -67,9 +81,9 @@
       </swiper-item>
     </swiper>
   </view>
-  <view bindtap='goDesc'>
+  <!-- <view bindtap='goDesc'>
     <rich-text nodes="{{event.introtext}}">
     </rich-text>
     <button bindtap='goDesc'>Read more</button>
-  </view>
+  </view> -->
 </view>
