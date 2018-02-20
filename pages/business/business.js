@@ -42,7 +42,7 @@ Page({
   },
   goto: function (event) {
     wx.navigateTo({
-      url: '../places/place?id=' + event.currentTarget.dataset.id
+      url: '../places/description?id=' + event.currentTarget.dataset.id
     })
   },
   goTo: function (event) {
