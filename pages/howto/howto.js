@@ -71,7 +71,7 @@ Page({
 
   goTo: function (event) {
     wx.navigateTo({
-      url: '../page/page?id=' + event.currentTarget.dataset.id
+      url: '../page/description?id=' + event.currentTarget.dataset.id 
     })
   },
   /**
