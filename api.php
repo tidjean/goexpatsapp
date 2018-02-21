@@ -417,9 +417,12 @@ switch ($action) {
         echo json_encode(array('success' => true, 'obj' => ($ret)), JSON_UNESCAPED_UNICODE);
         break;
     case 'lifestyle':
+    if (!isset($_GET['page'])) {
+            $_GET['page'] = 0;
+        }
         $sql = "SELECT * FROM `bak_content`
         WHERE `catid` = 57
-        ORDER BY `bak_content`.`modified` DESC";
+        ORDER BY `bak_content`.`modified` DESC LIMIT " . $page . ",20;
         $ret = array();
         $result = $conn->query($sql);
         // output data of each row
@@ -443,9 +446,12 @@ switch ($action) {
         echo json_encode(array('success' => true, 'obj' => utf8ize($ret)), JSON_UNESCAPED_UNICODE);
         break;
     case 'what':
+    if (!isset($_GET['page'])) {
+            $_GET['page'] = 0;
+        }
         $sql = "SELECT * FROM `bak_content`
         WHERE `catid` = 72
-        ORDER BY `bak_content`.`modified` DESC";
+        ORDER BY `bak_content`.`modified` DESC LIMIT " . $page . ",20;
         $ret = array();
         $result = $conn->query($sql);
         // output data of each row
@@ -469,9 +475,12 @@ switch ($action) {
         echo json_encode(array('success' => true, 'obj' => utf8ize($ret)), JSON_UNESCAPED_UNICODE);
         break;
     case 'howto':
+    if (!isset($_GET['page'])) {
+            $_GET['page'] = 0;
+        }
         $sql = "SELECT * FROM `bak_content`
         WHERE `catid` = 65
-        ORDER BY `bak_content`.`modified` DESC";
+        ORDER BY `bak_content`.`modified` DESC LIMIT " . $page . ",20;
         $ret = array();
         $result = $conn->query($sql);
         // output data of each row
@@ -495,9 +504,12 @@ switch ($action) {
         echo json_encode(array('success' => true, 'obj' => utf8ize($ret)), JSON_UNESCAPED_UNICODE);
         break;
     case 'business':
+    if (!isset($_GET['page'])) {
+            $_GET['page'] = 0;
+        }
         $sql = "SELECT * FROM `bak_content`
         WHERE `catid` = 56
-        ORDER BY `bak_content`.`modified` DESC";
+        ORDER BY `bak_content`.`modified` DESC LIMIT " . $page . ",20;
         $ret = array();
         $result = $conn->query($sql);
         // output data of each row
