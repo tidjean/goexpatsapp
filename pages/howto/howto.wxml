@@ -1,7 +1,4 @@
-/*<!--ddddkdkdkd
-
-
-+ehdv=jenldvkndskl:,fvldlx<!--pages/howto/howto.wxml-->
+<!--pages/howto/howto.wxml-->
 <view class="container">
 <view id="menu">
     <view bindtap="goPlaces" class="menu-item">
