@@ -406,7 +406,7 @@ switch ($action) {
     $page = $_GET['page'] * 20;
         $sql = "SELECT * FROM `bak_content`
         WHERE `catid` = 65
-        ORDER BY `bak_content`.`modified` DESC LIMIT ' . $page . ', 20";
+        ORDER BY `bak_content`.`modified` DESC LIMIT " . $page . ", 20";
         $ret = array();
         $result = $conn->query($sql);
         // output data of each row
