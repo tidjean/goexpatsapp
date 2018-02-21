@@ -1,6 +1,31 @@
-<!--pages/howto/howto.wxml-->
+/*<!--ddddkdkdkd
+
+
++ehdv=jenldvkndskl:,fvldlx<!--pages/howto/howto.wxml-->
 <view class="container">
-<include src="../template/header.wxml"/>
+<view id="menu">
+    <view bindtap="goPlaces" class="menu-item">
+      <image src="../../pictures/places.png"></image>
+      <text class="text_link">Places</text>
+    </view>
+    <view bindtap="goEvents" class="menu-item">
+      <image src="../../pictures/events.png"></image>
+      <text class="text_link">Events</text>
+    </view>
+    <view bindtap="goReviews" class="menu-item">
+      <image src="../../pictures/reviews.png"></image>
+      <text class="text_link">Reviews</text>
+    </view>
+    <view bindtap="goTickets" class="menu-item">
+      <image src="../../pictures/tickets.png"></image>
+      <text class="text_link">Tickets</text>
+    </view>
+    <view bindtap="goShares" class="menu-item">
+      <image src="../../pictures/share.png"></image>
+      <text class="text_link">Share</text>
+    </view>
+
+  </view>
   <view class="art-list">
 
     <view wx:for="{{howto}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.id}}" data-type="{{art.catid}}" bindtap="goTo">

@@ -14,8 +14,8 @@
     "pages/community/community",
     "pages/howto/howto",
     "pages/lifestyles/lifestyles",
-    "pages/inquiries/inquiries",
-    "pages/template/header"
+    "pages/inquiries/inquiries"
+   
   ],
   "window": {
     "backgroundTextStyle": "light",
