@@ -121,7 +121,7 @@ Page({
     var that = this;
     wx.showLoading({ title: 'Loading ....', });
     wx.request({
-      url: 'https://www.tianjinexpats.com/api.php?action=community&page=' +
+      url: 'https://www.tianjinexpats.com/api.php?action=what&page=' +
       that.data.page,
       success: function (res) {
         that.setData({
