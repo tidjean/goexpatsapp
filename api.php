@@ -217,7 +217,7 @@ function filterTags($conn)
         $sql .= " AND ( jr_businesstype like '*" . $_GET["tag"] . "*'";
         $tagsColumns = getTagsColumns($conn);
         foreach ($tagsColumns as $columns) {
-            $sql .= " OR " . $columns . " like '%" . $_GET["tag"] . "%'";
+            $sql .= " OR " . $columns . " like '*" . $_GET["tag"] . "*'";
         }
         $sql .= ")";
     }
@@ -344,9 +344,10 @@ switch ($action) {
     if (!isset($_GET['page'])) {
             $_GET['page'] = 0;
         }
+        $page = $_GET['page'] * 20;
         $sql = "SELECT * FROM `bak_content`
         WHERE `catid` = 57
-        ORDER BY `bak_content`.`modified` DESC LIMIT " . $page . ",20;
+        ORDER BY `bak_content`.`modified` DESC LIMIT " . $page . ",20";
         $ret = array();
         $result = $conn->query($sql);
         // output data of each row
@@ -373,6 +374,7 @@ switch ($action) {
     if (!isset($_GET['page'])) {
             $_GET['page'] = 0;
         }
+        $page = $_GET['page'] * 20;s        
         $sql = "SELECT * FROM `bak_content`
         WHERE `catid` = 72
         ORDER BY `bak_content`.`modified` DESC LIMIT " . $page . ",20;
@@ -402,6 +404,7 @@ switch ($action) {
     if (!isset($_GET['page'])) {
             $_GET['page'] = 0;
         }
+        $page = $_GET['page'] * 20;        
         $sql = "SELECT * FROM `bak_content`
         WHERE `catid` = 65
         ORDER BY `bak_content`.`modified` DESC LIMIT " . $page . ",20;
@@ -431,6 +434,7 @@ switch ($action) {
     if (!isset($_GET['page'])) {
             $_GET['page'] = 0;
         }
+        $page = $_GET['page'] * 20;        
         $sql = "SELECT * FROM `bak_content`
         WHERE `catid` = 56
         ORDER BY `bak_content`.`modified` DESC LIMIT " . $page . ",20;
@@ -544,7 +548,7 @@ switch ($action) {
             $row['user_rating'] = substr($row['user_rating'], 0, 3);
 
             $row['introtext'] =  strip_tags($row['introtext']);
-            $row['introtext'] = substr($row['introtext'],0,100). " ...";
+            $row['introtext'] = mb_substr($row['introtext'],0,100). " ...";
             $ret = $row;
         }
 
@@ -623,7 +627,6 @@ switch ($action) {
         if (!isset($_GET['page'])) {
             $_GET['page'] = 0;
         }
-
         $page = $_GET['page'] * 20;
         $sql = 'SELECT * FROM bak_jreviews_content as jc LEFT JOIN bak_content as c ON jc.contentid = c.id LEFT JOIN bak_jreviews_listing_totals as r ON r.listing_id = c.id  WHERE c.catid = 228 AND state = 1 AND ((jr_eventday >= (NOW()- INTERVAL 1 DAY) OR jr_endday >= NOW()))';
         $sql .= ' ORDER BY jc.jr_eventday ASC
@@ -695,7 +698,7 @@ switch ($action) {
             // $ret['time'] = $row['jr_timestart'];
             // $ret['introtext'] = str_replace('http://jambon.com/', '', $row['introtext']);
             $ret['introtext'] =  strip_tags($row['introtext']);
-            $ret['introtext'] = substr($ret['introtext'],0,100). " ...";
+            $ret['introtext'] = mb_substr($ret['introtext'],0,100). " ...";
             $ret['location']['id'] = str_replace('*', '', $row['jr_eventlocation']);
             $ret['contact_name'] = $row['jr_name'];
             $ret['contact_wechat'] = $row['jr_wechatci'];
