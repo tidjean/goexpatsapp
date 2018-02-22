@@ -1,4 +1,3 @@
-
 <?php
 // error_reporting(0);
 require 'configuration.php';
@@ -217,7 +216,7 @@ function filterTags($conn)
         $sql .= " AND ( jr_businesstype like '*" . $_GET["tag"] . "*'";
         $tagsColumns = getTagsColumns($conn);
         foreach ($tagsColumns as $columns) {
-            $sql .= " OR " . $columns . " like '%" . $_GET["tag"] . "%'";
+            $sql .= " OR " . $columns . " like '*" . $_GET["tag"] . "*'";
         }
         $sql .= ")";
     }
@@ -235,7 +234,6 @@ function filterTags($conn)
     while ($row = $result->fetch_assoc()) {
         $results[] = $row;
     }
-
     return $results;
 }
 
@@ -342,15 +340,13 @@ switch ($action) {
         echo json_encode(array('success' => true, 'obj' => ($ret)), JSON_UNESCAPED_UNICODE);
         break;
     case 'lifestyle':
-
-     if (!isset($_GET['page'])) {
-        $_GET['page'] = 0;
-    }
-    $page = $_GET['page'] * 20;
+    if (!isset($_GET['page'])) {
+            $_GET['page'] = 0;
+        }
+        $page = $_GET['page'] * 20;
         $sql = "SELECT * FROM `bak_content`
         WHERE `catid` = 57
         ORDER BY `bak_content`.`modified` DESC LIMIT " . $page . ",20";
-
         $ret = array();
         $result = $conn->query($sql);
         // output data of each row
@@ -374,9 +370,12 @@ switch ($action) {
         echo json_encode(array('success' => true, 'obj' => utf8ize($ret)), JSON_UNESCAPED_UNICODE);
         break;
     case 'what':
-        $sql = "SELECT * FROM `bak_content`
-        WHERE `catid` = 72
-        ORDER BY `bak_content`.`modified` DESC";
+    if (!isset($_GET['page'])) {
+            $_GET['page'] = 0;
+        }
+        $page = $_GET['page'] * 20;
+        $sql = "SELECT * FROM `bak_content` WHERE `catid` = 72
+        ORDER BY `bak_content`.`modified` DESC LIMIT " . $page . ",20";
         $ret = array();
         $result = $conn->query($sql);
         // output data of each row
@@ -401,12 +400,12 @@ switch ($action) {
         break;
     case 'howto':
     if (!isset($_GET['page'])) {
-        $_GET['page'] = 0;
-    }
-    $page = $_GET['page'] * 20;
+            $_GET['page'] = 0;
+        }
+        $page = $_GET['page'] * 20;        
         $sql = "SELECT * FROM `bak_content`
         WHERE `catid` = 65
-        ORDER BY `bak_content`.`modified` DESC LIMIT " . $page . ", 20";
+        ORDER BY `bak_content`.`modified` DESC LIMIT " . $page . ",20";
         $ret = array();
         $result = $conn->query($sql);
         // output data of each row
@@ -430,9 +429,13 @@ switch ($action) {
         echo json_encode(array('success' => true, 'obj' => utf8ize($ret)), JSON_UNESCAPED_UNICODE);
         break;
     case 'business':
+    if (!isset($_GET['page'])) {
+            $_GET['page'] = 0;
+        }
+        $page = $_GET['page'] * 20;        
         $sql = "SELECT * FROM `bak_content`
         WHERE `catid` = 56
-        ORDER BY `bak_content`.`modified` DESC";
+        ORDER BY `bak_content`.`modified` DESC LIMIT " . $page . ",20";
         $ret = array();
         $result = $conn->query($sql);
         // output data of each row
@@ -543,7 +546,7 @@ switch ($action) {
             $row['user_rating'] = substr($row['user_rating'], 0, 3);
 
             $row['introtext'] =  strip_tags($row['introtext']);
-            $row['introtext'] = substr($row['introtext'],0,100). " ...";
+            $row['introtext'] = mb_substr($row['introtext'],0,100). " ...";
             $ret = $row;
         }
 
@@ -622,7 +625,6 @@ switch ($action) {
         if (!isset($_GET['page'])) {
             $_GET['page'] = 0;
         }
-
         $page = $_GET['page'] * 20;
         $sql = 'SELECT * FROM bak_jreviews_content as jc LEFT JOIN bak_content as c ON jc.contentid = c.id LEFT JOIN bak_jreviews_listing_totals as r ON r.listing_id = c.id  WHERE c.catid = 228 AND state = 1 AND ((jr_eventday >= (NOW()- INTERVAL 1 DAY) OR jr_endday >= NOW()))';
         $sql .= ' ORDER BY jc.jr_eventday ASC
@@ -671,7 +673,6 @@ switch ($action) {
         $result = $conn->query($sql);
         $ret = array();
         $ret['location'] = array();
-        //peter add for increase view
 
         while ($row = $result->fetch_assoc()) {
             //peter add start here
@@ -695,8 +696,13 @@ switch ($action) {
             // $ret['time'] = $row['jr_timestart'];
             // $ret['introtext'] = str_replace('http://jambon.com/', '', $row['introtext']);
             $ret['introtext'] =  strip_tags($row['introtext']);
-            $ret['introtext'] = substr($ret['introtext'],0,100). " ...";
+            $ret['introtext'] = mb_substr($ret['introtext'],0,100). " ...";
             $ret['location']['id'] = str_replace('*', '', $row['jr_eventlocation']);
+            $ret['contact_name'] = $row['jr_name'];
+            $ret['contact_wechat'] = $row['jr_wechatci'];
+            $ret['contact_email'] = $row['jr_emailci'];
+            $ret['contact_tel'] = $row['jr_telephoneinf'];
+            $ret['contact_web'] = $row['jr_web'];
         }
 
         //get the pictures
@@ -706,11 +712,6 @@ switch ($action) {
         while ($row = $result->fetch_assoc()) {
             $ret['pictures'][] = $row['rel_path'] . $row['filename'] . '.' . $row['file_extension'];
         }
-        // $sql = "SELECT * FROM `bak_jreviews_media` WHERE `listing_id` = " . $ret['location']['id'];
-        // $result = $conn->query($sql);
-        // while ($row = $result->fetch_assoc()) {
-        //     $ret['pictures'][] = $row['rel_path'] . $row['filename'] . '.' .$row['file_extension'];
-        // }
 
         //get the VEnue infos
         $sql = "SELECT * FROM bak_jreviews_content as jc

@@ -1,7 +1,4 @@
-/*<!--ddddkdkdkd
-
-
-+ehdv=jenldvkndskl:,fvldlx<!--pages/howto/howto.wxml-->
+<!--pages/howto/howto.wxml-->
 <view class="container">
 <view id="menu">
     <view bindtap="goPlaces" class="menu-item">
@@ -24,10 +21,8 @@
       <image src="../../pictures/share.png"></image>
       <text class="text_link">Share</text>
     </view>
-
   </view>
   <view class="art-list">
-
     <view wx:for="{{howto}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.id}}" data-type="{{art.catid}}" bindtap="goTo">
       <view>
         <image class="img-color-feed first" src="../../pictures/feeds/jaune.png"></image>
@@ -38,7 +33,6 @@
       <view>
         <image class="img-color-feed" src="../../pictures/feeds/jaune.png"></image>
       </view>
-
       <view class="art-text flex-item">
         <view>
           {{art.title}}
