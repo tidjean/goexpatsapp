@@ -41,6 +41,26 @@
       <image src="../../pictures/lifestyle.png"></image>
       <text class="text_link">Lifestyles</text>
     </view>
+    <view bindtap="goPersonales" class="menu-item">
+      <image src="../../pictures/personales.png"></image>
+      <text class="text_link">Personales</text>
+    </view>
+    <view bindtap="goJobs" class="menu-item">
+      <image src="../../pictures/jobs.png"></image>
+      <text class="text_link">Jobs</text>
+    </view>
+    <view bindtap="goEbay" class="menu-item">
+      <image src="../../pictures/ebay.png"></image>
+      <text class="text_link">Ebay</text>
+    </view>
+    <view bindtap="goRoomate" class="menu-item">
+      <image src="../../pictures/roomate.png"></image>
+      <text class="text_link">Roomate</text>
+    </view>
+    <view bindtap="goPost" class="menu-item">
+      <image src="../../pictures/post.png"></image>
+      <text class="text_link">Post</text>
+    </view>
   </view>
   <view wx:if="{{feed.length > 0}}">
     <view class="block_list">

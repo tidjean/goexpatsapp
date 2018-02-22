@@ -7,12 +7,12 @@ Page({
   data: {
     currentTab: 'infos',
     desc_active: '',
-    id:0,
+    id: 0,
     infos_active: 'active',
     gal: {},
-    markers:[],
+    markers: [],
     place: {},
-    user:""
+    user: ""
   },
   goGroup: function () {
     wx.redirectTo({
@@ -49,17 +49,17 @@ Page({
       url: '../' + event.currentTarget.dataset.url
     })
   },
-  showmap: function (){
+  showmap: function () {
     var that = this;
     wx.openLocation({
-        latitude: parseFloat(that.data.place.jr_latitude), 
-        longitude: parseFloat(that.data.place.jr_longitude),
-        scale: 28,
-        name: that.data.place.jr_englishname ,
-        address: that.data.place.jr_localaddress
-        });
+      latitude: parseFloat(that.data.place.jr_latitude),
+      longitude: parseFloat(that.data.place.jr_longitude),
+      scale: 28,
+      name: that.data.place.jr_englishname,
+      address: that.data.place.jr_localaddress
+    });
   },
-  makecall: function() {
+  makecall: function () {
     wx.makePhoneCall({
       phoneNumber: this.data.place.jr_telephone
     });
@@ -76,24 +76,24 @@ Page({
     });
     wx.showToast({ title: 'Copy wechat into clipboard.', icon: 'success', duration: 2000 })
   },
-  openUrl: function() {
+  openUrl: function () {
     wx.setClipboardData({
       data: this.data.place.jr_websiteurl,
     });
     wx.showToast({ title: 'Copy URL into clipboard.', icon: 'success', duration: 2000 })
   },
-  showPicture: function (){
+  showPicture: function () {
     var urls = [];
-    this.data.place.pictures.forEach(function(e, i){
+    this.data.place.pictures.forEach(function (e, i) {
       // http simple, not https
       urls.push("http://www.tianjinexpats.com/media/reviews/photos/" + e);
     });
     wx.previewImage({
       current: '', // 当前显示图片的http链接
-       urls: urls // 需要预览的图片http链接列表 
-      }) 
+      urls: urls // 需要预览的图片http链接列表 
+    })
   },
-  tab: function(event) {
+  tab: function (event) {
     this.setData({
       currentTab: event.currentTarget.dataset.tab
     });
@@ -127,7 +127,7 @@ Page({
       url: '../page/description?id=' + this.data.place.contentid
     })
   },
-  getPlace:function (id, alias) {
+  getPlace: function (id, alias) {
     var that = this;
     wx.request({
       url: 'https://www.tianjinexpats.com/api.php?action=place&id=' + id + "&alias=" + alias,
@@ -146,7 +146,7 @@ Page({
         wx.hideLoading();
       }
     });
-  } ,
+  },
   /**
    * 生命周期函数--监听页面加载
    */
@@ -158,7 +158,7 @@ Page({
       success: function (usr) {
         that.getPlace(options.id, usr.userInfo.nickName);
         that.setData({
-          user:usr.userInfo.nickName
+          user: usr.userInfo.nickName
         })
       },
       fail: function () {

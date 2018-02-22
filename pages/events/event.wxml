@@ -22,28 +22,6 @@
       <text class="text_link">Share</text>
     </view>
   </view>
-  <view  style="width:100%"  wx:if="{{event.images.length}}" bindtap="showPicture">
-    <swiper autoplay circular>
-      <swiper-item  wx:for="{{event.images}}"  wx:for-item="picture">
-        <image style="width:100%" src="http://www.tianjinexpats.com/{{picture}}"></image>
-      </swiper-item>
-    </swiper>
-  </view>
-  <view class="title">
-    <text>{{event.title}}</text>
-  </view>
-  <view style="width:100%">
-    <text>Start : {{event.start}}</text>
-  </view>
-  <view style="width:100%" wx:if="{{event.end}}">
-   <text>End : {{event.end}}</text>
-  </view>
-  <view style="width:100%;padding:10px 0px;">
-    Venue : {{event.location.name}}
-  </view>
-  <view class="icon-map" data-id="{{event.location.id}}" bindtap="gotoPlace">
-    <image src="../../pictures/venueinfo.png"></image>
-  </view>
   <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
     <view class="ad-title">
       <text>{{gal.title}}</text>
@@ -52,10 +30,60 @@
       <image src="https://www.tianjinexpats.com/{{gal.img}}"></image>
     </view>
   </view>
-    
-  <view bindtap='goDesc'>
-     <rich-text nodes="{{event.introtext}}"> 
-     </rich-text> 
-    <button bindtap='goDesc'>Read more</button>
+
+  <view class="separator"></view>  
+  <view class="tabs">
+    <view class="flex-item tab " data-tab="desc" bindtap="goDesc">
+      <image src="../../pictures/menu_icon/desc.png"></image>
+      Description
+    </view>
+    <view class="flex-item tab" data-tab="infos">
+      <image src="../../pictures/menu_icon/info-on.png"></image>
+      Infos
+    </view>
   </view>
+  <view class="separator"></view>
+
+  <view class="title">
+    <text>{{event.title}}</text>
+  </view>
+  <view style="width:100%">
+    <text>Start : {{event.start}}</text>
+  </view>
+  <view style="width:100%" wx:if="{{event.end}}">
+    <text>End : {{event.end}}</text>
+  </view>
+  <view style="width:100%;padding:10px 0px;">
+    Venue : {{event.location.name}}
+  </view>
+  <view class="infos" wx:if="{{event.contact_name}}">
+    <image class="icon" src="../../pictures/infos_icons/en.png"></image> {{event.contact_name}}
+  </view>
+  <view class="infos" wx:if="{{event.contact_tel}}" bindtap="makecall">
+    <image class="icon" src="../../pictures/infos_icons/phone.png"></image> {{event.contact_tel}}
+  </view>
+  <view class="infos" wx:if="{{event.contact_email}}" bindtap="copyMail">
+    <image class="icon" src="../../pictures/infos_icons/mail.png"></image> {{event.contact_email}}
+  </view>
+  <view class="infos" wx:if="{{event.contact_wechat}}" bindtap="copyWechat">
+    <image class="icon" src="../../pictures/infos_icons/wechat.png"></image> {{event.contact_wechat}}
+  </view>
+  <view class="infos" wx:if="{{event.contact_web}}" bindtap="openUrl">
+    <image class="icon" src="../../pictures/infos_icons/http.png"></image> {{event.contact_web}}
+  </view>
+  <view class="icon-map" data-id="{{event.location.id}}" bindtap="gotoPlace">
+    <image src="../../pictures/venueinfo.png"></image>
+  </view>
+  <view style="width:100%" wx:if="{{event.pictures.length}}" bindtap="showPicture">
+    <swiper autoplay circular>
+      <swiper-item wx:for="{{event.pictures}}" wx:for-item="picture">
+        <image style="width:100%" src="http://www.tianjinexpats.com/media/reviews/photos/{{picture}}"></image>
+      </swiper-item>
+    </swiper>
+  </view>
+  <!-- <view bindtap='goDesc'>
+    <rich-text nodes="{{event.introtext}}">
+    </rich-text>
+    <button bindtap='goDesc'>Read more</button>
+  </view> -->
 </view>
