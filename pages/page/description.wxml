@@ -1,2 +1,3 @@
 <!-- <web-view wx:if="{{id > 0}}" src="https://www.tianjinexpats.com/api.php?action=description&id={{id}}"></web-view>-->
 https://www.tianjinexpats.com/api.php?action=description&id={{id}}
+<web-view src="https://www.tianjinexpats.com/api.php?action=description&id=3502"></web-view>
