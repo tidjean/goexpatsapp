@@ -23,10 +23,6 @@
     </view>
   </view>
   <text>Community available </text>
-
-
-
-
   <view class="art-list">
     <view wx:for="{{community}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.id}}" data-type="{{art.catid}}" bindtap="goTo">
       <view>
@@ -49,5 +45,4 @@
       </view>
     </view>
   </view>
-
 </view>

@@ -37,13 +37,38 @@ Page({
       url: '../tickets/tikets'
     })
   },
+  goJobs: function (event) {
+    wx.navigateTo({
+      url: '../jobs/jobs'
+    })
+  },
+  goPersonales: function (event) {
+    wx.navigateTo({
+      url: '../personales/personales'
+    })
+  },
+  goEbay: function (event) {
+    wx.navigateTo({
+      url: '../ebay/ebay'
+    })
+  },
+  goRoomate: function (event) {
+    wx.navigateTo({
+      url: '../roomates/roomates'
+    })
+  },
+  goTickets: function (event) {
+    wx.navigateTo({
+      url: '../tickets/tikets'
+    })
+  },
   goTo: function (event) {
     wx.navigateTo({
       url: '../' + event.currentTarget.dataset.url
     })
   },
-  goFeed:function (event) {
-    switch(event.currentTarget.dataset.type) {
+  goFeed: function (event) {
+    switch (event.currentTarget.dataset.type) {
       case 'event':
         wx.navigateTo({
           url: '../events/event?id=' + event.currentTarget.dataset.id
@@ -79,6 +104,11 @@ Page({
   goLifestyles: function (event) {
     wx.navigateTo({
       url: '../lifestyles/lifestyles'
+    });
+  },
+  goPost: function (event) {
+    wx.navigateTo({
+      url: '../post/post'
     });
   },
   onLoad: function () {
