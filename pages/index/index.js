@@ -101,6 +101,11 @@ Page({
       url: '../inquiries/inquiries'
     });
   },
+  goLifestyles: function (event) {
+    wx.navigateTo({
+      url: '../lifestyles/lifestyles'
+    });
+  },
   goPost: function (event) {
     wx.navigateTo({
       url: '../post/post'

@@ -22,11 +22,7 @@
       <text class="text_link">Share</text>
     </view>
   </view>
-  <text>Lifestyle available </text>
-
-
-
-
+  <text>Lifestyle</text>
   <view class="art-list">
     <view wx:for="{{lifestyle}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.id}}" data-type="{{art.catid}}" bindtap="goTo">
       <view>
@@ -38,7 +34,6 @@
       <view>
         <image class="img-color-feed" src="../../pictures/feeds/jaune.png"></image>
       </view>
-
       <view class="art-text flex-item">
         <view>
           {{art.title}}
@@ -48,9 +43,6 @@
       <view>
         <image class="img-feed" src="../../pictures/feeds/lifestyle.png"></image>
       </view>
-
-
     </view>
   </view>
-
 </view>
