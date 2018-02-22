@@ -374,10 +374,9 @@ switch ($action) {
     if (!isset($_GET['page'])) {
             $_GET['page'] = 0;
         }
-        $page = $_GET['page'] * 20;s        
-        $sql = "SELECT * FROM `bak_content`
-        WHERE `catid` = 72
-        ORDER BY `bak_content`.`modified` DESC LIMIT " . $page . ",20;
+        $page = $_GET['page'] * 20;
+        $sql = "SELECT * FROM `bak_content` WHERE `catid` = 72
+        ORDER BY `bak_content`.`modified` DESC LIMIT " . $page . ",20";
         $ret = array();
         $result = $conn->query($sql);
         // output data of each row
@@ -407,7 +406,7 @@ switch ($action) {
         $page = $_GET['page'] * 20;        
         $sql = "SELECT * FROM `bak_content`
         WHERE `catid` = 65
-        ORDER BY `bak_content`.`modified` DESC LIMIT " . $page . ",20;
+        ORDER BY `bak_content`.`modified` DESC LIMIT " . $page . ",20";
         $ret = array();
         $result = $conn->query($sql);
         // output data of each row
@@ -437,7 +436,7 @@ switch ($action) {
         $page = $_GET['page'] * 20;        
         $sql = "SELECT * FROM `bak_content`
         WHERE `catid` = 56
-        ORDER BY `bak_content`.`modified` DESC LIMIT " . $page . ",20;
+        ORDER BY `bak_content`.`modified` DESC LIMIT " . $page . ",20";
         $ret = array();
         $result = $conn->query($sql);
         // output data of each row
