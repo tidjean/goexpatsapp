@@ -22,9 +22,9 @@
       <text class="text_link">Share</text>
     </view>
   </view>
-  <view style="width:100%" wx:if = "{{place.pictures.length}}" bindtap="showPicture">
+  <view style="width:100%" wx:if="{{place.pictures.length}}" bindtap="showPicture">
     <swiper autoplay circular>
-      <swiper-item  wx:for="{{place.pictures}}"  wx:for-item="picture">
+      <swiper-item wx:for="{{place.pictures}}" wx:for-item="picture">
         <image style="width:100%" src="http://www.tianjinexpats.com/media/reviews/photos/{{picture}}"></image>
       </swiper-item>
     </swiper>
@@ -34,65 +34,71 @@
   </view>
 
   <view class="note">
-    Rating : <image class="image_rating" src="../../pictures/stars/{{place.user_rating_png}}.png"></image> ({{place.user_rating}}) from {{place.user_rating_count}} member(s)
+    Rating :
+    <image class="image_rating" src="../../pictures/stars/{{place.user_rating_png}}.png"></image> ({{place.user_rating}}) from {{place.user_rating_count}} member(s)
   </view>
   <view bindtap='postReview' wx:if="{{!place.reviewed && user!='anonymous'}}">
-  <button>
-    Add my review
-  </button>
+    <button>
+      Add my review
+    </button>
   </view>
 
   <view class="tabs flex-wrp">
-    <view wx:if="{{currentTab != 'desc'}}" class="flex-item tab " data-tab="desc" bindtap="tab"><image src="../../pictures/menu_icon/desc.png"></image>Description</view>
-    <view wx:if="{{currentTab == 'desc'}}" class="flex-item tab " data-tab="desc" bindtap="tab"><image src="../../pictures/menu_icon/desc-on.png"></image>Description</view>
-    <view wx:if="{{currentTab != 'infos'}}" class="flex-item tab" data-tab="infos" bindtap="tab"><image src="../../pictures/menu_icon/info.png"></image>Infos</view>
-    <view wx:if="{{currentTab == 'infos'}}" class="flex-item tab" data-tab="infos" bindtap="tab"><image src="../../pictures/menu_icon/info-on.png"></image>Infos</view>
-    <view wx:if="{{currentTab != 'events'}}" class="flex-item tab" data-tab="events" bindtap="tab"><image src="../../pictures/menu_icon/events.png"></image>Events</view>
-    <view wx:if="{{currentTab == 'events'}}" class="flex-item tab" data-tab="events" bindtap="tab"><image src="../../pictures/menu_icon/events-on.png"></image>Events</view>
-    <view wx:if="{{currentTab != 'reviews'}}" class="flex-item tab" data-tab="reviews" bindtap="tab"><image src="../../pictures/menu_icon/reviews.png"></image>Reviews</view>
-    <view wx:if="{{currentTab == 'reviews'}}" class="flex-item tab" data-tab="reviews" bindtap="tab"><image src="../../pictures/menu_icon/reviews-on.png"></image>Reviews</view>
+    <view wx:if="{{currentTab != 'desc'}}" class="flex-item tab " data-tab="desc" bindtap="goDesc">
+      <image src="../../pictures/menu_icon/desc.png"></image>Description</view>
+    <view wx:if="{{currentTab == 'desc'}}" class="flex-item tab " data-tab="desc" bindtap="goDesc">
+      <image src="../../pictures/menu_icon/desc-on.png"></image>Description</view>
+    <view wx:if="{{currentTab != 'infos'}}" class="flex-item tab" data-tab="infos" bindtap="tab">
+      <image src="../../pictures/menu_icon/info.png"></image>Infos</view>
+    <view wx:if="{{currentTab == 'infos'}}" class="flex-item tab" data-tab="infos" bindtap="tab">
+      <image src="../../pictures/menu_icon/info-on.png"></image>Infos</view>
+    <view wx:if="{{currentTab != 'events'}}" class="flex-item tab" data-tab="events" bindtap="tab">
+      <image src="../../pictures/menu_icon/events.png"></image>Events</view>
+    <view wx:if="{{currentTab == 'events'}}" class="flex-item tab" data-tab="events" bindtap="tab">
+      <image src="../../pictures/menu_icon/events-on.png"></image>Events</view>
+    <view wx:if="{{currentTab != 'reviews'}}" class="flex-item tab" data-tab="reviews" bindtap="tab">
+      <image src="../../pictures/menu_icon/reviews.png"></image>Reviews</view>
+    <view wx:if="{{currentTab == 'reviews'}}" class="flex-item tab" data-tab="reviews" bindtap="tab">
+      <image src="../../pictures/menu_icon/reviews-on.png"></image>Reviews</view>
   </view>
   <view class="separator"></view>
 
-  <view wx:if = "{{currentTab == 'infos'}}" class="infos_cont">
+  <view wx:if="{{currentTab == 'infos'}}" class="infos_cont">
     <view class="infos" wx:if="{{place.jr_localname}}" bindtap="showmap">
-      <image class="icon" src="../../pictures/infos_icons/ch.png"></image>  {{place.jr_localname}}
+      <image class="icon" src="../../pictures/infos_icons/ch.png"></image> {{place.jr_localname}}
     </view>
     <view class="infos" wx:if="{{place.jr_pinyinname}}" bindtap="showmap">
-      <image class="icon" src="../../pictures/infos_icons/pinyin.png"></image>  {{place.jr_pinyinname}}
+      <image class="icon" src="../../pictures/infos_icons/pinyin.png"></image> {{place.jr_pinyinname}}
     </view>
     <view class="infos" wx:if="{{place.jr_englishname}}" bindtap="showmap">
-      <image class="icon" src="../../pictures/infos_icons/en.png"></image>  {{place.jr_englishname}}
+      <image class="icon" src="../../pictures/infos_icons/en.png"></image> {{place.jr_englishname}}
     </view>
     <view class="infos" wx:if="{{place.jr_district}}" bindtap="showmap">
       <view>
-        <image class="icon" src="../../pictures/infos_icons/pin.png"></image>  
+        <image class="icon" src="../../pictures/infos_icons/pin.png"></image>
         {{place.jr_englishaddress}}
-      </view> 
-      <view class="subaddress">{{place.jr_localaddress}}</view>
-      <view  class="subaddress">District : {{place.district}}</view>
-    </view>
-    
-      <view class="tags infos">
-        <button data-value="{{tag.value}}" wx:for="{{place.tags}}" wx:key="tag.value" wx:for-item="tag" bindtap='searchTag'>
-          {{tag.text}}
-        </button>
       </view>
-    
+      <view class="subaddress">{{place.jr_localaddress}}</view>
+      <view class="subaddress">District : {{place.district}}</view>
+    </view>
+    <view class="tags infos">
+      <button data-value="{{tag.value}}" wx:for="{{place.tags}}" wx:key="tag.value" wx:for-item="tag" bindtap='searchTag'>
+        {{tag.text}}
+      </button>
+    </view>
     <view class="infos" wx:if="{{place.jr_telephone}}" bindtap="makecall">
-      <image class="icon" src="../../pictures/infos_icons/phone.png"></image>  {{place.jr_telephone}}
+      <image class="icon" src="../../pictures/infos_icons/phone.png"></image> {{place.jr_telephone}}
     </view>
-    
     <view class="infos" wx:if="{{place.jr_email}}" bindtap="copyMail">
-      <image class="icon" src="../../pictures/infos_icons/mail.png"></image>  {{place.jr_email}}
+      <image class="icon" src="../../pictures/infos_icons/mail.png"></image> {{place.jr_email}}
     </view>
-    <view class="infos" wx:if="{{place.jr_wechat}}"  bindtap="copyWechat">
-      <image class="icon" src="../../pictures/infos_icons/wechat.png"></image>  {{place.jr_wechat}}
+    <view class="infos" wx:if="{{place.jr_wechat}}" bindtap="copyWechat">
+      <image class="icon" src="../../pictures/infos_icons/wechat.png"></image> {{place.jr_wechat}}
     </view>
     <view class="infos" wx:if="{{place.jr_websiteurl}}" bindtap="openUrl">
-      <image class="icon" src="../../pictures/infos_icons/http.png"></image>  {{place.jr_websiteurl}}
+      <image class="icon" src="../../pictures/infos_icons/http.png"></image> {{place.jr_websiteurl}}
     </view>
-    
+
     <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
       <view class="ad-title">
         <text>{{gal.title}}</text>
@@ -114,7 +120,7 @@
     </map>
   </view>
 
-  <view style="width:100%" wx:if = "{{currentTab == 'events'}}">
+  <view style="width:100%" wx:if="{{currentTab == 'events'}}">
 
     <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
       <view class="ad-title">
@@ -124,9 +130,9 @@
         <image src="https://www.tianjinexpats.com/{{gal.img}}"></image>
       </view>
     </view>
-    
+
     <view class="art-list">
-      <view wx:for="{{place.events}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item"  data-id="{{art.id}}" bindtap="gotoEvent">
+      <view wx:for="{{place.events}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.id}}" bindtap="gotoEvent">
         <view class="art-img flex-item">
           <image src="http://www.tianjinexpats.com/{{art.img}}"></image>
         </view>
@@ -145,7 +151,7 @@
     </view>
   </view>
 
-  <view style="width:100%" wx:if = "{{currentTab == 'reviews'}}">
+  <view style="width:100%" wx:if="{{currentTab == 'reviews'}}">
 
     <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
       <view class="ad-title">
@@ -155,14 +161,14 @@
         <image src="https://www.tianjinexpats.com/{{gal.img}}"></image>
       </view>
     </view>
-    
-    <view wx:for="{{place.reviews}}"  wx:key="review.id" wx:for-item="review" class="list_ele">
+
+    <view wx:for="{{place.reviews}}" wx:key="review.id" wx:for-item="review" class="list_ele">
       <view>
-        {{review.username}} : 
+        {{review.username}} :
         <image class="image_rating" src="../../pictures/stars/{{review.rating_png}}.png"></image> ({{review.rating}})
       </view>
       <view class="date">
-         {{review.created}}
+        {{review.created}}
       </view>
       <view>
         {{review.title}}
@@ -173,7 +179,7 @@
     </view>
   </view>
 
-   <view id="desc" wx:if = "{{currentTab == 'desc'}}">
+  <view id="desc" wx:if="{{currentTab == 'desc'}}">
     <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
       <view class="ad-title">
         <text>{{gal.title}}</text>
@@ -182,9 +188,9 @@
         <image src="https://www.tianjinexpats.com/{{gal.img}}"></image>
       </view>
     </view>
-    
-     <rich-text nodes="{{place.introtext}}" bindtap="goDesc"> 
-     </rich-text> 
-      <button bindtap='goDesc' bindtap="goDesc">Read more</button>
-  </view> 
+
+    <rich-text nodes="{{place.introtext}}" bindtap="goDesc">
+    </rich-text>
+    <button bindtap='goDesc' bindtap="goDesc">Read more</button>
+  </view>
 </view>
