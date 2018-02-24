@@ -1,18 +1,81 @@
 // pages/lifestyles/lifestyles.js
-Page({
 
-  /**
-   * 页面的初始数据
-   */
-  data: {
-  
+  Page({
+
+    /**
+     * 页面的初始数据
+     */
+    data: {
+      page: 1,
+      lifestyle : [],
   },
-
+    goGroup: function () {
+      wx.redirectTo({
+        url: '../page/artipagecle?id=3156'
+      })
+    },
+    goShares: function () {
+      wx.redirectTo({
+        url: '../page/page?id=3193'
+      })
+    },
+    goPlaces: function (event) {
+      wx.redirectTo({
+        url: '../places/places'
+      })
+    },
+    goEvents: function (event) {
+      wx.redirectTo({
+        url: '../events/events'
+      })
+    },
+    goReviews: function (event) {
+      wx.redirectTo({
+        url: '../reviews/reviews'
+      })
+    },
+    goTickets: function (event) {
+      wx.redirectTo({
+        url: '../tickets/tikets'
+      })
+    },
+    goTo: function (event) {
+      wx.navigateTo({
+        url: '../page/description?id=' + event.currentTarget.dataset.id
+      });
+    },
+    GotoAddress: function (event) {
+      var where = event.currentTarget.dataset.where;
+      if (where == 'home') {
+        where = 'index';
+      }
+      wx.redirectTo({
+        url: '../' + where + '/' + where
+      });
+    },
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad: function (options) {
-  
+    var that = this;
+    wx.showLoading({ title: 'Loading ....', });
+    wx.request({
+      url: 'https://www.tianjinexpats.com/api.php?action=lifestyle&page=0',
+      success: function (res) {
+        that.setData({
+          lifestyle: res.data.obj,
+        });
+        wx.hideLoading();
+      }
+    });
+    wx.request({
+      url: 'https://www.tianjinexpats.com/api.php?action=gallery',
+      success: function (res) {
+        that.setData({
+          gal: res.data.obj
+        });
+      }
+    })
   },
 
   /**
@@ -53,7 +116,24 @@ Page({
   /**
    * 页面上拉触底事件的处理函数
    */
-  onReachBottom: function () {
+  onReachBottom: function (event) {
+    var that = this;
+    wx.showLoading({ title: 'Loading ....', });
+    wx.request({
+      url: 'https://www.tianjinexpats.com/api.php?action=lifestyle&page=' +
+      that.data.page,
+      success: function (res) {
+        that.setData({
+          page: that.data.page + 1,
+        });
+        if (typeof res.data.obj != null && res.data.obj != null) {
+          that.setData({
+            lifestyle: that.data.lifestyle.concat(res.data.obj),
+          });
+        }
+        wx.hideLoading();
+      }
+    });
   
   },
 
