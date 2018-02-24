@@ -5,13 +5,13 @@
     </textarea>
     <label>Environmement</label>
     <slider name="environment" show-value min="1" max='5' value='5'/>
-    <label>Quality: {{quality}}</label>
+    <label>Quality:</label>
     <slider name="quality" show-value min="1" max='5' value='5'/>
-    <label>Service: {{service}}</label>
+    <label>Service:</label>
     <slider name="service" show-value min="1" max='5' value='5'/>
-    <label>Price: {{price}}</label>
+    <label>Price:</label>
     <slider name="price" show-value min="1" max='5' value='5'/>
-    <label>Expatready: {{expatready}}</label>
+    <label>Expatready:</label>
     <slider name="expatready" show-value min="1" max='5' value='5'/>
     <button form-type='submit'>
       Submit my review
