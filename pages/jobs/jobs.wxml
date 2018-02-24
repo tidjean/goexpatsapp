@@ -22,27 +22,25 @@
       <text class="text_link">Share</text>
     </view>
     <view class="art-list">
-    <view wx:for="{{job}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.id}}" data-type="{{art.catid}}" bindtap="goTo">
-      <view>
-        <image class="img-color-feed first" src="../../pictures/feeds/jaune.png"></image>
-      </view>
-      <view class="art-img flex-item">
-        <image src="http://www.tianjinexpats.com/{{art.img}}"></image>
-      </view>
-      <view>
-        <image class="img-color-feed" src="../../pictures/feeds/jaune.png"></image>
-      </view>
-      <view class="art-text flex-item">
+      <view wx:for="{{job}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.id}}" data-type="{{art.catid}}" bindtap="goTo">
         <view>
-          {{art.title}}
-          <image class="image_rating" src="../../pictures/stars/{{art.img}}.png"></image>
+          <image class="img-color-feed first" src="../../pictures/feeds/jaune.png"></image>
         </view>
-      </view>
-      <view>
-        <image class="img-feed" src="../../pictures/feeds/{{art.type}}.png"></image>
+        <view class="art-img flex-item">
+          <image src="http://www.tianjinexpats.com/{{art.img}}"></image>
+        </view>
+        <view>
+          <image class="img-color-feed" src="../../pictures/feeds/jaune.png"></image>
+        </view>
+        <view class="art-text flex-item">
+          <view>
+            {{art.title}}
+          </view>
+        </view>
+        <view>
+          <image class="img-feed" src="../../pictures/feeds/{{art.type}}.png"></image>
+        </view>
       </view>
     </view>
   </view>
-  </view>
 </view>
-

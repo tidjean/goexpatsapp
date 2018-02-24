@@ -11,7 +11,7 @@ Page({
 
   goGroup: function () {
     wx.redirectTo({
-      url: '../page/artipagecle?id=3156'
+      url: '../page/page?id=3156'
     })
   },
   goShares: function () {
