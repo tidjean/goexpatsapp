@@ -887,6 +887,134 @@ switch ($action) {
         
         echo $html;
         break;
+    case 'job':
+        if (!isset($_GET['page'])) {
+            $_GET['page'] = 0;
+        }
+        $page = $_GET['page'] * 20;
+        $sql = "SELECT * FROM bak_jreviews_content WHERE jr_typeclas LIKE '*job-offer*' 
+        ORDER BY `contentid` DESC
+        LIMIT " . $page . ", 20";
+
+        $ret = array();
+        $result = $conn->query($sql);
+        // output data of each row
+        while ($row = $result->fetch_assoc()) {
+            $tmp = array();
+            $tmp['id'] = $row['contentid'];
+            $tmp['title'] = $row['jr_title'];
+            $tmp['district'] = $row['jr_district'];
+            preg_match('/<img.+src=[\'"](?P<src>.+?)[\'"].*>/i', $row['introtext'], $image);
+            if ($image == false) {
+                $tmp['img'] = '/miniapp/default.gif';
+            } else {
+                $tmp['img'] = $image['src'];
+            }
+            $dest = explode('.', $tmp['img']);
+            $dest[count($dest) - 2] = $dest[count($dest) - 2] . '_50_50';
+            $dest = implode('.', $dest);
+            image_resize($tmp['img'], $dest, 50, 50, 1);
+            $tmp['img'] = image_resize($tmp['img'], $dest, 50, 50, 1);
+            $ret[] = $tmp;
+        }
+            echo json_encode(array('success' => true, 'obj' => $ret), JSON_UNESCAPED_UNICODE);
+        break;
+    case 'personale':
+        if (!isset($_GET['page'])) {
+            $_GET['page'] = 0;
+        }
+        $page = $_GET['page'] * 20;
+        $sql = "SELECT * FROM bak_jreviews_content WHERE jr_typeclas LIKE '*friendship-language-sports-partner*' 
+        ORDER BY `contentid` DESC
+        LIMIT " . $page . ", 20";
+
+        $ret = array();
+        $result = $conn->query($sql);
+        // output data of each row
+        while ($row = $result->fetch_assoc()) {
+            $tmp = array();
+            $tmp['id'] = $row['contentid'];
+            $tmp['title'] = $row['jr_title'];
+            $tmp['district'] = $row['jr_district'];
+            preg_match('/<img.+src=[\'"](?P<src>.+?)[\'"].*>/i', $row['introtext'], $image);
+            if ($image == false) {
+                $tmp['img'] = '/miniapp/default.gif';
+            } else {
+                $tmp['img'] = $image['src'];
+            }
+            $dest = explode('.', $tmp['img']);
+            $dest[count($dest) - 2] = $dest[count($dest) - 2] . '_50_50';
+            $dest = implode('.', $dest);
+            image_resize($tmp['img'], $dest, 50, 50, 1);
+            $tmp['img'] = image_resize($tmp['img'], $dest, 50, 50, 1);
+            $ret[] = $tmp;
+        }
+            echo json_encode(array('success' => true, 'obj' => $ret), JSON_UNESCAPED_UNICODE);
+        break;
+    case 'roomate':
+        if (!isset($_GET['page'])) {
+            $_GET['page'] = 0;
+        }
+        $page = $_GET['page'] * 20;
+        $sql = "SELECT * FROM bak_jreviews_content WHERE jr_typeclas LIKE '*roomate*' 
+        ORDER BY `contentid` DESC
+        LIMIT " . $page . ", 20";
+
+        $ret = array();
+        $result = $conn->query($sql);
+        // output data of each row
+        while ($row = $result->fetch_assoc()) {
+            $tmp = array();
+            $tmp['id'] = $row['contentid'];
+            $tmp['title'] = $row['jr_title'];
+            $tmp['district'] = $row['jr_district'];
+            preg_match('/<img.+src=[\'"](?P<src>.+?)[\'"].*>/i', $row['introtext'], $image);
+            if ($image == false) {
+                $tmp['img'] = '/miniapp/default.gif';
+            } else {
+                $tmp['img'] = $image['src'];
+            }
+            $dest = explode('.', $tmp['img']);
+            $dest[count($dest) - 2] = $dest[count($dest) - 2] . '_50_50';
+            $dest = implode('.', $dest);
+            image_resize($tmp['img'], $dest, 50, 50, 1);
+            $tmp['img'] = image_resize($tmp['img'], $dest, 50, 50, 1);
+            $ret[] = $tmp;
+        }
+            echo json_encode(array('success' => true, 'obj' => $ret), JSON_UNESCAPED_UNICODE);
+        break;
+    case 'ebay':
+        if (!isset($_GET['page'])) {
+            $_GET['page'] = 0;
+        }
+        $page = $_GET['page'] * 20;
+        $sql = "SELECT * FROM bak_jreviews_content WHERE jr_typeclas LIKE '*second-hand-sales*' 
+        ORDER BY `contentid` DESC
+        LIMIT " . $page . ", 20";
+
+        $ret = array();
+        $result = $conn->query($sql);
+        // output data of each row
+        while ($row = $result->fetch_assoc()) {
+            $tmp = array();
+            $tmp['id'] = $row['contentid'];
+            $tmp['title'] = $row['jr_title'];
+            $tmp['district'] = $row['jr_district'];
+            preg_match('/<img.+src=[\'"](?P<src>.+?)[\'"].*>/i', $row['introtext'], $image);
+            if ($image == false) {
+                $tmp['img'] = '/miniapp/default.gif';
+            } else {
+                $tmp['img'] = $image['src'];
+            }
+            $dest = explode('.', $tmp['img']);
+            $dest[count($dest) - 2] = $dest[count($dest) - 2] . '_50_50';
+            $dest = implode('.', $dest);
+            image_resize($tmp['img'], $dest, 50, 50, 1);
+            $tmp['img'] = image_resize($tmp['img'], $dest, 50, 50, 1);
+            $ret[] = $tmp;
+        }
+            echo json_encode(array('success' => true, 'obj' => $ret), JSON_UNESCAPED_UNICODE);
+        break;
     default:
         # code...
         echo json_encode(array('success' => false, 'message' => 'no action'));
@@ -894,3 +1022,4 @@ switch ($action) {
 }
 
 $conn->close();
+

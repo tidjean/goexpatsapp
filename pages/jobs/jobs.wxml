@@ -1,2 +1,46 @@
 <!--pages/jobs/jobs.wxml-->
-<text>Comming soon...</text>
+<view class="container_index">
+  <view id="menu">
+    <view bindtap="goPlaces" class="menu-item">
+      <image src="../../pictures/places.png"></image>
+      <text class="text_link">Places</text>
+    </view>
+    <view bindtap="goEvents" class="menu-item">
+      <image src="../../pictures/events.png"></image>
+      <text class="text_link">Events</text>
+    </view>
+    <view bindtap="goReviews" class="menu-item">
+      <image src="../../pictures/reviews.png"></image>
+      <text class="text_link">Reviews</text>
+    </view>
+    <view bindtap="goTickets" class="menu-item">
+      <image src="../../pictures/tickets.png"></image>
+      <text class="text_link">Tickets</text>
+    </view>
+    <view bindtap="goShares" class="menu-item">
+      <image src="../../pictures/share.png"></image>
+      <text class="text_link">Share</text>
+    </view>
+    <view class="art-list">
+      <view wx:for="{{job}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.id}}" data-type="{{art.catid}}" bindtap="goTo">
+        <view>
+          <image class="img-color-feed first" src="../../pictures/feeds/jaune.png"></image>
+        </view>
+        <view class="art-img flex-item">
+          <image src="http://www.tianjinexpats.com/{{art.img}}"></image>
+        </view>
+        <view>
+          <image class="img-color-feed" src="../../pictures/feeds/jaune.png"></image>
+        </view>
+        <view class="art-text flex-item">
+          <view>
+            {{art.title}}
+          </view>
+        </view>
+        <view>
+          <image class="img-feed" src="../../pictures/feeds/{{art.type}}.png"></image>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
