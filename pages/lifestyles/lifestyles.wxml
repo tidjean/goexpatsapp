@@ -22,9 +22,17 @@
       <text class="text_link">Share</text>
     </view>
   </view>
+  <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
+    <view class="ad-title">
+      <text>{{gal.title}}</text>
+    </view>
+    <view class="ad-image">
+      <image src="https://www.tianjinexpats.com/{{gal.img}}"></image>
+    </view>
+  </view>
   <text>Lifestyle</text>
   <view class="art-list">
-    <view wx:for="{{lifestyle}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.id}}" data-type="{{art.catid}}" bindtap="goTo">
+    <view wx:for="{{lifestyle}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.id}}" data-type="{{art.catid}}" bindtap="goToLifestyle">
       <view>
         <image class="img-color-feed first" src="../../pictures/feeds/jaune.png"></image>
       </view>

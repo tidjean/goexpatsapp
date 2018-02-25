@@ -39,10 +39,15 @@
         url: '../tickets/tikets'
       })
     },
-    goTo: function (event) {
+    goToLifestyle: function (event) {
       wx.navigateTo({
         url: '../page/description?id=' + event.currentTarget.dataset.id
       });
+    },
+    goTo: function (event) {
+      wx.navigateTo({
+        url: '../' + event.currentTarget.dataset.url
+      })
     },
     GotoAddress: function (event) {
       var where = event.currentTarget.dataset.where;
