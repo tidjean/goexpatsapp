@@ -1,4 +1,4 @@
-/* pages/roomates/roomates.wxss */
+/* pages/jobs/jobs.wxss */
 .container_index {
   height: 100%;
   display: flex; 

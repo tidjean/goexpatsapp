@@ -1,17 +1,15 @@
-// pages/jobs/jobs.js
+// pages/classifieds/classified.js
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
-    page: 1,
-    job: []
+    classified: {}
   },
-
   goGroup: function () {
     wx.redirectTo({
-      url: '../page/page?id=3156'
+      url: '../page/artipagecle?id=3156'
     })
   },
   goShares: function () {
@@ -39,16 +37,28 @@ Page({
       url: '../tickets/tikets'
     })
   },
-  goTo: function (event) {
-    wx.navigateTo({
-      url: '../' + event.currentTarget.dataset.url
-    })
+  copyMail: function () {
+    wx.setClipboardData({
+      data: this.data.classified.email,
+    });
+    wx.showToast({ title: 'Copy email into clipboard.', icon: 'success', duration: 2000 })
   },
-  goToJobs: function (event) { // Article's details
-    console.log(event.currentTarget.dataset.id);
-    wx.navigateTo({
-      url: '../page/description?id=' + event.currentTarget.dataset.id
-    })
+  copyWechat: function () {
+    wx.setClipboardData({
+      data: this.data.classified.wechat,
+    });
+    wx.showToast({ title: 'Copy wechat into clipboard.', icon: 'success', duration: 2000 })
+  },
+  openUrl: function () {
+    wx.setClipboardData({
+      data: this.data.classified.web,
+    });
+    wx.showToast({ title: 'Copy URL into clipboard.', icon: 'success', duration: 2000 })
+  },
+  makecall: function () {
+    wx.makePhoneCall({
+      phoneNumber: this.data.classified.tel
+    });
   },
   /**
    * 生命周期函数--监听页面加载
@@ -57,10 +67,10 @@ Page({
     var that = this;
     wx.showLoading({ title: 'Loading ....', });
     wx.request({
-      url: 'https://www.tianjinexpats.com/api.php?action=job&page=0',
+      url: 'https://www.tianjinexpats.com/api.php?action=classified&id=' + options.id,
       success: function (res) {
         that.setData({
-          job: res.data.obj,
+          classified: res.data.obj,
         });
         wx.hideLoading();
       }
@@ -72,35 +82,35 @@ Page({
           gal: res.data.obj
         });
       }
-    })
+    });
   },
 
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
   onReady: function () {
-  
+
   },
 
   /**
    * 生命周期函数--监听页面显示
    */
   onShow: function () {
-  
+
   },
 
   /**
    * 生命周期函数--监听页面隐藏
    */
   onHide: function () {
-  
+
   },
 
   /**
    * 生命周期函数--监听页面卸载
    */
   onUnload: function () {
-  
+
   },
 
   /**
@@ -111,36 +121,16 @@ Page({
   },
 
   /**
-   * Pagination
+   * 页面上拉触底事件的处理函数
    */
-  onReachBottom: function () { 
-    var that = this;
-    wx.showLoading({ title: 'Loading ....', });
-    wx.request({
-      url: 'https://www.tianjinexpats.com/api.php?action=job&page=' +
-      that.data.page,
-      success: function (res) {
-        that.setData({
-          page: that.data.page + 1,
-        });
-        if (typeof res.data.obj != null && res.data.obj != null) {
-          that.setData({
-            job: that.data.job.concat(res.data.obj),
-          });
-        }
-        wx.hideLoading();
-      }
-    });
+  onReachBottom: function () {
+
   },
 
   /**
    * 用户点击右上角分享
    */
   onShareAppMessage: function () {
-    return {
-      title: 'Tianjin expats - Jobs',
-      success: function (res) { },
-      fail: function (res) { }
-    }
+
   }
 })
