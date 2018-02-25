@@ -43,10 +43,15 @@ Page({
     wx.navigateTo({
       url: '../places/place?id=' + event.currentTarget.dataset.id
     })
-  }, // Header
-  goTo: function (event) { // Article's details
+  },
+  goToPerso: function (event) { // Article's details
     wx.navigateTo({
       url: '../page/description?id=' + event.currentTarget.dataset.id
+    })
+  },
+  goTo: function (event) {
+    wx.navigateTo({
+      url: '../' + event.currentTarget.dataset.url
     })
   },
   /**
@@ -136,6 +141,10 @@ Page({
    * 用户点击右上角分享
    */
   onShareAppMessage: function () {
-
+    return {
+      title: 'Tianjin expats - Personales',
+      success: function (res) { },
+      fail: function (res) { }
+    }
   }
 })

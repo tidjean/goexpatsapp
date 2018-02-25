@@ -39,14 +39,14 @@ Page({
       url: '../tickets/tikets'
     })
   },
-  goto: function (event) {
-    wx.navigateTo({
-      url: '../places/place?id=' + event.currentTarget.dataset.id
-    })
-  }, // Header
-  goTo: function (event) { // Article's details
+  goToEbay: function (event) { // Article's details
     wx.navigateTo({
       url: '../page/description?id=' + event.currentTarget.dataset.id
+    })
+  },
+  goTo: function (event) {
+    wx.navigateTo({
+      url: '../' + event.currentTarget.dataset.url
     })
   },
   /**

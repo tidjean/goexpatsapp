@@ -39,12 +39,13 @@ Page({
       url: '../tickets/tikets'
     })
   },
-  goto: function (event) {
+  goTo: function (event) {
     wx.navigateTo({
-      url: '../places/place?id=' + event.currentTarget.dataset.id
+      url: '../' + event.currentTarget.dataset.url
     })
-  }, // Header
-  goTo: function (event) { // Article's details
+  },
+  goToJobs: function (event) { // Article's details
+    console.log(event.currentTarget.dataset.id);
     wx.navigateTo({
       url: '../page/description?id=' + event.currentTarget.dataset.id
     })
@@ -136,6 +137,10 @@ Page({
    * 用户点击右上角分享
    */
   onShareAppMessage: function () {
-  
+    return {
+      title: 'Tianjin expats - Jobs',
+      success: function (res) { },
+      fail: function (res) { }
+    }
   }
 })

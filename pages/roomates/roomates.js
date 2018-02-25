@@ -39,12 +39,12 @@ Page({
       url: '../tickets/tikets'
     })
   },
-  goto: function (event) {
+  goTo: function (event) {
     wx.navigateTo({
-      url: '../places/place?id=' + event.currentTarget.dataset.id
+      url: '../' + event.currentTarget.dataset.url
     })
-  }, // Header
-  goTo: function (event) { // Article's details
+  },
+  goToRoomates: function (event) { // Article's details
     wx.navigateTo({
       url: '../page/description?id=' + event.currentTarget.dataset.id
     })
@@ -136,6 +136,10 @@ Page({
    * 用户点击右上角分享
    */
   onShareAppMessage: function () {
-
+    return {
+      title: 'Tianjin expats - Roomates',
+      success: function (res) { },
+      fail: function (res) { }
+    }
   }
 })
