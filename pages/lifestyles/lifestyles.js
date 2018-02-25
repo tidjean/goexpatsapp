@@ -146,6 +146,10 @@
    * 用户点击右上角分享
    */
   onShareAppMessage: function () {
-  
+    return {
+      title: 'Tianjin expats - Lifestyles', path: '/pages/lifestyles/lifestyles',
+      success: function (res) { },
+      fail: function (res) { }
+    }
   }
 })
