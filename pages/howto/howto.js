@@ -1,16 +1,12 @@
 // pages/howto/howto.js
 Page({
-
   /**
    * 页面的初始数据
    */
   data: {
     page: 1,
-    
+
   },
-
-
-
   goGroup: function () {
     wx.navigateTo({
       url: '../page/artipagecle?id=3156'
@@ -66,12 +62,14 @@ Page({
       url: '../lifestyles/lifestyles'
     });
   },
-
-
-
   goTo: function (event) {
     wx.navigateTo({
-      url: '../page/description?id=' + event.currentTarget.dataset.id 
+      url: '../' + event.currentTarget.dataset.url
+    })
+  },
+  goToHowto: function (event) {
+    wx.navigateTo({
+      url: '../page/description?id=' + event.currentTarget.dataset.id
     })
   },
   /**
@@ -103,35 +101,35 @@ Page({
    * 生命周期函数--监听页面初次渲染完成
    */
   onReady: function () {
-  
+
   },
 
   /**
    * 生命周期函数--监听页面显示
    */
   onShow: function () {
-  
+
   },
 
   /**
    * 生命周期函数--监听页面隐藏
    */
   onHide: function () {
-  
+
   },
 
   /**
    * 生命周期函数--监听页面卸载
    */
   onUnload: function () {
-  
+
   },
 
   /**
    * 页面相关事件处理函数--监听用户下拉动作
    */
   onPullDownRefresh: function () {
-  
+
   },
 
   /**
@@ -155,15 +153,15 @@ Page({
         wx.hideLoading();
       }
     });
-
-   
-  
   },
-
   /**
    * 用户点击右上角分享
    */
   onShareAppMessage: function () {
-  
+    return {
+      title: 'Tianjin expats - Howto', path: '/pages/howto/howto',
+      success: function (res) { },
+      fail: function (res) { }
+    }
   }
 })
