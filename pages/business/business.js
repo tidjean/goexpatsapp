@@ -144,6 +144,10 @@ Page({
    * 用户点击右上角分享
    */
   onShareAppMessage: function () {
-
+    return {
+      title: 'Tianjin expats - Business', path: '/pages/business/business',
+      success: function (res) { },
+      fail: function (res) { }
+    }
   }
 })
