@@ -3,15 +3,15 @@ Page({
   data: {
     places: [],
     place: '',
-    page : 1,
+    page: 1,
     tags: [{ id: 49, text: 'All' }],
     tag: 0,
-    district:0,
-    lastTag:"restaurant",
+    district: 0,
+    lastTag: "restaurant",
     name: '',
     districts: ['districts'],
     gal: {},
-    mainTags : [
+    mainTags: [
       {
         id: "restaurant",
         name: "Restaurants Dining",
@@ -117,14 +117,13 @@ Page({
       success: function (res) {
         that.setData({
           places: res.data.obj,
-          place : event.detail.value
+          place: event.detail.value
         });
         wx.hideLoading();
       }
     });
   },
   selectTag: function (event) {
-    console.log(event.detail.value)
     var that = this;
     this.setData({
       tag: event.detail.value,
@@ -134,7 +133,7 @@ Page({
     });
     var that = this;
     wx.showLoading({ title: 'Loading ....', });
-    
+
     if (that.data.lastTag == 0) {
       this.setData({
         lastTag: 49
@@ -144,20 +143,20 @@ Page({
       url: 'https://www.tianjinexpats.com/api.php?action=places&tag=' + that.data.lastTag,
       success: function (res) {
         var cats = [];
-        if (that.data.lastTag==49) {
+        if (that.data.lastTag == 49) {
           cats.push({ value: 49, text: 'Select tag' });
         }
         else {
           cats.push({ value: 0, text: 'Select sub-tag' });
           cats.push({ value: 49, text: 'All' });
         }
-        
+
         cats = cats.concat(res.data.options.tags);
         that.setData({
           places: res.data.obj,
-          tags:cats,
-          tag:0,
-          name:''
+          tags: cats,
+          tag: 0,
+          name: ''
         });
         wx.hideLoading();
       }
@@ -194,10 +193,10 @@ Page({
   },
   onReachBottom: function (event) {
     var that = this;
-    wx.showLoading({ title: 'Loading ....', });    
+    wx.showLoading({ title: 'Loading ....', });
     wx.request({
-      url: 'https://www.tianjinexpats.com/api.php?action=places&page='+ 
-      that.data.page + 
+      url: 'https://www.tianjinexpats.com/api.php?action=places&page=' +
+      that.data.page +
       '&tag=' + that.data.lastTag +
       '&page=' + that.data.page +
       '&name=' + that.data.place,
@@ -205,7 +204,7 @@ Page({
         that.setData({
           page: that.data.page + 1,
         });
-        if (typeof res.data.obj != null && res.data.obj != null){
+        if (typeof res.data.obj != null && res.data.obj != null) {
           that.setData({
             places: that.data.places.concat(res.data.obj),
           });
@@ -219,7 +218,7 @@ Page({
     wx.showLoading({ title: 'Loading ....', });
     if (typeof options.tag != 'undefined' && options.tag != '') {
       that.setData({
-        lastTag:options.tag
+        lastTag: options.tag
       });
     }
     wx.request({
@@ -232,7 +231,7 @@ Page({
         that.setData({
           places: res.data.obj,
           tags: cats,
-          tag: 0,          
+          tag: 0,
         });
         wx.hideLoading();
       }
@@ -260,13 +259,13 @@ Page({
     var c = this.data.lastTag;
     if (this.data.lastTag > 0) {
       this.data.mainTags.forEach(function (e) {
-        if (e.id == c){
+        if (e.id == c) {
           name = e.name;
         }
       });
     }
     return {
-      title: 'Tianjin expats - ' + name, path: '/pages/places/places?id=' + this.data.lastTag,
+      title: 'Tianjin expats - Places (' + this.data.lastTag + ')', path: '/pages/places/places?tag=' + this.data.lastTag,
       success: function (res) { },
       fail: function (res) { }
     }
