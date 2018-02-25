@@ -15,11 +15,9 @@
     "pages/howto/howto",
     "pages/lifestyles/lifestyles",
     "pages/inquiries/inquiries",
-    "pages/jobs/jobs",
-    "pages/personales/personales",
-    "pages/ebay/ebay",
-    "pages/roomates/roomates",
-    "pages/post/post"
+    "pages/post/post",
+    "pages/classifieds/classifieds",
+    "pages/classifieds/classified"
   ],
   "window": {
     "backgroundTextStyle": "light",

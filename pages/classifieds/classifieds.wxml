@@ -1,4 +1,3 @@
-<!--pages/ebay/ebay.wxml-->
 <view class="container_index">
   <view id="menu">
     <view bindtap="goPlaces" class="menu-item">
@@ -30,9 +29,9 @@
       <image src="https://www.tianjinexpats.com/{{gal.img}}"></image>
     </view>
   </view>
-  <view>Ebay</view>
+  <view>{{title}}</view>
   <view class="art-list">
-    <view wx:for="{{ebay}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.id}}" data-type="{{art.catid}}" bindtap="goToEbay">
+    <view wx:for="{{classifieds}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.id}}" data-type="{{art.catid}}" bindtap="goToClassified">
       <view>
         <image class="img-color-feed first" src="../../pictures/feeds/jaune.png"></image>
       </view>
@@ -45,7 +44,6 @@
       <view class="art-text flex-item">
         <view>
           {{art.title}}
-          <image class="image_rating" src="../../pictures/stars/{{art.img}}.png"></image>
         </view>
       </view>
       <view>

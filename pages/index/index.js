@@ -39,22 +39,22 @@ Page({
   },
   goJobs: function (event) {
     wx.navigateTo({
-      url: '../jobs/jobs'
+      url: '../classifieds/classifieds?type=job-offer'
     })
   },
   goPersonales: function (event) {
     wx.navigateTo({
-      url: '../personales/personales'
+      url: '../classifieds/classifieds?type=friendship-language-sports-partner'
     })
   },
   goEbay: function (event) {
     wx.navigateTo({
-      url: '../ebay/ebay'
+      url: '../classifieds/classifieds?type=second-hand-sales'
     })
   },
   goRoomate: function (event) {
     wx.navigateTo({
-      url: '../roomates/roomates'
+      url: '../classifieds/classifieds?type=roomate'
     })
   },
   goTickets: function (event) {

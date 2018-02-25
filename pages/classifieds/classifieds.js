@@ -1,4 +1,4 @@
-// pages/ebay/ebay.js
+// pages/classifieds/classifieds.js
 Page({
 
   /**
@@ -6,7 +6,9 @@ Page({
    */
   data: {
     page: 1,
-    ebay: []
+    classifieds: [],
+    typeC: '',
+    title: '',
   },
 
   goGroup: function () {
@@ -39,14 +41,14 @@ Page({
       url: '../tickets/tikets'
     })
   },
-  goToEbay: function (event) { // Article's details
-    wx.navigateTo({
-      url: '../page/description?id=' + event.currentTarget.dataset.id
-    })
-  },
   goTo: function (event) {
     wx.navigateTo({
       url: '../' + event.currentTarget.dataset.url
+    })
+  },
+  goToClassified: function (event) { // Article's details
+    wx.navigateTo({
+      url: '../classifieds/classified?id=' + event.currentTarget.dataset.id
     })
   },
   /**
@@ -55,11 +57,30 @@ Page({
   onLoad: function (options) {
     var that = this;
     wx.showLoading({ title: 'Loading ....', });
+    var title = "";
+    switch (options.type) {
+      case 'job-offer':
+        title = "Jobs";
+        break;
+      case 'roomate':
+        title = "Roomates";
+        break;
+      case 'second-hand-sales':
+        title = "Ebay";
+        break;
+      case 'friendship-language-sports-partner':
+        title = "Personales";
+        break;
+    }
+    that.setData({
+      typeC: options.type,
+      title: title
+    });
     wx.request({
-      url: 'https://www.tianjinexpats.com/api.php?action=ebay&page=0',
+      url: 'https://www.tianjinexpats.com/api.php?action=classifieds&page=0&type=' + that.data.typeC,
       success: function (res) {
         that.setData({
-          ebay: res.data.obj,
+          classifieds: res.data.obj,
         });
         wx.hideLoading();
       }
@@ -71,7 +92,7 @@ Page({
           gal: res.data.obj
         });
       }
-    })
+    });
   },
 
   /**
@@ -116,15 +137,15 @@ Page({
     var that = this;
     wx.showLoading({ title: 'Loading ....', });
     wx.request({
-      url: 'https://www.tianjinexpats.com/api.php?action=ebay&page=' +
-      that.data.page,
+      url: 'https://www.tianjinexpats.com/api.php?action=classifieds&page=' +
+      that.data.page + '&type=' + that.data.typeC,
       success: function (res) {
         that.setData({
           page: that.data.page + 1,
         });
         if (typeof res.data.obj != null && res.data.obj != null) {
           that.setData({
-            ebay: that.data.ebay.concat(res.data.obj),
+            classifieds: that.data.classifieds.concat(res.data.obj),
           });
         }
         wx.hideLoading();
@@ -136,6 +157,10 @@ Page({
    * 用户点击右上角分享
    */
   onShareAppMessage: function () {
-
+    return {
+      title: 'Tianjin expats - classifieds -' + this.data.title,
+      success: function (res) { },
+      fail: function (res) { }
+    }
   }
 })
