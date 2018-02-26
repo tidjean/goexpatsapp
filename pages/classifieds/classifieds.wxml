@@ -45,6 +45,9 @@
         <view>
           {{art.title}}
         </view>
+        <view>
+          <text>{{art.date}}</text>
+        </view>
       </view>
       <view>
         <image class="img-feed" src="../../pictures/feeds/{{art.type}}.png"></image>

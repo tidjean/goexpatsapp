@@ -69,7 +69,7 @@ Page({
         title = "Ebay";
         break;
       case 'friendship-language-sports-partner':
-        title = "Personales";
+        title = "Personals";
         break;
     }
     that.setData({
