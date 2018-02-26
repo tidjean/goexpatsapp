@@ -571,12 +571,16 @@ switch ($action) {
                 $reviewed = true;
             }
         }
-
         $ret['reviewed'] = $reviewed;
-        $ret['events'] = array();
-        $sql = 'SELECT * FROM bak_jreviews_content as jc LEFT JOIN bak_content as c ON jc.contentid = c.id LEFT JOIN bak_jreviews_listing_totals as r ON r.listing_id = c.id  WHERE c.catid = 228 AND state = 1 AND ( jr_eventday >= (NOW()- INTERVAL 1 DAY) OR jr_endday >= NOW())  AND jr_eventlocation LIKE "*' . $_GET['id'] . '*"';
-        $sql .= ' ORDER BY jc.jr_eventday ASC';
 
+        //get events
+        $ret['events'] = array();
+        $sql = 'SELECT * FROM bak_jreviews_content as jc LEFT JOIN bak_content as c ON jc.contentid = c.id
+         LEFT JOIN bak_jreviews_listing_totals as r ON r.listing_id = c.id  
+         WHERE c.catid = 228 AND state = 1
+          AND ( jr_eventday >= (NOW()- INTERVAL 1 DAY) OR jr_endday >= NOW())  
+          AND jr_eventlocation LIKE "*' . $_GET['id'] . '*"';
+        $sql .= ' ORDER BY jc.jr_eventday ASC';
         $result = $conn->query($sql);
         while ($row = $result->fetch_assoc()) {
             $tmp = array();
@@ -606,6 +610,46 @@ switch ($action) {
             $dest = implode('.', $dest);
             $tmp['img'] = image_resize($image, $dest, 50, 50, 1);
             $ret['events'][] = $tmp;
+        }
+
+        //get old events
+        $ret['old_events'] = array();
+        $sql = 'SELECT * FROM bak_jreviews_content as jc LEFT JOIN bak_content as c ON jc.contentid = c.id
+         LEFT JOIN bak_jreviews_listing_totals as r ON r.listing_id = c.id  
+         WHERE c.catid = 228 AND state = 1
+          AND jr_eventday < (NOW()- INTERVAL 1 DAY)
+          AND jr_eventlocation LIKE "*' . $_GET['id'] . '*"';
+        $sql .= ' ORDER BY jc.jr_eventday DESC LIMIT 0, 10';
+
+        $result = $conn->query($sql);
+        while ($row = $result->fetch_assoc()) {
+            $tmp = array();
+            $tmp['title'] = $row['title'];
+            $tmp['id'] = $row['id'];
+            $tmp['date'] = date('D, d M Y', strtotime($row['jr_eventday']));
+            if ($row['jr_timestart'] != '') {
+                $tmp['date'] .= ' at ' . $row['jr_timestart'];
+            }
+            if ($row['jr_endday'] != '0000-00-00 00:00:00') {
+                $tmp['end'] = date('D, d M Y', strtotime($row['jr_endday']));
+                if ($row['jr_timeend'] != '') {
+                    $tmp['end'] .= ' at ' . $row['jr_timeend'];
+                }
+            } else {
+                $tmp['end'] = '';
+            }
+            $image = json_decode($row['images'])->image_fulltext;
+
+            if ($image == false) {
+                $image = '/miniapp/default.gif';
+            } else {
+                $image = $image;
+            }
+            $dest = explode('.', $image);
+            $dest[count($dest) - 2] = $dest[count($dest) - 2] . '_50_50';
+            $dest = implode('.', $dest);
+            $tmp['img'] = image_resize($image, $dest, 50, 50, 1);
+            $ret['old_events'][] = $tmp;
         }
 
         echo json_encode(array('success' => true, 'obj' => utf8ize($ret)), JSON_UNESCAPED_UNICODE);
@@ -683,7 +727,6 @@ switch ($action) {
             $ret['title'] = $row['title'];
             $ret['id'] = $row['id'];
             // $ret['time'] = $row['jr_timestart'];
-            // $ret['introtext'] = str_replace('http://jambon.com/', '', $row['introtext']);
             $ret['introtext'] =  strip_tags($row['introtext']);
             $ret['introtext'] = mb_substr($ret['introtext'],0,100). " ...";
             $ret['location']['id'] = str_replace('*', '', $row['jr_eventlocation']);
