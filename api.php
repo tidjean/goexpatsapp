@@ -619,7 +619,7 @@ switch ($action) {
          WHERE c.catid = 228 AND state = 1
           AND jr_eventday < (NOW()- INTERVAL 1 DAY)
           AND jr_eventlocation LIKE "*' . $_GET['id'] . '*"';
-        $sql .= ' ORDER BY jc.jr_eventday DESC';
+        $sql .= ' ORDER BY jc.jr_eventday DESC LIMIT 0, 10';
 
         $result = $conn->query($sql);
         while ($row = $result->fetch_assoc()) {
