@@ -188,55 +188,6 @@ function getTagsColumns($conn)
     return $tagsColumns;
 }
 
-function filterTags($conn)
-{
-
-    $sql = "SELECT *
-	FROM `bak_jreviews_content` as jc
-	LEFT JOIN `bak_content` as c ON jc.contentid = c.id
-	LEFT JOIN `bak_jreviews_listing_totals` as r ON r.listing_id = c.id
-	WHERE state = 1";
-
-    if ($_GET["tag"] == 49 || !isset($_GET['tag'])) {
-        $tags = getMainTags($conn, 49);
-        $sql .= " AND (";
-        foreach ($tags as $k => $tag) {
-            if ($k == 0) {
-                $sql .= " jr_businesstype like '%" . $tag["value"] . "%'";
-            } else {
-                $sql .= " OR jr_businesstype like '%" . $tag["value"] . "%'";
-            }
-        }
-        $sql .= ")";
-
-        if (isset($_GET['name'])) {
-            $sql .= " AND c.title LIKE '%" . $_GET['name'] . "%'";
-        }
-    } else {
-        $sql .= " AND ( jr_businesstype like '*" . $_GET["tag"] . "*'";
-        $tagsColumns = getTagsColumns($conn);
-        foreach ($tagsColumns as $columns) {
-            $sql .= " OR " . $columns . " like '*" . $_GET["tag"] . "*'";
-        }
-        $sql .= ")";
-    }
-
-    if (!isset($_GET['page'])) {
-        $_GET['page'] = 0;
-    }
-    $page = $_GET['page'] * 20;
-    $sql .= " ORDER BY jc.featured DESC, r.user_rating DESC, r.user_rating_count DESC
-	LIMIT " . $page . ",20";
-
-    $result = $conn->query($sql);
-    $results = array();
-
-    while ($row = $result->fetch_assoc()) {
-        $results[] = $row;
-    }
-    return $results;
-}
-
 switch ($action) {
     case 'feed':
 
@@ -473,9 +424,47 @@ switch ($action) {
             $_GET['page'] = 0;
         }
 
-        $result = filterTags($conn);
+        $sql = "SELECT *
+	FROM `bak_jreviews_content` as jc
+	LEFT JOIN `bak_content` as c ON jc.contentid = c.id
+	LEFT JOIN `bak_jreviews_listing_totals` as r ON r.listing_id = c.id
+	WHERE state = 1";
 
-        foreach ($result as $row) {
+        if ($_GET["tag"] == 49 || !isset($_GET['tag'])) {
+            $tags = getMainTags($conn, 49);
+            $sql .= " AND (";
+            foreach ($tags as $k => $tag) {
+                if ($k == 0) {
+                    $sql .= " jr_businesstype like '%" . $tag["value"] . "%'";
+                } else {
+                    $sql .= " OR jr_businesstype like '%" . $tag["value"] . "%'";
+                }
+            }
+            $sql .= ")";
+
+            if (isset($_GET['name'])) {
+                $sql .= " AND c.title LIKE '%" . $_GET['name'] . "%'";
+            }
+        } else {
+            $sql .= " AND ( jr_businesstype like '%*" . $_GET["tag"] . "*%'";
+            $tagsColumns = getTagsColumns($conn);
+            foreach ($tagsColumns as $columns) {
+                $sql .= " OR " . $columns . " like '%*" . $_GET["tag"] . "*%'";
+            }
+            $sql .= ")";
+        }
+
+        if (!isset($_GET['page'])) {
+            $_GET['page'] = 0;
+        }
+        $page = $_GET['page'] * 20;
+        $sql .= " ORDER BY jc.featured DESC, r.user_rating DESC, r.user_rating_count DESC";
+        // LIMIT " . $page . ",20";
+
+        $result = $conn->query($sql);
+        $results = array();
+
+        while ($row = $result->fetch_assoc()) {            
             $tmp = array();
             $tmp['title'] = $row['title'];
             $tmp['id'] = $row['id'];
