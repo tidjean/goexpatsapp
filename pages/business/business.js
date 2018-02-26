@@ -40,14 +40,9 @@ Page({
       url: '../tickets/tikets'
     })
   },
-  goto: function (event) {
-    wx.navigateTo({
-      url: '../places/description?id=' + event.currentTarget.dataset.id
-    })
-  },
   goToBusiness: function (event) {
     wx.navigateTo({
-      url: '../page/page?id=' + event.currentTarget.dataset.id
+      url: '../page/description?id=' + event.currentTarget.dataset.id
     })
   },
   goTo: function (event) {
