@@ -119,9 +119,7 @@
     <map style="width:100%;" longitude="{{place.jr_longitude}}" latitude="{{place.jr_latitude}}" markers="{{markers}}">
     </map>
   </view>
-
   <view style="width:100%" wx:if="{{currentTab == 'events'}}">
-
     <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
       <view class="ad-title">
         <text>{{gal.title}}</text>
@@ -130,7 +128,7 @@
         <image src="https://www.tianjinexpats.com/{{gal.img}}"></image>
       </view>
     </view>
-
+    <view class="event_title" wx:if="{{place.events.length > 0}}">Incoming events</view>
     <view class="art-list">
       <view wx:for="{{place.events}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.id}}" bindtap="gotoEvent">
         <view class="art-img flex-item">
@@ -148,6 +146,23 @@
     </view>
     <view wx:if="{{place.events.length == 0}}">
       No incoming events
+    </view>
+    <view class="separator" wx:if="{{place.old_events.length > 0}}"></view>
+    <view class="event_title" wx:if="{{place.old_events.length > 0}}">Past events</view>
+    <view class="art-list" wx:if="{{place.old_events.length > 0}}">
+      <view wx:for="{{place.old_events}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.id}}" bindtap="gotoEvent">
+        <view class="art-img flex-item">
+          <image src="http://www.tianjinexpats.com/{{art.img}}"></image>
+        </view>
+        <view class="art-text flex-item">
+          <view>
+            <text class="">{{art.title}}</text>
+          </view>
+          <view>
+            <text>{{art.date}}</text>
+          </view>
+        </view>
+      </view>
     </view>
   </view>
 
