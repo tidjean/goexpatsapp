@@ -23,3 +23,7 @@
   padding-right: 10px;
   width: 95%;
 }
+
+.date {
+  font-size: 12px;
+}

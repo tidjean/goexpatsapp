@@ -893,8 +893,8 @@ switch ($action) {
         while ($row = $result->fetch_assoc()) {
             $tmp = array();
             $tmp['id'] = $row['contentid'];
-            $tmp['title'] = $row['jr_title'];
-            $tmp['district'] = $row['jr_district'];
+            $tmp['title'] = $row['title'];
+            $tmp['date'] = date('D, d M Y', strtotime($row['created']));
             preg_match('/<img.+src=[\'"](?P<src>.+?)[\'"].*>/i', $row['introtext'], $image);
             if ($image == false) {
                 $tmp['img'] = '/miniapp/default.gif';
@@ -918,7 +918,6 @@ switch ($action) {
         $result = $conn->query($sql);        
         $ret = [];
         while ($row = $result->fetch_assoc()) {
-            // print_r($row);die();
             $ret['wechat'] = $row['jr_wechatci'];
             $ret['email'] = $row['jr_emailci'];
             $ret['tel'] = $row['jr_telephoneinf'];
@@ -926,6 +925,7 @@ switch ($action) {
             $ret['web'] = $row['jr_web'];
             $ret['desc'] = $row['introtext'];
             $ret['title'] = $row['title'];
+            $ret['date'] = date('D, d M Y', strtotime($row['created']));            
         }
         echo json_encode(array('success' => true, 'obj' => $ret), JSON_UNESCAPED_UNICODE);
         break;

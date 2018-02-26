@@ -1,4 +1,4 @@
-<view class="container_index">
+<view class="container">
   <view id="menu">
     <view bindtap="goPlaces" class="menu-item">
       <image src="../../pictures/places.png"></image>
@@ -29,6 +29,8 @@
       <image src="https://www.tianjinexpats.com/{{gal.img}}"></image>
     </view>
   </view>
+  <view>{{classified.title}}</view>
+  <view class="date">{{classified.date}}</view>
   <view class="infos_cont">
     <view class="infos" wx:if="{{classified.name}}">
       <image class="icon" src="../../pictures/infos_icons/en.png"></image> {{classified.name}}
