@@ -12,13 +12,13 @@
       <image src="../../pictures/reviews.png"></image>
       <text class="text_link">Reviews</text>
     </view>
-    <view bindtap="goTickets" class="menu-item">
+    <!-- <view bindtap="goTickets" class="menu-item">
       <image src="../../pictures/tickets.png"></image>
       <text class="text_link">Tickets</text>
-    </view>
-    <view bindtap="goShares" class="menu-item">
+    </view> -->
+    <view bindtap="goConnects" class="menu-item">
       <image src="../../pictures/share.png"></image>
-      <text class="text_link">Share</text>
+      <text class="text_link">Connect</text>
     </view>
   </view>
   <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
@@ -29,16 +29,16 @@
       <image src="https://www.tianjinexpats.com/{{gal.img}}"></image>
     </view>
   </view>
-    
   <view>Reviews</view>
   <view class="art-list">
-    <view wx:for="{{reviews}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item"  data-id="{{art.idReview}}" bindtap="goto">
+    <view wx:for="{{reviews}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.idReview}}" bindtap="goto">
       <view class="art-img flex-item">
         <image src="http://www.tianjinexpats.com/{{art.imgReview}}"></image>
       </view>
       <view class="art-text flex-item">
         <view>
-          {{art.titleReview}} <image class="image_rating" src="../../pictures/stars/{{art.rating_png}}.png"></image> ({{art.rating}})
+          {{art.titleReview}}
+          <image class="image_rating" src="../../pictures/stars/{{art.rating_png}}.png"></image> ({{art.rating}})
         </view>
         <view>
           <text class="">{{art.title}}</text>

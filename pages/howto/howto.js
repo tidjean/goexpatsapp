@@ -16,7 +16,7 @@ Page({
       url: '../page/artipagecle?id=3156'
     })
   },
-  goShares: function () {
+  goConnects: function () {
     wx.navigateTo({
       url: '../page/page?id=3193'
     })
@@ -79,7 +79,7 @@ Page({
    */
   onLoad: function (options) {
     var that = this;
-    wx.showShareMenu({ withShareTicket: true });
+    wx.showConnectMenu({ withConnectTicket: true });
     wx.getUserInfo();
     wx.request({
       url: 'https://www.tianjinexpats.com/api.php?action=howto&page=0',

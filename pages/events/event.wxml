@@ -13,13 +13,13 @@
       <image src="../../pictures/reviews.png"></image>
       <text class="text_link">Reviews</text>
     </view>
-    <view bindtap="goTickets" class="menu-item">
+    <!-- <view bindtap="goTickets" class="menu-item">
       <image src="../../pictures/tickets.png"></image>
       <text class="text_link">Tickets</text>
-    </view>
-    <view bindtap="goShares" class="menu-item">
+    </view> -->
+    <view bindtap="goConnects" class="menu-item">
       <image src="../../pictures/share.png"></image>
-      <text class="text_link">Share</text>
+      <text class="text_link">Connect</text>
     </view>
   </view>
   <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
@@ -31,7 +31,7 @@
     </view>
   </view>
 
-  <view class="separator"></view>  
+  <view class="separator"></view>
   <view class="tabs">
     <view class="flex-item tab " data-tab="desc" bindtap="goDesc">
       <image src="../../pictures/menu_icon/desc.png"></image>

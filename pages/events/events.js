@@ -13,7 +13,7 @@ Page({
       url: '../page/artipagecle?id=3156'
     })
   },
-  goShares: function () {
+  goConnects: function () {
     wx.navigateTo({
       url: '../page/page?id=3193'
     })

@@ -13,7 +13,7 @@ Page({
       url: '../page/artipagecle?id=3156'
     })
   },
-  goShares: function () {
+  goConnects: function () {
     wx.redirectTo({
       url: '../page/page?id=3193'
     })
@@ -55,7 +55,7 @@ Page({
   showPicture: function () {
     var urls = [];
     this.data.event.pictures.forEach(function (e, i) {
-      urls.push("http://www.tianjinexpats.com/" + e.replace('_50_50', ''));
+      urls.push("http://www.tianjinexpats.com/media/reviews/photos/" + e);
     });
     wx.previewImage({
       current: '', // 当前显示图片的http链接

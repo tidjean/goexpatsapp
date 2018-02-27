@@ -17,9 +17,9 @@
       <image src="../../pictures/tickets.png"></image>
       <text class="text_link">Tickets</text>
     </view>
-    <view bindtap="goShares" class="menu-item">
+    <view bindtap="goConnects" class="menu-item">
       <image src="../../pictures/share.png"></image>
-      <text class="text_link">Share</text>
+      <text class="text_link">Connect</text>
     </view>
     <view class="art-list">
       <view wx:for="{{roomate}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.id}}" data-type="{{art.catid}}" bindtap="goTo">
