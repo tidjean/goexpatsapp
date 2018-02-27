@@ -13,23 +13,23 @@
       <image src="../../pictures/reviews.png"></image>
       <text class="text_link">Reviews</text>
     </view>
-    <view bindtap="goTickets" class="menu-item">
+    <!-- <view bindtap="goTickets" class="menu-item">
       <image src="../../pictures/tickets.png"></image>
       <text class="text_link">Tickets</text>
-    </view>
-    <view bindtap="goShares" class="menu-item">
+    </view> -->
+     <view bindtap="goConnects" class="menu-item">
       <image src="../../pictures/share.png"></image>
-      <text class="text_link">Share</text>
+      <text class="text_link">Connect</text>
+    </view> 
+  </view>
+  <view class="gal" data-url="{{gal.url}}" bindtap="goTo">
+    <view class="gal-title">
+      <text>{{gal.title}}</text>
+    </view>
+    <view class="gal-image">
+      <image src="https://www.tianjinexpats.com/{{gal.img}}"></image>
     </view>
   </view>
-    <view class="gal" data-url="{{gal.url}}" bindtap="goTo">
-      <view class="gal-title">
-        <text>{{gal.title}}</text>
-      </view>
-      <view class="gal-image">
-        <image src="https://www.tianjinexpats.com/{{gal.img}}"></image>
-      </view>
-    </view>
   <view>List Places</view>
   <view class="tags_cont">
     <view class="tag" wx:for="{{mainTags}}" wx:key="art.id" wx:for-item="art">
@@ -38,12 +38,14 @@
     </view>
   </view>
   <view style="width:100%">
-    <form bindsubmit = "formSubmit" bindreset = "formReset">
+    <form bindsubmit="formSubmit" bindreset="formReset">
       <picker value="{{tag}}" range="{{tags}}" range-key="text" class="placeholder" bindchange="selectTag">
-        <view class="btn research" >{{tags[tag].text}}</view>
+        <view class="btn research">{{tags[tag].text}}</view>
       </picker>
-      <picker value="{{distric}}" range="{{disctrics.name}}" bindchange="selectDistrict"><view>{{disctrics[disctric]}}</view></picker>
-      <input class="btn research" placeholder="Type here to find a place" confirm-type="search" bindconfirm="searchName" value="{{name}}"/>
+      <picker value="{{distric}}" range="{{disctrics.name}}" bindchange="selectDistrict">
+        <view>{{disctrics[disctric]}}</view>
+      </picker>
+      <input class="btn research" placeholder="Type here to find a place" confirm-type="search" bindconfirm="searchName" value="{{name}}" />
     </form>
   </view>
   <view class="art-list">
@@ -53,9 +55,9 @@
       </view>
       <view class="art-text flex-item">
         <text class="">{{art.title}}</text>
-          <view class="">
-            <image class="image_rating" src="../../pictures/stars/{{art.user_rating_png}}.png"></image> ({{art.user_rating}})
-         </view>
+        <view class="">
+          <image class="image_rating" src="../../pictures/stars/{{art.user_rating_png}}.png"></image> ({{art.user_rating}})
+        </view>
       </view>
     </view>
   </view>

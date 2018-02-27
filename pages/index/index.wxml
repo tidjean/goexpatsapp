@@ -13,13 +13,13 @@
       <image src="../../pictures/reviews.png"></image>
       <text class="text_link">Reviews</text>
     </view>
-    <view bindtap="goTickets" class="menu-item">
+    <!-- <view bindtap="goTickets" class="menu-item">
       <image src="../../pictures/tickets.png"></image>
       <text class="text_link">Tickets</text>
-    </view>
-    <view bindtap="goShares" class="menu-item">
+    </view> -->
+    <view bindtap="goConnects" class="menu-item">
       <image src="../../pictures/share.png"></image>
-      <text class="text_link">Share</text>
+      <text class="text_link">Connect</text>
     </view>
     <view bindtap="goBusiness" class="menu-item">
       <image src="../../pictures/business.png"></image>
@@ -33,10 +33,10 @@
       <image src="../../pictures/howto.png"></image>
       <text class="text_link">Howto</text>
     </view>
-    <view bindtap="goInquiries" class="menu-item">
+    <!-- <view bindtap="goInquiries" class="menu-item">
       <image src="../../pictures/inquiries.png"></image>
       <text class="text_link">Inquiries</text>
-    </view>
+    </view> -->
     <view bindtap="goLifestyles" class="menu-item">
       <image src="../../pictures/lifestyle.png"></image>
       <text class="text_link">Lifestyles</text>
@@ -57,10 +57,10 @@
       <image src="../../pictures/roomate.png"></image>
       <text class="text_link">Roomate</text>
     </view>
-    <view bindtap="goPost" class="menu-item">
+    <!-- <view bindtap="goPost" class="menu-item">
       <image src="../../pictures/post.png"></image>
       <text class="text_link">Post</text>
-    </view>
+    </view> -->
   </view>
   <view wx:if="{{feed.length > 0}}">
     <view class="block_list">

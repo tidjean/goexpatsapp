@@ -458,8 +458,8 @@ switch ($action) {
             $_GET['page'] = 0;
         }
         $page = $_GET['page'] * 20;
-        $sql .= " ORDER BY jc.featured DESC, r.user_rating DESC, r.user_rating_count DESC";
-        // LIMIT " . $page . ",20";
+        $sql .= " ORDER BY jc.featured DESC, r.user_rating DESC, r.user_rating_count DESC
+        LIMIT " . $page . ",20";
 
         $result = $conn->query($sql);
         $results = array();

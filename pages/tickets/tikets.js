@@ -12,7 +12,7 @@ Page({
       url: '../page/artipagecle?id=3156'
     })
   },
-  goShares: function () {
+  goConnects: function () {
     wx.redirectTo({
       url: '../page/page?id=3193'
     })
