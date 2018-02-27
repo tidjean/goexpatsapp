@@ -41,6 +41,14 @@
       <image src="../../pictures/menu_icon/info-on.png"></image>
       Infos
     </view>
+    <view class="flex-item tab" data-tab="venue" data-id="{{event.location.id}}" bindtap="gotoPlace">
+      <image src="../../pictures/menu_icon/venue_off.png"></image>
+      Venue
+    </view>
+    <!-- <view class="flex-item tab" data-tab="infos">
+      <image src="../../pictures/menu_icon/comment-on.png"></image>
+      Comments
+    </view> -->
   </view>
   <view class="separator"></view>
 
@@ -70,9 +78,6 @@
   </view>
   <view class="infos" wx:if="{{event.contact_web}}" bindtap="openUrl">
     <image class="icon" src="../../pictures/infos_icons/http.png"></image> {{event.contact_web}}
-  </view>
-  <view class="icon-map" data-id="{{event.location.id}}" bindtap="gotoPlace">
-    <image src="../../pictures/venueinfo.png"></image>
   </view>
   <view style="width:100%" wx:if="{{event.pictures.length}}" bindtap="showPicture">
     <swiper autoplay circular>
