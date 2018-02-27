@@ -61,7 +61,8 @@
   <view style="width:100%" wx:if="{{event.end}}">
     <text>End : {{event.end}}</text>
   </view>
-  <view style="width:100%;padding:10px 0px;">
+  <view class="infos">
+    <image class="icon" src="../../pictures/infos_icons/pin.png"></image>
     Venue : {{event.location.name}}
   </view>
   <view class="infos" wx:if="{{event.contact_name}}">

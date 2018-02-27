@@ -12,10 +12,10 @@
       <image src="../../pictures/reviews.png"></image>
       <text class="text_link">Reviews</text>
     </view>
-    <view bindtap="goTickets" class="menu-item">
+    <!-- <view bindtap="goTickets" class="menu-item">
       <image src="../../pictures/tickets.png"></image>
       <text class="text_link">Tickets</text>
-    </view>
+    </view> -->
     <view bindtap="goShares" class="menu-item">
       <image src="../../pictures/share.png"></image>
       <text class="text_link">Share</text>

@@ -77,7 +77,6 @@ Page({
    */
   onLoad: function (options) {
     var that = this;
-    wx.showConnectMenu({ withConnectTicket: true });
     wx.getUserInfo();
     wx.request({
       url: 'https://www.tianjinexpats.com/api.php?action=howto&page=0',
