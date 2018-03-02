@@ -79,31 +79,7 @@ Page({
       url: '../page/artipagecle?id=3156'
     })
   },
-  goConnects: function () {
-    wx.redirectTo({
-      url: '../page/page?id=3193'
-    })
-  },
-  goPlaces: function (event) {
-    wx.redirectTo({
-      url: '../places/places'
-    })
-  },
-  goEvents: function (event) {
-    wx.redirectTo({
-      url: '../events/events'
-    })
-  },
-  goReviews: function (event) {
-    wx.redirectTo({
-      url: '../reviews/reviews'
-    })
-  },
-  goTickets: function (event) {
-    wx.redirectTo({
-      url: '../tickets/tikets'
-    })
-  },
+
   goTo: function (event) {
     wx.navigateTo({
       url: '../' + event.currentTarget.dataset.url
@@ -265,7 +241,7 @@ Page({
       });
     }
     return {
-      title: 'Tianjin expats - Places (' + this.data.lastTag + ')', path: '/pages/places/places?tag=' + this.data.lastTag,
+      title: 'Places (' + this.data.lastTag + ')', path: '/pages/places/places?tag=' + this.data.lastTag,
       success: function (res) { },
       fail: function (res) { }
     }

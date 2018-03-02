@@ -32,41 +32,6 @@ Page({
       url: '../reviews/reviews'
     })
   },
-  goTickets: function (event) {
-    wx.navigateTo({
-      url: '../tickets/tikets'
-    })
-  },
-  goJobs: function (event) {
-    wx.navigateTo({
-      url: '../classifieds/classifieds?type=job-offer'
-    })
-  },
-  goPersonales: function (event) {
-    wx.navigateTo({
-      url: '../classifieds/classifieds?type=friendship-language-sports-partner'
-    })
-  },
-  goEbay: function (event) {
-    wx.navigateTo({
-      url: '../classifieds/classifieds?type=second-hand-sales'
-    })
-  },
-  goRoomate: function (event) {
-    wx.navigateTo({
-      url: '../classifieds/classifieds?type=roomate'
-    })
-  },
-  goTickets: function (event) {
-    wx.navigateTo({
-      url: '../tickets/tikets'
-    })
-  },
-  goTo: function (event) {
-    wx.navigateTo({
-      url: '../' + event.currentTarget.dataset.url
-    })
-  },
   goFeed: function (event) {
     switch (event.currentTarget.dataset.type) {
       case 'event':
@@ -80,36 +45,6 @@ Page({
         })
         break;
     }
-  },
-  goBusiness: function (event) {
-    wx.navigateTo({
-      url: '../business/business'
-    });
-  },
-  goCommunity: function (event) {
-    wx.navigateTo({
-      url: '../community/community'
-    });
-  },
-  goHowto: function (event) {
-    wx.navigateTo({
-      url: '../howto/howto'
-    });
-  },
-  goInquiries: function (event) {
-    wx.navigateTo({
-      url: '../inquiries/inquiries'
-    });
-  },
-  goLifestyles: function (event) {
-    wx.navigateTo({
-      url: '../lifestyles/lifestyles'
-    });
-  },
-  goPost: function (event) {
-    wx.navigateTo({
-      url: '../post/post'
-    });
   },
   onLoad: function () {
     var that = this;
@@ -137,7 +72,7 @@ Page({
  */
   onShareAppMessage: function () {
     return {
-      title: 'Tianjin expats', path: '/pages/index/index',
+      title: 'Home', path: '/pages/index/index',
       success: function (res) { },
       fail: function (res) { }
     }

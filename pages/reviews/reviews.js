@@ -8,37 +8,6 @@ Page({
     reviews: [],
     gal: {}
   },
-
-  goGroup: function () {
-    wx.redirectTo({
-      url: '../page/artipagecle?id=3156'
-    })
-  },
-  goConnects: function () {
-    wx.redirectTo({
-      url: '../page/page?id=3193'
-    })
-  },
-  goPlaces: function (event) {
-    wx.redirectTo({
-      url: '../places/places'
-    })
-  },
-  goEvents: function (event) {
-    wx.redirectTo({
-      url: '../events/events'
-    })
-  },
-  goReviews: function (event) {
-    wx.redirectTo({
-      url: '../reviews/reviews'
-    })
-  },
-  goTickets: function (event) {
-    wx.redirectTo({
-      url: '../tickets/tikets'
-    })
-  },
   goto: function (event) {
     wx.navigateTo({
       url: '../places/place?id=' + event.currentTarget.dataset.id
@@ -48,16 +17,6 @@ Page({
     wx.navigateTo({
       url: '../' + event.currentTarget.dataset.url
     })
-  },
-
-  GotoAddress: function (event) {
-    var where = event.currentTarget.dataset.where;
-    if (where == 'home') {
-      where = 'index';
-    }
-    wx.redirectTo({
-      url: '../' + where + '/' + where
-    });
   },
   /**
    * 生命周期函数--监听页面加载
@@ -131,7 +90,7 @@ Page({
    */
   onShareAppMessage: function () {
     return {
-      title: 'Tianjin expats - reviews', path: '/pages/reviews/reviews',
+      title: 'Reviews', path: '/pages/reviews/reviews',
       success: function (res) { },
       fail: function (res) { }
     }

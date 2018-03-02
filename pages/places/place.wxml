@@ -1,27 +1,7 @@
 <!--place.wxml-->
 <view class="container" wx:if="{{place.jr_englishaddress}}">
-  <view id="menu">
-    <view bindtap="goPlaces" class="menu-item">
-      <image src="../../pictures/places.png"></image>
-      <text class="text_link">Places</text>
-    </view>
-    <view bindtap="goEvents" class="menu-item">
-      <image src="../../pictures/events.png"></image>
-      <text class="text_link">Events</text>
-    </view>
-    <view bindtap="goReviews" class="menu-item">
-      <image src="../../pictures/reviews.png"></image>
-      <text class="text_link">Reviews</text>
-    </view>
-    <!-- <view bindtap="goTickets" class="menu-item">
-      <image src="../../pictures/tickets.png"></image>
-      <text class="text_link">Tickets</text>
-    </view> -->
-    <view bindtap="goConnects" class="menu-item">
-      <image src="../../pictures/share.png"></image>
-      <text class="text_link">Connect</text>
-    </view>
-  </view>
+    <menu></menu>
+    <!-- Menu Header -->
   <view style="width:100%" wx:if="{{place.pictures.length}}" bindtap="showPicture">
     <swiper autoplay circular>
       <swiper-item wx:for="{{place.pictures}}" wx:for-item="picture">

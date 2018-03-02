@@ -1,2 +1,74 @@
 <!--componants/menu.wxml-->
-<text>componants/menu.wxml</text>
+<view class="bar-menu">
+  <view bindtap="tap" class="home-item">
+    <button></button>
+    <image src="../pictures/drop-menu.png"></image>
+  </view>
+  <view bindtap="goIndex" class="display-menu-item">
+    <image src="../pictures/home.png"></image>
+  </view>
+</view>
+<view class='menu' wx:if="{{display}}">
+  <view class="menu">
+    <view bindtap="goPlaces" class="menu-item">
+      <image src="../pictures/places.png"></image>
+      <text class="text_link">Places</text>
+    </view>
+    <view bindtap="goEvents" class="menu-item">
+      <image src="../pictures/events.png"></image>
+      <text class="text_link">Events</text>
+    </view>
+    <view bindtap="goReviews" class="menu-item">
+      <image src="../pictures/reviews.png"></image>
+      <text class="text_link">Reviews</text>
+    </view>
+    <!-- <view bindtap="goTickets" class="menu-item">
+      <image src="../picptures/tickets.png"></image>
+      <text class="text_link">Tickets</text>
+    </view> -->
+    <view bindtap="goConnects" class="menu-item">
+      <image src="../pictures/share.png"></image>
+      <text class="text_link">Connect</text>
+    </view>
+    <view bindtap="goBusiness" class="menu-item">
+      <image src="../pictures/business.png"></image>
+      <text class="text_link">Business</text>
+    </view>
+    <view bindtap="goCommunity" class="menu-item">
+      <image src="../pictures/community.png"></image>
+      <text class="text_link">Community</text>
+    </view>
+    <view bindtap="goHowto" class="menu-item">
+      <image src="../pictures/howto.png"></image>
+      <text class="text_link">How to</text>
+    </view>
+    <!-- <view bindtap="goInquiries" class="menu-item">
+      <image src="../pictures/inquiries.png"></image>
+      <text class="text_link">Inquiries</text>
+    </view> -->
+    <view bindtap="goLifestyles" class="menu-item">
+      <image src="../pictures/lifestyle.png"></image>
+      <text class="text_link">Lifestyles</text>
+    </view>
+    <view bindtap="goPersonales" class="menu-item">
+      <image src="../pictures/personales.png"></image>
+      <text class="text_link">Personals</text>
+    </view>
+    <view bindtap="goJobs" class="menu-item">
+      <image src="../pictures/jobs.png"></image>
+      <text class="text_link">Jobs</text>
+    </view>
+    <view bindtap="goEbay" class="menu-item">
+      <image src="../pictures/ebay.png"></image>
+      <text class="text_link">Ebay</text>
+    </view>
+    <view bindtap="goRoomate" class="menu-item">
+      <image src="../pictures/roomate.png"></image>
+      <text class="text_link">Roomate</text>
+    </view>
+    <!-- <view bindtap="goPost" class="menu-item">
+      <image src="../pictures/post.png"></image>
+      <text class="text_link">Post</text>
+    </view> -->
+  </view>
+</view>

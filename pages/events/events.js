@@ -13,26 +13,7 @@ Page({
       url: '../page/artipagecle?id=3156'
     })
   },
-  goConnects: function () {
-    wx.navigateTo({
-      url: '../page/page?id=3193'
-    })
-  },
-  goPlaces: function (event) {
-    wx.navigateTo({
-      url: '../places/places'
-    })
-  },
-  goEvents: function (event) {
-    wx.navigateTo({
-      url: '../events/events'
-    })
-  },
-  goReviews: function (event) {
-    wx.navigateTo({
-      url: '../reviews/reviews'
-    })
-  },
+  
   goTickets: function (event) {
     wx.navigateTo({
       url: '../tickets/tikets'
@@ -129,7 +110,7 @@ Page({
    */
   onShareAppMessage: function () {
     return {
-      title: 'Tianjin expats - Events', path: '/pages/events/events',
+      title: 'Events', path: '/pages/events/events',
       success: function (res) { },
       fail: function (res) { }
     }

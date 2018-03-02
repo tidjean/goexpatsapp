@@ -1,26 +1,5 @@
 <view class="container">
-  <view id="menu">
-    <view bindtap="goPlaces" class="menu-item">
-      <image src="../../pictures/places.png"></image>
-      <text class="text_link">Places</text>
-    </view>
-    <view bindtap="goEvents" class="menu-item">
-      <image src="../../pictures/events.png"></image>
-      <text class="text_link">Events</text>
-    </view>
-    <view bindtap="goReviews" class="menu-item">
-      <image src="../../pictures/reviews.png"></image>
-      <text class="text_link">Reviews</text>
-    </view>
-    <!-- <view bindtap="goTickets" class="menu-item">
-      <image src="../../pictures/tickets.png"></image>
-      <text class="text_link">Tickets</text>
-    </view> -->
-    <view bindtap="goShares" class="menu-item">
-      <image src="../../pictures/share.png"></image>
-      <text class="text_link">Share</text>
-    </view>
-  </view>
+   <menu></menu> <!-- Menu Header -->
   <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
     <view class="ad-title">
       <text>{{gal.title}}</text>
@@ -29,7 +8,7 @@
       <image src="https://www.tianjinexpats.com/{{gal.img}}"></image>
     </view>
   </view>
-  <view>{{classified.title}}</view>
+  <view class="center">{{classified.title}}</view>
   <view class="date">{{classified.date}}</view>
   <view class="infos_cont">
     <view class="infos" wx:if="{{classified.name}}">

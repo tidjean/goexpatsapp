@@ -12,31 +12,7 @@ Page({
       url: '../page/artipagecle?id=3156'
     })
   },
-  goConnects: function () {
-    wx.navigateTo({
-      url: '../page/page?id=3193'
-    })
-  },
-  goPlaces: function (event) {
-    wx.navigateTo({
-      url: '../places/places'
-    })
-  },
-  goEvents: function (event) {
-    wx.navigateTo({
-      url: '../events/events'
-    })
-  },
-  goReviews: function (event) {
-    wx.navigateTo({
-      url: '../reviews/reviews'
-    })
-  },
-  goTickets: function (event) {
-    wx.navigateTo({
-      url: '../tickets/tikets'
-    })
-  },
+  
   goBusiness: function (event) {
     wx.navigateTo({
       url: '../business/business'
@@ -158,7 +134,7 @@ Page({
    */
   onShareAppMessage: function () {
     return {
-      title: 'Tianjin expats - Howto', path: '/pages/howto/howto',
+      title: 'Howto', path: '/pages/howto/howto',
       success: function (res) { },
       fail: function (res) { }
     }

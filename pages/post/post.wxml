@@ -1,2 +1,4 @@
 <!--pages/post/post.wxml-->
+<menu></menu>
+<!-- Menu Header -->
 <text>Comming soon...</text>

@@ -16,31 +16,7 @@ Page({
       url: '../page/page?id=3156'
     })
   },
-  goConnects: function () {
-    wx.redirectTo({
-      url: '../page/page?id=3193'
-    })
-  },
-  goPlaces: function (event) {
-    wx.redirectTo({
-      url: '../places/places'
-    })
-  },
-  goEvents: function (event) {
-    wx.redirectTo({
-      url: '../events/events'
-    })
-  },
-  goReviews: function (event) {
-    wx.redirectTo({
-      url: '../reviews/reviews'
-    })
-  },
-  goTickets: function (event) {
-    wx.redirectTo({
-      url: '../tickets/tikets'
-    })
-  },
+  
   goTo: function (event) {
     wx.navigateTo({
       url: '../' + event.currentTarget.dataset.url
@@ -158,7 +134,7 @@ Page({
    */
   onShareAppMessage: function () {
     return {
-      title: 'Tianjin expats - classifieds -' + this.data.title,
+      title: 'Classifieds - ' + this.data.title,
       success: function (res) { },
       fail: function (res) { }
     }

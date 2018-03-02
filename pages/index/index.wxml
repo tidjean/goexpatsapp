@@ -1,67 +1,6 @@
 <!--index.wxml-->
 <view class="container_index">
-  <view id="menu">
-    <view bindtap="goPlaces" class="menu-item">
-      <image src="../../pictures/places.png"></image>
-      <text class="text_link">Places</text>
-    </view>
-    <view bindtap="goEvents" class="menu-item">
-      <image src="../../pictures/events.png"></image>
-      <text class="text_link">Events</text>
-    </view>
-    <view bindtap="goReviews" class="menu-item">
-      <image src="../../pictures/reviews.png"></image>
-      <text class="text_link">Reviews</text>
-    </view>
-    <!-- <view bindtap="goTickets" class="menu-item">
-      <image src="../../pictures/tickets.png"></image>
-      <text class="text_link">Tickets</text>
-    </view> -->
-    <view bindtap="goConnects" class="menu-item">
-      <image src="../../pictures/share.png"></image>
-      <text class="text_link">Connect</text>
-    </view>
-    <view bindtap="goBusiness" class="menu-item">
-      <image src="../../pictures/business.png"></image>
-      <text class="text_link">Business</text>
-    </view>
-    <view bindtap="goCommunity" class="menu-item">
-      <image src="../../pictures/community.png"></image>
-      <text class="text_link">Community</text>
-    </view>
-    <view bindtap="goHowto" class="menu-item">
-      <image src="../../pictures/howto.png"></image>
-      <text class="text_link">Howto</text>
-    </view>
-    <!-- <view bindtap="goInquiries" class="menu-item">
-      <image src="../../pictures/inquiries.png"></image>
-      <text class="text_link">Inquiries</text>
-    </view> -->
-    <view bindtap="goLifestyles" class="menu-item">
-      <image src="../../pictures/lifestyle.png"></image>
-      <text class="text_link">Lifestyles</text>
-    </view>
-    <view bindtap="goPersonales" class="menu-item">
-      <image src="../../pictures/personales.png"></image>
-      <text class="text_link">Personales</text>
-    </view>
-    <view bindtap="goJobs" class="menu-item">
-      <image src="../../pictures/jobs.png"></image>
-      <text class="text_link">Jobs</text>
-    </view>
-    <view bindtap="goEbay" class="menu-item">
-      <image src="../../pictures/ebay.png"></image>
-      <text class="text_link">Ebay</text>
-    </view>
-    <view bindtap="goRoomate" class="menu-item">
-      <image src="../../pictures/roomate.png"></image>
-      <text class="text_link">Roomate</text>
-    </view>
-    <!-- <view bindtap="goPost" class="menu-item">
-      <image src="../../pictures/post.png"></image>
-      <text class="text_link">Post</text>
-    </view> -->
-  </view>
+  <menu display="1"></menu>
   <view wx:if="{{feed.length > 0}}">
     <view class="block_list">
       <view class="block_title">
@@ -80,10 +19,10 @@
           </view>
           <view class="art-text flex-item">
             <text class="">{{art.title}}</text>
-             <view wx:if="{{art.type == 'place'}}">
-                <image class="image_rating" src="../../pictures/stars/{{art.user_rating_png}}.png"></image> ({{art.user_rating}})
+            <view wx:if="{{art.type == 'place'}}">
+              <image class="image_rating" src="../../pictures/stars/{{art.user_rating_png}}.png"></image> ({{art.user_rating}})
             </view>
-            <view  wx:if="{{art.type == 'event'}}">
+            <view wx:if="{{art.type == 'event'}}">
               <text>{{art.date}}</text>
             </view>
             <view wx:if="{{art.type == 'event' && art.end}}">

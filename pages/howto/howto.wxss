@@ -1,12 +1,12 @@
 /* pages/howto/howto.wxss */
 
-.container_index {
+.container {
   height: 100%;
   display: flex; 
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: 20px 0;
+  /**padding: 20px 0;**/
   box-sizing: border-box;
   background:#F8F8F8;
   overflow: hidden;

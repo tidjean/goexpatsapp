@@ -12,31 +12,7 @@ Page({
       url: '../page/artipagecle?id=3156'
     })
   },
-  goConnects: function () {
-    wx.redirectTo({
-      url: '../page/page?id=3193'
-    })
-  },
-  goPlaces: function (event) {
-    wx.redirectTo({
-      url: '../places/places'
-    })
-  },
-  goEvents: function (event) {
-    wx.redirectTo({
-      url: '../events/events'
-    })
-  },
-  goReviews: function (event) {
-    wx.redirectTo({
-      url: '../reviews/reviews'
-    })
-  },
-  goTickets: function (event) {
-    wx.redirectTo({
-      url: '../tickets/tikets'
-    })
-  },
+  
   GotoAddress: function (event) {
     var where = event.currentTarget.dataset.where;
     if (where == 'home') {

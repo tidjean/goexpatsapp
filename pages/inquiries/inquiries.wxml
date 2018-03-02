@@ -1,2 +1,3 @@
 <!--pages/inquiries/inquiries.wxml-->
+<menu></menu> <!-- Menu Header -->
 <text>Comming soon...</text>

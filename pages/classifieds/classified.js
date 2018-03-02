@@ -12,31 +12,7 @@ Page({
       url: '../page/artipagecle?id=3156'
     })
   },
-  goConnects: function () {
-    wx.redirectTo({
-      url: '../page/page?id=3193'
-    })
-  },
-  goPlaces: function (event) {
-    wx.redirectTo({
-      url: '../places/places'
-    })
-  },
-  goEvents: function (event) {
-    wx.redirectTo({
-      url: '../events/events'
-    })
-  },
-  goReviews: function (event) {
-    wx.redirectTo({
-      url: '../reviews/reviews'
-    })
-  },
-  goTickets: function (event) {
-    wx.redirectTo({
-      url: '../tickets/tikets'
-    })
-  },
+
   copyMail: function () {
     wx.setClipboardData({
       data: this.data.classified.email,
@@ -131,6 +107,10 @@ Page({
    * 用户点击右上角分享
    */
   onShareAppMessage: function () {
-
+    return {
+      title: this.data.classified.title,
+      success: function (res) { },
+      fail: function (res) { }
+    }
   }
 })
