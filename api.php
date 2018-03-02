@@ -919,6 +919,15 @@ switch ($action) {
         
         echo $html;
         break;
+    case "title":
+        $sql = "SELECT title FROM bak_content WHERE id = " . $_GET['id'];
+        $title = "";
+        $result = $conn->query($sql);
+        while ($row = $result->fetch_assoc()) {
+            $title = $row['title'];
+        }
+        echo json_encode(array('success' => true, 'title' => $title), JSON_UNESCAPED_UNICODE);        
+        break;
     case 'classifieds':
         if (!isset($_GET['page'])) {
             $_GET['page'] = 0;
@@ -929,7 +938,6 @@ switch ($action) {
         LEFT JOIN `bak_content` as c ON jc.contentid = c.id WHERE jr_typeclas LIKE '*" . $_GET['type'] . "*' AND state = 1
         ORDER BY `contentid` DESC
         LIMIT " . $page . ", 20";
-        // die($sql);
         $ret = array();
         $result = $conn->query($sql);
         // output data of each row
