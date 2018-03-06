@@ -6,6 +6,7 @@ Page({
   data: {
     event: {},
     gal: {},
+    markers: [],
     currentTab: 'infos'
   },
   goGroup: function () {
@@ -85,6 +86,16 @@ Page({
       url: '../page/description?id=' + this.data.event.id
     })
   },
+  showmap: function () {
+    var that = this;
+    wx.openLocation({
+      latitude: parseFloat(that.data.event.location.jr_latitude),
+      longitude: parseFloat(that.data.event.location.jr_longitude),
+      scale: 28,
+      name: that.data.event.location.name,
+      address: that.data.event.location.address
+    });
+  },
   /**
    * 生命周期函数--监听页面加载
    */
@@ -95,9 +106,14 @@ Page({
     wx.request({
       url: 'https://www.tianjinexpats.com/api.php?action=event&id=' + options.id,
       success: function (res) {
-        console.log(res.data)
+        var markers = [];
+        markers.push({
+          longitude: res.data.obj.jr_longitude,
+          latitude: res.data.obj.jr_latitude
+        });
         that.setData({
           event: res.data.obj,
+          markers: markers,
         });
         wx.hideLoading();
       }

@@ -1,6 +1,7 @@
 <!--event.wxml-->
 <view class="container" wx:if="{{event.title}}">
-    <menu></menu> <!-- Menu Header -->
+  <menu></menu>
+  <!-- Menu Header -->
   <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
     <view class="ad-title">
       <text>{{gal.title}}</text>
@@ -29,9 +30,15 @@
     </view> -->
   </view>
   <view class="separator"></view>
-
   <view class="title">
     <text>{{event.title}}</text>
+  </view>
+  <view style="width:100%" wx:if="{{event.pictures.length}}" bindtap="showPicture">
+    <swiper autoplay circular>
+      <swiper-item wx:for="{{event.pictures}}" wx:for-item="picture">
+        <image style="width:100%" src="http://www.tianjinexpats.com/media/reviews/photos/{{picture}}"></image>
+      </swiper-item>
+    </swiper>
   </view>
   <view style="width:100%">
     <text>Start : {{event.start}}</text>
@@ -58,12 +65,17 @@
   <view class="infos" wx:if="{{event.contact_web}}" bindtap="openUrl">
     <image class="icon" src="../../pictures/infos_icons/http.png"></image> {{event.contact_web}}
   </view>
-  <view style="width:100%" wx:if="{{event.pictures.length}}" bindtap="showPicture">
-    <swiper autoplay circular>
-      <swiper-item wx:for="{{event.pictures}}" wx:for-item="picture">
-        <image style="width:100%" src="http://www.tianjinexpats.com/media/reviews/photos/{{picture}}"></image>
-      </swiper-item>
-    </swiper>
+  <view wx:if="{{event.location.jr_longitude != '' && event.location.jr_latitude != ''}}">
+    <view bindtap="showmap">
+      <view class="btn-map">
+        <view class="icon-map">
+          <image src="../../pictures/top_bar_icon/gps.png"></image>
+        </view>
+        <!-- <view class="toMap"></view> -->
+      </view>
+    </view>
+    <map style="width:100%;" longitude="{{event.location.jr_longitude}}" latitude="{{event.location.jr_latitude}}" markers="{{markers}}">
+    </map>
   </view>
   <!-- <view bindtap='goDesc'>
     <rich-text nodes="{{event.introtext}}">

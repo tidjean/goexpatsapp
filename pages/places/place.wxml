@@ -86,17 +86,17 @@
         <image src="https://www.tianjinexpats.com/{{gal.img}}"></image>
       </view>
     </view>
-
-    <view bindtap="showmap">
-      <view class="btn-map">
-        <view class="icon-map">
-          <image src="../../pictures/top_bar_icon/gps.png"></image>
+    <view wx:if="{{place.jr_longitude != '' && place.jr_latitude != ''}}">
+      <view bindtap="showmap">
+        <view class="btn-map">
+          <view class="icon-map">
+            <image src="../../pictures/top_bar_icon/gps.png"></image>
+          </view>
         </view>
-        <!-- <view class="toMap"></view> -->
       </view>
+      <map style="width:100%;" longitude="{{place.jr_longitude}}" latitude="{{place.jr_latitude}}" markers="{{markers}}">
+      </map>
     </view>
-    <map style="width:100%;" longitude="{{place.jr_longitude}}" latitude="{{place.jr_latitude}}" markers="{{markers}}">
-    </map>
   </view>
   <view style="width:100%" wx:if="{{currentTab == 'events'}}">
     <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
