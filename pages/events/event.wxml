@@ -9,16 +9,15 @@
       <image src="https://www.tianjinexpats.com/{{gal.img}}"></image>
     </view>
   </view>
-
   <view class="separator"></view>
   <view class="tabs">
-    <view class="flex-item tab " data-tab="desc" bindtap="goDesc">
-      <image src="../../pictures/menu_icon/desc.png"></image>
-      Description
-    </view>
     <view class="flex-item tab" data-tab="infos">
       <image src="../../pictures/menu_icon/info-on.png"></image>
       Infos
+    </view>
+    <view class="flex-item tab " data-tab="desc" bindtap="goDesc">
+      <image src="../../pictures/menu_icon/desc.png"></image>
+      Description
     </view>
     <view class="flex-item tab" data-tab="venue" data-id="{{event.location.id}}" bindtap="gotoPlace">
       <image src="../../pictures/menu_icon/venue_off.png"></image>

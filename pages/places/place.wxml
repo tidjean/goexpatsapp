@@ -1,7 +1,7 @@
 <!--place.wxml-->
 <view class="container" wx:if="{{place.jr_englishaddress}}">
-    <menu></menu>
-    <!-- Menu Header -->
+  <menu></menu>
+  <!-- Menu Header -->
   <view style="width:100%" wx:if="{{place.pictures.length}}" bindtap="showPicture">
     <swiper autoplay circular>
       <swiper-item wx:for="{{place.pictures}}" wx:for-item="picture">
@@ -22,16 +22,16 @@
       Add my review
     </button>
   </view>
-
+  <view class="separator"></view>
   <view class="tabs flex-wrp">
-    <view wx:if="{{currentTab != 'desc'}}" class="flex-item tab " data-tab="desc" bindtap="goDesc">
-      <image src="../../pictures/menu_icon/desc.png"></image>Description</view>
-    <view wx:if="{{currentTab == 'desc'}}" class="flex-item tab " data-tab="desc" bindtap="goDesc">
-      <image src="../../pictures/menu_icon/desc-on.png"></image>Description</view>
     <view wx:if="{{currentTab != 'infos'}}" class="flex-item tab" data-tab="infos" bindtap="tab">
       <image src="../../pictures/menu_icon/info.png"></image>Infos</view>
     <view wx:if="{{currentTab == 'infos'}}" class="flex-item tab" data-tab="infos" bindtap="tab">
       <image src="../../pictures/menu_icon/info-on.png"></image>Infos</view>
+    <view wx:if="{{currentTab != 'desc'}}" class="flex-item tab " data-tab="desc" bindtap="goDesc">
+      <image src="../../pictures/menu_icon/desc.png"></image>Description</view>
+    <view wx:if="{{currentTab == 'desc'}}" class="flex-item tab " data-tab="desc" bindtap="goDesc">
+      <image src="../../pictures/menu_icon/desc-on.png"></image>Description</view>
     <view wx:if="{{currentTab != 'events'}}" class="flex-item tab" data-tab="events" bindtap="tab">
       <image src="../../pictures/menu_icon/events.png"></image>Events</view>
     <view wx:if="{{currentTab == 'events'}}" class="flex-item tab" data-tab="events" bindtap="tab">
@@ -42,7 +42,6 @@
       <image src="../../pictures/menu_icon/reviews-on.png"></image>Reviews</view>
   </view>
   <view class="separator"></view>
-
   <view wx:if="{{currentTab == 'infos'}}" class="infos_cont">
     <view class="infos" wx:if="{{place.jr_localname}}" bindtap="showmap">
       <image class="icon" src="../../pictures/infos_icons/ch.png"></image> {{place.jr_localname}}

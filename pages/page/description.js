@@ -16,10 +16,11 @@ Page({
     this.setData({
       id: options.id,
     });
+    var that = this;
     wx.request({
       url: 'https://www.tianjinexpats.com/api.php?action=title&id=' + options.id,
       success: function (res) {
-        this.setData({
+        that.setData({
           title: res.data.title,
         });
       }
