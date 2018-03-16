@@ -927,6 +927,32 @@ switch ($action) {
         }
         echo json_encode(array('success' => true, 'obj' => $ret), JSON_UNESCAPED_UNICODE);
         break;
+        case 'post_classified':
+             $rest_json = file_get_contents("php://input"); //Text Formatation
+        $_POST = json_decode($rest_json, true);
+
+        $arrayDistrict = array('*beichen*', '*tanggu*', '*country-side*', '*delivery-online*', '*dongli*', '*hebei*', '*hedong*', '*he-ping*', '*hexi*', '*hongqiao*', '*jinan*', '*nankai*', '*other-cities*', '*xiqing*');
+        $arrayType = array('*appartment-for-rent*', '*friendship-language-sports-partner*', '*looking-for-a-job*', '*job-offer*', '*bar*food*', '*second-hand-sales*');
+        $district = $arrayDistrict[$_POST['district']];
+        $type = $arrayType[$_POST['type']];
+        $ip = ip2long($_SERVER['REMOTE_ADDR'] ?: ($_SERVER['HTTP_X_FORWARDED_FOR'] ?: $_SERVER['HTTP_CLIENT_IP']));
+        $vip = '';
+        if ($_POST['vip'] == true) $vip = '*no-normal-free-listing*';;
+
+
+        $alias = str_replace(' ', '-', $_POST['title']); // Convert title
+        $sql = "INSERT INTO `bak_content` (`title`,`alias`, `introtext` )
+            VALUES ( '" . $_POST['title'] . "', '" . $alias . "', '" . $_POST['descrition'] . "')"; // Insert bak_content 
+        $conn->query($sql);
+        $cid = $conn->insert_id; // Get Id created for next insert
+
+        $Insert_bak_jreviews_content = "INSERT INTO `bak_jreviews_content` (`contentid`, `email`, `jr_district`, `jr_name`, `jr_wechatci`,`jr_typeclas`, `jr_telephoneinf`, `jr_title`, `ipaddress`, `jr_iwantaviplisting` )
+            VALUES ('" . $cid . "', '" . $_POST['email'] . "', '" . $district . "', '" . $_POST['name'] . "', '" . $_POST['wechat'] . "', '" . $type . "', '" . $_POST['telephone'] . "', '" . $_POST['title'] . "', '" . $ip . "', '" . $vip . "' )"; // Insert bak_content
+        $conn->query($Insert_bak_jreviews_content);
+
+        echo json_encode(array('success' => true));
+
+            break;
     default:
         # code...
         echo json_encode(array('success' => false, 'message' => 'no action'));

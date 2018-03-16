@@ -18,7 +18,8 @@
     "pages/inquiries/inquiries",
     "pages/post/post",
     "pages/classifieds/classifieds",
-    "pages/classifieds/classified"
+    "pages/classifieds/classified",
+    "pages/classifieds/post"
   ],
   "window": {
     "backgroundTextStyle": "light",

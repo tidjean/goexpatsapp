@@ -5,8 +5,13 @@ Page({
   data: {
     feed: {},
     gal: {}
-  },
+  }, 
   //事件处理函数
+  goPostclassified: function() {
+    wx.navigateTo({
+      url: '../classifieds/post'
+    })
+  },
   goGroup: function () {
     wx.navigateTo({
       url: '../page/artipagecle?id=3156'
