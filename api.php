@@ -411,17 +411,10 @@ switch ($action) {
         }
 
         $sql = "SELECT *
-<<<<<<< 59ec92f6d7c8bda4f64e0dbf82a323300e8a93e8
             FROM `bak_jreviews_content` as jc
             LEFT JOIN `bak_content` as c ON jc.contentid = c.id
             LEFT JOIN `bak_jreviews_listing_totals` as r ON r.listing_id = c.id
             WHERE state = 1";
-=======
-        FROM `bak_jreviews_content` as jc
-        LEFT JOIN `bak_content` as c ON jc.contentid = c.id
-        LEFT JOIN `bak_jreviews_listing_totals` as r ON r.listing_id = c.id
-        WHERE state = 1";
->>>>>>> few fix
 
         if ($_GET["tag"] == 49 || !isset($_GET['tag'])) {
             $tags = getMainTags($conn, 49);
