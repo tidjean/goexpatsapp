@@ -188,6 +188,32 @@ function getTagsColumns($conn)
     return $tagsColumns;
 }
 
+function getImage($row)
+{
+    $img = '';
+    $image = json_decode($row['images'])->image_fulltext;
+    if ($image == false) {
+        preg_match('/<img.+src=[\'"](?P<src>.+?)[\'"].*>/i', $row['introtext'], $image);
+        if ($image == false) {
+            $img = '/miniapp/default.gif';
+        } else {
+            $img = $image['src'];
+        }
+    } else {
+        $img = $image;
+    }
+    if (strpos($img, 'http') === false) {
+        $dest = explode('.', $img);
+        $dest[count($dest) - 2] = $dest[count($dest) - 2] . '_50_50';
+        $dest = implode('.', $dest);
+        if (!file_exists($dest)){
+            image_resize($img, $dest, 50, 50, 1);
+        }
+        $img = 'https://www.tianjinexpats.com/' . $dest;
+    } 
+    return $img;
+}
+
 switch ($action) {
     case 'feed':
 
@@ -291,7 +317,7 @@ switch ($action) {
         echo json_encode(array('success' => true, 'obj' => ($ret)), JSON_UNESCAPED_UNICODE);
         break;
     case 'lifestyle':
-    if (!isset($_GET['page'])) {
+        if (!isset($_GET['page'])) {
             $_GET['page'] = 0;
         }
         $page = $_GET['page'] * 20;
@@ -305,23 +331,13 @@ switch ($action) {
             $tmp = array();
             $tmp['title'] = $row['title'];
             $tmp['id'] = $row['id'];
-            preg_match('/<img.+src=[\'"](?P<src>.+?)[\'"].*>/i', $row['introtext'], $image);
-            if ($image == false) {
-                $tmp['img'] = '/miniapp/default.gif';
-            } else {
-                $tmp['img'] = $image['src'];
-            }
-            $dest = explode('.', $tmp['img']);
-            $dest[count($dest) - 2] = $dest[count($dest) - 2] . '_50_50';
-            $dest = implode('.', $dest);
-            image_resize($tmp['img'], $dest, 50, 50, 1);
-            $tmp['img'] = image_resize($tmp['img'], $dest, 50, 50, 1);
+            $tmp['img'] = getImage($row);
             $ret[] = $tmp;
         }
         echo json_encode(array('success' => true, 'obj' => utf8ize($ret)), JSON_UNESCAPED_UNICODE);
         break;
     case 'what':
-    if (!isset($_GET['page'])) {
+        if (!isset($_GET['page'])) {
             $_GET['page'] = 0;
         }
         $page = $_GET['page'] * 20;
@@ -334,23 +350,13 @@ switch ($action) {
             $tmp = array();
             $tmp['title'] = $row['title'];
             $tmp['id'] = $row['id'];
-            preg_match('/<img.+src=[\'"](?P<src>.+?)[\'"].*>/i', $row['introtext'], $image);
-            if ($image == false) {
-                $tmp['img'] = '/miniapp/default.gif';
-            } else {
-                $tmp['img'] = $image['src'];
-            }
-            $dest = explode('.', $tmp['img']);
-            $dest[count($dest) - 2] = $dest[count($dest) - 2] . '_50_50';
-            $dest = implode('.', $dest);
-            image_resize($tmp['img'], $dest, 50, 50, 1);
-            $tmp['img'] = image_resize($tmp['img'], $dest, 50, 50, 1);
+            $tmp['img'] = getImage($row);
             $ret[] = $tmp;
         }
         echo json_encode(array('success' => true, 'obj' => utf8ize($ret)), JSON_UNESCAPED_UNICODE);
         break;
     case 'howto':
-    if (!isset($_GET['page'])) {
+        if (!isset($_GET['page'])) {
             $_GET['page'] = 0;
         }
         $page = $_GET['page'] * 20;        
@@ -364,23 +370,13 @@ switch ($action) {
             $tmp = array();
             $tmp['title'] = $row['title'];
             $tmp['id'] = $row['id'];
-            preg_match('/<img.+src=[\'"](?P<src>.+?)[\'"].*>/i', $row['introtext'], $image);
-            if ($image == false) {
-                $tmp['img'] = '/miniapp/default.gif';
-            } else {
-                $tmp['img'] = $image['src'];
-            }
-            $dest = explode('.', $tmp['img']);
-            $dest[count($dest) - 2] = $dest[count($dest) - 2] . '_50_50';
-            $dest = implode('.', $dest);
-            image_resize($tmp['img'], $dest, 50, 50, 1);
-            $tmp['img'] = image_resize($tmp['img'], $dest, 50, 50, 1);
+            $tmp['img'] = getImage($row);
             $ret[] = $tmp;
         }
         echo json_encode(array('success' => true, 'obj' => utf8ize($ret)), JSON_UNESCAPED_UNICODE);
         break;
     case 'business':
-    if (!isset($_GET['page'])) {
+        if (!isset($_GET['page'])) {
             $_GET['page'] = 0;
         }
         $page = $_GET['page'] * 20;        
@@ -394,17 +390,7 @@ switch ($action) {
             $tmp = array();
             $tmp['title'] = $row['title'];
             $tmp['id'] = $row['id'];
-            preg_match('/<img.+src=[\'"](?P<src>.+?)[\'"].*>/i', $row['introtext'], $image);
-            if ($image == false) {
-                $tmp['img'] = '/miniapp/default.gif';
-            } else {
-                $tmp['img'] = $image['src'];
-            }
-            $dest = explode('.', $tmp['img']);
-            $dest[count($dest) - 2] = $dest[count($dest) - 2] . '_50_50';
-            $dest = implode('.', $dest);
-            image_resize($tmp['img'], $dest, 50, 50, 1);
-            $tmp['img'] = image_resize($tmp['img'], $dest, 50, 50, 1);
+            $tmp['img'] = getImage($row);
             $ret[] = $tmp;
         }
         echo json_encode(array('success' => true, 'obj' => utf8ize($ret)), JSON_UNESCAPED_UNICODE);
@@ -425,10 +411,10 @@ switch ($action) {
         }
 
         $sql = "SELECT *
-	FROM `bak_jreviews_content` as jc
-	LEFT JOIN `bak_content` as c ON jc.contentid = c.id
-	LEFT JOIN `bak_jreviews_listing_totals` as r ON r.listing_id = c.id
-	WHERE state = 1";
+            FROM `bak_jreviews_content` as jc
+            LEFT JOIN `bak_content` as c ON jc.contentid = c.id
+            LEFT JOIN `bak_jreviews_listing_totals` as r ON r.listing_id = c.id
+            WHERE state = 1";
 
         if ($_GET["tag"] == 49 || !isset($_GET['tag'])) {
             $tags = getMainTags($conn, 49);
@@ -470,16 +456,7 @@ switch ($action) {
             $tmp['id'] = $row['id'];
             $tmp['user_rating_png'] = round($row['user_rating'] * 2, 0) / 2; //substr($row['user_rating'],0,3);
             $tmp['user_rating'] = substr($row['user_rating'], 0, 3);
-            $image = json_decode($row['images'])->image_fulltext;
-            if ($image == false) {
-                $image = '/miniapp/default.gif';
-            } else {
-                $image = $image;
-            }
-            $dest = explode('.', $image);
-            $dest[count($dest) - 2] = $dest[count($dest) - 2] . '_50_50';
-            $dest = implode('.', $dest);
-            $tmp['img'] = image_resize($image, $dest, 50, 50, 1);
+            $tmp['img'] = getImage($row);
             $ret[] = $tmp;
         }
 
@@ -682,17 +659,7 @@ switch ($action) {
             } else {
                 $tmp['end'] = '';
             }
-            $image = json_decode($row['images'])->image_fulltext;
-
-            if ($image == false) {
-                $image = '/miniapp/default.gif';
-            } else {
-                $image = $image;
-            }
-            $dest = explode('.', $image);
-            $dest[count($dest) - 2] = $dest[count($dest) - 2] . '_50_50';
-            $dest = implode('.', $dest);
-            $tmp['img'] = image_resize($image, $dest, 50, 50, 1);
+            $tmp['img'] = getImage($row);
             $ret[] = $tmp;
         }
 
@@ -765,7 +732,7 @@ switch ($action) {
         FROM `bak_jreviews_comments` as r
         JOIN bak_jreviews_content as jc ON jc.contentid = r.pid
         LEFT JOIN bak_content as c ON jc.contentid = c.id
-     WHERE (r.published = 1 AND r.listing_type_id  = 1)
+        WHERE (r.published = 1 AND r.listing_type_id  = 1)
         ORDER BY r.`created` DESC
         LIMIT 40";
         $result = $conn->query($sql);
@@ -779,16 +746,7 @@ switch ($action) {
 
             $tmp['titleReview'] = $row['titleReview'];
             $tmp['idReview'] = $row['contentid'];
-            $image = json_decode($row['images'])->image_fulltext;
-            if ($image == false) {
-                $image = '/miniapp/default.gif';
-            } else {
-                $image = $image;
-            }
-            $dest = explode('.', $image);
-            $dest[count($dest) - 2] = $dest[count($dest) - 2] . '_50_50';
-            $dest = implode('.', $dest);
-            $tmp['imgReview'] = image_resize($image, $dest, 50, 50, 1);
+            $tmp['imgReview'] = getImage($row);
             $ret[] = $tmp;
         }
         echo json_encode(array('success' => true, 'obj' => utf8ize($ret)), JSON_UNESCAPED_UNICODE);
@@ -946,17 +904,7 @@ switch ($action) {
             $tmp['id'] = $row['contentid'];
             $tmp['title'] = $row['title'];
             $tmp['date'] = date('D, d M Y', strtotime($row['created']));
-            preg_match('/<img.+src=[\'"](?P<src>.+?)[\'"].*>/i', $row['introtext'], $image);
-            if ($image == false) {
-                $tmp['img'] = '/miniapp/default.gif';
-            } else {
-                $tmp['img'] = $image['src'];
-            }
-            $dest = explode('.', $tmp['img']);
-            $dest[count($dest) - 2] = $dest[count($dest) - 2] . '_50_50';
-            $dest = implode('.', $dest);
-            image_resize($tmp['img'], $dest, 50, 50, 1);
-            $tmp['img'] = image_resize($tmp['img'], $dest, 50, 50, 1);
+            $tmp['img'] = getImage($row);
             $ret[] = $tmp;
         }
         echo json_encode(array('success' => true, 'obj' => $ret), JSON_UNESCAPED_UNICODE);

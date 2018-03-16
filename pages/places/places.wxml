@@ -29,7 +29,7 @@
   <view class="art-list">
     <view wx:for="{{places}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.id}}" bindtap="goto">
       <view class="art-img flex-item">
-        <image src="http://www.tianjinexpats.com/{{art.img}}"></image>
+        <image src="{{art.img}}"></image>
       </view>
       <view class="art-text flex-item">
         <text class="">{{art.title}}</text>

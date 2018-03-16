@@ -16,7 +16,7 @@
         <image class="img-color-feed first" src="../../pictures/feeds/jaune.png"></image>
       </view>
       <view class="art-img flex-item">
-        <image src="http://www.tianjinexpats.com/{{art.img}}"></image>
+        <image src="{{art.img}}"></image>
       </view>
       <view>
         <image class="img-color-feed" src="../../pictures/feeds/jaune.png"></image>
