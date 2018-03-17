@@ -1,0 +1,52 @@
+<!--pages/classifieds/post.wxml-->
+<form bindsubmit="formSubmit" bindreset="formReset"> 
+  <view class="section">
+    <view class="section">Name</view>
+    <input name="name" placeholder="please put your name here" />
+  </view>
+  <view class="section">
+    <view class="section">Wechat</view>
+    <input name="wechat" placeholder="please put your wechat ID here" />
+  </view>
+  <view class="section">
+    <view class="section">Telephone</view>
+    <input name="telephone" placeholder="please put telephone number here" />
+  </view>
+  <view class="section">
+    <view class="section">Email</view>
+    <input name="email" placeholder="please put your email here" />
+  </view>
+  <view class="section">
+    <view class="section__title">Title</view>
+    <input name="title" placeholder="please put your title here" />
+  </view>
+  <view class="section">
+    <view class="section">Type</view>
+    <picker name="type" mode="selector" range="{{type}}" value="{{indexType}}" bindchange="selectType">
+      <text>{{type[indexType]}}</text>
+    </picker>
+  </view>
+  <view class="section">
+    <view class="section">Descrition</view>
+    <textarea name="descrition" placeholder="please put your descrition here"></textarea>
+  </view>
+
+  <view class="section">
+    <view class="section">District</view>
+    <picker name="district" mode="selector" range="{{district}}" value="{{indexDistric}}" bindchange="selectDistrict">
+      <text>{{district[indexDistric]}}</text>
+    </picker>
+  </view>
+
+
+
+
+  <view class="section section_gap">
+    <view class="section__title">I want a VIP listing</view>
+    <switch name="vip" />
+  </view>
+  <view class="btn-area">
+    <button formType="submit">Submit</button>
+    <button formType="reset">Reset</button>
+  </view>
+</form>
