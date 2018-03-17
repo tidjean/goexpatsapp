@@ -643,7 +643,7 @@ switch ($action) {
         $ret = array();
         $result = $conn->query($sql);
 
-        while ($row = $result->fetch_assoc()) {
+       while ($row = $result->fetch_assoc()) {
             $tmp = array();
             $tmp['title'] = $row['title'];
             $tmp['id'] = $row['id'];
