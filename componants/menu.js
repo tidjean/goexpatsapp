@@ -104,10 +104,10 @@ Component({
         url: '../lifestyles/lifestyles'
       });
     },
-    goPost: function (event) {
+    goPostclassified: function () {
       wx.navigateTo({
-        url: '../post/post'
-      });
+        url: '../classifieds/post'
+      })
     },
     tap: function() {
       this.setData({

@@ -30,6 +30,8 @@
       <image src="../pictures/share.png"></image>
       <text class="text_link">Connect</text>
     </view>
+    <view class="menu-item">
+    </view>
     <view bindtap="goBusiness" class="menu-item">
       <image src="../pictures/business.png"></image>
       <text class="text_link">Business</text>
@@ -50,6 +52,8 @@
       <image src="../pictures/lifestyle.png"></image>
       <text class="text_link">Lifestyles</text>
     </view>
+    <view class="menu-item">
+    </view>
     <view bindtap="goPersonales" class="menu-item">
       <image src="../pictures/personales.png"></image>
       <text class="text_link">Personals</text>
@@ -66,9 +70,9 @@
       <image src="../pictures/roomate.png"></image>
       <text class="text_link">Roomate</text>
     </view>
-    <!-- <view bindtap="goPost" class="menu-item">
+     <view bindtap="goPostclassified" class="menu-item">
       <image src="../pictures/post.png"></image>
       <text class="text_link">Post</text>
-    </view> -->
+    </view> 
   </view>
 </view>

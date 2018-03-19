@@ -4,7 +4,7 @@
   <view wx:if="{{feed.length > 0}}">
     <view class="block_list">
       <view class="block_title">
-      <text bindtap="goPostclassified">Post Classiffied </text>
+      <!-- <text bindtap="goPostclassified">Post Classiffied </text> -->
         <text>What's new in Tianjin</text>
       </view>
       <view class="art-list">
