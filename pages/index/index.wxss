@@ -25,12 +25,3 @@
   width:20px;
   height: 47px;
 }
-.img-color-feed{
-  width:10px;
-  height: 40px;
-  padding:0px 1px;
-}
-.img-color-feed.first{
-  position:relative;
-  top:10px;
-}
