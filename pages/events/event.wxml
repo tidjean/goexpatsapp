@@ -41,10 +41,11 @@
     </swiper>
   </view>
   <view style="width:100%">
-    <text>Start : {{event.start}}</text>
+    <text>{{event.start}}</text>
+    <text wx:if="{{event.end}}"> - {{event.end}}</text>
   </view>
-  <view style="width:100%" wx:if="{{event.end}}">
-    <text>End : {{event.end}}</text>
+  <view class="infos" wx:if="{{event.price}}">
+    Price : {{event.price}}
   </view>
   <view class="infos">
     <image class="icon" src="../../pictures/infos_icons/pin.png"></image>

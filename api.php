@@ -637,8 +637,8 @@ switch ($action) {
         }
         $page = $_GET['page'] * 20;
         $sql = 'SELECT * FROM bak_jreviews_content as jc LEFT JOIN bak_content as c ON jc.contentid = c.id LEFT JOIN bak_jreviews_listing_totals as r ON r.listing_id = c.id  WHERE c.catid = 228 AND state = 1 AND ((jr_eventday >= (NOW()- INTERVAL 1 DAY) OR jr_endday >= NOW()))';
-        $sql .= ' ORDER BY jc.jr_eventday ASC
-        LIMIT ' . $page . ', 20';
+        $sql .= ' ORDER BY jc.jr_eventday ASC';
+        // LIMIT ' . $page . ', 20';
 
         $ret = array();
         $result = $conn->query($sql);
@@ -675,13 +675,12 @@ switch ($action) {
         $ret['location'] = array();
 
         while ($row = $result->fetch_assoc()) {
-            //peter add start here
             hitpp($conn, $_GET['id'], $row['hits'], $row['fakehits']);
 
             $ret = array();
             $ret['start'] = date('D, d M Y', strtotime($row['jr_eventday']));
             if ($row['jr_timestart'] != '') {
-                $row['start'] .= ' at ' . $row['jr_timestart'];
+                $ret['start'] .= ' at ' . $row['jr_timestart'];
             }
             if ($row['jr_endday'] != '0000-00-00 00:00:00') {
                 $ret['end'] = date('D, d M Y', strtotime($row['jr_endday']));
@@ -693,7 +692,6 @@ switch ($action) {
             }
             $ret['title'] = $row['title'];
             $ret['id'] = $row['id'];
-            // $ret['time'] = $row['jr_timestart'];
             $ret['introtext'] =  strip_tags($row['introtext']);
             $ret['introtext'] = mb_substr($ret['introtext'],0,100). " ...";
             $ret['location']['id'] = str_replace('*', '', $row['jr_eventlocation']);
@@ -702,6 +700,7 @@ switch ($action) {
             $ret['contact_email'] = $row['jr_emailci'];
             $ret['contact_tel'] = $row['jr_telephoneinf'];
             $ret['contact_web'] = $row['jr_web'];
+            $ret['price'] = $row['jr_eventprice'];
         }
 
         //get the pictures
