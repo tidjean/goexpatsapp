@@ -959,10 +959,11 @@ switch ($action) {
         $vip = '*no-normal-free-listing*';
         if ($_POST['vip'] == true) $vip = '*yes-paying-service*';
         $userId = createUser($conn); // Get id of poster
-
+        $catid = 227;
+        
         $alias = str_replace(' ', '-', $_POST['title']); // Convert title
-        $sql = "INSERT INTO `bak_content` (`title`,`alias`, `introtext`, `created_by`, `created` )
-            VALUES ( '" . $_POST['title'] . "', '" . $alias . "', '" . $_POST['description'] . "', '" . $userId . "', NOW())"; // Insert bak_content
+        $sql = "INSERT INTO `bak_content` (`title`,`alias`, `introtext`, `created_by`, `created`, `catid`, `access` )
+            VALUES ( '" . $_POST['title'] . "', '" . $alias . "' , '" . $_POST['description'] . "', '" . $userId . "', NOW() , '" . $catid . "', 1)"; // Insert bak_content
         $conn->query($sql);
         $cid = $conn->insert_id; // Get Id created for next insert
 
