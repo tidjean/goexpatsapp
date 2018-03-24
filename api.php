@@ -955,7 +955,7 @@ switch ($action) {
         $arrayType = array('*appartment-for-rent*', '*friendship-language-sports-partner*', '*looking-for-a-job*', '*job-offer*', '*bar*food*', '*second-hand-sales*');
         $district = $arrayDistrict[$_POST['district']];
         $type = $arrayType[$_POST['type']];
-        $ip = ip2long($_SERVER['REMOTE_ADDR'] ?: ($_SERVER['HTTP_X_FORWARDED_FOR'] ?: $_SERVER['HTTP_CLIENT_IP']));
+        $ip = ip2long($_SERVER['REMOTE_ADDR'] ?: ($_SERVER['HTTP_X_FORWARDED_FOR'] ?: $_SERVER['HTTP_CLIENT_IP'])); //Convert IP
         $vip = '*no-normal-free-listing*';
         if ($_POST['vip'] == true) $vip = '*yes-paying-service*';
         $userId = createUser($conn); // Get id of poster
@@ -968,7 +968,7 @@ switch ($action) {
         $cid = $conn->insert_id; // Get Id created for next insert
 
         $Insert_bak_jreviews_content = "INSERT INTO `bak_jreviews_content` (`contentid`, `jr_emailci`, `jr_district`, `jr_name`, `jr_wechatci`,`jr_typeclas`, `jr_telephoneinf`, `jr_title`, `ipaddress`, `jr_iwantaviplisting` )
-            VALUES ('" . $cid . "', '" . $_POST['email'] . "', '" . $district . "', '" . $_POST['name'] . "', '" . $_POST['wechat'] . "', '" . $type . "', '" . $_POST['telephone'] . "', '" . $_POST['title'] . "', '" . $ip . "', '" . $vip . "')"; // Insert bak_content
+            VALUES ('" . $cid . "', '" . $_POST['email'] . "', '" . $district . "', '" . $_POST['name'] . "', '" . $_POST['wechat'] . "', '" . $type . "', '" . $_POST['telephone'] . "', '" . $_POST['title'] . "', '" . $ip . "', '" . $vip . "')"; // Insert bak_jreviews_content
         $conn->query($Insert_bak_jreviews_content);
         echo json_encode(array('success' => true));
 

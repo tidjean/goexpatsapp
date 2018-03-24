@@ -42,8 +42,8 @@
       </picker>
     </view>
     <view class="vip">
-      <view>I want a VIP listing</view>
-      <switch name="vip" />
+      <view><switch name="vip" /> I want a VIP listing</view>
+      
     </view>
     <view class="btn-area">
       <button formType="submit">Submit</button>

@@ -9,6 +9,7 @@
   </view>
 </view>
 <view class='menu' wx:if="{{display}}">
+<view class='line'>
   <view class="menu">
     <view bindtap="goPlaces" class="menu-item">
       <image src="../pictures/places.png"></image>
@@ -29,6 +30,7 @@
     <view bindtap="goConnects" class="menu-item">
       <image src="../pictures/share.png"></image>
       <text class="text_link">Connect</text>
+    </view>
     </view>
     <view class="menu-item">
     </view>
