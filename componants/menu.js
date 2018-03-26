@@ -109,12 +109,16 @@ Component({
         url: '../classifieds/post'
       })
     },
-    tap: function() {
+    tap: function () {
       this.setData({
         display: !this.data.display,
       });
       console.log(this.data.display);
+    },
+    goMyaccount: function () {
+      wx.navigateTo({
+        url: '../account/account'
+      });
     }
-
   }
 })

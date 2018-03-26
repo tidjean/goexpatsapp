@@ -127,24 +127,6 @@ function image_resize($src, $dst, $width, $height, $crop = 0)
     return $dst;
 }
 
-function getUid($conn)
-{
-    $sql = "SELECT * FROM `bak_users` WHERE `name` LIKE '" . $_GET['alias'] . "' AND `email` LIKE 'wechat@wechat.cn'";
-
-    $result = $conn->query($sql);
-    if (!$result->num_rows > 0) {
-        $sql = "INSERT INTO `bak_users` (`id`, `name`, `username`, `email`, `registerDate`, lastvisitDate, lastResetTime, params)
-         VALUES (NULL, '" . $_POST['alias'] . "', '" . $_POST['alias'] . "', 'wechat@wechat.cn', NOW(), NOW(), NOW(), '{\"timezone\":\"\"}')";
-        $conn->query($sql);
-        $uid = $conn->insert_id;
-    } else {
-        while ($row = $result->fetch_assoc()) {
-            $uid = $row['id'];
-        }
-    }
-    return $uid;
-}
-
 function getMainTags($conn, $id)
 {
     $sql = "SELECT text, value
@@ -206,14 +188,54 @@ function getImage($row)
         $dest = explode('.', $img);
         $dest[count($dest) - 2] = $dest[count($dest) - 2] . '_50_50';
         $dest = implode('.', $dest);
-        if (!file_exists($dest)){
+        if (!file_exists($dest)) {
             image_resize($img, $dest, 50, 50, 1);
         }
         $img = 'https://www.tianjinexpats.com/' . $dest;
-    } 
+    }
     return $img;
 }
 
+function getUserUID($alias, $conn)
+{
+    $sql = "SELECT * FROM `bak_users` WHERE `name` LIKE '" . $alias . "'";
+    $result = $conn->query($sql);
+    if (!$result->num_rows > 0) {
+        define('_JEXEC', 1);
+        define('JPATH_BASE', '.');
+        define('DS', DIRECTORY_SEPARATOR);
+
+        require_once JPATH_BASE . DS . 'includes' . DS . 'defines.php';
+        require_once JPATH_BASE . DS . 'includes' . DS . 'framework.php';
+
+        $app = JFactory::getApplication('site');
+        $app->initialise();
+
+        $udata = array(
+            'name' => $_GET['alias'],
+            'username' => $_GET['alias'],
+            'password' => 'wechat',
+            'email' => 'exemple@tianjinexpats.com',
+            'groups' => array(2), // set the usergroup(s) here (id)
+
+        );
+
+        $user = new JUser;
+
+        try {
+            $user->bind($udata);
+            $user->save();
+            return $user->id;
+
+        } catch (Exception $ex) {
+            echo 'Exception: ', $e->getMessage(), '\n';
+        }
+    } else {
+        while ($row = $result->fetch_assoc()) {
+            return $row['id'];
+        }
+    }
+}
 switch ($action) {
     case 'feed':
 
@@ -272,6 +294,8 @@ switch ($action) {
             $tmp['id'] = $row['id'];
             $tmp['user_rating_png'] = round($row['user_rating'] * 2, 0) / 2;
             $tmp['user_rating'] = substr($row['user_rating'], 0, 3);
+            $tmp['price'] = $row['jr_eventprice'];
+
             $image = json_decode($row['images'])->image_fulltext;
             if ($image == false) {
                 $image = '/miniapp/default.gif';
@@ -359,7 +383,7 @@ switch ($action) {
         if (!isset($_GET['page'])) {
             $_GET['page'] = 0;
         }
-        $page = $_GET['page'] * 20;        
+        $page = $_GET['page'] * 20;
         $sql = "SELECT * FROM `bak_content`
         WHERE `catid` = 65
         ORDER BY `bak_content`.`modified` DESC LIMIT " . $page . ",20";
@@ -379,7 +403,7 @@ switch ($action) {
         if (!isset($_GET['page'])) {
             $_GET['page'] = 0;
         }
-        $page = $_GET['page'] * 20;        
+        $page = $_GET['page'] * 20;
         $sql = "SELECT * FROM `bak_content`
         WHERE `catid` = 56
         ORDER BY `bak_content`.`modified` DESC LIMIT " . $page . ",20";
@@ -450,7 +474,7 @@ switch ($action) {
         $result = $conn->query($sql);
         $results = array();
 
-        while ($row = $result->fetch_assoc()) {            
+        while ($row = $result->fetch_assoc()) {
             $tmp = array();
             $tmp['title'] = $row['title'];
             $tmp['id'] = $row['id'];
@@ -511,8 +535,8 @@ switch ($action) {
             $row['user_rating_png'] = round($row['user_rating'] * 2, 0) / 2; //substr($row['user_rating'],0,3);
             $row['user_rating'] = substr($row['user_rating'], 0, 3);
 
-            $row['introtext'] =  strip_tags($row['introtext']);
-            $row['introtext'] = mb_substr($row['introtext'],0,100). " ...";
+            $row['introtext'] = strip_tags($row['introtext']);
+            $row['introtext'] = mb_substr($row['introtext'], 0, 100) . " ...";
             $ret = $row;
         }
 
@@ -532,7 +556,7 @@ switch ($action) {
         }
 
         //get the reviews
-        $uid = getUid($conn);
+        $uid = getUserUID($conn);
         $sql = "SELECT * FROM `bak_jreviews_comments` WHERE `pid` = " . $_GET['id'] . " AND published = 1 ORDER BY created DESC";
         $result = $conn->query($sql);
         $ret['reviews'] = array();
@@ -543,7 +567,7 @@ switch ($action) {
             $row['created'] = date('d/m/Y', strtotime(substr($row['created'], 0, 10)));
             $row['comments'] = strip_tags($row['comments']);
             $ret['reviews'][] = $row;
-            
+
             if ($row['userid'] == $uid) {
                 $reviewed = true;
             }
@@ -553,9 +577,9 @@ switch ($action) {
         //get events
         $ret['events'] = array();
         $sql = 'SELECT * FROM bak_jreviews_content as jc LEFT JOIN bak_content as c ON jc.contentid = c.id
-         LEFT JOIN bak_jreviews_listing_totals as r ON r.listing_id = c.id  
+         LEFT JOIN bak_jreviews_listing_totals as r ON r.listing_id = c.id
          WHERE c.catid = 228 AND state = 1
-          AND ( jr_eventday >= (NOW()- INTERVAL 1 DAY) OR jr_endday >= NOW())  
+          AND ( jr_eventday >= (NOW()- INTERVAL 1 DAY) OR jr_endday >= NOW())
           AND jr_eventlocation LIKE "*' . $_GET['id'] . '*"';
         $sql .= ' ORDER BY jc.jr_eventday ASC';
         $result = $conn->query($sql);
@@ -592,7 +616,7 @@ switch ($action) {
         //get old events
         $ret['old_events'] = array();
         $sql = 'SELECT * FROM bak_jreviews_content as jc LEFT JOIN bak_content as c ON jc.contentid = c.id
-         LEFT JOIN bak_jreviews_listing_totals as r ON r.listing_id = c.id  
+         LEFT JOIN bak_jreviews_listing_totals as r ON r.listing_id = c.id
          WHERE c.catid = 228 AND state = 1
           AND jr_eventday < (NOW()- INTERVAL 1 DAY)
           AND jr_eventlocation LIKE "*' . $_GET['id'] . '*"';
@@ -643,7 +667,7 @@ switch ($action) {
         $ret = array();
         $result = $conn->query($sql);
 
-       while ($row = $result->fetch_assoc()) {
+        while ($row = $result->fetch_assoc()) {
             $tmp = array();
             $tmp['title'] = $row['title'];
             $tmp['id'] = $row['id'];
@@ -660,6 +684,7 @@ switch ($action) {
                 $tmp['end'] = '';
             }
             $tmp['img'] = getImage($row);
+            $tmp['price'] = $row['jr_eventprice'];
             $ret[] = $tmp;
         }
 
@@ -692,8 +717,8 @@ switch ($action) {
             }
             $ret['title'] = $row['title'];
             $ret['id'] = $row['id'];
-            $ret['introtext'] =  strip_tags($row['introtext']);
-            $ret['introtext'] = mb_substr($ret['introtext'],0,100). " ...";
+            $ret['introtext'] = strip_tags($row['introtext']);
+            $ret['introtext'] = mb_substr($ret['introtext'], 0, 100) . " ...";
             $ret['location']['id'] = str_replace('*', '', $row['jr_eventlocation']);
             $ret['contact_name'] = $row['jr_name'];
             $ret['contact_wechat'] = $row['jr_wechatci'];
@@ -787,20 +812,9 @@ switch ($action) {
         $rest_json = file_get_contents("php://input");
         $_POST = json_decode($rest_json, true);
 
+        $_GET['alias'] = $_POST['alias'];
         //create the user
-        $sql = "SELECT * FROM `bak_users` WHERE `name` LIKE '" . $_POST['alias'] . "' AND `email` LIKE 'wechat@wechat.cn'";
-
-        $result = $conn->query($sql);
-        if (!$result->num_rows > 0) {
-            $sql = "INSERT INTO `bak_users` (`id`, `name`, `username`, `email`, `registerDate`, lastvisitDate, lastResetTime, params)
-             VALUES (NULL, '" . $_POST['alias'] . "', '" . $_POST['alias'] . "', 'wechat@wechat.cn', NOW(), NOW(), NOW(), '{\"timezone\":\"\"}')";
-            $conn->query($sql);
-            $uid = $conn->insert_id;
-        } else {
-            while ($row = $result->fetch_assoc()) {
-                $uid = $row['id'];
-            }
-        }
+        $uid = getUserUID($_GET['alias'], $conn);
 
         //insert the comment
         $sql = "INSERT INTO `bak_jreviews_comments` (`id`, `pid`, `listing_type_id`, `mode`, `created`, `modified`, `userid`, `name`, `username`, `email`, `location`, `title`, `comments`, `author`, `rating`, `published`, `ipaddress`, `posts`, `owner_reply_text`, `owner_reply_created`, `owner_reply_approved`, `owner_reply_note`, `vote_helpful`, `vote_total`, `review_note`, `media_count`, `video_count`, `photo_count`, `audio_count`, `attachment_count`)
@@ -873,7 +887,7 @@ switch ($action) {
         preg_match('#<head.*?</head>#si', $page, $head, PREG_OFFSET_CAPTURE);
 
         $html = ($head{0}) {0} . ($matches{0}) {0};
-        
+
         echo $html;
         break;
     case "title":
@@ -883,13 +897,13 @@ switch ($action) {
         while ($row = $result->fetch_assoc()) {
             $title = $row['title'];
         }
-        echo json_encode(array('success' => true, 'title' => $title), JSON_UNESCAPED_UNICODE);        
+        echo json_encode(array('success' => true, 'title' => $title), JSON_UNESCAPED_UNICODE);
         break;
     case 'classifieds':
         if (!isset($_GET['page'])) {
             $_GET['page'] = 0;
         }
-        
+
         $page = $_GET['page'] * 20;
         $sql = "SELECT * FROM `bak_jreviews_content` as jc
         LEFT JOIN `bak_content` as c ON jc.contentid = c.id WHERE jr_typeclas LIKE '*" . $_GET['type'] . "*' AND state = 1
@@ -913,7 +927,7 @@ switch ($action) {
         FROM `bak_jreviews_content` as jc
         LEFT JOIN `bak_content` as c ON jc.contentid = c.id
         WHERE c.id = " . $_GET['id'];
-        $result = $conn->query($sql);        
+        $result = $conn->query($sql);
         $ret = [];
         while ($row = $result->fetch_assoc()) {
             $ret['wechat'] = $row['jr_wechatci'];
@@ -923,11 +937,11 @@ switch ($action) {
             $ret['web'] = $row['jr_web'];
             $ret['desc'] = $row['introtext'];
             $ret['title'] = $row['title'];
-            $ret['date'] = date('D, d M Y', strtotime($row['created']));            
+            $ret['date'] = date('D, d M Y', strtotime($row['created']));
         }
         echo json_encode(array('success' => true, 'obj' => $ret), JSON_UNESCAPED_UNICODE);
         break;
-        case 'post_classified':
+    case 'post_classified':
         $rest_json = file_get_contents("php://input"); //Text Formatation
         $_POST = json_decode($rest_json, true);
         //echo $_POST;
@@ -938,17 +952,19 @@ switch ($action) {
         $type = $_POST['type'];
         $ip = ip2long($_SERVER['REMOTE_ADDR'] ?: ($_SERVER['HTTP_X_FORWARDED_FOR'] ?: $_SERVER['HTTP_CLIENT_IP']));
         $vip = '*no-normal-free-listing*';
-        if ($_POST['vip'] == true) $vip = '*yes-paying-service*';
+        if ($_POST['vip'] == true) {
+            $vip = '*yes-paying-service*';
+        }
+
         $userId = createUser($conn); // Get id of poster
-        
-        $catid = 227; // ? 
+
+        $catid = 227; // ?
 
         $alias = str_replace(' ', '-', $_POST['title']); // Convert title
         $sql = "INSERT INTO `bak_content` (`title`,`alias`, `introtext`, `created_by`, `created`, `catid`, `access` )
             VALUES ( '" . $_POST['title'] . "', '" . $alias . "' , '" . $_POST['description'] . "', '" . $userId . "', NOW() , '" . $catid . "', 1)"; // Insert bak_content
         $conn->query($sql);
         $cid = $conn->insert_id; // Get Id created for next insert
-
 
         $Insert_bak_jreviews_content = "INSERT INTO `bak_jreviews_content` (`contentid`, `jr_emailci`, `jr_district`, `jr_name`, `jr_wechatci`,`jr_typeclas`, `jr_telephoneinf`, `jr_title`, `ipaddress`, `jr_iwantaviplisting` )
             VALUES ('" . $cid . "', '" . $_POST['email'] . "', '" . $district . "', '" . $_POST['name'] . "', '" . $_POST['wechat'] . "', '" . $type . "', '" . $_POST['telephone'] . "', '" . $_POST['title'] . "', '" . $ip . "', '" . $vip . "')"; // Insert bak_content
@@ -958,11 +974,11 @@ switch ($action) {
 
     case 'init':
         $sql = "SELECT DISTINCT jr_district
-  FROM bak_jreviews_content 
-  ORDER BY jr_district";
+            FROM bak_jreviews_content
+            ORDER BY jr_district";
         $sqlTypeclas = "SELECT DISTINCT jr_typeclas
-  FROM bak_jreviews_content 
-  ORDER BY jr_typeclas";
+            FROM bak_jreviews_content
+            ORDER BY jr_typeclas";
 
         $ret = array();
         $typeclas = array();
@@ -983,10 +999,68 @@ switch ($action) {
 
         echo json_encode(array('success' => true, 'obj' => $ret, 'typeclas' => $typeclas), JSON_UNESCAPED_UNICODE);
 
-
         break;
 
+    case 'user':
+        include_once "wxBizDataCrypt.php";
+        $appid = 'wx57d2f234802d3fda';
+        $sessionKey = $_GET['code'];
 
+        $encryptedData = $_GET['data'];
+
+        $iv = $_GET['iv'];
+
+        $pc = new WXBizDataCrypt($appid, $sessionKey);
+        $errCode = $pc->decryptData($encryptedData, $iv, $data);
+
+        // echo json_encode(array('success' => true, 'obj' => $data), JSON_UNESCAPED_UNICODE);
+
+        if ($errCode == 0) {
+            print($data . "good\n");
+        } else {
+            print($errCode . "--error\n");
+        }
+        die();
+
+        $uid = getUserUID($_GET['alias'], $conn);
+        $sql = "SELECT * FROM `bak_users` WHERE `id` = " . $uid;
+        $result = $conn->query($sql);
+        $ret = [];
+        while ($row = $result->fetch_assoc()) {
+            $ret['uid'] = $row['id'];
+            $ret['email'] = $row['email'];
+            $ret['name'] = $row['username'];
+        }
+        echo json_encode(array('success' => true, 'obj' => $ret), JSON_UNESCAPED_UNICODE);
+        break;
+    case 'save_user':
+        $rest_json = file_get_contents("php://input");
+        $_POST = json_decode($rest_json, true);
+
+        define('_JEXEC', 1);
+        define('JPATH_BASE', '.'); //dirname(__FILE__) );//this is when we are in the root
+        define('DS', DIRECTORY_SEPARATOR);
+
+        require_once 'includes/defines.php';
+        require_once 'includes/framework.php';
+
+        $mainframe = &JFactory::getApplication('site');
+        $mainframe->initialise();
+
+        if ($_POST['password'] != '') {
+            jimport('joomla.user.helper');
+            $salt = JUserHelper::genRandomPassword(32);
+            $crypt = JUserHelper::getCryptedPassword($_POST['password'], $salt);
+            $password = $crypt . ':' . $salt;
+            $sql = "UPDATE `bak_users` SET `password` = '" . $password . "' WHERE `bak_users`.`id` = " . $_POST['id'];
+            $conn->query($sql);
+        }
+
+        $sql = "UPDATE `bak_users` SET `email` = '" . $_POST['email'] . "' WHERE `bak_users`.`id` = " . $_POST['id'];
+        $conn->query($sql);
+        echo json_encode(array('success' => true, 'message' => 'Ok'));
+
+        break;
     default:
         # code...
         echo json_encode(array('success' => false, 'message' => 'no action'));
@@ -994,4 +1068,3 @@ switch ($action) {
 }
 
 $conn->close();
-

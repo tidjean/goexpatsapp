@@ -1,0 +1,25 @@
+/* pages/account/account.wxss */
+
+.avatar {
+  text-align: center;
+}
+
+.avatar image {
+  width: 100px;
+  height: 100px;
+  border-radius: 100px;
+  margin: auto;
+}
+
+.nikename {
+  text-align: center;
+}
+
+input {
+  border:1px double gray;
+  margin: 10px 5px;
+}
+
+.body {
+  margin-top: 30px;
+}
