@@ -1,8 +1,8 @@
 /* componants/menu.wxss */
 
 .menu-item {
-  width: 15%;
-  min-height:81px;
+  width: 20%;
+  min-height:85px;
   text-align: center;
   float: left;
 }

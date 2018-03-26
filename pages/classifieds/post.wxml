@@ -2,48 +2,50 @@
 
 <view class="form-style">
   <form bindsubmit="formSubmit" bindreset="formReset">
-    <view class="part">
-    <view >Contact</view>
-      <view >
-        <view >Name</view>
-        <input class="section" name="name" placeholder="please put your name" />
-      </view>
-      <view >
-        <view >Wechat</view>
-        <input class="section" name="wechat" placeholder="please put your wechat ID" />
-      </view>
-      <view >
-        <view >Telephone</view>
-        <input class="section" name="telephone" placeholder="please put telephone number" />
-      </view>
-      <view >
-        <view >Email</view>
-        <input class="section" name="email" placeholder="please put your email" />
-      </view>
-    </view>
-    <view >
-      <view >Title</view>
+    <view>
+      <view>Title</view>
       <input class="section" name="title" placeholder="please put your title" />
     </view>
-    <view >
-      <view >Type</view>
+    <view>
+      <view>Type</view>
       <picker class="section" name="type" mode="selector" range="{{type}}" value="{{indexType}}" bindchange="selectType">
         <text>{{type[indexType]}}</text>
       </picker>
     </view>
-    <view >
-      <view >Descrition</view>
+    <view>
+      <view>Descrition</view>
       <textarea class="section" name="description" placeholder="please put your descrition"></textarea>
     </view>
-    <view >
-      <view >District</view>
+    <view class="part">
+      <view>Contact</view>
+      <view>
+        <view>Name</view>
+        <input class="section" name="name" placeholder="please put your name" />
+      </view>
+      <view>
+        <view>Wechat</view>
+        <input class="section" name="wechat" placeholder="please put your wechat ID" />
+      </view>
+      <view>
+        <view>Telephone</view>
+        <input class="section" name="telephone" placeholder="please put telephone number" />
+      </view>
+      <view>
+        <view>Email</view>
+        <input class="section" name="email" placeholder="please put your email" />
+      </view>
+    </view>
+
+    <view>
+      <view>District</view>
       <picker class="section" name="district" mode="selector" range="{{district}}" value="{{indexDistric}}" bindchange="selectDistrict">
         <text>{{district[indexDistric]}}</text>
       </picker>
     </view>
     <view class="vip">
-      <view><switch name="vip" /> I want a VIP listing</view>
-      
+      <view>
+        <switch name="vip" /> I want a VIP listing</view>
+
     </view>
     <view class="btn-area">
       <button formType="submit">Submit</button>
