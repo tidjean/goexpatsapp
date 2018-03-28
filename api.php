@@ -947,7 +947,7 @@ switch ($action) {
         }
         echo json_encode(array('success' => true, 'obj' => $ret), JSON_UNESCAPED_UNICODE);
         break;
-        case 'post_classified':
+        case 'post_classified': 
             $rest_json = file_get_contents("php://input"); //Text Formatation
         $_POST = json_decode($rest_json, true);
 
@@ -970,7 +970,7 @@ switch ($action) {
         $Insert_bak_jreviews_content = "INSERT INTO `bak_jreviews_content` (`contentid`, `jr_emailci`, `jr_district`, `jr_name`, `jr_wechatci`,`jr_typeclas`, `jr_telephoneinf`, `jr_title`, `ipaddress`, `jr_iwantaviplisting` )
             VALUES ('" . $cid . "', '" . $_POST['email'] . "', '" . $district . "', '" . $_POST['name'] . "', '" . $_POST['wechat'] . "', '" . $type . "', '" . $_POST['telephone'] . "', '" . $_POST['title'] . "', '" . $ip . "', '" . $vip . "')"; // Insert bak_jreviews_content
         $conn->query($Insert_bak_jreviews_content);
-        echo json_encode(array('success' => true));
+        echo json_encode(array('success' => true)); 
 
             break;
     default:
