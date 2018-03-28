@@ -188,7 +188,6 @@ function getTagsColumns($conn)
     return $tagsColumns;
 }
 
-<<<<<<< c1f3afe43d92b8f4ae45a2273cc4bab426c7cbaa
 function getImage($row)
 {
     $img = '';
@@ -213,25 +212,6 @@ function getImage($row)
         $img = 'https://www.tianjinexpats.com/' . $dest;
     } 
     return $img;
-=======
-function createUser($conn)
-{
-    //create the user
-    $sql = "SELECT * FROM `bak_users` WHERE `name` LIKE '" . $_POST['alias'] . "' AND `email` LIKE 'wechat@wechat.cn'"; // Looking for User
-
-    $result = $conn->query($sql);
-    if (!$result->num_rows > 0) { // if not found
-        $sql = "INSERT INTO `bak_users` (`id`, `name`, `username`, `email`, `registerDate`, lastvisitDate, lastResetTime, params) 
-             VALUES (NULL, '" . $_POST['alias'] . "', '" . $_POST['alias'] . "', 'wechat@wechat.cn', NOW(), NOW(), NOW(), '{\"timezone\":\"\"}')"; // Create him
-        $conn->query($sql);
-        $uid = $conn->insert_id;
-    } else {
-        while ($row = $result->fetch_assoc()) { //If found
-            $uid = $row['id'];
-        }
-    }
-    return $uid;// Return id
->>>>>>> Post classi
 }
 
 switch ($action) {
@@ -431,10 +411,17 @@ switch ($action) {
         }
 
         $sql = "SELECT *
+<<<<<<< 59ec92f6d7c8bda4f64e0dbf82a323300e8a93e8
             FROM `bak_jreviews_content` as jc
             LEFT JOIN `bak_content` as c ON jc.contentid = c.id
             LEFT JOIN `bak_jreviews_listing_totals` as r ON r.listing_id = c.id
             WHERE state = 1";
+=======
+        FROM `bak_jreviews_content` as jc
+        LEFT JOIN `bak_content` as c ON jc.contentid = c.id
+        LEFT JOIN `bak_jreviews_listing_totals` as r ON r.listing_id = c.id
+        WHERE state = 1";
+>>>>>>> few fix
 
         if ($_GET["tag"] == 49 || !isset($_GET['tag'])) {
             $tags = getMainTags($conn, 49);
@@ -947,8 +934,8 @@ switch ($action) {
         }
         echo json_encode(array('success' => true, 'obj' => $ret), JSON_UNESCAPED_UNICODE);
         break;
-        case 'post_classified': 
-            $rest_json = file_get_contents("php://input"); //Text Formatation
+    case 'post_classified': 
+        $rest_json = file_get_contents("php://input"); //Text Formatation
         $_POST = json_decode($rest_json, true);
 
         $arrayDistrict = array('*beichen*', '*tanggu*', '*country-side*', '*delivery-online*', '*dongli*', '*hebei*', '*hedong*', '*he-ping*', '*hexi*', '*hongqiao*', '*jinan*', '*nankai*', '*other-cities*', '*xiqing*');
@@ -962,17 +949,16 @@ switch ($action) {
         $catid = 227;
         
         $alias = str_replace(' ', '-', $_POST['title']); // Convert title
-        $sql = "INSERT INTO `bak_content` (`title`,`alias`, `introtext`, `created_by`, `created`, `catid`, `access` )
-            VALUES ( '" . $_POST['title'] . "', '" . $alias . "' , '" . $_POST['description'] . "', '" . $userId . "', NOW() , '" . $catid . "', 1)"; // Insert bak_content
+        $sql = "INSERT INTO `bak_content` (`title`,`alias`, `introtext`, `fulltext`, `images`, `urls`, `attribs`, `metadesc`, `metakey`, `metadata`, `language`, `xreference`, `fakehits`, `appview`, `created_by`, `modified`, `created`, `catid`, `access` )
+            VALUES ( '" . $_POST['title'] . "', '" . $alias . "' , '" . $_POST['description'] . "', '" . $_POST['description'] . "', '', '', '', '', '', '', '', '', 0, 0, '" . $userId . "', NOW(), NOW() , '" . $catid . "', 1)"; // Insert bak_content
         $conn->query($sql);
         $cid = $conn->insert_id; // Get Id created for next insert
 
         $Insert_bak_jreviews_content = "INSERT INTO `bak_jreviews_content` (`contentid`, `jr_emailci`, `jr_district`, `jr_name`, `jr_wechatci`,`jr_typeclas`, `jr_telephoneinf`, `jr_title`, `ipaddress`, `jr_iwantaviplisting` )
             VALUES ('" . $cid . "', '" . $_POST['email'] . "', '" . $district . "', '" . $_POST['name'] . "', '" . $_POST['wechat'] . "', '" . $type . "', '" . $_POST['telephone'] . "', '" . $_POST['title'] . "', '" . $ip . "', '" . $vip . "')"; // Insert bak_jreviews_content
         $conn->query($Insert_bak_jreviews_content);
-        echo json_encode(array('success' => true)); 
-
-            break;
+        echo json_encode(array('success' => true));
+        break;
     default:
         # code...
         echo json_encode(array('success' => false, 'message' => 'no action'));
