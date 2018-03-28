@@ -32,10 +32,10 @@ Page({
           wx.hideLoading();
           wx.showModal({
             title: 'Thank you', content: 'Your post will be approved by our admins.', 
-            // success:
-            // wx.redirectTo({
-            //   url: '/pages/index/index'
-            // }), 
+            success:
+            wx.redirectTo({
+              url: '/pages/index/index'
+            }), 
             showCancel: false, confirmText: 'Ok'
           });
         }
