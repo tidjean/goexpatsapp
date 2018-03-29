@@ -16,7 +16,8 @@ Page({
     var data = {
       id: that.data.user.uid,
       password: e.detail.value.password,
-      email: e.detail.value.email
+      email: e.detail.value.email,
+      name: e.detail.value.name
     };
     wx.request({
       url: 'https://www.tianjinexpats.com/api.php?action=save_user',
@@ -58,7 +59,6 @@ Page({
       success: function (res) {
         if (res.code) {
           //Initiate network request
-          console.log(res)
           code = res.code;
           wx.getUserInfo({
             success: function (resU) {
@@ -66,10 +66,23 @@ Page({
               that.setData({
                 user: resU.userInfo
               });
+              var data = {
+                code: code,
+                alias: resU.userInfo.nickName
+              };
               wx.request({
-                url: 'https://www.tianjinexpats.com/api.php?action=user&code=' + code + '&data=' + resU.encryptedData + '&iv=' + resU.iv,
-                success: function (res2) {
-                  console.log(res2);
+                url: 'https://www.tianjinexpats.com/api.php?action=user',
+                method: 'POST',
+                data: data,
+                success: function (res) {
+                  var tmp = Object.assign(res.data.obj, resU.userInfo);
+                  that.setData({
+                    user: tmp
+                  });
+                  wx.hideLoading();
+                },
+                fail: function () {
+                  wx.hideLoading();
                 }
               })
             }

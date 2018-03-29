@@ -196,9 +196,26 @@ function getImage($row)
     return $img;
 }
 
+<<<<<<< 6859966f20c7381cf755b9ffff9a3189c534a60f
 function getUserUID($alias, $conn)
 {
     $sql = "SELECT * FROM `bak_users` WHERE `name` LIKE '" . $alias . "'";
+=======
+function getUserUID ($alias, $conn) {
+    $appid = 'wx57d2f234802d3fda';
+    $secret = '97c7b4a1af6a71055ea0d5807f6f0bbb';
+
+    $rest_json = file_get_contents("php://input");
+    $_POST = json_decode($rest_json, true);
+
+    //get the sessionkey
+    $url = "https://api.weixin.qq.com/sns/jscode2session?appid=".$appid."&secret=".$secret."&js_code=".$_POST['code']."&grant_type=authorization_code";
+    $res = file_get_contents($url);
+    $openId = json_decode($res)->openid;
+    
+    
+    $sql = "SELECT * FROM `bak_users` WHERE `name` LIKE '" . $openId ."'";
+>>>>>>> openId implementation
     $result = $conn->query($sql);
     if (!$result->num_rows > 0) {
         define('_JEXEC', 1);
@@ -212,11 +229,19 @@ function getUserUID($alias, $conn)
         $app->initialise();
 
         $udata = array(
+<<<<<<< 6859966f20c7381cf755b9ffff9a3189c534a60f
             'name' => $_GET['alias'],
             'username' => $_GET['alias'],
             'password' => 'wechat',
             'email' => 'exemple@tianjinexpats.com',
             'groups' => array(2), // set the usergroup(s) here (id)
+=======
+            'name'=>$openId,
+            'username'=>$alias,
+            'password'=>'wechat',
+            'email'=>'exemple@tianjinexpats.com',
+            'groups'=>array(2), // set the usergroup(s) here (id)
+>>>>>>> openId implementation
 
         );
 
@@ -556,7 +581,7 @@ switch ($action) {
         }
 
         //get the reviews
-        $uid = getUserUID($conn);
+        // $uid = getUserUID($conn);
         $sql = "SELECT * FROM `bak_jreviews_comments` WHERE `pid` = " . $_GET['id'] . " AND published = 1 ORDER BY created DESC";
         $result = $conn->query($sql);
         $ret['reviews'] = array();
@@ -1002,28 +1027,8 @@ switch ($action) {
         break;
 
     case 'user':
-        include_once "wxBizDataCrypt.php";
-        $appid = 'wx57d2f234802d3fda';
-        $sessionKey = $_GET['code'];
-
-        $encryptedData = $_GET['data'];
-
-        $iv = $_GET['iv'];
-
-        $pc = new WXBizDataCrypt($appid, $sessionKey);
-        $errCode = $pc->decryptData($encryptedData, $iv, $data);
-
-        // echo json_encode(array('success' => true, 'obj' => $data), JSON_UNESCAPED_UNICODE);
-
-        if ($errCode == 0) {
-            print($data . "good\n");
-        } else {
-            print($errCode . "--error\n");
-        }
-        die();
-
-        $uid = getUserUID($_GET['alias'], $conn);
-        $sql = "SELECT * FROM `bak_users` WHERE `id` = " . $uid;
+        $uid = getUserUID($_POST['alias'], $conn);
+        $sql = "SELECT * FROM `bak_users` WHERE `id` = " . $uid ;
         $result = $conn->query($sql);
         $ret = [];
         while ($row = $result->fetch_assoc()) {
@@ -1037,14 +1042,14 @@ switch ($action) {
         $rest_json = file_get_contents("php://input");
         $_POST = json_decode($rest_json, true);
 
-        define('_JEXEC', 1);
-        define('JPATH_BASE', '.'); //dirname(__FILE__) );//this is when we are in the root
-        define('DS', DIRECTORY_SEPARATOR);
-
-        require_once 'includes/defines.php';
-        require_once 'includes/framework.php';
-
-        $mainframe = &JFactory::getApplication('site');
+        define( '_JEXEC', 1 );
+        define('JPATH_BASE', '.');
+        define( 'DS', DIRECTORY_SEPARATOR );
+        
+        require_once ('includes/defines.php' );
+        require_once ( 'includes/framework.php' );
+        
+        $mainframe =& JFactory::getApplication('site');
         $mainframe->initialise();
 
         if ($_POST['password'] != '') {
@@ -1056,7 +1061,7 @@ switch ($action) {
             $conn->query($sql);
         }
 
-        $sql = "UPDATE `bak_users` SET `email` = '" . $_POST['email'] . "' WHERE `bak_users`.`id` = " . $_POST['id'];
+        $sql = "UPDATE `bak_users` SET `email` = '" . $_POST['email'] . "' , `username` = '".$_POST['name']."' WHERE `bak_users`.`id` = " . $_POST['id'];
         $conn->query($sql);
         echo json_encode(array('success' => true, 'message' => 'Ok'));
 
