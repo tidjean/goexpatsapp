@@ -20,7 +20,7 @@ Page({
       name: e.detail.value.name
     };
     wx.request({
-      url: 'https://www.tianjinexpats.com/api.php?action=save_user',
+      url: 'https://www.tianjinexpats.com/api.php?object=user&action=save',
       method: 'POST',
       data: data,
       success: function (res) {
@@ -72,9 +72,8 @@ Page({
                 code: code,
                 alias: resU.userInfo.nickName
               };
-              console.log('data:', data);
               wx.request({
-                url: 'https://www.tianjinexpats.com/api.php?action=user',
+                url: 'https://www.tianjinexpats.com/api.php?object=user&action=get',
                 method: 'POST',
                 data: data,
                 success: function (res) {

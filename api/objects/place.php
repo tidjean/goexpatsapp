@@ -1,0 +1,341 @@
+<?php
+class Place extends DefaultClass
+{
+    public function getAll()
+    {
+        if (!isset($_GET['page'])) {
+            $_GET['page'] = 0;
+        }
+
+        $sql = "SELECT *
+            FROM `bak_jreviews_content` as jc
+            LEFT JOIN `bak_content` as c ON jc.contentid = c.id
+            LEFT JOIN `bak_jreviews_listing_totals` as r ON r.listing_id = c.id
+            WHERE state = 1";
+
+        if ($_GET["tag"] == 49 || !isset($_GET['tag'])) {
+            $tags = $this->getMainTags(49);
+            $sql .= " AND (";
+            foreach ($tags as $k => $tag) {
+                if ($k == 0) {
+                    $sql .= " jr_businesstype like '%" . $tag["value"] . "%'";
+                } else {
+                    $sql .= " OR jr_businesstype like '%" . $tag["value"] . "%'";
+                }
+            }
+            $sql .= ")";
+
+            if (isset($_GET['name'])) {
+                $sql .= " AND c.title LIKE '%" . $_GET['name'] . "%'";
+            }
+        } else {
+            $sql .= " AND ( jr_businesstype like '%*" . $_GET["tag"] . "*%'";
+            $tagsColumns = $this->getTagsColumns();
+            foreach ($tagsColumns as $columns) {
+                $sql .= " OR " . $columns . " like '%*" . $_GET["tag"] . "*%'";
+            }
+            $sql .= ")";
+        }
+
+        if (!isset($_GET['page'])) {
+            $_GET['page'] = 0;
+        }
+        $page = $_GET['page'] * 20;
+        $sql .= " ORDER BY jc.featured DESC, r.user_rating DESC, r.user_rating_count DESC
+                    LIMIT " . $page . ",20";
+
+        $result = $this->conn->query($sql);
+        $results = array();
+
+        while ($row = $result->fetch_assoc()) {
+            $tmp = array();
+            $tmp['title'] = $row['title'];
+            $tmp['id'] = $row['id'];
+            $tmp['user_rating_png'] = round($row['user_rating'] * 2, 0) / 2; //substr($row['user_rating'],0,3);
+            $tmp['user_rating'] = substr($row['user_rating'], 0, 3);
+            $tmp['img'] = $this->getImage($row);
+            $ret[] = $tmp;
+        }
+
+        //get tags
+        if (isset($_GET['tag'])) {
+            $pid = $_GET['tag'];
+        } else {
+            $pid = 49;
+        }
+        if ($pid == 49) {
+            $tags = $this->getMainTags($pid);
+        } else {
+            $tags = $this->getSubTags($pid);
+        }
+
+        echo json_encode(
+            array('success' => true, 'obj' => $this->utf8ize($ret), 'options' => array(
+                'tags' => $tags,
+            )), JSON_UNESCAPED_UNICODE);
+    }
+
+    public function get()
+    {
+        $sql = "SELECT * FROM bak_jreviews_content as jc
+        LEFT JOIN bak_content as c ON jc.contentid = c.id
+        LEFT JOIN bak_jreviews_listing_totals as r ON r.listing_id = c.id
+        WHERE c.`id` = " . $_GET['id'];
+        $result = $this->conn->query($sql);
+        $ret = array();
+        while ($row = $result->fetch_assoc()) {
+            //get the tags
+            $listTags = array();
+            $tagsColumns = $this->getTagsColumns();
+            foreach ($tagsColumns as $column) {
+                $tmp = explode('*', $row[$column]);
+                foreach ($tmp as $t) {
+                    if ($t != '') {
+                        $listTags[] = "'" . $t . "'";
+                    }
+                }
+
+            }
+            $listTags = implode(',', $listTags);
+            $sql = "SELECT text, value FROM `bak_jreviews_fieldoptions` WHERE `value` in (" . $listTags . ")";
+            $result2 = $this->conn->query($sql);
+            $row['tags'] = array();
+            while ($row2 = $result2->fetch_assoc()) {
+                $row['tags'][] = $row2;
+            }
+
+            //user rating
+            $this->hitpp($_GET['id'], $row['hits'], $row['fakehits']);
+            $row['user_rating_png'] = round($row['user_rating'] * 2, 0) / 2; //substr($row['user_rating'],0,3);
+            $row['user_rating'] = substr($row['user_rating'], 0, 3);
+
+            $row['introtext'] = strip_tags($row['introtext']);
+            $row['introtext'] = mb_substr($row['introtext'], 0, 100) . " ...";
+            $ret = $row;
+        }
+
+        //get the district
+        $sql = "SELECT * FROM `bak_jreviews_fieldoptions` WHERE value LIKE '" . str_replace('*', '', $ret['jr_district']) . "'";
+        $result = $this->conn->query($sql);
+        while ($row = $result->fetch_assoc()) {
+            $ret['district'] = $row['text'];
+        }
+
+        //get the pictures
+        $sql = "SELECT * FROM `bak_jreviews_media` WHERE `listing_id` = " . $_GET['id'];
+        $result = $this->conn->query($sql);
+        $ret['pictures'] = array();
+        while ($row = $result->fetch_assoc()) {
+            $ret['pictures'][] = $row['rel_path'] . $row['filename'] . '.' . $row['file_extension'];
+        }
+
+        //get the reviews
+        $uid = $this->getUid();
+        $sql = "SELECT * FROM `bak_jreviews_comments` WHERE `pid` = " . $_GET['id'] . " AND published = 1 ORDER BY created DESC";
+        $result = $this->conn->query($sql);
+        $ret['reviews'] = array();
+        $reviewed = false;
+        while ($row = $result->fetch_assoc()) {
+            $row['rating'] = substr($row['rating'], 0, 3);
+            $row['rating_png'] = round($row['rating'] * 2, 0) / 2;
+            $row['created'] = date('d/m/Y', strtotime(substr($row['created'], 0, 10)));
+            $row['comments'] = strip_tags($row['comments']);
+            $ret['reviews'][] = $row;
+
+            if ($row['userid'] == $uid) {
+                $reviewed = true;
+            }
+        }
+        $ret['reviewed'] = $reviewed;
+
+        //get events
+        $ret['events'] = array();
+        $sql = 'SELECT * FROM bak_jreviews_content as jc LEFT JOIN bak_content as c ON jc.contentid = c.id
+         LEFT JOIN bak_jreviews_listing_totals as r ON r.listing_id = c.id
+         WHERE c.catid = 228 AND state = 1
+          AND ( jr_eventday >= (NOW()- INTERVAL 1 DAY) OR jr_endday >= NOW())
+          AND jr_eventlocation LIKE "*' . $_GET['id'] . '*"';
+        $sql .= ' ORDER BY jc.jr_eventday ASC';
+        $result = $this->conn->query($sql);
+        while ($row = $result->fetch_assoc()) {
+            $tmp = array();
+            $tmp['title'] = $row['title'];
+            $tmp['id'] = $row['id'];
+            $tmp['date'] = date('D, d M Y', strtotime($row['jr_eventday']));
+            if ($row['jr_timestart'] != '') {
+                $tmp['date'] .= ' at ' . $row['jr_timestart'];
+            }
+            if ($row['jr_endday'] != '0000-00-00 00:00:00') {
+                $tmp['end'] = date('D, d M Y', strtotime($row['jr_endday']));
+                if ($row['jr_timeend'] != '') {
+                    $tmp['end'] .= ' at ' . $row['jr_timeend'];
+                }
+            } else {
+                $tmp['end'] = '';
+            }
+            $image = json_decode($row['images'])->image_fulltext;
+
+            if ($image == false) {
+                $image = '/miniapp/default.gif';
+            } else {
+                $image = $image;
+            }
+            $dest = explode('.', $image);
+            $dest[count($dest) - 2] = $dest[count($dest) - 2] . '_50_50';
+            $dest = implode('.', $dest);
+            $tmp['img'] = $this->image_resize($image, $dest, 50, 50, 1);
+            $ret['events'][] = $tmp;
+        }
+
+        //get old events
+        $ret['old_events'] = array();
+        $sql = 'SELECT * FROM bak_jreviews_content as jc LEFT JOIN bak_content as c ON jc.contentid = c.id
+         LEFT JOIN bak_jreviews_listing_totals as r ON r.listing_id = c.id
+         WHERE c.catid = 228 AND state = 1
+          AND jr_eventday < (NOW()- INTERVAL 1 DAY)
+          AND jr_eventlocation LIKE "*' . $_GET['id'] . '*"';
+        $sql .= ' ORDER BY jc.jr_eventday DESC LIMIT 0, 10';
+
+        $result = $this->conn->query($sql);
+        while ($row = $result->fetch_assoc()) {
+            $tmp = array();
+            $tmp['title'] = $row['title'];
+            $tmp['id'] = $row['id'];
+            $tmp['date'] = date('D, d M Y', strtotime($row['jr_eventday']));
+            if ($row['jr_timestart'] != '') {
+                $tmp['date'] .= ' at ' . $row['jr_timestart'];
+            }
+            if ($row['jr_endday'] != '0000-00-00 00:00:00') {
+                $tmp['end'] = date('D, d M Y', strtotime($row['jr_endday']));
+                if ($row['jr_timeend'] != '') {
+                    $tmp['end'] .= ' at ' . $row['jr_timeend'];
+                }
+            } else {
+                $tmp['end'] = '';
+            }
+            $image = json_decode($row['images'])->image_fulltext;
+
+            if ($image == false) {
+                $image = '/miniapp/default.gif';
+            } else {
+                $image = $image;
+            }
+            $dest = explode('.', $image);
+            $dest[count($dest) - 2] = $dest[count($dest) - 2] . '_50_50';
+            $dest = implode('.', $dest);
+            $tmp['img'] = $this->image_resize($image, $dest, 50, 50, 1);
+            $ret['old_events'][] = $tmp;
+        }
+
+        echo json_encode(array('success' => true, 'obj' => $this->utf8ize($ret)), JSON_UNESCAPED_UNICODE);
+    }
+
+    public function getAllReviews()
+    {
+        $sql = "SELECT c.title as title , r.title as titleReview, jc.contentid, r.rating, c.created, c.images
+                FROM `bak_jreviews_comments` as r
+                JOIN bak_jreviews_content as jc ON jc.contentid = r.pid
+                LEFT JOIN bak_content as c ON jc.contentid = c.id
+                WHERE (r.published = 1 AND r.listing_type_id  = 1)
+                ORDER BY r.`created` DESC
+                LIMIT 40";
+        $result = $this->conn->query($sql);
+        $ret = array();
+        while ($row = $result->fetch_assoc()) {
+            $tmp = array();
+            $tmp['rating'] = substr($row['rating'], 0, 3);
+            $tmp['rating_png'] = round($row['rating'] * 2, 0) / 2;
+            $tmp['created'] = date('d/m/Y', strtotime(substr($row['created'], 0, 10)));
+            $tmp['title'] = $row['title'];
+
+            $tmp['titleReview'] = $row['titleReview'];
+            $tmp['idReview'] = $row['contentid'];
+            $tmp['imgReview'] = $this->getImage($row);
+            $ret[] = $tmp;
+        }
+        echo json_encode(array('success' => true, 'obj' => $this->utf8ize($ret)), JSON_UNESCAPED_UNICODE);
+    }
+
+    function postReview() {
+                // curl -H "Content-Type: application/json" -X POST -d '{"title":"title test", "comment":"commentABC", "alias":"test123","place_id":"2931", "environment":"4", "quality":"4", "service":"4", "price":"4", "expatready":"4"}' http://ltj.com/api2.php?action=post_review
+        $rest_json = file_get_contents("php://input");
+        $_POST = json_decode($rest_json, true);
+
+        //create the user
+        $sql = "SELECT * FROM `bak_users` WHERE `name` LIKE '" . $_POST['alias'] . "' AND `email` LIKE 'wechat@wechat.cn'";
+
+        $result = $this->conn->query($sql);
+        if (!$result->num_rows > 0) {
+            $sql = "INSERT INTO `bak_users` (`id`, `name`, `username`, `email`, `registerDate`, lastvisitDate, lastResetTime, params)
+             VALUES (NULL, '" . $_POST['alias'] . "', '" . $_POST['alias'] . "', 'wechat@wechat.cn', NOW(), NOW(), NOW(), '{\"timezone\":\"\"}')";
+            $this->conn->query($sql);
+            $uid = $this->conn->insert_id;
+        } else {
+            while ($row = $result->fetch_assoc()) {
+                $uid = $row['id'];
+            }
+        }
+
+        //insert the comment
+        $sql = "INSERT INTO `bak_jreviews_comments` (`id`, `pid`, `listing_type_id`, `mode`, `created`, `modified`, `userid`, `name`, `username`, `email`, `location`, `title`, `comments`, `author`, `rating`, `published`, `ipaddress`, `posts`, `owner_reply_text`, `owner_reply_created`, `owner_reply_approved`, `owner_reply_note`, `vote_helpful`, `vote_total`, `review_note`, `media_count`, `video_count`, `photo_count`, `audio_count`, `attachment_count`)
+         VALUES (NULL, '" . $_POST['place_id'] . "', '1', 'com_content', NOW(), NOW(), '" . $uid . "', '" . $_POST['alias'] . "', '" . $_POST['alias'] . "', 'wechat@wechat.cn', '', '" . $_POST['title'] . "', '" . $_POST['comment'] . "', '0', '" . $average . "', '0', '', '0', '', NOW(), '0', '', '0', '0', '', '0', '0', '0', '0', '0');";
+        $this->conn->query($sql);
+        $cid = $this->conn->insert_id;
+
+        //insert criterias
+        $sql = "INSERT INTO `bak_jreviews_review_ratings` (`listing_id`, `review_id`, `extension`, `criteria_id`, `rating`)
+         VALUES ('" . $_POST['place_id'] . "', '" . $cid . "', 'com_content', '1', '" . $_POST['environment'] . "'); ";
+        $this->conn->query($sql);
+        $sql = "INSERT INTO `bak_jreviews_review_ratings` (`listing_id`, `review_id`, `extension`, `criteria_id`, `rating`)
+         VALUES ('" . $_POST['place_id'] . "', '" . $cid . "', 'com_content', '3', '" . $_POST['quality'] . "'); ";
+        $this->conn->query($sql);
+        $sql = "INSERT INTO `bak_jreviews_review_ratings` (`listing_id`, `review_id`, `extension`, `criteria_id`, `rating`)
+         VALUES ('" . $_POST['place_id'] . "', '" . $cid . "', 'com_content', '4', '" . $_POST['service'] . "'); ";
+        $this->conn->query($sql);
+        $sql = "INSERT INTO `bak_jreviews_review_ratings` (`listing_id`, `review_id`, `extension`, `criteria_id`, `rating`)
+         VALUES ('" . $_POST['place_id'] . "', '" . $cid . "', 'com_content', '5', '" . $_POST['price'] . "'); ";
+        $this->conn->query($sql);
+        $sql = "INSERT INTO `bak_jreviews_review_ratings` (`listing_id`, `review_id`, `extension`, `criteria_id`, `rating`)
+         VALUES ('" . $_POST['place_id'] . "', '" . $cid . "', 'com_content', '6', '" . $_POST['expatready'] . "'); ";
+        $this->conn->query($sql);
+
+        // update the total ranking
+        $sql = "SELECT * FROM `bak_jreviews_listing_totals` WHERE `listing_id` = " . $_POST['place_id'] . " AND `bak_jreviews_listing_totals`.`extension` = 'com_content';";
+        $result = $this->conn->query($sql);
+        while ($row = $result->fetch_assoc()) {
+            $total = $row;
+        }
+
+        //calcul averga
+        $average = $_POST['environment'] + $_POST['quality'] + $_POST['service'] + $_POST['price'] + $_POST['expatready'];
+        $average = $average / 5;
+        $average = round($average, 1, PHP_ROUND_HALF_UP);
+        $average = floor($average * 2) / 2;
+
+        $user_rating_count = $total['user_rating_count'] + 1;
+
+        $user_criteria_rating = explode(',', $total['user_criteria_rating']);
+        $user_criteria_rating_count = explode(',', $total['user_criteria_rating_count']);
+
+        foreach ($user_criteria_rating_count as $k => $e) {
+            $user_criteria_rating_count[$k]++;
+        }
+        $user_criteria_rating[0] = (($user_criteria_rating[0] * ($user_criteria_rating_count[0] - 1)) + $_POST['environment']) / $user_criteria_rating_count[0];
+        $user_criteria_rating[1] = (($user_criteria_rating[1] * ($user_criteria_rating_count[1] - 1)) + $_POST['quality']) / $user_criteria_rating_count[1];
+        $user_criteria_rating[2] = (($user_criteria_rating[2] * ($user_criteria_rating_count[2] - 1)) + $_POST['service']) / $user_criteria_rating_count[2];
+        $user_criteria_rating[3] = (($user_criteria_rating[3] * ($user_criteria_rating_count[3] - 1)) + $_POST['price']) / $user_criteria_rating_count[3];
+        $user_criteria_rating[4] = (($user_criteria_rating[4] * ($user_criteria_rating_count[4] - 1)) + $_POST['expatready']) / $user_criteria_rating_count[4];
+
+        $user_rating = ($user_criteria_rating[0] + $user_criteria_rating[1] + $user_criteria_rating[2] + $user_criteria_rating[3] + $user_criteria_rating[4]) / 5;
+
+        $user_criteria_rating = implode(',', $user_criteria_rating);
+        $user_criteria_rating_count = implode(',', $user_criteria_rating_count);
+
+        $sql = "UPDATE `bak_jreviews_listing_totals`
+            SET `user_rating` = '" . $user_rating . "', `user_criteria_rating` = '" . $user_criteria_rating . "', `user_criteria_rating_count` = '" . $user_criteria_rating_count . "', `user_comment_count` = '" . $user_rating_count . "', user_rating_count = '" . $user_rating_count . "'
+            WHERE `bak_jreviews_listing_totals`.`listing_id` = " . $_POST['place_id'] . " AND `bak_jreviews_listing_totals`.`extension` = 'com_content';";
+        $this->conn->query($sql);
+
+        echo json_encode(array('success' => true), JSON_UNESCAPED_UNICODE);
+    }
+}

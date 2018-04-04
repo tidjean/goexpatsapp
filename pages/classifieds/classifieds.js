@@ -53,7 +53,7 @@ Page({
       title: title
     });
     wx.request({
-      url: 'https://www.tianjinexpats.com/api.php?action=classifieds&page=0&type=' + that.data.typeC,
+      url: 'https://www.tianjinexpats.com/api.php?object=classified&action=getAll&page=0&type=' + that.data.typeC,
       success: function (res) {
         that.setData({
           classifieds: res.data.obj,
@@ -62,7 +62,7 @@ Page({
       }
     });
     wx.request({
-      url: 'https://www.tianjinexpats.com/api.php?action=gallery',
+      url: 'https://www.tianjinexpats.com/api.php?object=gallery&action=get',
       success: function (res) {
         that.setData({
           gal: res.data.obj

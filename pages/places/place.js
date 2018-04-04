@@ -106,7 +106,7 @@ Page({
   getPlace: function (id, alias) {
     var that = this;
     wx.request({
-      url: 'https://www.tianjinexpats.com/api.php?action=place&id=' + id + "&alias=" + alias,
+      url: 'https://www.tianjinexpats.com/api.php?object=place&action=get&id=' + id + "&alias=" + alias,
       success: function (res) {
         that.setData({
           place: res.data.obj,
@@ -145,7 +145,7 @@ Page({
       }
     });
     wx.request({
-      url: 'https://www.tianjinexpats.com/api.php?action=gallery',
+      url: 'https://www.tianjinexpats.com/api.php?object=gallery&action=get',
       success: function (res) {
         that.setData({
           gal: res.data.obj

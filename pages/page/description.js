@@ -18,7 +18,7 @@ Page({
     });
     var that = this;
     wx.request({
-      url: 'https://www.tianjinexpats.com/api.php?action=title&id=' + options.id,
+      url: 'https://www.tianjinexpats.com/api.php?object=content&action=getTitle&id=' + options.id,
       success: function (res) {
         that.setData({
           title: res.data.title,

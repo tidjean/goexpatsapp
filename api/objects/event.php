@@ -1,0 +1,101 @@
+<?php
+class Event extends DefaultClass
+{
+    public function getAll()
+    {
+        if (!isset($_GET['page'])) {
+            $_GET['page'] = 0;
+        }
+        $page = $_GET['page'] * 20;
+        $sql = 'SELECT * FROM bak_jreviews_content as jc LEFT JOIN bak_content as c ON jc.contentid = c.id LEFT JOIN bak_jreviews_listing_totals as r ON r.listing_id = c.id  WHERE c.catid = 228 AND state = 1 AND ((jr_eventday >= (NOW()- INTERVAL 1 DAY) OR jr_endday >= NOW()))';
+        $sql .= ' ORDER BY jc.jr_eventday ASC';
+        // LIMIT ' . $page . ', 20';
+
+        $ret = array();
+        $result = $this->conn->query($sql);
+        while ($row = $result->fetch_assoc()) {
+            $tmp = array();
+            $tmp['title'] = $row['title'];
+            $tmp['id'] = $row['id'];
+            $tmp['date'] = date('D, d M Y', strtotime($row['jr_eventday']));
+            if ($row['jr_timestart'] != '') {
+                $tmp['date'] .= ' at ' . $row['jr_timestart'];
+            }
+            if ($row['jr_endday'] != '0000-00-00 00:00:00') {
+                $tmp['end'] = date('D, d M Y', strtotime($row['jr_endday']));
+                if ($row['jr_timeend'] != '') {
+                    $tmp['end'] .= ' at ' . $row['jr_timeend'];
+                }
+            } else {
+                $tmp['end'] = '';
+            }
+            $tmp['img'] = $this->getImage($row);
+            $ret[] = $tmp;
+        }
+
+        echo json_encode(
+            array('success' => true, 'obj' => $this->utf8ize($ret)), JSON_UNESCAPED_UNICODE);
+    }
+
+    public function get()
+    {
+        $sql = "SELECT * FROM bak_jreviews_content as jc
+                LEFT JOIN bak_content as c ON jc.contentid = c.id
+                WHERE c.`id` = " . $_GET['id'];
+        $result = $this->conn->query($sql);
+        $ret = array();
+        $ret['location'] = array();
+
+        while ($row = $result->fetch_assoc()) {
+            $this->hitpp( $_GET['id'], $row['hits'], $row['fakehits']);
+
+            $ret = array();
+            $ret['start'] = date('D, d M Y', strtotime($row['jr_eventday']));
+            if ($row['jr_timestart'] != '') {
+                $ret['start'] .= ' at ' . $row['jr_timestart'];
+            }
+            if ($row['jr_endday'] != '0000-00-00 00:00:00') {
+                $ret['end'] = date('D, d M Y', strtotime($row['jr_endday']));
+                if ($row['jr_timeend'] != '') {
+                    $ret['end'] .= ' at ' . $row['jr_timeend'];
+                }
+            } else {
+                $ret['end'] = '';
+            }
+            $ret['title'] = $row['title'];
+            $ret['id'] = $row['id'];
+            $ret['introtext'] = strip_tags($row['introtext']);
+            $ret['introtext'] = mb_substr($ret['introtext'], 0, 100) . " ...";
+            $ret['location']['id'] = str_replace('*', '', $row['jr_eventlocation']);
+            $ret['contact_name'] = $row['jr_name'];
+            $ret['contact_wechat'] = $row['jr_wechatci'];
+            $ret['contact_email'] = $row['jr_emailci'];
+            $ret['contact_tel'] = $row['jr_telephoneinf'];
+            $ret['contact_web'] = $row['jr_web'];
+            $ret['price'] = $row['jr_eventprice'];
+        }
+
+        //get the pictures
+        $sql = "SELECT * FROM `bak_jreviews_media` WHERE `listing_id` = " . $_GET['id'];
+        $result = $this->conn->query($sql);
+        $ret['pictures'] = array();
+        while ($row = $result->fetch_assoc()) {
+            $ret['pictures'][] = $row['rel_path'] . $row['filename'] . '.' . $row['file_extension'];
+        }
+
+        //get the VEnue infos
+        $sql = "SELECT * FROM bak_jreviews_content as jc
+                 LEFT JOIN bak_content as c ON jc.contentid = c.id
+                 LEFT JOIN bak_jreviews_listing_totals as r ON r.listing_id = c.id
+                 WHERE c.`id` = " . $ret['location']['id'];
+        $result = $this->conn->query($sql);
+        while ($row = $result->fetch_assoc()) {
+            $ret['location']['name'] = $row['title'];
+            $ret['location']['address'] = $row['jr_englishaddress'] . '(' . $row['jr_localaddress'] . ')';
+            $ret['location']['jr_longitude'] = $row['jr_longitude'];
+            $ret['location']['jr_latitude'] = $row['jr_latitude'];
+        }
+
+        echo json_encode(array('success' => true, 'obj' => $this->utf8ize($ret)), JSON_UNESCAPED_UNICODE);
+    }
+}

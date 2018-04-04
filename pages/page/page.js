@@ -51,7 +51,7 @@ Page({
     var that = this;
     wx.showLoading({ title: 'Loading ....', });
     wx.request({
-      url: 'https://www.tianjinexpats.com/api.php?action=article&id=' + options.id,
+      url: 'https://www.tianjinexpats.com/api.php?object=content&action=getArticle&id=' + options.id,
       success: function (res) {
         that.setData({
           article: res.data.obj,
@@ -60,7 +60,7 @@ Page({
       }
     });
     wx.request({
-      url: 'https://www.tianjinexpats.com/api.php?action=gallery',
+      url: 'https://www.tianjinexpats.com/api.php?object=gallery&action=get',
       success: function (res) {
         that.setData({
           gal: res.data.obj
