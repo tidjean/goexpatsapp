@@ -162,7 +162,15 @@ view {
 .menu-article4 {
   background: orangered;
 }
-.center
-{
+
+.center {
   text-align: center;
+}
+
+.mandatory {
+  color: red;
+}
+
+textarea {
+  width: inherit;
 }

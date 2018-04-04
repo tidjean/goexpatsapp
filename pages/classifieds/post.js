@@ -6,61 +6,81 @@ Page({
    */
   data: {
     typeclasSent: [],
-    typeclas:[],
+    typeclas: [],
     district: [],
     indexDistric: 0,
     indexTypeclas: 0,
-    districtSent: []
-
+    districtSent: [],
+    nickName: "",
+    code: ""
 
   },
+
   formSubmit: function (e) {
-    var data = {};
-    data.name = e.detail.value.name;
-    data.wechat = e.detail.value.wechat;
-    data.telephone = e.detail.value.telephone;
-    data.email = e.detail.value.email;
-    data.title = e.detail.value.title;
-    data.type = this.data.typeclasSent[e.detail.value.type];
-    data.description = e.detail.value.description;
-    data.vip = e.detail.value.vip;
-    data.district = this.data.districtSent[e.detail.value.district];
-    console.log(this.data.typeclasSent[e.detail.value.type])
-    var send = function (dataPost) {
-      var that = this;
+
+    //first verify all mandatory field are fild.
+    var fields = "";
+    if (e.detail.value.title === '') {
+      fields += "-Title ";
+    }
+    if (e.detail.value.description === '') {
+      fields += "-Description ";
+    }
+    if (e.detail.value.type === 0) {
+      fields += "-Type ";
+    }
+    if (e.detail.value.district === 0) {
+      fields += "-District ";
+    }
+
+    if (fields !== '') {
+      wx.showModal({
+        title: "Fields missing",
+        content: fields,
+        confirmText: "Ok",
+        showCancel: false
+      })
+    }
+    else {
+      //send the request
+      var data = {};
+      data.name = e.detail.value.name;
+      data.wechat = e.detail.value.wechat;
+      data.telephone = e.detail.value.telephone;
+      data.email = e.detail.value.email;
+      data.title = e.detail.value.title;
+      data.type = this.data.typeclasSent[e.detail.value.type];
+      data.description = e.detail.value.description;
+      data.vip = e.detail.value.vip;
+      data.district = this.data.districtSent[e.detail.value.district];
+
+      if (this.data.nickName == '') {
+        data.alias = e.detail.value.alias;
+      } else {
+        data.alias = this.data.nickName;
+      }
+      data.code = this.data.code;
+
       wx.request({
         url: 'https://www.tianjinexpats.com/api.php?action=post_classified',
         method: 'POST',
-        data: dataPost,
+        data: data,
         success: function (res) {
           //console.log('data' + dataPost),
           wx.hideLoading();
-         /* wx.showModal({
+          wx.showModal({
             title: 'Thank you', content: 'Your post will be approved by our admins.',
-            success:
-            wx.redirectTo({
-              url: '/pages/index/index'
-            }),
-            showCancel: false, confirmText: 'Ok'
-          });*/
+            success: function () {
+              wx.redirectTo({
+                url: '/pages/index/index'
+              })
+            },
+            showCancel: false,
+            confirmText: 'Ok'
+          });
         }
       });
-    };
-    wx.getUserInfo({
-      success: function (res) {
-        console.log(res.userInfo);
-        data.alias = res.userInfo.nickName;
-        send(data);
-      },
-      fail: function (res) {
-        console.log(res.userInfo);
-        data.alias = res.userInfo.nickName;
-        send(data);
-      }
-    });
-  },
-  formReset: function () {
-    console.log('Form reset')
+    }
   },
 
   /**
@@ -79,10 +99,46 @@ Page({
           typeclas: that.proper(res.data.typeclas),
           typeclasSent: res.data.typeclas
         })
-          //delete that.data.district[0]; //MOCHE
-        //delete that.data.typeclas[0]; //MOCHE
-       
-        console.log(that.data.typeclasSent);
+      }
+    });
+    wx.login({
+      success: function (resL) {
+        wx.getUserInfo({
+          success: function (res) {
+            that.setData({
+              nickName: res.userInfo.nickName,
+              code: resL.code
+            })
+          },
+          fail: function (res) {
+            that.setData({
+              nickName: ''
+            });
+            wx.showModal({
+              title: 'Not logged',
+              content: 'You did not allow us to access to your wechat nickname, please go to the settings to change it. You can stay anonymous and post.',
+              confirmText: "Ok",
+              cancelText: "Ignore",
+              success: function (res) {
+                if (res.confirm) {
+                  wx.openSetting({
+                    complete: function () {
+                      wx.openSetting({
+                        complete: function () {
+                          wx.redirectTo({
+                            url: '../index/index'
+                          })
+                        }
+                      });
+                    }
+                  });
+                } else if (res.cancel) {
+                  console.log('User clicked on Cancel');
+                }
+              }
+            })
+          }
+        });
       }
     });
   },

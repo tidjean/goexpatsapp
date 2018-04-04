@@ -5,7 +5,7 @@ Page({
    * 页面的初始数据
    */
   data: {
-    user: {}
+    user: {},
   },
 
   formSubmit: function (e) {
@@ -41,7 +41,7 @@ Page({
     wx.openSetting({
       complete: function () {
         wx.redirectTo({
-          url: './account'
+          url: '../index/index'
         })
       }
     });
@@ -55,6 +55,8 @@ Page({
     wx.showLoading({ title: 'Loading ....', });
     var code = '';
 
+    // wx.showNavigationBarLoading();
+
     wx.login({
       success: function (res) {
         if (res.code) {
@@ -62,7 +64,7 @@ Page({
           code = res.code;
           wx.getUserInfo({
             success: function (resU) {
-              console.log(resU);
+              console.log('user', resU);
               that.setData({
                 user: resU.userInfo
               });
@@ -70,11 +72,13 @@ Page({
                 code: code,
                 alias: resU.userInfo.nickName
               };
+              console.log('data:', data);
               wx.request({
                 url: 'https://www.tianjinexpats.com/api.php?action=user',
                 method: 'POST',
                 data: data,
                 success: function (res) {
+                  console.log('getUser:', res);
                   var tmp = Object.assign(res.data.obj, resU.userInfo);
                   that.setData({
                     user: tmp
@@ -85,6 +89,10 @@ Page({
                   wx.hideLoading();
                 }
               })
+            },
+            fail: function () {
+              // that.openSettings();
+              wx.hideLoading();
             }
           });
         } else {
@@ -92,35 +100,6 @@ Page({
         }
       }
     });
-
-    // wx.getUserInfo({
-    //   success: function (resU) {
-    //     console.log(resU);
-    //     that.setData({
-    //       user: resU.userInfo
-    //     });
-    //     wx.request({
-    //       url: 'https://www.tianjinexpats.com/api.php?action=user&alias=' + resU.userInfo.nickName,
-    //       success: function (res) {
-    //         var tmp = Object.assign(res.data.obj, resU.userInfo);
-    //         that.setData({
-    //           user: tmp
-    //         });
-    //         wx.hideLoading();
-    //       },
-    //       fail: function () {
-    //         wx.hideLoading();
-    //       }
-    //     });
-    //   },
-    //   fail: function (res) {
-    //     that.setData({
-    //       user: false
-    //     });
-    //     that.openSettings();
-    //     wx.hideLoading();
-    //   }
-    // });
   },
 
   /**

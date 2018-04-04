@@ -8,12 +8,11 @@
     <image src="../pictures/home.png"></image>
   </view>
   <view bindtap="goMyaccount" class="display-menu-item">
-    <image src="../pictures/home.png"></image>
+    <image src="../pictures/account.png"></image>
   </view>
 </view>
 <view class='menu' wx:if="{{display}}">
-<view class='line'>
-  <view class="menu">
+  <view class='line'>
     <view bindtap="goPlaces" class="menu-item">
       <image src="../pictures/places.png"></image>
       <text class="text_link">Places</text>
@@ -34,9 +33,10 @@
       <image src="../pictures/share.png"></image>
       <text class="text_link">Connect</text>
     </view>
-    </view>
     <view class="menu-item">
     </view>
+  </view>
+  <view class='line'>
     <view bindtap="goBusiness" class="menu-item">
       <image src="../pictures/business.png"></image>
       <text class="text_link">Business</text>
@@ -59,6 +59,8 @@
     </view>
     <view class="menu-item">
     </view>
+  </view>
+  <view class='line'>
     <view bindtap="goPersonales" class="menu-item">
       <image src="../pictures/personales.png"></image>
       <text class="text_link">Personals</text>
@@ -75,9 +77,9 @@
       <image src="../pictures/roomate.png"></image>
       <text class="text_link">Roomate</text>
     </view>
-     <view bindtap="goPostclassified" class="menu-item">
+    <view bindtap="goPostclassified" class="menu-item">
       <image src="../pictures/post.png"></image>
       <text class="text_link">Post</text>
-    </view> 
+    </view>
   </view>
 </view>
