@@ -5,10 +5,13 @@ Page({
    * 页面的初始数据
    */
   data: {
-    type: ['Appartment for rent', 'Friendship, language, sports partners', 'Looking for a job', 'Offering a job', 'Roomate corner', 'Second hand sales'],
-    district: ['Beichen', 'Binhai Tanggu TEDA', 'Country Side', 'Delivery Online', 'Dongli', 'Hebei', 'Hedong', 'Heping', 'Hexi', 'Hongqiao', 'Jinan', 'Nankai', 'Other cities', 'Xiqing'],
+    typeclasSent: [],
+    typeclas:[],
+    district: [],
     indexDistric: 0,
-    indexType: 0
+    indexTypeclas: 0,
+    districtSent: []
+
 
   },
   formSubmit: function (e) {
@@ -18,26 +21,28 @@ Page({
     data.telephone = e.detail.value.telephone;
     data.email = e.detail.value.email;
     data.title = e.detail.value.title;
-    data.type = e.detail.value.type;
+    data.type = this.data.typeclasSent[e.detail.value.type];
     data.description = e.detail.value.description;
     data.vip = e.detail.value.vip;
-    data.district = e.detail.value.district;
-
+    data.district = this.data.districtSent[e.detail.value.district];
+    console.log(this.data.typeclasSent[e.detail.value.type])
     var send = function (dataPost) {
+      var that = this;
       wx.request({
-        url: 'https://www.tianjinexpats.com/api.php?action=post_classified',
+        url: 'http://127.0.0.1:8888/api.php?action=post_classified',
         method: 'POST',
         data: dataPost,
         success: function (res) {
+          //console.log('data' + dataPost),
           wx.hideLoading();
-          wx.showModal({
-            title: 'Thank you', content: 'Your post will be approved by our admins.', 
+         /* wx.showModal({
+            title: 'Thank you', content: 'Your post will be approved by our admins.',
             success:
             wx.redirectTo({
               url: '/pages/index/index'
-            }), 
+            }),
             showCancel: false, confirmText: 'Ok'
-          });
+          });*/
         }
       });
     };
@@ -57,13 +62,44 @@ Page({
   formReset: function () {
     console.log('Form reset')
   },
+
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad: function (options) {
-
+    var that = this;
+    wx.request({
+      url: 'http://127.0.0.1:8888/api.php?action=init',
+      success: function (res) {
+        //console.log('type : ' + res.data.typeclas),
+        //console.log(that.data.district),
+        that.setData({
+          districtSent: res.data.obj,
+          district: that.proper(res.data.obj),
+          typeclas: that.proper(res.data.typeclas),
+          typeclasSent: res.data.typeclas
+        })
+          //delete that.data.district[0]; //MOCHE
+        //delete that.data.typeclas[0]; //MOCHE
+       
+        console.log(that.data.typeclasSent);
+      }
+    });
   },
 
+  proper: function (str) {
+    var array = []
+    //console.log(str);
+    str.forEach(function (entry) {
+      entry = entry.charAt(1).toUpperCase() + entry.slice(2); // Uppercase
+      entry = entry.substring(0, entry.length - 1); // Formate
+      //console.log(entry);
+      array.push(entry);
+    });
+
+    //console.log(array);
+    return array;
+  },
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
@@ -112,6 +148,7 @@ Page({
   onShareAppMessage: function () {
 
   },
+
   selectDistrict: function (e) {
     // Set indexDistric
     this.setData({
@@ -119,9 +156,9 @@ Page({
     });
   },
   selectType: function (e) {
-    // Set indexTye
+    // Set indexType
     this.setData({
-      indexType: e.detail.value
+      indexTypeclas: e.detail.value
     });
   },
 })

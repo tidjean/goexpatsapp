@@ -8,8 +8,8 @@
     </view>
     <view>
       <view>Type</view>
-      <picker class="section" name="type" mode="selector" range="{{type}}" value="{{indexType}}" bindchange="selectType">
-        <text>{{type[indexType]}}</text>
+      <picker class="section" name="type" mode="selector" range="{{typeclas}}" value="{{indexTypeclas}}" bindchange="selectType">
+        <text>{{typeclas[indexTypeclas]}}</text>
       </picker>
     </view>
     <view>

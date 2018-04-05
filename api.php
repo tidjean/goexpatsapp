@@ -934,31 +934,66 @@ switch ($action) {
         }
         echo json_encode(array('success' => true, 'obj' => $ret), JSON_UNESCAPED_UNICODE);
         break;
-    case 'post_classified': 
+        case 'post_classified':
         $rest_json = file_get_contents("php://input"); //Text Formatation
         $_POST = json_decode($rest_json, true);
+        //echo $_POST;
 
-        $arrayDistrict = array('*beichen*', '*tanggu*', '*country-side*', '*delivery-online*', '*dongli*', '*hebei*', '*hedong*', '*he-ping*', '*hexi*', '*hongqiao*', '*jinan*', '*nankai*', '*other-cities*', '*xiqing*');
-        $arrayType = array('*appartment-for-rent*', '*friendship-language-sports-partner*', '*looking-for-a-job*', '*job-offer*', '*bar*food*', '*second-hand-sales*');
-        $district = $arrayDistrict[$_POST['district']];
-        $type = $arrayType[$_POST['type']];
-        $ip = ip2long($_SERVER['REMOTE_ADDR'] ?: ($_SERVER['HTTP_X_FORWARDED_FOR'] ?: $_SERVER['HTTP_CLIENT_IP'])); //Convert IP
+        //$arrayDistrict = array('*beichen*', '*tanggu*', '*country-side*', '*delivery-online*', '*dongli*', '*hebei*', '*hedong*', '*he-ping*', '*hexi*', '*hongqiao*', '*jinan*', '*nankai*', '*other-cities*', '*xiqing*');
+        //$arrayType = array('*appartment-for-rent*', '*friendship-language-sports-partner*', '*looking-for-a-job*', '*job-offer*', '*bar*food*', '*second-hand-sales*');
+        $district = $_POST['district'];
+        $type = $_POST['type'];
+        $ip = ip2long($_SERVER['REMOTE_ADDR'] ?: ($_SERVER['HTTP_X_FORWARDED_FOR'] ?: $_SERVER['HTTP_CLIENT_IP']));
         $vip = '*no-normal-free-listing*';
         if ($_POST['vip'] == true) $vip = '*yes-paying-service*';
         $userId = createUser($conn); // Get id of poster
-        $catid = 227;
         
+        $catid = 227; // ? 
+
         $alias = str_replace(' ', '-', $_POST['title']); // Convert title
-        $sql = "INSERT INTO `bak_content` (`title`,`alias`, `introtext`, `fulltext`, `images`, `urls`, `attribs`, `metadesc`, `metakey`, `metadata`, `language`, `xreference`, `fakehits`, `appview`, `created_by`, `modified`, `created`, `catid`, `access` )
-            VALUES ( '" . $_POST['title'] . "', '" . $alias . "' , '" . $_POST['description'] . "', '" . $_POST['description'] . "', '', '', '', '', '', '', '', '', 0, 0, '" . $userId . "', NOW(), NOW() , '" . $catid . "', 1)"; // Insert bak_content
+        $sql = "INSERT INTO `bak_content` (`title`,`alias`, `introtext`, `created_by`, `created`, `catid`, `access` )
+            VALUES ( '" . $_POST['title'] . "', '" . $alias . "' , '" . $_POST['description'] . "', '" . $userId . "', NOW() , '" . $catid . "', 1)"; // Insert bak_content
         $conn->query($sql);
         $cid = $conn->insert_id; // Get Id created for next insert
 
+
         $Insert_bak_jreviews_content = "INSERT INTO `bak_jreviews_content` (`contentid`, `jr_emailci`, `jr_district`, `jr_name`, `jr_wechatci`,`jr_typeclas`, `jr_telephoneinf`, `jr_title`, `ipaddress`, `jr_iwantaviplisting` )
-            VALUES ('" . $cid . "', '" . $_POST['email'] . "', '" . $district . "', '" . $_POST['name'] . "', '" . $_POST['wechat'] . "', '" . $type . "', '" . $_POST['telephone'] . "', '" . $_POST['title'] . "', '" . $ip . "', '" . $vip . "')"; // Insert bak_jreviews_content
+            VALUES ('" . $cid . "', '" . $_POST['email'] . "', '" . $district . "', '" . $_POST['name'] . "', '" . $_POST['wechat'] . "', '" . $type . "', '" . $_POST['telephone'] . "', '" . $_POST['title'] . "', '" . $ip . "', '" . $vip . "')"; // Insert bak_content
         $conn->query($Insert_bak_jreviews_content);
         echo json_encode(array('success' => true));
         break;
+
+    case 'init':
+        $sql = "SELECT DISTINCT jr_district
+  FROM bak_jreviews_content 
+  ORDER BY jr_district";
+        $sqlTypeclas = "SELECT DISTINCT jr_typeclas
+  FROM bak_jreviews_content 
+  ORDER BY jr_typeclas";
+
+        $ret = array();
+        $typeclas = array();
+
+        $result = $conn->query($sql);
+        while ($row = $result->fetch_assoc()) {
+            if ($row['jr_district'] != '') {
+                array_push($ret, $row['jr_district']);
+            }
+        }
+
+        $result = $conn->query($sqlTypeclas);
+        while ($row = $result->fetch_assoc()) {
+            if ($row['jr_typeclas'] != '') {
+                array_push($typeclas, $row['jr_typeclas']);
+            }
+        }
+
+        echo json_encode(array('success' => true, 'obj' => $ret, 'typeclas' => $typeclas), JSON_UNESCAPED_UNICODE);
+
+
+        break;
+
+
     default:
         # code...
         echo json_encode(array('success' => false, 'message' => 'no action'));
