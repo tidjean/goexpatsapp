@@ -29,7 +29,7 @@ Page({
     var send = function (dataPost) {
       var that = this;
       wx.request({
-        url: 'http://127.0.0.1:8888/api.php?action=post_classified',
+        url: 'https://www.tianjinexpats.com/api.php?action=post_classified',
         method: 'POST',
         data: dataPost,
         success: function (res) {
@@ -69,7 +69,7 @@ Page({
   onLoad: function (options) {
     var that = this;
     wx.request({
-      url: 'http://127.0.0.1:8888/api.php?action=init',
+      url: 'https://www.tianjinexpats.com/api.php?action=init',
       success: function (res) {
         //console.log('type : ' + res.data.typeclas),
         //console.log(that.data.district),
