@@ -17,7 +17,6 @@ Page({
   },
 
   formSubmit: function (e) {
-
     //first verify all mandatory field are fild.
     var fields = "";
     if (e.detail.value.title === '') {
@@ -66,7 +65,6 @@ Page({
         method: 'POST',
         data: data,
         success: function (res) {
-          //console.log('data' + dataPost),
           wx.hideLoading();
           wx.showModal({
             title: 'Thank you', content: 'Your post will be approved by our admins.',
@@ -91,8 +89,6 @@ Page({
     wx.request({
       url: 'https://www.tianjinexpats.com/api.php?action=init',
       success: function (res) {
-        //console.log('type : ' + res.data.typeclas),
-        //console.log(that.data.district),
         that.setData({
           districtSent: res.data.obj,
           district: that.proper(res.data.obj),
@@ -145,15 +141,11 @@ Page({
 
   proper: function (str) {
     var array = []
-    //console.log(str);
     str.forEach(function (entry) {
       entry = entry.charAt(1).toUpperCase() + entry.slice(2); // Uppercase
       entry = entry.substring(0, entry.length - 1); // Formate
-      //console.log(entry);
       array.push(entry);
     });
-
-    //console.log(array);
     return array;
   },
   /**

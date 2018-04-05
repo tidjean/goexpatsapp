@@ -196,7 +196,7 @@ function getImage($row)
     return $img;
 }
 
-function getUserUID($alias, $conn)
+function getUserUID($conn)
 {
     $appid = 'wx57d2f234802d3fda';
     $secret = '97c7b4a1af6a71055ea0d5807f6f0bbb';
@@ -842,7 +842,7 @@ switch ($action) {
 
         $_GET['alias'] = $_POST['alias'];
         //create the user
-        $uid = getUserUID($_GET['alias'], $conn);
+        $uid = getUserUID($conn);
 
         //insert the comment
         $sql = "INSERT INTO `bak_jreviews_comments` (`id`, `pid`, `listing_type_id`, `mode`, `created`, `modified`, `userid`, `name`, `username`, `email`, `location`, `title`, `comments`, `author`, `rating`, `published`, `ipaddress`, `posts`, `owner_reply_text`, `owner_reply_created`, `owner_reply_approved`, `owner_reply_note`, `vote_helpful`, `vote_total`, `review_note`, `media_count`, `video_count`, `photo_count`, `audio_count`, `attachment_count`)
@@ -972,10 +972,6 @@ switch ($action) {
     case 'post_classified':
         $rest_json = file_get_contents("php://input"); //Text Formatation
         $_POST = json_decode($rest_json, true);
-        //echo $_POST;
-
-        //$arrayDistrict = array('*beichen*', '*tanggu*', '*country-side*', '*delivery-online*', '*dongli*', '*hebei*', '*hedong*', '*he-ping*', '*hexi*', '*hongqiao*', '*jinan*', '*nankai*', '*other-cities*', '*xiqing*');
-        //$arrayType = array('*appartment-for-rent*', '*friendship-language-sports-partner*', '*looking-for-a-job*', '*job-offer*', '*bar*food*', '*second-hand-sales*');
         $district = $_POST['district'];
         $type = $_POST['type'];
         $ip = ip2long($_SERVER['REMOTE_ADDR'] ?: ($_SERVER['HTTP_X_FORWARDED_FOR'] ?: $_SERVER['HTTP_CLIENT_IP']));
@@ -984,19 +980,23 @@ switch ($action) {
             $vip = '*yes-paying-service*';
         }
 
-        $userId = createUser($conn); // Get id of poster
+        $userId = getUserUID($conn); // Get id of poster
 
-        $catid = 227; // ?
+        $catid = 227;
 
         $alias = str_replace(' ', '-', $_POST['title']); // Convert title
-        $sql = "INSERT INTO `bak_content` (`title`,`alias`, `introtext`, `created_by`, `created`, `catid`, `access` )
-            VALUES ( '" . $_POST['title'] . "', '" . $alias . "' , '" . $_POST['description'] . "', '" . $userId . "', NOW() , '" . $catid . "', 1)"; // Insert bak_content
+
+        $sql = "INSERT INTO `bak_content` (`title`,`alias`, `introtext`, `fulltext`, `images`, `urls`, `attribs`, `metadesc`, `metakey`, `metadata`, `language`, `xreference`, `fakehits`, `appview`, `created_by`, `modified`, `created`, `catid`, `access` )
+            VALUES ( '" . $_POST['title'] . "', '" . $alias . "' , '" . $_POST['description'] . "', '" . $_POST['description'] . "', '', '', '', '', '', '', '', '', 0, 0, '" . $userId . "', NOW(), NOW() , '" . $catid . "', 1)"; // Insert bak_content
         $conn->query($sql);
+        // var_dump($sql);die();
+
         $cid = $conn->insert_id; // Get Id created for next insert
 
         $Insert_bak_jreviews_content = "INSERT INTO `bak_jreviews_content` (`contentid`, `jr_emailci`, `jr_district`, `jr_name`, `jr_wechatci`,`jr_typeclas`, `jr_telephoneinf`, `jr_title`, `ipaddress`, `jr_iwantaviplisting` )
             VALUES ('" . $cid . "', '" . $_POST['email'] . "', '" . $district . "', '" . $_POST['name'] . "', '" . $_POST['wechat'] . "', '" . $type . "', '" . $_POST['telephone'] . "', '" . $_POST['title'] . "', '" . $ip . "', '" . $vip . "')"; // Insert bak_content
         $conn->query($Insert_bak_jreviews_content);
+        var_dump($Insert_bak_jreviews_content);die();
         echo json_encode(array('success' => true));
         break;
 
@@ -1024,11 +1024,8 @@ switch ($action) {
                 array_push($typeclas, $row['jr_typeclas']);
             }
         }
-
         echo json_encode(array('success' => true, 'obj' => $ret, 'typeclas' => $typeclas), JSON_UNESCAPED_UNICODE);
-
         break;
-
     case 'user':
         $uid = getUserUID($conn);
         $sql = "SELECT * FROM `bak_users` WHERE `id` = " . $uid;
@@ -1067,29 +1064,6 @@ switch ($action) {
         $sql = "UPDATE `bak_users` SET `email` = '" . $_POST['email'] . "' , `username` = '" . $_POST['name'] . "', `name` = '" . $_POST['name'] . "' WHERE `bak_users`.`id` = " . $_POST['id'];
         $conn->query($sql);
         echo json_encode(array('success' => true, 'message' => 'Ok'));
-        break;
-    case 'post_classified':
-        $rest_json = file_get_contents("php://input"); //Text Formatation
-        $_POST = json_decode($rest_json, true);
-
-        $arrayDistrict = array('*beichen*', '*tanggu*', '*country-side*', '*delivery-online*', '*dongli*', '*hebei*', '*hedong*', '*he-ping*', '*hexi*', '*hongqiao*', '*jinan*', '*nankai*', '*other-cities*', '*xiqing*');
-        $arrayType = array('*appartment-for-rent*', '*friendship-language-sports-partner*', '*looking-for-a-job*', '*job-offer*', '*bar*food*', '*second-hand-sales*');
-        $district = $arrayDistrict[$_POST['district']];
-        $type = $arrayType[$_POST['type']];
-        $ip = ip2long($_SERVER['REMOTE_ADDR'] ?: ($_SERVER['HTTP_X_FORWARDED_FOR'] ?: $_SERVER['HTTP_CLIENT_IP'])); //Convert IP
-        $vip = '*no-normal-free-listing*';
-        if ($_POST['vip'] == true) {
-            $vip = '*yes-paying-service*';
-        }
-
-        $userId = getUserUID($conn); // Get id of poster
-        $catid = 227;
-        $alias = str_replace(' ', '-', $_POST['title']); // Convert title
-        $sql = "INSERT INTO `bak_content` (`title`,`alias`, `introtext`, `fulltext`, `images`, `urls`, `attribs`, `metadesc`, `metakey`, `metadata`, `language`, `xreference`, `fakehits`, `appview`, `created_by`, `modified`, `created`, `catid`, `access` )
-            VALUES ( '" . $_POST['title'] . "', '" . $alias . "' , '" . $_POST['description'] . "', '" . $_POST['description'] . "', '', '', '', '', '', '', '', '', 0, 0, '" . $userId . "', NOW(), NOW() , '" . $catid . "', 1)"; // Insert bak_content
-        $conn->query($sql);
-        $cid = $conn->insert_id; // Get Id created for next insert
-
         break;
     default:
         # code...
