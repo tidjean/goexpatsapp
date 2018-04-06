@@ -49,27 +49,24 @@ class Classified extends DefaultClass
 
     public function init()
     {
-        $sql = "SELECT DISTINCT jr_district
-            FROM bak_jreviews_content
-            ORDER BY jr_district";
-        $sqlTypeclas = "SELECT DISTINCT jr_typeclas
-            FROM bak_jreviews_content
-            ORDER BY jr_typeclas";
+        $sql = "SELECT * FROM `bak_jreviews_fieldoptions` WHERE `fieldid` = 13 ORDER BY `text` ASC";
+
+        $sqlTypeclas = "SELECT * FROM `bak_jreviews_fieldoptions` WHERE `fieldid` = 23 ORDER BY `text` ASC";
 
         $ret = array();
         $typeclas = array();
 
         $result = $this->conn->query($sql);
         while ($row = $result->fetch_assoc()) {
-            if ($row['jr_district'] != '') {
-                array_push($ret, $row['jr_district']);
+            if ($row['text'] != '') {
+                array_push($ret, $row['text']);
             }
         }
 
         $result = $this->conn->query($sqlTypeclas);
         while ($row = $result->fetch_assoc()) {
-            if ($row['jr_typeclas'] != '') {
-                array_push($typeclas, $row['jr_typeclas']);
+            if ($row['text'] != '') {
+                array_push($typeclas, $row['text']);
             }
         }
         echo json_encode(array('success' => true, 'obj' => $ret, 'typeclas' => $typeclas), JSON_UNESCAPED_UNICODE);
@@ -77,8 +74,17 @@ class Classified extends DefaultClass
 
     public function post()
     {
-        $district = $_POST['district'];
-        $type = $_POST['type'];
+        $sql = "SELECT value FROM `bak_jreviews_fieldoptions` WHERE `text` LIKE '" . $_POST['district']. "' ORDER BY `fieldid` ASC";
+        $result = $this->conn->query($sql);
+        $district = '*' . $result->fetch_assoc()['value'] . '*';
+        
+
+
+        $sql = "SELECT value FROM `bak_jreviews_fieldoptions` WHERE `text` LIKE '" . $_POST['type']. "' ORDER BY `fieldid` ASC";
+        $result = $this->conn->query($sql);
+        $type = '*' . $result->fetch_assoc()['value'] . '*';
+        
+
         $ip = ip2long($_SERVER['REMOTE_ADDR'] ?: ($_SERVER['HTTP_X_FORWARDED_FOR'] ?: $_SERVER['HTTP_CLIENT_IP']));
         $vip = '*no-normal-free-listing*';
         if ($_POST['vip'] == true) {

@@ -5,12 +5,10 @@ Page({
    * 页面的初始数据
    */
   data: {
-    typeclasSent: [],
     typeclas: ['Select a type'],
     district: ['Select a distric'],
     indexDistric: 0,
     indexTypeclas: 0,
-    districtSent: [],
     nickName: "",
     code: ""
 
@@ -47,11 +45,10 @@ Page({
       data.telephone = e.detail.value.telephone;
       data.email = e.detail.value.email;
       data.title = e.detail.value.title;
-      data.type = this.data.typeclasSent[e.detail.value.type];
+      data.type = this.data.typeclas[e.detail.value.type];
       data.description = e.detail.value.description;
       data.vip = e.detail.value.vip;
-      data.district = this.data.districtSent[e.detail.value.district];
-
+      data.district = this.data.district[e.detail.value.district];
       if (this.data.nickName == '') {
         data.alias = e.detail.value.alias;
       } else {
@@ -60,7 +57,7 @@ Page({
       data.code = this.data.code;
 
       wx.request({
-        url: 'https://www.tianjinexpats.com/api.php?object=classified&action=post',
+        url: 'https://www.tianjinexpats.com//api.php?object=classified&action=post',
         method: 'POST',
         data: data,
         success: function (res) {
@@ -85,14 +82,13 @@ Page({
    */
   onLoad: function (options) {
     var that = this;
+    console.log('TTTTEEST'),
     wx.request({
-      url: 'https://www.tianjinexpats.com/api.php?object=classified&action=init',
+      url: 'https://www.tianjinexpats.com//api.php?object=classified&action=init',
       success: function (res) {
         that.setData({
-          districtSent: res.data.obj,
           district: that.data.district.concat(res.data.obj),
           typeclas: that.data.typeclas.concat(res.data.typeclas),
-          typeclasSent: res.data.typeclas
         })
       }
     });
