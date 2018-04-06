@@ -6,8 +6,8 @@ Page({
    */
   data: {
     typeclasSent: [],
-    typeclas: [],
-    district: [],
+    typeclas: ['Select a type'],
+    district: ['Select a distric'],
     indexDistric: 0,
     indexTypeclas: 0,
     districtSent: [],
@@ -25,13 +25,12 @@ Page({
     if (e.detail.value.description === '') {
       fields += "-Description ";
     }
-    if (e.detail.value.type === 0) {
+    if (e.detail.value.type == 0) {
       fields += "-Type ";
     }
-    if (e.detail.value.district === 0) {
+    if (e.detail.value.district == 0) {
       fields += "-District ";
     }
-
     if (fields !== '') {
       wx.showModal({
         title: "Fields missing",
@@ -91,8 +90,8 @@ Page({
       success: function (res) {
         that.setData({
           districtSent: res.data.obj,
-          district: that.proper(res.data.obj),
-          typeclas: that.proper(res.data.typeclas),
+          district: that.data.district.concat(res.data.obj),
+          typeclas: that.data.typeclas.concat(res.data.typeclas),
           typeclasSent: res.data.typeclas
         })
       }
@@ -137,16 +136,6 @@ Page({
         });
       }
     });
-  },
-
-  proper: function (str) {
-    var array = []
-    str.forEach(function (entry) {
-      entry = entry.charAt(1).toUpperCase() + entry.slice(2); // Uppercase
-      entry = entry.substring(0, entry.length - 1); // Formate
-      array.push(entry);
-    });
-    return array;
   },
   /**
    * 生命周期函数--监听页面初次渲染完成

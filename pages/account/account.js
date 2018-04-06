@@ -55,8 +55,6 @@ Page({
     wx.showLoading({ title: 'Loading ....', });
     var code = '';
 
-    // wx.showNavigationBarLoading();
-
     wx.login({
       success: function (res) {
         if (res.code) {
@@ -90,7 +88,7 @@ Page({
               })
             },
             fail: function () {
-              // that.openSettings();
+              that.openSettings();
               wx.hideLoading();
             }
           });

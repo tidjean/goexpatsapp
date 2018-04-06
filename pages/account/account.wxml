@@ -1,27 +1,30 @@
 <!--pages/account/account.wxml-->
-<view>
-  <view class="avatar">
-    <image src='{{user.avatarUrl}}'></image>
-  </view>
-  <view class="nikename">
-    <text>{{user.name}}</text>
-  </view>
+<view class="container">
+  <menu></menu>
   <view>
-    <form bindsubmit="formSubmit">
-      <input value="{{user.name}}" placeholder='Login' name='name'></input>
-      <input value="{{user.email}}" placeholder='Email' name='email'></input>
-      <input placeholder='Password' password="true" name='password'></input>
-      <button form-type='submit'>
-        Save
+    <view class="avatar">
+      <image src='{{user.avatarUrl}}'></image>
+    </view>
+    <view class="nikename">
+      <text>{{user.name}}</text>
+    </view>
+    <view>
+      <form bindsubmit="formSubmit">
+        <input value="{{user.name}}" placeholder='Login' name='name'></input>
+        <input value="{{user.email}}" placeholder='Email' name='email'></input>
+        <input placeholder='Password' password="true" name='password'></input>
+        <button form-type='submit'>
+          Save
+        </button>
+      </form>
+    </view>
+    <view class="body">
+      You can login to our website with this speudo and the password.
+    </view>
+    <view>
+      <button bindtap='openSettings'>
+        Settings
       </button>
-    </form>
-  </view>
-  <view class="body">
-    You can login to our website with this speudo and the password.
-  </view>
-  <view>
-    <button bindtap='openSettings'>
-      Settings
-    </button>
+    </view>
   </view>
 </view>
