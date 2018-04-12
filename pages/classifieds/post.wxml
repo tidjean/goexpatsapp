@@ -2,52 +2,55 @@
 <view class="container">
   <menu></menu>
   <view class="form-style">
+    <view class="separator_form"></view>
     <form bindsubmit="formSubmit" bindreset="formReset">
-      <view>
-        <view>Title
+        <view class="form-group-title">Informations:</view>    
+      <view class="inputContnaire first">
+        <view class="label">Title:
           <text class="mandatory">*</text>
         </view>
         <input class="section" name="title" placeholder="please put your title" />
       </view>
-      <view>
-        <view>Type
+      <view class="inputContnaire">
+        <view class="label">Type:
           <text class="mandatory">*</text>
         </view>
         <picker class="section" name="type" mode="selector" range="{{typeclas}}" value="{{indexTypeclas}}" bindchange="selectType">
           <text>{{typeclas[indexTypeclas]}}</text>
         </picker>
       </view>
-      <view wx:if="{{code == ''}}">
-        <view>Alias</view>
+      <view class="inputContnaire" wx:if="{{code == ''}}">
+        <view class="label">Alias:</view>
         <input class="section" name="alias" placeholder="please enter your alias" />
       </view>
       <view>
-        <view>Descrition
+        <view>Descrition:
           <text class="mandatory">*</text>
         </view>
         <textarea class="section" name="description" placeholder="please put your descrition"></textarea>
       </view>
+      <view class="separator_form"></view>
       <view class="part">
-        <view>Contact</view>
-        <view>
-          <view>Name</view>
+        <view class="form-group-title">Contact:</view>
+        <view class="inputContnaire first">
+          <view class="label">Name:</view>
           <input class="section" name="name" placeholder="please put your name" />
         </view>
-        <view>
-          <view>Wechat</view>
+        <view class="inputContnaire">
+          <view class="label">Wechat:</view>
           <input class="section" name="wechat" placeholder="please put your wechat ID" />
         </view>
-        <view>
-          <view>Telephone</view>
-          <input class="section" name="telephone" placeholder="please put telephone number" />
+        <view class="inputContnaire">
+          <view class="label">Phone:</view>
+          <input class="section" name="telephone" placeholder="18x xxxx xxxx" />
         </view>
-        <view>
-          <view>Email</view>
+        <view class="inputContnaire">
+          <view class="label">Email:</view>
           <input class="section" name="email" placeholder="please put your email" />
         </view>
       </view>
-      <view>
-        <view>District
+      <view class="inputContnaire">
+        <view class="label">District:
           <text class="mandatory">*</text>
         </view>
         <picker class="section" name="district" mode="selector" range="{{district}}" value="{{indexDistric}}" bindchange="selectDistrict">
@@ -60,9 +63,11 @@
           <text class="mandatory">*</text>
         </view>
       </view>
+      <view class="separator_form"></view>      
       <view class="btn-area">
         <button formType="submit">Submit</button>
       </view>
+      <view class="separator_form"></view>      
     </form>
   </view>
 </view>

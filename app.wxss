@@ -9,6 +9,7 @@
   /**padding: 20px 0;**/
   box-sizing: border-box;
   overflow: hidden;
+  background: #f4f4f4;
 }
 
 .icon {
@@ -173,4 +174,54 @@ view {
 
 textarea {
   width: inherit;
+}
+
+.inputContnaire {
+  border-bottom: 1px solid gray;
+  padding: 15px 0px;
+}
+
+.inputContnaire.first {
+  border-top: 1px solid gray;
+  background: white;
+}
+
+.inputContnaire .label {
+  float: left;
+  width: 100px;
+  padding-left: 5px;
+}
+
+/* .inputContnaire .label::after {
+  content: ' :';
+} */
+
+.inputContnaire input, .inputContnaire picker {
+  float: rigth;
+  text-align: right;
+  padding-right: 5px;
+}
+
+button {
+  background: #09bb07;
+  color: white;
+}
+
+.form-style {
+  background: #f4f4f4;
+}
+
+.separator_form {
+  background: #f4f4f4;
+  height: 20px;
+}
+
+.btn-area {
+  background: #f4f4f4;
+  margin: 0px 20px;
+}
+
+.form-group-title {
+  padding:10px 0px;
+  text-align: center;
 }
