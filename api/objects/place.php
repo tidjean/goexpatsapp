@@ -141,8 +141,7 @@ class Place extends DefaultClass
             $row['created'] = date('d/m/Y', strtotime(substr($row['created'], 0, 10)));
             $row['comments'] = strip_tags($row['comments']);
             $ret['reviews'][] = $row;
-
-            if ($row['userid'] == $uid) {
+            if ($uid !== 0 && $row['userid'] == $uid) {
                 $reviewed = true;
             }
         }
@@ -256,29 +255,21 @@ class Place extends DefaultClass
         echo json_encode(array('success' => true, 'obj' => $this->utf8ize($ret)), JSON_UNESCAPED_UNICODE);
     }
 
-    function postReview() {
-                // curl -H "Content-Type: application/json" -X POST -d '{"title":"title test", "comment":"commentABC", "alias":"test123","place_id":"2931", "environment":"4", "quality":"4", "service":"4", "price":"4", "expatready":"4"}' http://ltj.com/api2.php?action=post_review
+    public function postReview()
+    {
+        // curl -H "Content-Type: application/json" -X POST -d '{"title":"title test", "comment":"commentABC", "alias":"test123","place_id":"2931", "environment":"4", "quality":"4", "service":"4", "price":"4", "expatready":"4"}' http://ltj.com/api2.php?action=post_review
         $rest_json = file_get_contents("php://input");
         $_POST = json_decode($rest_json, true);
-
-        //create the user
-        $sql = "SELECT * FROM `bak_users` WHERE `name` LIKE '" . $_POST['alias'] . "' AND `email` LIKE 'wechat@wechat.cn'";
-
-        $result = $this->conn->query($sql);
-        if (!$result->num_rows > 0) {
-            $sql = "INSERT INTO `bak_users` (`id`, `name`, `username`, `email`, `registerDate`, lastvisitDate, lastResetTime, params)
-             VALUES (NULL, '" . $_POST['alias'] . "', '" . $_POST['alias'] . "', 'wechat@wechat.cn', NOW(), NOW(), NOW(), '{\"timezone\":\"\"}')";
-            $this->conn->query($sql);
-            $uid = $this->conn->insert_id;
-        } else {
-            while ($row = $result->fetch_assoc()) {
-                $uid = $row['id'];
-            }
-        }
+        
+        $uid = $this->getUserUID($conn);
+        $average = $_POST['environment'] + $_POST['quality'] + $_POST['service'] + $_POST['price'] + $_POST['expatready'];
+        $average = $average / 5;
+        $average = round($average, 1, PHP_ROUND_HALF_UP);
+        $average = floor($average * 2) / 2;
 
         //insert the comment
         $sql = "INSERT INTO `bak_jreviews_comments` (`id`, `pid`, `listing_type_id`, `mode`, `created`, `modified`, `userid`, `name`, `username`, `email`, `location`, `title`, `comments`, `author`, `rating`, `published`, `ipaddress`, `posts`, `owner_reply_text`, `owner_reply_created`, `owner_reply_approved`, `owner_reply_note`, `vote_helpful`, `vote_total`, `review_note`, `media_count`, `video_count`, `photo_count`, `audio_count`, `attachment_count`)
-         VALUES (NULL, '" . $_POST['place_id'] . "', '1', 'com_content', NOW(), NOW(), '" . $uid . "', '" . $_POST['alias'] . "', '" . $_POST['alias'] . "', 'wechat@wechat.cn', '', '" . $_POST['title'] . "', '" . $_POST['comment'] . "', '0', '" . $average . "', '0', '', '0', '', NOW(), '0', '', '0', '0', '', '0', '0', '0', '0', '0');";
+         VALUES (NULL, '" . $_POST['place_id'] . "', '1', 'com_content', NOW(), NOW(), '" . $uid . "', '" . $_POST['alias'] . "', '" . $_POST['alias'] . "', 'wechat@wechat.cn', '', '" . $_POST['title'] . "', '" . $_POST['comment'] . "', '".$uid."', '" . $average . "', '0', '127.0.0.1', '0', '', '0000-00-00 00:00:00', '0', '', '0', '0', '', '0', '0', '0', '0', '0');";
         $this->conn->query($sql);
         $cid = $this->conn->insert_id;
 
@@ -337,5 +328,12 @@ class Place extends DefaultClass
         $this->conn->query($sql);
 
         echo json_encode(array('success' => true), JSON_UNESCAPED_UNICODE);
+        
+        file_get_contents("https://www.tianjinexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=recalculateRatingRanks");
+        file_get_contents("https://www.tianjinexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep1&");
+        file_get_contents("https://www.tianjinexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep2&success=true&str=");
+        file_get_contents("https://www.tianjinexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep3&success=true&str=");
+        file_get_contents("https://www.tianjinexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep4&success=true&str=");
+        file_get_contents("https://www.tianjinexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep5&success=true&str=");
     }
 }

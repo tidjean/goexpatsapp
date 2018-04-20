@@ -6,8 +6,8 @@ Page({
    */
   data: {
     typeclas: ['Select a type'],
-    district: ['Select a distric'],
-    indexDistric: 0,
+    district: ['Select a district'],
+    indexDistrict: 0,
     indexTypeclas: 0,
     nickName: "",
     code: ""
@@ -15,6 +15,9 @@ Page({
   },
 
   formSubmit: function (e) {
+    wx.showLoading({
+      title: 'Loading',
+    })
     //first verify all mandatory field are fild.
     var fields = "";
     if (e.detail.value.title === '') {
@@ -30,12 +33,13 @@ Page({
       fields += "-District ";
     }
     if (fields !== '') {
+      wx.hideLoading();
       wx.showModal({
         title: "Fields missing",
         content: fields,
         confirmText: "Ok",
         showCancel: false
-      })
+      });
     }
     else {
       //send the request
@@ -82,7 +86,9 @@ Page({
    */
   onLoad: function (options) {
     var that = this;
-    console.log('TTTTEEST'),
+    wx.showLoading({
+      title: 'Loading',
+    })
     wx.request({
       url: 'https://www.tianjinexpats.com//api.php?object=classified&action=init',
       success: function (res) {
@@ -99,17 +105,19 @@ Page({
             that.setData({
               nickName: res.userInfo.nickName,
               code: resL.code
-            })
+            });
+            wx.hideLoading();
           },
           fail: function (res) {
+            wx.hideLoading();            
             that.setData({
               nickName: ''
             });
             wx.showModal({
               title: 'Not logged',
-              content: 'You did not allow us to access to your wechat nickname, please go to the settings to change it. You can stay anonymous and post.',
+              content: 'You did not allow us to access to your wechat nickname, please click "Ok" to go to your settings to change it. You can stay anonymous and post.',
               confirmText: "Ok",
-              cancelText: "Ignore",
+              cancelText: "No",
               success: function (res) {
                 if (res.confirm) {
                   wx.openSetting({
@@ -183,9 +191,9 @@ Page({
   },
 
   selectDistrict: function (e) {
-    // Set indexDistric
+    // Set indexDistrict
     this.setData({
-      indexDistric: e.detail.value
+      indexDistrict: e.detail.value
     });
   },
   selectType: function (e) {

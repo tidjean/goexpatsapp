@@ -1,1 +1,6 @@
 /* pages/places/review_post.wxss */
+
+.inputContnaire.left input{
+  text-align: left;
+  float:inherit;
+}

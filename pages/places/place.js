@@ -89,8 +89,9 @@ Page({
     });
   },
   postReview: function () {
-    wx.redirectTo({
-      url: '../places/review_post?id=' + this.data.id
+    console.log(this.data)
+    wx.navigateTo({
+      url: '../places/review_post?id=' + this.data.place.id
     });
   },
   searchTag: function (event) {
@@ -103,10 +104,10 @@ Page({
       url: '../page/description?id=' + this.data.place.contentid
     })
   },
-  getPlace: function (id, alias) {
+  getPlace: function (id, code) {
     var that = this;
     wx.request({
-      url: 'https://www.tianjinexpats.com/api.php?object=place&action=get&id=' + id + "&alias=" + alias,
+      url: 'https://www.tianjinexpats.com/api.php?object=place&action=get&id=' + id + "&code=" + code,
       success: function (res) {
         that.setData({
           place: res.data.obj,

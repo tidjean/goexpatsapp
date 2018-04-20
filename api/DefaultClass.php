@@ -224,12 +224,19 @@ class DefaultClass
     $appid = 'wx57d2f234802d3fda';
     $secret = '97c7b4a1af6a71055ea0d5807f6f0bbb';
 
+    if ($_POST['code'] === '') {
+        return 0;
+    }
+    
     //get the sessionkey
     $url = "https://api.weixin.qq.com/sns/jscode2session?appid=".$appid."&secret=".$secret."&js_code=".$_POST['code']."&grant_type=authorization_code";
     $res = file_get_contents($url);
-    $openId = json_decode($res)->openid;
-    
-    
+    $json = json_decode($res);
+    var_dump($res);die();
+    if (!isset($json->openid)) {
+        return 0;   
+    }
+    $openId = $json->openid;
     $sql = "SELECT * FROM `bak_users` WHERE `wechatId` LIKE '" . $openId ."'";
     $result = $this->conn->query($sql);
     if (!$result->num_rows > 0) {
@@ -254,7 +261,6 @@ class DefaultClass
         );
         
         $user = new JUser;
-        
         try{
             $user->bind($udata);         
             $user->save();

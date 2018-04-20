@@ -1,20 +1,27 @@
 <view class="container">
   <form bindsubmit="formSubmit">
-    <input placeholder='Write a title' name='title' ></input>
+    <view class="inputContnaire first left">
+      <input placeholder='Write a title' name='title'></input>
+    </view>
+    <view class="inputContnaire left" wx:if="{{code == ''}}">
+      <input class="section" name="alias" placeholder="please enter your alias" />
+    </view>
     <textarea placeholder="Write your review" name="comment">
     </textarea>
     <label>Environmement</label>
-    <slider name="environment" show-value min="1" max='5' value='5'/>
+    <slider name="environment" show-value min="1" max='5' value='5' />
     <label>Quality:</label>
-    <slider name="quality" show-value min="1" max='5' value='5'/>
+    <slider name="quality" show-value min="1" max='5' value='5' />
     <label>Service:</label>
-    <slider name="service" show-value min="1" max='5' value='5'/>
+    <slider name="service" show-value min="1" max='5' value='5' />
     <label>Price:</label>
-    <slider name="price" show-value min="1" max='5' value='5'/>
+    <slider name="price" show-value min="1" max='5' value='5' />
     <label>Expatready:</label>
-    <slider name="expatready" show-value min="1" max='5' value='5'/>
-    <button form-type='submit'>
-      Submit my review
-    </button>
+    <slider name="expatready" show-value min="1" max='5' value='5' />
+    <view class="btn-area">
+      <button form-type='submit'>
+        Submit my review
+      </button>
+    </view>
   </form>
 </view>

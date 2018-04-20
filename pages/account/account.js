@@ -67,8 +67,8 @@ Page({
                 user: resU.userInfo
               });
               var data = {
-                code: code,
-                alias: resU.userInfo.nickName
+                code: '012ht0m62RlXwJ0DDXl62Vp4m62ht0m5', //code,
+                alias: 'ＧＡＤＥＡ 金宇哲' //resU.userInfo.nickName
               };
               wx.request({
                 url: 'https://www.tianjinexpats.com/api.php?object=user&action=get',

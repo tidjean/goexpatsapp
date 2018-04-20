@@ -53,8 +53,8 @@
         <view class="label">District:
           <text class="mandatory">*</text>
         </view>
-        <picker class="section" name="district" mode="selector" range="{{district}}" value="{{indexDistric}}" bindchange="selectDistrict">
-          <text>{{district[indexDistric]}}</text>
+        <picker class="section" name="district" mode="selector" range="{{district}}" value="{{indexDistrict}}" bindchange="selectDistrict">
+          <text>{{district[indexDistrict]}}</text>
         </picker>
       </view>
       <view class="vip">

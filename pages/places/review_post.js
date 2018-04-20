@@ -12,7 +12,9 @@ Page({
     service: 1,
     price: 1,
     expatready: 1,
-    comment: ''
+    comment: '',
+    nickName: "",
+    code: ""
   },
   formSubmit: function (e) {
     var that = this;
@@ -28,10 +30,17 @@ Page({
       data.price = e.detail.value.price;
       data.comment = e.detail.value.comment;
       data.place_id = that.data.place_id;
+      if (this.data.nickName == '') {
+        data.alias = e.detail.value.alias;
+      } else {
+        data.alias = this.data.nickName;
+      }
+      data.code = this.data.code;
+
       wx.showLoading({ title: 'Loading ....' });
       var send = function (dataPost) {
         wx.request({
-          url: 'https://www.tianjinexpats.com/api.php?action=post_review',
+          url: 'https://www.tianjinexpats.com/api.php?object=place&action=postReview',
           method: 'POST',
           data: dataPost,
           success: function (res) {
@@ -40,24 +49,13 @@ Page({
               title: 'Thank you', content: 'Your reviews will be approved by our admins.', success: function (res) {
                 wx.redirectTo({
                   url: '/pages/places/place?id=' + that.data.place_id
-                })
+                });
               }, showCancel: false, confirmText: 'Ok'
             });
           }
         });
       };
-      wx.getUserInfo({
-        success: function (res) {
-          console.log(res.userInfo);
-          data.alias = res.userInfo.nickName;
-          send(data);
-        },
-        fail: function (res) {
-          console.log(res.userInfo);
-          data.alias = res.userInfo.nickName;
-          send(data);
-        }
-      });
+      send(data);
     }
   },
   /**
@@ -65,8 +63,51 @@ Page({
    */
   onLoad: function (options) {
     var that = this;
+    wx.showLoading({
+      title: 'Loading',
+    });
     that.setData({
       place_id: options.id,
+    });
+    wx.login({
+      success: function (resL) {
+        wx.getUserInfo({
+          success: function (res) {
+            that.setData({
+              nickName: res.userInfo.nickName,
+              code: resL.code
+            });
+            wx.hideLoading();
+          },
+          fail: function (res) {
+            wx.hideLoading();
+            that.setData({
+              nickName: ''
+            });
+            wx.showModal({
+              title: 'Not logged',
+              content: 'You did not allow us to access to your wechat nickname, please click "Ok" to go to your settings to change it. You can stay anonymous and post.',
+              confirmText: "Ok",
+              cancelText: "No",
+              success: function (res) {
+                if (res.confirm) {
+                  wx.openSetting({
+                    complete: function () {
+                      wx.openSetting({
+                        complete: function () {
+                          wx.redirectTo({
+                            url: '../index/index'
+                          })
+                        }
+                      });
+                    }
+                  });
+                }
+              }
+            })
+          }
+        });
+      }
     });
   },
 

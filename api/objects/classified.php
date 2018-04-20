@@ -95,17 +95,19 @@ class Classified extends DefaultClass
 
         $catid = 227;
 
-        $alias = str_replace(' ', '-', $_POST['title']); // Convert title
+        $alias = str_replace(' ', '-', $_POST['alias']); // Convert title
 
-        $sql = "INSERT INTO `bak_content` (`title`,`alias`, `introtext`, `fulltext`, `images`, `urls`, `attribs`, `metadesc`, `metakey`, `metadata`, `language`, `xreference`, `fakehits`, `appview`, `created_by`, `modified`, `created`, `catid`, `access` )
-            VALUES ( '" . $_POST['title'] . "', '" . $alias . "' , '" . $_POST['description'] . "', '" . $_POST['description'] . "', '', '', '', '', '', '', '', '', 0, 0, '" . $userId . "', NOW(), NOW() , '" . $catid . "', 1)"; // Insert bak_content
+        $sql = "INSERT INTO `bak_content` (`title`, `created_by_alias`, `alias`, `introtext`, `fulltext`, `images`, `urls`, `attribs`, `metadesc`, `metakey`, `metadata`, `language`, `xreference`, `fakehits`, `appview`, `created_by`, `publish_up`, `created`, `catid`, `access`, `publish_down` )
+            VALUES ( '" . $_POST['title'] . "', '" . $alias . "', '" . $alias . "', '" . $_POST['description'] . "', '" . $_POST['description'] . "', '', '', '', '', '', '', '', '', 0, 0, '" . $userId . "', NOW(), NOW() , '" . $catid . "', 1, '0000-00-00 00:00:00')"; // Insert bak_content
         $this->conn->query($sql);
-        // var_dump($sql);die();
+        
+        $cid = $this->conn->insert_id; // Get Id created for next insert
 
-        $cid = $conn->insert_id; // Get Id created for next insert
-
-        $Insert_bak_jreviews_content = "INSERT INTO `bak_jreviews_content` (`contentid`, `jr_emailci`, `jr_district`, `jr_name`, `jr_wechatci`,`jr_typeclas`, `jr_telephoneinf`, `jr_title`, `ipaddress`, `jr_iwantaviplisting` )
-            VALUES ('" . $cid . "', '" . $_POST['email'] . "', '" . $district . "', '" . $_POST['name'] . "', '" . $_POST['wechat'] . "', '" . $type . "', '" . $_POST['telephone'] . "', '" . $_POST['title'] . "', '" . $ip . "', '" . $vip . "')"; // Insert bak_content
+        
+        $Insert_bak_jreviews_content = "INSERT INTO `bak_jreviews_content` (`contentid`, `jr_email`, `jr_emailci`, `email`, `jr_district`, `jr_name`, `jr_wechatci`, `jr_typeclas`, `jr_telephoneinf`, `jr_title`, `ipaddress`, `jr_iwantaviplisting`, `listing_note`, `metadesc`, `jr_englishaddress`, `jr_localaddress`, `jr_telephone`, `jr_longitude`, `jr_latitude`, `jr_wechat`, `jr_websiteurl`, `jr_description`, `jr_localname`, `jr_englishname`, `jr_pinyinname`, `jr_keywords`, `jr_drinktype`, `jr_arealist`, `jr_area`, `jr_web`, `jr_eventname`, `jr_eventlocation`, `jr_eventarea`, `jr_timestart`, `jr_timeend`, `jr_multidayevent`, `jr_securitycheck`, `jr_businesstype`, `jr_residencetype`, `jr_studytype`, `jr_caretype`, `jr_status`, `jr_services`, `jr_selling`, `jr_sport`, `jr_tourismtype`, `jr_culturalinterest`, `jr_namejf`, `jr_genderjf`, `jr_countryjf`, `jr_educationfieldjr`, `jr_degreejr`, `jr_expectationjr`, `jr_remark`, `jr_terms`, `jr_othertypeofbusiness`, `jr_eventprice`)
+            VALUES ('" . $cid . "', '" . $_POST['email'] . "', '" . $_POST['email'] . "', '" . $_POST['email'] . "', '" . $district . "', '" . $_POST['name'] . "', '" . $_POST['wechat'] . "', '" . $type . "', '" . $_POST['telephone'] . "', '" . $_POST['title'] . "', '" . $ip . "', '" . $vip . "', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '')"; 
+        
+        // var_dump($Insert_bak_jreviews_content);die();
         $this->conn->query($Insert_bak_jreviews_content);
         echo json_encode(array('success' => true));
     }
