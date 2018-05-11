@@ -6,35 +6,87 @@ Page({
    */
   data: {
     user: {},
+    action: 'loading',
+    id: ''
   },
 
   formSubmit: function (e) {
     var that = this;
     wx.showLoading({ title: 'Loading ....', });
-    wx.hideLoading();
     var that = this;
-    var data = {
-      id: that.data.user.uid,
-      password: e.detail.value.password,
-      email: e.detail.value.email,
-      name: e.detail.value.name
-    };
-    wx.request({
-      url: 'https://www.tianjinexpats.com/api.php?object=user&action=save',
-      method: 'POST',
-      data: data,
-      success: function (res) {
-        wx.hideLoading();
-        wx.showToast({
-          title: 'Saved!',
-          icon: 'success',
-          duration: 2000
-        })
-      },
-      fail: function () {
-        wx.hideLoading();
+    wx.login({
+      success: function (resU) {
+        var data = {
+          id: that.data.user.uid,
+          password: e.detail.value.password,
+          email: e.detail.value.email,
+          name: e.detail.value.name,
+          code: resU.code
+        };
+        if (that.data.action === 'Save') {
+          wx.request({
+            url: 'https://www.tianjinexpats.com/api2.php?object=user&action=save',
+            method: 'POST',
+            data: data,
+            success: function (res) {
+              wx.hideLoading();
+              if (res.data.success == true) {
+                wx.showToast({
+                  title: 'Saved!',
+                  icon: 'success',
+                  duration: 2000
+                });
+              } else {
+                wx.showModal({
+                  title: "Error",
+                  content: res.data.message,
+                  confirmText: "Ok",
+                  showCancel: false
+                });
+              }
+            },
+            fail: function () {
+              wx.hideLoading();
+            }
+          })
+        } else {
+          wx.request({
+            url: 'https://www.tianjinexpats.com/api2.php?object=user&action=create',
+            method: 'POST',
+            data: data,
+            success: function (res) {
+              wx.hideLoading();
+              if (res.data.success == true) {
+                wx.showToast({
+                  title: 'Account created!',
+                  icon: 'success',
+                  duration: 2000
+                });
+                var user = that.data.user;
+                that.data.user.email = e.detail.value.email;
+                that.data.user.username = e.detail.value.name;
+                that.data.user.name = e.detail.value.name;
+                that.setData({
+                  action: 'Save',
+                  user: that.data.user
+                })
+                console.log('user', that.data.user)
+              } else {
+                wx.showModal({
+                  title: "Error",
+                  content: res.data.message,
+                  confirmText: "Ok",
+                  showCancel: false
+                });
+              }
+            },
+            fail: function () {
+              wx.hideLoading();
+            }
+          })
+        }
       }
-    })
+    });
   },
 
   openSettings: function () {
@@ -47,6 +99,31 @@ Page({
     });
   },
 
+  editLogin: function () {
+    wx.showModal({
+      title: "Sorry",
+      content: "This is your unique and permanent ID, you can use this ID and password to login to www.tianjinexpats.com",
+      confirmText: "Ok",
+      showCancel: false
+    });
+  },
+  copyCode: function () {
+    var that = this;
+    wx.setClipboardData({
+      data: this.data.code,
+    });
+    wx.showModal({
+      title: "Copied!",
+      content: "Your unique ID '" + that.data.code + "' has been copied in your clipboard, click on 'Ok' to go to log on the website and past it in the Wechat App field.",
+      confirmText: "Ok",
+      cancelText:'No',
+      success: function () {
+        wx.redirectTo({
+          url: '/pages/page/iframe?url=my-account/profile'
+        })
+      }
+    });
+  },
   /**
    * 生命周期函数--监听页面加载
    */
@@ -62,21 +139,32 @@ Page({
           code = res.code;
           wx.getUserInfo({
             success: function (resU) {
-              console.log('user', resU);
               that.setData({
                 user: resU.userInfo
               });
               var data = {
-                code: '012ht0m62RlXwJ0DDXl62Vp4m62ht0m5', //code,
-                alias: 'ＧＡＤＥＡ 金宇哲' //resU.userInfo.nickName
+                code: code,
+                alias: resU.userInfo.nickName
               };
               wx.request({
-                url: 'https://www.tianjinexpats.com/api.php?object=user&action=get',
+                url: 'https://www.tianjinexpats.com/api2.php?object=user&action=get',
                 method: 'POST',
                 data: data,
-                success: function (res) {
-                  console.log('getUser:', res);
-                  var tmp = Object.assign(res.data.obj, resU.userInfo);
+                success: function (res2) {
+                  var tmp = [];
+                  if (res2.data.success === true) {
+                    tmp = Object.assign(res2.data.obj, resU.userInfo);
+                    that.setData({
+                      action: 'Save'
+                    });
+                  } else {
+                    tmp = resU.userInfo;
+                    that.setData({
+                      code: res2.data.code,
+                      action: 'Create account'
+                    });
+                  }
+
                   that.setData({
                     user: tmp
                   });

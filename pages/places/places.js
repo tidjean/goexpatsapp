@@ -89,7 +89,7 @@ Page({
     var that = this;
     wx.showLoading({ title: 'Loading ....', });
     wx.request({
-      url: 'https://www.tianjinexpats.com/api.php?object=place&action=getAll&name=' + event.detail.value,
+      url: 'https://www.tianjinexpats.com/api2.php?object=place&action=getAll&name=' + event.detail.value,
       success: function (res) {
         that.setData({
           places: res.data.obj,
@@ -116,7 +116,7 @@ Page({
       });
     }
     wx.request({
-      url: 'https://www.tianjinexpats.com/api.php?object=place&action=getAll&tag=' + that.data.lastTag,
+      url: 'https://www.tianjinexpats.com/api2.php?object=place&action=getAll&tag=' + that.data.lastTag,
       success: function (res) {
         var cats = [];
         if (that.data.lastTag == 49) {
@@ -146,7 +146,7 @@ Page({
     var that = this;
     wx.showLoading({ title: 'Loading ....', });
     wx.request({
-      url: 'https://www.tianjinexpats.com/api.php?object=place&action=getAll&tag=' + event.currentTarget.dataset.id,
+      url: 'https://www.tianjinexpats.com/api2.php?object=place&action=getAll&tag=' + event.currentTarget.dataset.id,
       success: function (res) {
         var cats = [];
         cats.push({ value: 0, text: 'Select sub-tag' });
@@ -171,7 +171,7 @@ Page({
     var that = this;
     wx.showLoading({ title: 'Loading ....', });
     wx.request({
-      url: 'https://www.tianjinexpats.com/api.php?object=place&action=getAll&page=' +
+      url: 'https://www.tianjinexpats.com/api2.php?object=place&action=getAll&page=' +
       that.data.page +
       '&tag=' + that.data.lastTag +
       '&page=' + that.data.page +
@@ -198,7 +198,7 @@ Page({
       });
     }
     wx.request({
-      url: 'https://www.tianjinexpats.com/api.php?object=place&action=getAll&tag=' + that.data.lastTag,
+      url: 'https://www.tianjinexpats.com/api2.php?object=place&action=getAll&tag=' + that.data.lastTag,
       success: function (res) {
         var cats = [];
         cats.push({ value: 0, text: 'Select sub-tag' });
@@ -213,7 +213,7 @@ Page({
       }
     });
     wx.request({
-      url: 'https://www.tianjinexpats.com/api.php?object=gallery&action=get',
+      url: 'https://www.tianjinexpats.com/api2.php?object=gallery&action=get',
       success: function (res) {
         that.setData({
           gal: res.data.obj

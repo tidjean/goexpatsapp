@@ -113,7 +113,6 @@ Component({
       this.setData({
         display: !this.data.display,
       });
-      console.log(this.data.display);
     },
     goMyaccount: function () {
       wx.navigateTo({

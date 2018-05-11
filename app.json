@@ -18,7 +18,8 @@
     "pages/classifieds/classifieds",
     "pages/classifieds/classified",
     "pages/classifieds/post",
-    "pages/account/account"
+    "pages/account/account",
+    "pages/page/iframe"
   ],
   "window": {
     "backgroundTextStyle": "light",

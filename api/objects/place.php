@@ -130,7 +130,7 @@ class Place extends DefaultClass
         }
 
         //get the reviews
-        $uid = $this->getUid();
+        $userId = $this->getUid();
         $sql = "SELECT * FROM `bak_jreviews_comments` WHERE `pid` = " . $_GET['id'] . " AND published = 1 ORDER BY created DESC";
         $result = $this->conn->query($sql);
         $ret['reviews'] = array();
@@ -141,7 +141,7 @@ class Place extends DefaultClass
             $row['created'] = date('d/m/Y', strtotime(substr($row['created'], 0, 10)));
             $row['comments'] = strip_tags($row['comments']);
             $ret['reviews'][] = $row;
-            if ($uid !== 0 && $row['userid'] == $uid) {
+            if ($userId !== 0 && $row['userid'] == $userId) {
                 $reviewed = true;
             }
         }
@@ -257,22 +257,40 @@ class Place extends DefaultClass
 
     public function postReview()
     {
+        //$ReviewModel = ClassRegistry::getClass('ReviewModel');
+
         // curl -H "Content-Type: application/json" -X POST -d '{"title":"title test", "comment":"commentABC", "alias":"test123","place_id":"2931", "environment":"4", "quality":"4", "service":"4", "price":"4", "expatready":"4"}' http://ltj.com/api2.php?action=post_review
         $rest_json = file_get_contents("php://input");
         $_POST = json_decode($rest_json, true);
         
-        $uid = $this->getUserUID($conn);
+        $userId = $this->getUserUID($conn);
+        if ($userId == 0) {
+            $aliasName = $_POST['alias'];
+            $aliasUsername = $_POST['alias'];
+            $email = '';
+        } else {
+            $user = new JUser($userId);
+            $aliasName = $user->name;
+            $aliasUsername = $user->username;
+            $email = $user->email;
+        }
+
         $average = $_POST['environment'] + $_POST['quality'] + $_POST['service'] + $_POST['price'] + $_POST['expatready'];
         $average = $average / 5;
         $average = round($average, 1, PHP_ROUND_HALF_UP);
         $average = floor($average * 2) / 2;
 
         //insert the comment
-        $sql = "INSERT INTO `bak_jreviews_comments` (`id`, `pid`, `listing_type_id`, `mode`, `created`, `modified`, `userid`, `name`, `username`, `email`, `location`, `title`, `comments`, `author`, `rating`, `published`, `ipaddress`, `posts`, `owner_reply_text`, `owner_reply_created`, `owner_reply_approved`, `owner_reply_note`, `vote_helpful`, `vote_total`, `review_note`, `media_count`, `video_count`, `photo_count`, `audio_count`, `attachment_count`)
-         VALUES (NULL, '" . $_POST['place_id'] . "', '1', 'com_content', NOW(), NOW(), '" . $uid . "', '" . $_POST['alias'] . "', '" . $_POST['alias'] . "', 'wechat@wechat.cn', '', '" . $_POST['title'] . "', '" . $_POST['comment'] . "', '".$uid."', '" . $average . "', '0', '127.0.0.1', '0', '', '0000-00-00 00:00:00', '0', '', '0', '0', '', '0', '0', '0', '0', '0');";
+        $sql = "INSERT INTO `bak_jreviews_comments` (`id`, `pid`, `listing_type_id`, `mode`, `created`, `userid`, `name`, `username`, `email`, `location`, `title`, `comments`, `author`, `rating`, `published`, `ipaddress`, `posts`, `owner_reply_text`, `owner_reply_created`, `owner_reply_approved`, `owner_reply_note`, `vote_helpful`, `vote_total`, `review_note`, `media_count`, `video_count`, `photo_count`, `audio_count`, `attachment_count`)
+         VALUES (NULL, '" . $_POST['place_id'] . "', '1', 'com_content', NOW(), '" . $userId . "', '" . $aliasName . "', '" . $aliasUsername . "', '" . $email . "', '', '" . $_POST['title'] . "', '" . $_POST['comment'] . "', '0', '" . $average . "', '0', '127.0.0.1', '0', '', '0000-00-00 00:00:00', '0', '', '0', '0', '', '0', '0', '0', '0', '0');";
         $this->conn->query($sql);
         $cid = $this->conn->insert_id;
 
+        //insert the contact field
+        if ($_POST['contact'] != '') {
+            $sql = "INSERT INTO `bak_jreviews_review_fields` (`reviewid`,`jr_wechatrev`) VALUES (' " . $cid . "', '" . $_POST['contact'] . "');";
+            $this->conn->query($sql);
+        }
         //insert criterias
         $sql = "INSERT INTO `bak_jreviews_review_ratings` (`listing_id`, `review_id`, `extension`, `criteria_id`, `rating`)
          VALUES ('" . $_POST['place_id'] . "', '" . $cid . "', 'com_content', '1', '" . $_POST['environment'] . "'); ";

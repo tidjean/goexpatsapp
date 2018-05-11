@@ -50,13 +50,25 @@ Page({
     wx.setClipboardData({
       data: this.data.place.jr_wechat,
     });
-    wx.showToast({ title: 'Copy wechat into clipboard.', icon: 'success', duration: 2000 })
+    wx.showToast({ title: 'Copy wechat', icon: 'success', duration: 2000 })
+  },
+  copyPinyinAddress: function () {
+    wx.setClipboardData({
+      data: this.data.place.jr_englishaddress,
+    });
+    wx.showToast({ title: 'Copy en add.', icon: 'success', duration: 2000 })
+  },
+  copyChineseAddress: function () {
+    wx.setClipboardData({
+      data: this.data.place.jr_localaddress,
+    });
+    wx.showToast({ title: 'Copy ch add.', icon: 'success', duration: 2000 })
   },
   openUrl: function () {
     wx.setClipboardData({
       data: this.data.place.jr_websiteurl,
     });
-    wx.showToast({ title: 'Copy URL into clipboard.', icon: 'success', duration: 2000 })
+    wx.showToast({ title: 'Copy URL', icon: 'success', duration: 2000 })
   },
   showPicture: function () {
     var urls = [];
@@ -89,7 +101,6 @@ Page({
     });
   },
   postReview: function () {
-    console.log(this.data)
     wx.navigateTo({
       url: '../places/review_post?id=' + this.data.place.id
     });
@@ -107,7 +118,7 @@ Page({
   getPlace: function (id, code) {
     var that = this;
     wx.request({
-      url: 'https://www.tianjinexpats.com/api.php?object=place&action=get&id=' + id + "&code=" + code,
+      url: 'https://www.tianjinexpats.com/api2.php?object=place&action=get&id=' + id + "&code=" + code,
       success: function (res) {
         that.setData({
           place: res.data.obj,
@@ -146,7 +157,7 @@ Page({
       }
     });
     wx.request({
-      url: 'https://www.tianjinexpats.com/api.php?object=gallery&action=get',
+      url: 'https://www.tianjinexpats.com/api2.php?object=gallery&action=get',
       success: function (res) {
         that.setData({
           gal: res.data.obj

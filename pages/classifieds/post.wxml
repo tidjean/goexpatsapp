@@ -11,17 +11,17 @@
         </view>
         <input class="section" name="title" placeholder="please put your title" />
       </view>
+      <view class="inputContnaire" wx:if="{{nickName == ''}}">
+        <view class="label">Alias:</view>
+        <input class="section" name="alias" placeholder="please enter your alias" />
+      </view>
       <view class="inputContnaire">
         <view class="label">Type:
           <text class="mandatory">*</text>
         </view>
-        <picker class="section" name="type" mode="selector" range="{{typeclas}}" value="{{indexTypeclas}}" bindchange="selectType">
-          <text>{{typeclas[indexTypeclas]}}</text>
+        <picker class="section" name="type" mode="selector" range="{{typeclass}}" value="{{indexTypeclass}}" bindchange="selectType">
+          <text>{{typeclass[indexTypeclass]}}</text>
         </picker>
-      </view>
-      <view class="inputContnaire" wx:if="{{code == ''}}">
-        <view class="label">Alias:</view>
-        <input class="section" name="alias" placeholder="please enter your alias" />
       </view>
       <view>
         <view>Descrition:

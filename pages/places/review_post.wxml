@@ -3,8 +3,11 @@
     <view class="inputContnaire first left">
       <input placeholder='Write a title' name='title'></input>
     </view>
-    <view class="inputContnaire left" wx:if="{{code == ''}}">
-      <input class="section" name="alias" placeholder="please enter your alias" />
+    <view class="inputContnaire left" wx:if="{{nickName == ''}}">
+      <input class="section" name="alias" placeholder="Please enter your alias" />
+    </view>
+    <view class="inputContnaire left">
+      <input class="section" name="contact" placeholder="Give us a way to contact you" />
     </view>
     <textarea placeholder="Write your review" name="comment">
     </textarea>

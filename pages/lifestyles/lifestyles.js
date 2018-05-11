@@ -40,7 +40,7 @@ Page({
     var that = this;
     wx.showLoading({ title: 'Loading ....', });
     wx.request({
-      url: 'https://www.tianjinexpats.com/api.php?object=content&action=lifestyle&page=0',
+      url: 'https://www.tianjinexpats.com/api2.php?object=content&action=lifestyle&page=0',
       success: function (res) {
         that.setData({
           lifestyle: res.data.obj,
@@ -49,7 +49,7 @@ Page({
       }
     });
     wx.request({
-      url: 'https://www.tianjinexpats.com/api.php?object=gallery&action=get',
+      url: 'https://www.tianjinexpats.com/api2.php?object=gallery&action=get',
       success: function (res) {
         that.setData({
           gal: res.data.obj
@@ -100,7 +100,7 @@ Page({
     var that = this;
     wx.showLoading({ title: 'Loading ....', });
     wx.request({
-      url: 'https://www.tianjinexpats.com/api.php?object=content&action=lifestyle&page=' +
+      url: 'https://www.tianjinexpats.com/api2.php?object=content&action=lifestyle&page=' +
       that.data.page,
       success: function (res) {
         that.setData({

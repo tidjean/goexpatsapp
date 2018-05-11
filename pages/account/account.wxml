@@ -1,7 +1,7 @@
 <!--pages/account/account.wxml-->
 <view class="container">
   <menu></menu>
-  <view>
+  <view wx:if="{{action != 'loading'}}">
     <view class="avatar">
       <image src='{{user.avatarUrl}}'></image>
     </view>
@@ -10,21 +10,57 @@
     </view>
     <view>
       <form bindsubmit="formSubmit">
-        <input value="{{user.name}}" placeholder='Login' name='name'></input>
-        <input value="{{user.email}}" placeholder='Email' name='email'></input>
-        <input placeholder='Password' password="true" name='password'></input>
-        <button form-type='submit'>
-          Save
-        </button>
+        <view class="inputContnaire first">
+          <view class="label">Name:
+            <text class="mandatory">*</text>
+          </view>
+          <input value="{{user.name}}" class="section" name="name" placeholder="Name" />
+        </view>
+        <view class="inputContnaire" wx:if="{{action == 'Save'}}" bindtap='editLogin'>
+          <view class="label">Login:
+          </view>
+          <input disabled="true" value="{{user.username}}" class="section" name="username" />
+        </view>
+        <view class="inputContnaire">
+          <view class="label">Email:
+            <text class="mandatory">*</text>
+          </view>
+          <input value="{{user.email}}" class="section" name="email" placeholder="Email" />
+        </view>
+        <view class="inputContnaire">
+          <view class="label">Password:
+            <text class="mandatory">*</text>
+          </view>
+          <input class="section" password="true" name="password" placeholder="Password" />
+        </view>
+        <view class="separator_form"></view>
+        <view class="btn-area">
+          <button form-type='submit'>
+            {{action}}
+          </button>
+        </view>
+        <view wx:if="{{action != 'Save'}}">
+          <view class="or">
+            OR
+          </view>
+          <view class="btn-area">
+            <button bindtap='copyCode'>
+              Link an existing account
+            </button>
+          </view>
+        </view>
       </form>
     </view>
-    <view class="body">
+    <view class="separator_form" wx:if="{{action == 'Save'}}"></view>
+    <view class="body" wx:if="{{action == 'Save'}}">
       You can login to our website with this speudo and the password.
     </view>
-    <view>
+    <view class="separator_form"></view>
+    <view class="btn-area">
       <button bindtap='openSettings'>
         Settings
       </button>
     </view>
+    <view class="separator_form"></view>
   </view>
 </view>

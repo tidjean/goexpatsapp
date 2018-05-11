@@ -53,12 +53,12 @@
     <view class="infos" wx:if="{{place.jr_englishname}}" bindtap="showmap">
       <image class="icon" src="../../pictures/infos_icons/en.png"></image> {{place.jr_englishname}}
     </view>
-    <view class="infos" wx:if="{{place.jr_district}}" bindtap="showmap">
-      <view>
+    <view class="infos" wx:if="{{place.jr_district}}">
+      <view bindtap="copyPinyinAddress">
         <image class="icon" src="../../pictures/infos_icons/pin.png"></image>
         {{place.jr_englishaddress}}
       </view>
-      <view class="subaddress">{{place.jr_localaddress}}</view>
+      <view bindtap="copyChineseAddress" class="subaddress">{{place.jr_localaddress}}</view>
       <view class="subaddress">District : {{place.district}}</view>
     </view>
     <view class="tags infos">

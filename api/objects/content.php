@@ -70,12 +70,12 @@ class Content extends DefaultClass
     {
         $id = $_GET['id'];
         $page = file_get_html('https://www.tianjinexpats.com/article/?id=' . $id);
-        die('ssss');
         $page = preg_replace('<<link href="/templates/rt_cerulean/css-compiled/master-bc356b2d257df99b5110c5facdec2857.css" rel="stylesheet" type="text/css" />>', '', $page);
         preg_match('#<div class="jrListingFulltext.*?<div class="socialBookmarksVertical">#si', $page, $matches, PREG_OFFSET_CAPTURE);
         preg_match('#<head.*?</head>#si', $page, $head, PREG_OFFSET_CAPTURE);
-
-        $html = ($head{0}) {0} . ($matches{0}) {0};
+        
+        $csschange = '<section style="border: 10px solid #f2f2f2; background-color: #ffffff;">';
+        $html = ($head{0}) {0} .$csschange. ($matches{0}) {0};
 
         echo $html;
     }

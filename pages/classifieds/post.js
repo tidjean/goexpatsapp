@@ -5,19 +5,20 @@ Page({
    * 页面的初始数据
    */
   data: {
-    typeclas: ['Select a type'],
+    typeclass: ['Select a type'],
     district: ['Select a district'],
     indexDistrict: 0,
-    indexTypeclas: 0,
+    indexTypeclass: 0,
     nickName: "",
     code: ""
-
   },
 
   formSubmit: function (e) {
+    var that = this;
     wx.showLoading({
       title: 'Loading',
-    })
+    });
+
     //first verify all mandatory field are fild.
     var fields = "";
     if (e.detail.value.title === '') {
@@ -42,39 +43,52 @@ Page({
       });
     }
     else {
-      //send the request
-      var data = {};
-      data.name = e.detail.value.name;
-      data.wechat = e.detail.value.wechat;
-      data.telephone = e.detail.value.telephone;
-      data.email = e.detail.value.email;
-      data.title = e.detail.value.title;
-      data.type = this.data.typeclas[e.detail.value.type];
-      data.description = e.detail.value.description;
-      data.vip = e.detail.value.vip;
-      data.district = this.data.district[e.detail.value.district];
-      if (this.data.nickName == '') {
-        data.alias = e.detail.value.alias;
-      } else {
-        data.alias = this.data.nickName;
-      }
-      data.code = this.data.code;
+      wx.login({
+        success: function (resU) {
+          //send the request
+          var data = {};
+          data.name = e.detail.value.name;
+          data.wechat = e.detail.value.wechat;
+          data.telephone = e.detail.value.telephone;
+          data.email = e.detail.value.email;
+          data.title = e.detail.value.title;
+          data.type = that.data.typeclass[e.detail.value.type];
+          data.description = e.detail.value.description;
+          data.vip = e.detail.value.vip;
+          data.district = that.data.district[e.detail.value.district];
+          if (that.data.nickName == '') {
+            data.alias = e.detail.value.alias;
+          } else {
+            data.alias = that.data.nickName;
+          }
+          data.code = resU.code;
 
-      wx.request({
-        url: 'https://www.tianjinexpats.com//api.php?object=classified&action=post',
-        method: 'POST',
-        data: data,
-        success: function (res) {
-          wx.hideLoading();
-          wx.showModal({
-            title: 'Thank you', content: 'Your post will be approved by our admins.',
-            success: function () {
-              wx.redirectTo({
-                url: '/pages/index/index'
-              })
-            },
-            showCancel: false,
-            confirmText: 'Ok'
+          wx.request({
+            url: 'https://www.tianjinexpats.com//api2.php?object=classified&action=post',
+            method: 'POST',
+            data: data,
+            success: function (res) {
+              wx.hideLoading();
+              wx.showModal({
+                title: 'Thank you', content: 'Your post was successfully submitted and wil be approuved by our admins.',
+                success: function () {
+                  if (res.data.success) {
+                    wx.redirectTo({
+                      url: '/pages/index/index'
+                    })
+                  } else {
+                    wx.showModal({
+                      title: "Error",
+                      content: res.data.message,
+                      confirmText: "Ok",
+                      showCancel: false
+                    });
+                  }
+                },
+                showCancel: false,
+                confirmText: 'Ok'
+              });
+            }
           });
         }
       });
@@ -90,11 +104,11 @@ Page({
       title: 'Loading',
     })
     wx.request({
-      url: 'https://www.tianjinexpats.com//api.php?object=classified&action=init',
+      url: 'https://www.tianjinexpats.com//api2.php?object=classified&action=init',
       success: function (res) {
         that.setData({
           district: that.data.district.concat(res.data.obj),
-          typeclas: that.data.typeclas.concat(res.data.typeclas),
+          typeclass: that.data.typeclass.concat(res.data.typeclass),
         })
       }
     });
@@ -103,36 +117,71 @@ Page({
         wx.getUserInfo({
           success: function (res) {
             that.setData({
-              nickName: res.userInfo.nickName,
               code: resL.code
             });
-            wx.hideLoading();
+
+            //check if the user exist in joomla
+            var data = {
+              code: resL.code,
+            };
+            wx.request({
+              url: 'https://www.tianjinexpats.com/api2.php?object=user&action=get',
+              method: 'POST',
+              data: data,
+              success: function (res2) {
+                var tmp = [];
+                if (res2.data.success === true) {
+                  that.setData({
+                    nickName: res2.data.obj.name,
+                  });
+                } else {
+                  //user doesnt not exist
+                  that.setData({
+                    nickName: '',
+                  });
+                  wx.showModal({
+                    title: 'Account does not exist',
+                    content: 'Please click on "Ok" to create an account ( and be able to manage your posts). You may also prefer to stay anonymous',
+                    confirmText: "Ok",
+                    cancelText: "No",
+                    success: function (res) {
+                      if (res.confirm) {
+                        wx.redirectTo({
+                          url: '../account/account'
+                        })
+                      }
+                    }
+                  })
+                }
+                that.setData({
+                  user: tmp
+                });
+                wx.hideLoading();
+              },
+              fail: function () {
+                wx.hideLoading();
+              }
+            })
           },
           fail: function (res) {
-            wx.hideLoading();            
+            wx.hideLoading();
             that.setData({
               nickName: ''
             });
             wx.showModal({
               title: 'Not logged',
-              content: 'You did not allow us to access to your wechat nickname, please click "Ok" to go to your settings to change it. You can stay anonymous and post.',
+              content: 'Please click "Ok" and allow us to get your wechat nickname or you may want to stay anonymous.',
               confirmText: "Ok",
               cancelText: "No",
               success: function (res) {
                 if (res.confirm) {
                   wx.openSetting({
                     complete: function () {
-                      wx.openSetting({
-                        complete: function () {
-                          wx.redirectTo({
-                            url: '../index/index'
-                          })
-                        }
-                      });
+                      wx.redirectTo({
+                        url: '../index/index'
+                      })
                     }
                   });
-                } else if (res.cancel) {
-                  console.log('User clicked on Cancel');
                 }
               }
             })
@@ -199,7 +248,7 @@ Page({
   selectType: function (e) {
     // Set indexType
     this.setData({
-      indexTypeclas: e.detail.value
+      indexTypeclass: e.detail.value
     });
   },
 })

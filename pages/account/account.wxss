@@ -15,11 +15,21 @@
   text-align: center;
 }
 
-input {
-  border:1px double gray;
-  margin: 10px 5px;
-}
-
 .body {
   margin-top: 30px;
+}
+
+.or {
+  margin-top: 10px;
+  text-align: center;
+}
+
+.link {
+  padding: 5px;
+  font-size: 12px;
+}
+
+.code {
+  text-align: center;
+  padding: 20px 0px;
 }

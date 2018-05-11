@@ -51,7 +51,7 @@ Page({
     // wx.showConnectMenu({ withConnectTicket: true });
     wx.getUserInfo();
     wx.request({
-      url: 'https://www.tianjinexpats.com/api.php?object=feed&action=get',
+      url: 'https://www.tianjinexpats.com/api2.php?object=feed&action=get',
       success: function (res) {
         that.setData({
           feed: res.data.obj
@@ -59,7 +59,7 @@ Page({
       }
     });
     wx.request({
-      url: 'https://www.tianjinexpats.com/api.php?object=gallery&action=get',
+      url: 'https://www.tianjinexpats.com/api2.php?object=gallery&action=get',
       success: function (res) {
         that.setData({
           gal: res.data.obj

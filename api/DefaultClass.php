@@ -172,8 +172,8 @@ class DefaultClass
     public function getMainTags($id)
     {
         $sql = "SELECT text, value
-	FROM `bak_jreviews_fieldoptions`
-	WHERE fieldid = " . $id;
+        FROM `bak_jreviews_fieldoptions`
+        WHERE fieldid = " . $id;
         $result = $this->conn->query($sql);
         $tags = array();
 
@@ -186,8 +186,8 @@ class DefaultClass
     public function getSubTags($value)
     {
         $sql = "SELECT text, value
-	FROM `bak_jreviews_fieldoptions`
-	WHERE control_value like '*" . $value . "*'";
+        FROM `bak_jreviews_fieldoptions`
+        WHERE control_value like '*" . $value . "*'";
         $result = $this->conn->query($sql);
         $tags = array();
 
@@ -200,8 +200,8 @@ class DefaultClass
     public function getTagsColumns()
     {
         $sql = "SELECT name
-	FROM `bak_jreviews_fields`
-	WHERE name LIKE '%type'";
+        FROM `bak_jreviews_fields`
+        WHERE name LIKE '%type'";
 
         $result = $this->conn->query($sql);
         $tagsColumns = array('jr_keywords', 'jr_services', 'jr_selling', 'jr_sport', 'jr_culturalinterest');
@@ -212,82 +212,47 @@ class DefaultClass
         return $tagsColumns;
     }
 
-    public function close(){
+    public function close()
+    {
         $this->conn->close();
     }
 
-    function getUserUID () 
-{
-    $rest_json = file_get_contents("php://input");
-    $_POST = json_decode($rest_json, true);
-    $alias = $_POST['alias'];
-    $appid = 'wx57d2f234802d3fda';
-    $secret = '97c7b4a1af6a71055ea0d5807f6f0bbb';
+    public function getUserUID()
+    {
+        $rest_json = file_get_contents("php://input");
+        $_POST = json_decode($rest_json, true);
+        $alias = $_POST['alias'];
 
-    if ($_POST['code'] === '') {
-        return 0;
-    }
-    
-    //get the sessionkey
-    $url = "https://api.weixin.qq.com/sns/jscode2session?appid=".$appid."&secret=".$secret."&js_code=".$_POST['code']."&grant_type=authorization_code";
-    $res = file_get_contents($url);
-    $json = json_decode($res);
-    var_dump($res);die();
-    if (!isset($json->openid)) {
-        return 0;   
-    }
-    $openId = $json->openid;
-    $sql = "SELECT * FROM `bak_users` WHERE `wechatId` LIKE '" . $openId ."'";
-    $result = $this->conn->query($sql);
-    if (!$result->num_rows > 0) {
-        define( '_JEXEC', 1 );
-        define('JPATH_BASE', '.' );
-        define( 'DS', DIRECTORY_SEPARATOR );
+        if ($_POST['code'] === '') {
+            return 0;
+        }
 
-        require_once ( JPATH_BASE .DS.'includes'.DS.'defines.php' );
-        require_once ( JPATH_BASE .DS.'includes'.DS.'framework.php' );
-
-        $app = JFactory::getApplication('site');
-        $app->initialise();
-
-        $udata = array(
-            'name'=>$alias,
-            'username'=>$alias,
-            'password'=>'wechat',
-            'email'=> strtolower(preg_replace('/[^a-zA-Z0-9-_\.]/','', $alias)) . '@tianjinexpats.com',
-            'wechatId'=>$openId,
-            'groups'=>array(2), // set the usergroup(s) here (id)
-            
-        );
+        $openId = $this->getOpenId();
+        $GLOBALS['openId'] = $openId;
         
-        $user = new JUser;
-        try{
-            $user->bind($udata);         
-            $user->save();
-            if ($user->id == 0) {
-                $rnd = mt_rand (10,100);
-                $user = new JUser;
-                $udata['name'] .= '-'.$rnd;
-                $udata['username'] .= '-'.$rnd;
-                $udata['email'] = strtolower(preg_replace('/[^a-zA-Z0-9-_\.]/', '', $udata['name'])) . '@tianjinexpats.com';
-                try{
-                    $user->bind($udata);         
-                    $user->save();
-                    return $user->id;
-        
-                } catch (Exception $ex) {
-                    echo 'Exception: ',  $e->getMessage(), '\n';
-                }
+        $sql = "SELECT * FROM `bak_fields_values` WHERE `value` LIKE '" . $openId . "'";
+        $result = $this->conn->query($sql);
+        if (!$result->num_rows > 0) {
+            return 0;
+        } else {
+            while ($row = $result->fetch_assoc()) {
+                return $row['item_id'];
             }
-            return $user->id;
-
-        } catch (Exception $ex) {
-            echo 'Exception: ',  $e->getMessage(), '\n';
-        }
-    } else {
-        while ($row = $result->fetch_assoc()) {
-            return $row['id'];
         }
     }
-}
+
+    public function getOpenId()
+    {
+        $appid = 'wx57d2f234802d3fda';
+        $secret = '97c7b4a1af6a71055ea0d5807f6f0bbb';
+
+        //get the sessionkey
+        $url = "https://api.weixin.qq.com/sns/jscode2session?appid=" . $appid . "&secret=" . $secret . "&js_code=" . $_POST['code'] . "&grant_type=authorization_code";
+        $res = file_get_contents($url);
+        $json = json_decode($res);
+        if (!isset($json->openid)) {
+            return 0;
+        }
+        return $json->openid;
+    }
 }
