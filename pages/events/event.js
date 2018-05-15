@@ -32,7 +32,7 @@ Page({
   showPicture: function () {
     var urls = [];
     this.data.event.pictures.forEach(function (e, i) {
-      urls.push("http://www.tianjinexpats.com/media/reviews/photos/" + e);
+      urls.push("https://www.tianjinexpats.com/media/reviews/photos/" + e);
     });
     wx.previewImage({
       current: '', // 当前显示图片的http链接

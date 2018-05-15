@@ -5,7 +5,7 @@
   <view style="width:100%" wx:if="{{place.pictures.length}}" bindtap="showPicture">
     <swiper autoplay circular>
       <swiper-item wx:for="{{place.pictures}}" wx:for-item="picture">
-        <image style="width:100%" src="http://www.tianjinexpats.com/media/reviews/photos/{{picture}}"></image>
+        <image style="width:100%" src="https://www.tianjinexpats.com/media/reviews/photos/{{picture}}"></image>
       </swiper-item>
     </swiper>
   </view>
@@ -78,15 +78,6 @@
     <view class="infos" wx:if="{{place.jr_websiteurl}}" bindtap="openUrl">
       <image class="icon" src="../../pictures/infos_icons/http.png"></image> {{place.jr_websiteurl}}
     </view>
-
-    <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
-      <view class="ad-title">
-        <text>{{gal.title}}</text>
-      </view>
-      <view class="ad-image">
-        <image src="https://www.tianjinexpats.com/{{gal.img}}"></image>
-      </view>
-    </view>
     <view wx:if="{{place.jr_longitude != '' && place.jr_latitude != ''}}">
       <view bindtap="showmap">
         <view class="btn-map">
@@ -97,6 +88,14 @@
       </view>
       <map style="width:100%;" longitude="{{place.jr_longitude}}" latitude="{{place.jr_latitude}}" markers="{{markers}}">
       </map>
+    </view>
+    <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
+      <view class="ad-title">
+        <text>{{gal.title}}</text>
+      </view>
+      <view class="ad-image">
+        <image src="https://www.tianjinexpats.com/{{gal.img}}"></image>
+      </view>
     </view>
   </view>
   <view style="width:100%" wx:if="{{currentTab == 'events'}}">
@@ -112,7 +111,7 @@
     <view class="art-list">
       <view wx:for="{{place.events}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.id}}" bindtap="gotoEvent">
         <view class="art-img flex-item">
-          <image src="http://www.tianjinexpats.com/{{art.img}}"></image>
+          <image src="https://www.tianjinexpats.com/{{art.img}}"></image>
         </view>
         <view class="art-text flex-item">
           <view>
@@ -132,7 +131,7 @@
     <view class="art-list" wx:if="{{place.old_events.length > 0}}">
       <view wx:for="{{place.old_events}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.id}}" bindtap="gotoEvent">
         <view class="art-img flex-item">
-          <image src="http://www.tianjinexpats.com/{{art.img}}"></image>
+          <image src="https://www.tianjinexpats.com/{{art.img}}"></image>
         </view>
         <view class="art-text flex-item">
           <view>
@@ -159,7 +158,7 @@
 
     <view wx:for="{{place.reviews}}" wx:key="review.id" wx:for-item="review" class="list_ele">
       <view>
-        {{review.username}} :
+        {{review.name}} :
         <image class="image_rating" src="../../pictures/stars/{{review.rating_png}}.png"></image> ({{review.rating}})
       </view>
       <view class="date">

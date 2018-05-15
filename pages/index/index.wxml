@@ -10,7 +10,7 @@
       <view class="art-list">
         <view wx:for="{{feed}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="art-item" bindtap="goFeed" data-type="{{art.type}}" data-id="{{art.id}}">
           <view class="art-img flex-item">
-            <image src="http://www.tianjinexpats.com/{{art.img}}"></image>
+            <image src="https://www.tianjinexpats.com/{{art.img}}"></image>
           </view>
           <view class="art-text flex-item">
             <text class="">{{art.title}}</text>

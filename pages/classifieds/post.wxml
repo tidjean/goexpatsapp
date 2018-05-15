@@ -3,7 +3,7 @@
   <menu></menu>
   <view class="form-style">
     <view class="separator_form"></view>
-    <form bindsubmit="formSubmit" bindreset="formReset">
+    <form bindsubmit="formSubmit">
         <view class="form-group-title">Informations:</view>    
       <view class="inputContnaire first">
         <view class="label">Title:
@@ -12,7 +12,9 @@
         <input class="section" name="title" placeholder="please put your title" />
       </view>
       <view class="inputContnaire" wx:if="{{nickName == ''}}">
-        <view class="label">Alias:</view>
+        <view class="label">Alias:
+        <text class="mandatory">*</text>
+        </view>
         <input class="section" name="alias" placeholder="please enter your alias" />
       </view>
       <view class="inputContnaire">

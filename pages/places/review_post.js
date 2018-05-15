@@ -14,13 +14,40 @@ Page({
     expatready: 1,
     comment: '',
     nickName: "",
-    code: ""
+    code: "",
+    comment: ""
+  },
+  textarea: function (e) {
+    this.setData({
+      comment: e.detail.value
+    })
   },
   formSubmit: function (e) {
     var that = this;
     var data = {};
-    if (e.detail.value.title == '' || e.detail.value.comment == '') {
-      wx.showModal({ title: 'Error', content: 'Please fill up title and review.', success: function (res) { }, showCancel: false, confirmText: 'Ok' })
+    var error = "";
+
+    if (e.detail.value.title == '') {
+      error += 'title';
+    }
+    if (that.data.comment == '') {
+      if (error != '') {
+        error += ' ,';
+      } else {
+        error += ' ';
+      }
+      error += ' comment';
+    }
+    if (that.data.nickName == '' && e.detail.value.alias == 0) {
+      if (error != '') {
+        error += ' and';
+      } else {
+        error += ' ';
+      }
+      error += ' alias';
+    }
+    if (error) {
+      wx.showModal({ title: 'Error', content: 'Please fill up ' + error + ' field(s).', success: function (res) { }, showCancel: false, confirmText: 'Ok' })
     } else {
       wx.login({
         success: function (resU) {
@@ -30,7 +57,7 @@ Page({
           data.service = e.detail.value.service;
           data.expatready = e.detail.value.expatready;
           data.price = e.detail.value.price;
-          data.comment = e.detail.value.comment;
+          data.comment = that.data.comment;
           data.contact = e.detail.value.contact;
           data.place_id = that.data.place_id;
           if (that.data.nickName == '') {
@@ -38,8 +65,6 @@ Page({
           } else {
             data.alias = that.data.nickName;
           }
-          data.code = resU.code;
-
           wx.showLoading({ title: 'Loading ....' });
           var send = function (dataPost) {
             wx.request({
@@ -58,7 +83,17 @@ Page({
               }
             });
           };
-          send(data);
+
+          wx.getUserInfo({
+            success: function () {
+              data.code = resU.code;
+              send(data);
+            },
+            fail: function () {
+              data.code = '';
+              send(data);
+            }
+          })
         }
       });
     }

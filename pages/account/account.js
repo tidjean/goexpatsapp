@@ -113,16 +113,18 @@ Page({
       data: this.data.code,
     });
     wx.showModal({
-      title: "Copied!",
+      title: 'Copied!',
       content: "Your unique ID '" + that.data.code + "' has been copied in your clipboard, click on 'Ok' to go to log on the website and past it in the Wechat App field.",
       confirmText: "Ok",
-      cancelText:'No',
-      success: function () {
-        wx.redirectTo({
-          url: '/pages/page/iframe?url=my-account/profile'
-        })
+      cancelText: "No",
+      success: function (res) {
+        if (res.confirm) {
+          wx.redirectTo({
+            url: '/pages/page/iframe?url=my-account/profile'
+          })
+        }
       }
-    });
+    })
   },
   /**
    * 生命周期函数--监听页面加载

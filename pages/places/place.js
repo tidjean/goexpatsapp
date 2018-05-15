@@ -74,7 +74,7 @@ Page({
     var urls = [];
     this.data.place.pictures.forEach(function (e, i) {
       // http simple, not https
-      urls.push("http://www.tianjinexpats.com/media/reviews/photos/" + e);
+      urls.push("https://www.tianjinexpats.com/media/reviews/photos/" + e);
     });
     wx.previewImage({
       current: '', // 当前显示图片的http链接

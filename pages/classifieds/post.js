@@ -33,6 +33,9 @@ Page({
     if (e.detail.value.district == 0) {
       fields += "-District ";
     }
+    if (that.data.nickName == '' && e.detail.value.alias == 0) {
+      fields += "-Alias ";
+    }
     if (fields !== '') {
       wx.hideLoading();
       wx.showModal({
@@ -61,33 +64,44 @@ Page({
           } else {
             data.alias = that.data.nickName;
           }
-          data.code = resU.code;
 
-          wx.request({
-            url: 'https://www.tianjinexpats.com//api2.php?object=classified&action=post',
-            method: 'POST',
-            data: data,
-            success: function (res) {
-              wx.hideLoading();
-              wx.showModal({
-                title: 'Thank you', content: 'Your post was successfully submitted and wil be approuved by our admins.',
-                success: function () {
-                  if (res.data.success) {
-                    wx.redirectTo({
-                      url: '/pages/index/index'
-                    })
-                  } else {
-                    wx.showModal({
-                      title: "Error",
-                      content: res.data.message,
-                      confirmText: "Ok",
-                      showCancel: false
-                    });
-                  }
-                },
-                showCancel: false,
-                confirmText: 'Ok'
-              });
+          var send = function (dataPost) {
+            wx.request({
+              url: 'https://www.tianjinexpats.com//api2.php?object=classified&action=post',
+              method: 'POST',
+              data: dataPost,
+              success: function (res) {
+                wx.hideLoading();
+                wx.showModal({
+                  title: 'Thank you', content: 'Your post was successfully submitted and wil be approuved by our admins.',
+                  success: function () {
+                    if (res.data.success) {
+                      wx.redirectTo({
+                        url: '/pages/index/index'
+                      })
+                    } else {
+                      wx.showModal({
+                        title: "Error",
+                        content: res.data.message,
+                        confirmText: "Ok",
+                        showCancel: false
+                      });
+                    }
+                  },
+                  showCancel: false,
+                  confirmText: 'Ok'
+                });
+              }
+            });
+          }
+          wx.getUserInfo({
+            success: function () {
+              data.code = resU.code;
+              send(data);
+            },
+            fail: function () {
+              data.code = '';
+              send(data);
             }
           });
         }

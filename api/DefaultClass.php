@@ -37,8 +37,8 @@ class DefaultClass
             $d = str_replace(' </span>', '&nbsp;</span> ', $d);
             $d = str_replace(' <span', '&nbsp;<span', $d);
             $d = html_entity_decode($d);
-            $d = str_replace('src="', 'src="http://jambon.com/', $d);
-            $d = str_replace('http://jambon.com/http://jambon.com', 'http://jambon.com', $d);
+            $d = str_replace('src="', 'src="https://www.tianjinexpats.com/', $d);
+            $d = str_replace('https://www.tianjinexpats.com/https://www.tianjinexpats.com', 'https://www.tianjinexpats.com', $d);
             $d = str_replace('<img', '<img style="width:100%;"', $d);
             return $d;
         }

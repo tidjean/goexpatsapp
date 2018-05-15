@@ -140,10 +140,18 @@ class Place extends DefaultClass
             $row['rating_png'] = round($row['rating'] * 2, 0) / 2;
             $row['created'] = date('d/m/Y', strtotime(substr($row['created'], 0, 10)));
             $row['comments'] = strip_tags($row['comments']);
-            $ret['reviews'][] = $row;
             if ($userId !== 0 && $row['userid'] == $userId) {
                 $reviewed = true;
             }
+            
+            //get the name to display
+            if ($row['userid'] == 0) {
+                $row['name']  = $row['name'];   
+            } else {
+                $user = new JUser($row['userid']);
+                $row['name'] = $user->name;
+            }
+            $ret['reviews'][] = $row;
         }
         $ret['reviewed'] = $reviewed;
 
@@ -259,7 +267,7 @@ class Place extends DefaultClass
     {
         //$ReviewModel = ClassRegistry::getClass('ReviewModel');
 
-        // curl -H "Content-Type: application/json" -X POST -d '{"title":"title test", "comment":"commentABC", "alias":"test123","place_id":"2931", "environment":"4", "quality":"4", "service":"4", "price":"4", "expatready":"4"}' http://ltj.com/api2.php?action=post_review
+        // curl -H "Content-Type: application/json" -X POST -d '{"title":"title test", "comment":"commentABC", "alias":"test123","place_id":"2931", "environment":"4", "quality":"4", "service":"4", "price":"4", "expatready":"4"}' https://ltj.com/api2.php?action=post_review
         $rest_json = file_get_contents("php://input");
         $_POST = json_decode($rest_json, true);
         

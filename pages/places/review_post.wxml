@@ -7,9 +7,9 @@
       <input class="section" name="alias" placeholder="Please enter your alias" />
     </view>
     <view class="inputContnaire left">
-      <input class="section" name="contact" placeholder="Give us a way to contact you" />
+      <input class="section" name="contact" placeholder="Enter mail/wechat to receive your reward" />
     </view>
-    <textarea placeholder="Write your review" name="comment">
+    <textarea placeholder="Write your review" name="comment" value='{{comment}}' bindinput="textarea">
     </textarea>
     <label>Environmement</label>
     <slider name="environment" show-value min="1" max='5' value='5' />
@@ -21,10 +21,12 @@
     <slider name="price" show-value min="1" max='5' value='5' />
     <label>Expatready:</label>
     <slider name="expatready" show-value min="1" max='5' value='5' />
+    <view class="separator_form"></view>
     <view class="btn-area">
       <button form-type='submit'>
         Submit my review
       </button>
     </view>
+    <view class="separator_form"></view>
   </form>
 </view>

@@ -28,15 +28,15 @@
 }
 
 .home-item {
-  width: 25%;
+  width: 20%;
   text-align: center;
   float: left;
   background: transparent;
 }
 
 .home-item image {
-  width: 50px;
-  height: 50px;
+  width: 60px;
+  height: 60px;
 }
 
 menu {
@@ -47,7 +47,7 @@ menu {
   width: 100%;
   border-top: 1px solid gray;
   border-bottom: 1px solid gray;
-  height: 55px;
+  height: 65px;
   padding-top: 5px;
   margin-bottom: 3px;
   background:#f9f9f9;
@@ -55,11 +55,12 @@ menu {
 
 .display-menu-item {
   float: right;
-  margin-right: 20px;
   background: transparent;
+  text-align: center;
+  width: 20%;
 }
 
 .display-menu-item image {
-  width: 50px;
-  height: 50px;
+  width: 60px;
+  height: 60px;
 }
