@@ -27,16 +27,7 @@ class Feed  extends DefaultClass
             $tmp['id'] = $row['id'];
             $tmp['user_rating_png'] = round($row['user_rating'] * 2, 0) / 2;
             $tmp['user_rating'] = substr($row['user_rating'], 0, 3);
-            $image = json_decode($row['images'])->image_fulltext;
-            if ($image == false) {
-                $image = '/miniapp/default.gif';
-            } else {
-                $image = $image;
-            }
-            $dest = explode('.', $image);
-            $dest[count($dest) - 2] = $dest[count($dest) - 2] . '_50_50';
-            $dest = implode('.', $dest);
-            $tmp['img'] = $this->image_resize($image, $dest, 50, 50, 1);
+            $tmp['img'] = $this->getImage($row);
             $tmp['type'] = 'place';
             $tmp['date'] = $row['modified'];
             $tmp['color'] = 'marron';
@@ -58,16 +49,7 @@ class Feed  extends DefaultClass
             $tmp['id'] = $row['id'];
             $tmp['user_rating_png'] = round($row['user_rating'] * 2, 0) / 2;
             $tmp['user_rating'] = substr($row['user_rating'], 0, 3);
-            $image = json_decode($row['images'])->image_fulltext;
-            if ($image == false) {
-                $image = '/miniapp/default.gif';
-            } else {
-                $image = $image;
-            }
-            $dest = explode('.', $image);
-            $dest[count($dest) - 2] = $dest[count($dest) - 2] . '_50_50';
-            $dest = implode('.', $dest);
-            $tmp['img'] = $this->image_resize($image, $dest, 50, 50, 1);
+            $tmp['img'] = $this->getImage($row);
             $tmp['type'] = 'event';
             $tmp['date'] = date('D, d M Y', strtotime($row['jr_eventday']));
             if ($row['jr_timestart'] != '') {
