@@ -30,6 +30,9 @@
       </view>
     </form>
   </view>
+  <view>
+    <map id="map" longitude="{{longitude}}" latitude="{{latitude}}" scale="13" controls="{{controls}}" bindcontroltap="controltap" markers="{{markers}}" bindmarkertap="markertap" show-location style="width: 100%; height: 300px;"></map>
+  </view>
   <view class="art-list">
     <view wx:for="{{places}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.id}}" bindtap="goto">
       <view class="art-img flex-item">

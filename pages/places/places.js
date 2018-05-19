@@ -1,6 +1,7 @@
 var app = getApp()
 Page({
   data: {
+    markers: [],
     places: [],
     place: '',
     page: 1,
@@ -11,6 +12,9 @@ Page({
     name: '',
     districts: ['districts'],
     gal: {},
+    latitude: 0,
+    longitude: 0,
+
     mainTags: [
       {
         id: "restaurant",
@@ -187,6 +191,7 @@ Page({
   },
   onLoad: function (options) {
     var that = this;
+    that.getCenterLocation(); // Good position of map view
     wx.showLoading({ title: 'Loading ....', });
     if (typeof options.tag != 'undefined' && options.tag != '') {
       that.setData({
@@ -204,6 +209,12 @@ Page({
           places: res.data.obj,
           tags: cats,
           tag: 0,
+        });
+        that.data.places.forEach(function (entry) { // Add marker for each 20 places
+          that.setMarker(entry.jr_longitude, entry.jr_latitude)
+        });
+        that.setData({ // Set global Data Markers
+          markers: that.data.markers,
         });
         wx.hideLoading();
       }
@@ -232,5 +243,31 @@ Page({
       success: function (res) { },
       fail: function (res) { }
     }
-  }
+  },
+
+  getCenterLocation: function () {
+    var that = this;
+    console.log(that.longitude);
+    wx.getLocation({
+      type: 'wgs84',
+      success: function (res) {
+        that.setData({
+          latitude: res.latitude,
+          longitude: res.longitude
+        });
+      }
+    })
+  },
+
+  setMarker: function (longitude, latitude) {
+    var that = this;
+    that.data.markers.push({
+      latitude: latitude,
+      longitude: longitude,
+      width: 50,
+      height: 50
+    })
+  },
+
+
 })
