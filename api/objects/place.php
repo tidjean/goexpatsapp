@@ -54,6 +54,8 @@ class Place extends DefaultClass
             $tmp['user_rating_png'] = round($row['user_rating'] * 2, 0) / 2; //substr($row['user_rating'],0,3);
             $tmp['user_rating'] = substr($row['user_rating'], 0, 3);
             $tmp['img'] = $this->getImage($row);
+            $tmp['jr_longitude'] = $row['jr_longitude'];
+            $tmp['jr_latitude'] = $row['jr_latitude'];
             $ret[] = $tmp;
         }
 
