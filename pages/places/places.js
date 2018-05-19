@@ -218,7 +218,6 @@ Page({
         that.setData({ // Set global Data Markers
           markers: that.data.markers,
         });
-
         wx.hideLoading();
       }
     });
