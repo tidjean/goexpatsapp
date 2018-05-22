@@ -69,13 +69,24 @@ class Content extends DefaultClass
     public function getDescription()
     {
         $id = $_GET['id'];
-        $page = file_get_html('https://www.tianjinexpats.com/article/?id=' . $id);
-        $page = preg_replace('<<link href="/templates/rt_cerulean/css-compiled/master-bc356b2d257df99b5110c5facdec2857.css" rel="stylesheet" type="text/css" />>', '', $page);
-        preg_match('#<div class="jrListingFulltext.*?<div class="socialBookmarksVertical">#si', $page, $matches, PREG_OFFSET_CAPTURE);
-        preg_match('#<head.*?</head>#si', $page, $head, PREG_OFFSET_CAPTURE);
+        // $page = file_get_html('https://www.tianjinexpats.com/article/?id=' . $id);
         
-        $csschange = '<section style="border: 10px solid #f2f2f2; background-color: #ffffff;">';
-        $html = ($head{0}) {0} .$csschange. ($matches{0}) {0};
+        // var_dump($page);die($id);
+        // $page = preg_replace('<<link href="/templates/rt_cerulean/css-compiled/master-bc356b2d257df99b5110c5facdec2857.css" rel="stylesheet" type="text/css" />>', '', $page);
+        // preg_match('#<div class="jrListingFulltext.*?<div class="socialBookmarksVertical">#si', $page, $matches, PREG_OFFSET_CAPTURE);
+        // preg_match('#<head.*?</head>#si', $page, $head, PREG_OFFSET_CAPTURE);
+        
+
+        // $html = ($head{0}) {0} .$csschange. ($matches{0}) {0};
+        
+        $sql = "SELECT * FROM  bak_content as c WHERE c.`id` = " . $_GET['id'];
+        $result = $this->conn->query($sql);
+        $ret = array();
+        $html = '<section style="border: 10px solid #f2f2f2; background-color: #ffffff;">';
+        while ($row = $result->fetch_assoc()) {
+            $html .= $row['introtext'];
+        }
+        $htnml .= '</section>';
 
         echo $html;
     }
