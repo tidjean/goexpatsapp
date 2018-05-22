@@ -96,7 +96,6 @@ class Content extends DefaultClass
 	<link href="/components/com_jreviews/jreviews/views/themes/default/theme_css/theme.css?v=220" rel="stylesheet" type="text/css" />
     <link href="/templates/jreviews_overrides/views/themes/petercss/theme_css/custom_styles.css?v=220" rel="stylesheet" type="text/css" />
         </header>';
-    // $html = ($head{0}) {0} .$csschange. ($matches{0}) {0};
         
         $sql = "SELECT * FROM  bak_content as c WHERE c.`id` = " . $_GET['id'];
         $result = $this->conn->query($sql);
