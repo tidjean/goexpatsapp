@@ -11,14 +11,14 @@
 }
 
 .menu-item image {
-  width: 60px;
-  height: 60px;
+  width: 40px;
+  height: 40px;
 }
 
 .text_link {
   font-size: 12px;
   position: relative;
-  top: -3px;
+  top: -7px;
   display: block;
 }
 
@@ -35,8 +35,8 @@
 }
 
 .home-item image {
-  width: 60px;
-  height: 60px;
+  width: 40px;
+  height: 40px;
 }
 
 menu {
@@ -61,6 +61,6 @@ menu {
 }
 
 .display-menu-item image {
-  width: 60px;
-  height: 60px;
+  width: 40px;
+  height: 40px;
 }
