@@ -3,12 +3,15 @@
   <view bindtap="tap" class="home-item">
     <button></button>
     <image src="../pictures/drop-menu.png"></image>
+    <text class="text_link">Menu</text>
   </view>
   <view bindtap="goIndex" class="display-menu-item">
     <image src="../pictures/home.png"></image>
+    <text class="text_link">Account</text>
   </view>
   <view bindtap="goMyaccount" class="display-menu-item">
     <image src="../pictures/account.png"></image>
+    <text class="text_link">Home</text>
   </view>
 </view>
 <view class='menu' wx:if="{{display}}">
