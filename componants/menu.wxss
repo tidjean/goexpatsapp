@@ -11,8 +11,8 @@
 }
 
 .menu-item image {
-  width: 60px;
-  height: 60px;
+  width: 40px;
+  height: 40px;
 }
 
 .text_link {
@@ -35,8 +35,8 @@
 }
 
 .home-item image {
-  width: 60px;
-  height: 60px;
+  width: 40px;
+  height: 40px;
 }
 
 menu {
@@ -61,8 +61,8 @@ menu {
 }
 
 .display-menu-item image {
-  width: 60px;
-  height: 60px;
+  width: 40px;
+  height: 40px;
 }
 
 .share {
