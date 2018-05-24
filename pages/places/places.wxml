@@ -17,13 +17,17 @@
   </view>
   <view style="width:100%">
     <form bindsubmit="formSubmit" bindreset="formReset">
-      <picker value="{{tag}}" range="{{tags}}" range-key="text" class="placeholder" bindchange="selectTag">
-        <view class="btn research">{{tags[tag].text}}</view>
-      </picker>
-      <picker value="{{distric}}" range="{{disctrics.name}}" bindchange="selectDistrict">
+      <view class="tags infos">
+        <button data-value="{{tag}}" wx:for="{{tags}}" wx:key="tag.value" wx:for-item="tag" bindtap='selectTag'>
+          {{tag.text}}
+        </button>
+      </view>
+      <!-- <picker value="{{distric}}" range="{{disctrics.name}}" bindchange="selectDistrict">
         <view>{{disctrics[disctric]}}</view>
-      </picker>
-      <input class="btn research" placeholder="Type here to find a place" confirm-type="search" bindconfirm="searchName" value="{{name}}" />
+      </picker> -->
+      <view class="inputContnaire first">
+        <input placeholder="Type here to find a place" confirm-type="search" bindconfirm="searchName" value="{{name}}" />
+      </view>
     </form>
   </view>
   <view class="art-list">

@@ -15,12 +15,12 @@ Page({
     })
   },
   goToBusiness: function (event) {
-    wx.navigateTo({
+    wx.redirectTo({
       url: '../page/description?id=' + event.currentTarget.dataset.id
     })
   },
   goTo: function (event) {
-    wx.navigateTo({
+    wx.redirectTo({
       url: '../' + event.currentTarget.dataset.url
     })
   },

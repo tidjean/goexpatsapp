@@ -92,7 +92,7 @@ Page({
   openSettings: function () {
     wx.openSetting({
       complete: function () {
-        wx.redirectTo({
+        wx.reLaunch({
           url: '../index/index'
         })
       }

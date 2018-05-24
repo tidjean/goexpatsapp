@@ -35,3 +35,13 @@
   color: grey;
   margin-bottom: 10px;  
 }
+
+.tags button {
+  font-size: 10px;
+  display: inline-block;
+  margin-right: 5px;
+}
+
+.inputContnaire input {
+  text-align: left;
+}

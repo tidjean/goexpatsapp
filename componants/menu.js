@@ -20,7 +20,7 @@ Component({
   methods: { // Inside All the methods
 
     goIndex: function (event) {
-      wx.redirectTo({
+      wx.reLaunch({
         url: '../index/index'
       })
     },
@@ -45,62 +45,62 @@ Component({
       })
     },
     goTickets: function (event) {
-      wx.navigateTo({
+      wx.redirectTo({
         url: '../tickets/tikets'
       })
     },
     goJobs: function (event) {
-      wx.navigateTo({
+      wx.redirectTo({
         url: '../classifieds/classifieds?type=job-offer'
       })
     },
     goPersonales: function (event) {
-      wx.navigateTo({
+      wx.redirectTo({
         url: '../classifieds/classifieds?type=friendship-language-sports-partner'
       })
     },
     goEbay: function (event) {
-      wx.navigateTo({
+      wx.redirectTo({
         url: '../classifieds/classifieds?type=second-hand-sales'
       })
     },
     goRoomate: function (event) {
-      wx.navigateTo({
+      wx.redirectTo({
         url: '../classifieds/classifieds?type=roomate'
       })
     },
     goTickets: function (event) {
-      wx.navigateTo({
+      wx.redirectTo({
         url: '../tickets/tikets'
       })
     },
     goTo: function (event) {
-      wx.navigateTo({
+      wx.redirectTo({
         url: '../' + event.currentTarget.dataset.url
       })
     },
     goBusiness: function (event) {
-      wx.navigateTo({
+      wx.redirectTo({
         url: '../business/business'
       });
     },
     goCommunity: function (event) {
-      wx.navigateTo({
+      wx.redirectTo({
         url: '../community/community'
       });
     },
     goHowto: function (event) {
-      wx.navigateTo({
+      wx.redirectTo({
         url: '../howto/howto'
       });
     },
     goInquiries: function (event) {
-      wx.navigateTo({
+      wx.redirectTo({
         url: '../inquiries/inquiries'
       });
     },
     goLifestyles: function (event) {
-      wx.navigateTo({
+      wx.redirectTo({
         url: '../lifestyles/lifestyles'
       });
     },
@@ -115,7 +115,7 @@ Component({
       });
     },
     goMyaccount: function () {
-      wx.navigateTo({
+      wx.redirectTo({
         url: '../account/account'
       });
     }

@@ -15,12 +15,12 @@ Page({
     })
   },
   goToLifestyle: function (event) {
-    wx.navigateTo({
+    wx.redirectTo({
       url: '../page/description?id=' + event.currentTarget.dataset.id
     })
   },
   goTo: function (event) {
-    wx.navigateTo({
+    wx.redirectTo({
       url: '../' + event.currentTarget.dataset.url
     })
   },
@@ -101,7 +101,7 @@ Page({
     wx.showLoading({ title: 'Loading ....', });
     wx.request({
       url: 'https://www.tianjinexpats.com/api2.php?object=content&action=lifestyle&page=' +
-      that.data.page,
+        that.data.page,
       success: function (res) {
         that.setData({
           page: that.data.page + 1,

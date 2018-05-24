@@ -4,7 +4,7 @@ Page({
     places: [],
     place: '',
     page: 1,
-    tags: [{ id: 49, text: 'All' }],
+    tags: [],
     tag: 0,
     district: 0,
     lastTag: "restaurant",
@@ -81,7 +81,7 @@ Page({
   },
 
   goTo: function (event) {
-    wx.navigateTo({
+    wx.redirectTo({
       url: '../' + event.currentTarget.dataset.url
     })
   },
@@ -101,11 +101,10 @@ Page({
   },
   selectTag: function (event) {
     var that = this;
+    console.log(event)
     this.setData({
-      tag: event.detail.value,
-    });
-    this.setData({
-      lastTag: that.data.tags[that.data.tag].value
+      tag: event.currentTarget.dataset.value,
+      lastTag: event.currentTarget.dataset.value.value,
     });
     var that = this;
     wx.showLoading({ title: 'Loading ....', });
@@ -119,13 +118,11 @@ Page({
       url: 'https://www.tianjinexpats.com/api2.php?object=place&action=getAll&tag=' + that.data.lastTag,
       success: function (res) {
         var cats = [];
-        if (that.data.lastTag == 49) {
-          cats.push({ value: 49, text: 'Select tag' });
-        }
-        else {
-          cats.push({ value: 0, text: 'Select sub-tag' });
-          cats.push({ value: 49, text: 'All' });
-        }
+        // if (that.data.lastTag == 49) {
+        // }
+        // else {
+        //   cats.push({ value: 49, text: 'All' });
+        // }
 
         cats = cats.concat(res.data.options.tags);
         that.setData({
@@ -149,8 +146,8 @@ Page({
       url: 'https://www.tianjinexpats.com/api2.php?object=place&action=getAll&tag=' + event.currentTarget.dataset.id,
       success: function (res) {
         var cats = [];
-        cats.push({ value: 0, text: 'Select sub-tag' });
-        cats.push({ value: 49, text: 'All' });
+        // cats.push({ value: 0, text: 'Select sub-tag' });
+        // cats.push({ value: 49, text: 'All' });
         cats = cats.concat(res.data.options.tags);
         that.setData({
           places: res.data.obj,
@@ -163,7 +160,7 @@ Page({
     });
   },
   goto: function (event) {
-    wx.navigateTo({
+    wx.redirectTo({
       url: '../places/place?id=' + event.currentTarget.dataset.id
     })
   },
@@ -172,10 +169,10 @@ Page({
     wx.showLoading({ title: 'Loading ....', });
     wx.request({
       url: 'https://www.tianjinexpats.com/api2.php?object=place&action=getAll&page=' +
-      that.data.page +
-      '&tag=' + that.data.lastTag +
-      '&page=' + that.data.page +
-      '&name=' + that.data.place,
+        that.data.page +
+        '&tag=' + that.data.lastTag +
+        '&page=' + that.data.page +
+        '&name=' + that.data.place,
       success: function (res) {
         that.setData({
           page: that.data.page + 1,
@@ -201,8 +198,8 @@ Page({
       url: 'https://www.tianjinexpats.com/api2.php?object=place&action=getAll&tag=' + that.data.lastTag,
       success: function (res) {
         var cats = [];
-        cats.push({ value: 0, text: 'Select sub-tag' });
-        cats.push({ value: 49, text: 'All' });
+        // cats.push({ value: 0, text: 'Select sub-tag' });
+        // cats.push({ value: 49, text: 'All' });
         cats = cats.concat(res.data.options.tags);
         that.setData({
           places: res.data.obj,
@@ -226,7 +223,7 @@ Page({
     if (where == 'home') {
       where = 'index';
     }
-    wx.navigateTo({
+    wx.redirectTo({
       url: '../' + where + '/' + where
     });
   },
