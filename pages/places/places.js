@@ -163,7 +163,7 @@ Page({
     });
   },
   goto: function (event) {
-    wx.navigateTo({
+    wx.redirectTo({
       url: '../places/place?id=' + event.currentTarget.dataset.id
     })
   },
