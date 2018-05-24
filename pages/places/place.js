@@ -15,7 +15,7 @@ Page({
     user: ""
   },
   goGroup: function () {
-    wx.redirectTo({
+    wx.navigateTo({
       url: '../page/artipagecle?id=3156'
     })
   },
@@ -87,7 +87,7 @@ Page({
     });
   },
   gotoEvent: function (event) {
-    wx.navigateTo({
+    wx.redirectTo({
       url: '../events/event?id=' + event.currentTarget.dataset.id
     })
   },
@@ -96,7 +96,7 @@ Page({
     if (where == 'home') {
       where = 'index';
     }
-    wx.redirectTo({
+    wx.navigateTo({
       url: '../' + where + '/' + where
     });
   },
@@ -106,7 +106,7 @@ Page({
     });
   },
   searchTag: function (event) {
-    wx.redirectTo({
+    wx.navigateTo({
       url: '../places/places?tag=' + event.currentTarget.dataset.value
     })
   },

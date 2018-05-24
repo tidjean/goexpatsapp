@@ -76,7 +76,7 @@ Page({
                   title: 'Thank you', content: 'Your post was successfully submitted and wil be approuved by our admins.',
                   success: function () {
                     if (res.data.success) {
-                      wx.redirectTo({
+                      wx.reLaunch({
                         url: '/pages/index/index'
                       })
                     } else {
@@ -191,7 +191,7 @@ Page({
                 if (res.confirm) {
                   wx.openSetting({
                     complete: function () {
-                      wx.redirectTo({
+                      wx.reLaunch({
                         url: '../index/index'
                       })
                     }

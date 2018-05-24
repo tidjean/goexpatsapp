@@ -16,14 +16,14 @@ Page({
       url: '../page/page?id=3156'
     })
   },
-  
+
   goTo: function (event) {
-    wx.navigateTo({
+    wx.redirectTo({
       url: '../' + event.currentTarget.dataset.url
     })
   },
   goToClassified: function (event) { // Article's details
-    wx.navigateTo({
+    wx.redirectTo({
       url: '../classifieds/classified?id=' + event.currentTarget.dataset.id
     })
   },
@@ -114,7 +114,7 @@ Page({
     wx.showLoading({ title: 'Loading ....', });
     wx.request({
       url: 'https://www.tianjinexpats.com/api2.php?action=classifieds&page=' +
-      that.data.page + '&type=' + that.data.typeC,
+        that.data.page + '&type=' + that.data.typeC,
       success: function (res) {
         that.setData({
           page: that.data.page + 1,

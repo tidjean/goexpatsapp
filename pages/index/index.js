@@ -5,42 +5,42 @@ Page({
   data: {
     feed: {},
     gal: {}
-  }, 
+  },
   //事件处理函数
   goGroup: function () {
-    wx.navigateTo({
+    wx.redirectTo({
       url: '../page/artipagecle?id=3156'
     })
   },
   goConnects: function () {
-    wx.navigateTo({
+    wx.redirectTo({
       url: '../page/page?id=3193'
     })
   },
   goPlaces: function (event) {
-    wx.navigateTo({
+    wx.redirectTo({
       url: '../places/places'
     })
   },
   goEvents: function (event) {
-    wx.navigateTo({
+    wx.redirectTo({
       url: '../events/events'
     })
   },
   goReviews: function (event) {
-    wx.navigateTo({
+    wx.redirectTo({
       url: '../reviews/reviews'
     })
   },
   goFeed: function (event) {
     switch (event.currentTarget.dataset.type) {
       case 'event':
-        wx.navigateTo({
+        wx.redirectTo({
           url: '../events/event?id=' + event.currentTarget.dataset.id
         })
         break;
       case 'place':
-        wx.navigateTo({
+        wx.redirectTo({
           url: '../places/place?id=' + event.currentTarget.dataset.id
         })
         break;

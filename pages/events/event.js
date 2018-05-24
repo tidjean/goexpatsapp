@@ -16,7 +16,7 @@ Page({
   },
 
   goTo: function (event) {
-    wx.navigateTo({
+    wx.redirectTo({
       url: '../' + event.currentTarget.dataset.url
     })
   },
@@ -25,7 +25,7 @@ Page({
   //   wx.openLocation({ latitude: that.data.place.jr_latitude, longitude: that.data.place.jr_longitude, scale: 28 })
   // },
   gotoPlace: function (event) {
-    wx.navigateTo({
+    wx.redirectTo({
       url: '../places/place?id=' + event.currentTarget.dataset.id
     })
   },
@@ -82,7 +82,7 @@ Page({
     });
   },
   goDesc: function () {
-    wx.navigateTo({
+    wx.redirectTo({
       url: '../page/description?id=' + this.data.event.id
     })
   },

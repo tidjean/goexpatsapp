@@ -8,43 +8,43 @@ Page({
 
   },
   goGroup: function () {
-    wx.navigateTo({
+    wx.redirectTo({
       url: '../page/artipagecle?id=3156'
     })
   },
   
   goBusiness: function (event) {
-    wx.navigateTo({
+    wx.redirectTo({
       url: '../business/business'
     });
   },
   goCommunity: function (event) {
-    wx.navigateTo({
+    wx.redirectTo({
       url: '../community/community'
     });
   },
   goHowto: function (event) {
-    wx.navigateTo({
+    wx.redirectTo({
       url: '../howto/howto'
     });
   },
   goInquiries: function (event) {
-    wx.navigateTo({
+    wx.redirectTo({
       url: '../inquiries/inquiries'
     });
   },
   goLifestyles: function (event) {
-    wx.navigateTo({
+    wx.redirectTo({
       url: '../lifestyles/lifestyles'
     });
   },
   goTo: function (event) {
-    wx.navigateTo({
+    wx.redirectTo({
       url: '../' + event.currentTarget.dataset.url
     })
   },
   goToHowto: function (event) {
-    wx.navigateTo({
+    wx.redirectTo({
       url: '../page/description?id=' + event.currentTarget.dataset.id
     })
   },

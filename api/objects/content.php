@@ -76,17 +76,36 @@ class Content extends DefaultClass
         // preg_match('#<div class="jrListingFulltext.*?<div class="socialBookmarksVertical">#si', $page, $matches, PREG_OFFSET_CAPTURE);
         // preg_match('#<head.*?</head>#si', $page, $head, PREG_OFFSET_CAPTURE);
         
-
-        // $html = ($head{0}) {0} .$csschange. ($matches{0}) {0};
+        $header = '<head>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	    <base href="https://www.tianjinexpats.com/" />
+	<link href="/index.php?format=feed&amp;type=rss" rel="alternate" type="application/rss+xml" title="RSS 2.0" />
+	<link href="/index.php?format=feed&amp;type=atom" rel="alternate" type="application/atom+xml" title="Atom 1.0" />
+	<link href="/plugins/system/rokbox/assets/styles/rokbox.css" rel="stylesheet" type="text/css" />
+	<link href="/media/cms/css/debug.css?8dd5d88691a7d25727b53026c5aa3fa1" rel="stylesheet" type="text/css" />
+	<link href="/templates/rt_cerulean/css-compiled/menu-92b06d5588e77f69ea728d6174793ad7.css" rel="stylesheet" type="text/css" />
+	<link href="/libraries/gantry/css/grid-responsive.css" rel="stylesheet" type="text/css" />
+	<link href="/templates/rt_cerulean/css/grid-responsive.css" rel="stylesheet" type="text/css" />
+	<link href="/templates/rt_cerulean/css-compiled/bootstrap.css" rel="stylesheet" type="text/css" />
+	<link href="/templates/rt_cerulean/css/master-gecko.css" rel="stylesheet" type="text/css" />
+	<link href="/templates/rt_cerulean/css-compiled/mediaqueries.css" rel="stylesheet" type="text/css" />
+	<link href="/templates/rt_cerulean/css-compiled/thirdparty-k2.css" rel="stylesheet" type="text/css" />
+	<link href="/templates/rt_cerulean/overrides/mod_rokgallery/templates/slideshow/slideshow.css" rel="stylesheet" type="text/css" />
+	<link href="/modules/mod_rokgallery/templates/slideshow/light/style.css" rel="stylesheet" type="text/css" />
+	<link href="/components/com_jreviews/jreviews/views/themes/default/theme_css/jquery_ui_theme/jquery-ui-1.9.2.custom.css?v=220" rel="stylesheet" type="text/css" />
+	<link href="/components/com_jreviews/jreviews/views/themes/default/theme_css/theme.css?v=220" rel="stylesheet" type="text/css" />
+    <link href="/templates/jreviews_overrides/views/themes/petercss/theme_css/custom_styles.css?v=220" rel="stylesheet" type="text/css" />
+        </header>';
+    // $html = ($head{0}) {0} .$csschange. ($matches{0}) {0};
         
         $sql = "SELECT * FROM  bak_content as c WHERE c.`id` = " . $_GET['id'];
         $result = $this->conn->query($sql);
         $ret = array();
-        $html = '<section style="border: 10px solid #f2f2f2; background-color: #ffffff;">';
+        $html = $header.'<body><div class="jrListingFulltext "  itemprop="description"><section style="border: 10px solid #f2f2f2; background-color: #ffffff;">';
         while ($row = $result->fetch_assoc()) {
             $html .= $row['introtext'];
         }
-        $htnml .= '</section>';
+        $htnml .= '</section></div></body>';
 
         echo $html;
     }
