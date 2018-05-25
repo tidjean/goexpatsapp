@@ -212,8 +212,12 @@ Page({
           tag: 0,
         });
         that.data.places.forEach(function (entry) { // Add marker for each 20 places
+<<<<<<< HEAD
           place_img = place_img + 1
           that.setMarker(entry.jr_longitude, entry.jr_latitude, place_img, entry.id, entry.title)
+=======
+          that.setMarker(entry.jr_longitude, entry.jr_latitude, entry.img, entry.id, entry.title)
+>>>>>>> Places push
         });
         that.setData({ // Set global Data Markers
           markers: that.data.markers,
