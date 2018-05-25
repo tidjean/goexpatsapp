@@ -202,8 +202,9 @@ Page({
       url: 'https://www.tianjinexpats.com/api2.php?object=place&action=getAll&tag=' + that.data.lastTag,
       success: function (res) {
         var cats = [];
-        // cats.push({ value: 0, text: 'Select sub-tag' });
-        // cats.push({ value: 49, text: 'All' });
+        var place_img = 0;
+        cats.push({ value: 0, text: 'Select sub-tag' });
+        cats.push({ value: 49, text: 'All' });
         cats = cats.concat(res.data.options.tags);
         that.setData({
           places: res.data.obj,
@@ -211,7 +212,8 @@ Page({
           tag: 0,
         });
         that.data.places.forEach(function (entry) { // Add marker for each 20 places
-          that.setMarker(entry.jr_longitude, entry.jr_latitude, entry.img, entry.id, entry.title)
+          place_img = place_img + 1
+          that.setMarker(entry.jr_longitude, entry.jr_latitude, place_img, entry.id, entry.title)
         });
         that.setData({ // Set global Data Markers
           markers: that.data.markers,
@@ -265,18 +267,18 @@ Page({
     that.data.markers.push({
       id: id,
       title: title,
-      iconPath: img,
+      iconPath: "../../pictures/places/" + img + ".png",
       latitude: latitude,
       longitude: longitude,
-      width: 50,
-      height: 50
+      width: 25,
+      height: 25
     })
   },
   markertap(e) {
     console.log(e.markerId)
-    /* wx.navigateTo({
-       url: '../places/place?id=' + e.markerId
-     })*/
+    wx.navigateTo({
+      url: '../places/place?id=' + e.markerId
+    })
   },
 
 })
