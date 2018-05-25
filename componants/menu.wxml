@@ -1,17 +1,30 @@
 <!--componants/menu.wxml-->
 <view class="bar-menu">
-  <view bindtap="tap" class="home-item">
-    <button></button>
-    <image src="../pictures/drop-menu.png"></image>
-    <text class="text_link">Menu</text>
+  <view bindtap="tap" class="display-menu-item">
+    <button class='share' plain="0">
+      <image src="../pictures/drop-menu.png"></image>
+      <text class="text_link">Menu</text>
+    </button>
   </view>
-  <view bindtap="goIndex" class="display-menu-item">
-    <image src="../pictures/home.png"></image>
-    <text class="text_link">Home</text>
+  <view class="display-menu-item">
+  </view>
+  <view class="display-menu-item">
+    <button class='share' open-type="share" plain="0">
+      <image src='../pictures/account.png'></image>
+      <text class="text_link">Share</text>
+    </button>
   </view>
   <view bindtap="goMyaccount" class="display-menu-item">
-    <image src="../pictures/account.png"></image>
-    <text class="text_link">Account</text>
+    <button class='share' plain="0">
+      <image src="../pictures/account.png"></image>
+      <text class="text_link">Account</text>
+    </button>
+  </view>
+  <view bindtap="goIndex" class="display-menu-item">
+    <button class='share' plain="0">
+      <image src="../pictures/home.png"></image>
+      <text class="text_link">Home</text>
+    </button>
   </view>
 </view>
 <view class='menu' wx:if="{{display}}">
