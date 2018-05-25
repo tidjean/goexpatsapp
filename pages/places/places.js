@@ -97,7 +97,7 @@ Page({
       success: function (res) {
         that.setData({
           places: res.data.obj,
-          place: event.detail.value
+          place: event.detail.value,
         });
         wx.hideLoading();
       }
@@ -206,6 +206,7 @@ Page({
       url: 'https://www.tianjinexpats.com/api2.php?object=place&action=getAll&tag=' + that.data.lastTag,
       success: function (res) {
         var cats = [];
+        var place_img = 0;
         cats.push({ value: 0, text: 'Select sub-tag' });
         cats.push({ value: 49, text: 'All' });
         cats = cats.concat(res.data.options.tags);
@@ -215,11 +216,13 @@ Page({
           tag: 0,
         });
         that.data.places.forEach(function (entry) { // Add marker for each 20 places
-          that.setMarker(entry.jr_longitude, entry.jr_latitude)
+          place_img = place_img + 1
+          that.setMarker(entry.jr_longitude, entry.jr_latitude, place_img, entry.id, entry.title)
         });
         that.setData({ // Set global Data Markers
           markers: that.data.markers,
         });
+
         wx.hideLoading();
       }
     });
@@ -272,15 +275,23 @@ Page({
     })
   },
 
-  setMarker: function (longitude, latitude) {
+  setMarker: function (longitude, latitude, img, id, title) {
     var that = this;
     that.data.markers.push({
+      id: id,
+      title: title,
+      iconPath: "../../pictures/places/" + img + ".png" ,
       latitude: latitude,
       longitude: longitude,
-      width: 50,
-      height: 50
+      width: 25,
+      height: 25
     })
   },
-
+  markertap(e) {
+    console.log(e.markerId)
+    wx.navigateTo({
+      url: '../places/place?id=' + e.markerId
+    })
+  },
 
 })
