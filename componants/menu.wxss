@@ -64,3 +64,14 @@ menu {
   width: 60px;
   height: 60px;
 }
+
+.share {
+  background: transparent;
+  text-align: left;
+  border: none;
+  box-shadow: none;
+  display: inline-block;
+  overflow: visible;
+  position:inherit;
+  padding:0px;
+}
