@@ -96,7 +96,7 @@ Page({
       success: function (res) {
         that.setData({
           places: res.data.obj,
-          place: event.detail.value
+          place: event.detail.value,
         });
         wx.hideLoading();
       }
@@ -211,11 +211,12 @@ Page({
           tag: 0,
         });
         that.data.places.forEach(function (entry) { // Add marker for each 20 places
-          that.setMarker(entry.jr_longitude, entry.jr_latitude)
+          that.setMarker(entry.jr_longitude, entry.jr_latitude, entry.img, entry.id, entry.title)
         });
         that.setData({ // Set global Data Markers
           markers: that.data.markers,
         });
+
         wx.hideLoading();
       }
     });
@@ -259,15 +260,23 @@ Page({
     })
   },
 
-  setMarker: function (longitude, latitude) {
+  setMarker: function (longitude, latitude, img, id, title) {
     var that = this;
     that.data.markers.push({
+      id: id,
+      title: title,
+      iconPath: img,
       latitude: latitude,
       longitude: longitude,
       width: 50,
       height: 50
     })
   },
-
+  markertap(e) {
+    console.log(e.markerId)
+    /* wx.navigateTo({
+       url: '../places/place?id=' + e.markerId
+     })*/
+  },
 
 })
