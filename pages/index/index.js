@@ -6,6 +6,11 @@ Page({
     feed: {},
     gal: {}
   },
+  goTo: function (event) {
+    wx.redirectTo({
+      url: '../' + event.currentTarget.dataset.url
+    })
+  },
   //事件处理函数
   goGroup: function () {
     wx.redirectTo({

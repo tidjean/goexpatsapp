@@ -79,7 +79,6 @@ Page({
       url: '../page/artipagecle?id=3156'
     })
   },
-
   goTo: function (event) {
     wx.redirectTo({
       url: '../' + event.currentTarget.dataset.url
@@ -160,7 +159,7 @@ Page({
     });
   },
   goto: function (event) {
-    wx.redirectTo({
+    wx.navigateTo({
       url: '../places/place?id=' + event.currentTarget.dataset.id
     })
   },
@@ -216,15 +215,6 @@ Page({
           gal: res.data.obj
         });
       }
-    });
-  },
-  GotoAddress: function (event) {
-    var where = event.currentTarget.dataset.where;
-    if (where == 'home') {
-      where = 'index';
-    }
-    wx.redirectTo({
-      url: '../' + where + '/' + where
     });
   },
   onShareAppMessage: function () {
