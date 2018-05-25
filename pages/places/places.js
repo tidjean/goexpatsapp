@@ -164,7 +164,7 @@ Page({
   },
   goto: function (event) {
     wx.redirectTo({
-      url: '../places/place?id=' + event.currentTarget.dataset.id;
+      url: '../places/place?id=' + event.currentTarget.dataset.id
     })
   },
   onReachBottom: function (event) {
