@@ -8,35 +8,10 @@ Page({
     events: [],
     gal: {}
   },
-  goGroup: function () {
-    wx.redirectTo({
-      url: '../page/artipagecle?id=3156'
-    })
-  },
-
-  goTickets: function (event) {
-    wx.redirectTo({
-      url: '../tickets/tikets'
-    })
-  },
-  goto: function (event) {
-    wx.redirectTo({
-      url: '../events/event?id=' + event.currentTarget.dataset.id
-    })
-  },
   goTo: function (event) {
     wx.redirectTo({
       url: '../' + event.currentTarget.dataset.url
     })
-  },
-  GotoAddress: function (event) {
-    var where = event.currentTarget.dataset.where;
-    if (where == 'home') {
-      where = 'index';
-    }
-    wx.redirectTo({
-      url: '../' + where + '/' + where
-    });
   },
   /**
    * 生命周期函数--监听页面加载
