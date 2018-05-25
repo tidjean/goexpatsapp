@@ -39,7 +39,7 @@
         <image src="{{art.img}}"></image>
       </view>
       <view class="art-text flex-item">
-        <text class="">{{art.title}}</text>
+        <text class="">{{index +1 }} : {{art.title}}</text> 
         <view class="">
           <image class="image_rating" src="../../pictures/stars/{{art.user_rating_png}}.png"></image> ({{art.user_rating}})
         </view>
