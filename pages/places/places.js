@@ -275,7 +275,6 @@ Page({
     })
   },
   markertap(e) {
-    console.log(e.markerId)
     wx.navigateTo({
       url: '../places/place?id=' + e.markerId,
     })
