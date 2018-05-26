@@ -6,7 +6,7 @@ class Place extends DefaultClass
         if (!isset($_GET['page'])) {
             $_GET['page'] = 0;
         }
-
+        $ret = array();
         $sql = "SELECT *
             FROM `bak_jreviews_content` as jc
             LEFT JOIN `bak_content` as c ON jc.contentid = c.id
@@ -43,10 +43,8 @@ class Place extends DefaultClass
         $page = $_GET['page'] * 20;
         $sql .= " ORDER BY jc.featured DESC, r.user_rating DESC, r.user_rating_count DESC
                     LIMIT " . $page . ",20";
-
         $result = $this->conn->query($sql);
         $results = array();
-
         while ($row = $result->fetch_assoc()) {
             $tmp = array();
             $tmp['title'] = $row['title'];
@@ -140,6 +138,7 @@ class Place extends DefaultClass
         while ($row = $result->fetch_assoc()) {
             $row['rating'] = substr($row['rating'], 0, 3);
             $row['rating_png'] = round($row['rating'] * 2, 0) / 2;
+            $tmp['img'] = $this->getImage($row);            
             $row['created'] = date('d/m/Y', strtotime(substr($row['created'], 0, 10)));
             $row['comments'] = strip_tags($row['comments']);
             if ($userId !== 0 && $row['userid'] == $userId) {
