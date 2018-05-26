@@ -157,3 +157,8 @@
 .event_title {
   text-align: center;
 }
+
+.showPicture view {
+  height: 150px;
+  width: 100%;
+}

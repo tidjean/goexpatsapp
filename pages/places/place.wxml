@@ -2,10 +2,11 @@
 <view class="container" wx:if="{{place.jr_englishaddress}}">
   <menu></menu>
   <!-- Menu Header -->
-  <view style="width:100%" wx:if="{{place.pictures.length}}" bindtap="showPicture">
-    <swiper autoplay circular>
-      <swiper-item wx:for="{{place.pictures}}" wx:for-item="picture">
-        <image style="width:100%" src="https://www.tianjinexpats.com/media/reviews/photos/{{picture}}"></image>
+  <view style="width:100%" wx:if="{{place.pictures.length}}" class="showPicture" bindtap="showPicture">
+    <swiper autoplay="0" circular="0">
+       <swiper-item wx:for="{{place.pictures}}" wx:for-item="picture"> 
+        <view style="background: url(https://www.tianjinexpats.com/media/reviews/photos/{{picture}});background-size: contain;background-repeat: no-repeat;background-position: center; background-color: black;">
+        </view>
       </swiper-item>
     </swiper>
   </view>

@@ -106,17 +106,14 @@ Page({
           tags: cats,
           tag: 0,
         });
-        console.log(that.data.page, name)
         if (that.data.page != 0 && name == '') {
           that.setData({
             places: that.data.places.concat(res.data.obj),
           });
         } else {
-          console.log('iiiiiiiiiiii')
           that.setData({
             places: res.data.obj,
           });
-          console.log(that.data.places)
           that.data.places.forEach(function (entry) { // Add marker for each 20 places
             place_img = place_img + 1;
             that.setMarker(entry.jr_longitude, entry.jr_latitude, place_img, entry.id, entry.title);
@@ -219,7 +216,6 @@ Page({
 
   getCenterLocation: function () {
     var that = this;
-    console.log(that.longitude);
     wx.getLocation({
       type: 'wgs84',
       success: function (res) {

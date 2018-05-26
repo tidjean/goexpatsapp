@@ -70,7 +70,6 @@ Page({
                   action: 'Save',
                   user: that.data.user
                 })
-                console.log('user', that.data.user)
               } else {
                 wx.showModal({
                   title: "Error",

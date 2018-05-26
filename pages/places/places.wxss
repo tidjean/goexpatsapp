@@ -1,39 +1,40 @@
 /* places.wxss */
-.tags_cont{
-   width:100%;
-  padding:10px 0px;
+
+.tags_cont {
+  width: 100%;
 }
-.tag{
-  width:25%;
+
+.tag {
+  width: 25%;
   text-align: center;
   background: none;
-  /* color: white;  */
-  float:left;
-  font-size:12px;
-  /* height: 90px; */
+  float: left;
+  font-size: 12px;
 }
-.tag image{
-  width:25vw;
-  height:25vw;
+
+.tag image {
+  width: 25vw;
+  height: 25vw;
   display: block;
-  margin:auto;
+  margin: auto;
 }
+
 .placeholder {
-  color:gray;
+  color: gray;
 }
 
 .selectTag {
   text-align: center;
-  margin-bottom: 10px;  
+  margin-bottom: 10px;
 }
 
 .research {
   text-align: center;
   border: 1px solid grey;
-  width:80%;
-  margin:auto;
+  width: 80%;
+  margin: auto;
   color: grey;
-  margin-bottom: 10px;  
+  margin-bottom: 10px;
 }
 
 .tags button {
@@ -44,4 +45,8 @@
 
 .inputContnaire input {
   text-align: left;
+}
+
+.tags {
+  margin-top: 3px;
 }
