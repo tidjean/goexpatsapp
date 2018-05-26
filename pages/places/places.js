@@ -258,10 +258,15 @@ Page({
           latitude: res.latitude,
           longitude: res.longitude
         });
-      }
-    })
+      },
+      fail: function () {
+        that.setData({
+          latitude: 39.13181514,
+          longitude: 117.21137531,
+        })
+      },
+    });
   },
-
   setMarker: function (longitude, latitude, img, id, title) {
     var that = this;
     that.data.markers.push({
