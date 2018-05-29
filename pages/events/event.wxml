@@ -5,7 +5,7 @@
   <view style="width:100%" wx:if="{{event.pictures.length}}" class="showPicture" bindtap="showPicture">
     <swiper autoplay circular>
       <swiper-item wx:for="{{event.pictures}}" wx:for-item="picture">
-        <view style="background: url(https://www.tianjinexpats.com/media/reviews/photos/{{picture}});background-size: contain;background-repeat: no-repeat;background-position: center; background-color: black;">
+        <view style="background: url(https://www.tianjinexpats.com/media/reviews/photos/{{picture}});background-size: contain;background-repeat: no-repeat;background-position: center; background-color: #b5b5b5;">
         </view>
       </swiper-item>
     </swiper>

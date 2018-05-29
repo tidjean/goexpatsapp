@@ -59,7 +59,7 @@
     </view>
     <view bindtap="goCommunity" class="menu-item">
       <image src="../pictures/community.png"></image>
-      <text class="text_link">Community</text>
+      <text class="text_link">What's up</text>
     </view>
     <view bindtap="goHowto" class="menu-item">
       <image src="../pictures/howto.png"></image>

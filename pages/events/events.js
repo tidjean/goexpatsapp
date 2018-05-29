@@ -9,6 +9,11 @@ Page({
       url: '../' + event.currentTarget.dataset.url
     })
   },
+  goto: function (event) {
+    wx.navigateTo({
+      url: '../events/event?id=' + event.currentTarget.dataset.id
+    })
+  },
   /**
    * 生命周期函数--监听页面加载
    */
