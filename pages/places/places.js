@@ -14,7 +14,7 @@ Page({
     gal: {},
     latitude: 0,
     longitude: 0,
-
+    scroll: true,
     mainTags: [
       {
         id: "restaurant",
@@ -119,7 +119,16 @@ Page({
             that.setMarker(entry.jr_longitude, entry.jr_latitude, place_img, entry.id, entry.title);
           });
         }
-        that.setData({ // Set global Data Markers
+
+        //set the scrolling off if result less than 20
+        if (res.data.obj.length < 20) {
+          that.setData({
+            scroll: false
+          });
+        }
+
+        // Set global Data Markers
+        that.setData({
           markers: that.data.markers,
         });
 
@@ -132,7 +141,8 @@ Page({
     wx.showLoading({ title: 'Loading ....', });
     that.setData({
       page: 0,
-      markers: []
+      markers: [],
+      scroll: true
     })
     that.search(event.detail.value);
   },
@@ -142,7 +152,8 @@ Page({
       tag: event.currentTarget.dataset.value,
       lastTag: event.currentTarget.dataset.value.value,
       page: 0,
-      markers: []      
+      markers: [],
+      scroll: true
     });
     var that = this;
     wx.showLoading({ title: 'Loading ....', });
@@ -159,7 +170,8 @@ Page({
     this.setData({
       lastTag: event.currentTarget.dataset.id,
       page: 0,
-      markers: []      
+      markers: [],
+      scroll: true
     });
     var that = this;
     wx.showLoading({ title: 'Loading ....', });
@@ -172,11 +184,13 @@ Page({
   },
   onReachBottom: function (event) {
     var that = this;
-    wx.showLoading({ title: 'Loading ....', });
-    that.setData({
-      page: that.data.page + 1,
-    });
-    that.search('');
+    if (that.data.scroll) {
+      wx.showLoading({ title: 'Loading ....', });
+      that.setData({
+        page: that.data.page + 1,
+      });
+      that.search('');
+    }
   },
   onLoad: function (options) {
     var that = this;

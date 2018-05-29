@@ -124,7 +124,7 @@ class DefaultClass
                 imagepng($new, $dstF);
                 break;
         }
-        return $dst;
+        return encodeURI($dst);
     }
 
     public function getUid()
