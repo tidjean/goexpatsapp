@@ -30,6 +30,7 @@ class Event extends DefaultClass
                 $tmp['end'] = '';
             }
             $tmp['img'] = $this->getImage($row);
+            // die($tmp['img']);
             $ret[] = $tmp;
         }
 

@@ -90,7 +90,7 @@ Page({
   },
   search: function (name) {
     var that = this;
-    var url = 'https://www.tianjinexpats.com/api2.php?object=place&action=getAll';
+    var url = 'https://www.tianjinexpats.com/api.php?object=place&action=getAll';
     if (name != '') {
       url = url + '&name=' + name;
     } else {
@@ -203,7 +203,7 @@ Page({
     }
     that.search('');
     wx.request({
-      url: 'https://www.tianjinexpats.com/api2.php?object=gallery&action=get',
+      url: 'https://www.tianjinexpats.com/api.php?object=gallery&action=get',
       success: function (res) {
         that.setData({
           gal: res.data.obj

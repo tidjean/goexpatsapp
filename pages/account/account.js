@@ -25,7 +25,7 @@ Page({
         };
         if (that.data.action === 'Save') {
           wx.request({
-            url: 'https://www.tianjinexpats.com/api2.php?object=user&action=save',
+            url: 'https://www.tianjinexpats.com/api.php?object=user&action=save',
             method: 'POST',
             data: data,
             success: function (res) {
@@ -51,7 +51,7 @@ Page({
           })
         } else {
           wx.request({
-            url: 'https://www.tianjinexpats.com/api2.php?object=user&action=create',
+            url: 'https://www.tianjinexpats.com/api.php?object=user&action=create',
             method: 'POST',
             data: data,
             success: function (res) {
@@ -148,7 +148,7 @@ Page({
                 alias: resU.userInfo.nickName
               };
               wx.request({
-                url: 'https://www.tianjinexpats.com/api2.php?object=user&action=get',
+                url: 'https://www.tianjinexpats.com/api.php?object=user&action=get',
                 method: 'POST',
                 data: data,
                 success: function (res2) {

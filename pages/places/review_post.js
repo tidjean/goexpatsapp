@@ -68,7 +68,7 @@ Page({
           wx.showLoading({ title: 'Loading ....' });
           var send = function (dataPost) {
             wx.request({
-              url: 'https://www.tianjinexpats.com/api2.php?object=place&action=postReview',
+              url: 'https://www.tianjinexpats.com/api.php?object=place&action=postReview',
               method: 'POST',
               data: dataPost,
               success: function (res) {
@@ -121,7 +121,7 @@ Page({
             };
             //check if the user exist in joomla
             wx.request({
-              url: 'https://www.tianjinexpats.com/api2.php?object=user&action=get',
+              url: 'https://www.tianjinexpats.com/api.php?object=user&action=get',
               method: 'POST',
               data: data,
               success: function (res2) {

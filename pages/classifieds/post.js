@@ -67,7 +67,7 @@ Page({
 
           var send = function (dataPost) {
             wx.request({
-              url: 'https://www.tianjinexpats.com//api2.php?object=classified&action=post',
+              url: 'https://www.tianjinexpats.com//api.php?object=classified&action=post',
               method: 'POST',
               data: dataPost,
               success: function (res) {
@@ -118,7 +118,7 @@ Page({
       title: 'Loading',
     })
     wx.request({
-      url: 'https://www.tianjinexpats.com//api2.php?object=classified&action=init',
+      url: 'https://www.tianjinexpats.com//api.php?object=classified&action=init',
       success: function (res) {
         that.setData({
           district: that.data.district.concat(res.data.obj),
@@ -139,7 +139,7 @@ Page({
               code: resL.code,
             };
             wx.request({
-              url: 'https://www.tianjinexpats.com/api2.php?object=user&action=get',
+              url: 'https://www.tianjinexpats.com/api.php?object=user&action=get',
               method: 'POST',
               data: data,
               success: function (res2) {

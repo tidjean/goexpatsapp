@@ -47,14 +47,17 @@ class DefaultClass
 
     public function image_resize($src, $dst, $width, $height, $crop = 0)
     {
+        $jm = new JConfig();
         if (strpos($src, 'http') === 0) {
             return $src;
         }
-        $dstF = __DIR__ . '/' . $dst;
+        $dstF = $jm->base_api . $dst;
+        $dstF = str_replace('api/', '', $dstF);
         if (file_exists($dstF)) {
             return $dst;
         }
-        $src = __DIR__ . '/' . $src;
+        $src = $jm->base_api . $src;
+        $src = str_replace('api/', '', $src);
         if (!list($w, $h) = getimagesize($src)) {
             return '/miniapp/default.gif';
         }
@@ -124,7 +127,7 @@ class DefaultClass
                 imagepng($new, $dstF);
                 break;
         }
-        return encodeURI($dst);
+        return $dst;
     }
 
     public function getUid()
@@ -161,6 +164,9 @@ class DefaultClass
             $dest = explode('.', $img);
             $dest[count($dest) - 2] = $dest[count($dest) - 2] . '_50_50';
             $dest = implode('.', $dest);
+            if (substr($dest, 0, 1) === '/') {
+                $dest =  substr($dest, 1);
+            }
             if (!file_exists($dest)) {
                 $this->image_resize($img, $dest, 50, 50, 1);
             }

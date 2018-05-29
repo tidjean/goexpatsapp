@@ -10,7 +10,7 @@
   </view>
   <view class="display-menu-item">
     <button class='share' open-type="share" plain="0">
-      <image src='../pictures/account.png'></image>
+      <image src='../pictures/forward.PNG'></image>
       <text class="text_link">Share</text>
     </button>
   </view>

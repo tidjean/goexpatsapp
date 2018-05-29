@@ -268,7 +268,7 @@ class Place extends DefaultClass
     {
         //$ReviewModel = ClassRegistry::getClass('ReviewModel');
 
-        // curl -H "Content-Type: application/json" -X POST -d '{"title":"title test", "comment":"commentABC", "alias":"test123","place_id":"2931", "environment":"4", "quality":"4", "service":"4", "price":"4", "expatready":"4"}' https://ltj.com/api2.php?action=post_review
+        // curl -H "Content-Type: application/json" -X POST -d '{"title":"title test", "comment":"commentABC", "alias":"test123","place_id":"2931", "environment":"4", "quality":"4", "service":"4", "price":"4", "expatready":"4"}' https://ltj.com/api.php?action=post_review
         $rest_json = file_get_contents("php://input");
         $_POST = json_decode($rest_json, true);
         

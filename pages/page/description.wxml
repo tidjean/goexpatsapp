@@ -1,1 +1,1 @@
-<web-view wx:if="{{id > 0}}" src="https://www.tianjinexpats.com/api2.php?object=content&action=getDescription&id={{id}}"></web-view>
+<web-view wx:if="{{id > 0}}" src="https://www.tianjinexpats.com/api.php?object=content&action=getDescription&id={{id}}"></web-view>
