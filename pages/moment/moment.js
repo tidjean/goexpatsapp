@@ -122,7 +122,7 @@ Page({
       success: function (res) {
         console.log(res.data)
         that.setData({
-          demoImage:res.data
+          demoImage: res.data
         })
         wx.hideLoading();
       },
@@ -133,7 +133,7 @@ Page({
   },
   showPicture: function () {
     var urls = [
-      "https://www.tianjinexpats.com/qrcode/poster/new/"+this.data.demoImage
+      "https://www.tianjinexpats.com/qrcode/poster/new/" + this.data.demoImage
     ];
     wx.previewImage({
       current: '', // 当前显示图片的http链接
