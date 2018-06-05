@@ -23,10 +23,10 @@
       <image src="../../pictures/menu_icon/venue_off.png"></image>
       Venue
     </view>
-    <!-- <view class="flex-item tab" data-tab="infos">
+     <view class="flex-item tab" data-tab="infos" bindtap="moment">
       <image src="../../pictures/menu_icon/comment-on.png"></image>
-      Comments
-    </view> -->
+      Share on moments
+    </view> 
   </view>
   <view id="desc" wx:if="{{currentTab == 'desc'}}">
     <view class="desc_summary">

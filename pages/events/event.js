@@ -9,12 +9,6 @@ Page({
     markers: [],
     currentTab: 'infos'
   },
-  goGroup: function () {
-    wx.redirectTo({
-      url: '../page/artipagecle?id=3156'
-    })
-  },
-
   goTo: function (event) {
     wx.redirectTo({
       url: '../' + event.currentTarget.dataset.url
@@ -96,6 +90,11 @@ Page({
       name: that.data.event.location.name,
       address: that.data.event.location.address
     });
+  },
+  moment:function() {
+    wx.navigateTo({
+      url: '../moment/moment?id=' + this.data.event.id
+    })
   },
   /**
    * 生命周期函数--监听页面加载

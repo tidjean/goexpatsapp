@@ -110,7 +110,7 @@ class Place extends DefaultClass
             $row['user_rating'] = substr($row['user_rating'], 0, 3);
 
             $row['introtext'] = strip_tags($row['introtext']);
-            $row['introtext'] = mb_substr($row['introtext'], 0, 100) . " ...";
+            $row['introtext'] = mb_substr($row['introtext'], 0, 400) . " ...";
             $ret = $row;
         }
 
@@ -138,16 +138,16 @@ class Place extends DefaultClass
         while ($row = $result->fetch_assoc()) {
             $row['rating'] = substr($row['rating'], 0, 3);
             $row['rating_png'] = round($row['rating'] * 2, 0) / 2;
-            $tmp['img'] = $this->getImage($row);            
+            $tmp['img'] = $this->getImage($row);
             $row['created'] = date('d/m/Y', strtotime(substr($row['created'], 0, 10)));
             $row['comments'] = strip_tags($row['comments']);
             if ($userId !== 0 && $row['userid'] == $userId) {
                 $reviewed = true;
             }
-            
+
             //get the name to display
             if ($row['userid'] == 0) {
-                $row['name']  = $row['name'];   
+                $row['name'] = $row['name'];
             } else {
                 $user = new JUser($row['userid']);
                 $row['name'] = $user->name;
@@ -271,7 +271,7 @@ class Place extends DefaultClass
         // curl -H "Content-Type: application/json" -X POST -d '{"title":"title test", "comment":"commentABC", "alias":"test123","place_id":"2931", "environment":"4", "quality":"4", "service":"4", "price":"4", "expatready":"4"}' https://ltj.com/api.php?action=post_review
         $rest_json = file_get_contents("php://input");
         $_POST = json_decode($rest_json, true);
-        
+
         $userId = $this->getUserUID($conn);
         if ($userId == 0) {
             $aliasName = $_POST['alias'];
@@ -355,7 +355,7 @@ class Place extends DefaultClass
         $this->conn->query($sql);
 
         echo json_encode(array('success' => true), JSON_UNESCAPED_UNICODE);
-        
+
         file_get_contents("https://www.tianjinexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=recalculateRatingRanks");
         file_get_contents("https://www.tianjinexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep1&");
         file_get_contents("https://www.tianjinexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep2&success=true&str=");

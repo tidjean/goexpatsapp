@@ -52,13 +52,18 @@ class Event extends DefaultClass
 
             $ret = array();
             $ret['start'] = date('D, d M Y', strtotime($row['jr_eventday']));
+            $ret['wday'] = date('l', strtotime($row['jr_eventday']));
+            $ret['month'] = date('F', strtotime($row['jr_eventday']));
+            $ret['day'] = date('j', strtotime($row['jr_eventday']));
             if ($row['jr_timestart'] != '') {
                 $ret['start'] .= ' at ' . $row['jr_timestart'];
+                $ret['time'] = $row['jr_timestart'];
             }
             if ($row['jr_endday'] != '0000-00-00 00:00:00') {
                 $ret['end'] = date('D, d M Y', strtotime($row['jr_endday']));
                 if ($row['jr_timeend'] != '') {
                     $ret['end'] .= ' at ' . $row['jr_timeend'];
+                    $ret['time'] .= "-".$jr['jr_timeend'];
                 }
             } else {
                 $ret['end'] = '';

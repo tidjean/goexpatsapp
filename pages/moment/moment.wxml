@@ -1,0 +1,122 @@
+<view class="container">
+  <menu></menu>
+  <view class="form-style">
+    <!-- <view wx:if="{{id == 0}}">
+      <form bindsubmit="formId">
+        <view class="separator_form"></view>
+        <view class="form-group-title">Informations:</view>
+        <view class="inputContnaire first">
+          <view class="label">
+            Place ID:
+            <text class="mandatory">*</text>
+          </view>
+          <input class="section" name="id" placeholder="please put event's ID" />
+        </view>
+        <view class="separator_form"></view>
+        <view class="btn-area">
+          <button form-type='submit'>
+            Submit
+          </button>
+        </view>
+        <view class="separator_form"></view>
+      </form>
+    </view> -->
+    <!-- <view wx:if="{{id != 0}}"> -->
+    <view>
+      <form bindsubmit="formSubmit">
+        <view class="separator_form"></view>
+        <view class="form-group-title">Color:</view>
+        <view wx:for="{{colors}}" wx:key="index" wx:for-item="color" bindtap='selectColor' class="colorCont" data-value="{{color}}">
+          <button wx:if="{{color == selectedColor}}" class="pickColor selected" style='background-color:{{color}}'>
+          </button>
+          <button wx:if="{{color != selectedColor}}" class="pickColor" style='background-color:{{color}}'>
+          </button>
+        </view>
+        <view class="separator_form"></view>
+        <view class="form-group-title">Style:</view>
+        <view class="styles">
+          <view wx:if="{{style != 'bubbled'}}" class="style" bindtap='selectStyle' data-value="bubbled">
+            Bubbled
+          </view>
+          <view wx:if="{{style == 'bubbled'}}" class="style active">
+            Bubbled
+          </view>
+          <view wx:if="{{style != 'squared'}}" class="style" bindtap='selectStyle' data-value="squared">
+            Squared
+          </view>
+          <view wx:if="{{style == 'squared'}}" class="style active">
+            Squared
+          </view>
+          <view wx:if="{{style != 'insert'}}" class="style" bindtap='selectStyle' data-value="insert">
+            Insert
+          </view>
+          <view wx:if="{{style == 'insert'}}" class="style active">
+            Insert
+          </view>
+        </view>
+        <view class="separator_form"></view>
+        <view class="form-group-title">Infos:</view>
+        <view class="inputContnaire first">
+          <view class="label">
+            Title:
+            <text class="mandatory">*</text>
+          </view>
+          <input class="section" value="{{title}}" name="title" placeholder="please put a title" />
+        </view>
+        <view class="inputContnaire">
+          <view class="label">Place:</view>
+          <input class="section" value="{{place}}" name="place" placeholder="please put the place name" />
+        </view>
+        <view class="inputContnaire">
+          <view class="label">Week day:</view>
+          <input class="section" value="{{wday}}" name="wday" placeholder="Monday" />
+        </view>
+        <view class="inputContnaire">
+          <view class="label">Month:</view>
+          <input class="section" value="{{month}}" name="month" placeholder="November" />
+        </view>
+        <view class="inputContnaire">
+          <view class="label">Day:</view>
+          <input class="section" value="{{day}}" name="day" placeholder="30" />
+        </view>
+        <view class="inputContnaire">
+          <view class="label">Time:</view>
+          <input class="section" value="{{time}}" name="time" placeholder="9:30pm" />
+        </view>
+        <view class="inputContnaire">
+          <view class="label">Price:</view>
+          <input class="section" value="{{price}}" name="price" placeholder="00" />
+        </view>
+        <textarea maxlength="3000" placeholder="Write the description" name="desc" value='{{description}}' bindinput="textarea">
+        </textarea>
+        <view class="separator_form"></view>
+        <view class="form-group-title">Select image:</view>
+        <view class="inputContnaire">
+          <view wx:for="{{pictures}}" wx:key="index" wx:for-item="picture" class="imagePreview" bindtap='selectPicture' data-index='{{index}}'>
+            <view wx:if="{{image == index}}" class="selected contnaire">
+              <view style="background: url(https://www.tianjinexpats.com/media/reviews/photos/{{picture}});background-size: contain;background-repeat: no-repeat;background-position: center; background-color: #b5b5b5;">
+              </view>
+            </view>
+            <view wx:if="{{image != index}}" class="contnaire">
+              <view style="background: url(https://www.tianjinexpats.com/media/reviews/photos/{{picture}});background-size: contain;background-repeat: no-repeat;background-position: center; background-color: #b5b5b5;">
+              </view>
+            </view>
+          </view>
+        </view>
+        <view class="separator_form"></view>
+        <view wx:if="{{demoImage != ''}}">
+          <view class="form-group-title">Preview:</view>
+          <view bindtap="showPicture" style="background: url(https://www.tianjinexpats.com/qrcode/poster/new/{{demoImage}});background-size: contain;background-repeat: no-repeat;background-position: center; background-color: #b5b5b5;height:300px">
+          </view>
+        </view>
+        <view class="separator_form"></view>
+        <view class="btn-area">
+          <button form-type='submit'>
+            Submit
+          </button>
+        </view>
+        <view class="separator_form"></view>
+      </form>
+    </view>
+  </view>
+</view>

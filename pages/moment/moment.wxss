@@ -1,0 +1,56 @@
+.colorCont {
+  display: inline-block;
+  width: 18%;
+  margin-left: 1%;
+  margin-right: 1%;
+}
+
+.pickColor {
+  height: 30px;
+  border-radius: 30px;
+  border: 1px solid black;
+}
+
+.pickColor.selected {
+  border: 3px solid #09bb07;
+}
+
+.pickColor view {
+  background: transparent;
+  color: black;
+  line-height: 30px;
+}
+
+.style {
+  width: 33.33%;
+  display: inline-block;
+  padding: 10px 0px;
+  text-align: center;
+  background: whitesmoke;
+  border-bottom: 1px solid gray;
+  border-top: 1px solid gray;
+}
+
+.style.active {
+  background: #09bb07;
+  color: white;
+}
+
+.imagePreview {
+  display: inline-block;
+  width: 50%;
+  height: 60px;
+  margin-bottom: 5px;
+}
+
+.imagePreview .selected {
+  border: solid 5px #09bb07;
+}
+
+.contnaire {
+  border: solid 5px white;
+}
+
+.imagePreview view {
+  height: 100%;
+}
