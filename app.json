@@ -23,7 +23,8 @@
     "pages/moment/moment",
     "pages/tickets/ticket",
     "pages/page/post_listing",
-    "pages/addListing/addListing"
+    "pages/addListing/addListing",
+    "pages/moment/moment"
   ],
   "window": {
     "backgroundTextStyle": "light",
