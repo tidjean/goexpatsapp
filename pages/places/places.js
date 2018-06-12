@@ -79,12 +79,12 @@ Page({
     ]
   },
   goGroup: function () {
-    wx.redirectTo({
+    wx.navigateTo({
       url: '../page/artipagecle?id=3156'
     })
   },
   goTo: function (event) {
-    wx.redirectTo({
+    wx.navigateTo({
       url: '../' + event.currentTarget.dataset.url
     })
   },
@@ -178,7 +178,7 @@ Page({
     that.search('');
   },
   goto: function (event) {
-    wx.redirectTo({
+    wx.navigateTo({
       url: '../places/place?id=' + event.currentTarget.dataset.id
     })
   },

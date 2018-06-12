@@ -18,12 +18,12 @@ Page({
   },
 
   goTo: function (event) {
-    wx.redirectTo({
+    wx.navigateTo({
       url: '../' + event.currentTarget.dataset.url
     })
   },
   goToClassified: function (event) { // Article's details
-    wx.redirectTo({
+    wx.navigateTo({
       url: '../classifieds/classified?id=' + event.currentTarget.dataset.id
     })
   },

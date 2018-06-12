@@ -9,11 +9,6 @@ Page({
     community: []
 
   },
-  goGroup: function () {
-    wx.redirectTo({
-      url: '../page/artipagecle?id=3156'
-    })
-  },
 
   goTo: function (event) {
     wx.redirectTo({
@@ -21,7 +16,7 @@ Page({
     })
   },
   goToCommunity: function (event) {
-    wx.redirectTo({
+    wx.navigateTo({
       url: '../page/description?id=' + event.currentTarget.dataset.id
     });
   },

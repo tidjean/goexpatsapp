@@ -9,13 +9,8 @@ Page({
     page: 1,
     lifestyle: [],
   },
-  goGroup: function () {
-    wx.redirectTo({
-      url: '../page/artipagecle?id=3156'
-    })
-  },
   goToLifestyle: function (event) {
-    wx.redirectTo({
+    wx.navigateTo({
       url: '../page/description?id=' + event.currentTarget.dataset.id
     })
   },

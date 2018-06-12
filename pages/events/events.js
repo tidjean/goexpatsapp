@@ -5,7 +5,7 @@ Page({
     gal: {}
   },
   goTo: function (event) {
-    wx.redirectTo({
+    wx.navigateTo({
       url: '../' + event.currentTarget.dataset.url
     })
   },

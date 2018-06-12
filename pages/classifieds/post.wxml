@@ -29,7 +29,7 @@
         <view>Descrition:
           <text class="mandatory">*</text>
         </view>
-        <textarea class="section" name="description" placeholder="please put your descrition"></textarea>
+        <textarea class="section" maxlength="3000" name="description" placeholder="please put your descrition"></textarea>
       </view>
       <view class="separator_form"></view>
       <view class="part">

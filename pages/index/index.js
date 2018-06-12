@@ -7,45 +7,45 @@ Page({
     gal: {}
   },
   goTo: function (event) {
-    wx.redirectTo({
+    wx.navigateTo({
       url: '../' + event.currentTarget.dataset.url
     })
   },
   //事件处理函数
   goGroup: function () {
-    wx.redirectTo({
+    wx.navigateTo({
       url: '../page/artipagecle?id=3156'
     })
   },
   goConnects: function () {
-    wx.redirectTo({
+    wx.navigateTo({
       url: '../page/page?id=3193'
     })
   },
   goPlaces: function (event) {
-    wx.redirectTo({
+    wx.navigateTo({
       url: '../places/places'
     })
   },
   goEvents: function (event) {
-    wx.redirectTo({
+    wx.navigateTo({
       url: '../events/events'
     })
   },
   goReviews: function (event) {
-    wx.redirectTo({
+    wx.navigateTo({
       url: '../reviews/reviews'
     })
   },
   goFeed: function (event) {
     switch (event.currentTarget.dataset.type) {
       case 'event':
-        wx.redirectTo({
+        wx.navigateTo({
           url: '../events/event?id=' + event.currentTarget.dataset.id
         })
         break;
       case 'place':
-        wx.redirectTo({
+        wx.navigateTo({
           url: '../places/place?id=' + event.currentTarget.dataset.id
         })
         break;

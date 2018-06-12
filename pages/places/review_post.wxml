@@ -9,7 +9,7 @@
     <view class="inputContnaire left">
       <input class="section" name="contact" placeholder="Enter mail/wechat to receive your reward" />
     </view>
-    <textarea placeholder="Write your review" name="comment" value='{{comment}}' bindinput="textarea">
+    <textarea maxlength="400" placeholder="Write your review" name="comment" value='{{comment}}' bindinput="textarea">
     </textarea>
     <label>Environmement</label>
     <slider name="environment" show-value min="1" max='5' value='5' />

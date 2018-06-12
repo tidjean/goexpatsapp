@@ -141,6 +141,7 @@ Page({
           wx.getUserInfo({
             success: function (resU) {
               that.setData({
+                code: code,
                 user: resU.userInfo
               });
               var data = {

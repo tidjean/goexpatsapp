@@ -7,44 +7,13 @@ Page({
     page: 1,
 
   },
-  goGroup: function () {
-    wx.redirectTo({
-      url: '../page/artipagecle?id=3156'
-    })
-  },
-  
-  goBusiness: function (event) {
-    wx.redirectTo({
-      url: '../business/business'
-    });
-  },
-  goCommunity: function (event) {
-    wx.redirectTo({
-      url: '../community/community'
-    });
-  },
-  goHowto: function (event) {
-    wx.redirectTo({
-      url: '../howto/howto'
-    });
-  },
-  goInquiries: function (event) {
-    wx.redirectTo({
-      url: '../inquiries/inquiries'
-    });
-  },
-  goLifestyles: function (event) {
-    wx.redirectTo({
-      url: '../lifestyles/lifestyles'
-    });
-  },
   goTo: function (event) {
     wx.redirectTo({
       url: '../' + event.currentTarget.dataset.url
     })
   },
   goToHowto: function (event) {
-    wx.redirectTo({
+    wx.navigateTo({
       url: '../page/description?id=' + event.currentTarget.dataset.id
     })
   },
