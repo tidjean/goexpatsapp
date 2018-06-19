@@ -103,6 +103,7 @@ Page({
     console.log('id:::', options.id);
     var that = this;
     wx.showLoading({ title: 'Loading ....', });
+    wx.showNavigationBarLoading();
     wx.request({
       url: 'https://www.tianjinexpats.com/api.php?object=event&action=get&id=' + options.id,
       success: function (res) {
@@ -116,6 +117,7 @@ Page({
           markers: markers,
         });
         wx.hideLoading();
+        wx.hideNavigationBarLoading();
       }
     });
     wx.request({

@@ -13,6 +13,7 @@ Page({
   formSubmit: function (e) {
     var that = this;
     wx.showLoading({ title: 'Loading ....', });
+    wx.showNavigationBarLoading();
     var that = this;
     wx.login({
       success: function (resU) {
@@ -30,6 +31,7 @@ Page({
             data: data,
             success: function (res) {
               wx.hideLoading();
+              wx.hideNavigationBarLoading();
               if (res.data.success == true) {
                 wx.showToast({
                   title: 'Saved!',
@@ -131,6 +133,7 @@ Page({
   onLoad: function (options) {
     var that = this;
     wx.showLoading({ title: 'Loading ....', });
+    wx.showNavigationBarLoading();
     var code = '';
 
     wx.login({
@@ -171,15 +174,18 @@ Page({
                     user: tmp
                   });
                   wx.hideLoading();
+                  wx.hideNavigationBarLoading();
                 },
                 fail: function () {
                   wx.hideLoading();
+                  wx.hideNavigationBarLoading();
                 }
               })
             },
             fail: function () {
               that.openSettings();
               wx.hideLoading();
+              wx.hideNavigationBarLoading();              
             }
           });
         } else {

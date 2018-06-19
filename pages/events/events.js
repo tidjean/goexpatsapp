@@ -20,6 +20,7 @@ Page({
   onLoad: function (options) {
     var that = this;
     wx.showLoading({ title: 'Loading ....', });
+    wx.showNavigationBarLoading();
     wx.request({
       url: 'https://www.tianjinexpats.com/api.php?object=event&action=getAll',
       success: function (res) {
@@ -27,6 +28,7 @@ Page({
           events: res.data.obj,
         });
         wx.hideLoading();
+        wx.hideNavigationBarLoading();
       }
     });
     wx.request({

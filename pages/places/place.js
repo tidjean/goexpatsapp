@@ -40,35 +40,53 @@ Page({
       phoneNumber: this.data.place.jr_telephone
     });
   },
+  copylocalname: function () {
+    wx.setClipboardData({
+      data: this.data.place.jr_localname,
+    });
+    wx.showToast({ title: 'Copied.', icon: 'success', duration: 2000 });
+  },
+  copypinyinname: function () {
+    wx.setClipboardData({
+      data: this.data.place.jr_pinyinname,
+    });
+    wx.showToast({ title: 'Copied.', icon: 'success', duration: 2000 })
+  },
+  copyenglishname: function () {
+    wx.setClipboardData({
+      data: this.data.place.jr_englishname,
+    });
+    wx.showToast({ title: 'Copied.', icon: 'success', duration: 2000 })
+  },
   copyMail: function () {
     wx.setClipboardData({
       data: this.data.place.jr_email,
     });
-    wx.showToast({ title: 'Copy email into clipboard.', icon: 'success', duration: 2000 })
+    wx.showToast({ title: 'Copied.', icon: 'success', duration: 2000 })
   },
   copyWechat: function () {
     wx.setClipboardData({
       data: this.data.place.jr_wechat,
     });
-    wx.showToast({ title: 'Copy wechat', icon: 'success', duration: 2000 })
+    wx.showToast({ title: 'Copied', icon: 'success', duration: 2000 })
   },
   copyPinyinAddress: function () {
     wx.setClipboardData({
       data: this.data.place.jr_englishaddress,
     });
-    wx.showToast({ title: 'Copy en add.', icon: 'success', duration: 2000 })
+    wx.showToast({ title: 'Copied.', icon: 'success', duration: 2000 })
   },
   copyChineseAddress: function () {
     wx.setClipboardData({
       data: this.data.place.jr_localaddress,
     });
-    wx.showToast({ title: 'Copy ch add.', icon: 'success', duration: 2000 })
+    wx.showToast({ title: 'Copied.', icon: 'success', duration: 2000 })
   },
   openUrl: function () {
     wx.setClipboardData({
       data: this.data.place.jr_websiteurl,
     });
-    wx.showToast({ title: 'Copy URL', icon: 'success', duration: 2000 })
+    wx.showToast({ title: 'Copied', icon: 'success', duration: 2000 })
   },
   showPicture: function () {
     var urls = [];
@@ -132,6 +150,7 @@ Page({
           markers: that.data.markers,
         });
         wx.hideLoading();
+        wx.hideNavigationBarLoading();
       }
     });
   },
@@ -142,6 +161,7 @@ Page({
     console.log('id:::', options.id);
     var that = this;
     wx.showLoading({ title: 'Loading ....', });
+    wx.showNavigationBarLoading();
     wx.getUserInfo({
       success: function (usr) {
         that.getPlace(options.id, usr.userInfo.nickName);

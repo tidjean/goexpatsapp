@@ -54,6 +54,7 @@ Page({
   onLoad: function () {
     var that = this;
     // wx.showConnectMenu({ withConnectTicket: true });
+    wx.showNavigationBarLoading();
     wx.getUserInfo();
     wx.request({
       url: 'https://www.tianjinexpats.com/api.php?object=feed&action=get',
@@ -61,6 +62,7 @@ Page({
         that.setData({
           feed: res.data.obj
         });
+        wx.hideNavigationBarLoading();
       }
     });
     wx.request({

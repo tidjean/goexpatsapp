@@ -59,6 +59,7 @@ Page({
           classifieds: res.data.obj,
         });
         wx.hideLoading();
+        wx.hideNavigationBarLoading();
       }
     });
     wx.request({
@@ -112,6 +113,7 @@ Page({
   onReachBottom: function () {
     var that = this;
     wx.showLoading({ title: 'Loading ....', });
+    wx.showNavigationBarLoading();
     wx.request({
       url: 'https://www.tianjinexpats.com/api.php?action=classifieds&page=' +
         that.data.page + '&type=' + that.data.typeC,

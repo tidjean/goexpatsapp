@@ -82,6 +82,7 @@ Page({
   onReachBottom: function (event) {
     var that = this;
     wx.showLoading({ title: 'Loading ....', });
+    wx.showNavigationBarLoading();
     wx.request({
       url: 'https://www.tianjinexpats.com/api.php?object=content&action=howto&page=' +
       that.data.page,
@@ -95,6 +96,7 @@ Page({
           });
         }
         wx.hideLoading();
+        wx.hideNavigationBarLoading();
       }
     });
   },

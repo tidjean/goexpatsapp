@@ -36,6 +36,7 @@ Page({
   onLoad: function (options) {
     var that = this;
     wx.showLoading({ title: 'Loading ....', });
+    wx.showNavigationBarLoading();
     wx.request({
       url: 'https://www.tianjinexpats.com/api.php?object=content&action=community&page=0',
       success: function (res) {
@@ -43,6 +44,7 @@ Page({
           community: res.data.obj,
         });
         wx.hideLoading();
+        wx.hideNavigationBarLoading();
       }
     });
     wx.request({

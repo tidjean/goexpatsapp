@@ -133,12 +133,14 @@ Page({
         });
 
         wx.hideLoading();
+        wx.hideNavigationBarLoading();
       }
     });
   },
   searchName: function (event) {
     var that = this;
-    wx.showLoading({ title: 'Loading ....', });
+    wx.showLoading({ title: 'Loading ....', }); 
+    wx.showNavigationBarLoading();
     that.setData({
       page: 0,
       markers: [],

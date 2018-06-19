@@ -45,13 +45,13 @@
   </view>
   <view class="separator"></view>
   <view wx:if="{{currentTab == 'infos'}}" class="infos_cont">
-    <view class="infos" wx:if="{{place.jr_localname}}" bindtap="showmap">
+    <view class="infos" wx:if="{{place.jr_localname}}" bindtap="copylocalname">
       <image class="icon" src="../../pictures/infos_icons/ch.png"></image> {{place.jr_localname}}
     </view>
-    <view class="infos" wx:if="{{place.jr_pinyinname}}" bindtap="showmap">
+    <view class="infos" wx:if="{{place.jr_pinyinname}}" bindtap="copypinyinname">
       <image class="icon" src="../../pictures/infos_icons/pinyin.png"></image> {{place.jr_pinyinname}}
     </view>
-    <view class="infos" wx:if="{{place.jr_englishname}}" bindtap="showmap">
+    <view class="infos" wx:if="{{place.jr_englishname}}" bindtap="copyenglishname">
       <image class="icon" src="../../pictures/infos_icons/en.png"></image> {{place.jr_englishname}}
     </view>
     <view class="infos" wx:if="{{place.jr_district}}">

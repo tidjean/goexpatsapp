@@ -24,6 +24,7 @@ Page({
   onLoad: function (options) {
     var that = this;
     wx.showLoading({ title: 'Loading ....', });
+    wx.showNavigationBarLoading();
     wx.request({
       url: 'https://www.tianjinexpats.com/api.php?object=place&action=getAllReviews',
       success: function (res) {
@@ -31,6 +32,7 @@ Page({
           reviews: res.data.obj,
         });
         wx.hideLoading();
+        wx.hideNavigationBarLoading();
       }
     });
     wx.request({
