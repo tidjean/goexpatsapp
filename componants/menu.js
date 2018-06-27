@@ -39,6 +39,11 @@ Component({
         url: '../reviews/reviews'
       })
     },
+    goAddListing: function () {
+      wx.navigateTo({
+        url: '../addListing/addListing'
+      })
+    },
     goConnects: function () {
       wx.redirectTo({
         url: '../page/page?id=3193'

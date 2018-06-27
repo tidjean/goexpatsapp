@@ -1,0 +1,19 @@
+<!--pages/addListing/addListing.wxml-->
+<view class="container">
+  <menu></menu>
+  <view class="separator"></view>
+  <view class="btn-area">
+    <button bindtap="addPlace">Add a place</button>
+  </view>
+  <view class="separator"></view>
+
+  <view class="btn-area">
+    <button bindtap="addEvent">Add an event</button>
+  </view>
+  <view class="separator"></view>
+  <view class="btn-area">
+    <button bindtap="addClassified">Add a classified</button>
+  </view>
+  <view class="separator"></view>
+
+</view>

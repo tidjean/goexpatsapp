@@ -27,6 +27,7 @@
 .menu {
   width: 100%;
   /* margin-bottom: 30px; */
+  height: 240px;
 }
 
 menu {
@@ -39,8 +40,7 @@ menu {
   border-bottom: 1px solid gray;
   height: 80px;
   padding-top: 4px;
-  /* padding-bottom: 2px;  *//* margin-bottom: 3px; */
-  /* background: #f9f9f9; */
+  /* padding-bottom: 2px;  *//* margin-bottom: 3px; *//* background: #f9f9f9; */
 }
 
 .display-menu-item {

@@ -43,17 +43,11 @@
     </view>
      <view bindtap="goTickets" class="menu-item">
       <image src="../pictures/tickets.png"></image>
-      <text class="text_link">Tickets</text>
+       <text class="text_link">Tickets</text>
     </view> 
-    <view bindtap="goConnects" class="menu-item">
-      <image src="../pictures/share.png"></image>
-      <text class="text_link">Connect</text>
-    </view>
-    <!-- <view bindtap="goTickets" class="menu-item">
-      <image src="../pictures/tickets.png"></image>
-      <text class="text_link">Tickets</text>
-    </view> -->
-    <view class="menu-item">
+    <view bindtap="goAddListing" class="menu-item">
+      <image src="../pictures/post.png"></image>
+      <text class="text_link">Post</text>
     </view>
   </view>
   <view class='line'>
@@ -97,9 +91,11 @@
       <image src="../pictures/roomate.png"></image>
       <text class="text_link">Roomate</text>
     </view>
-    <view bindtap="goPostclassified" class="menu-item">
+    <!-- <view bindtap="goPostclassified" class="menu-item">
       <image src="../pictures/post.png"></image>
       <text class="text_link">Post</text>
+    </view> -->
+     <view class="menu-item">
     </view>
   </view>
 </view>

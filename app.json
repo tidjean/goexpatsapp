@@ -21,7 +21,9 @@
     "pages/account/account",
     "pages/page/iframe",
     "pages/moment/moment",
-    "pages/tickets/ticket"
+    "pages/tickets/ticket",
+    "pages/page/post_listing",
+    "pages/addListing/addListing"
   ],
   "window": {
     "backgroundTextStyle": "light",
