@@ -1,7 +1,7 @@
 <!--pages/lifestyles/lifestyles.wxml-->
 <view class="container">
   <menu></menu>
-  <!-- Menu Header -->
+  <view class="separator"></view>
   <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
     <view class="ad-title">
       <text>{{gal.title}}</text>
@@ -10,6 +10,8 @@
       <image src="https://www.tianjinexpats.com/{{gal.img}}"></image>
     </view>
   </view>
+  <view class="separator"></view>
+
   <text class="center">Lifestyle</text>
   <view class="art-list">
     <view wx:for="{{lifestyle}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.id}}" data-type="{{art.catid}}" bindtap="goToLifestyle">

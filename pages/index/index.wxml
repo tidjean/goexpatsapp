@@ -1,10 +1,11 @@
 <!--index.wxml-->
 <view class="container_index">
   <menu display="1"></menu>
-  <view wx:if="{{feed.length > 0}}">
+  <view class="separator"></view>
+  <view wx:if="{{feed.length > 0}}" class="cont">
     <view class="block_list">
       <view class="block_title">
-      <!-- <text bindtap="goPostclassified">Post Classiffied </text> -->
+        <!-- <text bindtap="goPostclassified">Post Classiffied </text> -->
         <text>What's new in Tianjin</text>
       </view>
       <view class="art-list">
@@ -30,6 +31,8 @@
         </view>
       </view>
     </view>
+    <view class="separator"></view>
+
     <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
       <view class="ad-title">
         <text>{{gal.title}}</text>

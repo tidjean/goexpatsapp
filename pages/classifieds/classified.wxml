@@ -1,5 +1,6 @@
 <view class="container">
-   <menu></menu> <!-- Menu Header -->
+  <menu></menu>
+  <view class="separator"></view>
   <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
     <view class="ad-title">
       <text>{{gal.title}}</text>
@@ -8,23 +9,53 @@
       <image src="https://www.tianjinexpats.com/{{gal.img}}"></image>
     </view>
   </view>
+  <view class="separator"></view>
   <view class="center">{{classified.title}}</view>
   <view class="date">{{classified.date}}</view>
+  <view class="separator"></view>
+  
   <view class="infos_cont">
     <view class="infos" wx:if="{{classified.name}}">
-      <image class="icon" src="../../pictures/infos_icons/en.png"></image> {{classified.name}}
+      <image class="icon" src="../../pictures/infos_icons/en.png"></image>
+      <text class="text">
+        {{classified.name}}
+      </text>
     </view>
     <view class="infos" wx:if="{{classified.tel}}" bindtap="makecall">
-      <image class="icon" src="../../pictures/infos_icons/phone.png"></image> {{classified.tel}}
+      <image class="icon" src="../../pictures/infos_icons/phone.png"></image>
+      <text class="text">
+        {{classified.tel}}
+      </text>
+      <view class="arrow">
+        >
+      </view>
     </view>
     <view class="infos" wx:if="{{classified.email}}" bindtap="copyMail">
-      <image class="icon" src="../../pictures/infos_icons/mail.png"></image> {{classified.email}}
+      <image class="icon" src="../../pictures/infos_icons/mail.png"></image>
+      <text class="text">
+        {{classified.email}}
+      </text>
+      <view class="arrow">
+        >
+      </view>
     </view>
     <view class="infos" wx:if="{{classified.wechat}}" bindtap="copyWechat">
-      <image class="icon" src="../../pictures/infos_icons/wechat.png"></image> {{classified.wechat}}
+      <image class="icon" src="../../pictures/infos_icons/wechat.png"></image>
+      <text class="text">
+        {{classified.wechat}}
+      </text>
+      <view class="arrow">
+        >
+      </view>
     </view>
     <view class="infos" wx:if="{{classified.web}}" bindtap="openUrl">
-      <image class="icon" src="../../pictures/infos_icons/http.png"></image> {{classified.web}}
+      <image class="icon" src="../../pictures/infos_icons/http.png"></image>
+      <text class="text">
+        {{classified.web}}
+      </text>
+      <view class="arrow">
+        >
+      </view>
     </view>
   </view>
   <view class="separator"></view>

@@ -20,14 +20,15 @@ Page({
       url: '../' + event.currentTarget.dataset.url
     })
   },
-  // showmap: function () {
-  //   var that = this;
-  //   wx.openLocation({ latitude: that.data.place.jr_latitude, longitude: that.data.place.jr_longitude, scale: 28 })
-  // },
   gotoPlace: function (event) {
     wx.redirectTo({
-      url: '../places/place?id=' + event.currentTarget.dataset.id
+      url: '../places/place?id=' + this.data.event.location.id
     })
+  },
+  tab: function (event) {
+    this.setData({
+      currentTab: event.currentTarget.dataset.tab
+    });
   },
   showPicture: function () {
     var urls = [];
@@ -48,19 +49,19 @@ Page({
     wx.setClipboardData({
       data: this.data.event.contact_email,
     });
-    wx.showToast({ title: 'Copy email into clipboard.', icon: 'success', duration: 2000 })
+    wx.showToast({ title: 'Copied.', icon: 'success', duration: 2000 })
   },
   copyWechat: function () {
     wx.setClipboardData({
       data: this.data.event.contact_wechat,
     });
-    wx.showToast({ title: 'Copy wechat into clipboard.', icon: 'success', duration: 2000 })
+    wx.showToast({ title: 'Copied.', icon: 'success', duration: 2000 })
   },
   openUrl: function () {
     wx.setClipboardData({
       data: this.data.event.contact_we,
     });
-    wx.showToast({ title: 'Copy URL into clipboard.', icon: 'success', duration: 2000 })
+    wx.showToast({ title: 'Copied.', icon: 'success', duration: 2000 })
   },
   showmap: function () {
     var that = this;

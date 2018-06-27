@@ -1,6 +1,6 @@
 <view class="container">
-    <menu></menu>
-    <!-- Menu Header -->
+  <menu></menu>
+  <view class="separator"></view>
   <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
     <view class="ad-title">
       <text>{{gal.title}}</text>
@@ -9,6 +9,7 @@
       <image src="https://www.tianjinexpats.com/{{gal.img}}"></image>
     </view>
   </view>
+  <view class="separator"></view>
   <view class="center">Reviews</view>
   <view class="art-list">
     <view wx:for="{{reviews}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.idReview}}" bindtap="goto">

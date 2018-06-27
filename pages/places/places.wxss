@@ -2,6 +2,7 @@
 
 .tags_cont {
   width: 100%;
+  background: #f4f4f4;
 }
 
 .tag {
@@ -45,6 +46,7 @@
 
 .inputContnaire input {
   text-align: left;
+  border: none;
 }
 
 .tags {

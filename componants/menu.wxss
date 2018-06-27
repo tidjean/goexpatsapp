@@ -40,7 +40,7 @@ menu {
   height: 80px;
   padding-top: 4px;
   /* padding-bottom: 2px;  *//* margin-bottom: 3px; */
-  background: #f9f9f9;
+  /* background: #f9f9f9; */
 }
 
 .display-menu-item {

@@ -66,7 +66,7 @@ class Event extends DefaultClass
             $ret['title'] = $row['title'];
             $ret['id'] = $row['id'];
             $ret['introtext'] = strip_tags($row['introtext']);
-            $ret['introtext'] = mb_substr($ret['introtext'], 0, 100) . " ...";
+            $ret['introtext'] = mb_substr($ret['introtext'], 0, 400) . " ...";
             $ret['location']['id'] = str_replace('*', '', $row['jr_eventlocation']);
             $ret['contact_name'] = $row['jr_name'];
             $ret['contact_wechat'] = $row['jr_wechatci'];
