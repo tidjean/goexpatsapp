@@ -15,4 +15,6 @@
       </view>
     </view>
   </view>
+  <view class="separator"></view>
+  <view class="separator2"></view>  
 </view>

@@ -32,6 +32,7 @@ view {
   display: flex;
   flex-direction: row;
 }
+
 /* 
 .art-item:nth-child(2n+1) {
   background: #f9f9f9;
