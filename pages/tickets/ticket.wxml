@@ -1,0 +1,13 @@
+<view class="container">
+  <menu></menu>
+  <!-- Menu Header -->
+  <view class="separator"></view>
+  <view wx:if='{{ticket.id > 0}}'>
+    <view>
+      {{ticket.name}} * {{ticket.nb_use}}
+    </view>
+    <view>
+      {{ticket.status}}
+    </view>
+  </view>
+</view>

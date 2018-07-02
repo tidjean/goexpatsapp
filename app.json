@@ -20,7 +20,8 @@
     "pages/classifieds/post",
     "pages/account/account",
     "pages/page/iframe",
-    "pages/moment/moment"
+    "pages/moment/moment",
+    "pages/tickets/ticket"
   ],
   "window": {
     "backgroundTextStyle": "light",

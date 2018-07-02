@@ -1,7 +1,18 @@
 <view class="container">
-  <view id="menu">
-    <menu></menu>
-    <!-- Menu Header -->
+  <menu></menu>
+  <!-- Menu Header -->
+  <view class="separator"></view>
+  <view wx:if='{{tickets.length == 0}}'>
+    <text>No ticket available.</text>
   </view>
-  <text>No ticket available.</text>
+  <view wx:if='{{tickets.length > 0}}'>
+    <view wx:for="{{tickets}}" wx:key="ticket.id" wx:for-item="ticket" class="art-item" bindtap='goTicket' data-id='{{ticket.id}}'>
+      <view>
+        {{ticket.name}} * {{ticket.nb_use}}
+      </view>
+      <view>
+        {{ticket.status}}
+      </view>
+    </view>
+  </view>
 </view>
