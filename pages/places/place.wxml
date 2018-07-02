@@ -10,7 +10,11 @@
       </swiper-item>
     </swiper>
   </view>
+<<<<<<< HEAD
   <view class="separator"></view>
+=======
+  <view class="separator"></view>  
+>>>>>>> add optimisation
   <view class="title">
     <text>{{place.title}}</text>
   </view>
