@@ -11,11 +11,19 @@
     </swiper>
   </view>
   <view class="tabs">
-    <view class="flex-item tab" data-tab="infos" bindtap="tab">
+    <view wx:if="{{currentTab == 'infos'}}" class="flex-item tab" data-tab="infos" bindtap="tab">
       <image src="../../pictures/menu_icon/info-on.png"></image>
       Infos
     </view>
-    <view class="flex-item tab " data-tab="desc" bindtap="tab">
+    <view wx:if="{{currentTab != 'infos'}}" class="flex-item tab" data-tab="infos" bindtap="tab">
+      <image src="../../pictures/menu_icon/info.png"></image>
+      Infos
+    </view>
+    <view wx:if="{{currentTab == 'desc'}}" class="flex-item tab " data-tab="desc" bindtap="tab">
+      <image src="../../pictures/menu_icon/desc-on.png"></image>
+      Description
+    </view>
+    <view wx:if="{{currentTab != 'desc'}}" class="flex-item tab " data-tab="desc" bindtap="tab">
       <image src="../../pictures/menu_icon/desc.png"></image>
       Description
     </view>
@@ -28,113 +36,117 @@
       Share on moments
     </view> 
   </view>
+  <view class="separator"></view>
+
   <view id="desc" wx:if="{{currentTab == 'desc'}}">
     <view class="desc_summary">
       <rich-text nodes="{{event.introtext}}" bindtap="goDesc">
       </rich-text>
       <button bindtap='goDesc' bindtap="goDesc">Read more</button>
     </view>
-  </view>
-  <view class="separator"></view>
+    <view class="separator"></view>
 
-  <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
-    <view class="ad-title">
-      <text>{{gal.title}}</text>
-    </view>
-    <view class="ad-image">
-      <image src="https://www.tianjinexpats.com/{{gal.img}}"></image>
-    </view>
-  </view>
-</view>
-<view id="infos" wx:if="{{currentTab == 'infos'}}">
-  <view class="title">
-    <text>{{event.title}}</text>
-  </view>
-  <view style="width:100%" class='infos first infos_date'>
-    <image class="icon"></image>
-    <text class="text">{{event.start}}</text>
-    <text class="text" wx:if="{{event.end}}"> - {{event.end}}</text>
-  </view>
-  <view class="infos" wx:if="{{event.price}}">
-    <image class="icon"></image>
-    <text class="text">
-      Price : {{event.price}}
-    </text>
-  </view>
-  <view class="separator"></view>
-  <view class="infos first" bindtap='gotoPlace'>
-    <image class="icon" src="../../pictures/infos_icons/pin.png"></image>
-    <text class="text">
-      Venue : {{event.location.name}}
-    </text>
-    <view class="arrow">
-      >
-    </view>
-  </view>
-  <view class="infos" wx:if="{{event.contact_name}}">
-    <image class="icon" src="../../pictures/infos_icons/en.png"></image>
-    <text class="text">
-      {{event.contact_name}}
-    </text>
-    <view class="arrow">
-      >
-    </view>
-  </view>
-  <view class="infos" wx:if="{{event.contact_tel}}" bindtap="makecall">
-    <image class="icon" src="../../pictures/infos_icons/phone.png"></image>
-    <text class="text">
-      {{event.contact_tel}}
-    </text>
-    <view class="arrow">
-      >
-    </view>
-  </view>
-  <view class="infos" wx:if="{{event.contact_email}}" bindtap="copyMail">
-    <image class="icon" src="../../pictures/infos_icons/mail.png"></image>
-    <text class="text">
-      {{event.contact_email}}
-    </text>
-    <view class="arrow">
-      >
-    </view>
-  </view>
-  <view class="infos" wx:if="{{event.contact_wechat}}" bindtap="copyWechat">
-    <image class="icon" src="../../pictures/infos_icons/wechat.png"></image>
-    <text class="text">
-      {{event.contact_wechat}}
-    </text>
-    <view class="arrow">
-      >
-    </view>
-  </view>
-  <view class="infos" wx:if="{{event.contact_web}}" bindtap="openUrl">
-    <image class="icon" src="../../pictures/infos_icons/http.png"></image>
-    <text class="text">
-      {{event.contact_web}}
-    </text>
-    <view class="arrow">
-      >
-    </view>
-  </view>
-  <view class="separator"></view>
-  <view class="map" wx:if="{{event.location.jr_longitude != '' && event.location.jr_latitude != ''}}">
-    <view bindtap="showmap">
-      <view class="btn-map">
-        <view class="icon-map">
-          <image src="../../pictures/top_bar_icon/gps.png"></image>
-        </view>
-        <!-- <view class="toMap"></view> -->
+    <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
+      <view class="ad-title">
+        <text>{{gal.title}}</text>
+      </view>
+      <view class="ad-image">
+        <image src="https://www.tianjinexpats.com/{{gal.img}}"></image>
       </view>
     </view>
-    <map style="width:100%;" longitude="{{event.location.jr_longitude}}" latitude="{{event.location.jr_latitude}}" markers="{{markers}}">
-    </map>
   </view>
-  <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
-    <view class="ad-title">
-      <text>{{gal.title}}</text>
+  <view id="infos" wx:if="{{currentTab == 'infos'}}">
+    <view class="title">
+      <text>{{event.title}}</text>
     </view>
-    <view class="ad-image">
-      <image src="https://www.tianjinexpats.com/{{gal.img}}"></image>
+    <view class="separator"></view>
+    <view style="width:100%" class='infos first infos_date'>
+      <image class="icon"></image>
+      <text class="text">{{event.start}}</text>
+      <text class="text" wx:if="{{event.end}}"> - {{event.end}}</text>
+    </view>
+    <view class="infos" wx:if="{{event.price}}">
+      <image class="icon"></image>
+      <text class="text">
+      Price : {{event.price}}
+    </text>
+    </view>
+    <view class="separator"></view>
+    <view class="infos first" bindtap='gotoPlace'>
+      <image class="icon" src="../../pictures/infos_icons/pin.png"></image>
+      <text class="text">
+      Venue : {{event.location.name}}
+    </text>
+      <view class="arrow">
+        >
+      </view>
+    </view>
+    <view class="infos" wx:if="{{event.contact_name}}">
+      <image class="icon" src="../../pictures/infos_icons/en.png"></image>
+      <text class="text">
+      {{event.contact_name}}
+    </text>
+      <view class="arrow">
+        >
+      </view>
+    </view>
+    <view class="infos" wx:if="{{event.contact_tel}}" bindtap="makecall">
+      <image class="icon" src="../../pictures/infos_icons/phone.png"></image>
+      <text class="text">
+      {{event.contact_tel}}
+    </text>
+      <view class="arrow">
+        >
+      </view>
+    </view>
+    <view class="infos" wx:if="{{event.contact_email}}" bindtap="copyMail">
+      <image class="icon" src="../../pictures/infos_icons/mail.png"></image>
+      <text class="text">
+      {{event.contact_email}}
+    </text>
+      <view class="arrow">
+        >
+      </view>
+    </view>
+    <view class="infos" wx:if="{{event.contact_wechat}}" bindtap="copyWechat">
+      <image class="icon" src="../../pictures/infos_icons/wechat.png"></image>
+      <text class="text">
+      {{event.contact_wechat}}
+    </text>
+      <view class="arrow">
+        >
+      </view>
+    </view>
+    <view class="infos" wx:if="{{event.contact_web}}" bindtap="openUrl">
+      <image class="icon" src="../../pictures/infos_icons/http.png"></image>
+      <text class="text">
+      {{event.contact_web}}
+    </text>
+      <view class="arrow">
+        >
+      </view>
+    </view>
+    <view class="separator"></view>
+    <view class="map" wx:if="{{event.location.jr_longitude != '' && event.location.jr_latitude != ''}}">
+      <view bindtap="showmap">
+        <view class="btn-map">
+          <view class="icon-map">
+            <image src="../../pictures/top_bar_icon/gps.png"></image>
+          </view>
+          <!-- <view class="toMap"></view> -->
+        </view>
+      </view>
+      <map style="width:100%;" longitude="{{event.location.jr_longitude}}" latitude="{{event.location.jr_latitude}}" markers="{{markers}}">
+      </map>
+    </view>
+    <view class="separator"></view>
+    <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
+      <view class="ad-title">
+        <text>{{gal.title}}</text>
+      </view>
+      <view class="ad-image">
+        <image src="https://www.tianjinexpats.com/{{gal.img}}"></image>
+      </view>
     </view>
   </view>
 </view>

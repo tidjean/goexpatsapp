@@ -10,6 +10,7 @@
       </swiper-item>
     </swiper>
   </view>
+  <view class="separator"></view>  
   <view class="title">
     <text>{{place.title}}</text>
   </view>
