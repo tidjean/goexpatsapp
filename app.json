@@ -20,7 +20,6 @@
     "pages/classifieds/post",
     "pages/account/account",
     "pages/page/iframe",
-    "pages/moment/moment",
     "pages/tickets/ticket",
     "pages/page/post_listing",
     "pages/addListing/addListing",
