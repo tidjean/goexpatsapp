@@ -8,7 +8,6 @@
 .pickColor {
   height: 30px;
   border-radius: 30px;
-  border: 1px solid black;
 }
 
 .pickColor.selected {

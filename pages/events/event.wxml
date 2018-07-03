@@ -32,7 +32,7 @@
       Venue
     </view>
      <view class="flex-item tab" data-tab="infos" bindtap="moment">
-      <image src="../../pictures/menu_icon/comment-on.png"></image>
+      <image src="../../pictures/menu_icon/moment.png"></image>
       Share on moments
     </view> 
   </view>
@@ -67,12 +67,15 @@
       </text>
     </view>
     <view style="width:100%" class='infos infos_date'>
-      <image class="icon"></image>
+      <image class="icon" src="../../pictures/infos_icons/time.png"></image>
       <text class="text">{{event.start}}</text>
-      <text class="text" wx:if="{{event.end}}"> - {{event.end}}</text>
+    </view>
+    <view style="width:100%" wx:if="{{event.end}}" class='infos infos_date'>
+      <image class="icon" src="../../pictures/infos_icons/time.png"></image>
+      <text class="text"> Till {{event.end}}</text>
     </view>
     <view class="infos" wx:if="{{event.price}}">
-      <image class="icon"></image>
+      <image class="icon" src="../../pictures/infos_icons/price.png"></image>
       <text class="text">
       Price : {{event.price}}
     </text>
@@ -98,9 +101,6 @@
       <text class="text">
       {{event.contact_name}}
     </text>
-      <view class="arrow">
-        >
-      </view>
     </view>
     <view class="infos" wx:if="{{event.contact_tel}}" bindtap="makecall">
       <image class="icon" src="../../pictures/infos_icons/phone.png"></image>
@@ -116,27 +116,18 @@
       <text class="text">
       {{event.contact_email}}
     </text>
-      <view class="arrow">
-        >
-      </view>
     </view>
     <view class="infos" wx:if="{{event.contact_wechat}}" bindtap="copyWechat">
       <image class="icon" src="../../pictures/infos_icons/wechat.png"></image>
       <text class="text">
       {{event.contact_wechat}}
     </text>
-      <view class="arrow">
-        >
-      </view>
     </view>
     <view class="infos" wx:if="{{event.contact_web}}" bindtap="openUrl">
       <image class="icon" src="../../pictures/infos_icons/http.png"></image>
       <text class="text">
       {{event.contact_web}}
     </text>
-      <view class="arrow">
-        >
-      </view>
     </view>
     <view class="separator"></view>
     <view class="map" wx:if="{{event.location.jr_longitude != '' && event.location.jr_latitude != ''}}">

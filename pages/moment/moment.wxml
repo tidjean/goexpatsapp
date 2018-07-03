@@ -25,7 +25,7 @@
     <view>
       <form bindsubmit="formSubmit">
         <view class="separator_form"></view>
-        <view class="form-group-title">Color:</view>
+        <view class="form-group-title">Start by a color</view>
         <view wx:for="{{colors}}" wx:key="index" wx:for-item="color" bindtap='selectColor' class="colorCont" data-value="{{color}}">
           <button wx:if="{{color == selectedColor}}" class="pickColor selected" style='background-color:{{color}}'>
           </button>
@@ -33,7 +33,7 @@
           </button>
         </view>
         <view class="separator_form"></view>
-        <view class="form-group-title">Style:</view>
+        <view class="form-group-title">Pick a style</view>
         <view class="styles">
           <view wx:if="{{style != 'easy'}}" class="style" bindtap='selectStyle' data-value="easy">
             Easy
@@ -85,7 +85,7 @@
           </view>
         </view>
         <view class="separator_form"></view>
-        <view class="form-group-title">Infos:</view>
+        <view class="form-group-title">Tunes your content</view>
         <view class="inputContnaire first">
           <view class="label">
             Title:
@@ -120,7 +120,7 @@
         <textarea maxlength="3000" placeholder="Write the description" name="desc" value='{{description}}' bindinput="textarea">
         </textarea>
         <view class="separator_form"></view>
-        <view class="form-group-title">Select image:</view>
+        <view class="form-group-title">Select your image</view>
         <view class="inputContnaire">
           <view wx:for="{{pictures}}" wx:key="index" wx:for-item="picture" class="imagePreview" bindtap='selectPicture' data-index='{{index}}'>
             <view wx:if="{{image == index}}" class="selected contnaire">
@@ -135,7 +135,7 @@
         </view>
         <view class="separator_form"></view>
         <view wx:if="{{demoImage != ''}}">
-          <view class="form-group-title">Preview:</view>
+          <view class="form-group-title">Then click on submit, tunes your setting until you are happy</view>
           <view bindtap="showPicture" style="background: url(https://www.tianjinexpats.com/qrcode/poster/new/{{demoImage}});background-size: contain;background-repeat: no-repeat;background-position: center; background-color: #b5b5b5;height:300px">
           </view>
         </view>
