@@ -5,33 +5,39 @@ Page({
    */
   data: {
     colors: [
-      "#e6194b", //red
-      "#f58231",
-      "#fabebe",
-      "#ffd8b1",
-      "#fffac8",
+      "#2A2464", //red
+      "#38308B",
+      "#473CB2",
+      "#6359C8",
+      "#867ED6",
 
-      "#ffe119",
-      "#d2f53c",
-      "#aaffc3",
-      "#3cb44b",
-      "#808000",
+      "#571F24",
+      "#7E2C33",
+      "#A53841",
+      "#C44B56",
+      "#D17179",
 
-      "#008080",
-      "#0082c8",
-      "#46f0f0",
-      "#000080",
-      "#808080", //blue
+      "#254C1B",
+      "#387228",
+      "#4A9934",
+      "#5BC040",
+      "#7CCE65", //blue
 
-      "#911eb4",
-      "#f032e6",
-      "#aa6e28",
-      "#e6beff",
-      "#800000",
+      "#514F1D",
+      "#78742A",
+      "#9F9A36",
+      "#C2BC46",
+      "#D0CB6B",
+
+      "#BCB743",
+      "#CAC668",
+      "#D8D58D",
+      "#E6E3B2",
+      "#F3F1D8",
     ],
     pictures: [],
     selectedColor: "#e6194b",
-    style: 'bubbled',
+    style: 'easy',
     id: 0,
     title: '',
     place: '',
@@ -71,7 +77,6 @@ Page({
       success: function (res) {
         var timetmp = res.data.obj.start.split(',');
         var timetmp2 = timetmp[1].split(' ');
-        console.log(res.data.obj)
         that.setData({
           id: e.detail.value.id,
           title: res.data.obj.title,

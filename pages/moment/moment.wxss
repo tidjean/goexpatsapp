@@ -22,20 +22,22 @@
 }
 
 .style {
-  width: 33.33%;
+  width: 50%;
   display: inline-block;
   padding: 10px 0px;
   text-align: center;
   background: white;
-  border-bottom: 1px solid gray;
-  border-top: 1px solid gray;
+  /* border-bottom: 1px solid gray; */
+  /* border-top: 1px solid gray; */
 }
 
 .style.active {
   background: #09bb07;
   color: white;
 }
-
+.style.active .defDesign{
+  background: #09bb07;
+}
 .imagePreview {
   display: inline-block;
   width: 50%;
@@ -53,4 +55,10 @@
 
 .imagePreview view {
   height: 100%;
+}
+
+.defDesign {
+  font-size: 8px;
+  height: 30px;
+  padding: 5px;
 }

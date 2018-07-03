@@ -35,23 +35,53 @@
         <view class="separator_form"></view>
         <view class="form-group-title">Style:</view>
         <view class="styles">
-          <view wx:if="{{style != 'bubbled'}}" class="style" bindtap='selectStyle' data-value="bubbled">
-            Bubbled
+          <view wx:if="{{style != 'easy'}}" class="style" bindtap='selectStyle' data-value="easy">
+            Easy
+            <view class="defDesign">
+              A minimal design, perfect if you a have an already design (adapt to your design size)
+            </view>
           </view>
-          <view wx:if="{{style == 'bubbled'}}" class="style active">
-            Bubbled
-          </view>
-          <view wx:if="{{style != 'squared'}}" class="style" bindtap='selectStyle' data-value="squared">
-            Squared
-          </view>
-          <view wx:if="{{style == 'squared'}}" class="style active">
-            Squared
+          <view wx:if="{{style == 'easy'}}" class="style active">
+            Easy
+            <view class="defDesign">
+              A minimal design, perfect if you a have an already design (adapt to your design size)
+            </view>
           </view>
           <view wx:if="{{style != 'insert'}}" class="style" bindtap='selectStyle' data-value="insert">
             Insert
+            <view class="defDesign">
+              Focus on the title and description of your event (fixed size)
+            </view>
           </view>
           <view wx:if="{{style == 'insert'}}" class="style active">
             Insert
+            <view class="defDesign">
+              Focus on the title and description of your event (fixed size)
+            </view>
+          </view>
+          <view wx:if="{{style != 'squared'}}" class="style" bindtap='selectStyle' data-value="squared">
+            Squared
+            <view class="defDesign">
+              A very professional neutral design (fixed size)
+            </view>
+          </view>
+          <view wx:if="{{style == 'squared'}}" class="style active">
+            Squared
+            <view class="defDesign">
+              A very professional neutral design (fixed size)
+            </view>
+          </view>
+          <view wx:if="{{style != 'bubbled'}}" class="style" bindtap='selectStyle' data-value="bubbled">
+            Bubbled
+            <view class="defDesign">
+              Get all important info in a eyes-catchy bubble (fixed size)
+            </view>
+          </view>
+          <view wx:if="{{style == 'bubbled'}}" class="style active">
+            Bubbled
+            <view class="defDesign">
+              Get all important info in a eyes-catchy bubble (fixed size)
+            </view>
           </view>
         </view>
         <view class="separator_form"></view>
