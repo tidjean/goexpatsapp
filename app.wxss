@@ -242,6 +242,11 @@ button {
   flex-direction: row;
 }
 
+.infos.label {
+  text-align: center;
+  text-decoration: underline;
+}
+
 .infos.first {
   border-top: none;
 }
@@ -268,4 +273,13 @@ button {
 .arrow {
   font-size: 20px;
   padding-right: 5px;
+}
+
+
+.infos image, .infos text, .arrow {
+  padding: 15px 0px;
+}
+
+.infos text {
+  width: calc(100% - 60px);
 }

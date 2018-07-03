@@ -103,7 +103,7 @@
 
 .icon {
   position: relative;
-  top: 5px;
+  /* top: 5px; */
 }
 
 .explication {
@@ -156,14 +156,6 @@
 .showPicture view {
   height: 150px;
   width: 100%;
-}
-
-.infos image, .infos text, .arrow {
-  padding: 15px 0px;
-}
-
-.infos text {
-  width: calc(100% - 60px);
 }
 
 .ad {

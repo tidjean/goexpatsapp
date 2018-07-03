@@ -10,7 +10,7 @@
       </swiper-item>
     </swiper>
   </view>
-  <view class="separator"></view>  
+  <view class="separator"></view>
   <view class="title">
     <text>{{place.title}}</text>
   </view>
@@ -51,40 +51,43 @@
         {{tag.text}}
       </button>
     </view>
-    <view class="infos first" wx:if="{{place.jr_localname}}" bindtap="copylocalname">
+    <view class="infos label first">
+      <image class="icon"></image>
+      <text>
+       Place name: (click to copy)
+      </text>
+    </view>
+    <view class="infos" wx:if="{{place.jr_localname}}" bindtap="copylocalname">
       <image class="icon" src="../../pictures/infos_icons/ch.png"></image>
       <text>
        {{place.jr_localname}}
       </text>
-      <view class="arrow">
-        >
-      </view>
     </view>
     <view class="infos" wx:if="{{place.jr_pinyinname}}" bindtap="copypinyinname">
       <image class="icon" src="../../pictures/infos_icons/pinyin.png"></image>
       <text>
         {{place.jr_pinyinname}}
       </text>
-      <view class="arrow">
-        >
-      </view>
     </view>
     <view class="infos" wx:if="{{place.jr_englishname}}" bindtap="copyenglishname">
       <image class="icon" src="../../pictures/infos_icons/en.png"></image>
       <text>
         {{place.jr_englishname}}
       </text>
-      <view class="arrow">
-        >
-      </view>
     </view>
     <view class="separator"></view>
     <view>
+      <view class="infos label">
+        <image class="icon"></image>
+        <text>
+          Contact: (click to copy)
+        </text>
+      </view>
       <view class="infos" wx:if="{{place.jr_telephone}}" bindtap="makecall">
         <image class="icon" src="../../pictures/infos_icons/phone.png"></image>
         <text>
-        {{place.jr_telephone}}
-      </text>
+          {{place.jr_telephone}}
+        </text>
         <view class="arrow">
           >
         </view>
@@ -92,50 +95,41 @@
       <view class="infos" wx:if="{{place.jr_email}}" bindtap="copyMail">
         <image class="icon" src="../../pictures/infos_icons/mail.png"></image>
         <text>
-        {{place.jr_email}}
-      </text>
-        <view class="arrow">
-          >
-        </view>
+          {{place.jr_email}}
+        </text>
       </view>
       <view class="infos" wx:if="{{place.jr_wechat}}" bindtap="copyWechat">
         <image class="icon" src="../../pictures/infos_icons/wechat.png"></image>
         <text>
-        {{place.jr_wechat}}
-      </text>
-        <view class="arrow">
-          >
-        </view>
+          {{place.jr_wechat}}
+        </text>
       </view>
       <view class="infos" wx:if="{{place.jr_websiteurl}}" bindtap="openUrl">
         <image class="icon" src="../../pictures/infos_icons/http.png"></image>
         <text>
-        {{place.jr_websiteurl}}
-      </text>
-        <view class="arrow">
-          >
-        </view>
+          {{place.jr_websiteurl}}
+        </text>
       </view>
     </view>
     <view class="separator"></view>
+    <view class="infos label">
+      <image class="icon"></image>
+      <text>
+          Address: (click to copy)
+        </text>
+    </view>
     <view wx:if="{{place.jr_district}}" class="address">
       <view class="infos first" bindtap="copyPinyinAddress">
         <image class="icon" src="../../pictures/infos_icons/pin.png"></image>
         <text>
           {{place.jr_englishaddress}}
         </text>
-        <view class="arrow">
-          >
-        </view>
       </view>
       <view class="infos" bindtap="copyChineseAddress">
         <image class="icon" src="../../pictures/infos_icons/pin.png"></image>
         <text>
           {{place.jr_localaddress}}
         </text>
-        <view class="arrow">
-          >
-        </view>
       </view>
       <view class="infos">
         <image class="icon" src="../../pictures/infos_icons/pin.png"></image>
@@ -146,11 +140,19 @@
     </view>
     <view class="separator"></view>
     <view class="map_cont" wx:if="{{place.jr_longitude != '' && place.jr_latitude != ''}}">
-      <view bindtap="showmap">
-        <view class="btn-map">
-          <view class="icon-map">
-            <image src="../../pictures/top_bar_icon/gps.png"></image>
-          </view>
+      <view class="infos label">
+        <image class="icon"></image>
+        <text>
+            Map:
+        </text>
+      </view>
+      <view class="infos" bindtap="showmap">
+        <image class="icon" src="../../pictures/infos_icons/pin.png"></image>
+        <text>
+          Live map, GPS
+        </text>
+        <view class="arrow">
+          >
         </view>
       </view>
       <map style="width:100%;" longitude="{{place.jr_longitude}}" latitude="{{place.jr_latitude}}" markers="{{markers}}">

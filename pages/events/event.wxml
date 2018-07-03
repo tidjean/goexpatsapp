@@ -60,7 +60,13 @@
       <text>{{event.title}}</text>
     </view>
     <view class="separator"></view>
-    <view style="width:100%" class='infos first infos_date'>
+    <view class="infos label">
+      <image class="icon"></image>
+      <text>
+        Event infos:
+      </text>
+    </view>
+    <view style="width:100%" class='infos infos_date'>
       <image class="icon"></image>
       <text class="text">{{event.start}}</text>
       <text class="text" wx:if="{{event.end}}"> - {{event.end}}</text>
@@ -72,7 +78,13 @@
     </text>
     </view>
     <view class="separator"></view>
-    <view class="infos first" bindtap='gotoPlace'>
+    <view class="infos label">
+      <image class="icon"></image>
+      <text>
+          Booking infos: (click to copy)
+        </text>
+    </view>
+    <view class="infos" bindtap='gotoPlace'>
       <image class="icon" src="../../pictures/infos_icons/pin.png"></image>
       <text class="text">
       Venue : {{event.location.name}}
@@ -128,12 +140,19 @@
     </view>
     <view class="separator"></view>
     <view class="map" wx:if="{{event.location.jr_longitude != '' && event.location.jr_latitude != ''}}">
-      <view bindtap="showmap">
-        <view class="btn-map">
-          <view class="icon-map">
-            <image src="../../pictures/top_bar_icon/gps.png"></image>
-          </view>
-          <!-- <view class="toMap"></view> -->
+      <view class="infos label">
+        <image class="icon"></image>
+        <text>
+            Map:
+        </text>
+      </view>
+      <view class="infos" bindtap="showmap">
+        <image class="icon" src="../../pictures/infos_icons/pin.png"></image>
+        <text>
+          Live map, GPS
+        </text>
+        <view class="arrow">
+          >
         </view>
       </view>
       <map style="width:100%;" longitude="{{event.location.jr_longitude}}" latitude="{{event.location.jr_latitude}}" markers="{{markers}}">
