@@ -10,7 +10,6 @@
     </view>
   </view>
   <view class="separator"></view>
-  <view>List Places</view>
   <view class="tags_cont">
     <view class="tag" wx:for="{{mainTags}}" wx:key="art.id" wx:for-item="art">
       <image wx:if="{{lastTag != art.id}}" src="../../pictures/places_tags/{{art.img}}.jpg" bindtap="selectTagIcone" data-id="{{art.id}}"></image>
@@ -39,6 +38,7 @@
     <map id="map" longitude="{{longitude}}" latitude="{{latitude}}" scale="13" controls="{{controls}}" bindcontroltap="controltap" markers="{{markers}}" bindmarkertap="markertap" show-location style="width: 100%; height: 300px;"></map>
   </view>
   <view class="separator"></view>
+  <view class="center">List Places</view>  
   <view class="art-list">
     <view wx:for="{{places}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.id}}" bindtap="goto">
       <view class="art-img flex-item">

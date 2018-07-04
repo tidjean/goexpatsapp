@@ -15,7 +15,7 @@ Page({
    */
   onLoad: function (options) {
     this.setData({
-      name: options.name,
+      name: encodeURI(options.name),
       userid: options.userid,
       dest: options.dest
     });

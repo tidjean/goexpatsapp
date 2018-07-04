@@ -121,7 +121,6 @@ Page({
       method: 'POST',
       data: data,
       success: function (res) {
-        console.log(res.data)
         that.setData({
           demoImage: res.data
         })
@@ -158,7 +157,7 @@ Page({
           place: res.data.obj.location.name,
           price: res.data.obj.price,
           pictures: res.data.obj.pictures,
-          description: res.data.obj.introtext.replace(/(<([^>]+)>)/ig, ""),
+          description: res.data.obj.description,
           wday: res.data.obj.wday,
           day: res.data.obj.day,
           time: res.data.obj.time,

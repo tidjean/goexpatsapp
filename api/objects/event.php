@@ -48,7 +48,7 @@ class Event extends DefaultClass
         $ret['location'] = array();
 
         while ($row = $result->fetch_assoc()) {
-            $this->hitpp( $_GET['id'], $row['hits'], $row['fakehits']);
+            $this->hitpp($_GET['id'], $row['hits'], $row['fakehits']);
 
             $ret = array();
             $ret['start'] = date('D, d M Y', strtotime($row['jr_eventday']));
@@ -63,7 +63,7 @@ class Event extends DefaultClass
                 $ret['end'] = date('D, d M Y', strtotime($row['jr_endday']));
                 if ($row['jr_timeend'] != '') {
                     $ret['end'] .= ' at ' . $row['jr_timeend'];
-                    $ret['time'] .= "-".$jr['jr_timeend'];
+                    $ret['time'] .= " - " . $row['jr_timeend'];
                 }
             } else {
                 $ret['end'] = '';
@@ -72,6 +72,11 @@ class Event extends DefaultClass
             $ret['id'] = $row['id'];
             $ret['introtext'] = strip_tags($row['introtext']);
             $ret['introtext'] = mb_substr($ret['introtext'], 0, 400) . " ...";
+            $ret['description'] = strip_tags($row['introtext']);
+            // $ret['description'] = str_replace(array("\n", "\t", "\r"), ' ', $ret['description']);
+            $ret['description'] = preg_replace('/\s\s+/', '----', $ret['description']);
+            $ret['description'] = str_replace('----', ' ', $ret['description']);
+            // $ret['description'] = preg_replace('!\s+!', ' ', $ret['description']);
             $ret['location']['id'] = str_replace('*', '', $row['jr_eventlocation']);
             $ret['contact_name'] = $row['jr_name'];
             $ret['contact_wechat'] = $row['jr_wechatci'];

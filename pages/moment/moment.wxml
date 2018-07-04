@@ -145,6 +145,10 @@
             Submit
           </button>
         </view>
+        <view>
+        <view class="separator_form"></view>
+          Tunes your change and press submit to have preview until you are happy with the result. Then save to image to your phone, to share it on group chats and on your moments. People will scan the qrcode to arrive on your event page!!!
+        </view>
         <view class="separator_form"></view>
       </form>
     </view>

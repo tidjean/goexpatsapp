@@ -41,12 +41,12 @@
       <image src="../pictures/reviews.png"></image>
       <text class="text_link">Reviews</text>
     </view>
-     <view bindtap="goTickets" class="menu-item">
+    <view bindtap="goTickets" class="menu-item">
       <image src="../pictures/tickets.png"></image>
-       <text class="text_link">Tickets</text>
-    </view> 
+      <text class="text_link">Tickets</text>
+    </view>
     <view bindtap="goAddListing" class="menu-item">
-      <image src="../pictures/post.png"></image>
+      <image src="../pictures/post.gif"></image>
       <text class="text_link">Post</text>
     </view>
   </view>
@@ -72,6 +72,10 @@
       <text class="text_link">Lifestyles</text>
     </view>
     <view class="menu-item">
+      <image>
+      </image>
+      <text class="text_link white">o
+      </text>
     </view>
   </view>
   <view class='line'>
@@ -91,11 +95,16 @@
       <image src="../pictures/roomate.png"></image>
       <text class="text_link">Roomate</text>
     </view>
+    <view class="menu-item">
+      <image>
+      </image>
+      <text class="text_link white">o
+      </text>
+    </view>
     <!-- <view bindtap="goPostclassified" class="menu-item">
       <image src="../pictures/post.png"></image>
       <text class="text_link">Post</text>
     </view> -->
-     <view class="menu-item">
-    </view>
+
   </view>
 </view>
