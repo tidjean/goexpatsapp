@@ -77,6 +77,7 @@ Page({
       success: function (res) {
         var timetmp = res.data.obj.start.split(',');
         var timetmp2 = timetmp[1].split(' ');
+        console.log(timetmp, timetmp2, res.data.start, '----')
         that.setData({
           id: e.detail.value.id,
           title: res.data.obj.title,
