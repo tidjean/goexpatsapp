@@ -97,7 +97,7 @@ class Ticket extends DefaultClass
 
     public function generateQr() {
         $ticketid =  $_GET['id'];
-        $unik="to_del".uniqid();
+//        $unik="to_del".uniqid();
 
         $sql= "select * from bak_we_ticket_ticket where ticketid = ". $ticketid.";";
         $result = $this->conn->query($sql);
@@ -108,7 +108,16 @@ class Ticket extends DefaultClass
         if(!$row) {return -1;}
         // var_dump(exec('pwd'));
         // die();
-        QRcode::png('https://www.tianjinexpats.com/ticket/use_ticket.php?id='.$ticketid.'&code='.$row[wecheck] , 'ticket/tmp_qrcode/'.$unik.'qr.png' ,'H',10,1);
+  
+	$unik="to_del".$row[wecheck];
+
+
+	if(($row[filename])==($row[wecheck]))
+	{
+	return "/ticket/".$unik."result.png";
+	}
+
+        QRcode::png('https://www.tianjinexpats.com/ticket/use_ticket.php?id='.$ticketid.'&code='.$row[wecheck] ,'ticket/tmp_qrcode/'.$unik.'qr.png' ,'L',10,1);
 
         exec("convert ticket/tmp_qrcode/".$unik."qr.png -resize 120x120 convert ticket/tmp_qrcode/".$unik."qr.png"); 
 
@@ -127,8 +136,11 @@ class Ticket extends DefaultClass
         }
 
         $result->free();
+	$updatedb="UPDATE bak_we_ticket_ticket SET filename=wecheck WHERE ticketid=".$ticketid.";";
+	$conn->query($updatedb);
 
-        $clean = "find . -name '*to_del*' -mmin +20  -exec rm {} \;";
+
+        $clean = "find . -name '*to_del*' -mtime +30  -exec rm {} \;";
         exec($clean);
 
         $url = "https://www.tianjinexpats.com/ticket/tmp_qrcode/".$unik."result.png";
