@@ -119,11 +119,13 @@ class Ticket extends DefaultClass
 	}
 else
 
-        QRcode::png('https://www.tianjinexpats.com/ticket/use_ticket.php?id='.$ticketid.'&code='.$row[wecheck] ,'ticket/tmp_qrcode/'.$unik.'qr.png' ,'L',10,1);
+        QRcode::png('https://www.tianjinexpats.com/ticket/use_ticket.php?id='.$ticketid.'&code='.$row[wecheck] 
+,'ticket/tmp_qrcode/'.$unik.'qr.png' ,'L',3,1);
 
-        exec("convert ticket/tmp_qrcode/".$unik."qr.png -resize 120x120 convert ticket/tmp_qrcode/".$unik."qr.png"); 
+        //exec("convert ticket/tmp_qrcode/".$unik."qr.png -resize 120x120 convert ticket/tmp_qrcode/".$unik."qr.png"); 
 
-        exec("convert ticket/raw_design/".$row[tickename]." -page +590+270  ticket/tmp_qrcode/".$unik."qr.png -flatten  ticket/tmp_qrcode/".$unik."result.png");
+        exec("convert ticket/raw_design/".$row[tickename]." -page +590+270  ticket/tmp_qrcode/".$unik."qr.png -flatten  
+ticket/tmp_qrcode/".$unik."result.png");
 
         if($row[point_toget]>0){
             $goed=$row[point_reddemed];
