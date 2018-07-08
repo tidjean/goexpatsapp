@@ -1,1 +1,22 @@
 /* tikets.wxss */
+.art-img, .art-img image {
+  width: 60px;
+  height: 60px;
+}
+
+.goto {
+  float: right;
+  width: 60px;
+  margin-right: 5px;
+}
+
+.goto button {
+  padding: 5px;
+  line-height: initial;
+  font-size: 12px;
+}
+
+.condition {
+  width: 100%;
+  padding: 5px;
+}

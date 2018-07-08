@@ -5,38 +5,71 @@ Page({
    * 页面的初始数据
    */
   data: {
-    tickets: [
-      {
-        id: 11,
-        name: 'ticket1',
-        status: 'Expired',
-        nb_use: '1'
-      },
-      {
-        id: 12,
-        name: 'ticket2',
-        status: 'Available',
-        nb_use: '3'
-      }
-    ]
+    tickets: [],
+    expired: [],
+    fidelities: []
   },
-  goTicket: function (event) {
+  goTicket: function(event) {
+    wx.showLoading({
+      title: 'Loading',
+    });
+    wx.showNavigationBarLoading();
+
+    wx.request({
+      url: 'https://www.tianjinexpats.com/api.php?object=ticket&action=generateQr&id=' + event.currentTarget.dataset.id,
+      success: function(res) {
+        console.log(res.data)
+        var urls = [];
+        urls.push(res.data.url);
+        wx.previewImage({
+          current: '', // 当前显示图片的http链接
+          urls: urls, // 需要预览的图片http链接列表 
+
+          success: function(res) {
+            console.log('****')
+          },
+          fail: function(res) {
+            console.log('88888')
+          },
+          complete: function(res) {
+            console.log('-------------')
+          },
+        })
+        wx.hideLoading();
+        wx.hideNavigationBarLoading();
+      },
+      fail: function(res) {
+        wx.hideLoading();
+        wx.hideNavigationBarLoading();
+      },
+    })
+
+
+
+  },
+  goPlace: function(event) {
     wx.navigateTo({
-      url: '../tickets/ticket?id=' + event.currentTarget.dataset.id
+      url: '../places/place?id=' + event.currentTarget.dataset.id
+    })
+  },
+  goEvent: function(event) {
+    wx.navigateTo({
+      url: '../events/events?id=' + event.currentTarget.dataset.id
     })
   },
   /**
    * 生命周期函数--监听页面加载
    */
-  onLoad: function (options) {
+  onLoad: function(options) {
     var that = this;
     wx.showLoading({
       title: 'Loading',
     });
+    wx.showNavigationBarLoading();
     wx.login({
-      success: function (resL) {
+      success: function(resL) {
         wx.getUserInfo({
-          success: function (res) {
+          success: function(res) {
             that.setData({
               code: resL.code
             });
@@ -48,18 +81,18 @@ Page({
               url: 'https://www.tianjinexpats.com/api.php?object=user&action=get',
               method: 'POST',
               data: data,
-              success: function (res2) {
+              success: function(res2) {
                 //user doesnt not exist
                 if (res2.data.success !== true) {
-                  that.setData({
-                    nickName: ''
-                  });
+                  wx.hideLoading();
+                  wx.hideNavigationBarLoading();
+
                   wx.showModal({
                     title: 'Account does not exist',
                     content: 'Please create an account. You must have an accout to access to your tickets.',
                     confirmText: "Ok",
                     showCancel: false,
-                    success: function (res) {
+                    success: function(res) {
                       if (res.confirm) {
                         wx.redirectTo({
                           url: '../account/account'
@@ -68,19 +101,35 @@ Page({
                     }
                   })
                 } else {
-                  that.setData({
-                    nickName: res2.data.obj.name,
-                  });
+                  wx.request({
+                    url: 'https://www.tianjinexpats.com/api.php?object=ticket&action=getAll&id=' + res2.data.obj.uid,
+                    success: function(resT) {
+                      console.log(resT.data)
+                      that.setData({
+                        fidelities: resT.data.obj['fidelity'],
+                        tickets: resT.data.obj['tickets'],
+                        expired: resT.data.obj['expired']
+                      });
+                      wx.hideLoading();
+                      wx.hideNavigationBarLoading();
+                    },
+                    fail: function(res) {
+                      wx.hideLoading();
+                      wx.hideNavigationBarLoading();
+                    },
+                  })
                 }
-                wx.hideLoading();
               },
-              fail: function () {
+              fail: function() {
                 wx.hideLoading();
+                wx.hideNavigationBarLoading();
               }
             })
           },
-          fail: function (res) {
+          fail: function(res) {
             wx.hideLoading();
+            wx.hideNavigationBarLoading();
+
             that.setData({
               nickName: ''
             });
@@ -89,12 +138,12 @@ Page({
               content: 'Please allow us to get your wechat nickname and create account. You must have an accout to access to your tickets.',
               confirmText: "Ok",
               showCancel: false,
-              success: function (res) {
+              success: function(res) {
                 if (res.confirm) {
                   wx.openSetting({
-                    complete: function () {
+                    complete: function() {
                       wx.openSetting({
-                        complete: function () {
+                        complete: function() {
                           wx.redirectTo({
                             url: '../index/index'
                           })
@@ -114,49 +163,49 @@ Page({
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
-  onReady: function () {
+  onReady: function() {
 
   },
 
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow: function () {
+  onShow: function() {
 
   },
 
   /**
    * 生命周期函数--监听页面隐藏
    */
-  onHide: function () {
+  onHide: function() {
 
   },
 
   /**
    * 生命周期函数--监听页面卸载
    */
-  onUnload: function () {
+  onUnload: function() {
 
   },
 
   /**
    * 页面相关事件处理函数--监听用户下拉动作
    */
-  onPullDownRefresh: function () {
+  onPullDownRefresh: function() {
 
   },
 
   /**
    * 页面上拉触底事件的处理函数
    */
-  onReachBottom: function () {
+  onReachBottom: function() {
 
   },
 
   /**
    * 用户点击右上角分享
    */
-  onShareAppMessage: function () {
+  onShareAppMessage: function() {
 
   }
 })

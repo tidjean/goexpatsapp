@@ -3,7 +3,7 @@
  * Api file
  *
  */
-error_reporting(0);
+// error_reporting(0);
 
 define('_JEXEC', 1);
 define('JPATH_BASE', '.');
@@ -12,6 +12,8 @@ define('DS', DIRECTORY_SEPARATOR);
 require_once 'includes/defines.php';
 require_once 'includes/framework.php';
 include 'api/include.inc.php';
+include "api/phpqrcode/phpqrcode.php";
+
 $app = JFactory::getApplication('site');
 $app->initialise();
 
