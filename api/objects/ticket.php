@@ -114,8 +114,10 @@ class Ticket extends DefaultClass
 
 	if(($row[filename])==($row[wecheck]))
 	{
-	return "/ticket/".$unik."result.png";
+	$url = "https://www.tianjinexpats.com/ticket/tmp_qrcode/".$unik."result.png";
+	echo json_encode(array('success' => true, 'url' => $url), JSON_UNESCAPED_UNICODE);
 	}
+else
 
         QRcode::png('https://www.tianjinexpats.com/ticket/use_ticket.php?id='.$ticketid.'&code='.$row[wecheck] ,'ticket/tmp_qrcode/'.$unik.'qr.png' ,'L',10,1);
 
@@ -137,7 +139,8 @@ class Ticket extends DefaultClass
 
         $result->free();
 	$updatedb="UPDATE bak_we_ticket_ticket SET filename=wecheck WHERE ticketid=".$ticketid.";";
-	$conn->query($updatedb);
+	$this->conn->query($updatedb);
+
 
 
         $clean = "find . -name '*to_del*' -mtime +30  -exec rm {} \;";
@@ -146,6 +149,7 @@ class Ticket extends DefaultClass
         $url = "https://www.tianjinexpats.com/ticket/tmp_qrcode/".$unik."result.png";
         echo json_encode(array('success' => true, 'url' => $url), JSON_UNESCAPED_UNICODE);
     }
+}
 
     public function populate() {
         $userid = $_GET['id'];
