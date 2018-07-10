@@ -1,4 +1,4 @@
-<view class="container_index">
+<view class="container">
   <menu></menu>
   <view class="separator"></view>
   <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
