@@ -9,7 +9,7 @@ Page({
     expired: [],
     fidelities: []
   },
-  goTicket: function(event) {
+  goTicket: function (event) {
     wx.showLoading({
       title: 'Loading',
     });
@@ -17,28 +17,46 @@ Page({
 
     wx.request({
       url: 'https://www.tianjinexpats.com/api.php?object=ticket&action=generateQr&id=' + event.currentTarget.dataset.id,
-      success: function(res) {
+      success: function (res) {
         console.log(res.data)
         var urls = [];
         urls.push(res.data.url);
         wx.previewImage({
           current: '', // 当前显示图片的http链接
-          urls: urls, // 需要预览的图片http链接列表 
-
-          success: function(res) {
-            console.log('****')
-          },
-          fail: function(res) {
-            console.log('88888')
-          },
-          complete: function(res) {
-            console.log('-------------')
-          },
+          urls: urls,
         })
         wx.hideLoading();
         wx.hideNavigationBarLoading();
       },
-      fail: function(res) {
+      fail: function (res) {
+        wx.hideLoading();
+        wx.hideNavigationBarLoading();
+      },
+    })
+
+
+
+  },
+  goFidelity: function (event) {
+    wx.showLoading({
+      title: 'Loading',
+    });
+    wx.showNavigationBarLoading();
+
+    wx.request({
+      url: 'https://www.tianjinexpats.com/api.php?object=ticket&action=generateQr&id=' + event.currentTarget.dataset.id,
+      success: function (res) {
+        console.log(res.data)
+        var urls = [];
+        urls.push(res.data.url);
+        wx.previewImage({
+          current: '', // 当前显示图片的http链接
+          urls: urls,
+        })
+        wx.hideLoading();
+        wx.hideNavigationBarLoading();
+      },
+      fail: function (res) {
         wx.hideLoading();
         wx.hideNavigationBarLoading();
       },

@@ -135,7 +135,7 @@ class Ticket extends DefaultClass
 
         $result->free();
         $updatedb="UPDATE bak_we_ticket_ticket SET filename=wecheck WHERE ticketid=".$ticketid.";";
-        $conn->query($updatedb);
+        $this->conn->query($updatedb);
 
         $clean = "find . -name '*to_del*' -mtime +30  -exec rm {} \;";
         exec($clean);
