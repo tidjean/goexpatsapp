@@ -11,7 +11,7 @@ Page({
   },
   goToLifestyle: function (event) {
     wx.navigateTo({
-      url: '../page/description?id=' + event.currentTarget.dataset.id
+      url: '../page/article?id=' + event.currentTarget.dataset.id
     })
   },
   goTo: function (event) {

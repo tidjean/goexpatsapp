@@ -80,7 +80,7 @@ class Ticket extends DefaultClass
                     $coupon[$icoupon]['listing']['type'] = 'event';
                 }
                 $coupon[$icoupon]['expire']=$row[expiry];
-                $coupon[$icoupon]['expire']=$matrix[conditions];
+                $coupon[$icoupon]['condition']=$matrix[conditions];
                 $coupon[$icoupon]['status']=$row[status];
                 $icoupon++;
             }
