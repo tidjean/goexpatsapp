@@ -115,7 +115,8 @@ class Ticket extends DefaultClass
             echo json_encode(array('success' => true, 'url' => $url), JSON_UNESCAPED_UNICODE);
         } else {
 
-            QRcode::png('https://www.tianjinexpats.com/ticket/use_ticket.php?id='.$ticketid.'&code='.$row[wecheck] ,'ticket/tmp_qrcode/'.$unik.'qr.png' ,'L',3,1);
+            // QRcode::png('https://www.tianjinexpats.com/ticket/use_ticket.php?id='.$ticketid.'&code='.$row[wecheck] ,'ticket/tmp_qrcode/'.$unik.'qr.png' ,'L',3,1);
+            QRcode::png('https://www.tianjinexpats.com/api.php?object=ticket&action=scan&'.$ticketid.'&code='.$row[wecheck] ,'ticket/tmp_qrcode/'.$unik.'qr.png' ,'L',3,1);
 
             //exec("convert ticket/tmp_qrcode/".$unik."qr.png -resize 120x120 convert ticket/tmp_qrcode/".$unik."qr.png"); 
 
@@ -188,5 +189,64 @@ ticket/tmp_qrcode/".$unik."result.png");
     {
         $ret = array();
         echo json_encode(array('success' => true, 'obj' => $this->utf8ize($ret)), JSON_UNESCAPED_UNICODE);
+    }
+
+    public function scan() {
+
+        $ticketid = $_GET['id'];
+        $code = $_GET['code'];
+
+        $this->conn->query("SET NAMES 'utf8'");
+        $sql= "select * from bak_we_ticket_ticket where ticketid = ". $ticketid.";";
+
+        echo '<html>
+        <head>
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+        </head>
+        <body style="background: #f2f2f2">
+        <div style="text-align:center;margin-top:50px;">';    
+
+        $result = $this->conn->query($sql);
+        if(!$result){
+            echo "That ticket is invalid</br>";
+        }
+
+        if($result){
+            $row = $result->fetch_assoc();
+        }
+        if(!$row){
+            echo "That ticket is invalid</br>";
+        }
+
+        if ($code!=$row[wecheck]){
+            echo "Security Error</br>";
+        }
+
+        if ($row[status]==0) {
+            echo "That ticket has already been used</br>";
+        }
+
+        if (strtotime($row[expiry])<strtotime(now)) {
+            echo "Sorry but that ticket expired the ".$row[expiry].", please contact Mike on WeChat: tianjinexpats for complain</br>";
+        }
+
+        if  ($row[point_toget]>0 && $row[point_reddemed]==$row[point_toget]) {
+            $used="UPDATE bak_we_ticket_ticket SET status=status-1, point_reddemed=0,wecheck=LEFT(UUID(),32) WHERE ticketid =". $ticketid." and status !=0;";
+            $result = $this->conn->query($used);
+            echo "Please enjoy your free gift, your point card is reset to 0</br>";
+        }
+
+        if  ($row[point_toget]>0 && $row[point_reddemed]!=$row[point_toget]) {
+            $used="UPDATE bak_we_ticket_ticket SET point_reddemed=point_reddemed+1,wecheck=LEFT(UUID(),32) WHERE ticketid =". $ticketid." and status !=0;";
+            $result = $this->conn->query($used);
+            $resttoget=$row[point_toget]-$row[point_reddemed]-1;
+            echo "We have well noted your patronage still ".$resttoget." to go for your gift</br>";
+        }
+
+        $used="UPDATE bak_we_ticket_ticket SET status=status-1, wecheck=LEFT(UUID(),32) WHERE ticketid =". $ticketid." and status !=0;";
+        $result = $conn->query($used);
+        echo  "Thank you very much for your patronage</br>";
+
+        echo '</div></body></html>';
     }
 }
