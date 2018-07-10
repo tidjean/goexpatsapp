@@ -119,17 +119,20 @@ class Ticket extends DefaultClass
 
             //exec("convert ticket/tmp_qrcode/".$unik."qr.png -resize 120x120 convert ticket/tmp_qrcode/".$unik."qr.png"); 
 
-            exec("convert ticket/raw_design/".$row[tickename]." -page +590+270 ticket/tmp_qrcode/".$unik."qr.png -flatten ticket/tmp_qrcode/".$unik."result.png");
+            exec("convert ticket/raw_design/".$row[tickename]." -page +590+270 ticket/tmp_qrcode/".$unik."qr.png -flatten 
+ticket/tmp_qrcode/".$unik."result.png");
 
             if($row[point_toget]>0){
                 $goed=$row[point_reddemed];
                 $togo=$row[point_toget]-$row[point_reddemed];
                 $placetogo=$goed*63+13;
                 if($goed>0){
-                    exec("convert ".$unik."result.png -page +10+10  ticket/raw_design/go".$goed.".png -flatten  ticket/tmp_qrcode/".$unik."result.png");
+                    exec("convert ticket/tmp_qrcode/".$unik."result.png -page +10+10 ticket/raw_design/go".$goed.".png -flatten 
+ticket/tmp_qrcode/".$unik."result.png");
                 }
                 if($togo>0){
-                    exec("convert ".$unik."result.png -page +".$placetogo."+10  ticket/raw_design/off".$togo.".png -flatten  ticket/tmp_qrcode/".$unik."result.png");
+                    exec("convert ticket/tmp_qrcode/".$unik."result.png -page +".$placetogo."+10 ticket/raw_design/off".$togo.".png -flatten 
+ticket/tmp_qrcode/".$unik."result.png");
                 }
             }
 
