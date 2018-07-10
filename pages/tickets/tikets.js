@@ -14,7 +14,7 @@ Page({
       title: 'Loading',
     });
     wx.showNavigationBarLoading();
-
+  
     wx.request({
       url: 'https://www.tianjinexpats.com/api.php?object=ticket&action=generateQr&id=' + event.currentTarget.dataset.id,
       success: function (res) {

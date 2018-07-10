@@ -7,8 +7,6 @@
     </button>
   </view>
   <view class="display-menu-item">
-  </view>
-  <view class="display-menu-item">
     <button class='share' open-type="share" plain="0">
       <image src='../pictures/forward.png'></image>
       <text class="text_link">Share</text>
@@ -20,12 +18,18 @@
       <text class="text_link">Account</text>
     </button>
   </view>
-  <view bindtap="goIndex" class="display-menu-item">
+  <view bindtap="goAddListing" class="display-menu-item">
+    <button class='share' plain="0">
+      <image src="../pictures/post.gif"></image>
+      <text class="text_link">Post</text>
+    </button>
+  </view>
+  <!-- <view bindtap="goIndex" class="display-menu-item">
     <button class='share' plain="0">
       <image src="../pictures/home.png"></image>
       <text class="text_link">Home</text>
     </button>
-  </view>
+  </view> -->
 </view>
 <view class='menu' wx:if="{{display}}">
   <view class='line'>
@@ -44,10 +48,6 @@
     <view bindtap="goTickets" class="menu-item">
       <image src="../pictures/tickets.png"></image>
       <text class="text_link">Tickets</text>
-    </view>
-    <view bindtap="goAddListing" class="menu-item">
-      <image src="../pictures/post.gif"></image>
-      <text class="text_link">Post</text>
     </view>
   </view>
   <view class='line'>
@@ -71,12 +71,12 @@
       <image src="../pictures/lifestyle.png"></image>
       <text class="text_link">Lifestyles</text>
     </view>
-    <view class="menu-item">
+    <!-- <view class="menu-item">
       <image>
       </image>
       <text class="text_link white">o
       </text>
-    </view>
+    </view> -->
   </view>
   <view class='line'>
     <view bindtap="goPersonales" class="menu-item">
@@ -95,12 +95,12 @@
       <image src="../pictures/roomate.png"></image>
       <text class="text_link">Roomate</text>
     </view>
-    <view class="menu-item">
+    <!-- <view class="menu-item">
       <image>
       </image>
       <text class="text_link white">o
       </text>
-    </view>
+    </view> -->
     <!-- <view bindtap="goPostclassified" class="menu-item">
       <image src="../pictures/post.png"></image>
       <text class="text_link">Post</text>

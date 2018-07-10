@@ -10,10 +10,7 @@
       <text>No ticket available.</text>
     </view>
     <view wx:if='{{tickets.length > 0}}'>
-      <view wx:for="{{tickets}}" wx:key="ticket.id" wx:for-item="ticket" class="art-item art-item-full" style="background-image:url('{{ticket.image}}')"  bindtap='goTicket' data-id='{{ticket.id}}'>
-        <!-- <view class="art-img" bindtap='goTicket' data-id='{{ticket.id}}'>
-          <image src="{{ticket.image}}"></image>
-        </view> -->
+      <view wx:for="{{tickets}}" wx:key="ticket.id" wx:for-item="ticket" class="art-item art-item-full" style="background-image:url('{{ticket.image}}')">
         <view class="cont">
           <view class="condition" bindtap='goTicket' data-id='{{ticket.id}}'>
             <view>
@@ -22,6 +19,11 @@
             <view>
               expire on : {{ticket.expire}}
             </view>
+          </view>
+          <view class="goQr">
+            <button bindtap='goTicket' data-id='{{ticket.id}}'>
+              Show QRcode
+            </button>
           </view>
           <view class="goto">
             <button wx:if="{{ticket.listing.type == 'place'}}" bindtap='goPlace' data-id='{{ticket.listing.id}}'>
@@ -44,10 +46,7 @@
       <text>No cards available.</text>
     </view>
     <view wx:if='{{fidelities.length > 0}}'>
-      <view wx:for="{{fidelities}}" wx:key="fidelity.id" wx:for-item="fidelity" class="art-item art-item-full" style="background-image:url('{{fidelity.image}}')"  bindtap='goFidelity' data-id='{{fidelity.id}}'>
-        <!-- <view class="art-img" bindtap='gofidelity' data-id='{{fidelity.id}}'>
-          <image src="{{fidelity.image}}"></image>
-        </view> -->
+      <view wx:for="{{fidelities}}" wx:key="fidelity.id" wx:for-item="fidelity" class="art-item art-item-full" style="background-image:url('{{fidelity.image}}')" >
         <view class="cont">
           <view class="condition" bindtap='goFidelity' data-id='{{fidelity.id}}'>
             <view>
@@ -56,6 +55,11 @@
             <view>
               expire on : {{fidelity.expire}}
             </view>
+          </view>
+          <view class="goQr">
+            <button bindtap='goFidelity' data-id='{{fidelity.id}}'>
+              Show QRcode
+            </button>
           </view>
           <view class="goto">
             <button wx:if="{{fidelity.listing.type == 'place'}}" bindtap='goPlace' data-id='{{fidelity.listing.id}}'>

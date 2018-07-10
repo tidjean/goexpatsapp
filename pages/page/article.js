@@ -42,7 +42,11 @@ Page({
                 } else {
                   //user doesnt not exist
                   that.setData({
-                    nickName: '',
+                    user: {
+                      username: 'undefined',
+                      uid: 'undefined',
+                      wechatId: 'undefined'
+                    }
                   });
                   wx.showModal({
                     title: 'Account does not exist',
@@ -68,7 +72,11 @@ Page({
           fail: function (res) {
             wx.hideLoading();
             that.setData({
-              nickName: ''
+              user: {
+                username: 'undefined',
+                uid: 'undefined',
+                wechatId: 'undefined'
+              }
             });
             wx.showModal({
               title: 'Not logged',

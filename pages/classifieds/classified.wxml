@@ -11,7 +11,7 @@
     </swiper>
   </view>
 
-  <view class="separator"></view>  
+  <view class="separator"></view>
   <view class="center">{{classified.title}}</view>
   <view class="date">{{classified.date}}</view>
   <view class="separator"></view>
@@ -63,15 +63,9 @@
 
 
   <view class="separator"></view>
-  <view class="infos" bindtap="postReview">
-    <image></image>
-    <text class="text">
-        View comments / add comment
-      </text>
-    <view class="arrow">
-      >
-    </view>
-  </view>
+  <button bindtap="postReview">
+    View/add comment
+  </button>
 
   <view class="separator"></view>
   <rich-text class="desc" nodes="{{classified.desc}}">

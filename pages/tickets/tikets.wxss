@@ -7,21 +7,30 @@
 
 .art-item-full{
   background-size: 100% 100%;
-  width: 100vw;
+  /* width: 100vw; */
   height: 55.55vw;
   padding: 0px;
   position: relative;
+  border-top:5px solid #f4f4f4;
 }
 
 .goto {
   position: absolute;
   right: 5px;
-  top: 30%;
+  bottom: 130px;
   width: 60px;
   margin-right: 5px;
 }
 
-.goto button {
+.goQr {
+   position: absolute;
+  right: 5px;
+  bottom:50px;
+  width: 60px;
+  margin-right: 5px;
+}
+
+.goQr button, .goto button {
   padding: 5px;
   line-height: initial;
   font-size: 12px;
@@ -37,6 +46,6 @@
   background: #ffffff80;
 }
 
-.condition view, .goto, .cont {
+.condition view, .goto, .cont, .goQr {
   background: transparent;
 }

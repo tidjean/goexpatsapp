@@ -35,10 +35,6 @@
       <image src="../../pictures/menu_icon/moment.png"></image>
       Share on moments
     </view>
-    <view class="flex-item tab" data-tab="infos" bindtap="postReview">
-      <image src="../../pictures/menu_icon/moment.png"></image>
-      Comments
-    </view>
   </view>
   <view class="separator"></view>
 
@@ -133,6 +129,12 @@
       {{event.contact_web}}
     </text>
     </view>
+
+    <view class="separator"></view>
+    <button bindtap="postReview">
+      View/add comment
+    </button>
+
     <view class="separator"></view>
     <view class="map" wx:if="{{event.location.jr_longitude != '' && event.location.jr_latitude != ''}}">
       <view class="infos label">

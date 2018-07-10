@@ -18,12 +18,12 @@ Page({
     // code: "",
     // comment: ""
   },
-  textarea: function (e) {
+  textarea: function(e) {
     this.setData({
       comment: e.detail.value
     })
   },
-  formSubmit: function (e) {
+  formSubmit: function(e) {
     var that = this;
     var data = {};
     var error = "";
@@ -48,10 +48,16 @@ Page({
       error += ' alias';
     }
     if (error) {
-      wx.showModal({ title: 'Error', content: 'Please fill up ' + error + ' field(s).', success: function (res) { }, showCancel: false, confirmText: 'Ok' })
+      wx.showModal({
+        title: 'Error',
+        content: 'Please fill up ' + error + ' field(s).',
+        success: function(res) {},
+        showCancel: false,
+        confirmText: 'Ok'
+      })
     } else {
       wx.login({
-        success: function (resU) {
+        success: function(resU) {
           data.title = e.detail.value.title;
           data.environment = e.detail.value.environment;
           data.quality = e.detail.value.quality;
@@ -66,31 +72,37 @@ Page({
           } else {
             data.alias = that.data.nickName;
           }
-          wx.showLoading({ title: 'Loading ....' });
-          var send = function (dataPost) {
+          wx.showLoading({
+            title: 'Loading ....'
+          });
+          var send = function(dataPost) {
             wx.request({
               url: 'https://www.tianjinexpats.com/api.php?object=place&action=postReview',
               method: 'POST',
               data: dataPost,
-              success: function (res) {
+              success: function(res) {
                 wx.hideLoading();
                 wx.showModal({
-                  title: 'Thank you', content: 'Your reviews will be approved by our admins.', success: function (res) {
+                  title: 'Thank you',
+                  content: 'Your reviews will be approved by our admins.',
+                  success: function(res) {
                     wx.redirectTo({
                       url: '/pages/places/place?id=' + that.data.place_id
                     });
-                  }, showCancel: false, confirmText: 'Ok'
+                  },
+                  showCancel: false,
+                  confirmText: 'Ok'
                 });
               }
             });
           };
 
           wx.getUserInfo({
-            success: function () {
+            success: function() {
               data.code = resU.code;
               send(data);
             },
-            fail: function () {
+            fail: function() {
               data.code = '';
               send(data);
             }
@@ -102,7 +114,7 @@ Page({
   /**
    * 生命周期函数--监听页面加载
    */
-  onLoad: function (options) {
+  onLoad: function(options) {
     var that = this;
     wx.showLoading({
       title: 'Loading',
@@ -111,9 +123,9 @@ Page({
       place_id: options.id,
     });
     wx.login({
-      success: function (resL) {
+      success: function(resL) {
         wx.getUserInfo({
-          success: function (res) {
+          success: function(res) {
             that.setData({
               code: resL.code
             });
@@ -125,14 +137,15 @@ Page({
               url: 'https://www.tianjinexpats.com/api.php?object=user&action=get',
               method: 'POST',
               data: data,
-              success: function (res2) {
+              success: function(res2) {
                 //user doesnt not exist
                 if (res2.data.success !== true) {
                   that.setData({
                     nickName: '',
                     user: {
-                      username: 'anonymous',
-                      uid: 'anonymous'
+                      username: 'undefined',
+                      uid: 'undefined',
+                      wechatId: 'undefined'
                     }
                   });
                   wx.showModal({
@@ -140,7 +153,7 @@ Page({
                     content: 'Please click on "Ok" to create an account ( and be able to manage your posts). You may also prefer to stay anonymous',
                     confirmText: "Ok",
                     cancelText: "No",
-                    success: function (res) {
+                    success: function(res) {
                       if (res.confirm) {
                         wx.redirectTo({
                           url: '../account/account'
@@ -157,27 +170,32 @@ Page({
                 }
                 wx.hideLoading();
               },
-              fail: function () {
+              fail: function() {
                 wx.hideLoading();
               }
             })
           },
-          fail: function (res) {
+          fail: function(res) {
             wx.hideLoading();
             that.setData({
-              nickName: ''
+              nickName: '',
+              user: {
+                username: 'undefined',
+                uid: 'undefined',
+                wechatId: 'undefined'
+              }
             });
             wx.showModal({
               title: 'Not logged',
               content: 'Please click "Ok" and allow us to get your wechat nickname or you may want to stay anonymous.',
               confirmText: "Ok",
               cancelText: "No",
-              success: function (res) {
+              success: function(res) {
                 if (res.confirm) {
                   wx.openSetting({
-                    complete: function () {
+                    complete: function() {
                       wx.openSetting({
-                        complete: function () {
+                        complete: function() {
                           wx.redirectTo({
                             url: '../index/index'
                           })
@@ -197,49 +215,49 @@ Page({
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
-  onReady: function () {
+  onReady: function() {
 
   },
 
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow: function () {
+  onShow: function() {
 
   },
 
   /**
    * 生命周期函数--监听页面隐藏
    */
-  onHide: function () {
+  onHide: function() {
 
   },
 
   /**
    * 生命周期函数--监听页面卸载
    */
-  onUnload: function () {
+  onUnload: function() {
 
   },
 
   /**
    * 页面相关事件处理函数--监听用户下拉动作
    */
-  onPullDownRefresh: function () {
+  onPullDownRefresh: function() {
 
   },
 
   /**
    * 页面上拉触底事件的处理函数
    */
-  onReachBottom: function () {
+  onReachBottom: function() {
 
   },
 
   /**
    * 用户点击右上角分享
    */
-  onShareAppMessage: function () {
+  onShareAppMessage: function() {
 
   }
 })

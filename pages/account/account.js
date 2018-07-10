@@ -10,13 +10,15 @@ Page({
     id: ''
   },
 
-  formSubmit: function (e) {
+  formSubmit: function(e) {
     var that = this;
-    wx.showLoading({ title: 'Loading ....', });
+    wx.showLoading({
+      title: 'Loading ....',
+    });
     wx.showNavigationBarLoading();
     var that = this;
     wx.login({
-      success: function (resU) {
+      success: function(resU) {
         var data = {
           id: that.data.user.uid,
           password: e.detail.value.password,
@@ -29,7 +31,7 @@ Page({
             url: 'https://www.tianjinexpats.com/api.php?object=user&action=save',
             method: 'POST',
             data: data,
-            success: function (res) {
+            success: function(res) {
               wx.hideLoading();
               wx.hideNavigationBarLoading();
               if (res.data.success == true) {
@@ -47,7 +49,7 @@ Page({
                 });
               }
             },
-            fail: function () {
+            fail: function() {
               wx.hideLoading();
             }
           })
@@ -56,7 +58,7 @@ Page({
             url: 'https://www.tianjinexpats.com/api.php?object=user&action=create',
             method: 'POST',
             data: data,
-            success: function (res) {
+            success: function(res) {
               wx.hideLoading();
               if (res.data.success == true) {
                 wx.showToast({
@@ -81,7 +83,7 @@ Page({
                 });
               }
             },
-            fail: function () {
+            fail: function() {
               wx.hideLoading();
             }
           })
@@ -90,9 +92,9 @@ Page({
     });
   },
 
-  openSettings: function () {
+  openSettings: function() {
     wx.openSetting({
-      complete: function () {
+      complete: function() {
         wx.reLaunch({
           url: '../index/index'
         })
@@ -100,7 +102,7 @@ Page({
     });
   },
 
-  editLogin: function () {
+  editLogin: function() {
     wx.showModal({
       title: "Sorry",
       content: "This is your unique and permanent ID, you can use this ID and password to login to www.tianjinexpats.com",
@@ -108,7 +110,7 @@ Page({
       showCancel: false
     });
   },
-  copyCode: function () {
+  copyCode: function() {
     var that = this;
     wx.setClipboardData({
       data: this.data.code,
@@ -118,9 +120,9 @@ Page({
       content: "Your unique ID '" + that.data.code + "' has been copied in your clipboard, click on 'Ok' to go to log on the website and past it in the Wechat App field.",
       confirmText: "Ok",
       cancelText: "No",
-      success: function (res) {
+      success: function(res) {
         if (res.confirm) {
-          wx.redirectTo({
+          wx.navigateTo({
             url: '/pages/page/iframe?url=my-account/profile'
           })
         }
@@ -130,19 +132,21 @@ Page({
   /**
    * 生命周期函数--监听页面加载
    */
-  onLoad: function (options) {
+  onLoad: function(options) {
     var that = this;
-    wx.showLoading({ title: 'Loading ....', });
+    wx.showLoading({
+      title: 'Loading ....',
+    });
     wx.showNavigationBarLoading();
     var code = '';
 
     wx.login({
-      success: function (res) {
+      success: function(res) {
         if (res.code) {
           //Initiate network request
           code = res.code;
           wx.getUserInfo({
-            success: function (resU) {
+            success: function(resU) {
               that.setData({
                 code: code,
                 user: resU.userInfo
@@ -155,7 +159,7 @@ Page({
                 url: 'https://www.tianjinexpats.com/api.php?object=user&action=get',
                 method: 'POST',
                 data: data,
-                success: function (res2) {
+                success: function(res2) {
                   var tmp = [];
                   if (res2.data.success === true) {
                     tmp = Object.assign(res2.data.obj, resU.userInfo);
@@ -176,16 +180,16 @@ Page({
                   wx.hideLoading();
                   wx.hideNavigationBarLoading();
                 },
-                fail: function () {
+                fail: function() {
                   wx.hideLoading();
                   wx.hideNavigationBarLoading();
                 }
               })
             },
-            fail: function () {
+            fail: function() {
               that.openSettings();
               wx.hideLoading();
-              wx.hideNavigationBarLoading();              
+              wx.hideNavigationBarLoading();
             }
           });
         } else {
@@ -198,49 +202,49 @@ Page({
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
-  onReady: function () {
+  onReady: function() {
 
   },
 
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow: function () {
+  onShow: function() {
 
   },
 
   /**
    * 生命周期函数--监听页面隐藏
    */
-  onHide: function () {
+  onHide: function() {
 
   },
 
   /**
    * 生命周期函数--监听页面卸载
    */
-  onUnload: function () {
+  onUnload: function() {
 
   },
 
   /**
    * 页面相关事件处理函数--监听用户下拉动作
    */
-  onPullDownRefresh: function () {
+  onPullDownRefresh: function() {
 
   },
 
   /**
    * 页面上拉触底事件的处理函数
    */
-  onReachBottom: function () {
+  onReachBottom: function() {
 
   },
 
   /**
    * 用户点击右上角分享
    */
-  onShareAppMessage: function () {
+  onShareAppMessage: function() {
 
   }
 })
