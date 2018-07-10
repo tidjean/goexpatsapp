@@ -3,8 +3,10 @@
   <!-- Menu Header -->
   <view class="separator"></view>
   <view>
-    <view class="art-item label">
-      Coupons list
+    <view class="infos label">
+      <text>
+        Coupons list
+      </text>        
     </view>
     <view wx:if='{{tickets.length == 0}}'>
       <text>No ticket available.</text>
@@ -39,14 +41,16 @@
   </view>
   <view class="separator"></view>
   <view>
-    <view class="art-item label">
-      Fidelity cards list
+    <view class="infos label">
+      <text>
+        Fidelity cards list
+      </text>
     </view>
     <view wx:if='{{fidelities.length == 0}}'>
       <text>No cards available.</text>
     </view>
     <view wx:if='{{fidelities.length > 0}}'>
-      <view wx:for="{{fidelities}}" wx:key="fidelity.id" wx:for-item="fidelity" class="art-item art-item-full" style="background-image:url('{{fidelity.image}}')" >
+      <view wx:for="{{fidelities}}" wx:key="fidelity.id" wx:for-item="fidelity" class="art-item art-item-full" style="background-image:url('{{fidelity.image}}')">
         <view class="cont">
           <view class="condition" bindtap='goFidelity' data-id='{{fidelity.id}}'>
             <view>
@@ -66,6 +70,44 @@
               Go to place
             </button>
             <button wx:if="{{fidelity.listing.type == 'event'}}" bindtap='goEvent' data-id='{{fidelity.listing.id}}'>
+              Go to event
+            </button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="separator"></view>
+  <view>
+    <view class="infos label">
+      <text>
+        Expired coupon list
+      </text>
+    </view>
+    <view wx:if='{{expired.length == 0}}'>
+      <text>No ticket available.</text>
+    </view>
+    <view wx:if='{{expired.length > 0}}'>
+      <view wx:for="{{expired}}" wx:key="ticket.id" wx:for-item="ticket" class="art-item art-item-full" style="background-image:url('{{ticket.image}}')">
+        <view class="cont">
+          <view class="condition" bindtap='goTicket' data-id='{{ticket.id}}'>
+            <view>
+              {{ticket.condition}}
+            </view>
+            <view>
+              expire on : {{ticket.expire}}
+            </view>
+          </view>
+          <view class="goQr">
+            <button bindtap='goTicket' data-id='{{ticket.id}}'>
+              Show QRcode
+            </button>
+          </view>
+          <view class="goto">
+            <button wx:if="{{ticket.listing.type == 'place'}}" bindtap='goPlace' data-id='{{ticket.listing.id}}'>
+              Go to place
+            </button>
+            <button wx:if="{{ticket.listing.type == 'event'}}" bindtap='goEvent' data-id='{{ticket.listing.id}}'>
               Go to event
             </button>
           </view>
