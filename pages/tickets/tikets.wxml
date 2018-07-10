@@ -39,7 +39,8 @@
       </view>
     </view>
   </view>
-  <view class="separator"></view>
+
+  <!-- <view class="separator"></view>
   <view>
     <view class="infos label">
       <text>
@@ -76,7 +77,8 @@
         </view>
       </view>
     </view>
-  </view>
+  </view> -->
+  
   <view class="separator"></view>
   <view>
     <view class="infos label">
