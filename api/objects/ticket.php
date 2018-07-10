@@ -115,12 +115,8 @@ class Ticket extends DefaultClass
             echo json_encode(array('success' => true, 'url' => $url), JSON_UNESCAPED_UNICODE);
         } else {
 
-<<<<<<< 6562350b232388e2ad3a361f11b0be6e0f81545f
             // QRcode::png('https://www.tianjinexpats.com/ticket/use_ticket.php?id='.$ticketid.'&code='.$row[wecheck] ,'ticket/tmp_qrcode/'.$unik.'qr.png' ,'L',3,1);
-            QRcode::png('https://www.tianjinexpats.com/api.php?object=ticket&action=scan&'.$ticketid.'&code='.$row[wecheck] ,'ticket/tmp_qrcode/'.$unik.'qr.png' ,'L',3,1);
-=======
-            QRcode::png('https://www.tianjinexpats.com/ticket/use_ticket.php?id='.$ticketid.'&code='.$row[wecheck] ,'ticket/tmp_qrcode/'.$unik.'qr.png' ,'L',4,1);
->>>>>>> bigqrcode.
+            QRcode::png('https://www.tianjinexpats.com/api.php?object=ticket&action=scan&'.$ticketid.'&code='.$row[wecheck] ,'ticket/tmp_qrcode/'.$unik.'qr.png' ,'L',4,1);
 
             //exec("convert ticket/tmp_qrcode/".$unik."qr.png -resize 120x120 convert ticket/tmp_qrcode/".$unik."qr.png"); 
 
@@ -197,7 +193,6 @@ class Ticket extends DefaultClass
         $ticketid = $_GET['id'];
         $code = $_GET['code'];
 
-        $this->conn->query("SET NAMES 'utf8'");
         $sql= "select * from bak_we_ticket_ticket where ticketid = ". $ticketid.";";
 
         echo '<html>
@@ -205,7 +200,7 @@ class Ticket extends DefaultClass
             <meta name="viewport" content="width=device-width, initial-scale=1">
         </head>
         <body style="background: #f2f2f2">
-        <div style="text-align:center;margin-top:50px;">';    
+        <div style="text-align:center;margin-top:50px;font-family: Helvetica;line-height: 22px;">';    
 
         $result = $this->conn->query($sql);
         if(!$result){
@@ -245,7 +240,7 @@ class Ticket extends DefaultClass
         }
 
         $used="UPDATE bak_we_ticket_ticket SET status=status-1, wecheck=LEFT(UUID(),32) WHERE ticketid =". $ticketid." and status !=0;";
-        $result = $conn->query($used);
+        $result = $this->conn->query($used);
         echo  "Thank you very much for your patronage</br>";
 
         echo '</div></body></html>';
