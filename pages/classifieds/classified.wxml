@@ -13,7 +13,7 @@
   <view class="center">{{classified.title}}</view>
   <view class="date">{{classified.date}}</view>
   <view class="separator"></view>
-  
+
   <view class="infos_cont">
     <view class="infos" wx:if="{{classified.name}}">
       <image class="icon" src="../../pictures/infos_icons/en.png"></image>
@@ -58,7 +58,21 @@
       </view>
     </view>
   </view>
+
+
+  <view class="separator"></view>
+  <view class="infos" bindtap="postReview">
+    <image></image>
+    <text class="text">
+        View comments / add comment
+      </text>
+    <view class="arrow">
+      >
+    </view>
+  </view>
+
   <view class="separator"></view>
   <rich-text class="desc" nodes="{{classified.desc}}">
   </rich-text>
+  <view class="separator"></view>
 </view>

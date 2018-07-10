@@ -261,6 +261,7 @@ button {
 
 .infos image {
   width: 25px;
+  height:25px;
 }
 
 .infos image, .infos .text, .arrow {

@@ -7,12 +7,11 @@ Page({
   data: {
     classified: {}
   },
-  goGroup: function () {
-    wx.redirectTo({
-      url: '../page/artipagecle?id=3156'
-    })
+  postReview: function () {
+    wx.navigateTo({
+      url: '../places/review_post?id=' + this.data.classified.id
+    });
   },
-
   copyMail: function () {
     wx.setClipboardData({
       data: this.data.classified.email,
@@ -45,6 +44,7 @@ Page({
     wx.request({
       url: 'https://www.tianjinexpats.com/api.php?object=classified&action=get&id=' + options.id,
       success: function (res) {
+        res.data.obj.id = options.id;
         that.setData({
           classified: res.data.obj,
         });

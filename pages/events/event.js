@@ -24,6 +24,11 @@ Page({
       currentTab: event.currentTarget.dataset.tab
     });
   },
+  postReview: function () {
+    wx.navigateTo({
+      url: '../places/review_post?id=' + this.data.event.id
+    });
+  },
   showPicture: function () {
     var urls = [];
     this.data.event.pictures.forEach(function (e, i) {
