@@ -115,24 +115,21 @@ class Ticket extends DefaultClass
             echo json_encode(array('success' => true, 'url' => $url), JSON_UNESCAPED_UNICODE);
         } else {
 
-            QRcode::png('https://www.tianjinexpats.com/ticket/use_ticket.php?id='.$ticketid.'&code='.$row[wecheck] ,'ticket/tmp_qrcode/'.$unik.'qr.png' ,'L',3,1);
+            QRcode::png('https://www.tianjinexpats.com/ticket/use_ticket.php?id='.$ticketid.'&code='.$row[wecheck] ,'ticket/tmp_qrcode/'.$unik.'qr.png' ,'L',4,1);
 
             //exec("convert ticket/tmp_qrcode/".$unik."qr.png -resize 120x120 convert ticket/tmp_qrcode/".$unik."qr.png"); 
 
-            exec("convert ticket/raw_design/".$row[tickename]." -page +590+270 ticket/tmp_qrcode/".$unik."qr.png -flatten 
-ticket/tmp_qrcode/".$unik."result.png");
+            exec("convert ticket/raw_design/".$row[tickename]." -page +540+220 ticket/tmp_qrcode/".$unik."qr.png -flatten ticket/tmp_qrcode/".$unik."result.png");
 
             if($row[point_toget]>0){
                 $goed=$row[point_reddemed];
                 $togo=$row[point_toget]-$row[point_reddemed];
                 $placetogo=$goed*63+13;
                 if($goed>0){
-                    exec("convert ticket/tmp_qrcode/".$unik."result.png -page +10+10 ticket/raw_design/go".$goed.".png -flatten 
-ticket/tmp_qrcode/".$unik."result.png");
+                    exec("convert ticket/tmp_qrcode/".$unik."result.png -page +10+10 ticket/raw_design/go".$goed.".png -flatten ticket/tmp_qrcode/".$unik."result.png");
                 }
                 if($togo>0){
-                    exec("convert ticket/tmp_qrcode/".$unik."result.png -page +".$placetogo."+10 ticket/raw_design/off".$togo.".png -flatten 
-ticket/tmp_qrcode/".$unik."result.png");
+                    exec("convert ticket/tmp_qrcode/".$unik."result.png -page +".$placetogo."+10 ticket/raw_design/off".$togo.".png -flatten ticket/tmp_qrcode/".$unik."result.png");
                 }
             }
 
