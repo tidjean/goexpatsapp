@@ -6,16 +6,17 @@ Page({
    */
   data: {
     place_id: 0,
-    title: '',
-    environment: 1,
-    quality: 1,
-    service: 1,
-    price: 1,
-    expatready: 1,
-    comment: '',
-    nickName: "",
-    code: "",
-    comment: ""
+    user: {}
+    // title: '',
+    // environment: 1,
+    // quality: 1,
+    // service: 1,
+    // price: 1,
+    // expatready: 1,
+    // comment: '',
+    // nickName: "",
+    // code: "",
+    // comment: ""
   },
   textarea: function (e) {
     this.setData({
@@ -128,7 +129,11 @@ Page({
                 //user doesnt not exist
                 if (res2.data.success !== true) {
                   that.setData({
-                    nickName: ''
+                    nickName: '',
+                    user: {
+                      username: 'anonymous',
+                      uid: 'anonymous'
+                    }
                   });
                   wx.showModal({
                     title: 'Account does not exist',
@@ -144,8 +149,10 @@ Page({
                     }
                   })
                 } else {
+                  res2.data.obj.name = encodeURI(res2.data.obj.name);
                   that.setData({
                     nickName: res2.data.obj.name,
+                    user: res2.data.obj
                   });
                 }
                 wx.hideLoading();

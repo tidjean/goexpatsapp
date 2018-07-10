@@ -1,4 +1,6 @@
-<view class="container">
+ <web-view wx:if="{{user.username != ''}}" src="https://www.tianjinexpats.com/we_log.php?name={{user.username}}&oid={{user.wechatId}}&to_review={{place_id}}"></web-view> 
+<!-- https://www.tianjinexpats.com/we_log.php?name={{user.username}}&oid={{user.wechatId}}&to_review={{place_id}} -->
+<!-- <view class="container">
   <form bindsubmit="formSubmit">
     <view class="inputContnaire first left">
       <input placeholder='Write a title' name='title'></input>
@@ -33,4 +35,4 @@
     </view>
     <view class="separator_form"></view>
   </form>
-</view>
+</view> -->
