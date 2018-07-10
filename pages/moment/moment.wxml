@@ -99,23 +99,23 @@
         </view>
         <view class="inputContnaire">
           <view class="label">Week day:</view>
-          <input class="section" value="{{wday}}" name="wday" placeholder="Monday" />
+          <input class="section" value="{{wday}}" name="wday" placeholder="Enter the day of the week" />
         </view>
         <view class="inputContnaire">
           <view class="label">Month:</view>
-          <input class="section" value="{{month}}" name="month" placeholder="November" />
+          <input class="section" value="{{month}}" name="month" placeholder="Enter the month" />
         </view>
         <view class="inputContnaire">
           <view class="label">Day:</view>
-          <input class="section" value="{{day}}" name="day" placeholder="30" />
+          <input class="section" value="{{day}}" name="day" placeholder="Enter the day" />
         </view>
         <view class="inputContnaire">
           <view class="label">Time:</view>
-          <input class="section" value="{{time}}" name="time" placeholder="9:30pm" />
+          <input class="section" value="{{time}}" name="time" placeholder="Enter the start time" />
         </view>
         <view class="inputContnaire">
           <view class="label">Price:</view>
-          <input class="section" value="{{price}}" name="price" placeholder="00" />
+          <input class="section" value="{{price}}" name="price" placeholder="Enter price in RMB" />
         </view>
         <textarea maxlength="3000" placeholder="Write the description" name="desc" value='{{description}}' bindinput="textarea">
         </textarea>
