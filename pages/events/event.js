@@ -15,7 +15,7 @@ Page({
     })
   },
   gotoPlace: function (event) {
-    wx.redirectTo({
+    wx.navigateTo({
       url: '../places/place?id=' + this.data.event.location.id
     })
   },

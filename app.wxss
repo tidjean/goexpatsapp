@@ -285,3 +285,9 @@ button {
 .infos text {
   width: calc(100% - 60px);
 }
+
+
+.showPicture view {
+  height: 150px;
+  width: 100%;
+}

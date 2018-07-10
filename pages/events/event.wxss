@@ -71,11 +71,6 @@
   display: block;
 }
 
-.showPicture view {
-  height: 150px;
-  width: 100%;
-}
-
 .ad {
   margin-top: 15px;
 }

@@ -44,6 +44,15 @@ class Classified extends DefaultClass
             $ret['title'] = $row['title'];
             $ret['date'] = date('D, d M Y', strtotime($row['created']));
         }
+
+        //get the pictures
+        $sql = "SELECT * FROM `bak_jreviews_media` WHERE `listing_id` = " . $_GET['id'];
+        $result = $this->conn->query($sql);
+        $ret['pictures'] = array();
+        while ($row = $result->fetch_assoc()) {
+            $ret['pictures'][] = $row['rel_path'] . $row['filename'] . '.' . $row['file_extension'];
+        }
+
         echo json_encode(array('success' => true, 'obj' => $ret), JSON_UNESCAPED_UNICODE);
     }
 
