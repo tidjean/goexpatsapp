@@ -156,8 +156,13 @@ class Ticket extends DefaultClass
         NOT IN (SELECT ID FROM bak_we_ticket_users WHERE 1);";
 
         $this->conn->query($update);
+<<<<<<< 650bf10a6e8394a7ea90b80f2698cfc1fdb52766
 
         $sql = "select * from bak_we_ticket_users where type=1 AND id = " . $userid . ";";
+=======
+        
+        $sql= "select * from bak_we_ticket_users where type=2 AND id = ". $userid.";";
+>>>>>>> betatestpeterandytidjean.
 
         $result = $this->conn->query($sql);
 
