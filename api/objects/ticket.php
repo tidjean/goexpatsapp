@@ -12,10 +12,9 @@ class Ticket extends DefaultClass
         $result = $this->conn->query($sql);
         if (!$result) {return -1;}
 
-        $icoupon = 0;
-        $irewardka = 0;
-        $iticket = 0;
-        $iexpired = 0;
+        $expired = array();
+        $rewardka = array();
+        $coupon = array();
 
         while ($row = $result->fetch_assoc()) {
             $sql2 = "select * from bak_we_ticket_matrice as t
@@ -24,68 +23,35 @@ class Ticket extends DefaultClass
             $result2 = $this->conn->query($sql2);
             $matrix = $result2->fetch_assoc();
 
-            if ($row[status] == 0 || (strtotime($row[expiry]) < strtotime(now))) {
-                $expired[$iexpired]['image'] = 'https://www.tianjinexpats.com/ticket/raw_design/' . $row[tickename];
-                $expired[$iexpired]['listing'] = array();
-                $expired[$iexpired]['listing']['id'] = $matrix[related_entry];
-                if ($matrix['catid'] == 95) {
-                    $expired[$iexpired]['listing']['type'] = 'place';
-                } else {
-                    $expired[$iexpired]['listing']['type'] = 'event';
-                }
-                $expired[$iexpired]['id'] = $row['ticketid'];
-                $expired[$iexpired]['expire'] = $row[expiry];
-                $expired[$iexpired]['condition'] = $matrix[conditions];
+            $tmp = array();
+            $tmp['id'] = $row['ticketid'];
+            $tmp['title'] = $matrix['title_ticket'];
+            $tmp['image'] = 'https://www.tianjinexpats.com/ticket/raw_design/' . $row[tickename];
+            $tmp['listing'] = array();
+            $tmp['listing']['id'] = $matrix[related_entry];
+            $tmp['listing']['title'] = $matrix['title'];
+            if ($matrix['catid'] == 95) {
+                $tmp['listing']['type'] = 'place';
+            } else {
+                $tmp['listing']['type'] = 'event';
+            }
+            $tmp['id'] = $row['ticketid'];
+            $tmp['expire'] = $row[expiry];
+            $tmp['condition'] = $matrix[conditions];
 
-                $iexpired++;
-            } else if ($row[point_toget] > 0) {
-                //case of cumulative cards
-                $rewardka[$irewardka]['id'] = $row['ticketid'];
-                $rewardka[$irewardka]['image'] = 'https://www.tianjinexpats.com/ticket/raw_design/' . $row[tickename];
-                // $rewardka[$irewardka]['link'] = $this->generateQr($row['ticketid']);
-                $rewardka[$irewardka]['listing'] = array();
-                $rewardka[$irewardka]['listing']['id'] = $matrix[related_entry];
-                if ($matrix['catid'] == 95) {
-                    $rewardka[$irewardka]['listing']['type'] = 'place';
-                } else {
-                    $rewardka[$irewardka]['listing']['type'] = 'event';
-                }
-                $rewardka[$irewardka]['expire'] = $row[expiry];
-                $rewardka[$irewardka]['points'] = $row[point_reddemed] . "/" . $row[point_toget];
-                $rewardka[$irewardka]['condition'] = $matrix[conditions];
-                $irewardka++;
-            } else if ($row[status] < 0) {
-                $coupon[$icoupon]['id'] = $row['ticketid'];
-                $coupon[$icoupon]['image'] = 'https://www.tianjinexpats.com/ticket/raw_design/' . $row[tickename];
-                // $coupon[$icoupon]['link'] = $this->generateQr($row['ticketid']);
-                $coupon[$icoupon]['listing'] = array();
-                $coupon[$icoupon]['listing']['id'] = $matrix[related_entry];
-                if ($matrix['catid'] == 95) {
-                    $coupon[$icoupon]['listing']['type'] = 'place';
-                } else {
-                    $coupon[$icoupon]['listing']['type'] = 'event';
-                }
-                $coupon[$icoupon]['expire'] = $row[expiry];
-                $coupon[$icoupon]['condition'] = $matrix[conditions];
-                $icoupon++;
+            // if (($row[status] == 0 || (strtotime($row[expiry]) < strtotime(now))) && $row[point_toget] == 0) {
+            //     $expired[] = $tmp;
+            // } else
+            if ($row[status] != 0 && (strtotime($row[expiry]) > strtotime(now)) && $row[point_toget] > 0) {
+                $tmp['points'] = $row[point_reddemed] . "/" . $row[point_toget];
+                $rewardka[] = $tmp;
+            } else if ($row[status] != 0 && (strtotime($row[expiry]) > strtotime(now))) {
+                $coupon[] = $tmp;
             }
 
-            if ($row[status] > 0) {
-                $coupon[$icoupon]['id'] = $row['ticketid'];
-                $coupon[$icoupon]['image'] = 'https://www.tianjinexpats.com/ticket/raw_design/' . $row[tickename];
-                // $coupon[$icoupon]['link'] = $this->generateQr($row['ticketid']);
-                $coupon[$icoupon]['listing'] = array();
-                $coupon[$icoupon]['listing']['id'] = $matrix[related_entry];
-                if ($matrix['catid'] == 95) {
-                    $coupon[$icoupon]['listing']['type'] = 'place';
-                } else {
-                    $coupon[$icoupon]['listing']['type'] = 'event';
-                }
-                $coupon[$icoupon]['expire'] = $row[expiry];
-                $coupon[$icoupon]['condition'] = $matrix[conditions];
-                $coupon[$icoupon]['status'] = $row[status];
-                $icoupon++;
-            }
+            // if ($row[status] > 0) {
+            //     $coupon[] = $tmp;
+            // }
         }
 
         $result->free();
@@ -148,8 +114,6 @@ class Ticket extends DefaultClass
     {
         $userid = $_GET['id'];
 
-        $this->conn->query("SET NAMES 'utf8'");
-
         $update = "INSERT INTO `bak_we_ticket_users`(`id`, `type`)
         select `item_id`,1 from bak_fields_values
         where `item_id`
@@ -199,25 +163,23 @@ class Ticket extends DefaultClass
         </head>
         <body style="background: #f2f2f2">
         <div style="text-align:center;margin-top:50px;font-family: Helvetica;line-height: 22px;">';
-//debut de validation de l'user
 
+        //debut de validation de l'user
         $theowner = $this->get_owner($ticketid);
-
+        var_dump($theowner);die();
         if ($this->get_cookie($theowner) == -1) {
 
-//afficher une boite qui boucle qui demande username et passwrd jusquq ce que ce soit bon
+            //afficher une boite qui boucle qui demande username et passwrd jusquq ce que ce soit bon
             /////////////////////////////////////////////
             //la fonction set_cookie te renvoie 1 si le couple user/password est bon -1 dans tous les autres cas
             //soit on peut l'affchier a l'infini avec username:     password:   et une ok box. soit on DIE apres N coups je te laisse voir
             //pour l'instant le coupe mdp/user valide est 554/tcheqca
-
             $this->set_cookie("554", "tcheqca");
-///////////////////////////////////////////////////
+            ///////////////////////////////////////////////////
 
         }
 
-//user valide on continue
-
+        //user valide on continue
         if ($this->get_cookie($theowner) == 1) {
 
             $result = $this->conn->query($sql);
@@ -256,9 +218,7 @@ class Ticket extends DefaultClass
                     $this->next_generation($ticketid);
                 }
             }
-
             echo '</div></body></html>';
-
         }
     }
 
@@ -304,7 +264,7 @@ class Ticket extends DefaultClass
 
     }
 
-//revnoie 1 si le cookie est present et valide -1 sinon
+    //revnoie 1 si le cookie est present et valide -1 sinon
     public function get_cookie($ownerid)
     {
         $cookie_name = 'tianjinexpatsticket';
@@ -320,23 +280,25 @@ class Ticket extends DefaultClass
 
     }
 
-//prends un couple $user/$passwd et revnoie 1 si cookie mis -1 sinon
+    //prends un couple $user/$passwd et revnoie 1 si cookie mis -1 sinon
     public function set_cookie($ownerid, $passwd)
     {
         $getpasswd = "SELECT secret FROM `bak_we_ticket_owners` WHERE id =" . $ownerid . ";";
         $res4545 = $this->conn->query($getpasswd);
-        if (!res4545) {return -1;}
+        if (!res4545) {
+            return -1;
+        }
 
         $row4545 = $res4545->fetch_assoc();
-        if (!$row4545) {return -1;}
+        if (!$row4545) {
+            return -1;
+        }
         if ($row4545[secret] == $passwd) {
             $cookie_name = 'tianjinexpatsticket';
             $cookie_value = $ownerid;
             setcookie($cookie_name, $cookie_value, time() + (86400 * 30), '/');
-//setcookie($cookie_name, $cookie_value, time() + (5), '/');
             return 1;
         }
-
         return -1;
     }
 

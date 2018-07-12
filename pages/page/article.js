@@ -14,6 +14,7 @@ Page({
    */
   onLoad: function(options) {
     var that = this;
+    wx.hideShareMenu();
     that.setData({
       id:options.id
     })

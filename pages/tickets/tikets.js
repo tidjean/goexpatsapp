@@ -9,15 +9,15 @@ Page({
     expired: [],
     fidelities: []
   },
-  goTicket: function (event) {
+  goTicket: function(event) {
     wx.showLoading({
       title: 'Loading',
     });
     wx.showNavigationBarLoading();
-  
+
     wx.request({
       url: 'https://www.tianjinexpats.com/api.php?object=ticket&action=generateQr&id=' + event.currentTarget.dataset.id,
-      success: function (res) {
+      success: function(res) {
         console.log(res.data)
         var urls = [];
         urls.push(res.data.url);
@@ -28,42 +28,11 @@ Page({
         wx.hideLoading();
         wx.hideNavigationBarLoading();
       },
-      fail: function (res) {
+      fail: function(res) {
         wx.hideLoading();
         wx.hideNavigationBarLoading();
       },
     })
-
-
-
-  },
-  goFidelity: function (event) {
-    wx.showLoading({
-      title: 'Loading',
-    });
-    wx.showNavigationBarLoading();
-
-    wx.request({
-      url: 'https://www.tianjinexpats.com/api.php?object=ticket&action=generateQr&id=' + event.currentTarget.dataset.id,
-      success: function (res) {
-        console.log(res.data)
-        var urls = [];
-        urls.push(res.data.url);
-        wx.previewImage({
-          current: '', // 当前显示图片的http链接
-          urls: urls,
-        })
-        wx.hideLoading();
-        wx.hideNavigationBarLoading();
-      },
-      fail: function (res) {
-        wx.hideLoading();
-        wx.hideNavigationBarLoading();
-      },
-    })
-
-
-
   },
   goPlace: function(event) {
     wx.navigateTo({
@@ -73,6 +42,16 @@ Page({
   goEvent: function(event) {
     wx.navigateTo({
       url: '../events/event?id=' + event.currentTarget.dataset.id
+    })
+  },
+  showcondition: function(event) {
+    wx.showModal({
+      title: 'Conditions',
+      content: event.currentTarget.dataset.ticket.condition + " / expire on : " + event.currentTarget.dataset.ticket.expire,
+      showCancel: false,
+      success: function(res) {},
+      fail: function(res) {},
+      complete: function(res) {},
     })
   },
   /**
