@@ -72,7 +72,7 @@ Page({
   },
   goEvent: function(event) {
     wx.navigateTo({
-      url: '../events/events?id=' + event.currentTarget.dataset.id
+      url: '../events/event?id=' + event.currentTarget.dataset.id
     })
   },
   /**
