@@ -47,7 +47,7 @@
     </view>
     <view bindtap="goTickets" class="menu-item">
       <image src="../pictures/tickets.png"></image>
-      <text class="text_link">Tickets</text>
+      <text class="text_link">Wallet</text>
     </view>
   </view>
   <view class='line'>

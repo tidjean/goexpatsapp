@@ -57,8 +57,8 @@
             {{ticket.listing.title}} - {{ticket.title}}
           </view>
           <view class="showcondition">
-            <button bindtap='showcondition' data-ticket='{{ticket}}'>
-              Show conditions
+            <button bindtap='showconditionFidelity' data-ticket='{{ticket}}'>
+              Card details
             </button>
           </view>
           <view class="goQr">

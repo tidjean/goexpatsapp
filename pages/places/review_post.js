@@ -116,6 +116,7 @@ Page({
    */
   onLoad: function(options) {
     var that = this;
+    wx.hideShareMenu();
     wx.showLoading({
       title: 'Loading',
     });

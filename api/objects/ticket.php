@@ -43,15 +43,11 @@ class Ticket extends DefaultClass
             //     $expired[] = $tmp;
             // } else
             if ($row[status] != 0 && (strtotime($row[expiry]) > strtotime(now)) && $row[point_toget] > 0) {
-                $tmp['points'] = $row[point_reddemed] . "/" . $row[point_toget];
+                $tmp['points'] = $row[reachPoint] . "/" . $row[point_toget];
                 $rewardka[] = $tmp;
             } else if ($row[status] != 0 && (strtotime($row[expiry]) > strtotime(now))) {
                 $coupon[] = $tmp;
             }
-
-            // if ($row[status] > 0) {
-            //     $coupon[] = $tmp;
-            // }
         }
 
         $result->free();
@@ -155,56 +151,62 @@ class Ticket extends DefaultClass
         $ticketid = $_GET['id'];
         $code = $_GET['code'];
 
-        $sql = "select * from bak_we_ticket_ticket where ticketid = " . $ticketid . ";";
-
-        echo '<html>
-        <head>
-            <meta name="viewport" content="width=device-width, initial-scale=1">
-        </head>
-        <body style="background: #f2f2f2">
-        <div style="text-align:center;margin-top:50px;font-family: Helvetica;line-height: 22px;">';
+        $html = '
+            </<!DOCTYPE html>
+            <html>
+                <head>
+                    <meta charset="utf-8" />
+                    <title>QR code</title>
+                    <meta name="viewport" content="width=device-width, initial-scale=1">
+                </head>
+                <body style="background: #f2f2f2">
+                    <div style="text-align:center;margin-top:50px;font-family: Helvetica;line-height: 22px;">';
 
         //debut de validation de l'user
         $theowner = $this->get_owner($ticketid);
-        var_dump($theowner);die();
-        if ($this->get_cookie($theowner) == -1) {
 
-            //afficher une boite qui boucle qui demande username et passwrd jusquq ce que ce soit bon
-            /////////////////////////////////////////////
-            //la fonction set_cookie te renvoie 1 si le couple user/password est bon -1 dans tous les autres cas
-            //soit on peut l'affchier a l'infini avec username:     password:   et une ok box. soit on DIE apres N coups je te laisse voir
-            //pour l'instant le coupe mdp/user valide est 554/tcheqca
-            $this->set_cookie("554", "tcheqca");
-            ///////////////////////////////////////////////////
-
+        if (isset($_GET["userid"])) {
+            $this->set_cookie($_GET['userid'], $_GET['secret']);
         }
 
-        //user valide on continue
-        if ($this->get_cookie($theowner) == 1) {
+        if ($this->get_cookie($theowner) == -1) {
 
+            $html .= '<form action="/api.php" method="GET">
+                        <input name="userid"/>
+                        <br/>
+                        <input name="secret" type="password"/>
+                        <br/>
+                        <button>Login</button>
+                        <input type="hidden" name="object" value="ticket">
+                        <input type="hidden" name="action" value="scan">
+                        <input type="hidden" name="id" value="' . $ticketid . '">
+                        <input type="hidden" name="code" value="' . $code . '">
+                        </form>';
+        } elseif ($this->get_cookie($theowner) == 1) {
+            $sql = "select * from bak_we_ticket_ticket where ticketid = " . $ticketid . ";";
             $result = $this->conn->query($sql);
             if (!$result) {
-                echo "That ticket is invalid.</br>";
+                $html .= "That ticket is invalid.</br>";
             } else {
                 $row = $result->fetch_assoc();
                 if (!$row) {
-                    echo "That ticket is invalid!</br>";
+                    $html .= "That ticket is invalid!</br>";
                 } elseif ($code != $row[wecheck]) {
-                    echo "Please refresh your ticket QRCODE</br>";
+                    $html .= "Please refresh your ticket QRCODE</br>";
                 } elseif ($row[status] == 0) {
-                    echo "That ticket has already been used</br>";
+                    $html .= "That ticket has already been used</br>";
                 } elseif (strtotime($row[expiry]) < strtotime(now)) {
-                    echo "Sorry but that ticket expired the " . $row[expiry] . ", please contact Mike on WeChat: tianjinexpats for complain</br>";
+                    $html .= "Sorry but that ticket expired the " . $row[expiry] . ", please contact Mike on WeChat: tianjinexpats for complain</br>";
                 } elseif ($row[point_toget] > 0 && $row[point_reddemed] == $row[point_toget]) {
                     $used = "UPDATE bak_we_ticket_ticket SET status=status-1, point_reddemed=0,wecheck=LEFT(UUID(),32) WHERE ticketid =" . $ticketid . " and status !=0;";
                     $result = $this->conn->query($used);
-                    echo "Please enjoy your free gift, your point card is reset to 0</br>";
+                    $html .= "Please enjoy your free gift, your point card is reset to 0</br>";
                     $this->next_generation($ticketid);
                 } elseif ($row[point_toget] > 0 && $row[point_reddemed] != $row[point_toget]) {
                     $used = "UPDATE bak_we_ticket_ticket SET point_reddemed=point_reddemed+1,wecheck=LEFT(UUID(),32) WHERE ticketid =" . $ticketid . " and status !=0;";
                     $result = $this->conn->query($used);
                     $resttoget = $row[point_toget] - $row[point_reddemed] - 1;
-                    echo "We have well noted your patronage still " . $resttoget . " to go for your gift</br>";
+                    $html .= "We have well noted your patronage still " . $resttoget . " to go for your gift</br>";
                     $this->next_generation($ticketid);
                 } else {
                     $used = "UPDATE bak_we_ticket_ticket SET status=status-1, wecheck=LEFT(UUID(),32) WHERE ticketid =" . $ticketid . " and status !=0;";
@@ -214,12 +216,13 @@ class Ticket extends DefaultClass
                         $msgcust = "We hope to see you soon again, you still have" . ($row[status] - 1) . "ticket(s) to use";
                     }
                     $result = $this->conn->query($used);
-                    echo "Thank you very much for your patronage" . $msgcust . "</br>";
+                    $html .= "Thank you very much for your patronage" . $msgcust . "</br>";
                     $this->next_generation($ticketid);
                 }
             }
-            echo '</div></body></html>';
         }
+        $html .= '</div></body></html>';
+        echo $html;
     }
 
     public function next_generation($ticketid)
@@ -269,20 +272,27 @@ class Ticket extends DefaultClass
     {
         $cookie_name = 'tianjinexpatsticket';
         if (!isset($_COOKIE[$cookie_name])) {
-            return -1;} elseif (($_COOKIE[$cookie_name]) == $ownerid) {return 1;} else {return -1;}
-
+            return -1;
+        } elseif (($_COOKIE[$cookie_name]) == $ownerid) {
+            return 1;
+        } else {
+            return -1;
+        }
     }
 
     public function get_owner($ticketnb)
     {
         $getown = "SELECT owner FROM `bak_we_ticket_matrice` MATRICE , bak_we_ticket_ticket TICKET   WHERE MATRICE.ticketid = TICKET.matrix_id AND TICKET.ticketid = " . $ticketnb . ";";
         if (($this->conn->query($getown))->fetch_assoc()[owner]) {return ($this->conn->query($getown))->fetch_assoc()[owner];} else {return -1;}
-
     }
 
     //prends un couple $user/$passwd et revnoie 1 si cookie mis -1 sinon
     public function set_cookie($ownerid, $passwd)
     {
+        if (!is_numeric($ownerid)) {
+            return -1;
+        }
+
         $getpasswd = "SELECT secret FROM `bak_we_ticket_owners` WHERE id =" . $ownerid . ";";
         $res4545 = $this->conn->query($getpasswd);
         if (!res4545) {
