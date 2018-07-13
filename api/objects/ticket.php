@@ -37,7 +37,11 @@ class Ticket extends DefaultClass
             }
             $tmp['id'] = $row['ticketid'];
             $tmp['expire'] = $row[expiry];
-            $tmp['condition'] = $matrix[conditions];
+
+            if ($row[status]>0){$tickcond=" - You still have ".$row[status]." ticket(s)";}
+            $tmp['condition'] = $matrix[conditions].$tickcond;
+            $tickcond="";
+
 
             // if (($row[status] == 0 || (strtotime($row[expiry]) < strtotime(now))) && $row[point_toget] == 0) {
             //     $expired[] = $tmp;
