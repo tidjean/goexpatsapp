@@ -117,7 +117,7 @@ class Ticket extends DefaultClass
 
         $this->conn->query($update);
 
-        $sql = "select * from bak_we_ticket_users where type=2 AND id = " . $userid . ";";
+        $sql = "select * from bak_we_ticket_users where type=1 AND id = " . $userid . ";";
 
         $result = $this->conn->query($sql);
 
