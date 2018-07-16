@@ -9,29 +9,29 @@ Page({
     markers: [],
     currentTab: 'infos'
   },
-  goTo: function (event) {
+  goTo: function(event) {
     wx.redirectTo({
       url: '../' + event.currentTarget.dataset.url
     })
   },
-  gotoPlace: function (event) {
+  gotoPlace: function(event) {
     wx.navigateTo({
       url: '../places/place?id=' + this.data.event.location.id
     })
   },
-  tab: function (event) {
+  tab: function(event) {
     this.setData({
       currentTab: event.currentTarget.dataset.tab
     });
   },
-  postReview: function () {
+  postReview: function() {
     wx.navigateTo({
       url: '../places/review_post?id=' + this.data.event.id
     });
   },
-  showPicture: function () {
+  showPicture: function() {
     var urls = [];
-    this.data.event.pictures.forEach(function (e, i) {
+    this.data.event.pictures.forEach(function(e, i) {
       urls.push("https://www.tianjinexpats.com/media/reviews/photos/" + e);
     });
     wx.previewImage({
@@ -39,30 +39,42 @@ Page({
       urls: urls // 需要预览的图片http链接列表 
     })
   },
-  makecall: function () {
+  makecall: function() {
     wx.makePhoneCall({
       phoneNumber: this.data.event.contact_tel
     });
   },
-  copyMail: function () {
+  copyMail: function() {
     wx.setClipboardData({
       data: this.data.event.contact_email,
     });
-    wx.showToast({ title: 'Copied.', icon: 'success', duration: 2000 })
+    wx.showToast({
+      title: 'Copied.',
+      icon: 'success',
+      duration: 2000
+    })
   },
-  copyWechat: function () {
+  copyWechat: function() {
     wx.setClipboardData({
       data: this.data.event.contact_wechat,
     });
-    wx.showToast({ title: 'Copied.', icon: 'success', duration: 2000 })
+    wx.showToast({
+      title: 'Copied.',
+      icon: 'success',
+      duration: 2000
+    })
   },
-  openUrl: function () {
+  openUrl: function() {
     wx.setClipboardData({
       data: this.data.event.contact_we,
     });
-    wx.showToast({ title: 'Copied.', icon: 'success', duration: 2000 })
+    wx.showToast({
+      title: 'Copied.',
+      icon: 'success',
+      duration: 2000
+    })
   },
-  showmap: function () {
+  showmap: function() {
     var that = this;
     wx.openLocation({
       latitude: parseFloat(that.data.event.location.jr_latitude),
@@ -72,7 +84,7 @@ Page({
       address: that.data.event.location.address
     });
   },
-  GotoAddress: function (event) {
+  GotoAddress: function(event) {
     var where = event.currentTarget.dataset.where;
     if (where == 'home') {
       where = 'index';
@@ -81,12 +93,12 @@ Page({
       url: '../' + where + '/' + where
     });
   },
-  goDesc: function () {
+  goDesc: function() {
     wx.redirectTo({
       url: '../page/description?id=' + this.data.event.id
     })
   },
-  showmap: function () {
+  showmap: function() {
     var that = this;
     wx.openLocation({
       latitude: parseFloat(that.data.event.location.jr_latitude),
@@ -96,22 +108,118 @@ Page({
       address: that.data.event.location.address
     });
   },
-  moment:function() {
+  moment: function() {
     wx.navigateTo({
       url: '../moment/moment?id=' + this.data.event.id
     })
   },
+  buyTicket: function() {
+    var that = this;
+    wx.showLoading({
+      title: 'Loading',
+    });
+    wx.showNavigationBarLoading();
+    wx.login({
+      success: function (resL) {
+        wx.getUserInfo({
+          success: function (res) {
+            that.setData({
+              code: resL.code
+            });
+            var data = {
+              code: resL.code,
+            };
+            //check if the user exist in joomla
+            wx.request({
+              url: 'https://www.tianjinexpats.com/api.php?object=user&action=get',
+              method: 'POST',
+              data: data,
+              success: function (res2) {
+                //user doesnt not exist
+                if (res2.data.success !== true) {
+                  wx.hideLoading();
+                  wx.hideNavigationBarLoading();
+
+                  wx.showModal({
+                    title: 'Account does not exist',
+                    content: 'Please create an account. You must have an accout to access to your tickets.',
+                    confirmText: "Ok",
+                    showCancel: false,
+                    success: function (res) {
+                      if (res.confirm) {
+                        wx.redirectTo({
+                          url: '../account/account'
+                        })
+                      }
+                    }
+                  })
+                } else {
+                  var dataTicket = that.data.event.ticket;
+                  dataTicket.userid = res2.data.obj.uid;
+                  wx.request({
+                    url: 'https://www.tianjinexpats.com/api.php?object=ticket&action=buy',
+                    data: dataTicket,
+                    method: 'POST',
+                    success: function (res) {
+                      console.log(res);
+                    },
+                    fail: function (res) { },
+                    complete: function (res) { },
+                  })
+                }
+              },
+              fail: function () {
+                wx.hideLoading();
+                wx.hideNavigationBarLoading();
+              }
+            })
+          },
+          fail: function (res) {
+            wx.hideLoading();
+            wx.hideNavigationBarLoading();
+
+            that.setData({
+              user: ''
+            });
+            wx.showModal({
+              title: 'Not logged',
+              content: 'Please allow us to get your wechat nickname and create account. You must have an accout to access to your tickets.',
+              confirmText: "Ok",
+              showCancel: false,
+              success: function (res) {
+                if (res.confirm) {
+                  wx.openSetting({
+                    complete: function () {
+                      wx.openSetting({
+                        complete: function () {
+                          wx.redirectTo({
+                            url: '../index/index'
+                          })
+                        }
+                      });
+                    }
+                  });
+                }
+              }
+            })
+          }
+        });
+      }
+    });
+  },
   /**
    * 生命周期函数--监听页面加载
    */
-  onLoad: function (options) {
+  onLoad: function(options) {
     console.log('id:::', options.id);
     var that = this;
-    wx.showLoading({ title: 'Loading ....', });
+    wx.showLoading({
+      title: 'Loading ....',
+    });
     wx.showNavigationBarLoading();
     wx.request({
       url: 'https://www.tianjinexpats.com/api.php?object=event&action=get&id=' + options.id,
-      success: function (res) {
+      success: function(res) {
         var markers = [];
         markers.push({
           longitude: res.data.obj.jr_longitude,
@@ -127,7 +235,7 @@ Page({
     });
     wx.request({
       url: 'https://www.tianjinexpats.com/api.php?object=gallery&action=get',
-      success: function (res) {
+      success: function(res) {
         that.setData({
           gal: res.data.obj
         });
@@ -138,53 +246,54 @@ Page({
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
-  onReady: function () {
+  onReady: function() {
 
   },
 
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow: function () {
+  onShow: function() {
 
   },
 
   /**
    * 生命周期函数--监听页面隐藏
    */
-  onHide: function () {
+  onHide: function() {
 
   },
 
   /**
    * 生命周期函数--监听页面卸载
    */
-  onUnload: function () {
+  onUnload: function() {
 
   },
 
   /**
    * 页面相关事件处理函数--监听用户下拉动作
    */
-  onPullDownRefresh: function () {
+  onPullDownRefresh: function() {
 
   },
 
   /**
    * 页面上拉触底事件的处理函数
    */
-  onReachBottom: function () {
+  onReachBottom: function() {
 
   },
 
   /**
    * 用户点击右上角分享
    */
-  onShareAppMessage: function () {
+  onShareAppMessage: function() {
     return {
-      title: this.data.event.title, path: '/pages/events/event?id=' + this.data.event.id,
-      success: function (res) { },
-      fail: function (res) { }
+      title: this.data.event.title,
+      path: '/pages/events/event?id=' + this.data.event.id,
+      success: function(res) {},
+      fail: function(res) {}
     }
   }
 })

@@ -7,7 +7,8 @@ Page({
   data: {
     tickets: [],
     expired: [],
-    fidelities: []
+    fidelities: [],
+    buyTickets: []
   },
   goTicket: function(event) {
     wx.showLoading({
@@ -54,14 +55,14 @@ Page({
       complete: function(res) {},
     })
   },
-  showconditionFidelity: function (event) {
+  showconditionFidelity: function(event) {
     wx.showModal({
       title: 'Conditions',
       content: event.currentTarget.dataset.ticket.condition + " / expire on : " + event.currentTarget.dataset.ticket.expire + " --- Your points: " + event.currentTarget.dataset.ticket.points,
       showCancel: false,
-      success: function (res) { },
-      fail: function (res) { },
-      complete: function (res) { },
+      success: function(res) {},
+      fail: function(res) {},
+      complete: function(res) {},
     })
   },
   /**
@@ -115,7 +116,8 @@ Page({
                       that.setData({
                         fidelities: resT.data.obj['fidelity'],
                         tickets: resT.data.obj['tickets'],
-                        expired: resT.data.obj['expired']
+                        expired: resT.data.obj['expired'],
+                        buyTickets: resT.data.obj['buyTickets']
                       });
                       wx.hideLoading();
                       wx.hideNavigationBarLoading();

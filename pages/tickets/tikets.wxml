@@ -5,6 +5,45 @@
   <view>
     <view class="infos label">
       <text>
+        My paid tickets list
+      </text>
+    </view>
+    <view wx:if='{{buyTickets.length == 0}}'>
+      <text>No ticket available.</text>
+    </view>
+    <view wx:if='{{buyTickets.length > 0}}'>
+      <view wx:for="{{buyTickets}}" wx:key="ticket.id" wx:for-item="ticket" class="art-item art-item-full" style="background-image:url('{{ticket.image}}')">
+        <view class="cont">
+          <view class="title" bindtap='goTicket' data-id='{{ticket.id}}'>
+            {{ticket.listing.title}} - {{ticket.title}}
+          </view>
+          <view class="goQr">
+            <button bindtap='goTicket' data-id='{{ticket.id}}'>
+              Show QRcode
+            </button>
+          </view>
+          <view class="showcondition">
+            <button bindtap='showcondition' data-ticket='{{ticket}}'>
+              Show conditions
+            </button>
+          </view>
+          <view class="goto">
+            <button wx:if="{{ticket.listing.type == 'place'}}" bindtap='goPlace' data-id='{{ticket.listing.id}}'>
+              Go to place
+            </button>
+            <button wx:if="{{ticket.listing.type == 'event'}}" bindtap='goEvent' data-id='{{ticket.listing.id}}'>
+              Go to event
+            </button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="separator"></view>
+  <view>
+    <view class="infos label">
+      <text>
         Coupons list
       </text>
     </view>

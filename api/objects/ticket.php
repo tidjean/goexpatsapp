@@ -15,6 +15,7 @@ class Ticket extends DefaultClass
         $expired = array();
         $rewardka = array();
         $coupon = array();
+        $buyTickets = array();
 
         while ($row = $result->fetch_assoc()) {
             $sql2 = "select * from bak_we_ticket_matrice as t
@@ -38,19 +39,20 @@ class Ticket extends DefaultClass
             $tmp['id'] = $row['ticketid'];
             $tmp['expire'] = $row[expiry];
 
-            if ($row[status]>0){$tickcond=" - You still have ".$row[status]." ticket(s)";}
-            $tmp['condition'] = $matrix[conditions].$tickcond;
-            $tickcond="";
+            if ($row[status] > 0) {$tickcond = " - You still have " . $row[status] . " ticket(s)";}
+            $tmp['condition'] = $matrix[conditions] . $tickcond;
+            $tickcond = "";
 
-
-            // if (($row[status] == 0 || (strtotime($row[expiry]) < strtotime(now))) && $row[point_toget] == 0) {
-            //     $expired[] = $tmp;
-            // } else
-            if ($row[status] != 0 && (strtotime($row[expiry]) > strtotime(now)) && $row[point_toget] > 0) {
-                $tmp['points'] = $row[reachPoint] . "/" . $row[point_toget];
-                $rewardka[] = $tmp;
-            } else if ($row[status] != 0 && (strtotime($row[expiry]) > strtotime(now))) {
-                $coupon[] = $tmp;
+            if ($row[status] != 0 && (strtotime($row[expiry]) > strtotime(now))) {
+                if ($row[point_toget] > 0) {
+                    $tmp['points'] = $row[reachPoint] . "/" . $row[point_toget];
+                    $rewardka[] = $tmp;
+                } elseif ($matrix['price'] > 0) {
+                    $tmp['price'] = $matrix['price'];
+                    $buyTickets[] = $tmp;
+                } else {
+                    $coupon[] = $tmp;
+                }
             }
         }
 
@@ -59,6 +61,7 @@ class Ticket extends DefaultClass
         $resu['fidelity'] = $rewardka;
         $resu['tickets'] = $coupon;
         $resu['expired'] = $expired;
+        $resu['buyTickets'] = $buyTickets;
 
         echo json_encode(array('success' => true, 'obj' => $this->utf8ize($resu)), JSON_UNESCAPED_UNICODE);
     }
@@ -110,7 +113,7 @@ class Ticket extends DefaultClass
         }
     }
 
-    public function populate()
+    private function populate()
     {
         $userid = $_GET['id'];
 
@@ -202,7 +205,7 @@ class Ticket extends DefaultClass
                 } elseif (strtotime($row[expiry]) < strtotime(now)) {
                     $html .= "Sorry but that ticket expired the " . $row[expiry] . ", please contact Mike on WeChat: tianjinexpats for complain</br>";
                 } elseif ($row[point_toget] > 0 && $row[point_reddemed] == $row[point_toget]) {
-                    $used = "UPDATE bak_we_ticket_ticket SET status=status-1, point_reddemed=0,wecheck=LEFT(UUID(),32) WHERE ticketid =" . $ticketid . " and status !=0;";
+                    $used = "UPDATE bak_we_ticket_ticket SET status=status-1, point_reddemed=0,wecheck=private WHERE ticketid =" . $ticketid . " and status !=0;";
                     $result = $this->conn->query($used);
                     $html .= "Please enjoy your free gift, your point card is reset to 0</br>";
                     $this->next_generation($ticketid);
@@ -229,7 +232,23 @@ class Ticket extends DefaultClass
         echo $html;
     }
 
-    public function next_generation($ticketid)
+    public function buy()
+    {
+        $sql = "INSERT INTO bak_we_ticket_ticket(`wecheck`, tickename, `userid`,`matrix_id`,`expiry` ,`status`)
+        SELECT  LEFT(UUID(),32), '" . $_POST['design'] . "', " . $_POST['userid'] . ", " . $_POST['ticketid'] . ", '" . $_POST['fixed_date_expiration'] . "', 1;";
+        die($sql);
+        $result = $this->conn->query($sql);
+
+        $row = $result->fetch_assoc();
+
+        if (!$row) {
+            echo json_encode(array('success' => false, 'obj' => ['error' => 'no insert']), JSON_UNESCAPED_UNICODE);
+        } else {
+            echo json_encode(array('success' => true, 'obj' => ['return' => 'ok']), JSON_UNESCAPED_UNICODE);
+        }
+    }
+
+    private function next_generation($ticketid)
     {
 
         $sql = "select * from bak_we_ticket_ticket where ticketid = " . $ticketid . ";";
@@ -272,7 +291,7 @@ class Ticket extends DefaultClass
     }
 
     //revnoie 1 si le cookie est present et valide -1 sinon
-    public function get_cookie($ownerid)
+    private function get_cookie($ownerid)
     {
         $cookie_name = 'tianjinexpatsticket';
         if (!isset($_COOKIE[$cookie_name])) {
@@ -284,14 +303,14 @@ class Ticket extends DefaultClass
         }
     }
 
-    public function get_owner($ticketnb)
+    private function get_owner($ticketnb)
     {
         $getown = "SELECT owner FROM `bak_we_ticket_matrice` MATRICE , bak_we_ticket_ticket TICKET   WHERE MATRICE.ticketid = TICKET.matrix_id AND TICKET.ticketid = " . $ticketnb . ";";
         if (($this->conn->query($getown))->fetch_assoc()[owner]) {return ($this->conn->query($getown))->fetch_assoc()[owner];} else {return -1;}
     }
 
     //prends un couple $user/$passwd et revnoie 1 si cookie mis -1 sinon
-    public function set_cookie($ownerid, $passwd)
+    private function set_cookie($ownerid, $passwd)
     {
         if (!is_numeric($ownerid)) {
             return -1;
