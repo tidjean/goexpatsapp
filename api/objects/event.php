@@ -107,6 +107,19 @@ class Event extends DefaultClass
             $ret['location']['jr_latitude'] = $row['jr_latitude'];
         }
 
+        //get if ticket are available for selling
+        $ret['ticket'] = [];
+        $sql = "SELECT * FROM `bak_we_ticket_matrice` WHERE `fixed_date_expiration` >= NOW() AND `ticket_qttperuser` > 0 AND `related_entry` = " . $_GET['id'];
+        $result = $this->conn->query($sql);
+        while ($row = $result->fetch_assoc()) {
+            $sql = "SELECT COUNT(ticketid) as count FROM `bak_we_ticket_ticket` WHERE `matrix_id` = " . $row['ticketid'];
+            $result_sub = $this->conn->query($sql);
+            $count = $result_sub->fetch_assoc();
+            if ($row['ticket_qttperuser'] > $count['count']) {
+                $ret['ticket'] = $row;
+            }
+        }
+
         echo json_encode(array('success' => true, 'obj' => $this->utf8ize($ret)), JSON_UNESCAPED_UNICODE);
     }
 }

@@ -59,6 +59,12 @@
     <view class="title">
       <text>{{event.title}}</text>
     </view>
+
+    <view class="separator" wx:if="{{event.ticket.ticketid > 0}}"></view>
+    <button bindtap="buyTicket" wx:if="{{event.ticket.ticketid > 0}}">
+      Buy a ticket
+    </button>
+
     <view class="separator"></view>
     <view class="infos label">
       <image class="icon"></image>
