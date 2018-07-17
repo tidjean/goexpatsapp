@@ -13,9 +13,10 @@ require_once 'includes/defines.php';
 require_once 'includes/framework.php';
 include 'api/include.inc.php';
 include "api/phpqrcode/phpqrcode.php";
-
-$app = JFactory::getApplication('site');
-$app->initialise();
+require_once "api/wechat/WxPay.Api.php";
+require_once "api/wechat/WxPay.JsApiPay.php";
+// $app = JFactory::getApplication('site');
+// $app->initialise();
 
 header("content-type:text/html; charset=utf8");
 

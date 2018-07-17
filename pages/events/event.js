@@ -9,29 +9,29 @@ Page({
     markers: [],
     currentTab: 'infos'
   },
-  goTo: function(event) {
+  goTo: function (event) {
     wx.redirectTo({
       url: '../' + event.currentTarget.dataset.url
     })
   },
-  gotoPlace: function(event) {
+  gotoPlace: function (event) {
     wx.navigateTo({
       url: '../places/place?id=' + this.data.event.location.id
     })
   },
-  tab: function(event) {
+  tab: function (event) {
     this.setData({
       currentTab: event.currentTarget.dataset.tab
     });
   },
-  postReview: function() {
+  postReview: function () {
     wx.navigateTo({
       url: '../places/review_post?id=' + this.data.event.id
     });
   },
-  showPicture: function() {
+  showPicture: function () {
     var urls = [];
-    this.data.event.pictures.forEach(function(e, i) {
+    this.data.event.pictures.forEach(function (e, i) {
       urls.push("https://www.tianjinexpats.com/media/reviews/photos/" + e);
     });
     wx.previewImage({
@@ -39,12 +39,12 @@ Page({
       urls: urls // 需要预览的图片http链接列表 
     })
   },
-  makecall: function() {
+  makecall: function () {
     wx.makePhoneCall({
       phoneNumber: this.data.event.contact_tel
     });
   },
-  copyMail: function() {
+  copyMail: function () {
     wx.setClipboardData({
       data: this.data.event.contact_email,
     });
@@ -54,7 +54,7 @@ Page({
       duration: 2000
     })
   },
-  copyWechat: function() {
+  copyWechat: function () {
     wx.setClipboardData({
       data: this.data.event.contact_wechat,
     });
@@ -64,7 +64,7 @@ Page({
       duration: 2000
     })
   },
-  openUrl: function() {
+  openUrl: function () {
     wx.setClipboardData({
       data: this.data.event.contact_we,
     });
@@ -74,7 +74,7 @@ Page({
       duration: 2000
     })
   },
-  showmap: function() {
+  showmap: function () {
     var that = this;
     wx.openLocation({
       latitude: parseFloat(that.data.event.location.jr_latitude),
@@ -84,7 +84,7 @@ Page({
       address: that.data.event.location.address
     });
   },
-  GotoAddress: function(event) {
+  GotoAddress: function (event) {
     var where = event.currentTarget.dataset.where;
     if (where == 'home') {
       where = 'index';
@@ -93,27 +93,27 @@ Page({
       url: '../' + where + '/' + where
     });
   },
-  goDesc: function() {
+  goDesc: function () {
     wx.redirectTo({
       url: '../page/description?id=' + this.data.event.id
     })
   },
-  showmap: function() {
+  showmap: function () {
     var that = this;
     wx.openLocation({
       latitude: parseFloat(that.data.event.location.jr_latitude),
       longitude: parseFloat(that.data.event.location.jr_longitude),
       scale: 28,
       name: that.data.event.location.name,
-      address: that.data.event.location.address
+      // address: that.data.event.location.address
     });
   },
-  moment: function() {
+  moment: function () {
     wx.navigateTo({
       url: '../moment/moment?id=' + this.data.event.id
     })
   },
-  buyTicket: function() {
+  buyTicket: function () {
     var that = this;
     wx.showLoading({
       title: 'Loading',
@@ -154,18 +154,88 @@ Page({
                     }
                   })
                 } else {
-                  var dataTicket = that.data.event.ticket;
-                  dataTicket.userid = res2.data.obj.uid;
+                  function makeid() {
+                    var text = "";
+                    var possible = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+                    for (var i = 0; i < 32; i++)
+                      text += possible.charAt(Math.floor(Math.random() * possible.length));
+                    return text;
+                  }
+
+                  var key = 'tianjintidjeanpeterqwe123ASDcool';
+
+                  var data = {};
+                  data.openid = res2.data.obj.wechatId;
+                  data.title = that.data.event.ticket.title_ticket;
+                  data.price = that.data.event.ticket.price;
                   wx.request({
-                    url: 'https://www.tianjinexpats.com/api.php?object=ticket&action=buy',
-                    data: dataTicket,
+                    url: 'https://www.tianjinexpats.com/api.php?object=ticket&action=prepaid',
+                    data: data,
+                    header: {},
                     method: 'POST',
-                    success: function (res) {
-                      console.log(res);
+                    success: function (resPrepaid) {
+                      var timeStamp = Math.floor(Date.now() / 1000);
+                      var nonceStr = makeid();
+
+                      wx.requestPayment({
+                        timeStamp: resPrepaid.data.timeStamp,
+                        nonceStr: resPrepaid.data.nonceStr,
+                        package: resPrepaid.data.package,
+                        signType: 'MD5',
+                        paySign: resPrepaid.data.paySign,
+                        success: function (res) {
+                          wx.hideLoading();
+                          wx.hideNavigationBarLoading();
+                          wx.showModal({
+                            title: 'Transaction succeed',
+                            content: 'Thank you for your purchase you will find your ticket in the Wallet.',
+                            showCancel: false,
+                          })
+                        },
+                        fail: function (res) {
+                          wx.hideLoading();
+                          wx.hideNavigationBarLoading();
+                        },
+                      })
                     },
-                    fail: function (res) { },
-                    complete: function (res) { },
-                  })
+                    fail: function (res) {
+                      console.log('fail prepayid', res);
+                    },
+                  });
+
+                  // var timeStamp = Math.floor(Date.now() / 1000);
+                  // var nonceStr = makeid();
+                  // var sign = MD5("timeStamp=" + timeStamp + "&nonceStr=" + nonceStr + "&package=prepay_id=123456&key="+ key).toUpperCase();
+
+                  // wx.requestPayment({
+                  //   timeStamp: timeStamp,
+                  //   nonceStr: nonceStr,
+                  //   package: 'prepay_id=123456',
+                  //   signType: 'MD5',
+                  //   paySign: sign,
+                  //   success: function (res) {
+                  //     console.log('success', res);
+                  //   },
+                  //   fail: function (res) {
+                  //     console.log('fail', res);
+                  //   },
+                  //   complete: function (res) {
+                  //     console.log('complete', res);
+                  //   },
+                  // })
+
+                  // var dataTicket = that.data.event.ticket;
+                  // dataTicket.userid = res2.data.obj.uid;
+                  // wx.request({
+                  //   url: 'https://www.tianjinexpats.com/api.php?object=ticket&action=buy',
+                  //   data: dataTicket,
+                  //   method: 'POST',
+                  //   success: function (res) {
+                  //     console.log(res);
+                  //   },
+                  //   fail: function (res) { },
+                  //   complete: function (res) { },
+                  // })
                 }
               },
               fail: function () {
@@ -210,7 +280,7 @@ Page({
   /**
    * 生命周期函数--监听页面加载
    */
-  onLoad: function(options) {
+  onLoad: function (options) {
     console.log('id:::', options.id);
     var that = this;
     wx.showLoading({
@@ -219,7 +289,7 @@ Page({
     wx.showNavigationBarLoading();
     wx.request({
       url: 'https://www.tianjinexpats.com/api.php?object=event&action=get&id=' + options.id,
-      success: function(res) {
+      success: function (res) {
         var markers = [];
         markers.push({
           longitude: res.data.obj.jr_longitude,
@@ -235,7 +305,7 @@ Page({
     });
     wx.request({
       url: 'https://www.tianjinexpats.com/api.php?object=gallery&action=get',
-      success: function(res) {
+      success: function (res) {
         that.setData({
           gal: res.data.obj
         });
@@ -246,54 +316,54 @@ Page({
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
-  onReady: function() {
+  onReady: function () {
 
   },
 
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow: function() {
+  onShow: function () {
 
   },
 
   /**
    * 生命周期函数--监听页面隐藏
    */
-  onHide: function() {
+  onHide: function () {
 
   },
 
   /**
    * 生命周期函数--监听页面卸载
    */
-  onUnload: function() {
+  onUnload: function () {
 
   },
 
   /**
    * 页面相关事件处理函数--监听用户下拉动作
    */
-  onPullDownRefresh: function() {
+  onPullDownRefresh: function () {
 
   },
 
   /**
    * 页面上拉触底事件的处理函数
    */
-  onReachBottom: function() {
+  onReachBottom: function () {
 
   },
 
   /**
    * 用户点击右上角分享
    */
-  onShareAppMessage: function() {
+  onShareAppMessage: function () {
     return {
       title: this.data.event.title,
       path: '/pages/events/event?id=' + this.data.event.id,
-      success: function(res) {},
-      fail: function(res) {}
+      success: function (res) { },
+      fail: function (res) { }
     }
   }
 })
