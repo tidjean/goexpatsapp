@@ -148,14 +148,8 @@ NOT IN (SELECT ID FROM bak_we_ticket_users WHERE 1);";
         ELSE MATRICE.fixed_date_expiration END ,
         MATRICE.ticket_qttperuser,MATRICE.point_toget,0 FROM bak_we_ticket_matrice MATRICE
         WHERE MATRICE.ticketid NOT IN(SELECT ticket.matrix_id FROM bak_we_ticket_ticket ticket WHERE ticket.userid=" . $userid . ")
-        AND MATRICE.ticket_qttperuser !=0insert into bak_we_ticket_ticket (`wecheck`, tickename, `userid`,`matrix_id`,`expiry` ,`status`, point_toget, point_reddemed)
-        SELECT  LEFT(UUID(),32),MATRICE.design," . $userid . ",MATRICE.ticketid,
-        CASE WHEN MATRICE.day_before_expiration >=0 THEN CURRENT_DATE+INTERVAL MATRICE.day_before_expiration DAY
-        ELSE MATRICE.fixed_date_expiration END ,
-        MATRICE.ticket_qttperuser,MATRICE.point_toget,0 FROM bak_we_ticket_matrice MATRICE
-        WHERE MATRICE.ticketid NOT IN(SELECT ticket.matrix_id FROM bak_we_ticket_ticket ticket WHERE ticket.userid=" . $userid . ")
-        AND MATRICE.ticket_qttperuser !=0 and MATRICE.ticket_type NOT LIKE 'sell'";
-        die($sql);
+        AND MATRICE.ticket_qttperuser !=0 AND MATRICE.ticket_type NOT LIKE 'sell'";
+
         $this->conn->query($sql);
 
         $result->free();
@@ -250,7 +244,7 @@ NOT IN (SELECT ID FROM bak_we_ticket_users WHERE 1);";
     {
         $sql = "INSERT INTO bak_we_ticket_ticket(`wecheck`, tickename, `userid`,`matrix_id`,`expiry` ,`status`)
         SELECT  LEFT(UUID(),32), '" . $_POST['design'] . "', " . $_POST['userid'] . ", " . $_POST['ticketid'] . ", '" . $_POST['fixed_date_expiration'] . "', 1;";
-        die($sql);
+
         $result = $this->conn->query($sql);
 
         $row = $result->fetch_assoc();
@@ -267,22 +261,20 @@ NOT IN (SELECT ID FROM bak_we_ticket_users WHERE 1);";
         $tools = new JsApiPay();
         $input = new WxPayUnifiedOrder();
 
-        $input->SetBody("Ticket - "+$_POST['title']);
-        $input->SetAttach("Ticket - "+$_POST['title']);
+        $input->SetBody("Ticket" . $_POST['title']);
+        $input->SetAttach("Ticket - " . $_POST['title']);
         $input->SetOut_trade_no(WxPayConfig::MCHID . date("YmdHis"));
-        $input->SetTotal_fee($_POST['price']+"00");
+        $input->SetTotal_fee($_POST['price']+"");
         $input->SetTime_start(date("YmdHis"));
         $input->SetTime_expire(date("YmdHis", time() + 30000));
-        $input->SetGoods_tag("Ticket - "+$_POST['title']);
+        $input->SetGoods_tag("Ticket - " . $_POST['title']);
         $input->SetNotify_url("http://paysdk.weixin.qq.com/example/notify.php");
         $input->SetTrade_type("JSAPI");
         $input->SetOpenid($_POST['openid']);
 
         $order = WxPayApi::unifiedOrder($input);
-        // var_dump($order);
         $jsApiParameters = $tools->GetJsApiParameters($order);
         echo ($jsApiParameters);
-        // die('asdfa');
     }
 
     private function next_generation($ticketid)

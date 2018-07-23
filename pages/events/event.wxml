@@ -62,7 +62,7 @@
 
     <view class="separator" wx:if="{{event.ticket.ticketid > 0}}"></view>
     <button bindtap="buyTicket" wx:if="{{event.ticket.ticketid > 0}}">
-      Buy a ticket
+      Buy a ticket ({{event.ticket.left}} Left)
     </button>
 
     <view class="separator"></view>
