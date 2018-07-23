@@ -117,12 +117,18 @@ class Ticket extends DefaultClass
     {
         $userid = $_GET['id'];
 
+
+	$update = "INSERT INTO `bak_we_ticket_users`(`id`, `type`) VALUES (".$userid.",1)";
+/*
         $update = "INSERT INTO `bak_we_ticket_users`(`id`, `type`)
         select `item_id`,1 from bak_fields_values
         where `item_id`
         NOT IN (SELECT ID FROM bak_we_ticket_users WHERE 1);";
-
+*/
         $this->conn->query($update);
+	$update = "UPDATE `bak_we_ticket_users` SET visit=visit+1 WHERE id = ".$userid;
+        $this->conn->query($update);
+
 
         $sql = "select * from bak_we_ticket_users where (type=1 OR type = 2) AND id = " . $userid . ";";
 
