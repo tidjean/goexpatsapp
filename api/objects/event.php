@@ -115,7 +115,9 @@ class Event extends DefaultClass
             $sql = "SELECT COUNT(ticketid) as count FROM `bak_we_ticket_ticket` WHERE `matrix_id` = " . $row['ticketid'];
             $result_sub = $this->conn->query($sql);
             $count = $result_sub->fetch_assoc();
-            if ($row['ticket_qttperuser'] >= $count['count']) {
+            $left = $row['ticket_qttperuser'] - $count['count'];
+            if ($left > 0) {
+                $row['left'] = $left;
                 $ret['ticket'] = $row;
             }
         }

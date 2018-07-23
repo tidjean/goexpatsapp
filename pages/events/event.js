@@ -135,10 +135,11 @@ Page({
               method: 'POST',
               data: data,
               success: function (res2) {
+                wx.hideLoading();
+                wx.hideNavigationBarLoading();
+
                 //user doesnt not exist
                 if (res2.data.success !== true) {
-                  wx.hideLoading();
-                  wx.hideNavigationBarLoading();
 
                   wx.showModal({
                     title: 'Account does not exist',
@@ -176,7 +177,8 @@ Page({
                     success: function (resPrepaid) {
                       var timeStamp = Math.floor(Date.now() / 1000);
                       var nonceStr = makeid();
-
+                      wx.hideLoading();
+                      wx.hideNavigationBarLoading();
                       wx.requestPayment({
                         timeStamp: resPrepaid.data.timeStamp,
                         nonceStr: resPrepaid.data.nonceStr,
@@ -184,58 +186,35 @@ Page({
                         signType: 'MD5',
                         paySign: resPrepaid.data.paySign,
                         success: function (res) {
-                          wx.hideLoading();
-                          wx.hideNavigationBarLoading();
-                          wx.showModal({
-                            title: 'Transaction succeed',
-                            content: 'Thank you for your purchase you will find your ticket in the Wallet.',
-                            showCancel: false,
+
+
+                          var dataTicket = that.data.event.ticket;
+                          dataTicket.userid = res2.data.obj.uid;
+                          wx.request({
+                            url: 'https://www.tianjinexpats.com/api.php?object=ticket&action=buy',
+                            data: dataTicket,
+                            method: 'POST',
+                            success: function (res) {
+                              wx.showModal({
+                                title: 'Transaction succeed',
+                                content: 'Thank you for your purchase you will find your ticket in the Wallet.',
+                                showCancel: false,
+                              });
+                              console.log(res);
+                            },
+                            fail: function (res) { },
+                            complete: function (res) { },
                           })
                         },
-                        fail: function (res) {
-                          wx.hideLoading();
-                          wx.hideNavigationBarLoading();
-                        },
+                        fail: function (res) { },
                       })
                     },
                     fail: function (res) {
                       console.log('fail prepayid', res);
+                      wx.hideLoading();
+                      wx.hideNavigationBarLoading();
                     },
                   });
-
-                  // var timeStamp = Math.floor(Date.now() / 1000);
-                  // var nonceStr = makeid();
-                  // var sign = MD5("timeStamp=" + timeStamp + "&nonceStr=" + nonceStr + "&package=prepay_id=123456&key="+ key).toUpperCase();
-
-                  // wx.requestPayment({
-                  //   timeStamp: timeStamp,
-                  //   nonceStr: nonceStr,
-                  //   package: 'prepay_id=123456',
-                  //   signType: 'MD5',
-                  //   paySign: sign,
-                  //   success: function (res) {
-                  //     console.log('success', res);
-                  //   },
-                  //   fail: function (res) {
-                  //     console.log('fail', res);
-                  //   },
-                  //   complete: function (res) {
-                  //     console.log('complete', res);
-                  //   },
-                  // })
-
-                  // var dataTicket = that.data.event.ticket;
-                  // dataTicket.userid = res2.data.obj.uid;
-                  // wx.request({
-                  //   url: 'https://www.tianjinexpats.com/api.php?object=ticket&action=buy',
-                  //   data: dataTicket,
-                  //   method: 'POST',
-                  //   success: function (res) {
-                  //     console.log(res);
-                  //   },
-                  //   fail: function (res) { },
-                  //   complete: function (res) { },
-                  // })
                 }
               },
               fail: function () {

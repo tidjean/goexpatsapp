@@ -4,7 +4,6 @@
  *
  */
 // error_reporting(0);
-
 define('_JEXEC', 1);
 define('JPATH_BASE', '.');
 define('DS', DIRECTORY_SEPARATOR);
