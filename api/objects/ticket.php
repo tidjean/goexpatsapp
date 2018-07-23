@@ -123,7 +123,8 @@ class Ticket extends DefaultClass
         NOT IN (SELECT ID FROM bak_we_ticket_users WHERE 1);";
 */
         $this->conn->query($update);
-	$update = "UPDATE `bak_we_ticket_users` SET visit=visit+1 WHERE id = ".$userid;
+	$update = "UPDATE `bak_we_ticket_users` SET visit=visit+1,`lastvisit`=CURRENT_TIMESTAMP WHERE id = ".$userid;
+
         $this->conn->query($update);
 
 
