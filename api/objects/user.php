@@ -31,7 +31,7 @@ class User extends DefaultClass
         $udata = array(
             'name' => $_POST['name'],
             'email' => $_POST['email'],
-        ); 
+        );
         if ($_POST['password'] != '') {
             $udata['password'] = $_POST['password'];
             $udata['password2'] = $_POST['password'];

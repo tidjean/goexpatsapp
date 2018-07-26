@@ -110,7 +110,7 @@ Page({
       showCancel: false
     });
   },
-  copyCode: function() {
+  linkAccount: function() {
     var that = this;
     wx.setClipboardData({
       data: this.data.code,
