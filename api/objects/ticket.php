@@ -320,10 +320,26 @@ NOT IN (SELECT ID FROM bak_we_ticket_users WHERE 1);";
     //revnoie 1 si le cookie est present et valide -1 sinon
     private function get_cookie($ownerid)
     {
+
         $cookie_name = 'tianjinexpatsticket';
+
+	$getpasswd = "SELECT secret FROM `bak_we_ticket_owners` WHERE id =" . $ownerid . ";";
+        $res4545 = $this->conn->query($getpasswd);
+        if (!$res4545) {
+            return -1;
+        }
+
+        $row4545 = $res4545->fetch_assoc();
+        if (!$row4545) {
+            return -1;
+        }
+
+        $security=$row4545[secret].$ownerid;
+
+
         if (!isset($_COOKIE[$cookie_name])) {
             return -1;
-        } elseif (($_COOKIE[$cookie_name]) == $ownerid) {
+        } elseif (($_COOKIE[$cookie_name]) == $security) {
             return 1;
         } else {
             return -1;
@@ -345,7 +361,7 @@ NOT IN (SELECT ID FROM bak_we_ticket_users WHERE 1);";
 
         $getpasswd = "SELECT secret FROM `bak_we_ticket_owners` WHERE id =" . $ownerid . ";";
         $res4545 = $this->conn->query($getpasswd);
-        if (!res4545) {
+        if (!$res4545) {
             return -1;
         }
 
@@ -355,7 +371,7 @@ NOT IN (SELECT ID FROM bak_we_ticket_users WHERE 1);";
         }
         if ($row4545[secret] == $passwd) {
             $cookie_name = 'tianjinexpatsticket';
-            $cookie_value = $ownerid;
+            $cookie_value = $passwd.$ownerid;
             setcookie($cookie_name, $cookie_value, time() + (86400 * 30), '/');
             return 1;
         }
