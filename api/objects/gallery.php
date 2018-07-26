@@ -1,7 +1,9 @@
 <?php
 class Gallery extends DefaultClass
 {
-    public function get () {
+    public function get()
+    {
+        die('ads');
         $c = 1;
         $gallery = [];
         $nbLine = -1;
@@ -24,5 +26,5 @@ class Gallery extends DefaultClass
             fclose($handle);
         }
         echo json_encode(array('success' => true, 'obj' => $gallery), JSON_UNESCAPED_UNICODE);
-    }    
+    }
 }

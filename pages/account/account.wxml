@@ -39,19 +39,41 @@
             {{action}}
           </button>
         </view>
-        <view wx:if="{{action != 'Save'}}">
-          <view class="or">
-            OR
+
+      </form>
+      <view wx:if="{{action != 'Save'}}">
+        <view class="or">
+          OR
+        </view>
+        <view class="infos label">
+          <image class="icon"></image>
+          <text>
+               Link an existing account
+            </text>
+        </view>
+        <form submit="linkAccount">
+          <view class="inputContnaire">
+            <view class="label">Email:
+              <text class="mandatory">*</text>
+            </view>
+            <input value="{{user.email}}" class="section" name="email" placeholder="Email" />
+          </view>
+          <view class="inputContnaire">
+            <view class="label">Password:
+              <text class="mandatory">*</text>
+            </view>
+            <input class="section" password="true" name="password" placeholder="Password" />
           </view>
           <view class="btn-area">
-            <button bindtap='copyCode'>
-              Link an existing account
+            <button form-type='submit'>
+              Link now
             </button>
           </view>
-        </view>
-      </form>
+        </form>
+      </view>
     </view>
     <view class="separator_form" wx:if="{{action == 'Save'}}"></view>
+
     <view class="body" wx:if="{{action == 'Save'}}">
       You can login to our website with this speudo and the password.
     </view>
