@@ -1,4 +1,4 @@
- <web-view wx:if="{{user.uid > 0}}" src="https://www.tianjinexpats.com/we_log.php?uid={{user.uid}}&oid={{user.wechatId}}&to_review={{place_id}}"></web-view> 
+ <web-view wx:if="{{user.uid > 0}}" src="https://www.tianjinexpats.com/api.php?object=place&action=postReview&uid={{user.uid}}&oid={{user.wechatId}}&to_review={{place_id}}"></web-view> 
 <!-- https://www.tianjinexpats.com/we_log.php?name={{user.username}}&oid={{user.wechatId}}&to_review={{place_id}} -->
 <!-- <view class="container">
   <form bindsubmit="formSubmit">

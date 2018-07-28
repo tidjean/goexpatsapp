@@ -8,7 +8,8 @@ Page({
     user: {},
     action: 'loading',
     id: '',
-    edit: true
+    edit: true,
+    alias:''
   },
 
   formSubmit: function(e) {
@@ -25,6 +26,7 @@ Page({
           password: e.detail.value.password,
           email: e.detail.value.email,
           name: e.detail.value.name,
+          username: e.detail.value.username,
           code: resU.code
         };
 
@@ -71,7 +73,7 @@ Page({
     if (this.data.edit) {
       wx.showModal({
         title: 'Change name',
-        content: 'You can change only once your name, be sure before edit',
+        content: 'Choose your login wisely, it can’t be changed.',
         confirmText: 'Ok',
         showCancel:false
       })
@@ -83,7 +85,7 @@ Page({
   editName: function () {
     wx.showModal({
       title: "Sorry",
-      content: "You cannot change name from the app, please contact the support if needed.",
+      content: "You cannot change login from the app, please contact the support if needed.",
       confirmText: "Ok",
       showCancel: false
     });
@@ -111,7 +113,7 @@ Page({
       success: function(res) {
         if (res.data.success) {
           wx.showModal({
-            title: 'Copied!',
+            title: 'Success!',
             content: "You signed in!.",
             confirmText: "Ok",
             showCancel: false,
@@ -136,17 +138,25 @@ Page({
 
   },
   createAccount: function() {
+    var that = this;
     wx.login({
       success: function(resU) {
         var data = {
-          code: resU.code
+          code: resU.code,
+          alias: that.data.alias,          
         };
+        wx.showLoading({
+          title: 'Loading...',
+          mask: true,
+        });
+        wx.showNavigationBarLoading();
         wx.request({
           url: 'https://www.tianjinexpats.com/api.php?object=user&action=create',
           method: 'POST',
           data: data,
           success: function(res) {
             wx.hideLoading();
+            wx.hideNavigationBarLoading();            
             if (res.data.success == true) {
               wx.showToast({
                 title: 'Success!',
@@ -182,6 +192,7 @@ Page({
           },
           fail: function() {
             wx.hideLoading();
+            wx.hideNavigationBarLoading();
           }
         })
       }
@@ -207,7 +218,8 @@ Page({
             success: function(resU) {
               that.setData({
                 code: code,
-                user: resU.userInfo
+                user: resU.userInfo,
+                alias: resU.userInfo.nickName
               });
               var data = {
                 code: code,

@@ -374,7 +374,7 @@ class Place extends DefaultClass
 
         $credentials['password'] = $secret;
 
-        $match = authenticateopenid($credentials);
+        $match = $this->authenticateopenid($credentials);
 
         if ($match == -4) {
 

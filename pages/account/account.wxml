@@ -24,13 +24,13 @@
           <view class="label">Name:
             <text class="mandatory">*</text>
           </view>
-          <input value="{{user.name}}" wx:if="{{user.change}}" bindtap="showEditName" class="section" name="name" placeholder="Name" />
-          <input value="{{user.name}}" wx:if="{{!user.change}}" class="section" bindtap="editName" name="name" placeholder="Name" />
+          <input value="{{user.name}}" class="section" name="name" placeholder="Name" />
         </view>
-        <view class="inputContnaire" bindtap='editLogin'>
+        <view class="inputContnaire">
           <view class="label">Login:
           </view>
-          <input disabled="true" value="{{user.username}}" class="section" name="username" />
+          <input wx:if="{{user.change}}" value="{{user.username}}" class="section" name="username" bindtap='showEditName'/>
+          <input disabled="true" wx:if="{{!user.change}}" value="{{user.username}}" class="section" name="username" bindtap='editName'/>
         </view>
         <view class="inputContnaire">
           <view class="label">Email:
@@ -71,7 +71,7 @@
       <view class="infos label">
         <image class="icon"></image>
         <text>
-            Sign in with you creditals from www.tianjinexpats.com
+            Sign in with you credentials from www.tianjinexpats.com
         </text>
       </view>
       <form bindsubmit="linkAccount">
@@ -98,7 +98,15 @@
     <view class="separator_form" wx:if="{{action == 'Save'}}"></view>
 
     <view class="body" wx:if="{{action == 'Save'}}">
-      You can login to our website with this speudo and the password.
+      Name is your public name visible by the community
+    </view>
+    <view class="separator_form"></view>
+    <view class="body" wx:if="{{action == 'Save'}}">
+      Set up a correct email in order to receive notifications 
+    </view>
+    <view class="separator_form"></view>
+    <view class="body" wx:if="{{action == 'Save'}}">
+      Use this login/password to login to www.tianjinexpats.com
     </view>
     <view class="separator_form"></view>
 

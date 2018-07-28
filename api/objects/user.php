@@ -15,11 +15,8 @@ class User extends DefaultClass
             $ret['wechatId'] = $GLOBALS['openId'];
 
             //test if the name can be change
-            $string = substr($ret['name'], 0, 4);
-            // if ($string == 'tje-')
-            // {
+            $string = substr($ret['username'], 0, 4);
             $ret['change'] = $string == 'tje-';
-            // }
         }
         if ($ret === []) {
             echo json_encode(array('success' => false, 'code' => $GLOBALS['openId']), JSON_UNESCAPED_UNICODE);
@@ -37,6 +34,7 @@ class User extends DefaultClass
         $user = new JUser($uid);
         $udata = array(
             'name' => $_POST['name'],
+            'username' => $_POST['username'],
             'email' => $_POST['email'],
         );
         if ($_POST['password'] != '') {
@@ -65,7 +63,7 @@ class User extends DefaultClass
         $u = 'tje-' . uniqid();
         $p = 'tianjin';
         $udata = array(
-            'name' => $u,
+            'name' => $_POST['alias'],
             'username' => $u,
             'password' => $p,
             'email' => $u . '@tianjinexpats.com',
@@ -108,10 +106,11 @@ class User extends DefaultClass
         $credentials['username'] = $username;
         $credentials['password'] = $jompas;
 
-        $user = JUser::getInstance($username);
+        // $user = JUser::getInstance($username);
         $app->login($credentials);
         $logged_user = JFactory::getUser();
         $successid = (int) $logged_user->id;
+
         if ($successid == 0) {
             echo json_encode(array('success' => false, 'message' => 'Invalid username/password'));
             return -1;

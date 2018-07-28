@@ -145,7 +145,7 @@ Page({
                     nickName: '',
                     user: {
                       username: 'undefined',
-                      uid: 'undefined',
+                      uid: 1,
                       wechatId: 'undefined'
                     }
                   });

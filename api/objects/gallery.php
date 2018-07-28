@@ -3,7 +3,6 @@ class Gallery extends DefaultClass
 {
     public function get()
     {
-        die('ads');
         $c = 1;
         $gallery = [];
         $nbLine = -1;
