@@ -3,7 +3,6 @@
  * Api file
  *
  */
-// error_reporting(0);
 define('_JEXEC', 1);
 define('JPATH_BASE', '.');
 define('DS', DIRECTORY_SEPARATOR);
@@ -14,8 +13,9 @@ include 'api/include.inc.php';
 include "api/phpqrcode/phpqrcode.php";
 require_once "api/wechat/WxPay.Api.php";
 require_once "api/wechat/WxPay.JsApiPay.php";
-// $app = JFactory::getApplication('site');
-// $app->initialise();
+$app = JFactory::getApplication('site');
+$app->initialise();
+error_reporting(1);
 
 header("content-type:text/html; charset=utf8");
 

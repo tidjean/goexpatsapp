@@ -13,6 +13,13 @@ class User extends DefaultClass
             $ret['name'] = $row['name'];
             $ret['username'] = $row['username'];
             $ret['wechatId'] = $GLOBALS['openId'];
+
+            //test if the name can be change
+            $string = substr($ret['name'], 0, 4);
+            // if ($string == 'tje-')
+            // {
+            $ret['change'] = $string == 'tje-';
+            // }
         }
         if ($ret === []) {
             echo json_encode(array('success' => false, 'code' => $GLOBALS['openId']), JSON_UNESCAPED_UNICODE);
@@ -55,15 +62,16 @@ class User extends DefaultClass
     public function create()
     {
         $openId = $this->getOpenId();
+        $u = 'tje-' . uniqid();
+        $p = 'tianjin';
         $udata = array(
-            'name' => $_POST['name'],
-            'username' => $_POST['name'],
-            'password' => $_POST['password'],
-            'email' => $_POST['email'],
+            'name' => $u,
+            'username' => $u,
+            'password' => $p,
+            'email' => $u . '@tianjinexpats.com',
             'groups' => array(2), // set the usergroup(s) here (id)
 
         );
-
         $user = new JUser;
         try {
             $user->bind($udata);
@@ -73,12 +81,79 @@ class User extends DefaultClass
                 $lang->load('lib_joomla');
                 echo json_encode(array('success' => false, 'message' => JText::_($user->getError())));
             } else {
-                $sql = "INSERT INTO `bak_fields_values` (`field_id`, `item_id`, `value`) VALUES ('1', '" . $user->id . "', '" . $openId . "')";
-                $this->conn->query($sql);
+                $profile = new stdClass();
+                $profile->field_id = 1;
+                $profile->item_id = $user->id;
+                $profile->value = $openId;
+
+                // Insert the object into the user profile table.
+                $result = JFactory::getDbo()->insertObject('#__fields_values', $profile);
+
                 echo json_encode(array('success' => true, 'message' => 'Ok'));
             }
         } catch (Exception $ex) {
             echo 'Exception: ', $e->getMessage(), '\n';
         }
+    }
+
+    public function link()
+    {
+        $username = $_POST['name'];
+        $secret = $_POST['oid'];
+        $jompas = $_POST['jompas'];
+
+        $app = JFactory::getApplication('site');
+
+        $credentials = array();
+        $credentials['username'] = $username;
+        $credentials['password'] = $jompas;
+
+        $user = JUser::getInstance($username);
+        $app->login($credentials);
+        $logged_user = JFactory::getUser();
+        $successid = (int) $logged_user->id;
+        if ($successid == 0) {
+            echo json_encode(array('success' => false, 'message' => 'Invalid username/password'));
+            return -1;
+        } else {
+
+            //verification que l'openid est pas deja enregistre pour cet user, ca ne devrait jamais arrive mais bon...
+            $db = JFactory::getDbo();
+
+            $query = $db->getQuery(true);
+
+            $query->select($db->quoteName(array('item_id')));
+            $query->from($db->quoteName('#__fields_values'));
+            $query->where($db->quoteName('item_id') . ' = ' . $successid);
+            $db->setQuery($query);
+            $row = $db->loadRow();
+            $db = JFactory::getDbo();
+
+            $query = $db->getQuery(true);
+
+            $secretdb = "'" . $secret . "'";
+            $query->select($db->quoteName(array('item_id')));
+            $query->from($db->quoteName('#__fields_values'));
+            $query->where($db->quoteName('value') . ' = ' . $secretdb);
+            $db->setQuery($query);
+            $row2 = $db->loadRow();
+
+            if (!$row && !$row2) {
+
+                $profile = new stdClass();
+                $profile->field_id = 1;
+                $profile->item_id = $successid;
+                $profile->value = $secret;
+
+                // Insert the object into the user profile table.
+                $result = JFactory::getDbo()->insertObject('#__fields_values', $profile);
+
+                echo json_encode(array('success' => true, 'message' => 'Ok'));
+
+            } else {
+                echo json_encode(array('success' => false, 'message' => 'Already have an openid with that user'));
+            }
+        }
+        $app->logout();
     }
 }
