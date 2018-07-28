@@ -7,7 +7,8 @@ Page({
   data: {
     user: {},
     action: 'loading',
-    id: ''
+    id: '',
+    edit: true
   },
 
   formSubmit: function(e) {
@@ -26,68 +27,33 @@ Page({
           name: e.detail.value.name,
           code: resU.code
         };
-        if (that.data.action === 'Save') {
-          wx.request({
-            url: 'https://www.tianjinexpats.com/api.php?object=user&action=save',
-            method: 'POST',
-            data: data,
-            success: function(res) {
-              wx.hideLoading();
-              wx.hideNavigationBarLoading();
-              if (res.data.success == true) {
-                wx.showToast({
-                  title: 'Saved!',
-                  icon: 'success',
-                  duration: 2000
-                });
-              } else {
-                wx.showModal({
-                  title: "Error",
-                  content: res.data.message,
-                  confirmText: "Ok",
-                  showCancel: false
-                });
-              }
-            },
-            fail: function() {
-              wx.hideLoading();
+
+        wx.request({
+          url: 'https://www.tianjinexpats.com/api.php?object=user&action=save',
+          method: 'POST',
+          data: data,
+          success: function(res) {
+            wx.hideLoading();
+            wx.hideNavigationBarLoading();
+            if (res.data.success == true) {
+              wx.showToast({
+                title: 'Saved!',
+                icon: 'success',
+                duration: 2000
+              });
+            } else {
+              wx.showModal({
+                title: "Error",
+                content: res.data.message,
+                confirmText: "Ok",
+                showCancel: false
+              });
             }
-          })
-        } else {
-          wx.request({
-            url: 'https://www.tianjinexpats.com/api.php?object=user&action=create',
-            method: 'POST',
-            data: data,
-            success: function(res) {
-              wx.hideLoading();
-              if (res.data.success == true) {
-                wx.showToast({
-                  title: 'Account created!',
-                  icon: 'success',
-                  duration: 2000
-                });
-                var user = that.data.user;
-                that.data.user.email = e.detail.value.email;
-                that.data.user.username = e.detail.value.name;
-                that.data.user.name = e.detail.value.name;
-                that.setData({
-                  action: 'Save',
-                  user: that.data.user
-                })
-              } else {
-                wx.showModal({
-                  title: "Error",
-                  content: res.data.message,
-                  confirmText: "Ok",
-                  showCancel: false
-                });
-              }
-            },
-            fail: function() {
-              wx.hideLoading();
-            }
-          })
-        }
+          },
+          fail: function() {
+            wx.hideLoading();
+          }
+        });
       }
     });
   },
@@ -101,7 +67,27 @@ Page({
       }
     });
   },
-
+  showEditName: function() {
+    if (this.data.edit) {
+      wx.showModal({
+        title: 'Change name',
+        content: 'You can change only once your name, be sure before edit',
+        confirmText: 'Ok',
+        showCancel:false
+      })
+      this.setData({
+        edit: false
+      })
+    } 
+  },
+  editName: function () {
+    wx.showModal({
+      title: "Sorry",
+      content: "You cannot change name from the app, please contact the support if needed.",
+      confirmText: "Ok",
+      showCancel: false
+    });
+  },
   editLogin: function() {
     wx.showModal({
       title: "Sorry",
@@ -110,22 +96,96 @@ Page({
       showCancel: false
     });
   },
-  linkAccount: function() {
+  linkAccount: function(e) {
     var that = this;
-    wx.setClipboardData({
-      data: this.data.code,
-    });
-    wx.showModal({
-      title: 'Copied!',
-      content: "Your unique ID '" + that.data.code + "' has been copied in your clipboard, click on 'Ok' to go to log on the website and past it in the Wechat App field.",
-      confirmText: "Ok",
-      cancelText: "No",
+    var data = {
+      name: e.detail.value.name,
+      jompas: e.detail.value.password,
+      oid: that.data.code
+    }
+    var that = this;
+    var data = {};
+
+    wx.request({
+      url: 'https://www.tianjinexpats.com/api.php?object=user&action=link',
+      data: data,
+      method: 'POST',
       success: function(res) {
-        if (res.confirm) {
-          wx.navigateTo({
-            url: '/pages/page/iframe?url=my-account/profile'
+        if (res.data.success) {
+          wx.showModal({
+            title: 'Copied!',
+            content: "You signed in!.",
+            confirmText: "Ok",
+            showCancel: false,
+            success: function() {
+              wx.redirectTo({
+                url: '../account/account',
+              })
+            }
+          })
+        } else {
+          wx.showModal({
+            title: 'Error',
+            content: res.data.message,
+            showCancel: false,
+            confirmText: 'Ok',
           })
         }
+      },
+      fail: function(res) {},
+      complete: function(res) {},
+    })
+
+  },
+  createAccount: function() {
+    wx.login({
+      success: function(resU) {
+        var data = {
+          code: resU.code
+        };
+        wx.request({
+          url: 'https://www.tianjinexpats.com/api.php?object=user&action=create',
+          method: 'POST',
+          data: data,
+          success: function(res) {
+            wx.hideLoading();
+            if (res.data.success == true) {
+              wx.showToast({
+                title: 'Success!',
+                icon: 'success',
+                duration: 2000,
+                success: function() {
+                  setTimeout(function() {
+                    wx.redirectTo({
+                      url: '../index/index',
+                      success: function(res) {},
+                      fail: function(res) {},
+                      complete: function(res) {},
+                    })
+                  }, 2000)
+                }
+              });
+              var user = that.data.user;
+              that.data.user.email = e.detail.value.email;
+              that.data.user.username = e.detail.value.name;
+              that.data.user.name = e.detail.value.name;
+              that.setData({
+                action: 'Save',
+                user: that.data.user
+              });
+            } else {
+              wx.showModal({
+                title: "Error",
+                content: res.data.message,
+                confirmText: "Ok",
+                showCancel: false
+              });
+            }
+          },
+          fail: function() {
+            wx.hideLoading();
+          }
+        })
       }
     })
   },
@@ -244,6 +304,5 @@ Page({
   /**
    * 用户点击右上角分享
    */
-  onShareAppMessage: function() {
-  }
+  onShareAppMessage: function() {}
 })

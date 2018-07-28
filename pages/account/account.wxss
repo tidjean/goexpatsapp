@@ -2,6 +2,8 @@
 
 .avatar {
   text-align: center;
+  padding-top:10px;
+  padding-bottom:10px;
 }
 
 .avatar image {
@@ -20,7 +22,8 @@
 }
 
 .or {
-  margin-top: 10px;
+  margin: 5px;
+  margin-bottom: 10px;
   text-align: center;
 }
 
