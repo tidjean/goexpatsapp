@@ -15,7 +15,7 @@ require_once "api/wechat/WxPay.Api.php";
 require_once "api/wechat/WxPay.JsApiPay.php";
 $app = JFactory::getApplication('site');
 $app->initialise();
-error_reporting(1);
+// error_reporting(0);
 
 header("content-type:text/html; charset=utf8");
 

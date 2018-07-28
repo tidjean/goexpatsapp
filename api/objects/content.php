@@ -57,12 +57,75 @@ class Content extends DefaultClass
 
     public function getArticle()
     {
-        $sql = "SELECT * FROM `bak_content` WHERE `id` = " . $_GET['id'];
-        $result = $this->conn->query($sql);
-        // output data of each row
-        while ($row = $result->fetch_assoc()) {
-            $this->hitpp($conn, $_GET['id'], $row['hits'], $row['fakehits']);
-            echo json_encode(array('success' => true, 'obj' => $this->utf8ize($row)), JSON_UNESCAPED_UNICODE);
+        $app = JFactory::getApplication('site');
+        $username = $_GET['name'];
+        $secret = $_GET['oid'];
+        $article = $_GET['article'];
+        $link = $_GET['link'];
+
+        $dest = '/add-review/index.php?option=com_content&clean=contentreview&view=article&id=' . $article;
+
+        $credentials['password'] = $secret;
+
+        $match = $this->authenticateopenid($credentials);
+
+        if ($match == -4) {
+
+            $app->redirect($dest);
+        } else if ($match == 1) {
+            $user = JFactory::getUser($_GET['uid']);
+            //Will authorize you as this user.
+            JPluginHelper::importPlugin('user');
+            $options = array();
+            $options['action'] = 'core.login.site';
+            $response->username = $user->username;
+            $result = $app->triggerEvent('onUserLogin', array((array) $response, $options));
+            $logged_user = JFactory::getUser();
+
+            $app->redirect($dest);
+
+        } else if ($match == -2) {
+            die('Open Id do not Match');
+        } else if ($match == 0) {
+            die('User do not have OpenId');
+        } else if ($match == -1) {
+            die('Unknow User');
+        }
+    }
+
+    public function post_item()
+    {
+        $app = JFactory::getApplication('site');
+        $username = $_GET['name'];
+        $secret = $_GET['oid'];
+        $dest = $_GET['dest'];
+        $article = $_GET['article'];
+        $link = $_GET['link'];
+
+        $credentials['password'] = $secret;
+
+        $match = $this->authenticateopenid($credentials);
+
+        if ($match == -4) {
+            $app->redirect($dest);
+        } else if ($match == 1) {
+            $user = JFactory::getUser($_GET['uid']);
+            //Will authorize you as this user.
+            JPluginHelper::importPlugin('user');
+            $options = array();
+            $options['action'] = 'core.login.site';
+            $response->username = $user->username;
+            $result = $app->triggerEvent('onUserLogin', array((array) $response, $options));
+            $logged_user = JFactory::getUser();
+
+            $app->redirect($dest);
+
+        } else if ($match == -2) {
+            die('Open Id do not Match');
+        } else if ($match == 0) {
+            die('User do not have OpenId');
+        } else if ($match == -1) {
+            die('Unknow User');
         }
     }
 
@@ -70,12 +133,12 @@ class Content extends DefaultClass
     {
         $id = $_GET['id'];
         // $page = file_get_html('https://www.tianjinexpats.com/article/?id=' . $id);
-        
+
         // var_dump($page);die($id);
         // $page = preg_replace('<<link href="/templates/rt_cerulean/css-compiled/master-bc356b2d257df99b5110c5facdec2857.css" rel="stylesheet" type="text/css" />>', '', $page);
         // preg_match('#<div class="jrListingFulltext.*?<div class="socialBookmarksVertical">#si', $page, $matches, PREG_OFFSET_CAPTURE);
         // preg_match('#<head.*?</head>#si', $page, $head, PREG_OFFSET_CAPTURE);
-        
+
         $header = '<head>
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	    <base href="https://www.tianjinexpats.com/" />
@@ -96,11 +159,11 @@ class Content extends DefaultClass
 	<link href="/components/com_jreviews/jreviews/views/themes/default/theme_css/theme.css?v=220" rel="stylesheet" type="text/css" />
     <link href="/templates/jreviews_overrides/views/themes/petercss/theme_css/custom_styles.css?v=220" rel="stylesheet" type="text/css" />
         </header>';
-        
+
         $sql = "SELECT * FROM  bak_content as c WHERE c.`id` = " . $_GET['id'];
         $result = $this->conn->query($sql);
         $ret = array();
-        $html = $header.'<body><div class="jrListingFulltext "  itemprop="description"><section style="border: 10px solid #f2f2f2; background-color: #ffffff;">';
+        $html = $header . '<body><div class="jrListingFulltext "  itemprop="description"><section style="border: 10px solid #f2f2f2; background-color: #ffffff;">';
         while ($row = $result->fetch_assoc()) {
             $html .= $row['introtext'];
         }

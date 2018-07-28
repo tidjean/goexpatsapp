@@ -1,2 +1,2 @@
-    <web-view wx:if="{{userid != ''}}" src="https://www.tianjinexpats.com/we_log.php?name={{name}}&oid={{userid}}&dest={{dest}}"></web-view>    
+    <web-view wx:if="{{userid != ''}}" src="https://www.tianjinexpats.com/api.php?object=content&action=post_item&uid={{uid}}&oid={{openid}}&dest={{dest}}"></web-view>    
    <!-- https://www.tianjinexpats.com/we_log.php?name={{name}}&oid={{userid}}&dest={{dest}}   -->

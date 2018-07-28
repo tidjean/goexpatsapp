@@ -165,7 +165,7 @@ class DefaultClass
             $dest[count($dest) - 2] = $dest[count($dest) - 2] . '_50_50';
             $dest = implode('.', $dest);
             if (substr($dest, 0, 1) === '/') {
-                $dest =  substr($dest, 1);
+                $dest = substr($dest, 1);
             }
             if (!file_exists($dest)) {
                 $this->image_resize($img, $dest, 50, 50, 1);
@@ -235,7 +235,7 @@ class DefaultClass
 
         $openId = $this->getOpenId();
         $GLOBALS['openId'] = $openId;
-        
+
         $sql = "SELECT * FROM `bak_fields_values` WHERE `value` LIKE '" . $openId . "'";
         $result = $this->conn->query($sql);
         if (!$result->num_rows > 0) {
@@ -260,5 +260,31 @@ class DefaultClass
             return 0;
         }
         return $json->openid;
+    }
+
+    protected function authenticateopenid($credentials)
+    {
+
+        if ($credentials['password'] == "undefined") {
+            return -4;
+        }
+        $db = JFactory::getDbo();
+
+        $query = $db->getQuery(true)
+            ->select('value')
+            ->from('#__fields_values')
+            ->where('item_id=' . $_GET['uid']);
+        $db->setQuery($query);
+        $openid = $db->loadResult();
+
+        if ($openid) {
+            if ($credentials['password'] == $openid) {
+                return 1;
+            } else {
+                return -2;
+            }
+        } else {
+            return 0;
+        }
     }
 }

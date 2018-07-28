@@ -5,8 +5,8 @@ Page({
    * 页面的初始数据
    */
   data: {
-    name: '',
-    userid: '',
+    uid: '',
+    openid: '',
     dest: ''
   },
 
@@ -16,8 +16,8 @@ Page({
   onLoad: function (options) {
     wx.hideShareMenu();
     this.setData({
-      name: encodeURI(options.name),
-      userid: options.userid,
+      uid: encodeURI(options.uid),
+      openid: options.openid,
       dest: options.dest
     });
   },

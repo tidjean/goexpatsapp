@@ -9,17 +9,17 @@ Page({
   },
   addPlace: function () {
     wx.navigateTo({
-      url: '../page/post_listing?userid=' + this.data.user.wechatId + '&dest=add-place&name=' + this.data.user.username
+      url: '../page/post_listing?openid=' + this.data.user.wechatId + '&dest=add-place&uid=' + this.data.user.uid
     })
   },
   addEvent: function () {
     wx.navigateTo({
-      url: '../page/post_listing?userid=' + this.data.user.wechatId + '&dest=add-event&name=' + this.data.user.username
+      url: '../page/post_listing?openid=' + this.data.user.wechatId + '&dest=add-event&uid=' + this.data.user.uid
     })
   },
   addClassified: function () {
     wx.navigateTo({
-      url: '../page/post_listing?userid=' + this.data.user.wechatId + '&dest=add-ads&name=' + this.data.user.username
+      url: '../page/post_listing?openid=' + this.data.user.wechatId + '&dest=add-ads&uid=' + this.data.user.uid
     })
   },
   /**
@@ -27,6 +27,10 @@ Page({
    */
   onLoad: function (options) {
     var that = this;
+    wx.showNavigationBarLoading();
+    wx.showLoading({
+      title: 'Loading',
+    });
     wx.login({
       success: function (resL) {
         wx.getUserInfo({
@@ -69,14 +73,17 @@ Page({
                   })
                 }
                 wx.hideLoading();
+                wx.hideNavigationBarLoading();
               },
               fail: function () {
                 wx.hideLoading();
+                wx.hideNavigationBarLoading();
               }
             })
           },
           fail: function (res) {
             wx.hideLoading();
+            wx.hideNavigationBarLoading();            
             that.setData({
               nickName: ''
             });

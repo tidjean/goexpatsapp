@@ -165,7 +165,7 @@ Page({
                 } else {
                   res2.data.obj.name = encodeURI(res2.data.obj.name);
                   that.setData({
-                    nickName: res2.data.obj.name,
+                    uid: res2.data.obj.uid,
                     user: res2.data.obj
                   });
                 }

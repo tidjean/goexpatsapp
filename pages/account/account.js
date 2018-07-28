@@ -103,9 +103,7 @@ Page({
       jompas: e.detail.value.password,
       oid: that.data.code
     }
-    var that = this;
-    var data = {};
-
+    
     wx.request({
       url: 'https://www.tianjinexpats.com/api.php?object=user&action=link',
       data: data,

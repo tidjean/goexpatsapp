@@ -1,1 +1,1 @@
- <web-view wx:if="{{user.username.length > 0}}" src="https://www.tianjinexpats.com/we_log.php?name={{user.username}}&oid={{user.wechatId}}&article={{id}}"></web-view> 
+ <web-view wx:if="{{user.uid > 0}}" src="https://www.tianjinexpats.com/api.php?object=content&action=getArticle&uid={{user.uid}}&oid={{user.wechatId}}&article={{id}}"></web-view>

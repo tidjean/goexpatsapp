@@ -269,98 +269,134 @@ class Place extends DefaultClass
         //$ReviewModel = ClassRegistry::getClass('ReviewModel');
 
         // curl -H "Content-Type: application/json" -X POST -d '{"title":"title test", "comment":"commentABC", "alias":"test123","place_id":"2931", "environment":"4", "quality":"4", "service":"4", "price":"4", "expatready":"4"}' https://ltj.com/api.php?action=post_review
-        $rest_json = file_get_contents("php://input");
-        $_POST = json_decode($rest_json, true);
+        // $rest_json = file_get_contents("php://input");
+        // $_POST = json_decode($rest_json, true);
 
-        $userId = $this->getUserUID($conn);
-        if ($userId == 0) {
-            $aliasName = $_POST['alias'];
-            $aliasUsername = $_POST['alias'];
-            $email = '';
-        } else {
-            $user = new JUser($userId);
-            $aliasName = $user->name;
-            $aliasUsername = $user->username;
-            $email = $user->email;
+        // $userId = $this->getUserUID($conn);
+        // if ($userId == 0) {
+        //     $aliasName = $_POST['alias'];
+        //     $aliasUsername = $_POST['alias'];
+        //     $email = '';
+        // } else {
+        //     $user = new JUser($userId);
+        //     $aliasName = $user->name;
+        //     $aliasUsername = $user->username;
+        //     $email = $user->email;
+        // }
+
+        // $average = $_POST['environment'] + $_POST['quality'] + $_POST['service'] + $_POST['price'] + $_POST['expatready'];
+        // $average = $average / 5;
+        // $average = round($average, 1, PHP_ROUND_HALF_UP);
+        // $average = floor($average * 2) / 2;
+
+        // //insert the comment
+        // $sql = "INSERT INTO `bak_jreviews_comments` (`id`, `pid`, `listing_type_id`, `mode`, `created`, `userid`, `name`, `username`, `email`, `location`, `title`, `comments`, `author`, `rating`, `published`, `ipaddress`, `posts`, `owner_reply_text`, `owner_reply_created`, `owner_reply_approved`, `owner_reply_note`, `vote_helpful`, `vote_total`, `review_note`, `media_count`, `video_count`, `photo_count`, `audio_count`, `attachment_count`)
+        //  VALUES (NULL, '" . $_POST['place_id'] . "', '1', 'com_content', NOW(), '" . $userId . "', '" . $aliasName . "', '" . $aliasUsername . "', '" . $email . "', '', '" . $_POST['title'] . "', '" . $_POST['comment'] . "', '0', '" . $average . "', '0', '127.0.0.1', '0', '', '0000-00-00 00:00:00', '0', '', '0', '0', '', '0', '0', '0', '0', '0');";
+        // $this->conn->query($sql);
+        // $cid = $this->conn->insert_id;
+
+        // //insert the contact field
+        // if ($_POST['contact'] != '') {
+        //     $sql = "INSERT INTO `bak_jreviews_review_fields` (`reviewid`,`jr_wechatrev`) VALUES (' " . $cid . "', '" . $_POST['contact'] . "');";
+        //     $this->conn->query($sql);
+        // }
+        // //insert criterias
+        // $sql = "INSERT INTO `bak_jreviews_review_ratings` (`listing_id`, `review_id`, `extension`, `criteria_id`, `rating`)
+        //  VALUES ('" . $_POST['place_id'] . "', '" . $cid . "', 'com_content', '1', '" . $_POST['environment'] . "'); ";
+        // $this->conn->query($sql);
+        // $sql = "INSERT INTO `bak_jreviews_review_ratings` (`listing_id`, `review_id`, `extension`, `criteria_id`, `rating`)
+        //  VALUES ('" . $_POST['place_id'] . "', '" . $cid . "', 'com_content', '3', '" . $_POST['quality'] . "'); ";
+        // $this->conn->query($sql);
+        // $sql = "INSERT INTO `bak_jreviews_review_ratings` (`listing_id`, `review_id`, `extension`, `criteria_id`, `rating`)
+        //  VALUES ('" . $_POST['place_id'] . "', '" . $cid . "', 'com_content', '4', '" . $_POST['service'] . "'); ";
+        // $this->conn->query($sql);
+        // $sql = "INSERT INTO `bak_jreviews_review_ratings` (`listing_id`, `review_id`, `extension`, `criteria_id`, `rating`)
+        //  VALUES ('" . $_POST['place_id'] . "', '" . $cid . "', 'com_content', '5', '" . $_POST['price'] . "'); ";
+        // $this->conn->query($sql);
+        // $sql = "INSERT INTO `bak_jreviews_review_ratings` (`listing_id`, `review_id`, `extension`, `criteria_id`, `rating`)
+        //  VALUES ('" . $_POST['place_id'] . "', '" . $cid . "', 'com_content', '6', '" . $_POST['expatready'] . "'); ";
+        // $this->conn->query($sql);
+
+        // // update the total ranking
+        // $sql = "SELECT * FROM `bak_jreviews_listing_totals` WHERE `listing_id` = " . $_POST['place_id'] . " AND `bak_jreviews_listing_totals`.`extension` = 'com_content';";
+        // $result = $this->conn->query($sql);
+        // while ($row = $result->fetch_assoc()) {
+        //     $total = $row;
+        // }
+
+        // //calcul averga
+        // $average = $_POST['environment'] + $_POST['quality'] + $_POST['service'] + $_POST['price'] + $_POST['expatready'];
+        // $average = $average / 5;
+        // $average = round($average, 1, PHP_ROUND_HALF_UP);
+        // $average = floor($average * 2) / 2;
+
+        // $user_rating_count = $total['user_rating_count'] + 1;
+
+        // $user_criteria_rating = explode(',', $total['user_criteria_rating']);
+        // $user_criteria_rating_count = explode(',', $total['user_criteria_rating_count']);
+
+        // foreach ($user_criteria_rating_count as $k => $e) {
+        //     $user_criteria_rating_count[$k]++;
+        // }
+        // $user_criteria_rating[0] = (($user_criteria_rating[0] * ($user_criteria_rating_count[0] - 1)) + $_POST['environment']) / $user_criteria_rating_count[0];
+        // $user_criteria_rating[1] = (($user_criteria_rating[1] * ($user_criteria_rating_count[1] - 1)) + $_POST['quality']) / $user_criteria_rating_count[1];
+        // $user_criteria_rating[2] = (($user_criteria_rating[2] * ($user_criteria_rating_count[2] - 1)) + $_POST['service']) / $user_criteria_rating_count[2];
+        // $user_criteria_rating[3] = (($user_criteria_rating[3] * ($user_criteria_rating_count[3] - 1)) + $_POST['price']) / $user_criteria_rating_count[3];
+        // $user_criteria_rating[4] = (($user_criteria_rating[4] * ($user_criteria_rating_count[4] - 1)) + $_POST['expatready']) / $user_criteria_rating_count[4];
+
+        // $user_rating = ($user_criteria_rating[0] + $user_criteria_rating[1] + $user_criteria_rating[2] + $user_criteria_rating[3] + $user_criteria_rating[4]) / 5;
+
+        // $user_criteria_rating = implode(',', $user_criteria_rating);
+        // $user_criteria_rating_count = implode(',', $user_criteria_rating_count);
+
+        // $sql = "UPDATE `bak_jreviews_listing_totals`
+        //     SET `user_rating` = '" . $user_rating . "', `user_criteria_rating` = '" . $user_criteria_rating . "', `user_criteria_rating_count` = '" . $user_criteria_rating_count . "', `user_comment_count` = '" . $user_rating_count . "', user_rating_count = '" . $user_rating_count . "'
+        //     WHERE `bak_jreviews_listing_totals`.`listing_id` = " . $_POST['place_id'] . " AND `bak_jreviews_listing_totals`.`extension` = 'com_content';";
+        // $this->conn->query($sql);
+
+        // echo json_encode(array('success' => true), JSON_UNESCAPED_UNICODE);
+
+        // file_get_contents("https://www.tianjinexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=recalculateRatingRanks");
+        // file_get_contents("https://www.tianjinexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep1&");
+        // file_get_contents("https://www.tianjinexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep2&success=true&str=");
+        // file_get_contents("https://www.tianjinexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep3&success=true&str=");
+        // file_get_contents("https://www.tianjinexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep4&success=true&str=");
+        // file_get_contents("https://www.tianjinexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep5&success=true&str=");
+
+        $app = JFactory::getApplication('site');
+
+        $username = $_GET['name'];
+        $secret = $_GET['oid'];
+        $dest = $_GET['dest'];
+        $to_review = $_GET['to_review'];
+
+        $dest = '/add-review/index.php?option=com_content&clean=titlereview&view=article&id=' . $to_review;
+
+        $credentials['password'] = $secret;
+
+        $match = authenticateopenid($credentials);
+
+        if ($match == -4) {
+
+            $app->redirect($dest);
+        } else if ($match == 1) {
+            $user = JFactory::getUser($_GET['uid']);
+            //Will authorize you as this user.
+            JPluginHelper::importPlugin('user');
+            $options = array();
+            $options['action'] = 'core.login.site';
+            $response->username = $user->username;
+            $result = $app->triggerEvent('onUserLogin', array((array) $response, $options));
+            $logged_user = JFactory::getUser();
+
+            $app->redirect($dest);
+
+        } else if ($match == -2) {
+            die('Open Id do not Match');
+        } else if ($match == 0) {
+            die('User do not have OpenId');
+        } else if ($match == -1) {
+            die('Unknow User');
         }
-
-        $average = $_POST['environment'] + $_POST['quality'] + $_POST['service'] + $_POST['price'] + $_POST['expatready'];
-        $average = $average / 5;
-        $average = round($average, 1, PHP_ROUND_HALF_UP);
-        $average = floor($average * 2) / 2;
-
-        //insert the comment
-        $sql = "INSERT INTO `bak_jreviews_comments` (`id`, `pid`, `listing_type_id`, `mode`, `created`, `userid`, `name`, `username`, `email`, `location`, `title`, `comments`, `author`, `rating`, `published`, `ipaddress`, `posts`, `owner_reply_text`, `owner_reply_created`, `owner_reply_approved`, `owner_reply_note`, `vote_helpful`, `vote_total`, `review_note`, `media_count`, `video_count`, `photo_count`, `audio_count`, `attachment_count`)
-         VALUES (NULL, '" . $_POST['place_id'] . "', '1', 'com_content', NOW(), '" . $userId . "', '" . $aliasName . "', '" . $aliasUsername . "', '" . $email . "', '', '" . $_POST['title'] . "', '" . $_POST['comment'] . "', '0', '" . $average . "', '0', '127.0.0.1', '0', '', '0000-00-00 00:00:00', '0', '', '0', '0', '', '0', '0', '0', '0', '0');";
-        $this->conn->query($sql);
-        $cid = $this->conn->insert_id;
-
-        //insert the contact field
-        if ($_POST['contact'] != '') {
-            $sql = "INSERT INTO `bak_jreviews_review_fields` (`reviewid`,`jr_wechatrev`) VALUES (' " . $cid . "', '" . $_POST['contact'] . "');";
-            $this->conn->query($sql);
-        }
-        //insert criterias
-        $sql = "INSERT INTO `bak_jreviews_review_ratings` (`listing_id`, `review_id`, `extension`, `criteria_id`, `rating`)
-         VALUES ('" . $_POST['place_id'] . "', '" . $cid . "', 'com_content', '1', '" . $_POST['environment'] . "'); ";
-        $this->conn->query($sql);
-        $sql = "INSERT INTO `bak_jreviews_review_ratings` (`listing_id`, `review_id`, `extension`, `criteria_id`, `rating`)
-         VALUES ('" . $_POST['place_id'] . "', '" . $cid . "', 'com_content', '3', '" . $_POST['quality'] . "'); ";
-        $this->conn->query($sql);
-        $sql = "INSERT INTO `bak_jreviews_review_ratings` (`listing_id`, `review_id`, `extension`, `criteria_id`, `rating`)
-         VALUES ('" . $_POST['place_id'] . "', '" . $cid . "', 'com_content', '4', '" . $_POST['service'] . "'); ";
-        $this->conn->query($sql);
-        $sql = "INSERT INTO `bak_jreviews_review_ratings` (`listing_id`, `review_id`, `extension`, `criteria_id`, `rating`)
-         VALUES ('" . $_POST['place_id'] . "', '" . $cid . "', 'com_content', '5', '" . $_POST['price'] . "'); ";
-        $this->conn->query($sql);
-        $sql = "INSERT INTO `bak_jreviews_review_ratings` (`listing_id`, `review_id`, `extension`, `criteria_id`, `rating`)
-         VALUES ('" . $_POST['place_id'] . "', '" . $cid . "', 'com_content', '6', '" . $_POST['expatready'] . "'); ";
-        $this->conn->query($sql);
-
-        // update the total ranking
-        $sql = "SELECT * FROM `bak_jreviews_listing_totals` WHERE `listing_id` = " . $_POST['place_id'] . " AND `bak_jreviews_listing_totals`.`extension` = 'com_content';";
-        $result = $this->conn->query($sql);
-        while ($row = $result->fetch_assoc()) {
-            $total = $row;
-        }
-
-        //calcul averga
-        $average = $_POST['environment'] + $_POST['quality'] + $_POST['service'] + $_POST['price'] + $_POST['expatready'];
-        $average = $average / 5;
-        $average = round($average, 1, PHP_ROUND_HALF_UP);
-        $average = floor($average * 2) / 2;
-
-        $user_rating_count = $total['user_rating_count'] + 1;
-
-        $user_criteria_rating = explode(',', $total['user_criteria_rating']);
-        $user_criteria_rating_count = explode(',', $total['user_criteria_rating_count']);
-
-        foreach ($user_criteria_rating_count as $k => $e) {
-            $user_criteria_rating_count[$k]++;
-        }
-        $user_criteria_rating[0] = (($user_criteria_rating[0] * ($user_criteria_rating_count[0] - 1)) + $_POST['environment']) / $user_criteria_rating_count[0];
-        $user_criteria_rating[1] = (($user_criteria_rating[1] * ($user_criteria_rating_count[1] - 1)) + $_POST['quality']) / $user_criteria_rating_count[1];
-        $user_criteria_rating[2] = (($user_criteria_rating[2] * ($user_criteria_rating_count[2] - 1)) + $_POST['service']) / $user_criteria_rating_count[2];
-        $user_criteria_rating[3] = (($user_criteria_rating[3] * ($user_criteria_rating_count[3] - 1)) + $_POST['price']) / $user_criteria_rating_count[3];
-        $user_criteria_rating[4] = (($user_criteria_rating[4] * ($user_criteria_rating_count[4] - 1)) + $_POST['expatready']) / $user_criteria_rating_count[4];
-
-        $user_rating = ($user_criteria_rating[0] + $user_criteria_rating[1] + $user_criteria_rating[2] + $user_criteria_rating[3] + $user_criteria_rating[4]) / 5;
-
-        $user_criteria_rating = implode(',', $user_criteria_rating);
-        $user_criteria_rating_count = implode(',', $user_criteria_rating_count);
-
-        $sql = "UPDATE `bak_jreviews_listing_totals`
-            SET `user_rating` = '" . $user_rating . "', `user_criteria_rating` = '" . $user_criteria_rating . "', `user_criteria_rating_count` = '" . $user_criteria_rating_count . "', `user_comment_count` = '" . $user_rating_count . "', user_rating_count = '" . $user_rating_count . "'
-            WHERE `bak_jreviews_listing_totals`.`listing_id` = " . $_POST['place_id'] . " AND `bak_jreviews_listing_totals`.`extension` = 'com_content';";
-        $this->conn->query($sql);
-
-        echo json_encode(array('success' => true), JSON_UNESCAPED_UNICODE);
-
-        file_get_contents("https://www.tianjinexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=recalculateRatingRanks");
-        file_get_contents("https://www.tianjinexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep1&");
-        file_get_contents("https://www.tianjinexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep2&success=true&str=");
-        file_get_contents("https://www.tianjinexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep3&success=true&str=");
-        file_get_contents("https://www.tianjinexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep4&success=true&str=");
-        file_get_contents("https://www.tianjinexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep5&success=true&str=");
     }
 }

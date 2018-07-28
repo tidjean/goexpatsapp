@@ -37,6 +37,7 @@ Page({
               success: function (res2) {
                 var tmp = [];
                 if (res2.data.success === true) {
+                  res2.data.obj.username = encodeURI(res2.data.obj.username);
                   that.setData({
                     user: res2.data.obj,
                   });
