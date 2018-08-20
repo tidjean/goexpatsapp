@@ -76,7 +76,7 @@ Page({
             that.setData({
               user: {
                 username: 'undefined',
-                uid: 'undefined',
+                uid: 1,
                 wechatId: 'undefined'
               }
             });
