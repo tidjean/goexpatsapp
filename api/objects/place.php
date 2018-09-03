@@ -111,6 +111,7 @@ class Place extends DefaultClass
 
             $row['introtext'] = strip_tags($row['introtext']);
             $row['introtext'] = mb_substr($row['introtext'], 0, 400) . " ...";
+
             $ret = $row;
         }
 

@@ -118,12 +118,12 @@ class Ticket extends DefaultClass
         $userid = $_GET['id'];
 
         $update = "INSERT INTO `bak_we_ticket_users`(`id`, `type`) VALUES (" . $userid . ",1)";
-/*
-$update = "INSERT INTO `bak_we_ticket_users`(`id`, `type`)
-select `item_id`,1 from bak_fields_values
-where `item_id`
-NOT IN (SELECT ID FROM bak_we_ticket_users WHERE 1);";
- */
+        /*
+        $update = "INSERT INTO `bak_we_ticket_users`(`id`, `type`)
+        select `item_id`,1 from bak_fields_values
+        where `item_id`
+        NOT IN (SELECT ID FROM bak_we_ticket_users WHERE 1);";
+         */
         $this->conn->query($update);
         $update = "UPDATE `bak_we_ticket_users` SET visit=visit+1,`lastvisit`=CURRENT_TIMESTAMP WHERE id = " . $userid;
 
@@ -182,9 +182,15 @@ NOT IN (SELECT ID FROM bak_we_ticket_users WHERE 1);";
 
         if (isset($_GET["userid"])) {
             $this->set_cookie($_GET['userid'], $_GET['secret']);
+            if ($this->get_cookie($theowner) != 1) {
+                header('Location: ' . $_SERVER['REQUEST_URI']);
+            }
         }
 
-        if ($this->get_cookie($theowner) == -1) {
+        $own = $this->get_cookie($theowner);
+        // var_dump($own);
+        // die();
+        if ($own < 0) {
 
             $html .= '<form action="/api.php" method="GET">
                         <input name="userid"/>
@@ -197,7 +203,10 @@ NOT IN (SELECT ID FROM bak_we_ticket_users WHERE 1);";
                         <input type="hidden" name="id" value="' . $ticketid . '">
                         <input type="hidden" name="code" value="' . $code . '">
                         </form>';
-        } elseif ($this->get_cookie($theowner) == 1) {
+            // if ($own == -2) {
+            //     $html .= '<div style="color:red">User and password does not match</div>';
+            // }
+        } elseif ($own == 1) {
             $sql = "select * from bak_we_ticket_ticket where ticketid = " . $ticketid . ";";
             $result = $this->conn->query($sql);
             if (!$result) {
@@ -213,7 +222,7 @@ NOT IN (SELECT ID FROM bak_we_ticket_users WHERE 1);";
                 } elseif (strtotime($row[expiry]) < strtotime(now)) {
                     $html .= "Sorry but that ticket expired the " . $row[expiry] . ", please contact Mike on WeChat: tianjinexpats for complain</br>";
                 } elseif ($row[point_toget] > 0 && $row[point_reddemed] == $row[point_toget]) {
-                    $used = "UPDATE bak_we_ticket_ticket SET status=status-1, point_reddemed=0,wecheck=private WHERE ticketid =" . $ticketid . " and status !=0;";
+                    $used = "UPDATE bak_we_ticket_ticket SET status=status-1, point_reddemed=0,wecheck=LEFT(UUID(),32) WHERE ticketid =" . $ticketid . " and status !=0;";
                     $result = $this->conn->query($used);
                     $html .= "Please enjoy your free gift, your point card is reset to 0</br>";
                     $this->next_generation($ticketid);
@@ -323,19 +332,19 @@ NOT IN (SELECT ID FROM bak_we_ticket_users WHERE 1);";
 
         $cookie_name = 'tianjinexpatsticket';
 
-	$getpasswd = "SELECT secret FROM `bak_we_ticket_owners` WHERE id =" . $ownerid . ";";
+        $getpasswd = "SELECT secret FROM `bak_we_ticket_owners` WHERE id =" . $ownerid . ";";
         $res4545 = $this->conn->query($getpasswd);
+
         if (!$res4545) {
             return -1;
         }
 
         $row4545 = $res4545->fetch_assoc();
         if (!$row4545) {
-            return -1;
+            return -2;
         }
 
-        $security=$row4545[secret].$ownerid;
-
+        $security = $row4545[secret] . $ownerid;
 
         if (!isset($_COOKIE[$cookie_name])) {
             return -1;
@@ -371,7 +380,7 @@ NOT IN (SELECT ID FROM bak_we_ticket_users WHERE 1);";
         }
         if ($row4545[secret] == $passwd) {
             $cookie_name = 'tianjinexpatsticket';
-            $cookie_value = $passwd.$ownerid;
+            $cookie_value = $passwd . $ownerid;
             setcookie($cookie_name, $cookie_value, time() + (86400 * 30), '/');
             return 1;
         }

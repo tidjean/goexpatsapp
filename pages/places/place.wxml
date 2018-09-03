@@ -11,7 +11,7 @@
     </swiper>
   </view>
   <view class="separator"></view>
-  <view class="title">
+  <view class="title {{longTitle}}">
     <text>{{place.title}}</text>
   </view>
   <view class="note">
@@ -76,6 +76,19 @@
       </text>
     </view>
     <view class="separator"></view>
+    <view class="infos label first" wx:if="{{place.jr_workinghours != ''}}">
+      <image class="icon"></image>
+      <text>
+       Working hours
+      </text>
+    </view>
+    <view class="infos" wx:if="{{place.jr_workinghours != ''}}">
+      <image class="icon" src="../../pictures/infos_icons/time.png"></image>
+      <text>
+       {{place.jr_workinghours}}
+      </text>
+    </view>
+    <view class="separator" wx:if="{{place.jr_workinghours != ''}}"></view>    
     <view>
       <view class="infos label">
         <image class="icon"></image>

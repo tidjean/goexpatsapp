@@ -12,7 +12,8 @@ Page({
     gal: {},
     markers: [],
     place: {},
-    user: ""
+    user: "",
+    longTitle: 'short'
   },
   goGroup: function () {
     wx.navigateTo({
@@ -138,6 +139,11 @@ Page({
     wx.request({
       url: 'https://www.tianjinexpats.com/api.php?object=place&action=get&id=' + id + "&code=" + code,
       success: function (res) {
+        if (res.data.obj.title.length > 30) {
+          that.setData({
+            longTitle: "long"
+          });
+        }
         that.setData({
           place: res.data.obj,
           id: id

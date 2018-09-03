@@ -7,7 +7,8 @@ Page({
     event: {},
     gal: {},
     markers: [],
-    currentTab: 'infos'
+    currentTab: 'infos',
+    longTitle:'short'
   },
   goTo: function (event) {
     wx.redirectTo({
@@ -274,6 +275,11 @@ Page({
           longitude: res.data.obj.jr_longitude,
           latitude: res.data.obj.jr_latitude
         });
+        if (res.data.obj.title.length > 30) {
+          that.setData({
+            longTitle: "long"
+          });
+        }
         that.setData({
           event: res.data.obj,
           markers: markers,

@@ -56,7 +56,7 @@
     </view>
   </view>
   <view id="infos" wx:if="{{currentTab == 'infos'}}">
-    <view class="title">
+    <view class="title {{longTitle}}">
       <text>{{event.title}}</text>
     </view>
 
