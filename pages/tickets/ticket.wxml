@@ -19,6 +19,12 @@
         Conditions : {{ticket.condition}}
       </text>
     </view>
+    <view class="infos" wx:if="{{ ticket.still > 1 }}">
+      <image></image>
+      <text>
+        Use left : {{ticket.still}}
+      </text>
+    </view>
     <view class="infos">
       <image></image>
       <text>

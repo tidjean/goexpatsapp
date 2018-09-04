@@ -158,6 +158,42 @@ class Ticket extends DefaultClass
     public function get()
     {
         $ret = array();
+        $sql = "select * from bak_we_ticket_ticket as  t WHERE ticketid = " . $_GET['id'] . ";";
+        $result = $this->conn->query($sql);
+        while ($row = $result->fetch_assoc()) {
+            $sql2 = "select * from bak_we_ticket_matrice as t
+            LEFT JOIN bak_content as c ON t.related_entry = c.id
+            WHERE ticketid = " . $row[matrix_id] . ";";
+            $result2 = $this->conn->query($sql2);
+            $matrix = $result2->fetch_assoc();
+
+            $ret['id'] = $row['ticketid'];
+            $ret['title'] = $matrix['title_ticket'];
+            $ret['image'] = 'https://www.tianjinexpats.com/ticket/raw_design/' . $row[tickename];
+            $ret['listing'] = array();
+            $ret['listing']['id'] = $matrix[related_entry];
+            $ret['listing']['title'] = $matrix['title'];
+            if ($matrix['catid'] == 95) {
+                $ret['listing']['type'] = 'place';
+            } else {
+                $ret['listing']['type'] = 'event';
+            }
+            $ret['id'] = $row['ticketid'];
+            $ret['expire'] = $row[expiry];
+
+            $ret['still'] = $row['status'] - 1;
+            if ($row[status] > 0) {$tickcond = " - You still have " . $row[status] . " ticket(s)";}
+            $ret['condition'] = $matrix[conditions] . $tickcond;
+            $tickcond = "";
+
+            if ($row[status] != 0 && (strtotime($row[expiry]) > strtotime(now))) {
+                if ($row[point_toget] > 0) {
+                    $ret['points'] = $row[reachPoint] . "/" . $row[point_toget];
+                } else {
+                    $ret['price'] = $matrix['price'];
+                }
+            }
+        }
         echo json_encode(array('success' => true, 'obj' => $this->utf8ize($ret)), JSON_UNESCAPED_UNICODE);
     }
 
@@ -210,37 +246,37 @@ class Ticket extends DefaultClass
             $sql = "select * from bak_we_ticket_ticket where ticketid = " . $ticketid . ";";
             $result = $this->conn->query($sql);
             if (!$result) {
-                $html .= "That ticket is invalid.</br>";
+                $html .= "That ticket is invalid!/这张票券无效！</br>";
             } else {
                 $row = $result->fetch_assoc();
                 if (!$row) {
-                    $html .= "That ticket is invalid!</br>";
+                    $html .= "That ticket is invalid!/这张票券无效！</br>";
                 } elseif ($code != $row[wecheck]) {
-                    $html .= "Please refresh your ticket QRCODE</br>";
+                    $html .= "Please refresh your ticket QRCODE./请刷新您票券的二维码。</br>";
                 } elseif ($row[status] == 0) {
-                    $html .= "That ticket has already been used</br>";
+                    $html .= "That ticket has already been used./该票券已经被使用过。</br>";
                 } elseif (strtotime($row[expiry]) < strtotime(now)) {
-                    $html .= "Sorry but that ticket expired the " . $row[expiry] . ", please contact Mike on WeChat: tianjinexpats for complain</br>";
+                    $html .= "Sorry but that ticket expired the " . $row[expiry] . ", please contact Mike on WeChat: tianjinexpats for complain./很抱歉，这张票券已在" . $row[expiry] . "失效，请通过微信联系Mike：tianjinexpats。</br>";
                 } elseif ($row[point_toget] > 0 && $row[point_reddemed] == $row[point_toget]) {
                     $used = "UPDATE bak_we_ticket_ticket SET status=status-1, point_reddemed=0,wecheck=LEFT(UUID(),32) WHERE ticketid =" . $ticketid . " and status !=0;";
                     $result = $this->conn->query($used);
-                    $html .= "Please enjoy your free gift, your point card is reset to 0</br>";
+                    $html .= "Please enjoy your free gift, your point card is reset to 0./请领取你的免费礼品，您的点卡已经重置为0。</br>";
                     $this->next_generation($ticketid);
                 } elseif ($row[point_toget] > 0 && $row[point_reddemed] != $row[point_toget]) {
                     $used = "UPDATE bak_we_ticket_ticket SET point_reddemed=point_reddemed+1,wecheck=LEFT(UUID(),32) WHERE ticketid =" . $ticketid . " and status !=0;";
                     $result = $this->conn->query($used);
                     $resttoget = $row[point_toget] - $row[point_reddemed] - 1;
-                    $html .= "We have well noted your patronage still " . $resttoget . " to go for your gift</br>";
+                    $html .= "We have well noted your patronage still " . $resttoget . " to go for your gift./我们看到您仍需要645645次打卡记录来获得礼品。</br>";
                     $this->next_generation($ticketid);
                 } else {
                     $used = "UPDATE bak_we_ticket_ticket SET status=status-1, wecheck=LEFT(UUID(),32) WHERE ticketid =" . $ticketid . " and status !=0;";
                     if ($row[status] < 0) {
-                        $msgcust = "We hope to see you soon again";
+                        $msgcust = "We hope to see you soon again./我们希望再次见到您。";
                     } elseif ($row[status] > 0) {
-                        $msgcust = "We hope to see you soon again, you still have" . ($row[status] - 1) . "ticket(s) to use";
+                        $msgcust = "We hope to see you soon again, you still have" . ($row[status] - 1) . "ticket(s) to use/我们希望再次见到您，您仍需要" . ($row[status] - 1) . "次打卡记录。";
                     }
                     $result = $this->conn->query($used);
-                    $html .= "Thank you very much for your patronage" . $msgcust . "</br>";
+                    $html .= "Thank you very much for your patronage./感谢您本次打卡 " . $msgcust . "。</br>";
                     $this->next_generation($ticketid);
                 }
             }
