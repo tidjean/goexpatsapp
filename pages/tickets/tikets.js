@@ -14,7 +14,7 @@ Page({
     voucher_image: '-on'
   },
   goTicket: function(event) {
-    wx.redirectTo({
+    wx.navigateTo({
       url: 'ticket?id=' + event.currentTarget.dataset.id,
       success: function(res) {},
       fail: function(res) {},

@@ -40,6 +40,7 @@ class Event extends DefaultClass
 
     public function get()
     {
+        $userId = $this->getUserUID();
         $sql = "SELECT * FROM bak_jreviews_content as jc
                 LEFT JOIN bak_content as c ON jc.contentid = c.id
                 WHERE c.`id` = " . $_GET['id'];
@@ -121,6 +122,25 @@ class Event extends DefaultClass
                 $ret['ticket'] = $row;
             }
         }
+
+        //get the voucher
+        $voucher = array();
+        if ($userId > 0) {
+            $ticket = new Ticket();
+            $ticket->populate();
+
+            $sql = "SELECT t.ticketid, m.title_ticket FROM bak_we_ticket_ticket AS  t
+            JOIN bak_we_ticket_matrice AS m ON t.matrix_id = m.ticketid
+            WHERE t.userid = " . $userId . " AND m.related_entry = " . $_GET['id'];
+            $result = $this->conn->query($sql);
+            while ($row = $result->fetch_assoc()) {
+                $tmp = array();
+                $tmp['id'] = $row['ticketid'];
+                $tmp['title'] = $row['title_ticket'];
+                $voucher[] = $tmp;
+            }
+        }
+        $ret['voucher'] = $voucher;
 
         echo json_encode(array('success' => true, 'obj' => $this->utf8ize($ret)), JSON_UNESCAPED_UNICODE);
     }

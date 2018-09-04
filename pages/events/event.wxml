@@ -132,11 +132,28 @@
     <view class="infos" wx:if="{{event.contact_web}}" bindtap="openUrl">
       <image class="icon" src="../../pictures/infos_icons/http.png"></image>
       <text class="text">
-      {{event.contact_web}}
-    </text>
+        {{event.contact_web}}
+      </text>
+    </view>
+    <view class="separator"></view>
+
+    <view wx:if="event.voucher.length > 0">
+      <view class="infos label first">
+        <image class="icon"></image>
+        <text>
+        Voucher {{event.voucher[0].id}}
+        </text>
+      </view>
+      <view class="infos" wx:for="{{event.voucher}}" wx:key="ticket.id" wx:for-item="ticket">
+        <image class="icon" src="../../pictures/infos_icons/time.png"></image>
+        <text bindtap='goticket' data-ticketid='{{ticket.id}}'>
+        {{ticket.title}}
+      </text>
+      </view>
+      <view class="separator"></view>
     </view>
 
-    <view class="separator"></view>
+
     <button bindtap="postReview">
       View/add comment
     </button>

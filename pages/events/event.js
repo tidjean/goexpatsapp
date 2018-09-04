@@ -257,18 +257,10 @@ Page({
       }
     });
   },
-  /**
-   * 生命周期函数--监听页面加载
-   */
-  onLoad: function (options) {
-    console.log('id:::', options.id);
+  getEvent: function(id, code) {
     var that = this;
-    wx.showLoading({
-      title: 'Loading ....',
-    });
-    wx.showNavigationBarLoading();
     wx.request({
-      url: 'https://www.tianjinexpats.com/api.php?object=event&action=get&id=' + options.id,
+      url: 'https://www.tianjinexpats.com/api.php?object=event&action=get&id=' + id + "&code=" + code,
       success: function (res) {
         var markers = [];
         markers.push({
@@ -288,6 +280,45 @@ Page({
         wx.hideNavigationBarLoading();
       }
     });
+  },
+
+  /**
+   * 生命周期函数--监听页面加载
+   */
+  onLoad: function (options) {
+    console.log('id:::', options.id);
+    var that = this;
+    wx.showLoading({
+      title: 'Loading ....',
+    });
+    wx.showNavigationBarLoading();
+
+    wx.showNavigationBarLoading();
+    wx.login({
+      success: function (resL) {
+        wx.getUserInfo({
+          success: function (usr) {
+            that.getEvent(options.id, resL.code);
+            that.setData({
+              user: usr.userInfo.nickName
+            })
+          },
+          fail: function () {
+            that.getEvent(options.id, "anonymous");
+            that.setData({
+              user: "anonymous"
+            })
+          }
+        });
+      },
+      fail: function () {
+        that.getEvent(options.id, "anonymous");
+        that.setData({
+          user: "anonymous"
+        })
+      }
+    })
+
     wx.request({
       url: 'https://www.tianjinexpats.com/api.php?object=gallery&action=get',
       success: function (res) {

@@ -28,7 +28,7 @@
     </view>
   </view>
 
-  <view wx:if="place.voucher.length > 0">
+<view wx:if="place.voucher.length > 0">
     <view class="infos label first">
       <image class="icon"></image>
       <text>
