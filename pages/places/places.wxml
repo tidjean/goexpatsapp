@@ -1,13 +1,12 @@
 <view class="container">
   <menu></menu>
   <view class="separator"></view>
-  <view class="gal" data-url="{{gal.url}}" bindtap="goTo">
-    <view class="gal-title">
-      <text>{{gal.title}}</text>
-    </view>
-    <view class="gal-image">
-      <image src="https://www.tianjinexpats.com/{{gal.img}}"></image>
-    </view>
+  <view style="width:100%">
+    <form bindsubmit="formSubmit" bindreset="formReset">
+      <view class="inputContnaire">
+        <input placeholder="Type here to find a place" confirm-type="search" bindconfirm="searchName" value="{{name}}" />
+      </view>
+    </form>
   </view>
   <view class="separator"></view>
   <view class="tags_cont">
@@ -17,30 +16,15 @@
     </view>
   </view>
   <view class="separator"></view>
-  <view style="width:100%">
-    <form bindsubmit="formSubmit" bindreset="formReset">
-      <view class="tags">
-        <button data-value="{{tag}}" wx:for="{{tags}}" wx:key="tag.value" wx:for-item="tag" bindtap='selectTag'>
-          {{tag.text}}
-        </button>
-      </view>
-      <!-- <picker value="{{distric}}" range="{{disctrics.name}}" bindchange="selectDistrict">
-        <view>{{disctrics[disctric]}}</view>
-      </picker> -->
-      <view class="separator"></view>
-      <view class="inputContnaire">
-        <input placeholder="Type here to find a place" confirm-type="search" bindconfirm="searchName" value="{{name}}" />
-      </view>
-    </form>
+  <view class="tags">
+    <button data-value="{{tag}}" wx:for="{{tags}}" wx:key="tag.value" wx:for-item="tag" bindtap='selectTag'>
+      {{tag.text}}
+    </button>
   </view>
   <view class="separator"></view>
-  <view>
-    <map id="map" longitude="{{longitude}}" latitude="{{latitude}}" scale="13" controls="{{controls}}" bindcontroltap="controltap" markers="{{markers}}" bindmarkertap="markertap" show-location style="width: 100%; height: 300px;"></map>
-  </view>
-  <view class="separator"></view>
-  <view class="center">List Places</view>  
+  <view class="center">List Places</view>
   <view class="art-list">
-    <view wx:for="{{places}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.id}}" bindtap="goto">
+    <view wx:for="{{placesFirst}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.id}}" bindtap="goto">
       <view class="art-img flex-item">
         <image src="{{art.img}}"></image>
       </view>
@@ -52,4 +36,41 @@
       </view>
     </view>
   </view>
+  <view class="separator"></view>
+  <view class="gal" data-url="{{gal.url}}" bindtap="goTo">
+    <view class="gal-title">
+      <text>{{gal.title}}</text>
+    </view>
+    <view class="gal-image">
+      <image src="https://www.tianjinexpats.com/{{gal.img}}"></image>
+    </view>
+  </view>
+  <view class="separator"></view>
+  <view class="art-list">
+    <view wx:for="{{placesSecond}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.id}}" bindtap="goto">
+      <view class="art-img flex-item">
+        <image src="{{art.img}}"></image>
+      </view>
+      <view class="art-text flex-item">
+        <text class="">{{index + 4 }} : {{art.title}}</text>
+        <view class="">
+          <image class="image_rating" src="../../pictures/stars/{{art.user_rating_png}}.png"></image> ({{art.user_rating}})
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="separator"></view>
+  <view>
+    <button class="previous" bindtap='previousPage' wx:if="{{page != 0}}">Previous page</button>
+    <view class="between" wx:if="{{page != 0}}">
+    </view>
+    <view class="one-between" wx:if="{{page == 0}}">
+    </view>
+    <button class="next" bindtap='nextPage'>Next page</button>
+  </view>
+  <view class="separator"></view>
+  <view>
+    <map id="map" longitude="{{longitude}}" latitude="{{latitude}}" scale="13" controls="{{controls}}" bindcontroltap="controltap" markers="{{markers}}" bindmarkertap="markertap" show-location style="width: 100%; height: 300px;"></map>
+  </view>
+  <view class="separator"></view>
 </view>

@@ -2,7 +2,7 @@
 
 .tags_cont {
   width: 100%;
-  overflow:hidden;
+  overflow: hidden;
   background: #f4f4f4;
 }
 
@@ -52,4 +52,27 @@
 
 .tags {
   margin-top: 3px;
+}
+
+.previous {
+  /* float: left; */
+  width: 150px;
+  display: inline-block;
+}
+
+.between {
+  display: inline-block;
+  width: calc(100% - 300px);
+  height: 1px;
+}
+.one-between {
+  display: inline-block;
+  width: calc(100% - 150px);
+  height: 1px;
+}
+
+.next {
+  /* float: rigth; */
+  width: 150px;
+  display: inline-block;
 }
