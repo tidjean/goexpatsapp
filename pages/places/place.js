@@ -15,18 +15,18 @@ Page({
     user: "",
     longTitle: 'short'
   },
-  goGroup: function () {
+  goGroup: function() {
     wx.navigateTo({
       url: '../page/artipagecle?id=3156'
     })
   },
 
-  goTo: function (event) {
+  goTo: function(event) {
     wx.navigateTo({
       url: '../' + event.currentTarget.dataset.url
     })
   },
-  showmap: function () {
+  showmap: function() {
     var that = this;
     wx.openLocation({
       latitude: parseFloat(that.data.place.jr_latitude),
@@ -36,62 +36,94 @@ Page({
       address: that.data.place.jr_localaddress
     });
   },
-  makecall: function () {
+  makecall: function() {
     wx.makePhoneCall({
       phoneNumber: this.data.place.jr_telephone
     });
   },
-  copylocalname: function () {
+  copylocalname: function() {
     wx.setClipboardData({
       data: this.data.place.jr_localname,
     });
-    wx.showToast({ title: 'Copied.', icon: 'success', duration: 2000 });
+    wx.showToast({
+      title: 'Copied.',
+      icon: 'success',
+      duration: 2000
+    });
   },
-  copypinyinname: function () {
+  copypinyinname: function() {
     wx.setClipboardData({
       data: this.data.place.jr_pinyinname,
     });
-    wx.showToast({ title: 'Copied.', icon: 'success', duration: 2000 })
+    wx.showToast({
+      title: 'Copied.',
+      icon: 'success',
+      duration: 2000
+    })
   },
-  copyenglishname: function () {
+  copyenglishname: function() {
     wx.setClipboardData({
       data: this.data.place.jr_englishname,
     });
-    wx.showToast({ title: 'Copied.', icon: 'success', duration: 2000 })
+    wx.showToast({
+      title: 'Copied.',
+      icon: 'success',
+      duration: 2000
+    })
   },
-  copyMail: function () {
+  copyMail: function() {
     wx.setClipboardData({
       data: this.data.place.jr_email,
     });
-    wx.showToast({ title: 'Copied.', icon: 'success', duration: 2000 })
+    wx.showToast({
+      title: 'Copied.',
+      icon: 'success',
+      duration: 2000
+    })
   },
-  copyWechat: function () {
+  copyWechat: function() {
     wx.setClipboardData({
       data: this.data.place.jr_wechat,
     });
-    wx.showToast({ title: 'Copied', icon: 'success', duration: 2000 })
+    wx.showToast({
+      title: 'Copied',
+      icon: 'success',
+      duration: 2000
+    })
   },
-  copyPinyinAddress: function () {
+  copyPinyinAddress: function() {
     wx.setClipboardData({
       data: this.data.place.jr_englishaddress,
     });
-    wx.showToast({ title: 'Copied.', icon: 'success', duration: 2000 })
+    wx.showToast({
+      title: 'Copied.',
+      icon: 'success',
+      duration: 2000
+    })
   },
-  copyChineseAddress: function () {
+  copyChineseAddress: function() {
     wx.setClipboardData({
       data: this.data.place.jr_localaddress,
     });
-    wx.showToast({ title: 'Copied.', icon: 'success', duration: 2000 })
+    wx.showToast({
+      title: 'Copied.',
+      icon: 'success',
+      duration: 2000
+    })
   },
-  openUrl: function () {
+  openUrl: function() {
     wx.setClipboardData({
       data: this.data.place.jr_websiteurl,
     });
-    wx.showToast({ title: 'Copied', icon: 'success', duration: 2000 })
+    wx.showToast({
+      title: 'Copied',
+      icon: 'success',
+      duration: 2000
+    })
   },
-  showPicture: function () {
+  showPicture: function() {
     var urls = [];
-    this.data.place.pictures.forEach(function (e, i) {
+    this.data.place.pictures.forEach(function(e, i) {
       // http simple, not https
       urls.push("https://www.tianjinexpats.com/media/reviews/photos/" + e);
     });
@@ -100,17 +132,17 @@ Page({
       urls: urls // 需要预览的图片http链接列表 
     })
   },
-  tab: function (event) {
+  tab: function(event) {
     this.setData({
       currentTab: event.currentTarget.dataset.tab
     });
   },
-  gotoEvent: function (event) {
+  gotoEvent: function(event) {
     wx.redirectTo({
       url: '../events/event?id=' + event.currentTarget.dataset.id
     })
   },
-  GotoAddress: function (event) {
+  GotoAddress: function(event) {
     var where = event.currentTarget.dataset.where;
     if (where == 'home') {
       where = 'index';
@@ -119,26 +151,26 @@ Page({
       url: '../' + where + '/' + where
     });
   },
-  postReview: function () {
+  postReview: function() {
     wx.navigateTo({
       url: '../places/review_post?id=' + this.data.place.id
     });
   },
-  searchTag: function (event) {
+  searchTag: function(event) {
     wx.navigateTo({
       url: '../places/places?tag=' + event.currentTarget.dataset.value
     })
   },
-  goDesc: function () {
+  goDesc: function() {
     wx.navigateTo({
       url: '../page/description?id=' + this.data.place.contentid
     })
   },
-  getPlace: function (id, code) {
+  getPlace: function(id, code) {
     var that = this;
     wx.request({
       url: 'https://www.tianjinexpats.com/api.php?object=place&action=get&id=' + id + "&code=" + code,
-      success: function (res) {
+      success: function(res) {
         if (res.data.obj.title.length > 30) {
           that.setData({
             longTitle: "long"
@@ -148,6 +180,7 @@ Page({
           place: res.data.obj,
           id: id
         });
+        console.log('place', res.data.obj)
         that.data.markers.push({
           longitude: res.data.obj.jr_longitude,
           latitude: res.data.obj.jr_latitude
@@ -160,31 +193,52 @@ Page({
       }
     });
   },
+  goticket: function (event) {
+    wx.navigateTo({
+      url: '../tickets/ticket?id=' + event.currentTarget.dataset.ticketid,
+      success: function(res) {},
+      fail: function(res) {},
+      complete: function(res) {},
+    })
+  },
   /**
    * 生命周期函数--监听页面加载
    */
-  onLoad: function (options) {
+  onLoad: function(options) {
     console.log('id:::', options.id);
     var that = this;
-    wx.showLoading({ title: 'Loading ....', });
+    wx.showLoading({
+      title: 'Loading ....',
+    });
     wx.showNavigationBarLoading();
-    wx.getUserInfo({
-      success: function (usr) {
-        that.getPlace(options.id, usr.userInfo.nickName);
-        that.setData({
-          user: usr.userInfo.nickName
-        })
+    wx.login({
+      success: function(resL) {
+        wx.getUserInfo({
+          success: function(usr) {
+            that.getPlace(options.id, resL.code);
+            that.setData({
+              user: usr.userInfo.nickName
+            })
+          },
+          fail: function() {
+            that.getPlace(options.id, "anonymous");
+            that.setData({
+              user: "anonymous"
+            })
+          }
+        });
       },
-      fail: function () {
+      fail: function() {
         that.getPlace(options.id, "anonymous");
         that.setData({
           user: "anonymous"
         })
       }
-    });
+    })
+
     wx.request({
       url: 'https://www.tianjinexpats.com/api.php?object=gallery&action=get',
-      success: function (res) {
+      success: function(res) {
         that.setData({
           gal: res.data.obj
         });
@@ -195,50 +249,51 @@ Page({
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
-  onReady: function () {
+  onReady: function() {
 
   },
 
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow: function () {
+  onShow: function() {
 
   },
 
   /**
    * 生命周期函数--监听页面隐藏
    */
-  onHide: function () {
+  onHide: function() {
 
   },
 
   /**
    * 生命周期函数--监听页面卸载
    */
-  onUnload: function () {
+  onUnload: function() {
 
   },
 
   /**
    * 页面相关事件处理函数--监听用户下拉动作
    */
-  onPullDownRefresh: function () {
+  onPullDownRefresh: function() {
 
   },
 
   /**
    * 页面上拉触底事件的处理函数
    */
-  onReachBottom: function () {
+  onReachBottom: function() {
 
   },
 
-  onShareAppMessage: function () {
+  onShareAppMessage: function() {
     return {
-      title: this.data.place.title, path: '/pages/places/place?id=' + this.data.place.id,
-      success: function (res) { },
-      fail: function (res) { }
+      title: this.data.place.title,
+      path: '/pages/places/place?id=' + this.data.place.id,
+      success: function(res) {},
+      fail: function(res) {}
     }
   }
 })

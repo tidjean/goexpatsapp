@@ -113,7 +113,7 @@ class Ticket extends DefaultClass
         }
     }
 
-    private function populate()
+    public function populate()
     {
         $userid = $_GET['id'];
 

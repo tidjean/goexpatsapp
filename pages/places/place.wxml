@@ -27,6 +27,23 @@
       </view>
     </view>
   </view>
+
+  <view wx:if="place.voucher.length > 0">
+    <view class="infos label first">
+      <image class="icon"></image>
+      <text>
+        Voucher {{place.voucher[0].id}}
+        </text>
+    </view>
+    <view class="infos" wx:for="{{place.voucher}}" wx:key="ticket.id" wx:for-item="ticket">
+      <image class="icon" src="../../pictures/infos_icons/time.png"></image>
+      <text bindtap='goticket' data-ticketid='{{ticket.id}}'>
+        {{ticket.title}}
+      </text>
+    </view>
+    <view class="separator"></view>
+  </view>
+
   <view class="tabs flex-wrp">
     <view wx:if="{{currentTab != 'infos'}}" class="flex-item tab" data-tab="infos" bindtap="tab">
       <image src="../../pictures/menu_icon/info.png"></image>Infos</view>
@@ -88,7 +105,7 @@
        {{place.jr_workinghours}}
       </text>
     </view>
-    <view class="separator" wx:if="{{place.jr_workinghours != ''}}"></view>    
+    <view class="separator" wx:if="{{place.jr_workinghours != ''}}"></view>
     <view>
       <view class="infos label">
         <image class="icon"></image>

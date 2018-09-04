@@ -131,7 +131,7 @@ class Place extends DefaultClass
         }
 
         //get the reviews
-        $userId = $this->getUid();
+        $userId = $this->getUserUID();
         $sql = "SELECT * FROM `bak_jreviews_comments` WHERE `pid` = " . $_GET['id'] . " AND published = 1 ORDER BY created DESC";
         $result = $this->conn->query($sql);
         $ret['reviews'] = array();
@@ -235,6 +235,25 @@ class Place extends DefaultClass
             $tmp['img'] = $this->image_resize($image, $dest, 50, 50, 1);
             $ret['old_events'][] = $tmp;
         }
+
+        //get the voucher
+        $voucher = array();
+        if ($userId > 0) {
+            $ticket = new Ticket();
+            $ticket->populate();
+
+            $sql = "SELECT t.ticketid, m.title_ticket FROM bak_we_ticket_ticket AS  t
+            JOIN bak_we_ticket_matrice AS m ON t.matrix_id = m.ticketid
+            WHERE t.userid = " . $userId . " AND m.related_entry = " . $_GET['id'];
+            $result = $this->conn->query($sql);
+            while ($row = $result->fetch_assoc()) {
+                $tmp = array();
+                $tmp['id'] = $row['ticketid'];
+                $tmp['title'] = $row['title_ticket'];
+                $voucher[] = $tmp;
+            }
+        }
+        $ret['voucher'] = $voucher;
 
         echo json_encode(array('success' => true, 'obj' => $this->utf8ize($ret)), JSON_UNESCAPED_UNICODE);
     }

@@ -130,22 +130,6 @@ class DefaultClass
         return $dst;
     }
 
-    public function getUid()
-    {
-        $sql = "SELECT * FROM `bak_users` WHERE `name` LIKE '" . $_GET['alias'] . "' AND `email` LIKE 'wechat@wechat.cn'";
-        $result = $this->conn->query($sql);
-        if (!$result->num_rows > 0) {
-            $sql = "INSERT INTO `bak_users` (`id`, `name`, `username`, `email`, `registerDate`, lastvisitDate, lastResetTime, params)
-         VALUES (NULL, '" . $_POST['alias'] . "', '" . $_POST['alias'] . "', 'wechat@wechat.cn', NOW(), NOW(), NOW(), '{\"timezone\":\"\"}')";
-            $this->conn->query($sql);
-            $uid = $this->conn->insert_id;
-        } else {
-            while ($row = $result->fetch_assoc()) {
-                $uid = $row['id'];
-            }
-        }
-        return $uid;
-    }
     public function getImage($row)
     {
         $img = '';
@@ -253,6 +237,9 @@ class DefaultClass
         $secret = '97c7b4a1af6a71055ea0d5807f6f0bbb';
 
         //get the sessionkey
+        if (isset($_GET['code'])) {
+            $_POST['code'] = $_GET['code'];
+        }
         $url = "https://api.weixin.qq.com/sns/jscode2session?appid=" . $appid . "&secret=" . $secret . "&js_code=" . $_POST['code'] . "&grant_type=authorization_code";
         $res = file_get_contents($url);
         $json = json_decode($res);
