@@ -3,11 +3,36 @@
   <!-- Menu Header -->
   <view class="separator"></view>
   <view wx:if='{{ticket.id > 0}}'>
-    <view>
-      {{ticket.name}} * {{ticket.nb_use}}
+    <view class="infos">
+      <image></image>
+      <text>
+        {{ticket.listing.title}} - {{ticket.title}}
+      </text>
     </view>
-    <view>
-      {{ticket.status}}
+    <view bindtap='showQr'>
+      <image class="qrcode" src='{{ticket.qrcode}}'></image>
+    </view>
+
+    <view class="infos">
+      <image></image>
+      <text>
+        Conditions : {{ticket.condition}}
+      </text>
+    </view>
+    <view class="infos">
+      <image></image>
+      <text>
+        Expire date : {{ticket.expire}}
+      </text>
     </view>
   </view>
+  <view class="goto">
+    <button wx:if="{{ticket.listing.type == 'place'}}" bindtap='goPlace' data-id='{{ticket.listing.id}}'>
+      Go to place
+    </button>
+    <button wx:if="{{ticket.listing.type == 'event'}}" bindtap='goEvent' data-id='{{ticket.listing.id}}'>
+      Go to event
+    </button>
+  </view>
+  <view class="separator"></view>
 </view>

@@ -12,8 +12,25 @@ Page({
       nb_use: '1'
     }
   },
-
-  /**
+  showQr: function () {
+    var urls = [];
+        urls.push(this.data.ticket.qrcode);
+        wx.previewImage({
+          current: '', // 当前显示图片的http链接
+          urls: urls,
+        })
+  },
+  goPlace: function(event) {
+    wx.navigateTo({
+      url: '../places/place?id=' + event.currentTarget.dataset.id
+    })
+  },
+  goEvent: function(event) {
+    wx.navigateTo({
+      url: '../events/event?id=' + event.currentTarget.dataset.id
+    })
+  },
+   /**
    * 生命周期函数--监听页面加载
    */
   onLoad: function (options) {
@@ -21,17 +38,30 @@ Page({
     var that = this;
     wx.showLoading({ title: 'Loading ....', });
     wx.showNavigationBarLoading();
-    // wx.request({
-    //   url: 'https://www.tianjinexpats.com/api.php?object=ticket&action=get&id=' + options.id,
-    //   success: function (res) {
+    var ticket = {};
 
-    //     that.setData({
-    //       ticket: res.data.obj,
-    //     });
-    //     wx.hideLoading();
-    //     wx.hideNavigationBarLoading();
-    //   }
-    // });
+    wx.request({
+      url: 'https://www.tianjinexpats.com/api.php?object=ticket&action=get&id=' + options.id,
+      success: function (res) {
+        ticket = res.data.obj;
+        wx.request({
+          url: 'https://www.tianjinexpats.com/api.php?object=ticket&action=generateQr&id=' + options.id,
+          method: 'GET',
+          success: function(res) {
+            console.log('image', res.data);
+            ticket.qrcode = res.data.url;
+            that.setData({
+              ticket: ticket,
+            });
+          },
+          fail: function(res) {},
+          complete: function(res) {
+            wx.hideLoading();
+            wx.hideNavigationBarLoading();
+          },
+        })
+      }
+    });
     // wx.request({
     //   url: 'https://www.tianjinexpats.com/api.php?object=gallery&action=get',
     //   success: function (res) {

@@ -11,60 +11,66 @@ Page({
     buyTickets: []
   },
   goTicket: function(event) {
-    wx.showLoading({
-      title: 'Loading',
-    });
-    wx.showNavigationBarLoading();
+    // wx.showLoading({
+    //   title: 'Loading',
+    // });
+    // wx.showNavigationBarLoading();
 
-    wx.request({
-      url: 'https://www.tianjinexpats.com/api.php?object=ticket&action=generateQr&id=' + event.currentTarget.dataset.id,
-      success: function(res) {
-        console.log(res.data)
-        var urls = [];
-        urls.push(res.data.url);
-        wx.previewImage({
-          current: '', // 当前显示图片的http链接
-          urls: urls,
-        })
-        wx.hideLoading();
-        wx.hideNavigationBarLoading();
-      },
-      fail: function(res) {
-        wx.hideLoading();
-        wx.hideNavigationBarLoading();
-      },
-    })
-  },
-  goPlace: function(event) {
-    wx.navigateTo({
-      url: '../places/place?id=' + event.currentTarget.dataset.id
-    })
-  },
-  goEvent: function(event) {
-    wx.navigateTo({
-      url: '../events/event?id=' + event.currentTarget.dataset.id
-    })
-  },
-  showcondition: function(event) {
-    wx.showModal({
-      title: 'Conditions',
-      content: event.currentTarget.dataset.ticket.condition + " / expire on : " + event.currentTarget.dataset.ticket.expire,
-      showCancel: false,
+    // wx.request({
+    //   url: 'https://www.tianjinexpats.com/api.php?object=ticket&action=generateQr&id=' + event.currentTarget.dataset.id,
+    //   success: function(res) {
+    //     console.log(res.data)
+    //     var urls = [];
+    //     urls.push(res.data.url);
+    //     wx.previewImage({
+    //       current: '', // 当前显示图片的http链接
+    //       urls: urls,
+    //     })
+    //     wx.hideLoading();
+    //     wx.hideNavigationBarLoading();
+    //   },
+    //   fail: function(res) {
+    //     wx.hideLoading();
+    //     wx.hideNavigationBarLoading();
+    //   },
+    // })
+    wx.redirectTo({
+      url: 'ticket?id=' + event.currentTarget.dataset.id,
       success: function(res) {},
       fail: function(res) {},
       complete: function(res) {},
     })
   },
-  showconditionFidelity: function(event) {
-    wx.showModal({
-      title: 'Conditions',
-      content: event.currentTarget.dataset.ticket.condition + " / expire on : " + event.currentTarget.dataset.ticket.expire + " --- Your points: " + event.currentTarget.dataset.ticket.points,
-      showCancel: false,
-      success: function(res) {},
-      fail: function(res) {},
-      complete: function(res) {},
-    })
-  },
+  // goPlace: function(event) {
+  //   wx.navigateTo({
+  //     url: '../places/place?id=' + event.currentTarget.dataset.id
+  //   })
+  // },
+  // goEvent: function(event) {
+  //   wx.navigateTo({
+  //     url: '../events/event?id=' + event.currentTarget.dataset.id
+  //   })
+  // },
+  // showcondition: function(event) {
+  //   wx.showModal({
+  //     title: 'Conditions',
+  //     content: event.currentTarget.dataset.ticket.condition + " / expire on : " + event.currentTarget.dataset.ticket.expire,
+  //     showCancel: false,
+  //     success: function(res) {},
+  //     fail: function(res) {},
+  //     complete: function(res) {},
+  //   })
+  // },
+  // showconditionFidelity: function(event) {
+  //   wx.showModal({
+  //     title: 'Conditions',
+  //     content: event.currentTarget.dataset.ticket.condition + " / expire on : " + event.currentTarget.dataset.ticket.expire + " --- Your points: " + event.currentTarget.dataset.ticket.points,
+  //     showCancel: false,
+  //     success: function(res) {},
+  //     fail: function(res) {},
+  //     complete: function(res) {},
+  //   })
+  // },
   /**
    * 生命周期函数--监听页面加载
    */
