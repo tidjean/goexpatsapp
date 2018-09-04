@@ -8,32 +8,12 @@ Page({
     tickets: [],
     expired: [],
     fidelities: [],
-    buyTickets: []
+    buyTickets: [],
+    discounts: [],
+    currentTab: 'voucher',
+    voucher_image: '-on'
   },
   goTicket: function(event) {
-    // wx.showLoading({
-    //   title: 'Loading',
-    // });
-    // wx.showNavigationBarLoading();
-
-    // wx.request({
-    //   url: 'https://www.tianjinexpats.com/api.php?object=ticket&action=generateQr&id=' + event.currentTarget.dataset.id,
-    //   success: function(res) {
-    //     console.log(res.data)
-    //     var urls = [];
-    //     urls.push(res.data.url);
-    //     wx.previewImage({
-    //       current: '', // 当前显示图片的http链接
-    //       urls: urls,
-    //     })
-    //     wx.hideLoading();
-    //     wx.hideNavigationBarLoading();
-    //   },
-    //   fail: function(res) {
-    //     wx.hideLoading();
-    //     wx.hideNavigationBarLoading();
-    //   },
-    // })
     wx.redirectTo({
       url: 'ticket?id=' + event.currentTarget.dataset.id,
       success: function(res) {},
@@ -41,36 +21,37 @@ Page({
       complete: function(res) {},
     })
   },
-  // goPlace: function(event) {
-  //   wx.navigateTo({
-  //     url: '../places/place?id=' + event.currentTarget.dataset.id
-  //   })
-  // },
-  // goEvent: function(event) {
-  //   wx.navigateTo({
-  //     url: '../events/event?id=' + event.currentTarget.dataset.id
-  //   })
-  // },
-  // showcondition: function(event) {
-  //   wx.showModal({
-  //     title: 'Conditions',
-  //     content: event.currentTarget.dataset.ticket.condition + " / expire on : " + event.currentTarget.dataset.ticket.expire,
-  //     showCancel: false,
-  //     success: function(res) {},
-  //     fail: function(res) {},
-  //     complete: function(res) {},
-  //   })
-  // },
-  // showconditionFidelity: function(event) {
-  //   wx.showModal({
-  //     title: 'Conditions',
-  //     content: event.currentTarget.dataset.ticket.condition + " / expire on : " + event.currentTarget.dataset.ticket.expire + " --- Your points: " + event.currentTarget.dataset.ticket.points,
-  //     showCancel: false,
-  //     success: function(res) {},
-  //     fail: function(res) {},
-  //     complete: function(res) {},
-  //   })
-  // },
+  tab: function (event) {
+    this.setData({
+      currentTab: event.currentTarget.dataset.tab,
+      voucher_image: '',
+      fidelity_image: '',
+      discount_image: '',
+      ticket_image: '',
+    });
+    switch (event.currentTarget.dataset.tab) {
+      case 'voucher':
+        this.setData({
+          voucher_image: '-on'
+        });
+        break;
+      case 'fidelity':
+        this.setData({
+          fidelity_image: '-on'
+        });
+        break;
+      case 'discount':
+        this.setData({
+          discount_image: '-on'
+        });
+        break;
+      case 'ticket':
+        this.setData({
+          ticket_image: '-on'
+        });
+        break;
+    }
+  },
   /**
    * 生命周期函数--监听页面加载
    */
@@ -159,9 +140,9 @@ Page({
                     complete: function() {
                       wx.openSetting({
                         complete: function() {
-                          wx.redirectTo({
+                          wx.navigateTo({
                             url: '../index/index'
-                          })
+                          });
                         }
                       });
                     }
