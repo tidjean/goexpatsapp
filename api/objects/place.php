@@ -158,6 +158,7 @@ class Place extends DefaultClass
         $ret['reviewed'] = $reviewed;
 
         //get events
+        $eventIds = array();
         $ret['events'] = array();
         $sql = 'SELECT * FROM bak_jreviews_content as jc LEFT JOIN bak_content as c ON jc.contentid = c.id
          LEFT JOIN bak_jreviews_listing_totals as r ON r.listing_id = c.id
@@ -170,6 +171,7 @@ class Place extends DefaultClass
             $tmp = array();
             $tmp['title'] = $row['title'];
             $tmp['id'] = $row['id'];
+            $eventIds[] = $row['id'];
             $tmp['date'] = date('D, d M Y', strtotime($row['jr_eventday']));
             if ($row['jr_timestart'] != '') {
                 $tmp['date'] .= ' at ' . $row['jr_timestart'];
@@ -210,6 +212,7 @@ class Place extends DefaultClass
             $tmp = array();
             $tmp['title'] = $row['title'];
             $tmp['id'] = $row['id'];
+            $eventIds[] = $row['id'];
             $tmp['date'] = date('D, d M Y', strtotime($row['jr_eventday']));
             if ($row['jr_timestart'] != '') {
                 $tmp['date'] .= ' at ' . $row['jr_timestart'];
@@ -244,7 +247,7 @@ class Place extends DefaultClass
 
             $sql = "SELECT t.ticketid, m.title_ticket FROM bak_we_ticket_ticket AS  t
             JOIN bak_we_ticket_matrice AS m ON t.matrix_id = m.ticketid
-            WHERE t.userid = " . $userId . " AND m.related_entry = " . $_GET['id'];
+            WHERE t.userid = " . $userId . " AND (m.related_entry = " . $_GET['id'] . " OR m.related_entry IN (" . implode(",", $eventIds) . "))";
             $result = $this->conn->query($sql);
             while ($row = $result->fetch_assoc()) {
                 $tmp = array();
