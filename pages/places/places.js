@@ -91,7 +91,11 @@ Page({
   setPlaces: function(places) {
     var first = [];
     var second = [];
-    for (var i = 0; i < 3; i++) {
+    var end = 3;
+    if (places.length < 3) {
+      end = places.length;
+    }
+    for (var i = 0; i < end; i++) {
       first.push(places[i]);
     }
     for (var j = 3; j < places.length; j++) {
@@ -146,13 +150,13 @@ Page({
       }
     });
   },
-  nextPage: function () {
+  nextPage: function() {
     this.setData({
       page: this.data.page + 1
     })
     this.search('');
   },
-  previousPage: function () {
+  previousPage: function() {
     this.setData({
       page: this.data.page - 1
     })

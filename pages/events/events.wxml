@@ -1,19 +1,35 @@
 <view class="container">
   <menu></menu>
   <view class="separator"></view>
-  <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
-    <view class="ad-title">
-      <text>{{gal.title}}</text>
-    </view>
-    <view class="ad-image">
-      <image src="https://www.tianjinexpats.com/{{gal.img}}"></image>
-    </view>
-  </view>
-  <view class="separator"></view>
-  
   <view class="center">Incoming Events</view>
   <view class="art-list">
-    <view wx:for="{{events}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.id}}" bindtap="goto">
+    <view wx:for="{{eventsFirst}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.id}}" bindtap="goto">
+      <view class="art-img flex-item">
+        <image src="{{art.img}}"></image>
+      </view>
+      <view class="art-text flex-item">
+        <view>
+          <text class="">{{art.title}}</text>
+        </view>
+        <view>
+          <text>{{art.date}}</text>
+        </view>
+        <view wx:if="{{art.end}}">
+          <text>till {{art.end}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="separator"></view>    
+    <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
+      <view class="ad-title">
+        <text>{{gal.title}}</text>
+      </view>
+      <view class="ad-image">
+        <image src="https://www.tianjinexpats.com/{{gal.img}}"></image>
+      </view>
+    </view>
+    <view class="separator"></view>
+    <view wx:for="{{eventsSecond}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.id}}" bindtap="goto">
       <view class="art-img flex-item">
         <image src="{{art.img}}"></image>
       </view>

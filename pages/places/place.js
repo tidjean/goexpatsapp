@@ -193,9 +193,17 @@ Page({
       }
     });
   },
-  goticket: function (event) {
+  goticket: function(event) {
     wx.navigateTo({
       url: '../tickets/ticket?id=' + event.currentTarget.dataset.ticketid,
+      success: function(res) {},
+      fail: function(res) {},
+      complete: function(res) {},
+    })
+  },
+  edit: function() {
+    wx.navigateTo({
+      url: '../page/iframe?url=XXXX',
       success: function(res) {},
       fail: function(res) {},
       complete: function(res) {},

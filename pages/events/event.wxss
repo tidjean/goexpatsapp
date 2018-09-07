@@ -55,7 +55,6 @@
 }
 
 .tabs {
-  margin-top: 15px;
   display: flex;
   flex-direction: row;
   width: 100%;

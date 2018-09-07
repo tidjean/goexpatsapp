@@ -8,31 +8,31 @@ Page({
     gal: {},
     markers: [],
     currentTab: 'infos',
-    longTitle:'short'
+    longTitle: 'short'
   },
-  goTo: function (event) {
+  goTo: function(event) {
     wx.redirectTo({
       url: '../' + event.currentTarget.dataset.url
     })
   },
-  gotoPlace: function (event) {
+  gotoPlace: function(event) {
     wx.navigateTo({
       url: '../places/place?id=' + this.data.event.location.id
     })
   },
-  tab: function (event) {
+  tab: function(event) {
     this.setData({
       currentTab: event.currentTarget.dataset.tab
     });
   },
-  postReview: function () {
+  postReview: function() {
     wx.navigateTo({
       url: '../places/review_post?id=' + this.data.event.id
     });
   },
-  showPicture: function () {
+  showPicture: function() {
     var urls = [];
-    this.data.event.pictures.forEach(function (e, i) {
+    this.data.event.pictures.forEach(function(e, i) {
       urls.push("https://www.tianjinexpats.com/media/reviews/photos/" + e);
     });
     wx.previewImage({
@@ -40,12 +40,12 @@ Page({
       urls: urls // 需要预览的图片http链接列表 
     })
   },
-  makecall: function () {
+  makecall: function() {
     wx.makePhoneCall({
       phoneNumber: this.data.event.contact_tel
     });
   },
-  copyMail: function () {
+  copyMail: function() {
     wx.setClipboardData({
       data: this.data.event.contact_email,
     });
@@ -55,7 +55,7 @@ Page({
       duration: 2000
     })
   },
-  copyWechat: function () {
+  copyWechat: function() {
     wx.setClipboardData({
       data: this.data.event.contact_wechat,
     });
@@ -65,7 +65,7 @@ Page({
       duration: 2000
     })
   },
-  openUrl: function () {
+  openUrl: function() {
     wx.setClipboardData({
       data: this.data.event.contact_we,
     });
@@ -75,7 +75,7 @@ Page({
       duration: 2000
     })
   },
-  showmap: function () {
+  showmap: function() {
     var that = this;
     wx.openLocation({
       latitude: parseFloat(that.data.event.location.jr_latitude),
@@ -85,7 +85,7 @@ Page({
       address: that.data.event.location.address
     });
   },
-  GotoAddress: function (event) {
+  GotoAddress: function(event) {
     var where = event.currentTarget.dataset.where;
     if (where == 'home') {
       where = 'index';
@@ -94,12 +94,12 @@ Page({
       url: '../' + where + '/' + where
     });
   },
-  goDesc: function () {
+  goDesc: function() {
     wx.redirectTo({
       url: '../page/description?id=' + this.data.event.id
     })
   },
-  showmap: function () {
+  showmap: function() {
     var that = this;
     wx.openLocation({
       latitude: parseFloat(that.data.event.location.jr_latitude),
@@ -109,21 +109,21 @@ Page({
       // address: that.data.event.location.address
     });
   },
-  moment: function () {
+  moment: function() {
     wx.navigateTo({
       url: '../moment/moment?id=' + this.data.event.id
     })
   },
-  buyTicket: function () {
+  buyTicket: function() {
     var that = this;
     wx.showLoading({
       title: 'Loading',
     });
     wx.showNavigationBarLoading();
     wx.login({
-      success: function (resL) {
+      success: function(resL) {
         wx.getUserInfo({
-          success: function (res) {
+          success: function(res) {
             that.setData({
               code: resL.code
             });
@@ -135,7 +135,7 @@ Page({
               url: 'https://www.tianjinexpats.com/api.php?object=user&action=get',
               method: 'POST',
               data: data,
-              success: function (res2) {
+              success: function(res2) {
                 wx.hideLoading();
                 wx.hideNavigationBarLoading();
 
@@ -147,7 +147,7 @@ Page({
                     content: 'Please create an account. You must have an accout to access to your tickets.',
                     confirmText: "Ok",
                     showCancel: false,
-                    success: function (res) {
+                    success: function(res) {
                       if (res.confirm) {
                         wx.redirectTo({
                           url: '../account/account'
@@ -175,7 +175,7 @@ Page({
                     data: data,
                     header: {},
                     method: 'POST',
-                    success: function (resPrepaid) {
+                    success: function(resPrepaid) {
                       var timeStamp = Math.floor(Date.now() / 1000);
                       var nonceStr = makeid();
                       wx.hideLoading();
@@ -186,7 +186,7 @@ Page({
                         package: resPrepaid.data.package,
                         signType: 'MD5',
                         paySign: resPrepaid.data.paySign,
-                        success: function (res) {
+                        success: function(res) {
 
 
                           var dataTicket = that.data.event.ticket;
@@ -195,7 +195,7 @@ Page({
                             url: 'https://www.tianjinexpats.com/api.php?object=ticket&action=buy',
                             data: dataTicket,
                             method: 'POST',
-                            success: function (res) {
+                            success: function(res) {
                               wx.showModal({
                                 title: 'Transaction succeed',
                                 content: 'Thank you for your purchase you will find your ticket in the Wallet.',
@@ -203,14 +203,14 @@ Page({
                               });
                               console.log(res);
                             },
-                            fail: function (res) { },
-                            complete: function (res) { },
+                            fail: function(res) {},
+                            complete: function(res) {},
                           })
                         },
-                        fail: function (res) { },
+                        fail: function(res) {},
                       })
                     },
-                    fail: function (res) {
+                    fail: function(res) {
                       console.log('fail prepayid', res);
                       wx.hideLoading();
                       wx.hideNavigationBarLoading();
@@ -218,13 +218,13 @@ Page({
                   });
                 }
               },
-              fail: function () {
+              fail: function() {
                 wx.hideLoading();
                 wx.hideNavigationBarLoading();
               }
             })
           },
-          fail: function (res) {
+          fail: function(res) {
             wx.hideLoading();
             wx.hideNavigationBarLoading();
 
@@ -236,12 +236,12 @@ Page({
               content: 'Please allow us to get your wechat nickname and create account. You must have an accout to access to your tickets.',
               confirmText: "Ok",
               showCancel: false,
-              success: function (res) {
+              success: function(res) {
                 if (res.confirm) {
                   wx.openSetting({
-                    complete: function () {
+                    complete: function() {
                       wx.openSetting({
-                        complete: function () {
+                        complete: function() {
                           wx.redirectTo({
                             url: '../index/index'
                           })
@@ -261,7 +261,7 @@ Page({
     var that = this;
     wx.request({
       url: 'https://www.tianjinexpats.com/api.php?object=event&action=get&id=' + id + "&code=" + code,
-      success: function (res) {
+      success: function(res) {
         var markers = [];
         markers.push({
           longitude: res.data.obj.jr_longitude,
@@ -281,11 +281,18 @@ Page({
       }
     });
   },
-
+  edit: function() {
+    wx.navigateTo({
+      url: '../page/iframe?url=XXXX',
+      success: function(res) {},
+      fail: function(res) {},
+      complete: function(res) {},
+    })
+  },
   /**
    * 生命周期函数--监听页面加载
    */
-  onLoad: function (options) {
+  onLoad: function(options) {
     console.log('id:::', options.id);
     var that = this;
     wx.showLoading({
@@ -293,17 +300,16 @@ Page({
     });
     wx.showNavigationBarLoading();
 
-    wx.showNavigationBarLoading();
     wx.login({
-      success: function (resL) {
+      success: function(resL) {
         wx.getUserInfo({
-          success: function (usr) {
+          success: function(usr) {
             that.getEvent(options.id, resL.code);
             that.setData({
               user: usr.userInfo.nickName
             })
           },
-          fail: function () {
+          fail: function() {
             that.getEvent(options.id, "anonymous");
             that.setData({
               user: "anonymous"
@@ -311,7 +317,7 @@ Page({
           }
         });
       },
-      fail: function () {
+      fail: function() {
         that.getEvent(options.id, "anonymous");
         that.setData({
           user: "anonymous"
@@ -321,7 +327,7 @@ Page({
 
     wx.request({
       url: 'https://www.tianjinexpats.com/api.php?object=gallery&action=get',
-      success: function (res) {
+      success: function(res) {
         that.setData({
           gal: res.data.obj
         });
@@ -332,54 +338,54 @@ Page({
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
-  onReady: function () {
+  onReady: function() {
 
   },
 
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow: function () {
+  onShow: function() {
 
   },
 
   /**
    * 生命周期函数--监听页面隐藏
    */
-  onHide: function () {
+  onHide: function() {
 
   },
 
   /**
    * 生命周期函数--监听页面卸载
    */
-  onUnload: function () {
+  onUnload: function() {
 
   },
 
   /**
    * 页面相关事件处理函数--监听用户下拉动作
    */
-  onPullDownRefresh: function () {
+  onPullDownRefresh: function() {
 
   },
 
   /**
    * 页面上拉触底事件的处理函数
    */
-  onReachBottom: function () {
+  onReachBottom: function() {
 
   },
 
   /**
    * 用户点击右上角分享
    */
-  onShareAppMessage: function () {
+  onShareAppMessage: function() {
     return {
       title: this.data.event.title,
       path: '/pages/events/event?id=' + this.data.event.id,
-      success: function (res) { },
-      fail: function (res) { }
+      success: function(res) {},
+      fail: function(res) {}
     }
   }
 })

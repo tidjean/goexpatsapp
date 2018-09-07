@@ -82,6 +82,7 @@ class Place extends DefaultClass
         LEFT JOIN bak_jreviews_listing_totals as r ON r.listing_id = c.id
         WHERE c.`id` = " . $_GET['id'];
         $result = $this->conn->query($sql);
+
         $ret = array();
         while ($row = $result->fetch_assoc()) {
             //get the tags
@@ -123,7 +124,7 @@ class Place extends DefaultClass
         }
 
         //get the pictures
-        $sql = "SELECT * FROM `bak_jreviews_media` WHERE `listing_id` = " . $_GET['id'];
+        $sql = "SELECT * FROM `bak_jreviews_media` WHERE `listing_id` = " . $_GET['id'] . " ORDER BY ordering ASC";
         $result = $this->conn->query($sql);
         $ret['pictures'] = array();
         while ($row = $result->fetch_assoc()) {
@@ -247,7 +248,12 @@ class Place extends DefaultClass
 
             $sql = "SELECT t.ticketid, m.title_ticket FROM bak_we_ticket_ticket AS  t
             JOIN bak_we_ticket_matrice AS m ON t.matrix_id = m.ticketid
-            WHERE t.userid = " . $userId . " AND (m.related_entry = " . $_GET['id'] . " OR m.related_entry IN (" . implode(",", $eventIds) . "))";
+            WHERE t.userid = " . $userId;
+            if (count($eventIds) > 0) {
+                $sql .= " AND (m.related_entry = " . $_GET['id'] . " OR m.related_entry IN (" . implode(",", $eventIds) . "))";
+            } else {
+                $sql .= " AND m.related_entry = " . $_GET['id'];
+            }
             $result = $this->conn->query($sql);
             while ($row = $result->fetch_assoc()) {
                 $tmp = array();
@@ -256,6 +262,9 @@ class Place extends DefaultClass
                 $voucher[] = $tmp;
             }
         }
+
+        // test if the user is owner
+        $ret['owner'] = $userId == $ret['created_by'];
         $ret['voucher'] = $voucher;
 
         echo json_encode(array('success' => true, 'obj' => $this->utf8ize($ret)), JSON_UNESCAPED_UNICODE);

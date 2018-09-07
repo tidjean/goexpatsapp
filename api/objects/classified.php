@@ -28,6 +28,8 @@ class Classified extends DefaultClass
 
     public function get()
     {
+        $userId = $this->getUserUID();
+
         $sql = "SELECT *
         FROM `bak_jreviews_content` as jc
         LEFT JOIN `bak_content` as c ON jc.contentid = c.id
@@ -52,6 +54,8 @@ class Classified extends DefaultClass
         while ($row = $result->fetch_assoc()) {
             $ret['pictures'][] = $row['rel_path'] . $row['filename'] . '.' . $row['file_extension'];
         }
+
+        $ret['owner'] = $userId == $ret['created_by'];
 
         echo json_encode(array('success' => true, 'obj' => $ret), JSON_UNESCAPED_UNICODE);
     }
@@ -114,7 +118,7 @@ class Classified extends DefaultClass
 
         $sql = "INSERT INTO `bak_content` (`title`, `created_by_alias`, `alias`, `introtext`, `fulltext`, `images`, `urls`, `attribs`, `metadesc`, `metakey`, `metadata`, `language`, `xreference`, `fakehits`, `appview`, `created_by`, `publish_up`, `created`, `catid`, `access`, `publish_down` )
             VALUES ( '" . $_POST['title'] . "', '" . $alias . "', '" . $aliasTitle . "', '" . $_POST['description'] . "', '" . $_POST['description'] . "', '', '', '', '', '', '', '', '', 0, 0, '" . $userId . "', NOW(), NOW() , '" . $catid . "', 1, '0000-00-00 00:00:00')"; // Insert bak_content
-            // var_dump($sql);die();
+        // var_dump($sql);die();
         $this->conn->query($sql);
         if ($this->conn->error != '') {
             echo json_encode(array('success' => false, 'message' => 'Insert content error: ' . $this->conn->error));

@@ -60,12 +60,19 @@
   display: inline-block;
 }
 
+.pagination {
+  background: #f4f4f4;
+}
+
 .between {
+  background: #f4f4f4;  
   display: inline-block;
   width: calc(100% - 300px);
   height: 1px;
 }
+
 .one-between {
+  background: #f4f4f4;  
   display: inline-block;
   width: calc(100% - 150px);
   height: 1px;

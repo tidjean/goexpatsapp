@@ -10,6 +10,13 @@
       </swiper-item>
     </swiper>
   </view>
+  <view class="separator"></view>
+
+  <button wx:if="{{place.owner}}" bindtap="edit">
+    edit
+  </button>
+  <view class="separator"></view>
+
   <view class="tabs">
     <view wx:if="{{currentTab == 'infos'}}" class="flex-item tab" data-tab="infos" bindtap="tab">
       <image src="../../pictures/menu_icon/info-on.png"></image>

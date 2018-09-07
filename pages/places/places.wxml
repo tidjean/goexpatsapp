@@ -60,7 +60,7 @@
     </view>
   </view>
   <view class="separator"></view>
-  <view>
+  <view class="pagination">
     <button class="previous" bindtap='previousPage' wx:if="{{page != 0}}">Previous page</button>
     <view class="between" wx:if="{{page != 0}}">
     </view>

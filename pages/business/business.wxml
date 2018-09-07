@@ -32,11 +32,6 @@
       <view>
         <image class="img-feed" src="../../pictures/feeds/business.png"></image>
       </view>
-      <view class="shareButton">
-        <button>
-          Share
-        </button>  
-      </view>
     </view>
   </view>
 </view>

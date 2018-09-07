@@ -88,7 +88,7 @@ class Event extends DefaultClass
         }
 
         //get the pictures
-        $sql = "SELECT * FROM `bak_jreviews_media` WHERE `listing_id` = " . $_GET['id'];
+        $sql = "SELECT * FROM `bak_jreviews_media` WHERE `listing_id` = " . $_GET['id'] . " ORDER BY ordering ASC";
         $result = $this->conn->query($sql);
         $ret['pictures'] = array();
         while ($row = $result->fetch_assoc()) {
@@ -141,6 +141,8 @@ class Event extends DefaultClass
             }
         }
         $ret['voucher'] = $voucher;
+
+        $ret['owner'] = $userId == $ret['created_by'];
 
         echo json_encode(array('success' => true, 'obj' => $this->utf8ize($ret)), JSON_UNESCAPED_UNICODE);
     }

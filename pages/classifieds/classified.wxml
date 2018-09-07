@@ -10,10 +10,15 @@
       </swiper-item>
     </swiper>
   </view>
-
   <view class="separator"></view>
+
   <view class="center">{{classified.title}}</view>
   <view class="date">{{classified.date}}</view>
+  <view class="separator"></view>
+
+  <button bindtap="edit">
+    edit
+  </button>
   <view class="separator"></view>
 
   <view class="infos_cont">

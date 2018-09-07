@@ -14,6 +14,13 @@
   <view class="title {{longTitle}}">
     <text>{{place.title}}</text>
   </view>
+  <view class="separator"></view>
+
+  <button wx:if="{{place.owner}}" bindtap="edit">
+    edit
+  </button>
+  <view class="separator"></view>
+
   <view class="note">
     <view class="rating">
       Rating :
@@ -28,12 +35,12 @@
     </view>
   </view>
 
-<view wx:if="place.voucher.length > 0">
+  <view wx:if="place.voucher.length > 0">
     <view class="infos label first">
       <image class="icon"></image>
       <text>
-        Voucher {{place.voucher[0].id}}
-        </text>
+        Voucher
+      </text>
     </view>
     <view class="infos" wx:for="{{place.voucher}}" wx:key="ticket.id" wx:for-item="ticket">
       <image class="icon" src="../../pictures/infos_icons/time.png"></image>
