@@ -98,6 +98,7 @@ Page({
     for (var i = 0; i < end; i++) {
       first.push(places[i]);
     }
+    places = places.slice(0,10);
     for (var j = 3; j < places.length; j++) {
       second.push(places[j]);
     }

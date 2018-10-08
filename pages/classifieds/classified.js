@@ -56,10 +56,11 @@ Page({
     })
   },
   getClassified: function(id, code) {
+    var that = this;
     wx.request({
-      url: 'https://www.tianjinexpats.com/api.php?object=classified&action=get&id=' + options.id,
+      url: 'https://www.tianjinexpats.com/api.php?object=classified&action=get&id=' + id,
       success: function(res) {
-        res.data.obj.id = options.id;
+        res.data.obj.id = id;
         that.setData({
           classified: res.data.obj,
         });

@@ -132,6 +132,7 @@ class DefaultClass
 
     public function getImage($row)
     {
+        $default_footer_value = sprintf(__('Copyright &copy; %1$s %2$s. All rights reserved.', 'colormag'), date('Y'), $site_link) . '<br>';
         $img = '';
         $image = json_decode($row['images'])->image_fulltext;
         if ($image == false) {
