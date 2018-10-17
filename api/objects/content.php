@@ -132,7 +132,7 @@ class Content extends DefaultClass
     public function getDescription()
     {
         $id = $_GET['id'];
-        // $page = file_get_html('https://www.tianjinexpats.com/article/?id=' . $id);
+        // $page = file_get_html('https://tianjin.goexpats.com/article/?id=' . $id);
 
         // var_dump($page);die($id);
         // $page = preg_replace('<<link href="/templates/rt_cerulean/css-compiled/master-bc356b2d257df99b5110c5facdec2857.css" rel="stylesheet" type="text/css" />>', '', $page);
@@ -141,7 +141,7 @@ class Content extends DefaultClass
 
         $header = '<head>
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	    <base href="https://www.tianjinexpats.com/" />
+	    <base href="https://tianjin.goexpats.com/" />
 	<link href="/index.php?format=feed&amp;type=rss" rel="alternate" type="application/rss+xml" title="RSS 2.0" />
 	<link href="/index.php?format=feed&amp;type=atom" rel="alternate" type="application/atom+xml" title="Atom 1.0" />
 	<link href="/plugins/system/rokbox/assets/styles/rokbox.css" rel="stylesheet" type="text/css" />

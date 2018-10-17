@@ -356,12 +356,12 @@ class Place extends DefaultClass
 
         // echo json_encode(array('success' => true), JSON_UNESCAPED_UNICODE);
 
-        // file_get_contents("https://www.tianjinexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=recalculateRatingRanks");
-        // file_get_contents("https://www.tianjinexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep1&");
-        // file_get_contents("https://www.tianjinexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep2&success=true&str=");
-        // file_get_contents("https://www.tianjinexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep3&success=true&str=");
-        // file_get_contents("https://www.tianjinexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep4&success=true&str=");
-        // file_get_contents("https://www.tianjinexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep5&success=true&str=");
+        // file_get_contents("https://tianjin.goexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=recalculateRatingRanks");
+        // file_get_contents("https://tianjin.goexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep1&");
+        // file_get_contents("https://tianjin.goexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep2&success=true&str=");
+        // file_get_contents("https://tianjin.goexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep3&success=true&str=");
+        // file_get_contents("https://tianjin.goexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep4&success=true&str=");
+        // file_get_contents("https://tianjin.goexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep5&success=true&str=");
 
         $app = JFactory::getApplication('site');
 

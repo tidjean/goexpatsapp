@@ -37,8 +37,8 @@ class DefaultClass
             $d = str_replace(' </span>', '&nbsp;</span> ', $d);
             $d = str_replace(' <span', '&nbsp;<span', $d);
             $d = html_entity_decode($d);
-            $d = str_replace('src="', 'src="https://www.tianjinexpats.com/', $d);
-            $d = str_replace('https://www.tianjinexpats.com/https://www.tianjinexpats.com', 'https://www.tianjinexpats.com', $d);
+            $d = str_replace('src="', 'src="https://tianjin.goexpats.com/', $d);
+            $d = str_replace('https://tianjin.goexpats.com/https://tianjin.goexpats.com', 'https://tianjin.goexpats.com', $d);
             $d = str_replace('<img', '<img style="width:100%;"', $d);
             return $d;
         }
@@ -170,7 +170,7 @@ class DefaultClass
             if (!file_exists($dest)) {
                 $this->image_resize($img, $dest, 50, 50, 1);
             }
-            $img = 'https://www.tianjinexpats.com/' . $dest;
+            $img = 'https://tianjin.goexpats.com/' . $dest;
         }
         return $img;
     }

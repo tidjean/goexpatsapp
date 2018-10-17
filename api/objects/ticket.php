@@ -27,7 +27,7 @@ class Ticket extends DefaultClass
             $tmp = array();
             $tmp['id'] = $row['ticketid'];
             $tmp['title'] = $matrix['title_ticket'];
-            $tmp['image'] = 'https://www.tianjinexpats.com/ticket/raw_design/' . $row[tickename];
+            $tmp['image'] = 'https://tianjin.goexpats.com/ticket/raw_design/' . $row[tickename];
             $tmp['listing'] = array();
             $tmp['listing']['id'] = $matrix[related_entry];
             $tmp['listing']['title'] = $matrix['title'];
@@ -82,11 +82,11 @@ class Ticket extends DefaultClass
         $unik = "to_del" . $row[wecheck];
 
         if (($row[filename]) == ($row[wecheck])) {
-            $url = "https://www.tianjinexpats.com/ticket/tmp_qrcode/" . $unik . "result.png";
+            $url = "https://tianjin.goexpats.com/ticket/tmp_qrcode/" . $unik . "result.png";
             echo json_encode(array('success' => true, 'url' => $url), JSON_UNESCAPED_UNICODE);
         } else {
 
-            QRcode::png('https://www.tianjinexpats.com/api.php?object=ticket&action=scan&id=' . $ticketid . '&code=' . $row[wecheck], 'ticket/tmp_qrcode/' . $unik . 'qr.png', 'L', 4, 1);
+            QRcode::png('https://tianjin.goexpats.com/api.php?object=ticket&action=scan&id=' . $ticketid . '&code=' . $row[wecheck], 'ticket/tmp_qrcode/' . $unik . 'qr.png', 'L', 4, 1);
 
             //exec("convert ticket/tmp_qrcode/".$unik."qr.png -resize 120x120 convert ticket/tmp_qrcode/".$unik."qr.png");
 
@@ -108,7 +108,7 @@ class Ticket extends DefaultClass
             $updatedb = "UPDATE bak_we_ticket_ticket SET filename=wecheck WHERE ticketid=" . $ticketid . ";";
             $this->conn->query($updatedb);
 
-            $url = "https://www.tianjinexpats.com/ticket/tmp_qrcode/" . $unik . "result.png";
+            $url = "https://tianjin.goexpats.com/ticket/tmp_qrcode/" . $unik . "result.png";
             echo json_encode(array('success' => true, 'url' => $url), JSON_UNESCAPED_UNICODE);
         }
     }
@@ -293,7 +293,7 @@ NOT IN (SELECT ID FROM bak_we_ticket_users WHERE 1);";
         if (($row[filename]) == ($row[wecheck])) {
         } else {
 
-            QRcode::png('https://www.tianjinexpats.com/api.php?object=ticket&action=scan&id=' . $ticketid . '&code=' . $row[wecheck], 'ticket/tmp_qrcode/' . $unik . 'qr.png', 'L', 4, 1);
+            QRcode::png('https://tianjin.goexpats.com/api.php?object=ticket&action=scan&id=' . $ticketid . '&code=' . $row[wecheck], 'ticket/tmp_qrcode/' . $unik . 'qr.png', 'L', 4, 1);
 
             exec("convert ticket/raw_design/" . $row[tickename] . " -page +540+220 ticket/tmp_qrcode/" . $unik . "qr.png -flatten ticket/tmp_qrcode/" . $unik . "result.png");
 
