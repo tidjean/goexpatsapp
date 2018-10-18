@@ -240,7 +240,7 @@ class Place extends DefaultClass
 
     public function getAllReviews()
     {
-        $sql = "SELECT c.title as title , r.title as titleReview, jc.contentid, r.rating, c.created, c.images
+        $sql = "SELECT c.title as title , r.title as titleReview, r.name as nameAuthor, jc.contentid, r.rating, c.created, c.images
                 FROM `bak_jreviews_comments` as r
                 JOIN bak_jreviews_content as jc ON jc.contentid = r.pid
                 LEFT JOIN bak_content as c ON jc.contentid = c.id
@@ -255,6 +255,7 @@ class Place extends DefaultClass
             $tmp['rating_png'] = round($row['rating'] * 2, 0) / 2;
             $tmp['created'] = date('d/m/Y', strtotime(substr($row['created'], 0, 10)));
             $tmp['title'] = $row['title'];
+            $tmp['name'] = $row['nameAuthor'];
 
             $tmp['titleReview'] = $row['titleReview'];
             $tmp['idReview'] = $row['contentid'];

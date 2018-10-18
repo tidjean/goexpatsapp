@@ -10,7 +10,9 @@
   width: 25%;
   /* min-height:85px; */
   text-align: center;
-  float: left;
+  /* float: left; */
+  display:inline-block;
+  color: white;
 }
 
 .menu-item image {
@@ -40,9 +42,9 @@ menu {
 }
 .bar-menu {
   width: 100%;
-  border-top: 1px solid gray;
-  border-bottom: 1px solid gray;
-  height: 80px;
+  /* border-top: 1px solid gray; */
+  /* border-bottom: 1px solid gray; */
+  height: 60px;
   padding-top: 4px;
   /* padding-bottom: 2px;  *//* margin-bottom: 3px; *//* background: #f9f9f9; */
 }
@@ -70,4 +72,32 @@ menu {
   line-height: inherit;
   color: black;
   border: 1px solid transparent !important;
+}
+
+.menu_bottom {
+  position: fixed;
+  bottom: 0px;
+  left: 0px;
+  background: white;
+  width: 100%;
+  border: none;
+  box-shadow: 0px 0px 10px gray;
+  z-index: 9;
+}
+
+.menu_rigth {
+  position: fixed;
+  bottom: 100px;
+  right: 5px;
+  z-index: 9;
+}
+
+.menu_bottom .display-menu-item image {
+  width:40px;
+  height: 40px;
+}
+
+.menu_rigth image{
+  width: 30px;
+  height: 30px;
 }
