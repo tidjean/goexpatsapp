@@ -272,7 +272,7 @@ class Place extends DefaultClass
 
     public function getAllReviews()
     {
-        $sql = "SELECT c.title as title , r.title as titleReview, jc.contentid, r.rating, c.created, c.images
+        $sql = "SELECT c.title as title , r.title as titleReview, r.name as nameAuthor, jc.contentid, r.rating, c.created, c.images
                 FROM `bak_jreviews_comments` as r
                 JOIN bak_jreviews_content as jc ON jc.contentid = r.pid
                 LEFT JOIN bak_content as c ON jc.contentid = c.id
@@ -287,6 +287,7 @@ class Place extends DefaultClass
             $tmp['rating_png'] = round($row['rating'] * 2, 0) / 2;
             $tmp['created'] = date('d/m/Y', strtotime(substr($row['created'], 0, 10)));
             $tmp['title'] = $row['title'];
+            $tmp['name'] = $row['nameAuthor'];
 
             $tmp['titleReview'] = $row['titleReview'];
             $tmp['idReview'] = $row['contentid'];
@@ -388,12 +389,12 @@ class Place extends DefaultClass
 
         // echo json_encode(array('success' => true), JSON_UNESCAPED_UNICODE);
 
-        // file_get_contents("https://www.tianjinexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=recalculateRatingRanks");
-        // file_get_contents("https://www.tianjinexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep1&");
-        // file_get_contents("https://www.tianjinexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep2&success=true&str=");
-        // file_get_contents("https://www.tianjinexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep3&success=true&str=");
-        // file_get_contents("https://www.tianjinexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep4&success=true&str=");
-        // file_get_contents("https://www.tianjinexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep5&success=true&str=");
+        // file_get_contents("https://tianjin.goexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=recalculateRatingRanks");
+        // file_get_contents("https://tianjin.goexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep1&");
+        // file_get_contents("https://tianjin.goexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep2&success=true&str=");
+        // file_get_contents("https://tianjin.goexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep3&success=true&str=");
+        // file_get_contents("https://tianjin.goexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep4&success=true&str=");
+        // file_get_contents("https://tianjin.goexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep5&success=true&str=");
 
         $app = JFactory::getApplication('site');
 

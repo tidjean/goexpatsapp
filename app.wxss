@@ -1,5 +1,7 @@
 /**app.wxss**/
 
+/* 4878c0 */
+
 .container {
   height: 100%;
   display: flex;
@@ -7,7 +9,7 @@
   justify-content: space-between;
   box-sizing: border-box;
   overflow: hidden;
-  background: #f4f4f4;
+  background: #fff;
   padding: 0px 10px;
 }
 
@@ -17,45 +19,75 @@
 }
 
 view {
-  background: white;
+  /* background: white;
+   *//* width: 100%; */
+  display: block;
 }
 
 /*List article  */
 
 .art-item {
-  padding: 20px 0px;
+  /* padding: 20px 0px; */
   font-size: 13px;
   text-align: left;
   width: 100%;
-  border-top: 1px solid #f4f4f4;
-  /* color:#73a0cf; *//* margin-left:20px; *//* margin-right:20px; */
-  display: flex;
-  flex-direction: row;
+  background: #f7f7f7;
+  border-radius: 15px;
+  margin-bottom: 10px;
 }
-
-/* 
-.art-item:nth-child(2n+1) {
-  background: #f9f9f9;
-}
-
-.art-item:nth-child(2n+1) view {
-  background: #f9f9f9;
-} */
 
 .art-img {
-  width: 50px;
-  height: 50px;
-  /* float:left; */
+  margin-top:15px;
+  display: inline-block;
+}
+
+.art-img image {
+  width: 100px;
+  height: 75px;
+  border-radius: 15px;
 }
 
 .art-text {
   padding-left: 10px;
-  width: 100%;
+  padding-top: 15px;
+  /* width: 100%; */
+  display: inline-block;
+  width: calc(100% - 140px);
+  position: absolute;
 }
 
-.art-img image {
+.art-item .user {
+  display: inline-block;
+}
+
+.art-item .user .photo {
+  display: inline-block;
   width: 50px;
   height: 50px;
+  background: #4878c0;
+  border-radius: 50px;
+}
+
+.art-item .user .photo image {
+  width: 40px;
+  height: 40px;
+  border-radius: 40px;
+  margin-top: 5px;
+  margin-left: 5px;
+}
+
+.art-item .user .name {
+  display: inline-block;
+  background: #4878c0;
+  height: 30px;
+  line-height: 30px;
+  border-radius: 15px;
+  padding: 0px 15px;
+  position: relative;
+  top: -13px;
+  left: -15px;
+  z-index: -1;
+  color:white;
 }
 
 /* Gallery  */
@@ -115,7 +147,7 @@ view {
   margin: auto; */
   height: 15px;
   width: 100%;
-  background: #f4f4f4;
+  /* background: #f4f4f4; */
 }
 
 .image_rating {
@@ -180,6 +212,10 @@ view {
 textarea {
   width: inherit;
   background: white;
+}
+
+input {
+  height: 30px;
 }
 
 .inputContnaire {
@@ -261,7 +297,7 @@ button {
 
 .infos image {
   width: 25px;
-  height:25px;
+  height: 25px;
 }
 
 .infos image, .infos .text, .arrow {
@@ -277,7 +313,6 @@ button {
   padding-right: 5px;
 }
 
-
 .infos image, .infos text, .arrow {
   padding: 15px 0px;
 }
@@ -285,7 +320,6 @@ button {
 .infos text {
   width: calc(100% - 60px);
 }
-
 
 .showPicture view {
   height: 150px;

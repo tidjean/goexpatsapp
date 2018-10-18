@@ -71,7 +71,7 @@
       <view class="infos label">
         <image class="icon"></image>
         <text>
-            Sign in with you credentials from www.tianjinexpats.com
+            Sign in with you credentials from tianjin.goexpats.com
         </text>
       </view>
       <form bindsubmit="linkAccount">
@@ -106,7 +106,7 @@
     </view>
     <view class="separator_form"></view>
     <view class="body" wx:if="{{action == 'Save'}}">
-      Use this login/password to login to www.tianjinexpats.com
+      Use this login/password to login to tianjin.goexpats.com
     </view>
     <view class="separator_form"></view>
 

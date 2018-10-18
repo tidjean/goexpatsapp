@@ -1,14 +1,14 @@
 {
 	"description": "Tianjin Expats wechat App。",
 	"setting": {
-		"urlCheck": true,
+		"urlCheck": false,
 		"es6": true,
 		"postcss": true,
 		"minified": true,
 		"newFeature": true
 	},
 	"compileType": "miniprogram",
-	"libVersion": "1.9.1",
+	"libVersion": "2.3.0",
 	"appid": "wx57d2f234802d3fda",
 	"projectname": "TianjinExpatsApp",
 	"isGameTourist": false,

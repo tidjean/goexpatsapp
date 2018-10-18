@@ -1,16 +1,28 @@
 /**index.wxss**/
 
 .container_index {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  /**padding: 20px 0;**/
-  box-sizing: border-box;
-  background: #f8f8f8;
-  overflow: hidden;
-  padding: 0px 10px;
+  padding: 0px 20px;
+  margin-bottom:60px;
+}
+
+.topBlueBloc {
+  background: #4878c0;
+  padding: 20px 10px;
+}
+
+.topBlueBloc input {
+  width: calc(100% - 60px);
+  padding-left: 10px;
+  border: 1px solid gray;
+  border-radius: 10px;
+  display: inline-block;
+  background: white;
+}
+
+.topBlueBloc image {
+  width: 30px;
+  height: 30px;
+  margin-left: 10px;
 }
 
 .block_list {
@@ -31,4 +43,53 @@
 
 .cont {
   width: 100%;
+}
+
+.sponso_places {
+  height: 200px;
+  border-radius: 15px;
+  box-shadow: 3px 6px 10px gray;
+  /* margin-top: 10px; */
+}
+
+.sponso_place_image image {
+  height: 100px;
+  width: 100%;
+  
+  background: gray;
+  border-top-left-radius: 15px;
+  border-top-right-radius: 15px;
+}
+
+.sponso_place_title {
+  background-color: #4878c0;
+  color: white;
+  position: relative;
+  height: 40px;
+  max-height: 40px;  
+  line-height: 40px;
+  padding: 5px 15px;
+  border-radius: 15px;
+  padding-left: 15px;
+  padding-right: 15px;
+  margin-left: 20px;
+  display: inline;
+  top: -25px;
+}
+
+.sponso_place_text {
+  padding:0px 15px;
+  color:gray;
+  font-size: 12px;
+  position: relative;
+  top: -20px;
+}
+
+.reviews {
+  margin-top: 10px;
+  /* height: 110px; */
+}
+
+.more {
+  float:right;
 }

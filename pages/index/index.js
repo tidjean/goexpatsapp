@@ -4,40 +4,30 @@ var app = getApp()
 Page({
   data: {
     feed: {},
+    reviews: [],
     gal: {}
   },
-  goTo: function (event) {
+  goTo: function(event) {
     wx.navigateTo({
       url: '../' + event.currentTarget.dataset.url
     })
   },
-  //事件处理函数
-  goGroup: function () {
-    wx.navigateTo({
-      url: '../page/artipagecle?id=3156'
-    })
-  },
-  goConnects: function () {
-    wx.navigateTo({
-      url: '../page/page?id=3193'
-    })
-  },
-  goPlaces: function (event) {
+  goPlaces: function(event) {
     wx.navigateTo({
       url: '../places/places'
     })
   },
-  goEvents: function (event) {
+  goEvents: function(event) {
     wx.navigateTo({
       url: '../events/events'
     })
   },
-  goReviews: function (event) {
+  goReviews: function(event) {
     wx.navigateTo({
       url: '../reviews/reviews'
     })
   },
-  goFeed: function (event) {
+  goFeed: function(event) {
     switch (event.currentTarget.dataset.type) {
       case 'event':
         wx.navigateTo({
@@ -51,14 +41,14 @@ Page({
         break;
     }
   },
-  onLoad: function () {
+  onLoad: function() {
     var that = this;
     // wx.showConnectMenu({ withConnectTicket: true });
     wx.showNavigationBarLoading();
     wx.getUserInfo();
     wx.request({
-      url: 'https://www.tianjinexpats.com/api.php?object=feed&action=get',
-      success: function (res) {
+      url: 'https://tianjin.goexpats.com/api.php?object=feed&action=get',
+      success: function(res) {
         that.setData({
           feed: res.data.obj
         });
@@ -66,8 +56,18 @@ Page({
       }
     });
     wx.request({
-      url: 'https://www.tianjinexpats.com/api.php?object=gallery&action=get',
-      success: function (res) {
+      url: 'https://tianjin.goexpats.com/api.php?object=place&action=getAllReviews',
+      success: function(res) {
+        that.setData({
+          reviews: res.data.obj,
+        });
+        wx.hideLoading();
+        wx.hideNavigationBarLoading();
+      }
+    });
+    wx.request({
+      url: 'https://tianjin.goexpats.com/api.php?object=gallery&action=get',
+      success: function(res) {
         that.setData({
           gal: res.data.obj
         });
@@ -75,13 +75,14 @@ Page({
     })
   },
   /**
- * 用户点击右上角分享
- */
-  onShareAppMessage: function () {
+   * 用户点击右上角分享
+   */
+  onShareAppMessage: function() {
     return {
-      title: 'Home', path: '/pages/index/index',
-      success: function (res) { },
-      fail: function (res) { }
+      title: 'Home',
+      path: '/pages/index/index',
+      success: function(res) {},
+      fail: function(res) {}
     }
   }
 })

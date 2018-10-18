@@ -124,11 +124,11 @@
         <view class="inputContnaire">
           <view wx:for="{{pictures}}" wx:key="index" wx:for-item="picture" class="imagePreview" bindtap='selectPicture' data-index='{{index}}'>
             <view wx:if="{{image == index}}" class="selected contnaire">
-              <view style="background: url(https://www.tianjinexpats.com/media/reviews/photos/{{picture}});background-size: contain;background-repeat: no-repeat;background-position: center; background-color: #b5b5b5;">
+              <view style="background: url(https://tianjin.goexpats.com/media/reviews/photos/{{picture}});background-size: contain;background-repeat: no-repeat;background-position: center; background-color: #b5b5b5;">
               </view>
             </view>
             <view wx:if="{{image != index}}" class="contnaire">
-              <view style="background: url(https://www.tianjinexpats.com/media/reviews/photos/{{picture}});background-size: contain;background-repeat: no-repeat;background-position: center; background-color: #b5b5b5;">
+              <view style="background: url(https://tianjin.goexpats.com/media/reviews/photos/{{picture}});background-size: contain;background-repeat: no-repeat;background-position: center; background-color: #b5b5b5;">
               </view>
             </view>
           </view>
@@ -136,7 +136,7 @@
         <view class="separator_form"></view>
         <view wx:if="{{demoImage != ''}}">
           <view class="form-group-title">Then click on submit, tunes your setting until you are happy</view>
-          <view bindtap="showPicture" style="background: url(https://www.tianjinexpats.com/qrcode/poster/new/{{demoImage}});background-size: contain;background-repeat: no-repeat;background-position: center; background-color: #b5b5b5;height:300px">
+          <view bindtap="showPicture" style="background: url(https://tianjin.goexpats.com/qrcode/poster/new/{{demoImage}});background-size: contain;background-repeat: no-repeat;background-position: center; background-color: #b5b5b5;height:300px">
           </view>
         </view>
         <view class="separator_form"></view>
