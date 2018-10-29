@@ -1,6 +1,5 @@
 <view class="container">
   <menu></menu>
-  <view class="separator"></view>
   <view style="width:100%">
     <form bindsubmit="formSubmit" bindreset="formReset">
       <view class="inputContnaire">
@@ -29,7 +28,7 @@
         <image src="{{art.img}}"></image>
       </view>
       <view class="art-text flex-item">
-        <text class="">{{index +1 }} : {{art.title}}</text>
+        <text class=""><text class="number">{{index +1 }}</text> {{art.title}}</text>
         <view class="">
           <image class="image_rating" src="../../pictures/stars/{{art.user_rating_png}}.png"></image> ({{art.user_rating}})
         </view>
@@ -42,7 +41,7 @@
       <text>{{gal.title}}</text>
     </view>
     <view class="gal-image">
-      <image src="https://www.tianjinexpats.com/{{gal.img}}"></image>
+      <image src="https://tianjin.goexpats.com/{{gal.img}}"></image>
     </view>
   </view>
   <view class="separator"></view>
@@ -52,7 +51,7 @@
         <image src="{{art.img}}"></image>
       </view>
       <view class="art-text flex-item">
-        <text class="">{{index + 4 }} : {{art.title}}</text>
+        <text class=""><text class="number">{{index + 4 }}</text> {{art.title}}</text>
         <view class="">
           <image class="image_rating" src="../../pictures/stars/{{art.user_rating_png}}.png"></image> ({{art.user_rating}})
         </view>

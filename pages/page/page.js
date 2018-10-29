@@ -9,7 +9,7 @@ Page({
         gal: {}
     },
     goTo: function(event) {
-        wx.redirectTo({
+        wx.navigateTo({
             url: '../' + event.currentTarget.dataset.url
         })
     },
@@ -23,7 +23,7 @@ Page({
             title: 'Loading ....',
         });
         wx.request({
-            url: 'https://www.tianjinexpats.com/api.php?object=content&action=getArticle&id=' + options.id,
+            url: 'https://tianjin.goexpats.com/api.php?object=content&action=getArticle&id=' + options.id,
             success: function(res) {
                 that.setData({
                     article: res.data.obj,
@@ -32,7 +32,7 @@ Page({
             }
         });
         wx.request({
-            url: 'https://www.tianjinexpats.com/api.php?object=gallery&action=get',
+            url: 'https://tianjin.goexpats.com/api.php?object=gallery&action=get',
             success: function(res) {
                 that.setData({
                     gal: res.data.obj
@@ -45,7 +45,7 @@ Page({
         if (where == 'home') {
             where = 'index';
         }
-        wx.redirectTo({
+        wx.navigateTo({
             url: '../' + where + '/' + where
         });
     },

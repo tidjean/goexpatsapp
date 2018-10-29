@@ -65,7 +65,7 @@ Page({
                                         cancelText: "No",
                                         success: function(res) {
                                             if (res.confirm) {
-                                                wx.redirectTo({
+                                                wx.navigateTo({
                                                     url: '../account/account'
                                                 })
                                             }

@@ -8,7 +8,7 @@ Page({
 
     },
     goTo: function(event) {
-        wx.redirectTo({
+        wx.navigateTo({
             url: '../' + event.currentTarget.dataset.url
         })
     },

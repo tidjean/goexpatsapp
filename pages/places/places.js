@@ -2,7 +2,8 @@ var app = getApp()
 Page({
     data: {
         markers: [],
-        places: [],
+        placesFirst: [],
+        placesSecond: [],
         place: '',
         page: 0,
         tags: [],
@@ -87,6 +88,25 @@ Page({
             url: '../' + event.currentTarget.dataset.url
         })
     },
+    setPlaces: function(places) {
+        var first = [];
+        var second = [];
+        var end = 3;
+        if (places.length < 3) {
+            end = places.length;
+        }
+        for (var i = 0; i < end; i++) {
+            first.push(places[i]);
+        }
+        places = places.slice(0, 10);
+        for (var j = 3; j < places.length; j++) {
+            second.push(places[j]);
+        }
+        this.setData({
+            placesFirst: first,
+            placesSecond: second
+        });
+    },
     search: function(name) {
         var that = this;
         var url = 'https://tianjin.goexpats.com/api.php?object=place&action=getAll';
@@ -105,19 +125,14 @@ Page({
                     tags: cats,
                     tag: 0,
                 });
-                if (that.data.page != 0 && name == '') {
-                    that.setData({
-                        places: that.data.places.concat(res.data.obj),
-                    });
-                } else {
-                    that.setData({
-                        places: res.data.obj,
-                    });
-                    that.data.places.forEach(function(entry) { // Add marker for each 20 places
-                        place_img = place_img + 1;
-                        that.setMarker(entry.jr_longitude, entry.jr_latitude, place_img, entry.id, entry.title);
-                    });
-                }
+                that.setPlaces(res.data.obj);
+                that.setData({
+                    markers: []
+                })
+                res.data.obj.forEach(function(entry) { // Add marker for each 20 places
+                    place_img = place_img + 1;
+                    that.setMarker(entry.jr_longitude, entry.jr_latitude, place_img, entry.id, entry.title);
+                });
 
                 //set the scrolling off if result less than 20
                 if (res.data.obj.length < 20) {
@@ -136,38 +151,7 @@ Page({
             }
         });
     },
-    searchName: function(event) {
-        var that = this;
-        wx.showLoading({ title: 'Loading ....', });
-        wx.showNavigationBarLoading();
-        that.setData({
-            page: 0,
-            markers: [],
-            scroll: true
-        })
-        that.search(event.detail.value);
-    },
-    selectTag: function(event) {
-        var that = this;
-        this.setData({
-            tag: event.currentTarget.dataset.value,
-            lastTag: event.currentTarget.dataset.value.value,
-            page: 0,
-            markers: [],
-            scroll: true
-        });
-        var that = this;
-        wx.showLoading({ title: 'Loading ....', });
-
-        <<
-        <<
-        << < HEAD
-        wx.hideLoading();
-        wx.hideNavigationBarLoading();
-    }
-});
-},
-nextPage: function() {
+    nextPage: function() {
         this.setData({
             page: this.data.page + 1
         })
@@ -253,115 +237,12 @@ nextPage: function() {
                 lastTag: options.tag
             });
         }
-        that.search('');
-        wx.request({
-            url: 'https://www.tianjinexpats.com/api.php?object=gallery&action=get',
-            success: function(res) {
-                that.setData({
-                    gal: res.data.obj
-                });
-            }
-        });
-    },
-    onShareAppMessage: function() {
-        var name = "places";
-        var c = this.data.lastTag;
-        if (this.data.lastTag > 0) {
-            this.data.mainTags.forEach(function(e) {
-                if (e.id == c) {
-                    name = e.name;
-                }
-            });
+        if (options.search != '') {
+          console.log('search789')
+          that.search(options.search);          
+        } else {
+          that.search('');
         }
-        return {
-            title: 'Places (' + this.data.lastTag + ')',
-            path: '/pages/places/places?tag=' + this.data.lastTag,
-            success: function(res) {},
-            fail: function(res) {}
-        }
-    },
-
-    getCenterLocation: function() {
-        var that = this;
-        wx.getLocation({
-            type: 'wgs84',
-            success: function(res) {
-                that.setData({
-                    latitude: res.latitude,
-                    longitude: res.longitude
-                });
-            },
-            fail: function() {
-                that.setData({
-                    latitude: 39.13181514,
-                    longitude: 117.21137531,
-                })
-            },
-        });
-    },
-    setMarker: function(longitude, latitude, img, id, title) {
-        var that = this;
-        that.data.markers.push({
-            id: id,
-            title: title,
-            iconPath: "../../pictures/places/" + img + ".png",
-            latitude: latitude,
-            longitude: longitude,
-            width: 25,
-            height: 25
-        })
-    },
-    markertap(e) {
-        wx.navigateTo({
-            url: '../places/place?id=' + e.markerId,
-        })
-    }, ===
-    ===
-    =
-    if (that.data.lastTag == 0) {
-        this.setData({
-            lastTag: 49
-        });
-    }
-that.search('');
-},
-selectTagIcone: function(event) {
-        var that = this;
-        this.setData({
-            lastTag: event.currentTarget.dataset.id,
-            page: 0,
-            markers: [],
-            scroll: true
-        });
-        var that = this;
-        wx.showLoading({ title: 'Loading ....', });
-        that.search('');
-    },
-    goto: function(event) {
-        wx.navigateTo({
-            url: '../places/place?id=' + event.currentTarget.dataset.id
-        })
-    },
-    onReachBottom: function(event) {
-        var that = this;
-        if (that.data.scroll) {
-            wx.showLoading({ title: 'Loading ....', });
-            that.setData({
-                page: that.data.page + 1,
-            });
-            that.search('');
-        }
-    },
-    onLoad: function(options) {
-        var that = this;
-        that.getCenterLocation(); // Good position of map view
-        wx.showLoading({ title: 'Loading ....', });
-        if (typeof options.tag != 'undefined' && options.tag != '') {
-            that.setData({
-                lastTag: options.tag
-            });
-        }
-        that.search('');
         wx.request({
             url: 'https://tianjin.goexpats.com/api.php?object=gallery&action=get',
             success: function(res) {
@@ -397,7 +278,12 @@ selectTagIcone: function(event) {
                 that.setData({
                     latitude: res.latitude,
                     longitude: res.longitude
+                    
                 });
+              that.setData({
+                latitude: 39.13181514,
+                longitude: 117.21137531,
+              })
             },
             fail: function() {
                 that.setData({
@@ -405,6 +291,7 @@ selectTagIcone: function(event) {
                     longitude: 117.21137531,
                 })
             },
+            
         });
     },
     setMarker: function(longitude, latitude, img, id, title) {
@@ -412,7 +299,8 @@ selectTagIcone: function(event) {
         that.data.markers.push({
             id: id,
             title: title,
-            iconPath: "../../pictures/places/" + img + ".png",
+            // iconPath: "../../pictures/places/" + img + ".png",
+            iconPath: "../../pictures/infos_icons/here.png",
             latitude: latitude,
             longitude: longitude,
             width: 25,
@@ -423,7 +311,5 @@ selectTagIcone: function(event) {
         wx.navigateTo({
             url: '../places/place?id=' + e.markerId,
         })
-    }, >>>
-    >>>
-    > master
+    },
 })

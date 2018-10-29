@@ -1,6 +1,12 @@
 <view class="container">
   <menu></menu>
+
   <view class="separator"></view>
+
+  <view class="center">Business</view>
+  <view class="art-list">
+    <art wx:for="{{business3}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></art>
+  </view>
   <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
     <view class="ad-title">
       <text>{{gal.title}}</text>
@@ -9,29 +15,7 @@
       <image src="https://tianjin.goexpats.com/{{gal.img}}"></image>
     </view>
   </view>
-  <view class="separator"></view>
-
-  <view class="center">Business</view>
   <view class="art-list">
-    <view wx:for="{{business}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.id}}" data-type="{{art.catid}}" bindtap="goToBusiness">
-      <view>
-        <image class="img-color-feed first" src="../../pictures/feeds/jaune.png"></image>
-      </view>
-      <view class="art-img flex-item">
-        <image src="{{art.img}}"></image>
-      </view>
-      <view>
-        <image class="img-color-feed" src="../../pictures/feeds/jaune.png"></image>
-      </view>
-      <view class="art-text flex-item">
-        <view>
-          {{art.title}}
-          <image class="image_rating" src="../../pictures/stars/{{art.img}}.png"></image>
-        </view>
-      </view>
-      <view>
-        <image class="img-feed" src="../../pictures/feeds/business.png"></image>
-      </view>
-    </view>
+    <art wx:for="{{business}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></art>
   </view>
 </view>

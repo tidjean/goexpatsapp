@@ -1,0 +1,26 @@
+<view class="container">
+  <menu></menu>
+  <view class="separator"></view>
+  <picker bindchange="changeType" value="{{typeIndex}}" range="{{typeArt}}">
+    <view class="picker">
+      <button>Select type: {{typeArt[typeIndex]}}</button>
+    </view>
+  </picker>
+  <view class="separator"></view>
+
+  <!-- <view class="center">{{typeArt}}</view> -->
+  <view class="art-list">
+    <art wx:for="{{arts3}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></art>
+  </view>
+  <view class="gal" data-url="{{gal.url}}" bindtap="goTo">
+    <view class="gal-title">
+      <text>{{gal.title}}</text>
+    </view>
+    <view class="gal-image">
+      <image src="https://tianjin.goexpats.com/{{gal.img}}"></image>
+    </view>
+  </view>
+  <view class="art-list">
+    <art wx:for="{{arts}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></art>
+  </view>
+</view>

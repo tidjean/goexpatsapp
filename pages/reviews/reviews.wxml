@@ -12,22 +12,6 @@
   <view class="separator"></view>
   <view class="center">Reviews</view>
   <view class="art-list">
-    <view wx:for="{{reviews}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.idReview}}" bindtap="goto">
-      <view class="art-img flex-item">
-        <image src="{{art.imgReview}}"></image>
-      </view>
-      <view class="art-text flex-item">
-        <view>
-          {{art.titleReview}}
-          <image class="image_rating" src="../../pictures/stars/{{art.rating_png}}.png"></image> ({{art.rating}})
-        </view>
-        <view>
-          <text class="">{{art.title}}</text>
-        </view>
-        <view>
-          <text>{{art.date}}</text>
-        </view>
-      </view>
-    </view>
+    <review wx:for="{{reviews}}" wx:key="review.id" wx:for-item="review" art="{{review}}" comment bindtap="goto"></review>
   </view>
 </view>

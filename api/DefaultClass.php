@@ -130,9 +130,8 @@ class DefaultClass
         return $dst;
     }
 
-    public function getImage($row)
+    public function getImage($row, $c = 0)
     {
-        $default_footer_value = sprintf(__('Copyright &copy; %1$s %2$s. All rights reserved.', 'colormag'), date('Y'), $site_link) . '<br>';
         $img = '';
         $image = json_decode($row['images'])->image_fulltext;
         if ($image == false) {
@@ -147,16 +146,21 @@ class DefaultClass
         }
         if (strpos($img, 'http') === false) {
             $dest = explode('.', $img);
-            $dest[count($dest) - 2] = $dest[count($dest) - 2] . '_50_50';
-            $dest = implode('.', $dest);
-            if (substr($dest, 0, 1) === '/') {
-                $dest = substr($dest, 1);
-            }
-            if (!file_exists($dest)) {
-                $this->image_resize($img, $dest, 50, 50, 1);
+            if ($c === 0) {
+                $dest[count($dest) - 2] = $dest[count($dest) - 2] . '_100_75';
+                $dest = implode('.', $dest);
+                if (substr($dest, 0, 1) === '/') {
+                    $dest = substr($dest, 1);
+                }
+                if (!file_exists($dest)) {
+                    $this->image_resize($img, $dest, 100, 75, 1);
+                }
+            } else {
+                $dest = implode('.', $dest);
             }
             $img = 'https://tianjin.goexpats.com/' . $dest;
         }
+        // die($img);
         return $img;
     }
 

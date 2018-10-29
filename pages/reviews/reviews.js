@@ -9,12 +9,12 @@ Page({
         gal: {}
     },
     goto: function(event) {
-        wx.redirectTo({
+        wx.navigateTo({
             url: '../places/place?id=' + event.currentTarget.dataset.id
         })
     },
     goTo: function(event) {
-        wx.redirectTo({
+        wx.navigateTo({
             url: '../' + event.currentTarget.dataset.url
         })
     },

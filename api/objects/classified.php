@@ -21,6 +21,16 @@ class Classified extends DefaultClass
             $tmp['title'] = $row['title'];
             $tmp['date'] = date('D, d M Y', strtotime($row['created']));
             $tmp['img'] = $this->getImage($row);
+            $tmp['introtext'] = strip_tags($row['introtext']);
+            $tmp['introtext'] = mb_substr($tmp['introtext'], 0, 80) . " ...";
+            $tmp['userid'] = $row['userid'];
+            if ($row['created_by'] == 0) {
+                $tmp['name'] = $row['created_by_alias'];
+            } else {
+                $user = new JUser($row['created_by']);
+                $tmp['name'] = $user->name;
+            }
+
             $ret[] = $tmp;
         }
         echo json_encode(array('success' => true, 'obj' => $ret), JSON_UNESCAPED_UNICODE);

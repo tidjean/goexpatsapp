@@ -10,7 +10,7 @@
   box-sizing: border-box;
   overflow: hidden;
   background: #fff;
-  padding: 0px 10px;
+  margin-bottom: 55px;
 }
 
 .icon {
@@ -26,8 +26,13 @@ view {
 
 /*List article  */
 
+.art-list {
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
 .art-item {
-  /* padding: 20px 0px; */
+  padding: 5px;
   font-size: 13px;
   text-align: left;
   width: 100%;
@@ -37,8 +42,12 @@ view {
 }
 
 .art-img {
-  margin-top:15px;
+  margin-top: 15px;
   display: inline-block;
+}
+
+.art-desc {
+  color: #999;
 }
 
 .art-img image {
@@ -50,10 +59,9 @@ view {
 .art-text {
   padding-left: 10px;
   padding-top: 15px;
-  /* width: 100%; */
   display: inline-block;
   width: calc(100% - 140px);
-  position: absolute;
+  vertical-align: top;
 }
 
 .art-item .user {
@@ -76,6 +84,17 @@ view {
   margin-left: 5px;
 }
 
+.relative {
+  position: relative;
+}
+
+.art-date {
+  float: right;
+  position: relative;
+  top: 30px;
+  left: -10px;
+}
+
 .art-item .user .name {
   display: inline-block;
   background: #4878c0;
@@ -84,20 +103,22 @@ view {
   border-radius: 15px;
   padding: 0px 15px;
   position: relative;
-  top: -13px;
-  left: -15px;
-  z-index: -1;
-  color:white;
+  top: -19px;
+  left: -17px;
+  color: white;
 }
 
 /* Gallery  */
 
 .title {
   width: 100%;
-  padding-left: 15px;
-  font-weight: bold;
+  font-size: 16px;
 }
 
+.title.short {
+  font-weight: bold;
+  font-size: 24px;
+}
 .gal, .ad {
   width: 100%;
 }
@@ -108,6 +129,7 @@ view {
 }
 
 .gal-image image, .ad-image image {
+  border-radius: 25px;
   width: 100%;
   height: 40vw;
 }
@@ -221,6 +243,7 @@ input {
 .inputContnaire {
   border-bottom: 1px solid #f4f4f4;
   padding: 15px 0px;
+  background: #4878c0;
 }
 
 .inputContnaire.first {
@@ -245,8 +268,9 @@ input {
 }
 
 button {
-  background: #09bb07;
+  background: #4878c0;
   color: white;
+  border-radius: 15px;
 }
 
 .form-style {
@@ -289,7 +313,6 @@ button {
 }
 
 .infos text {
-  padding-left: 10px !important;
   line-height: 13px;
   position: relative;
   top: -5px;
@@ -311,6 +334,9 @@ button {
 .arrow {
   font-size: 20px;
   padding-right: 5px;
+  /* display:inline-block; */
+  width:30px;
+  display: none;
 }
 
 .infos image, .infos text, .arrow {
@@ -322,6 +348,116 @@ button {
 }
 
 .showPicture view {
-  height: 150px;
+  height: 250px;
   width: 100%;
+}
+
+.cover_picture_swiper {
+  height: 250px;
+}
+
+swiper .art-item{
+  padding:0px;
+}
+.sub_contnaire {
+  background: white;
+  position: relative;
+  top: -25px;
+  border-top-left-radius: 25px;
+  border-top-right-radius: 25px;
+  background: white;
+  padding: 20px 15px 0px 15px;
+}
+
+.bulle {
+  padding: 15px;
+  border-radius: 15px;
+  box-shadow: 0px 0px 10px gainsboro;
+  margin:5px 10px 0px 10px;
+}
+
+.bulle .icone {
+  display: inline-block;
+  width: 70px;
+  height: 70px;
+  border-radius: 70px;
+  vertical-align: top;
+}
+
+.bulle .content {
+  padding-left: 5px;
+  width: calc(100% - 76px);
+  display: inline-block;
+  font-size: 12px;
+}
+
+.bulle .titleAndReview text {
+  font-size: 24px;
+}
+
+.bulle .titleAndReview button {
+  /* display: inline-block; */
+  font-size: 12px;
+  float: right;
+}
+
+.bulle .text {
+  color: gray;
+  display: inline-block;
+  font-size: 12px;
+}
+
+.bulle .info_contact {
+  display: inline-block;
+  text-align: right;
+  width: calc(100% - 65px);
+  margin-left: 5px;
+}
+
+.bulle .contacts, .bulle .addresses {
+  margin-top: 5px;
+}
+
+.bulle .contacts .label, .bulle .addresses .label {
+  display: inline-block;
+  vertical-align: top;
+  color: gray;
+}
+
+.bulle .infos {
+  border: none;
+  /* font-size: 16px; */
+  text-align: left;
+  display: block;
+  line-height: 18px;
+  /* margin-bottom: 7px; */
+}
+
+.bulle .infos text {
+  padding: 0px;
+  font-size:12px;
+  display: inline-block;
+  width:calc(100% - 54px);
+}
+
+.bulle .infos image {
+  display: inline-block;
+  padding: 0px 5px 0px 0px;
+  width: 18px;
+  height: 18px;
+}
+
+.title2 {
+  color: gray;
+  font-size: 11px;
+  margin-bottom: 5px;
+}
+
+.mapButton {
+  position: relative;
+  top: -15px;
+  width: 150px;
+  margin: auto;
+  z-index: 9999;
+  line-height: 2em;
 }

@@ -31,7 +31,7 @@ App({
     if (where == 'home') {
       where = '';
     }
-    wx.redirectTo({
+    wx.navigateTo({
       url: '../' + where
     });
   }

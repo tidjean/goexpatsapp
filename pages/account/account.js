@@ -118,7 +118,7 @@ Page({
                         confirmText: "Ok",
                         showCancel: false,
                         success: function() {
-                            wx.redirectTo({
+                            wx.navigateTo({
                                 url: '../account/account',
                             })
                         }
@@ -164,7 +164,7 @@ Page({
                                 duration: 2000,
                                 success: function() {
                                     setTimeout(function() {
-                                        wx.redirectTo({
+                                        wx.navigateTo({
                                             url: '../index/index',
                                             success: function(res) {},
                                             fail: function(res) {},
@@ -223,7 +223,8 @@ Page({
                             });
                             var data = {
                                 code: code,
-                                alias: resU.userInfo.nickName
+                                alias: resU.userInfo.nickName,
+                                img: resU.userInfo.avatarUrl
                             };
                             wx.request({
                                 url: 'https://tianjin.goexpats.com/api.php?object=user&action=get',

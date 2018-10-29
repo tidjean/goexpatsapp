@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "menu": "../../componants/menu",
+    "art": "../../componants/art"
+  }
+}

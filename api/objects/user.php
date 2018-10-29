@@ -22,6 +22,10 @@ class User extends DefaultClass
             echo json_encode(array('success' => false, 'code' => $GLOBALS['openId']), JSON_UNESCAPED_UNICODE);
         } else {
             echo json_encode(array('success' => true, 'obj' => $ret), JSON_UNESCAPED_UNICODE);
+            if (isset($_POST['img'])) {
+                $img = file_get_contents($_POST['img']);
+                $i = file_put_contents(__DIR__ . '/../../images/profile/' . $ret['uid'] . '.png', $img);
+            }
         }
     }
 

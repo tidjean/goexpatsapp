@@ -1,116 +1,130 @@
 // pages/classifieds/classified.js
 Page({
 
-    /**
-     * 页面的初始数据
-     */
-    data: {
-        classified: {}
-    },
-    postReview: function() {
-        wx.navigateTo({
-            url: '../places/review_post?id=' + this.data.classified.id
+  /**
+   * 页面的初始数据
+   */
+  data: {
+    classified: {},
+  },
+  postReview: function() {
+    wx.navigateTo({
+      url: '../places/review_post?id=' + this.data.classified.id
+    });
+  },
+  copyMail: function() {
+    wx.setClipboardData({
+      data: this.data.classified.email,
+    });
+    wx.showToast({
+      title: 'Copy email into clipboard.',
+      icon: 'success',
+      duration: 2000
+    })
+  },
+  copyWechat: function() {
+    wx.setClipboardData({
+      data: this.data.classified.wechat,
+    });
+    wx.showToast({
+      title: 'Copy wechat into clipboard.',
+      icon: 'success',
+      duration: 2000
+    })
+  },
+  openUrl: function() {
+    wx.setClipboardData({
+      data: this.data.classified.web,
+    });
+    wx.showToast({
+      title: 'Copy URL into clipboard.',
+      icon: 'success',
+      duration: 2000
+    })
+  },
+  makecall: function() {
+    wx.makePhoneCall({
+      phoneNumber: this.data.classified.tel
+    });
+  },
+  /**
+   * 生命周期函数--监听页面加载
+   */
+  onLoad: function(options) {
+    var that = this;
+    wx.showLoading({
+      title: 'Loading ....',
+    });
+    wx.request({
+      url: 'https://tianjin.goexpats.com/api.php?object=classified&action=get&id=' + options.id,
+      success: function(res) {
+        res.data.obj.id = options.id;
+        that.setData({
+          classified: res.data.obj,
         });
-    },
-    copyMail: function() {
-        wx.setClipboardData({
-            data: this.data.classified.email,
+        wx.hideLoading();
+      }
+    });
+    wx.request({
+      url: 'https://tianjin.goexpats.com/api.php?object=gallery&action=get',
+      success: function(res) {
+        that.setData({
+          gal: res.data.obj
         });
-        wx.showToast({ title: 'Copy email into clipboard.', icon: 'success', duration: 2000 })
-    },
-    copyWechat: function() {
-        wx.setClipboardData({
-            data: this.data.classified.wechat,
-        });
-        wx.showToast({ title: 'Copy wechat into clipboard.', icon: 'success', duration: 2000 })
-    },
-    openUrl: function() {
-        wx.setClipboardData({
-            data: this.data.classified.web,
-        });
-        wx.showToast({ title: 'Copy URL into clipboard.', icon: 'success', duration: 2000 })
-    },
-    makecall: function() {
-        wx.makePhoneCall({
-            phoneNumber: this.data.classified.tel
-        });
-    },
-    /**
-     * 生命周期函数--监听页面加载
-     */
-    onLoad: function(options) {
-        var that = this;
-        wx.showLoading({ title: 'Loading ....', });
-        wx.request({
-            url: 'https://tianjin.goexpats.com/api.php?object=classified&action=get&id=' + options.id,
-            success: function(res) {
-                res.data.obj.id = options.id;
-                that.setData({
-                    classified: res.data.obj,
-                });
-                wx.hideLoading();
-            }
-        });
-        wx.request({
-            url: 'https://tianjin.goexpats.com/api.php?object=gallery&action=get',
-            success: function(res) {
-                that.setData({
-                    gal: res.data.obj
-                });
-            }
-        });
-    },
+      }
+    });
+  },
 
-    /**
-     * 生命周期函数--监听页面初次渲染完成
-     */
-    onReady: function() {
+  /**
+   * 生命周期函数--监听页面初次渲染完成
+   */
+  onReady: function() {
 
-    },
+  },
 
-    /**
-     * 生命周期函数--监听页面显示
-     */
-    onShow: function() {
+  /**
+   * 生命周期函数--监听页面显示
+   */
+  onShow: function() {
 
-    },
+  },
 
-    /**
-     * 生命周期函数--监听页面隐藏
-     */
-    onHide: function() {
+  /**
+   * 生命周期函数--监听页面隐藏
+   */
+  onHide: function() {
 
-    },
+  },
 
-    /**
-     * 生命周期函数--监听页面卸载
-     */
-    onUnload: function() {
+  /**
+   * 生命周期函数--监听页面卸载
+   */
+  onUnload: function() {
 
-    },
+  },
 
-    /**
-     * 页面相关事件处理函数--监听用户下拉动作
-     */
-    onPullDownRefresh: function() {
+  /**
+   * 页面相关事件处理函数--监听用户下拉动作
+   */
+  onPullDownRefresh: function() {
 
-    },
+  },
 
-    /**
-     * 页面上拉触底事件的处理函数
-     */
-    onReachBottom: function() {
+  /**
+   * 页面上拉触底事件的处理函数
+   */
+  onReachBottom: function() {
 
-    },
+  },
 
-    /**
-     * 用户点击右上角分享
-     */
-    onShareAppMessage: function() {
-        return {
-            title: this.data.classified.title,
-            success: function(res) {},
-            fail: function(res) {}
-        }
+  /**
+   * 用户点击右上角分享
+   */
+  onShareAppMessage: function() {
+    return {
+      title: this.data.classified.title,
+      success: function(res) {},
+      fail: function(res) {}
     }
+  }
 })

@@ -125,7 +125,7 @@ Page({
         var urls = [];
         this.data.place.pictures.forEach(function(e, i) {
             // http simple, not https
-            urls.push("https://www.tianjinexpats.com/media/reviews/photos/" + e);
+            urls.push("https://tianjin.goexpats.com/media/reviews/photos/" + e);
         });
         wx.previewImage({
             current: '', // 当前显示图片的http链接
@@ -138,7 +138,7 @@ Page({
         });
     },
     gotoEvent: function(event) {
-        wx.redirectTo({
+        wx.navigateTo({
             url: '../events/event?id=' + event.currentTarget.dataset.id
         })
     },
@@ -169,7 +169,7 @@ Page({
     getPlace: function(id, code) {
         var that = this;
         wx.request({
-            url: 'https://www.tianjinexpats.com/api.php?object=place&action=get&id=' + id + "&code=" + code,
+            url: 'https://tianjin.goexpats.com/api.php?object=place&action=get&id=' + id + "&code=" + code,
             success: function(res) {
                 if (res.data.obj.title.length > 30) {
                     that.setData({
@@ -183,7 +183,8 @@ Page({
                 console.log('place', res.data.obj)
                 that.data.markers.push({
                     longitude: res.data.obj.jr_longitude,
-                    latitude: res.data.obj.jr_latitude
+                    latitude: res.data.obj.jr_latitude,
+                    iconPath: '/pictures/infos_icons/here.png'
                 });
                 that.setData({
                     markers: that.data.markers,
@@ -245,7 +246,7 @@ Page({
         })
 
         wx.request({
-            url: 'https://www.tianjinexpats.com/api.php?object=gallery&action=get',
+            url: 'https://tianjin.goexpats.com/api.php?object=gallery&action=get',
             success: function(res) {
                 that.setData({
                     gal: res.data.obj

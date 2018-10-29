@@ -5,6 +5,10 @@
   padding-right: 10px;
   width: 95%;
 }
+/* 
+.cont_classified {
+  margin:0px 10px;
+} */
 
 .infos {
   font-size: 14px;
@@ -27,4 +31,9 @@
 
 .date {
   font-size: 12px;
+}
+
+.desc_bulle {
+  max-height: 250px;
+  overflow: scroll;
 }

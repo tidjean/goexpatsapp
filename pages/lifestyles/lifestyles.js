@@ -15,7 +15,7 @@ Page({
         })
     },
     goTo: function(event) {
-        wx.redirectTo({
+        wx.navigateTo({
             url: '../' + event.currentTarget.dataset.url
         })
     },
@@ -24,7 +24,7 @@ Page({
         if (where == 'home') {
             where = 'index';
         }
-        wx.redirectTo({
+        wx.navigateTo({
             url: '../' + where + '/' + where
         });
     },

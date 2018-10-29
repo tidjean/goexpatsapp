@@ -86,7 +86,7 @@ Page({
                                     title: 'Thank you',
                                     content: 'Your reviews will be approved by our admins.',
                                     success: function(res) {
-                                        wx.redirectTo({
+                                        wx.navigateTo({
                                             url: '/pages/places/place?id=' + that.data.place_id
                                         });
                                     },
@@ -156,7 +156,7 @@ Page({
                                         cancelText: "No",
                                         success: function(res) {
                                             if (res.confirm) {
-                                                wx.redirectTo({
+                                                wx.navigateTo({
                                                     url: '../account/account'
                                                 })
                                             }
@@ -197,7 +197,7 @@ Page({
                                         complete: function() {
                                             wx.openSetting({
                                                 complete: function() {
-                                                    wx.redirectTo({
+                                                    wx.navigateTo({
                                                         url: '../index/index'
                                                     })
                                                 }

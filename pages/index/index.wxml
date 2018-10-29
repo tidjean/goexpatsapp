@@ -2,87 +2,67 @@
 <view class="container">
   <view class="topBlueBloc">
     <view>
-      <input class="" placeholder="Search" />
-      <image src='/pictures/account.png'></image>
+      <input class="" placeholder="Search" bindconfirm='search' />
     </view>
     <menu display="1"></menu>
   </view>
-
+  <image class="banner" src="/pictures/menu/banner.png" />
   <view class="separator"></view>
 
   <view class="container_index">
     <view class="title">
-      Last Reviews
+      Last reviews
       <text class="more" bindtap='goReviews'>More ></text>
     </view>
-    <swiper class="reviews" circular interval="3500" autoplay>
-      <swiper-item wx:for="{{reviews}}" wx:key="art.idReview" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.idReview}}" bindtap="goto">
-        <view class="art-img flex-item">
-          <image src="{{art.imgReview}}"></image>
-        </view>
-        <view class="art-text flex-item">
-          <view>
-            {{art.titleReview}}
-          </view>
-          <view>
-            <image class="image_rating" src="../../pictures/stars/{{art.rating_png}}.png"></image> ({{art.rating}})
-          </view>
-          <view>
-            <text class="">{{art.title}}</text>
-          </view>
-          <view>
-            <text>{{art.date}}</text>
-          </view>
-        </view>
-        <view>
-          <view class='user'>
-            <view class='photo'>
-              <!-- <image src='{{art.imgReview}}' /> -->
-            </view>
-            <view class='name'>
-              {{art.name}}
-            </view>
-          </view>
-        </view>
+    <swiper class="reviews" circular interval="3500" >
+      <swiper-item wx:for="{{reviews}}" wx:key="art.idReview" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.idReview}}" bindtap="goPlace">
+        <review art="{{art}}"></review>
       </swiper-item>
     </swiper>
-
     <view class="separator"></view>
 
     <view class="title">
-      Hot placess
+      New places
       <text class="more" bindtap='goPlaces'>More ></text>
     </view>
     <swiper class="sponso_places" autoplay circular>
-      <swiper-item wx:for='{{reviews}}' wx:key='review.idReview' wx:for-item="review">
-        <view class="sponso_place_image">
-          <image src='{{review.imgReview}}'></image>
+      <swiper-item wx:for='{{places}}' wx:key='place.id' wx:for-item="place" bindtap='goPlace' data-id='{{place.id}}'>
+        <view class="sponso_place_image" style="background:url('{{place.img}}');background-size:cover;">
+          <!-- <image src='{{place.img}}'></image> -->
         </view>
         <view class="sponso_place_title">
-          {{review.title}}
+          {{place.title}}
         </view>
         <view class="sponso_place_text">
-          {{review.text}} asdfadsfa a dfa asdfadsfa a dfa asdfadsfa a dfa asdfadsfa a dfa asdfadsfa a dfa asdfadsfa a dfa asdfadsfa a dfa asdfadsfa a dfa asdfadsfa a dfa asdfadsfa a dfa asdfadsfa a dfa
+          {{place.introtext}}
         </view>
       </swiper-item>
     </swiper>
+    <view class="separator"></view>
 
-    <view wx:if="{{feed.length > 0}}" class="cont">
+    <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
+      <view class="ad-title">
+        <text>{{gal.title}}</text>
+      </view>
+      <view class="ad-image">
+        <image src="https://tianjin.goexpats.com/{{gal.img}}"></image>
+      </view>
+    </view>
+    <view class="separator"></view>
+
+    <view class="cont">
       <view class="block_list">
-        <view class="block_title">
-          <!-- <text bindtap="goPostclassified">Post Classiffied </text> -->
-          <text>What's new in Tianjin</text>
+        <view class="title">
+          Incoming events
+          <text class="more" bindtap='goEvents'>More ></text>
         </view>
         <view class="art-list">
-          <view wx:for="{{feed}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="art-item" bindtap="goFeed" data-type="{{art.type}}" data-id="{{art.id}}">
+          <view wx:for="{{events}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="art-item" bindtap="goEvent" data-type="{{art.type}}" data-id="{{art.id}}">
             <view class="art-img flex-item">
               <image src="{{art.img}}"></image>
             </view>
             <view class="art-text flex-item">
               <text class="">{{art.title}}</text>
-              <view wx:if="{{art.type == 'place'}}">
-                <image class="image_rating" src="../../pictures/stars/{{art.user_rating_png}}.png"></image> ({{art.user_rating}})
-              </view>
               <view wx:if="{{art.type == 'event'}}">
                 <text>{{art.date}}</text>
               </view>
@@ -95,14 +75,17 @@
       </view>
       <view class="separator"></view>
 
-      <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
-        <view class="ad-title">
-          <text>{{gal.title}}</text>
-        </view>
-        <view class="ad-image">
-          <image src="https://tianjin.goexpats.com/{{gal.img}}"></image>
-        </view>
+      <view class="title">
+        Last articles
+        <text class="more" bindtap='goArticles'>More ></text>
       </view>
+      <swiper class="articles" circular interval="3500" autoplay>
+        <swiper-item wx:for="{{articles}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.id}}" bindtap="goArticle">
+          <art art="{{art}}"></art>
+        </swiper-item>
+      </swiper>
+      <view class="separator"></view>
+
     </view>
   </view>
 </view>

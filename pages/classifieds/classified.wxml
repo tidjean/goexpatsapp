@@ -1,27 +1,34 @@
-<view class="container">
+<view class="container cont_classified">
   <menu></menu>
-
   <view class="separator"></view>
-  <view style="width:100%" wx:if="{{classified.pictures.length}}" class="showPicture" bindtap="showPicture">
-    <swiper autoplay circular interval="5000" duration="750">
-      <swiper-item wx:for="{{classified.pictures}}" wx:for-item="picture">
-        <view style="background: url(https://tianjin.goexpats.com/media/reviews/photos/{{picture}});background-size: contain;background-repeat: no-repeat;background-position: center; background-color: #f4f4f4;">
-        </view>
-      </swiper-item>
-    </swiper>
+  <view class="bulle">
+    <view style="width:100%" wx:if="{{classified.pictures.length}}" class="showPicture" bindtap="showPicture">
+      <swiper autoplay circular interval="5000" duration="750">
+        <swiper-item wx:for="{{classified.pictures}}" wx:for-item="picture">
+          <view style="background: url(https://tianjin.goexpats.com/media/reviews/photos/{{picture}});background-size: cover;background-repeat: no-repeat;background-position: center; background-color: #f4f4f4;border-top-left-radius:15px;border-top-right-radius:15px;">
+          </view>
+        </swiper-item>
+      </swiper>
+    </view>
+    <view class="">{{classified.title}}</view>
+    <view class="date">{{classified.date}}</view>
   </view>
   <view class="separator"></view>
 
-  <view class="center">{{classified.title}}</view>
-  <view class="date">{{classified.date}}</view>
+  <view class="bulle desc_bulle">
+    <rich-text class="desc" nodes="{{classified.desc}}">
+    </rich-text>
+  </view>
+  <!-- <button class="{{buttonclass}}" bindtap="openDesc">Read more</button> -->
   <view class="separator"></view>
-
+  <!-- 
   <button bindtap="edit">
     edit
   </button>
-  <view class="separator"></view>
+  <view class="separator"></view> -->
 
-  <view class="infos_cont">
+  <view class='title1'>contact infos</view>
+  <view class="bulle">
     <view class="infos" wx:if="{{classified.name}}">
       <image class="icon" src="../../pictures/infos_icons/en.png"></image>
       <text class="text">
@@ -66,15 +73,10 @@
     </view>
   </view>
 
-
   <view class="separator"></view>
   <button bindtap="postReview">
     View/add comment
   </button>
-
-  <view class="separator"></view>
-  <rich-text class="desc" nodes="{{classified.desc}}">
-  </rich-text>
 
   <view class="separator"></view>
   <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
@@ -85,5 +87,4 @@
       <image src="https://tianjin.goexpats.com/{{gal.img}}"></image>
     </view>
   </view>
-  <view class="separator"></view>
 </view>

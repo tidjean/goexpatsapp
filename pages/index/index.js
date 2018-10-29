@@ -5,22 +5,51 @@ Page({
   data: {
     feed: {},
     reviews: [],
+    places: [],
+    events: [],
+    articles: [],
     gal: {}
+  },
+  search: function (event) {
+    wx.navigateTo({
+      url: '../places/places?search=' + event.detail.value,
+    })
   },
   goTo: function(event) {
     wx.navigateTo({
       url: '../' + event.currentTarget.dataset.url
     })
   },
-  goPlaces: function(event) {
+  goPlace: function (event) {
+    wx.navigateTo({
+      url: '../places/place?id=' + event.currentTarget.dataset.id
+    })
+  },
+  goPlaces: function() {
     wx.navigateTo({
       url: '../places/places'
     })
   },
-  goEvents: function(event) {
+  goEvent: function(event) {
+    wx.navigateTo({
+      url: '../events/event?id=' + event.currentTarget.dataset.id
+    })
+  },
+  goEvents: function() {
     wx.navigateTo({
       url: '../events/events'
     })
+  },
+  goArticle: function(event) {
+    console.log(event.currentTarget.dataset)
+    wx.navigateTo({
+      url: '../page/article?id=' + event.currentTarget.dataset.id
+    })
+  },
+  goArticles: function() {
+    wx.navigateTo({
+      url: '../arts/arts?type=0'
+    });
   },
   goReviews: function(event) {
     wx.navigateTo({
@@ -43,25 +72,17 @@ Page({
   },
   onLoad: function() {
     var that = this;
-    // wx.showConnectMenu({ withConnectTicket: true });
     wx.showNavigationBarLoading();
     wx.getUserInfo();
     wx.request({
-      url: 'https://tianjin.goexpats.com/api.php?object=feed&action=get',
+      url: 'https://tianjin.goexpats.com/api.php?object=feed&action=get2',
       success: function(res) {
         that.setData({
-          feed: res.data.obj
+          reviews: res.data.obj.reviews,
+          places: res.data.obj.places,
+          events: res.data.obj.events,
+          articles: res.data.obj.articles
         });
-        wx.hideNavigationBarLoading();
-      }
-    });
-    wx.request({
-      url: 'https://tianjin.goexpats.com/api.php?object=place&action=getAllReviews',
-      success: function(res) {
-        that.setData({
-          reviews: res.data.obj,
-        });
-        wx.hideLoading();
         wx.hideNavigationBarLoading();
       }
     });

@@ -1,148 +1,81 @@
-<!--componants/menu.wxml-->
-<!-- <view class="bar-menu">
-  <view bindtap="tap" class="display-menu-item">
-    <button class='share' plain="0">
-      <image src="../pictures/drop-menu.png"></image>
-      <text class="text_link">Menu</text>
-    </button>
-  </view>
-  <view class="display-menu-item">
-    <button class='share' open-type="share" plain="0">
-      <image src='../pictures/forward.png'></image>
-      <text class="text_link">Share</text>
-    </button>
-  </view>
-  <view bindtap="goMyaccount" class="display-menu-item">
-    <button class='share' plain="0">
-      <image src="../pictures/account.png"></image>
-      <text class="text_link">Account</text>
-    </button>
-  </view>
-  <view bindtap="goAddListing" class="display-menu-item">
-    <button class='share' plain="0">
-      <image src="../pictures/post.gif"></image>
-      <text class="text_link">Post</text>
-    </button>
-  </view>
-  <!-- <view bindtap="goIndex" class="display-menu-item">
-    <button class='share' plain="0">
-      <image src="../pictures/home.png"></image>
-      <text class="text_link">Home</text>
-    </button>
-  </view> -->
-<!-- </view> -->
 <view class='menu' wx:if="{{display}}">
   <view class='line'>
     <view bindtap="goPlaces" class="menu-item">
-      <image src="../pictures/places.png"></image>
+      <image src="../pictures/menu/places.png"></image>
       <text class="text_link">Places</text>
     </view>
     <view bindtap="goEvents" class="menu-item">
-      <image src="../pictures/events.png"></image>
+      <image src="../pictures/menu/events-main.png"></image>
       <text class="text_link">Events</text>
     </view>
     <view bindtap="goReviews" class="menu-item">
-      <image src="../pictures/reviews.png"></image>
+      <image src="../pictures/menu/reviews-main.png"></image>
       <text class="text_link">Reviews</text>
     </view>
-    <view bindtap="goTickets" class="menu-item">
-      <image src="../pictures/tickets.png"></image>
-      <text class="text_link">Wallet</text>
-    </view>
-  </view>
-  <view class='line'>
     <view bindtap="goBusiness" class="menu-item">
-      <image src="../pictures/business.png"></image>
-      <text class="text_link">Business</text>
+      <image src="../pictures/menu/lifestyle.png"></image>
+      <text class="text_link">Articles</text>
     </view>
-    <view bindtap="goCommunity" class="menu-item">
-      <image src="../pictures/community.png"></image>
-      <text class="text_link">What's up</text>
-    </view>
-    <view bindtap="goHowto" class="menu-item">
-      <image src="../pictures/howto.png"></image>
-      <text class="text_link">How to</text>
-    </view>
-    <!-- <view bindtap="goInquiries" class="menu-item">
-      <image src="../pictures/inquiries.png"></image>
-      <text class="text_link">Inquiries</text>
-    </view> -->
-    <view bindtap="goLifestyles" class="menu-item">
-      <image src="../pictures/lifestyle.png"></image>
-      <text class="text_link">Lifestyles</text>
-    </view>
-    <!-- <view class="menu-item">
-      <image>
-      </image>
-      <text class="text_link white">o
-      </text>
-    </view> -->
   </view>
   <view class='line'>
     <view bindtap="goPersonales" class="menu-item">
-      <image src="../pictures/personales.png"></image>
+      <image src="../pictures/menu/personal.png"></image>
       <text class="text_link">Personals</text>
     </view>
     <view bindtap="goJobs" class="menu-item">
-      <image src="../pictures/jobs.png"></image>
+      <image src="../pictures/menu/jobs.png"></image>
       <text class="text_link">Jobs</text>
     </view>
     <view bindtap="goEbay" class="menu-item">
-      <image src="../pictures/ebay.png"></image>
+      <image src="../pictures/menu/ebay.png"></image>
       <text class="text_link">Ebay</text>
     </view>
     <view bindtap="goRoomate" class="menu-item">
-      <image src="../pictures/roomate.png"></image>
+      <image src="../pictures/menu/roomate.png"></image>
       <text class="text_link">Roomate</text>
     </view>
-    <!-- <view class="menu-item">
-      <image>
-      </image>
-      <text class="text_link white">o
-      </text>
-    </view> -->
-    <!-- <view bindtap="goPostclassified" class="menu-item">
-      <image src="../pictures/post.png"></image>
-      <text class="text_link">Post</text>
-    </view> -->
-
   </view>
 </view>
+
 
 <view class="menu_bottom">
   <view class="bar-menu">
     <view bindtap="goIndex" class="display-menu-item">
       <button class='share' plain="0">
-        <image src="../pictures/drop-menu.png"></image>
+        <image src="../pictures/menu/home.png"></image>
         <text class="text_link">Home</text>
       </button>
     </view>
     <view class="display-menu-item">
       <button class='share' open-type="share" plain="0">
-        <image src='../pictures/forward.png'></image>
+        <image src='../pictures/menu/share.png'></image>
         <text class="text_link">Share</text>
+      </button>
+    </view>
+
+
+
+    <view class="display-menu-item" class="postHidden display-menu-item">
+      <button class='share' plain="0">
+        <!-- <image src="../pictures/menu/post.png"></image> -->
+        <text class="text_link">Post</text>
+      </button>
+    </view>
+    <view bindtap="goTickets" class="display-menu-item">
+      <button class='share' plain="0">
+        <image src="../pictures/menu/wallet.png"></image>
+        <text class="text_link">Wallet</text>
       </button>
     </view>
     <view bindtap="goMyaccount" class="display-menu-item">
       <button class='share' plain="0">
-        <image src="../pictures/account.png"></image>
+        <image src="../pictures/menu/account.png"></image>
         <text class="text_link">Account</text>
-      </button>
-    </view>
-    <view bindtap="goAddListing" class="display-menu-item">
-      <button class='share' plain="0">
-        <image src="../pictures/post.gif"></image>
-        <text class="text_link">Post</text>
       </button>
     </view>
   </view>
 </view>
 
-<view class="menu_rigth">
-  <view bindtap="goMyaccount" class="menu-item-menu_rigth">
-    <image src="../pictures/account.png"></image>
-  </view>
-  <view bindtap="goTickets" class="menu-item-menu_rigth">
-    <image src="../pictures/tickets.png"></image>
-  </view>
+<view bindtap="goAddListing" class="postIcon">
+  <image src="../pictures/menu/post.png"></image>
 </view>

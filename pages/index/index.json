@@ -1,5 +1,7 @@
 {
   "usingComponents": {
-    "menu": "../../componants/menu"
+    "menu": "../../componants/menu",
+    "review": "../../componants/review",
+    "art": "../../componants/art"
   }
 }

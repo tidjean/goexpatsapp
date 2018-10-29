@@ -25,6 +25,17 @@
   color: gray;
 }
 
+form input {
+  width: calc(100% - 37px);
+  padding-left: 10px;
+  border: 1px solid gray;
+  border-radius: 10px;
+  display: inline-block;
+  background: white;
+  margin-left: 10px;
+  margin-right: 10px;
+}
+
 .selectTag {
   text-align: center;
   margin-bottom: 10px;
@@ -60,19 +71,15 @@
   display: inline-block;
 }
 
-.pagination {
-  background: #f4f4f4;
-}
-
 .between {
-  background: #f4f4f4;  
+  background: #f4f4f4;
   display: inline-block;
   width: calc(100% - 300px);
   height: 1px;
 }
 
 .one-between {
-  background: #f4f4f4;  
+  background: #f4f4f4;
   display: inline-block;
   width: calc(100% - 150px);
   height: 1px;
@@ -82,4 +89,11 @@
   /* float: rigth; */
   width: 150px;
   display: inline-block;
+}
+
+.number {
+  background: #4878c0;
+  color: white;
+  padding: 1px 5px;
+  border-radius: 3px;
 }

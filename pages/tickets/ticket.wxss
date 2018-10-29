@@ -1,5 +1,20 @@
 /* pages/tickets/ticket.wxss */
-.qrcode {
-  height:55.55vw;
+
+.deco {
+  height: 55.55vw;
   width: 100%;
+}
+
+.qrcode {
+  text-align: center;
+}
+
+.qrcode image {
+  width: 200px;
+  height: 200px;
+}
+
+.goto button {
+  width: 150px;
+  margin: auto;
 }

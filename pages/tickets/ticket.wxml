@@ -1,7 +1,5 @@
 <view class="container">
   <menu></menu>
-  <!-- Menu Header -->
-  <view class="separator"></view>
   <view wx:if='{{ticket.id > 0}}'>
     <view class="infos">
       <image></image>
@@ -9,8 +7,11 @@
         {{ticket.listing.title}} - {{ticket.title}}
       </text>
     </view>
-    <view bindtap='showQr'>
-      <image class="qrcode" src='{{ticket.qrcode}}'></image>
+    <view>
+      <image class="deco" src='{{ticket.image}}'></image>
+    </view>
+    <view class="qrcode" bindtap='showQr'>
+      <image src='{{ticket.qrImage}}'></image>
     </view>
 
     <view class="infos">

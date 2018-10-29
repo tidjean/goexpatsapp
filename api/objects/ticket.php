@@ -113,6 +113,53 @@ class Ticket extends DefaultClass
         }
     }
 
+    public function generateQrImage()
+    {
+        $ticketid = $_GET['id'];
+        //$unik="to_del".uniqid();
+
+        $sql = "select * from bak_we_ticket_ticket where ticketid = " . $ticketid . ";";
+        $result = $this->conn->query($sql);
+
+        if (!$result) {return -1;}
+
+        $row = $result->fetch_assoc();
+        if (!$row) {return -1;}
+
+        $unik = "to_del" . $row[wecheck];
+
+        if (($row[filename]) == ($row[wecheck])) {
+            $url = "https://tianjin.goexpats.com/ticket/tmp_qrcode/" . $unik . "qr.png";
+            return $url;
+        } else {
+
+            QRcode::png('https://tianjin.goexpats.com/api.php?object=ticket&action=scan&id=' . $ticketid . '&code=' . $row[wecheck], 'ticket/tmp_qrcode/' . $unik . 'qr.png', 'L', 4, 1);
+
+            //exec("convert ticket/tmp_qrcode/".$unik."qr.png -resize 120x120 convert ticket/tmp_qrcode/".$unik."qr.png");
+
+            exec("convert ticket/raw_design/" . $row[tickename] . " -page +540+220 ticket/tmp_qrcode/" . $unik . "qr.png -flatten ticket/tmp_qrcode/" . $unik . "result.png");
+
+            if ($row[point_toget] > 0) {
+                $goed = $row[point_reddemed];
+                $togo = $row[point_toget] - $row[point_reddemed];
+                $placetogo = $goed * 63 + 13;
+                if ($goed > 0) {
+                    exec("convert ticket/tmp_qrcode/" . $unik . "result.png -page +10+10 ticket/raw_design/go" . $goed . ".png -flatten ticket/tmp_qrcode/" . $unik . "result.png");
+                }
+                if ($togo > 0) {
+                    exec("convert ticket/tmp_qrcode/" . $unik . "result.png -page +" . $placetogo . "+10 ticket/raw_design/off" . $togo . ".png -flatten ticket/tmp_qrcode/" . $unik . "result.png");
+                }
+            }
+
+            $result->free();
+            $updatedb = "UPDATE bak_we_ticket_ticket SET filename=wecheck WHERE ticketid=" . $ticketid . ";";
+            $this->conn->query($updatedb);
+
+            $url = "https://tianjin.goexpats.com/ticket/tmp_qrcode/" . $unik . "qr.png";
+            return $url;
+        }
+    }
+
     public function populate()
     {
         $userid = $_GET['id'];
@@ -169,7 +216,7 @@ class Ticket extends DefaultClass
 
             $ret['id'] = $row['ticketid'];
             $ret['title'] = $matrix['title_ticket'];
-            $ret['image'] = 'https://www.tianjinexpats.com/ticket/raw_design/' . $row[tickename];
+            $ret['image'] = 'https://tianjin.goexpats.com/ticket/raw_design/' . $row[tickename];
             $ret['listing'] = array();
             $ret['listing']['id'] = $matrix[related_entry];
             $ret['listing']['title'] = $matrix['title'];
@@ -193,12 +240,16 @@ class Ticket extends DefaultClass
                     $ret['price'] = $matrix['price'];
                 }
             }
+
+            $ret['qrImage'] = $this->generateQrImage();
         }
         echo json_encode(array('success' => true, 'obj' => $this->utf8ize($ret)), JSON_UNESCAPED_UNICODE);
     }
 
     public function scan()
     {
+        header("content-type:text/html; charset=utf8");
+
         $ticketid = $_GET['id'];
         $code = $_GET['code'];
 
@@ -219,13 +270,11 @@ class Ticket extends DefaultClass
         if (isset($_GET["userid"])) {
             $this->set_cookie($_GET['userid'], $_GET['secret']);
             if ($this->get_cookie($theowner) != 1) {
-                header('Location: ' . $_SERVER['REQUEST_URI']);
+                header('Location: ' . 'https://tianjin.goexpats.com/api.php?object=ticket&action=scan&id=' . $_GET['id'] . '&code=' . $_GET['code'] . '');
             }
         }
 
         $own = $this->get_cookie($theowner);
-        // var_dump($own);
-        // die();
         if ($own < 0) {
 
             $html .= '<form action="/api.php" method="GET">
@@ -239,9 +288,6 @@ class Ticket extends DefaultClass
                         <input type="hidden" name="id" value="' . $ticketid . '">
                         <input type="hidden" name="code" value="' . $code . '">
                         </form>';
-            // if ($own == -2) {
-            //     $html .= '<div style="color:red">User and password does not match</div>';
-            // }
         } elseif ($own == 1) {
             $sql = "select * from bak_we_ticket_ticket where ticketid = " . $ticketid . ";";
             $result = $this->conn->query($sql);

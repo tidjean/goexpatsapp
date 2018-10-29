@@ -24,12 +24,13 @@
     "pages/page/post_listing",
     "pages/addListing/addListing",
     "pages/moment/moment",
-    "pages/page/article"
+    "pages/page/article",
+    "pages/arts/arts"
   ],
   "window": {
     "backgroundTextStyle": "light",
-    "navigationBarBackgroundColor": "#fff",
+    "navigationBarBackgroundColor": "#4878c0",
     "navigationBarTitleText": "Tianjin Expats",
-    "navigationBarTextStyle": "black"
+    "navigationBarTextStyle": "white"
   }
 }

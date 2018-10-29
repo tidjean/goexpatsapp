@@ -133,28 +133,46 @@ class Place extends DefaultClass
 
         //get the reviews
         $userId = $this->getUserUID();
-        $sql = "SELECT * FROM `bak_jreviews_comments` WHERE `pid` = " . $_GET['id'] . " AND published = 1 ORDER BY created DESC";
+        $sql = "SELECT c.title as title , r.comments as comments, r.userid as userid, r.title as titleReview, r.name as nameAuthor, jc.contentid, r.rating, c.created, c.images
+        FROM `bak_jreviews_comments` as r
+        JOIN bak_jreviews_content as jc ON jc.contentid = r.pid
+        LEFT JOIN bak_content as c ON jc.contentid = c.id
+        WHERE r.pid = " . $_GET['id'] . " AND r.published = 1
+        ORDER BY r.created DESC";
         $result = $this->conn->query($sql);
         $ret['reviews'] = array();
         $reviewed = false;
         while ($row = $result->fetch_assoc()) {
-            $row['rating'] = substr($row['rating'], 0, 3);
-            $row['rating_png'] = round($row['rating'] * 2, 0) / 2;
-            $tmp['img'] = $this->getImage($row);
-            $row['created'] = date('d/m/Y', strtotime(substr($row['created'], 0, 10)));
-            $row['comments'] = strip_tags($row['comments']);
-            if ($userId !== 0 && $row['userid'] == $userId) {
-                $reviewed = true;
-            }
+            $tmp = array();
+            $tmp['rating'] = substr($row['rating'], 0, 3);
+            $tmp['rating_png'] = round($row['rating'] * 2, 0) / 2;
+            $tmp['created'] = date('d/m/Y', strtotime(substr($row['created'], 0, 10)));
+            $tmp['title'] = $row['title'];
+            $tmp['comments'] = strip_tags($row['comments']);
 
             //get the name to display
             if ($row['userid'] == 0) {
-                $row['name'] = $row['name'];
+                $tmp['name'] = $row['nameAuthor'];
+                $tmp['userImg'] = '/pictures/menu/account.png';
+                $tmp['userid'] = $row['userid'] . '---';
             } else {
                 $user = new JUser($row['userid']);
-                $row['name'] = $user->name;
+                $tmp['name'] = $user->name;
+                if ($tmp['name'] == null) {
+                    $tmp['name'] = $row['nameAuthor'];
+                }
+                $tmp['userid'] = $row['userid'];
+                if (file_exists('/data/tianjin/images/profile/' . $row['userid'] . '.png')) {
+                    $tmp['userImg'] = 'https://tianjin.goexpats.com/images/profile/' . $row['userid'] . '.png';
+                } else {
+                    $tmp['userImg'] = '/pictures/menu/account.png';
+                }
             }
-            $ret['reviews'][] = $row;
+
+            $tmp['titleReview'] = $row['titleReview'];
+            $tmp['idReview'] = $row['contentid'];
+            $tmp['imgReview'] = $this->getImage($row);
+            $ret['reviews'][] = $tmp;
         }
         $ret['reviewed'] = $reviewed;
 
@@ -272,7 +290,7 @@ class Place extends DefaultClass
 
     public function getAllReviews()
     {
-        $sql = "SELECT c.title as title , r.title as titleReview, r.name as nameAuthor, jc.contentid, r.rating, c.created, c.images
+        $sql = "SELECT c.title as title , r.userid as userid, r.title as titleReview, r.name as nameAuthor, jc.contentid, r.rating, c.created, c.images
                 FROM `bak_jreviews_comments` as r
                 JOIN bak_jreviews_content as jc ON jc.contentid = r.pid
                 LEFT JOIN bak_content as c ON jc.contentid = c.id
@@ -287,7 +305,13 @@ class Place extends DefaultClass
             $tmp['rating_png'] = round($row['rating'] * 2, 0) / 2;
             $tmp['created'] = date('d/m/Y', strtotime(substr($row['created'], 0, 10)));
             $tmp['title'] = $row['title'];
-            $tmp['name'] = $row['nameAuthor'];
+            //get the name to display
+            if ($tmp['userid'] == 0) {
+                $tmp['name'] = $row['nameAuthor'];
+            } else {
+                $user = new JUser($row['userid']);
+                $tmp['name'] = $user->name;
+            }
 
             $tmp['titleReview'] = $row['titleReview'];
             $tmp['idReview'] = $row['contentid'];

@@ -19,108 +19,108 @@ Component({
    */
   methods: { // Inside All the methods
 
-    goIndex: function (event) {
-      wx.reLaunch({
+    goIndex: function(event) {
+      wx.navigateTo({
         url: '../index/index'
       })
     },
-    goPlaces: function (event) {
-      wx.redirectTo({
+    goPlaces: function(event) {
+      wx.navigateTo({
         url: '../places/places'
       })
     },
-    goEvents: function (event) {
-      wx.redirectTo({
+    goEvents: function(event) {
+      wx.navigateTo({
         url: '../events/events'
       })
     },
-    goReviews: function (event) {
-      wx.redirectTo({
+    goReviews: function(event) {
+      wx.navigateTo({
         url: '../reviews/reviews'
       })
     },
-    goAddListing: function () {
+    goAddListing: function() {
       wx.navigateTo({
         url: '../addListing/addListing'
       })
     },
-    goConnects: function () {
-      wx.redirectTo({
+    goConnects: function() {
+      wx.navigateTo({
         url: '../page/page?id=3193'
       })
     },
-    goTickets: function (event) {
-      wx.redirectTo({
+    goTickets: function(event) {
+      wx.navigateTo({
         url: '../tickets/tikets'
       })
     },
-    goJobs: function (event) {
-      wx.redirectTo({
+    goJobs: function(event) {
+      wx.navigateTo({
         url: '../classifieds/classifieds?type=job-offer'
       })
     },
-    goPersonales: function (event) {
-      wx.redirectTo({
+    goPersonales: function(event) {
+      wx.navigateTo({
         url: '../classifieds/classifieds?type=friendship-language-sports-partner'
       })
     },
-    goEbay: function (event) {
-      wx.redirectTo({
+    goEbay: function(event) {
+      wx.navigateTo({
         url: '../classifieds/classifieds?type=second-hand-sales'
       })
     },
-    goRoomate: function (event) {
-      wx.redirectTo({
+    goRoomate: function(event) {
+      wx.navigateTo({
         url: '../classifieds/classifieds?type=roomate'
       })
     },
-    goTickets: function (event) {
-      wx.redirectTo({
+    goTickets: function(event) {
+      wx.navigateTo({
         url: '../tickets/tikets'
       })
     },
-    goTo: function (event) {
-      wx.redirectTo({
+    goTo: function(event) {
+      wx.navigateTo({
         url: '../' + event.currentTarget.dataset.url
       })
     },
-    goBusiness: function (event) {
-      wx.redirectTo({
-        url: '../business/business'
+    goBusiness: function(event) {
+      wx.navigateTo({
+        url: '../arts/arts?type=0'
       });
     },
-    goCommunity: function (event) {
-      wx.redirectTo({
-        url: '../community/community'
+    goCommunity: function(event) {
+      wx.navigateTo({
+        url: '../arts/arts?type=2'
       });
     },
-    goHowto: function (event) {
-      wx.redirectTo({
-        url: '../howto/howto'
+    goHowto: function(event) {
+      wx.navigateTo({
+        url: '../arts/arts?type=1'
       });
     },
-    goInquiries: function (event) {
-      wx.redirectTo({
+    goInquiries: function(event) {
+      wx.navigateTo({
         url: '../inquiries/inquiries'
       });
     },
-    goLifestyles: function (event) {
-      wx.redirectTo({
-        url: '../lifestyles/lifestyles'
+    goLifestyles: function(event) {
+      wx.navigateTo({
+        url: '../arts/arts?type=3'
       });
     },
-    goPostclassified: function () {
+    goPostclassified: function() {
       wx.navigateTo({
         url: '../classifieds/post'
       })
     },
-    tap: function () {
+    tap: function() {
       this.setData({
         display: !this.data.display,
       });
     },
-    goMyaccount: function () {
-      wx.redirectTo({
+    goMyaccount: function() {
+      wx.navigateTo({
         url: '../account/account'
       });
     }
