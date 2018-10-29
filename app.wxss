@@ -1,7 +1,5 @@
 /**app.wxss**/
 
-/* 4878c0 */
-
 .container {
   height: 100%;
   display: flex;
@@ -27,8 +25,8 @@ view {
 /*List article  */
 
 .art-list {
-  padding-left: 5px;
-  padding-right: 5px;
+  padding-left: 15px;
+  padding-right: 15px;
 }
 
 .art-item {

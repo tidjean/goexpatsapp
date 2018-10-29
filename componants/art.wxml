@@ -1,4 +1,4 @@
-<view class="flex-wrp art-item" data-id="{{art.id}}" data-type="{{art.catid}}" bindtap="goToBusiness">
+<view class="flex-wrp art-item" data-id="{{art.id}}" data-type="{{art.catid}}">
   <view class="art-img flex-item">
     <image src="{{art.img}}"></image>
   </view>

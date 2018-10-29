@@ -10,7 +10,7 @@
 
   <!-- <view class="center">{{typeArt}}</view> -->
   <view class="art-list">
-    <art wx:for="{{arts3}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></art>
+    <art wx:for="{{arts3}}" wx:key="art.id" wx:for-item="art" art="{{art}}" data-id="{{art.id}}" bindtap="goToArt"></art>
   </view>
   <view class="gal" data-url="{{gal.url}}" bindtap="goTo">
     <view class="gal-title">

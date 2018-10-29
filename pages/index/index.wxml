@@ -14,7 +14,7 @@
       Last reviews
       <text class="more" bindtap='goReviews'>More ></text>
     </view>
-    <swiper class="reviews" circular interval="3500" >
+    <swiper class="reviews" circular interval="3500" autoplay>
       <swiper-item wx:for="{{reviews}}" wx:key="art.idReview" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.idReview}}" bindtap="goPlace">
         <review art="{{art}}"></review>
       </swiper-item>
@@ -56,7 +56,7 @@
           Incoming events
           <text class="more" bindtap='goEvents'>More ></text>
         </view>
-        <view class="art-list">
+        <view class="art-list-index">
           <view wx:for="{{events}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="art-item" bindtap="goEvent" data-type="{{art.type}}" data-id="{{art.id}}">
             <view class="art-img flex-item">
               <image src="{{art.img}}"></image>
