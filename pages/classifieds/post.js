@@ -189,13 +189,9 @@ Page({
                             cancelText: "No",
                             success: function(res) {
                                 if (res.confirm) {
-                                    wx.openSetting({
-                                        complete: function() {
-                                            wx.reLaunch({
-                                                url: '../index/index'
-                                            })
-                                        }
-                                    });
+                                  wx.redirectTo({
+                                    url: '../account/account'
+                                  })
                                 }
                             }
                         })

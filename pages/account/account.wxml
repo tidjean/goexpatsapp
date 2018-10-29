@@ -3,7 +3,7 @@
   <menu></menu>
   <view class="separator"></view>
 
-  <view wx:if="{{action != 'loading'}}">
+  <view wx:if="{{action != 'loading' && action != 'askPermission'}}">
 
     <view wx:if="{{action == 'Save'}}">
       <view class="avatar">
@@ -29,8 +29,8 @@
         <view class="inputContnaire">
           <view class="label">Login:
           </view>
-          <input wx:if="{{user.change}}" value="{{user.username}}" class="section" name="username" bindtap='showEditName'/>
-          <input disabled="true" wx:if="{{!user.change}}" value="{{user.username}}" class="section" name="username" bindtap='editName'/>
+          <input wx:if="{{user.change}}" value="{{user.username}}" class="section" name="username" bindtap='showEditName' />
+          <input disabled="true" wx:if="{{!user.change}}" value="{{user.username}}" class="section" name="username" bindtap='editName' />
         </view>
         <view class="inputContnaire">
           <view class="label">Email:
@@ -95,20 +95,26 @@
       </form>
     </view>
 
-    <view class="separator_form" wx:if="{{action == 'Save'}}"></view>
+    <view class="separator" wx:if="{{action == 'Save'}}"></view>
 
-    <view class="body" wx:if="{{action == 'Save'}}">
+    <view class="bulle" wx:if="{{action == 'Save'}}">
       Name is your public name visible by the community
     </view>
-    <view class="separator_form"></view>
-    <view class="body" wx:if="{{action == 'Save'}}">
-      Set up a correct email in order to receive notifications 
+    <view class="separator"></view>
+    <view class="bulle" wx:if="{{action == 'Save'}}">
+      Set up a correct email in order to receive notifications
     </view>
-    <view class="separator_form"></view>
-    <view class="body" wx:if="{{action == 'Save'}}">
+    <view class="separator"></view>
+    <view class="bulle" wx:if="{{action == 'Save'}}">
       Use this login/password to login to tianjin.goexpats.com
     </view>
-    <view class="separator_form"></view>
+    <view class="separator"></view>
 
+  </view>
+  <view wx:if="{{action == 'askPermission'}}">
+    <view class="bulle">
+      First you need to allow blablabla by clicking on the button to blablabla
+    </view>
+    <button class="authorize" open-type="getUserInfo" bindgetuserinfo="bindGetUserInfo">Authorize</button>
   </view>
 </view>

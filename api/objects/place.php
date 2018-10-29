@@ -305,12 +305,22 @@ class Place extends DefaultClass
             $tmp['rating_png'] = round($row['rating'] * 2, 0) / 2;
             $tmp['created'] = date('d/m/Y', strtotime(substr($row['created'], 0, 10)));
             $tmp['title'] = $row['title'];
+            
             //get the name to display
-            if ($tmp['userid'] == 0) {
+            if ($row['userid'] == 0) {
                 $tmp['name'] = $row['nameAuthor'];
+                $tmp['userImg'] = '/pictures/menu/account.png';
             } else {
                 $user = new JUser($row['userid']);
                 $tmp['name'] = $user->name;
+                if ($tmp['name'] == null) {
+                    $tmp['name'] = $row['nameAuthor'];
+                }
+                if (file_exists('/data/tianjin/images/profile/' . $row['userid'] . '.png')) {
+                    $tmp['userImg'] = 'https://tianjin.goexpats.com/images/profile/' . $row['userid'] . '.png';
+                } else {
+                    $tmp['userImg'] = '/pictures/menu/account.png';
+                }
             }
 
             $tmp['titleReview'] = $row['titleReview'];

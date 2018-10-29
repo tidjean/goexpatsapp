@@ -333,8 +333,8 @@ class Ticket extends DefaultClass
 
     public function buy()
     {
-        $sql = "INSERT INTO bak_we_ticket_ticket(`wecheck`, tickename, `userid`,`matrix_id`,`expiry` ,`status`)
-        SELECT  LEFT(UUID(),32), '" . $_POST['design'] . "', " . $_POST['userid'] . ", " . $_POST['ticketid'] . ", '" . $_POST['fixed_date_expiration'] . "', 1;";
+        $sql = "INSERT INTO bak_we_ticket_ticket(`wecheck`, tickename, `userid`,`matrix_id`,`expiry` ,`status`, `filename`, `deleted_by_user`, `point_toget`, `point_reddemed`)
+        SELECT  LEFT(UUID(),32), '" . $_POST['design'] . "', " . $_POST['userid'] . ", " . $_POST['ticketid'] . ", '" . $_POST['fixed_date_expiration'] . "', 1, '" . $_POST['design'] . "', 0, 0, 0;";
 
         $result = $this->conn->query($sql);
 

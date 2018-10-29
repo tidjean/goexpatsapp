@@ -24,11 +24,18 @@ class Classified extends DefaultClass
             $tmp['introtext'] = strip_tags($row['introtext']);
             $tmp['introtext'] = mb_substr($tmp['introtext'], 0, 80) . " ...";
             $tmp['userid'] = $row['userid'];
+
             if ($row['created_by'] == 0) {
                 $tmp['name'] = $row['created_by_alias'];
+                $tmp['userImg'] = '/pictures/menu/account.png';
             } else {
                 $user = new JUser($row['created_by']);
                 $tmp['name'] = $user->name;
+                if (file_exists('/data/tianjin/images/profile/' . $row['created_by'] . '.png')) {
+                    $tmp['userImg'] = 'https://tianjin.goexpats.com/images/profile/' . $row['created_by'] . '.png';
+                } else {
+                    $tmp['userImg'] = '/pictures/menu/account.png';
+                }
             }
 
             $ret[] = $tmp;

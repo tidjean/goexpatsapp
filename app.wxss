@@ -32,7 +32,7 @@ view {
 }
 
 .art-item {
-  padding: 5px;
+  padding: 5px 0px;
   font-size: 13px;
   text-align: left;
   width: 100%;
@@ -70,18 +70,21 @@ view {
 
 .art-item .user .photo {
   display: inline-block;
-  width: 50px;
-  height: 50px;
+  width: 40px;
+  height: 40px;
   background: #4878c0;
-  border-radius: 50px;
+  border-radius: 40px;
+  position: relative;
+  z-index: 2;
 }
 
 .art-item .user .photo image {
-  width: 40px;
-  height: 40px;
-  border-radius: 40px;
+  width: 30px;
+  height: 30px;
+  border-radius: 30px;
   margin-top: 5px;
   margin-left: 5px;
+  background: white;
 }
 
 .relative {
@@ -100,12 +103,14 @@ view {
   background: #4878c0;
   height: 30px;
   line-height: 30px;
-  border-radius: 15px;
+  border-top-right-radius: 15px;
+  border-bottom-right-radius: 15px;
   padding: 0px 15px;
   position: relative;
-  top: -19px;
+  top: -9px;
   left: -17px;
   color: white;
+  z-index: 1;
 }
 
 /* Gallery  */

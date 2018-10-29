@@ -73,7 +73,6 @@ Page({
   onLoad: function() {
     var that = this;
     wx.showNavigationBarLoading();
-    wx.getUserInfo();
     wx.request({
       url: 'https://tianjin.goexpats.com/api.php?object=feed&action=get2',
       success: function(res) {

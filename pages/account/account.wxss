@@ -2,8 +2,8 @@
 
 .avatar {
   text-align: center;
-  padding-top:10px;
-  padding-bottom:10px;
+  padding-top: 10px;
+  padding-bottom: 10px;
 }
 
 .avatar image {
@@ -18,7 +18,7 @@
 }
 
 .body {
-  margin:5px;
+  margin: 5px;
 }
 
 .or {
@@ -35,4 +35,13 @@
 .code {
   text-align: center;
   padding: 20px 0px;
+}
+
+.inputContnaire {
+  background: white;
+}
+
+.authorize{
+  width:200px;
+  margin:auto;
 }

@@ -110,7 +110,8 @@ Page({
     search: function(name) {
         var that = this;
         var url = 'https://tianjin.goexpats.com/api.php?object=place&action=getAll';
-        if (name != '') {
+        console.log('name: ', name)
+        if (name != '' && name != undefined) {
             url = url + '&name=' + name;
         } else {
             url = url + '&tag=' + that.data.lastTag + '&page=' + that.data.page;

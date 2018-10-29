@@ -18,7 +18,7 @@
       <view class="relative">
         <view class='user'>
           <view class='photo'>
-            <!-- <image src='{{art.imgReview}}' /> -->
+            <image src='{{art.userImg}}' />
           </view>
           <view class='name'>
             {{art.name}}
@@ -58,7 +58,7 @@
       <view class="relative">
         <view class='user'>
           <view class='photo'>
-            <!-- <image src='{{art.imgReview}}' /> -->
+            <image src='{{art.userImg}}' />
           </view>
           <view class='name'>
             {{art.name}}
