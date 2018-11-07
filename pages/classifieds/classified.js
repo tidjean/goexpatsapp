@@ -47,6 +47,36 @@ Page({
       phoneNumber: this.data.classified.tel
     });
   },
+  edit: function() {
+    var that = this;
+    wx.navigateTo({
+      url: '../page/edit?id=' + that.data.classified.id
+    })
+  },
+  getClassified: function(id, code) {
+    var that = this;
+    wx.request({
+      url: 'https://tianjin.goexpats.com/api.php?object=classified&action=get&id=' + id + '&code=' + code,
+      success: function(res) {
+        res.data.obj.id = id;
+        that.setData({
+          classified: res.data.obj,
+        });
+        wx.hideLoading();
+      }
+    });
+  },
+  showPicture: function() {
+    var urls = [];
+    this.data.classified.pictures.forEach(function(e, i) {
+      // http simple, not https
+      urls.push("https://tianjin.goexpats.com/media/reviews/photos/" + e);
+    });
+    wx.previewImage({
+      current: '', // 当前显示图片的http链接
+      urls: urls // 需要预览的图片http链接列表 
+    })
+  },
   /**
    * 生命周期函数--监听页面加载
    */
@@ -55,16 +85,33 @@ Page({
     wx.showLoading({
       title: 'Loading ....',
     });
-    wx.request({
-      url: 'https://tianjin.goexpats.com/api.php?object=classified&action=get&id=' + options.id,
-      success: function(res) {
-        res.data.obj.id = options.id;
-        that.setData({
-          classified: res.data.obj,
+    console.log('id:::', options.id);
+
+    wx.login({
+      success: function(resL) {
+        wx.getUserInfo({
+          success: function(usr) {
+            that.getClassified(options.id, resL.code);
+            that.setData({
+              user: usr.userInfo.nickName
+            })
+          },
+          fail: function() {
+            that.getClassified(options.id, "anonymous");
+            that.setData({
+              user: "anonymous"
+            })
+          }
         });
-        wx.hideLoading();
+      },
+      fail: function() {
+        that.getEvent(options.id, "anonymous");
+        that.setData({
+          user: "anonymous"
+        })
       }
-    });
+    })
+
     wx.request({
       url: 'https://tianjin.goexpats.com/api.php?object=gallery&action=get',
       success: function(res) {
@@ -74,7 +121,6 @@ Page({
       }
     });
   },
-
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
@@ -123,6 +169,7 @@ Page({
   onShareAppMessage: function() {
     return {
       title: this.data.classified.title,
+      imageUrl: 'https://tianjin.goexpats.com/media/reviews/photos/' + this.data.classified.pictures[0],
       success: function(res) {},
       fail: function(res) {}
     }

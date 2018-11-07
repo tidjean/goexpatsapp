@@ -13,7 +13,7 @@ Page({
   },
   changeType: function (event) {
     wx.navigateTo({
-      url: '../arts/arts?type=' + event.detail.value,
+        url: '../arts/arts?type=' + event.currentTarget.dataset.tab,
       success: function(res) {},
       fail: function(res) {},
       complete: function(res) {},

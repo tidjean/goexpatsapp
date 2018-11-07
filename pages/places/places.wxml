@@ -7,13 +7,14 @@
       </view>
     </form>
   </view>
-  <view class="separator"></view>
   <view class="tags_cont">
     <view class="tag" wx:for="{{mainTags}}" wx:key="art.id" wx:for-item="art">
-      <image wx:if="{{lastTag != art.id}}" src="../../pictures/places_tags/{{art.img}}.jpg" bindtap="selectTagIcone" data-id="{{art.id}}"></image>
-      <image wx:if="{{lastTag == art.id}}" src="../../pictures/places_tags/{{art.img}}-off.jpg" bindtap="selectTagIcone" data-id="{{art.id}}"></image>
+      <image wx:if="{{lastTag != art.id}}" src="../../pictures/places_tags/{{art.img}}.png" bindtap="selectTagIcone" data-id="{{art.id}}"></image>
+      <image wx:if="{{lastTag == art.id}}" src="../../pictures/places_tags/{{art.img}}-off.png" bindtap="selectTagIcone" data-id="{{art.id}}"></image>
     </view>
   </view>
+  <image class="banner" src="/pictures/menu/banner.png" />
+  
   <view class="separator"></view>
   <view class="tags">
     <button data-value="{{tag}}" wx:for="{{tags}}" wx:key="tag.value" wx:for-item="tag" bindtap='selectTag'>
@@ -36,7 +37,7 @@
     </view>
   </view>
   <view class="separator"></view>
-  <view class="gal" data-url="{{gal.url}}" bindtap="goTo">
+  <view class="gal gal2" data-url="{{gal.url}}" bindtap="goTo">
     <view class="gal-title">
       <text>{{gal.title}}</text>
     </view>
@@ -65,7 +66,7 @@
     </view>
     <view class="one-between" wx:if="{{page == 0}}">
     </view>
-    <button class="next" bindtap='nextPage'>Next page</button>
+    <button class="next" bindtap='nextPage' wx:if="{{next}}">Next page</button>
   </view>
   <view class="separator"></view>
   <view>

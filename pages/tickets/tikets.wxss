@@ -1,17 +1,23 @@
 /* tikets.wxss */
 
-.art-img, .art-img image {
-  width: 60px;
-  height: 60px;
+.art-item-full {
+  min-height: 200px;
+  width: calc(100% - 20px);
+  margin: 0px 10px 10px 10px;
+  background: white;
+  box-shadow: 3px 6px 10px gray;
 }
 
-.art-item-full{
-  background-size: 100% 100%;
-  /* width: 100vw; */
-  height: 55.55vw;
-  padding: 0px;
-  position: relative;
-  border-top:15px solid #f4f4f4;
+.deco {
+  background-size: cover;
+  height: 150px;
+  border-top-left-radius: 15px;
+  border-top-right-radius: 15px;
+}
+
+.cont {
+  height: 50px;
+  padding: 10px;
 }
 
 .showcondition {
@@ -31,9 +37,9 @@
 }
 
 .goQr {
-   position: absolute;
+  position: absolute;
   right: 5px;
-  bottom:5px;
+  bottom: 5px;
   width: 60px;
   margin-right: 5px;
 }
@@ -45,21 +51,13 @@
 }
 
 .title {
-  width: 100%;
-  padding: 5px 0px;
-  color: white;
-  text-shadow: 0px 0px 10px black;
-  position: absolute;
-  top: 0;
-  text-align: center;
-  /* font-size:18px; */
-  /* background: #00000080; */
-  background: rgba(0, 0, 0, 0.2);
+  padding: 10px 0px;
 }
 
 .title view, .goto, .cont, .goQr, .showcondition {
   background: transparent;
 }
+
 .tabs {
   display: flex;
   flex-direction: row;
@@ -71,7 +69,18 @@
 .tabs .tab {
   width: 25%;
   text-align: center;
-  font-size: 12px;
+  font-size: 10px;
+}
+
+.tab.active {
+  color: #4878c0;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.tab.active image {
+  width: 60px;
+  height: 60px;
 }
 
 .tab image {

@@ -1,38 +1,34 @@
 <view class="container">
   <menu></menu>
   <view wx:if='{{ticket.id > 0}}'>
-    <view class="infos">
-      <image></image>
-      <text>
-        {{ticket.listing.title}} - {{ticket.title}}
-      </text>
-    </view>
-    <view>
-      <image class="deco" src='{{ticket.image}}'></image>
-    </view>
-    <view class="qrcode" bindtap='showQr'>
-      <image src='{{ticket.qrImage}}'></image>
-    </view>
 
-    <view class="infos">
-      <image></image>
-      <text>
+    <view class="bulle2">
+      <image class="deco" src='{{ticket.image}}'></image>
+      <view class="title">
+        {{ticket.listing.title}} - {{ticket.title}}
+      </view>
+      <view class="cond">
         Conditions : {{ticket.condition}}
-      </text>
-    </view>
-    <view class="infos" wx:if="{{ ticket.still > 1 }}">
-      <image></image>
-      <text>
+      </view>
+      <view class="separator"></view>
+
+      <view class="still" wx:if="{{ ticket.still > 1 }}">
         Use left : {{ticket.still}}
-      </text>
-    </view>
-    <view class="infos">
-      <image></image>
-      <text>
+      </view>
+      <view class="expire">
         Expire date : {{ticket.expire}}
-      </text>
+      </view>
+      <view class="separator"></view>
+
+      <view class="qrcode" bindtap='showQr'>
+        <image src='{{ticket.qrImage}}'></image>
+      </view>
+      <view class="separator"></view>
+
     </view>
   </view>
+  <view class="separator"></view>
+
   <view class="goto">
     <button wx:if="{{ticket.listing.type == 'place'}}" bindtap='goPlace' data-id='{{ticket.listing.id}}'>
       Go to place

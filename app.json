@@ -10,10 +10,6 @@
     "pages/reviews/reviews",
     "pages/places/review_post",
     "pages/page/description",
-    "pages/business/business",
-    "pages/community/community",
-    "pages/howto/howto",
-    "pages/lifestyles/lifestyles",
     "pages/inquiries/inquiries",
     "pages/classifieds/classifieds",
     "pages/classifieds/classified",
@@ -25,7 +21,8 @@
     "pages/addListing/addListing",
     "pages/moment/moment",
     "pages/page/article",
-    "pages/arts/arts"
+    "pages/arts/arts",
+    "pages/page/edit"
   ],
   "window": {
     "backgroundTextStyle": "light",

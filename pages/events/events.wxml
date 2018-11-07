@@ -1,7 +1,7 @@
 <view class="container">
   <menu></menu>
   <view class="separator"></view>
-  <view class="center">Incoming Events</view>
+<view class="center">Upcoming Events</view>
   <view class="art-list">
     <view wx:for="{{eventsFirst}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.id}}" bindtap="goto">
       <view class="art-img flex-item">

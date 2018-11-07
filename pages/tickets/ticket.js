@@ -9,7 +9,7 @@ Page({
       id: 11,
       name: 'ticket1',
       status: 'Expired',
-      nb_use: '1'
+      nb_use: '1',
     }
   },
   showQr: function() {
@@ -17,6 +17,16 @@ Page({
     wx.previewImage({
       current: '', // 当前显示图片的http链接
       urls: [that.data.ticket.qrImage]
+    })
+  },
+  goPlace: function (event) {
+    wx.navigateTo({
+      url: '../places/place?id=' + event.currentTarget.dataset.id
+    })
+  },
+  goEvent: function (event) {
+    wx.navigateTo({
+      url: '../events/event?id=' + event.currentTarget.dataset.id
     })
   },
   /**

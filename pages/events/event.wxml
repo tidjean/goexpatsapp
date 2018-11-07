@@ -13,19 +13,22 @@
     <view class="title {{longTitle}}">
       <text>{{event.title}}</text>
     </view>
+    <button wx:if="{{event.owner}}" bindtap="edit">
+      edit
+    </button>
     <button bindtap="buyTicket" wx:if="{{event.ticket.ticketid > 0}}">
       Buy a ticket ({{event.ticket.left}} Left)
     </button>
     <view class="tabs">
-      <view wx:if="{{currentTab == 'infos'}}" class="flex-item tab" data-tab="infos" bindtap="tab">
-        <image src="../../pictures/menu/info-on.png"></image>
+      <view wx:if="{{currentTab == 'infos'}}" class="flex-item tab active" data-tab="infos" bindtap="tab">
+        <image src="../../pictures/menu/evinfo-on.png"></image>
         Infos
       </view>
       <view wx:if="{{currentTab != 'infos'}}" class="flex-item tab" data-tab="infos" bindtap="tab">
-        <image src="../../pictures/menu/info.png"></image>
+        <image src="../../pictures/menu/evinfo.png"></image>
         Infos
       </view>
-      <view wx:if="{{currentTab == 'desc'}}" class="flex-item tab " data-tab="desc" bindtap="tab">
+      <view wx:if="{{currentTab == 'desc'}}" class="flex-item tab active" data-tab="desc" bindtap="tab">
         <image src="../../pictures/menu/desc-on.png"></image>
         Description
       </view>
@@ -34,7 +37,7 @@
         Description
       </view>
       <view class="flex-item tab" data-tab="venue" bindtap="gotoPlace">
-        <image src="../../pictures/menu/venue_off.png"></image>
+        <image src="../../pictures/menu/info.png"></image>
         Venue
       </view>
       <view class="flex-item tab" data-tab="infos" bindtap="moment">
@@ -62,13 +65,8 @@
     </view>
 
     <view id="infos" wx:if="{{currentTab == 'infos'}}">
-      <view class="separator" wx:if="{{event.ticket.ticketid > 0}}"></view>
-
-
       <view class="title1">
-        <text>
-        Event infos
-      </text>
+        <text>Event infos</text>
       </view>
       <view class='bulle'>
         <view style="width:100%" class='infos infos_date'>
@@ -142,11 +140,11 @@
 
       <view wx:if="{{event.voucher.length > 0}}">
         <view class="tile1">
-          Voucher {{event.voucher.length}}
+          Voucher
         </view>
         <view class="bulle">
           <view class="infos" wx:for="{{event.voucher}}" wx:key="ticket.id" wx:for-item="ticket">
-            <image class="icon" src="../../pictures/infos_icons/time.png"></image>
+            <image class="icon" src="../../pictures/infos_icons/ticket.png"></image>
             <text bindtap='goticket' data-ticketid='{{ticket.id}}'>
               {{ticket.title}}
             </text>

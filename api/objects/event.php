@@ -8,7 +8,7 @@ class Event extends DefaultClass
         }
         $page = $_GET['page'] * 20;
         $sql = 'SELECT * FROM bak_jreviews_content as jc LEFT JOIN bak_content as c ON jc.contentid = c.id LEFT JOIN bak_jreviews_listing_totals as r ON r.listing_id = c.id  WHERE c.catid = 228 AND state = 1 AND ((jr_eventday >= (NOW()- INTERVAL 1 DAY) OR jr_endday >= NOW()))';
-        $sql .= ' ORDER BY jc.jr_eventday ASC';
+        $sql .= ' ORDER BY jc.jr_endday , jc.jr_eventday ASC';
         // LIMIT ' . $page . ', 20';
 
         $ret = array();
@@ -85,6 +85,7 @@ class Event extends DefaultClass
             $ret['contact_tel'] = $row['jr_telephoneinf'];
             $ret['contact_web'] = $row['jr_web'];
             $ret['price'] = $row['jr_eventprice'];
+            $ret['owner'] = $userId == $row['created_by'];
         }
 
         //get the pictures
@@ -93,6 +94,9 @@ class Event extends DefaultClass
         $ret['pictures'] = array();
         while ($row = $result->fetch_assoc()) {
             $ret['pictures'][] = $row['rel_path'] . $row['filename'] . '.' . $row['file_extension'];
+        }
+        if (count($ret['pictures']) == 0) {
+            $ret['pictures'][] = 'defaultImage2.jpg';
         }
 
         //get the VEnue infos
@@ -141,8 +145,6 @@ class Event extends DefaultClass
             }
         }
         $ret['voucher'] = $voucher;
-
-        $ret['owner'] = $userId == $ret['created_by'];
 
         echo json_encode(array('success' => true, 'obj' => $this->utf8ize($ret)), JSON_UNESCAPED_UNICODE);
     }

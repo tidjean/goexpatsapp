@@ -12,6 +12,9 @@
     </view>
     <view class="">{{classified.title}}</view>
     <view class="date">{{classified.date}}</view>
+    <button wx:if="{{classified.owner}}" bindtap="edit">
+      edit
+    </button>
   </view>
   <view class="separator"></view>
 

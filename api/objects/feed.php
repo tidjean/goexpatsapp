@@ -7,7 +7,8 @@ class Feed extends DefaultClass
         $sql = 'SELECT * FROM bak_jreviews_content as jc
         LEFT JOIN bak_content as c ON jc.contentid = c.id
         LEFT JOIN bak_jreviews_listing_totals as r ON r.listing_id = c.id
-        WHERE  state = 1';
+        WHERE  state = 1
+        jc.`created` DESC';
         $tags = $this->getMainTags(49);
         $sql .= " AND (";
         foreach ($tags as $k => $tag) {
@@ -39,7 +40,7 @@ class Feed extends DefaultClass
         LEFT JOIN bak_content as c ON jc.contentid = c.id
         LEFT JOIN bak_jreviews_listing_totals as r ON r.listing_id = c.id
         WHERE c.catid = 228 AND  state = 1 AND ( jr_eventday >= (NOW()- INTERVAL 1 DAY) OR jr_endday >= NOW())
-        ORDER BY jc.jr_eventday ASC
+        ORDER BY jc.jr_endday , jc.jr_eventday ASC
         LIMIT 5';
 
         $result = $this->conn->query($sql);
@@ -102,7 +103,7 @@ class Feed extends DefaultClass
             }
         }
         $sql .= ")";
-        $sql .= 'ORDER BY c.`modified` DESC LIMIT 10';
+        $sql .= 'ORDER BY c.`created` DESC LIMIT 10';
         $result = $this->conn->query($sql);
 
         while ($row = $result->fetch_assoc()) {
@@ -125,7 +126,7 @@ class Feed extends DefaultClass
         LEFT JOIN bak_content as c ON jc.contentid = c.id
         LEFT JOIN bak_jreviews_listing_totals as r ON r.listing_id = c.id
         WHERE c.catid = 228 AND  state = 1 AND ( jr_eventday >= (NOW()- INTERVAL 1 DAY) OR jr_endday >= NOW())
-        ORDER BY jc.jr_eventday ASC
+        ORDER BY jc.jr_endday , jc.jr_eventday ASC
         LIMIT 0, 5';
 
         $result = $this->conn->query($sql);

@@ -40,9 +40,9 @@ class Place extends DefaultClass
         if (!isset($_GET['page'])) {
             $_GET['page'] = 0;
         }
-        $page = $_GET['page'] * 20;
+        $page = $_GET['page'] * 10;
         $sql .= " ORDER BY jc.featured DESC, r.user_rating DESC, r.user_rating_count DESC
-                    LIMIT " . $page . ",20";
+                    LIMIT " . $page . ", 10";
         $result = $this->conn->query($sql);
         $results = array();
         while ($row = $result->fetch_assoc()) {
@@ -129,6 +129,9 @@ class Place extends DefaultClass
         $ret['pictures'] = array();
         while ($row = $result->fetch_assoc()) {
             $ret['pictures'][] = $row['rel_path'] . $row['filename'] . '.' . $row['file_extension'];
+        }
+        if (count($ret['pictures']) == 0) {
+            $ret['pictures'][] = 'defaultImage.jpg';
         }
 
         //get the reviews
@@ -305,7 +308,7 @@ class Place extends DefaultClass
             $tmp['rating_png'] = round($row['rating'] * 2, 0) / 2;
             $tmp['created'] = date('d/m/Y', strtotime(substr($row['created'], 0, 10)));
             $tmp['title'] = $row['title'];
-            
+
             //get the name to display
             if ($row['userid'] == 0) {
                 $tmp['name'] = $row['nameAuthor'];

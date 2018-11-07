@@ -42,6 +42,7 @@
         <image src="https://tianjin.goexpats.com/{{gal.img}}"></image>
       </view>
     </view>
+    <view class='separator'></view>
 
     <view wx:for="{{classifieds}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.id}}" data-type="{{art.catid}}" bindtap="goToClassified">
       <view class="art-img flex-item">

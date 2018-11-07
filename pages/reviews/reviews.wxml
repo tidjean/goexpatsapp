@@ -1,7 +1,7 @@
 <view class="container">
   <menu></menu>
   <view class="separator"></view>
-  <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
+  <view class="gal gal2" data-url="{{gal.url}}" bindtap="goTo">
     <view class="ad-title">
       <text>{{gal.title}}</text>
     </view>

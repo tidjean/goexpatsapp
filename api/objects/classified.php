@@ -62,6 +62,7 @@ class Classified extends DefaultClass
             $ret['desc'] = $row['introtext'];
             $ret['title'] = $row['title'];
             $ret['date'] = date('D, d M Y', strtotime($row['created']));
+            $ret['owner'] = $userId == $row['created_by'];
         }
 
         //get the pictures
@@ -71,8 +72,9 @@ class Classified extends DefaultClass
         while ($row = $result->fetch_assoc()) {
             $ret['pictures'][] = $row['rel_path'] . $row['filename'] . '.' . $row['file_extension'];
         }
-
-        $ret['owner'] = $userId == $ret['created_by'];
+        if (count($ret['pictures']) == 0) {
+            $ret['pictures'][] = 'defaultImage3.jpg';
+        }
 
         echo json_encode(array('success' => true, 'obj' => $ret), JSON_UNESCAPED_UNICODE);
     }

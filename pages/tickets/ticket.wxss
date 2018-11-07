@@ -18,3 +18,19 @@
   width: 150px;
   margin: auto;
 }
+
+.bulle2 image {
+  border-top-left-radius: 15px;
+  border-top-right-radius: 15px;
+}
+
+.title {
+  padding: 0px 10px;
+  
+}
+
+.cond, .still, .expire {
+  padding: 0px 10px;
+  color:gray;
+  font-size:12px;
+}

@@ -113,7 +113,7 @@
   </view>
   <view wx:if="{{action == 'askPermission'}}">
     <view class="bulle">
-      First you need to allow blablabla by clicking on the button to blablabla
+      Please allow login via public info, in order to access your tailored part of the application
     </view>
     <button class="authorize" open-type="getUserInfo" bindgetuserinfo="bindGetUserInfo">Authorize</button>
   </view>

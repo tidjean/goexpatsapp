@@ -38,6 +38,11 @@
   display: block;
 }
 
+.tab.active image {
+  width: 57px;
+  height: 57px;
+}
+
 .tabs .tab:last-child {
   border-right: none;
 }
@@ -51,11 +56,6 @@
   width: 100%;
   background-image: linear-gradient(to bottom, transparent, white);
   margin-bottom: -95px;
-}
-
-.tabs .tab.active {
-  background: black;
-  color: white;
 }
 
 .note {
@@ -157,12 +157,11 @@
   margin: auto;
 }
 
-.bulle .contacts image{
+.bulle .contacts image {
   width: 13px;
   height: 13px;
 }
+
 .contacts .infos, .voucher .infos {
   font-size: 12px;
 }
-
-

@@ -20,8 +20,8 @@ Component({
   methods: { // Inside All the methods
 
     goIndex: function(event) {
-      wx.navigateTo({
-        url: '../index/index'
+      wx.reLaunch({
+        url: '../index/index',
       })
     },
     goPlaces: function(event) {
@@ -50,7 +50,7 @@ Component({
       })
     },
     goTickets: function(event) {
-      wx.navigateTo({
+      wx.reLaunch({
         url: '../tickets/tikets'
       })
     },
@@ -120,7 +120,7 @@ Component({
       });
     },
     goMyaccount: function() {
-      wx.navigateTo({
+      wx.reLaunch({
         url: '../account/account'
       });
     }

@@ -42,7 +42,7 @@ Page({
         title = "Jobs";
         break;
       case 'roomate':
-        title = "Roomates";
+        title = "Roommates";
         break;
       case 'second-hand-sales':
         title = "Ebay";

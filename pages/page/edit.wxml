@@ -1,0 +1,1 @@
+ <web-view wx:if="{{user.uid > 0}}" src="https://tianjin.goexpats.com/api.php?object=content&action=edit&uid={{user.uid}}&oid={{user.wechatId}}&to_edit={{place_id}}"></web-view> 

@@ -11,7 +11,7 @@ Page({
     buyTickets: [],
     discounts: [],
     currentTab: 'voucher',
-    voucher_image: '-on'
+    voucherClass: 'active'
   },
   goTicket: function(event) {
     wx.navigateTo({
@@ -24,30 +24,30 @@ Page({
   tab: function(event) {
     this.setData({
       currentTab: event.currentTarget.dataset.tab,
-      voucher_image: '',
-      fidelity_image: '',
-      discount_image: '',
-      ticket_image: '',
+      voucherClass: '',
+      fidelityClass: '',
+      discountClass: '',
+      ticketClass: '',
     });
     switch (event.currentTarget.dataset.tab) {
       case 'voucher':
         this.setData({
-          voucher_image: '-on'
+          voucherClass: 'active'
         });
         break;
       case 'fidelity':
         this.setData({
-          fidelity_image: '-on'
+          fidelityClass: 'active'
         });
         break;
       case 'discount':
         this.setData({
-          discount_image: '-on'
+          discountClass: 'active'
         });
         break;
       case 'ticket':
         this.setData({
-          ticket_image: '-on'
+          ticketClass: 'active'
         });
         break;
     }

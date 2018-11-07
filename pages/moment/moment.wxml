@@ -3,7 +3,7 @@
   <view class="form-style">
     <!-- <view wx:if="{{id == 0}}">
       <form bindsubmit="formId">
-        <view class="separator_form"></view>
+        <view class="separator"></view>
         <view class="form-group-title">Informations:</view>
         <view class="inputContnaire first">
           <view class="label">
@@ -12,29 +12,31 @@
           </view>
           <input class="section" name="id" placeholder="please put event's ID" />
         </view>
-        <view class="separator_form"></view>
+        <view class="separator"></view>
         <view class="btn-area">
           <button form-type='submit'>
             Submit
           </button>
         </view>
-        <view class="separator_form"></view>
+        <view class="separator"></view>
       </form>
     </view> -->
     <!-- <view wx:if="{{id != 0}}"> -->
     <view>
       <form bindsubmit="formSubmit">
-        <view class="separator_form"></view>
+        <view class="separator"></view>
         <view class="form-group-title">Start by a color</view>
-        <view wx:for="{{colors}}" wx:key="index" wx:for-item="color" bindtap='selectColor' class="colorCont" data-value="{{color}}">
-          <button wx:if="{{color == selectedColor}}" class="pickColor selected" style='background-color:{{color}}'>
-          </button>
-          <button wx:if="{{color != selectedColor}}" class="pickColor" style='background-color:{{color}}'>
-          </button>
+        <view class='bulle'>
+          <view wx:for="{{colors}}" wx:key="index" wx:for-item="color" bindtap='selectColor' class="colorCont" data-value="{{color}}">
+            <button wx:if="{{color == selectedColor}}" class="pickColor selected" style='background-color:{{color}}'>
+            </button>
+            <button wx:if="{{color != selectedColor}}" class="pickColor" style='background-color:{{color}}'>
+            </button>
+          </view>
         </view>
-        <view class="separator_form"></view>
+        <view class="separator"></view>
         <view class="form-group-title">Pick a style</view>
-        <view class="styles">
+        <view class="styles bulle">
           <view wx:if="{{style != 'easy'}}" class="style" bindtap='selectStyle' data-value="easy">
             Easy
             <view class="defDesign">
@@ -84,72 +86,100 @@
             </view>
           </view>
         </view>
-        <view class="separator_form"></view>
+        <view class="separator"></view>
         <view class="form-group-title">Tunes your content</view>
-        <view class="inputContnaire first">
-          <view class="label">
-            Title:
-            <text class="mandatory">*</text>
+        <view class="bulle">
+          <view class="inputContnaire">
+            <image class="icon" src="../../pictures/infos_icons/title.png"></image>
+            <view class="label">
+              Title:
+              <text class="mandatory">*</text>
+            </view>
+            <input class="section" value="{{title}}" name="title" placeholder="please put a title" />
           </view>
-          <input class="section" value="{{title}}" name="title" placeholder="please put a title" />
+          <view class="inputContnaire">
+            <image class="icon" src="../../pictures/infos_icons/location.png"></image>
+            <view class="label">Place</view>
+            <input class="section" value="{{place}}" name="place" placeholder="please put the place name" />
+          </view>
+          <view class="inputContnaire">
+            <image class="icon" src="../../pictures/infos_icons/calendar.png"></image>          
+            <view class="label">Week day</view>
+            <input class="section" value="{{wday}}" name="wday" placeholder="Enter the day of the week" />
+          </view>
+          <view class="inputContnaire">
+            <image class="icon" src="../../pictures/infos_icons/calendar.png"></image>
+            <view class="label">Month</view>
+            <input class="section" value="{{month}}" name="month" placeholder="Enter the month" />
+          </view>
+          <view class="inputContnaire">
+            <image class="icon" src="../../pictures/infos_icons/calendar.png"></image>          
+            <view class="label">Day</view>
+            <input class="section" value="{{day}}" name="day" placeholder="Enter the day" />
+          </view>
+          <view class="inputContnaire">
+            <image class="icon" src="../../pictures/infos_icons/time.png"></image>          
+            <view class="label">Time</view>
+            <input class="section" value="{{time}}" name="time" placeholder="Enter the start time" />
+          </view>
+          <view class="inputContnaire">
+            <image class="icon" src="../../pictures/infos_icons/price.png"></image>          
+            <view class="label">Price</view>
+            <input class="section" value="{{price}}" name="price" placeholder="Enter price in RMB" />
+          </view>
+          <view class="inputContnaire">
+            <image class="icon" src="../../pictures/infos_icons/remarks.png"></image>          
+            <view class="label">Remarks</view>
+            <input class="section"/>            
+          </view>
+          <textarea maxlength="3000" placeholder="Write the description" name="desc" value='{{description}}' bindinput="textarea">
+          </textarea>
         </view>
-        <view class="inputContnaire">
-          <view class="label">Place:</view>
-          <input class="section" value="{{place}}" name="place" placeholder="please put the place name" />
-        </view>
-        <view class="inputContnaire">
-          <view class="label">Week day:</view>
-          <input class="section" value="{{wday}}" name="wday" placeholder="Enter the day of the week" />
-        </view>
-        <view class="inputContnaire">
-          <view class="label">Month:</view>
-          <input class="section" value="{{month}}" name="month" placeholder="Enter the month" />
-        </view>
-        <view class="inputContnaire">
-          <view class="label">Day:</view>
-          <input class="section" value="{{day}}" name="day" placeholder="Enter the day" />
-        </view>
-        <view class="inputContnaire">
-          <view class="label">Time:</view>
-          <input class="section" value="{{time}}" name="time" placeholder="Enter the start time" />
-        </view>
-        <view class="inputContnaire">
-          <view class="label">Price:</view>
-          <input class="section" value="{{price}}" name="price" placeholder="Enter price in RMB" />
-        </view>
-        <textarea maxlength="3000" placeholder="Write the description" name="desc" value='{{description}}' bindinput="textarea">
-        </textarea>
-        <view class="separator_form"></view>
+        <view class="separator"></view>
         <view class="form-group-title">Select your image</view>
-        <view class="inputContnaire">
-          <view wx:for="{{pictures}}" wx:key="index" wx:for-item="picture" class="imagePreview" bindtap='selectPicture' data-index='{{index}}'>
-            <view wx:if="{{image == index}}" class="selected contnaire">
-              <view style="background: url(https://tianjin.goexpats.com/media/reviews/photos/{{picture}});background-size: contain;background-repeat: no-repeat;background-position: center; background-color: #b5b5b5;">
+        <view class='bulle'>
+          <view class="inputContnaire">
+            <view wx:for="{{pictures}}" wx:key="index" wx:for-item="picture" class="imagePreview" bindtap='selectPicture' data-index='{{index}}'>
+              <view wx:if="{{image == index}}" class="selected contnaire">
+                <view style="background: url(https://tianjin.goexpats.com/media/reviews/photos/{{picture}});background-size: contain;background-repeat: no-repeat;background-position: center; background-color: #b5b5b5;">
+                </view>
               </view>
-            </view>
-            <view wx:if="{{image != index}}" class="contnaire">
-              <view style="background: url(https://tianjin.goexpats.com/media/reviews/photos/{{picture}});background-size: contain;background-repeat: no-repeat;background-position: center; background-color: #b5b5b5;">
+              <view wx:if="{{image != index}}" class="contnaire">
+                <view style="background: url(https://tianjin.goexpats.com/media/reviews/photos/{{picture}});background-size: contain;background-repeat: no-repeat;background-position: center; background-color: #b5b5b5;">
+                </view>
               </view>
             </view>
           </view>
-        </view>
-        <view class="separator_form"></view>
-        <view wx:if="{{demoImage != ''}}">
-          <view class="form-group-title">Then click on submit, tunes your setting until you are happy</view>
-          <view bindtap="showPicture" style="background: url(https://tianjin.goexpats.com/qrcode/poster/new/{{demoImage}});background-size: contain;background-repeat: no-repeat;background-position: center; background-color: #b5b5b5;height:300px">
+          <view class="separator"></view>
+          <view wx:if="{{demoImage != ''}}">
+            <view class="form-group-title">Then click on submit, tunes your setting until you are happy</view>
+            <view bindtap="showPicture" style="background: url(https://tianjin.goexpats.com/qrcode/poster/new/{{demoImage}});background-size: contain;background-repeat: no-repeat;background-position: center; background-color: #b5b5b5;height:300px">
+            </view>
           </view>
-        </view>
-        <view class="separator_form"></view>
-        <view class="btn-area">
-          <button form-type='submit'>
-            Submit
-          </button>
+          <view class="separator"></view>
+          <view class="btn-area">
+            <button form-type='submit'>
+              Submit
+            </button>
+          </view>
         </view>
         <view>
-        <view class="separator_form"></view>
-          Tunes your change and press submit to have preview until you are happy with the result. Then save to image to your phone, to share it on group chats and on your moments. People will scan the qrcode to arrive on your event page!!!
+          <view class="separator"></view>
+          <view class="bulle">
+            Press submit to create your poster. Make changes until you are happy with your results!
+          </view>
+          <view class="separator"></view>
+
+          <view class="bulle">
+            Long press and hold to save the image to your phone, share it in groups and on your moments!
+          </view>
+          <view class="separator"></view>
+
+          <view class='bulle'>
+            People can now scan the QR code and view your custom event page!
+          </view>
         </view>
-        <view class="separator_form"></view>
+        <view class="separator"></view>
       </form>
     </view>
   </view>

@@ -1,11 +1,23 @@
 <view class="container">
   <menu></menu>
-  <view class="separator"></view>
-  <picker bindchange="changeType" value="{{typeIndex}}" range="{{typeArt}}">
-    <view class="picker">
-      <button>Select type: {{typeArt[typeIndex]}}</button>
-    </view>
-  </picker>
+  <view class="tabs flex-wrp">
+    <view wx:if="{{typeIndex != 0}}" class="flex-item tab" data-tab="0" bindtap="changeType">
+      <image src="../../pictures/menu/biz.png"></image>Business</view>
+    <view wx:if="{{typeIndex == 0}}" class="flex-item tab active">
+      <image src="../../pictures/menu/biz-on.png"></image>Business</view>
+    <view wx:if="{{typeIndex != 1}}" class="flex-item tab " data-tab="1" bindtap="changeType">
+      <image src="../../pictures/menu/howto.png"></image>Howto</view>
+    <view wx:if="{{typeIndex == 1}}" class="flex-item tab active">
+      <image src="../../pictures/menu/howto-on.png"></image>Howto</view>
+    <view wx:if="{{typeIndex != 2}}" class="flex-item tab" data-tab="2" bindtap="changeType">
+      <image src="../../pictures/menu/what.png"></image>What's Up</view>
+    <view wx:if="{{typeIndex == 2}}" class="flex-item tab active">
+      <image src="../../pictures/menu/what-on.png"></image>What's Up</view>
+    <view wx:if="{{typeIndex != 3}}" class="flex-item tab" data-tab="3" bindtap="changeType">
+      <image src="../../pictures/menu/life.png"></image>Lifestyle</view>
+    <view wx:if="{{typeIndex == 3}}" class="flex-item tab active">
+      <image src="../../pictures/menu/life-on.png"></image>Lifestyle</view>
+  </view>
   <view class="separator"></view>
 
   <!-- <view class="center">{{typeArt}}</view> -->
@@ -20,7 +32,8 @@
       <image src="https://tianjin.goexpats.com/{{gal.img}}"></image>
     </view>
   </view>
+  <view class='separator'></view>
   <view class="art-list">
-    <art wx:for="{{arts}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></art>
+    <art wx:for="{{arts}}" wx:key="art.id" wx:for-item="art" art="{{art}}"  data-id="{{art.id}}" bindtap="goToArt"></art>
   </view>
 </view>

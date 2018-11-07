@@ -74,6 +74,11 @@
   display: block;
 }
 
+.tab.active image {
+  width: 57px;
+  height: 57px;
+}
+
 .ad {
   margin-top: 15px;
 }

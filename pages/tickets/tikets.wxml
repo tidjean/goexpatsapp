@@ -2,49 +2,32 @@
   <menu></menu>
   <!-- Menu Header -->
   <view class="separator"></view>
-  <view class="tabs flex-wrp">
-    <view class="flex-item tab" data-tab="voucher" bindtap="tab">
-      <image src="../../pictures/menu_icon/info{{voucher_image}}.png"></image>Voucher</view>
-    <view class="flex-item tab " data-tab="fidelity" bindtap="tab">
-      <image src="../../pictures/menu_icon/desc{{fidelity_image}}.png"></image>Fidelity card</view>
-    <view class="flex-item tab" data-tab="discount" bindtap="tab">
-      <image src="../../pictures/menu_icon/events{{discount_image}}.png"></image>Discount card</view>
-    <view class="flex-item tab" data-tab="ticket" bindtap="tab">
-      <image src="../../pictures/menu_icon/reviews{{ticket_image}}.png"></image>Ticket</view>
-  </view>
-  <view wx:if="{{currentTab == 'ticket'}}">
-    <view class="infos label">
-      <text>
-        My tickets list
-      </text>
+  <view class="bulle">
+    <view class="tabs flex-wrp">
+      <view class="flex-item tab {{voucherClass}}" data-tab="voucher" bindtap="tab">
+        <image src="../../pictures/menu/voucher.png"></image>Voucher</view>
+      <view class="flex-item tab  {{fidelityClass}}" data-tab="fidelity" bindtap="tab">
+        <image src="../../pictures/menu/fidelitycard.png"></image>Fidelity card</view>
+      <view class="flex-item tab {{discountClass}}" data-tab="discount" bindtap="tab">
+        <image src="../../pictures/menu/discountcard.png"></image>Discount card</view>
+      <view class="flex-item tab {{ticketClass}}" data-tab="ticket" bindtap="tab">
+        <image src="../../pictures/menu/tickets.png"></image>Ticket</view>
     </view>
-    <view wx:if='{{buyTickets.length == 0}}'>
+  </view>
+  <view class="separator"></view>
+
+  <view wx:if="{{currentTab == 'ticket'}}">
+    <view class="bulle" wx:if='{{buyTickets.length == 0}}'>
       <text>No ticket available.</text>
     </view>
     <view wx:if='{{buyTickets.length > 0}}'>
-      <view wx:for="{{buyTickets}}" wx:key="ticket.id" wx:for-item="ticket" class="art-item art-item-full" style="background-image:url('{{ticket.image}}')" bindtap='goTicket' data-id='{{ticket.id}}'>
+      <view wx:for="{{buyTickets}}" wx:key="ticket.id" wx:for-item="ticket" class="art-item art-item-full" bindtap='goTicket' data-id='{{ticket.id}}'>
+        <view class="deco" style="background-image:url('{{ticket.image}}')">
+        </view>
         <view class="cont">
           <view class="title">
             {{ticket.listing.title}} - {{ticket.title}}
           </view>
-          <!-- <view class="goQr">
-            <button bindtap='goTicket' data-id='{{ticket.id}}'>
-              Show QRcode
-            </button>
-          </view>
-          <view class="showcondition">
-            <button bindtap='showcondition' data-ticket='{{ticket}}'>
-              Show conditions
-            </button>
-          </view>
-          <view class="goto">
-            <button wx:if="{{ticket.listing.type == 'place'}}" bindtap='goPlace' data-id='{{ticket.listing.id}}'>
-              Go to place
-            </button>
-            <button wx:if="{{ticket.listing.type == 'event'}}" bindtap='goEvent' data-id='{{ticket.listing.id}}'>
-              Go to event
-            </button>
-          </view> -->
         </view>
       </view>
     </view>
@@ -52,16 +35,13 @@
   </view>
 
   <view wx:if="{{currentTab == 'voucher'}}">
-    <view class="infos label">
-      <text>
-        Voucher list
-      </text>
-    </view>
-    <view wx:if='{{tickets.length == 0}}'>
+    <view class="bulle" wx:if='{{tickets.length == 0}}'>
       <text>No ticket available.</text>
     </view>
     <view wx:if='{{tickets.length > 0}}'>
-      <view wx:for="{{tickets}}" wx:key="ticket.id" wx:for-item="ticket" class="art-item art-item-full" style="background-image:url('{{ticket.image}}')" bindtap='goTicket' data-id='{{ticket.id}}'>
+      <view wx:for="{{tickets}}" wx:key="ticket.id" wx:for-item="ticket" class="art-item art-item-full" bindtap='goTicket' data-id='{{ticket.id}}'>
+        <view class="deco" style="background-image:url('{{ticket.image}}')">
+        </view>
         <view class="cont">
           <view class="title">
             {{ticket.listing.title}} - {{ticket.title}}
@@ -73,16 +53,12 @@
   </view>
 
   <view wx:if="{{currentTab == 'fidelity'}}">
-    <view class="infos label">
-      <text>
-        Fidelity card list
-      </text>
-    </view>
-    <view wx:if='{{fidelities.length == 0}}'>
+    <view class="bulle" wx:if='{{fidelities.length == 0}}'>
       <text>No card available.</text>
     </view>
     <view wx:if='{{fidelities.length > 0}}'>
-      <view wx:for="{{fidelities}}" wx:key="ticket.id" wx:for-item="ticket" class="art-item art-item-full" style="background-image:url('{{ticket.image}}')" bindtap='goTicket' data-id='{{ticket.id}}'>
+      <view wx:for="{{fidelities}}" wx:key="ticket.id" wx:for-item="ticket" class="art-item art-item-full" bindtap='goTicket' data-id='{{ticket.id}}'>
+        <view class="deco" style="background-image:url('{{ticket.image}}')"></view>
         <view class="cont">
           <view class="title">
             {{ticket.listing.title}} - {{ticket.title}}
@@ -93,18 +69,13 @@
     <view class="separator"></view>
   </view>
 
-
   <view wx:if="{{currentTab == 'discount'}}">
-    <view class="infos label">
-      <text>
-        Discount card
-      </text>
-    </view>
-    <view wx:if='{{discounts.length == 0}}'>
+    <view class="bulle" wx:if='{{discounts.length == 0}}'>
       <text>No cards available.</text>
     </view>
     <view wx:if='{{discounts.length > 0}}'>
-      <view wx:for="{{discounts}}" wx:key="ticket.id" wx:for-item="ticket" class="art-item art-item-full" style="background-image:url('{{ticket.image}}')" bindtap='goTicket' data-id='{{ticket.id}}'>
+      <view wx:for="{{discounts}}" wx:key="ticket.id" wx:for-item="ticket" class="art-item art-item-full" bindtap='goTicket' data-id='{{ticket.id}}'>
+        <view class="deco" style="background-image:url('{{ticket.image}}')"></view>
         <view class="cont">
           <view class="title">
             {{ticket.listing.title}} - {{ticket.title}}

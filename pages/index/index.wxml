@@ -53,7 +53,7 @@
     <view class="cont">
       <view class="block_list">
         <view class="title">
-          Incoming events
+          Upcoming events
           <text class="more" bindtap='goEvents'>More ></text>
         </view>
         <view class="art-list-index">

@@ -183,4 +183,43 @@ class Content extends DefaultClass
         }
         echo json_encode(array('success' => true, 'title' => $title), JSON_UNESCAPED_UNICODE);
     }
+
+    public function edit()
+    {
+        $app = JFactory::getApplication('site');
+
+        $username = $_GET['name'];
+        $secret = $_GET['oid'];
+        $dest = $_GET['dest'];
+        $to_edit = $_GET['to_edit'];
+
+        $dest = '/jreviews/listings/edit?id=' . $to_edit . '&clean=edit-del ';
+
+        $credentials['password'] = $secret;
+
+        $match = $this->authenticateopenid($credentials);
+
+        if ($match == -4) {
+
+            $app->redirect($dest);
+        } else if ($match == 1) {
+            $user = JFactory::getUser($_GET['uid']);
+            //Will authorize you as this user.
+            JPluginHelper::importPlugin('user');
+            $options = array();
+            $options['action'] = 'core.login.site';
+            $response->username = $user->username;
+            $result = $app->triggerEvent('onUserLogin', array((array) $response, $options));
+            $logged_user = JFactory::getUser();
+
+            $app->redirect($dest);
+
+        } else if ($match == -2) {
+            die('Open Id do not Match');
+        } else if ($match == 0) {
+            die('User do not have OpenId');
+        } else if ($match == -1) {
+            die('Unknow User');
+        }
+    }
 }

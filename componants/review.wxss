@@ -63,7 +63,7 @@
   padding: 0px 15px;
   position: relative;
   top: -9px;
-  left: -17px;
+  left: -15px;
   color: white;
   z-index: 1;
 }

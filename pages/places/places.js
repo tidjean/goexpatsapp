@@ -15,7 +15,7 @@ Page({
         gal: {},
         latitude: 0,
         longitude: 0,
-        scroll: true,
+        next: true,
         mainTags: [{
                 id: "restaurant",
                 name: "Restaurants Dining",
@@ -136,10 +136,14 @@ Page({
                 });
 
                 //set the scrolling off if result less than 20
-                if (res.data.obj.length < 20) {
+                if (res.data.obj.length < 10) {
                     that.setData({
-                        scroll: false
+                        next: false
                     });
+                } else if(res.data.obj.length == 0 && name != '') {
+                  that.setData({
+                    page
+                  })
                 }
 
                 // Set global Data Markers
@@ -172,8 +176,8 @@ Page({
         wx.showNavigationBarLoading();
         that.setData({
             page: 0,
-            markers: [],
-            scroll: true
+            next: true,
+            markers: []
         })
         that.search(event.detail.value);
     },
@@ -183,8 +187,8 @@ Page({
             tag: event.currentTarget.dataset.value,
             lastTag: event.currentTarget.dataset.value.value,
             page: 0,
+            next: true,
             markers: [],
-            scroll: true
         });
         var that = this;
         wx.showLoading({
@@ -203,8 +207,8 @@ Page({
         this.setData({
             lastTag: event.currentTarget.dataset.id,
             page: 0,
+            next: true,
             markers: [],
-            scroll: true
         });
         var that = this;
         wx.showLoading({
@@ -218,14 +222,6 @@ Page({
         })
     },
     onReachBottom: function(event) {
-        // var that = this;
-        // if (that.data.scroll) {
-        //   wx.showLoading({ title: 'Loading ....', });
-        //   that.setData({
-        //     page: that.data.page + 1,
-        //   });
-        //   that.search('');
-        // }
     },
     onLoad: function(options) {
         var that = this;
@@ -270,7 +266,6 @@ Page({
             fail: function(res) {}
         }
     },
-
     getCenterLocation: function() {
         var that = this;
         wx.getLocation({
@@ -300,8 +295,8 @@ Page({
         that.data.markers.push({
             id: id,
             title: title,
-            // iconPath: "../../pictures/places/" + img + ".png",
-            iconPath: "../../pictures/infos_icons/here.png",
+            iconPath: "../../pictures/places/" + img + ".png",
+            // iconPath: "../../pictures/infos_icons/here.png",
             latitude: latitude,
             longitude: longitude,
             width: 25,

@@ -11,7 +11,7 @@
 }
 
 .pickColor.selected {
-  border: 3px solid #09bb07;
+  border: 3px solid #4878c0;
 }
 
 .pickColor view {
@@ -21,21 +21,24 @@
 }
 
 .style {
-  width: 50%;
+  width: calc(50% - 22px);
   display: inline-block;
   padding: 10px 0px;
   text-align: center;
   background: white;
-  /* border-bottom: 1px solid gray; */
-  /* border-top: 1px solid gray; */
+  margin:10px;
+  border:1px solid gainsboro;
+  border-radius: 15px;
+  vertical-align:top;
 }
 
 .style.active {
-  background: #09bb07;
+  border:1px solid #4878c0;
+  background: #4878c0;
   color: white;
 }
 .style.active .defDesign{
-  background: #09bb07;
+  background: #4878c0;
 }
 .imagePreview {
   display: inline-block;
@@ -45,7 +48,8 @@
 }
 
 .imagePreview .selected {
-  border: solid 5px #09bb07;
+  border: solid 5px #4878c0;
+  border-radius: 15px;
 }
 
 .contnaire {
@@ -60,4 +64,18 @@
   font-size: 8px;
   height: 30px;
   padding: 5px;
+}
+
+.inputContnaire  {
+  background: white;
+}
+
+.form-style{
+  background: white;
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  float:left;
 }
