@@ -7,7 +7,10 @@ class Event extends DefaultClass
             $_GET['page'] = 0;
         }
         $page = $_GET['page'] * 20;
-        $sql = 'SELECT * FROM bak_jreviews_content as jc LEFT JOIN bak_content as c ON jc.contentid = c.id LEFT JOIN bak_jreviews_listing_totals as r ON r.listing_id = c.id  WHERE c.catid = 228 AND state = 1 AND ((jr_eventday >= (NOW()- INTERVAL 1 DAY) OR jr_endday >= NOW()))';
+        $sql = 'SELECT * FROM bak_jreviews_content as jc 
+            LEFT JOIN bak_content as c ON jc.contentid = c.id 
+            LEFT JOIN bak_jreviews_listing_totals as r ON r.listing_id = c.id  
+            WHERE c.catid = 228 AND state = 1 AND ((jr_eventday >= (NOW()- INTERVAL 1 DAY) OR jr_endday >= NOW()))';
         $sql .= ' ORDER BY jc.jr_endday , jc.jr_eventday ASC';
         // LIMIT ' . $page . ', 20';
 
@@ -30,7 +33,6 @@ class Event extends DefaultClass
                 $tmp['end'] = '';
             }
             $tmp['img'] = $this->getImage($row);
-            // die($tmp['img']);
             $ret[] = $tmp;
         }
 
@@ -89,7 +91,7 @@ class Event extends DefaultClass
         }
 
         //get the pictures
-        $sql = "SELECT * FROM `bak_jreviews_media` WHERE `listing_id` = " . $_GET['id'] . " ORDER BY ordering ASC";
+        $sql = "SELECT * FROM `bak_jreviews_media` WHERE `listing_id` = " . $_GET['id'] . " AND published = 1 ORDER BY ordering ASC";
         $result = $this->conn->query($sql);
         $ret['pictures'] = array();
         while ($row = $result->fetch_assoc()) {

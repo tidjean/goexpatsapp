@@ -124,7 +124,7 @@ class Place extends DefaultClass
         }
 
         //get the pictures
-        $sql = "SELECT * FROM `bak_jreviews_media` WHERE `listing_id` = " . $_GET['id'] . " ORDER BY ordering ASC";
+        $sql = "SELECT * FROM `bak_jreviews_media` WHERE `listing_id` = " . $_GET['id'] . " AND published = 1 ORDER BY ordering ASC";
         $result = $this->conn->query($sql);
         $ret['pictures'] = array();
         while ($row = $result->fetch_assoc()) {
@@ -206,27 +206,18 @@ class Place extends DefaultClass
             } else {
                 $tmp['end'] = '';
             }
-            $image = json_decode($row['images'])->image_fulltext;
-
-            if ($image == false) {
-                $image = '/miniapp/default.gif';
-            } else {
-                $image = $image;
-            }
-            $dest = explode('.', $image);
-            $dest[count($dest) - 2] = $dest[count($dest) - 2] . '_50_50';
-            $dest = implode('.', $dest);
-            $tmp['img'] = $this->image_resize($image, $dest, 50, 50, 1);
+            $tmp['img'] = $this->getImage($row);
             $ret['events'][] = $tmp;
         }
 
         //get old events
         $ret['old_events'] = array();
-        $sql = 'SELECT * FROM bak_jreviews_content as jc LEFT JOIN bak_content as c ON jc.contentid = c.id
-         LEFT JOIN bak_jreviews_listing_totals as r ON r.listing_id = c.id
-         WHERE c.catid = 228 AND state = 1
-          AND jr_eventday < (NOW()- INTERVAL 1 DAY)
-          AND jr_eventlocation LIKE "*' . $_GET['id'] . '*"';
+        $sql = 'SELECT * FROM bak_jreviews_content as jc
+        LEFT JOIN bak_content as c ON jc.contentid = c.id
+        LEFT JOIN bak_jreviews_listing_totals as r ON r.listing_id = c.id
+         HERE c.catid = 228 AND state = 1
+        AND jr_eventday < (NOW()- INTERVAL 1 DAY)
+        AND jr_eventlocation LIKE "*' . $_GET['id'] . '*"';
         $sql .= ' ORDER BY jc.jr_eventday DESC LIMIT 0, 10';
 
         $result = $this->conn->query($sql);
@@ -247,17 +238,19 @@ class Place extends DefaultClass
             } else {
                 $tmp['end'] = '';
             }
-            $image = json_decode($row['images'])->image_fulltext;
+            // $image = json_decode($row['images'])->image_fulltext;
 
-            if ($image == false) {
-                $image = '/miniapp/default.gif';
-            } else {
-                $image = $image;
-            }
-            $dest = explode('.', $image);
-            $dest[count($dest) - 2] = $dest[count($dest) - 2] . '_50_50';
-            $dest = implode('.', $dest);
-            $tmp['img'] = $this->image_resize($image, $dest, 50, 50, 1);
+            // if ($image == false) {
+            //     $image = '/miniapp/default.gif';
+            // } else {
+            //     $image = $image;
+            // }
+            // $dest = explode('.', $image);
+            // $dest[count($dest) - 2] = $dest[count($dest) - 2] . '_50_50';
+            // $dest = implode('.', $dest);
+            // $tmp['img'] = $this->image_resize($image, $dest, 50, 50, 1);
+            $tmp['img'] = $this->getImage($row);
+
             $ret['old_events'][] = $tmp;
         }
 

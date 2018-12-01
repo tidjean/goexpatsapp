@@ -99,7 +99,7 @@ Page({
    */
   onShareAppMessage: function() {
     return {
-      title: 'Home',
+      title: 'Tianjin Expats',
       path: '/pages/index/index',
       success: function(res) {},
       fail: function(res) {}

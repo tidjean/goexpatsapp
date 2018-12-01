@@ -19,12 +19,12 @@ Page({
       urls: [that.data.ticket.qrImage]
     })
   },
-  goPlace: function (event) {
+  goPlace: function(event) {
     wx.navigateTo({
       url: '../places/place?id=' + event.currentTarget.dataset.id
     })
   },
-  goEvent: function (event) {
+  goEvent: function(event) {
     wx.navigateTo({
       url: '../events/event?id=' + event.currentTarget.dataset.id
     })
@@ -34,30 +34,65 @@ Page({
    */
   onLoad: function(options) {
     console.log('id:::', options.id);
+
     var that = this;
     wx.showLoading({
-      title: 'Loading ....',
+      title: 'Loading',
     });
     wx.showNavigationBarLoading();
-    wx.request({
-      url: 'https://tianjin.goexpats.com/api.php?object=ticket&action=get&id=' + options.id,
-      success: function(res) {
+    wx.login({
+      success: function(resL) {
+        wx.getUserInfo({
+          success: function(res) {
+            that.setData({
+              code: resL.code
+            });
+            var data = {
+              code: resL.code,
+            };
+            //check if the user exist in joomla
 
-        that.setData({
-          ticket: res.data.obj,
-        });
+            wx.showNavigationBarLoading();
+            wx.request({
+              url: 'https://tianjin.goexpats.com/api.php?object=ticket&action=get&id=' + options.id + '&code=' + resL.code,
+              success: function(res) {
+                that.setData({
+                  ticket: res.data.obj,
+                });
+                wx.hideLoading();
+                wx.hideNavigationBarLoading();
+              }
+            });
+
+          },
+          fail: function() {
+            wx.hideLoading();
+            wx.hideNavigationBarLoading();
+          }
+        })
+      },
+      fail: function(res) {
         wx.hideLoading();
         wx.hideNavigationBarLoading();
-      }
-    });
-    wx.request({
-      url: 'https://tianjin.goexpats.com/api.php?object=gallery&action=get',
-      success: function(res) {
+
         that.setData({
-          gal: res.data.obj
+          nickName: ''
+        });
+        wx.showModal({
+          title: 'Not logged',
+          content: 'Please allow us to get your wechat nickname and create account. You must have an accout to access to your tickets.',
+          confirmText: "Ok",
+          showCancel: false,
+          success: function(res) {
+            if (res.confirm) {
+              wx.redirectTo({
+                url: '../account/account'
+              })
+            }
+          }
         });
       }
-    })
+    });
   },
 
   /**
@@ -106,6 +141,12 @@ Page({
    * 用户点击右上角分享
    */
   onShareAppMessage: function() {
-
+    return {
+      title: 'Wallet',
+      imageUrl: '/pictures/menu/wallet.png',      
+      path: 'pages/tickets/tikets',
+      success: function (res) { },
+      fail: function (res) { }
+    }
   }
 })

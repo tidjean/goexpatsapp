@@ -170,7 +170,7 @@ class Feed extends DefaultClass
         }
 
         //get the reviews
-        $sql = "SELECT c.title as title , r.userid as userid, r.title as titleReview, r.name as nameAuthor, jc.contentid, r.rating, c.created, c.images
+        $sql = "SELECT c.title as title , r.userid as userid, r.title as titleReview, r.name as nameAuthor, jc.contentid as contentid, r.rating, c.created, c.images
                 FROM `bak_jreviews_comments` as r
                 JOIN bak_jreviews_content as jc ON jc.contentid = r.pid
                 LEFT JOIN bak_content as c ON jc.contentid = c.id
@@ -179,33 +179,82 @@ class Feed extends DefaultClass
                 LIMIT 0, 10";
         $result = $this->conn->query($sql);
         $reviews = array();
+        $ids = array();
+
         while ($row = $result->fetch_assoc()) {
-            $tmp = array();
-            $tmp['rating'] = substr($row['rating'], 0, 3);
-            $tmp['rating_png'] = round($row['rating'] * 2, 0) / 2;
-            $tmp['created'] = date('d/m/Y', strtotime(substr($row['created'], 0, 10)));
-            $tmp['title'] = $row['title'];
-            //get the name to display
-            if ($row['userid'] == 0) {
-                $tmp['name'] = $row['nameAuthor'];
-                $tmp['userImg'] = '/pictures/menu/account.png';
-            } else {
-                $user = new JUser($row['userid']);
-                $tmp['name'] = $user->name;
-                if ($tmp['name'] == null) {
+            if (!in_array($row['contentid'], $ids)) {
+                $ids[] = $row['contentid'];
+                $tmp = array();
+                $tmp['rating'] = substr($row['rating'], 0, 3);
+                $tmp['rating_png'] = round($row['rating'] * 2, 0) / 2;
+                $tmp['created'] = date('d/m/Y', strtotime(substr($row['created'], 0, 10)));
+                $tmp['title'] = $row['title'];
+                //get the name to display
+                if ($row['userid'] == 0) {
                     $tmp['name'] = $row['nameAuthor'];
-                }
-                if (file_exists('/data/tianjin/images/profile/' . $row['userid'] . '.png')) {
-                    $tmp['userImg'] = 'https://tianjin.goexpats.com/images/profile/' . $row['userid'] . '.png';
-                } else {
                     $tmp['userImg'] = '/pictures/menu/account.png';
+                } else {
+                    $user = new JUser($row['userid']);
+                    $tmp['name'] = $user->name;
+                    if ($tmp['name'] == null) {
+                        $tmp['name'] = $row['nameAuthor'];
+                    }
+                    if (file_exists('/data/tianjin/images/profile/' . $row['userid'] . '.png')) {
+                        $tmp['userImg'] = 'https://tianjin.goexpats.com/images/profile/' . $row['userid'] . '.png';
+                    } else {
+                        $tmp['userImg'] = '/pictures/menu/account.png';
+                    }
+                }
+
+                $tmp['titleReview'] = $row['titleReview'];
+                $tmp['idReview'] = $row['contentid'];
+                $tmp['imgReview'] = $this->getImage($row);
+                $reviews[] = $tmp;
+            }
+        }
+
+        if (count($ids) < 10) {
+
+            $sql = "SELECT c.title as title , r.userid as userid, r.title as titleReview, r.name as nameAuthor, jc.contentid as contentid, r.rating, c.created, c.images
+            FROM `bak_jreviews_comments` as r
+            JOIN bak_jreviews_content as jc ON jc.contentid = r.pid
+            LEFT JOIN bak_content as c ON jc.contentid = c.id
+            WHERE (r.published = 1 AND r.listing_type_id  = 1 AND jc.contentid NOT IN (" . implode(',', $ids) . "))
+            ORDER BY r.`created` DESC
+            LIMIT 0, 10";
+
+            $result = $this->conn->query($sql);
+            while ($row = $result->fetch_assoc()) {
+                if (!in_array($row['contentid'], $ids)) {
+                    $ids[] = $row['contentid'];
+                    $tmp = array();
+                    $tmp['rating'] = substr($row['rating'], 0, 3);
+                    $tmp['rating_png'] = round($row['rating'] * 2, 0) / 2;
+                    $tmp['created'] = date('d/m/Y', strtotime(substr($row['created'], 0, 10)));
+                    $tmp['title'] = $row['title'];
+                    //get the name to display
+                    if ($row['userid'] == 0) {
+                        $tmp['name'] = $row['nameAuthor'];
+                        $tmp['userImg'] = '/pictures/menu/account.png';
+                    } else {
+                        $user = new JUser($row['userid']);
+                        $tmp['name'] = $user->name;
+                        if ($tmp['name'] == null) {
+                            $tmp['name'] = $row['nameAuthor'];
+                        }
+                        if (file_exists('/data/tianjin/images/profile/' . $row['userid'] . '.png')) {
+                            $tmp['userImg'] = 'https://tianjin.goexpats.com/images/profile/' . $row['userid'] . '.png';
+                        } else {
+                            $tmp['userImg'] = '/pictures/menu/account.png';
+                        }
+                    }
+
+                    $tmp['titleReview'] = $row['titleReview'];
+                    $tmp['idReview'] = $row['contentid'];
+                    $tmp['imgReview'] = $this->getImage($row);
+                    $reviews[] = $tmp;
                 }
             }
-
-            $tmp['titleReview'] = $row['titleReview'];
-            $tmp['idReview'] = $row['contentid'];
-            $tmp['imgReview'] = $this->getImage($row);
-            $reviews[] = $tmp;
         }
 
         $ret = array();

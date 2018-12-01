@@ -66,7 +66,7 @@ class Classified extends DefaultClass
         }
 
         //get the pictures
-        $sql = "SELECT * FROM `bak_jreviews_media` WHERE `listing_id` = " . $_GET['id'];
+        $sql = "SELECT * FROM `bak_jreviews_media` WHERE `listing_id` = " . $_GET['id'] . "  AND published = 1";
         $result = $this->conn->query($sql);
         $ret['pictures'] = array();
         while ($row = $result->fetch_assoc()) {

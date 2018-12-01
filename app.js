@@ -34,5 +34,12 @@ App({
     wx.navigateTo({
       url: '../' + where
     });
+  },
+
+  onLaunch:  function () {
+    wx.getSetting({
+      
+    })
+    console.log(':::::::::::', getCurrentPages());
   }
 })

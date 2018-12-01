@@ -5,7 +5,8 @@
 		"es6": true,
 		"postcss": true,
 		"minified": true,
-		"newFeature": true
+		"newFeature": true,
+		"nodeModules": false
 	},
 	"compileType": "miniprogram",
 	"libVersion": "2.3.0",
@@ -30,19 +31,19 @@
 			"list": []
 		},
 		"miniprogram": {
-			"current": 1,
+			"current": 0,
 			"list": [
 				{
 					"id": 0,
 					"name": "place",
 					"pathName": "pages/places/place",
-					"query": "id=2998"
+					"query": "id=2931"
 				},
 				{
 					"id": 1,
 					"name": "event",
 					"pathName": "pages/events/event",
-					"query": "id=6333"
+					"query": "id=4345"
 				},
 				{
 					"id": -1,
@@ -57,10 +58,10 @@
 					"query": ""
 				},
 				{
-					"id": -1,
+					"id": 4,
 					"name": "ticket",
 					"pathName": "pages/tickets/ticket",
-					"query": "id=3363"
+					"query": "id=3998"
 				},
 				{
 					"id": -1,
@@ -78,6 +79,12 @@
 					"id": -1,
 					"name": "tickets",
 					"pathName": "pages/tickets/tikets",
+					"query": ""
+				},
+				{
+					"id": -1,
+					"name": "howto",
+					"pathName": "pages/howto/howto",
 					"query": ""
 				}
 			]

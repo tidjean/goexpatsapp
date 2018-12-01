@@ -56,6 +56,11 @@ class User extends DefaultClass
             } else {
                 echo json_encode(array('success' => true, 'message' => 'Ok'));
             }
+
+            if (isset($_POST['img'])) {
+                $img = file_get_contents($_POST['img']);
+                $i = file_put_contents(__DIR__ . '/../../images/profile/' . $uid . '.png', $img);
+            }
         } catch (Exception $ex) {
             echo 'Exception: ', $e->getMessage(), '\n';
         }
@@ -92,6 +97,11 @@ class User extends DefaultClass
                 $result = JFactory::getDbo()->insertObject('#__fields_values', $profile);
 
                 echo json_encode(array('success' => true, 'message' => 'Ok'));
+
+                if (isset($_POST['img'])) {
+                    $img = file_get_contents($_POST['img']);
+                    $i = file_put_contents(__DIR__ . '/../../images/profile/' . $user->id . '.png', $img);
+                }
             }
         } catch (Exception $ex) {
             echo 'Exception: ', $e->getMessage(), '\n';

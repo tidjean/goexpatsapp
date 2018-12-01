@@ -204,8 +204,20 @@ class Ticket extends DefaultClass
 
     public function get()
     {
+        // $userId = $this->getUserUID();
+
         $ret = array();
+
         $sql = "select * from bak_we_ticket_ticket as  t WHERE ticketid = " . $_GET['id'] . ";";
+        // if ($userId > 0) {
+        //     $result = $this->conn->query($sql);
+        //     $row = $result->fetch_assoc();
+        //     $sql = 'SELECT * FROM `bak_we_ticket_matrice` WHERE ticketid = ' . $row['matrix_id'];
+        //     $result = $this->conn->query($sql);
+        //     $row = $result->fetch_assoc();
+        //     $sql = "select * from bak_we_ticket_ticket as  t WHERE matrix_id = " . $row['ticketid'] . " AND userid = " . $userId . ";";
+        // }
+
         $result = $this->conn->query($sql);
         while ($row = $result->fetch_assoc()) {
             $sql2 = "select * from bak_we_ticket_matrice as t
@@ -336,14 +348,13 @@ class Ticket extends DefaultClass
         $sql = "INSERT INTO bak_we_ticket_ticket(`wecheck`, tickename, `userid`,`matrix_id`,`expiry` ,`status`, `filename`, `deleted_by_user`, `point_toget`, `point_reddemed`)
         SELECT  LEFT(UUID(),32), '" . $_POST['design'] . "', " . $_POST['userid'] . ", " . $_POST['ticketid'] . ", '" . $_POST['fixed_date_expiration'] . "', 1, '" . $_POST['design'] . "', 0, 0, 0;";
 
-        $result = $this->conn->query($sql);
+        $this->conn->query($sql);
 
-        $row = $result->fetch_assoc();
-
-        if (!$row) {
+        $id = $this->conn->insert_id;
+        if (!$id) {
             echo json_encode(array('success' => false, 'obj' => ['error' => 'no insert']), JSON_UNESCAPED_UNICODE);
         } else {
-            echo json_encode(array('success' => true, 'obj' => ['return' => 'ok']), JSON_UNESCAPED_UNICODE);
+            echo json_encode(array('success' => true, 'obj' => ['id' => $id]), JSON_UNESCAPED_UNICODE);
         }
     }
 

@@ -146,7 +146,6 @@ Page({
 
                 //user doesnt not exist
                 if (res2.data.success !== true) {
-
                   wx.showModal({
                     title: 'Account does not exist',
                     content: 'Please create an account. You must have an accout to access to your tickets.',
@@ -191,9 +190,7 @@ Page({
                         package: resPrepaid.data.package,
                         signType: 'MD5',
                         paySign: resPrepaid.data.paySign,
-                        success: function(res) {
-
-
+                        success: function(resPayed) {
                           var dataTicket = that.data.event.ticket;
                           dataTicket.userid = res2.data.obj.uid;
                           wx.request({
@@ -203,10 +200,22 @@ Page({
                             success: function(res) {
                               wx.showModal({
                                 title: 'Transaction succeed',
-                                content: 'Thank you for your purchase you will find your ticket in the Wallet.',
-                                showCancel: false,
+                                content: 'Thank you for your purchase you will find your ticket in the Wallet. Do you want to stay on the event page or display your ticket?',
+                                showCancel: true,
+                                cancelText: "Stay",
+                                confirmText: "View",
+                                success: function(res2) {
+                                  if (res2.confirm) {
+                                    wx.navigateTo({
+                                      url: '../tickets/ticket?id=' + res.data.obj.id,
+                                    });
+                                  } else {
+                                    wx.navigateTo({
+                                      url: '../events/event?id=' + that.data.event.id,
+                                    });
+                                  }
+                                }
                               });
-                              console.log(res);
                             },
                             fail: function(res) {},
                             complete: function(res) {},
@@ -302,7 +311,7 @@ Page({
             })
           },
           fail: function() {
-            that.getPlace(options.id, "anonymous");
+            that.getEvent(options.id, "anonymous");
             that.setData({
               user: "anonymous"
             })
@@ -376,7 +385,7 @@ Page({
     return {
       title: this.data.event.title,
       path: '/pages/events/event?id=' + this.data.event.id,
-      imageUrl: 'https://tianjin.goexpats.com/media/reviews/photos/' + this.data.event.pictures[0],      
+      imageUrl: 'https://tianjin.goexpats.com/media/reviews/photos/' + this.data.event.pictures[0],
       success: function(res) {},
       fail: function(res) {}
     }

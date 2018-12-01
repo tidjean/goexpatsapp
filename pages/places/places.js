@@ -235,7 +235,6 @@ Page({
             });
         }
         if (options.search != '') {
-          console.log('search789')
           that.search(options.search);          
         } else {
           that.search('');

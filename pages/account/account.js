@@ -27,7 +27,8 @@ Page({
           email: e.detail.value.email,
           name: e.detail.value.name,
           username: e.detail.value.username,
-          code: resU.code
+          code: resU.code,
+          img: resU.userInfo.avatarUrl
         };
 
         wx.request({
@@ -93,7 +94,8 @@ Page({
     var data = {
       name: e.detail.value.name,
       jompas: e.detail.value.password,
-      oid: that.data.code
+      oid: that.data.code,
+      img: that.data.img
     }
 
     wx.request({
@@ -134,6 +136,7 @@ Page({
         var data = {
           code: resU.code,
           alias: that.data.alias,
+          img: that.data.img
         };
         wx.showLoading({
           title: 'Loading...',
@@ -153,21 +156,10 @@ Page({
                 icon: 'success',
                 duration: 2000,
                 success: function() {
-                  // setTimeout(function() {
-                  //     wx.navigateTo({
-                  //         url: '../index/index',
-                  //         success: function(res) {},
-                  //         fail: function(res) {},
-                  //         complete: function(res) {},
-                  //     })
-                  // }, 2000)
                   console.log('asdfasdf')
                 }
               });
               var user = that.data.user;
-              that.data.user.email = e.detail.value.email;
-              that.data.user.username = e.detail.value.name;
-              that.data.user.name = e.detail.value.name;
               that.setData({
                 action: 'Save',
                 user: that.data.user
@@ -221,6 +213,7 @@ Page({
               console.log('asdfad')
               that.setData({
                 code: code,
+                img: resU.userInfo.avatarUrl,
                 user: resU.userInfo,
                 alias: resU.userInfo.nickName
               });

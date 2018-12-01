@@ -16,9 +16,6 @@ Page({
   goTicket: function(event) {
     wx.navigateTo({
       url: 'ticket?id=' + event.currentTarget.dataset.id,
-      success: function(res) {},
-      fail: function(res) {},
-      complete: function(res) {},
     })
   },
   tab: function(event) {
@@ -78,12 +75,9 @@ Page({
               data: data,
               success: function(res2) {
                 //user doesnt not exist
-                console.log('12312312', res2.data)
                 if (res2.data.success !== true) {
                   wx.hideLoading();
                   wx.hideNavigationBarLoading();
-                  console.log('noooooooooooo')
-
                   wx.showModal({
                     title: 'Account does not exist',
                     content: 'Please create an account. You must have an accout to access to your tickets.',
@@ -95,7 +89,6 @@ Page({
                   wx.request({
                     url: 'https://tianjin.goexpats.com/api.php?object=ticket&action=getAll&id=' + res2.data.obj.uid,
                     success: function(resT) {
-                      console.log(resT.data)
                       that.setData({
                         fidelities: resT.data.obj['fidelity'],
                         tickets: resT.data.obj['tickets'],
