@@ -16,6 +16,7 @@ Page({
     var that = this;
     wx.showLoading({
       title: 'Loading ....',
+      mask: true
     });
     wx.showNavigationBarLoading();
     var that = this;
@@ -28,7 +29,7 @@ Page({
           name: e.detail.value.name,
           username: e.detail.value.username,
           code: resU.code,
-          img: resU.userInfo.avatarUrl
+          img: that.data.img
         };
 
         wx.request({
@@ -91,6 +92,13 @@ Page({
   },
   linkAccount: function(e) {
     var that = this;
+
+    wx.showLoading({
+      title: 'Loading',
+      mask:true
+    });
+    wx.showNavigationBarLoading();
+
     var data = {
       name: e.detail.value.name,
       jompas: e.detail.value.password,
@@ -125,7 +133,10 @@ Page({
         }
       },
       fail: function(res) {},
-      complete: function(res) {},
+      complete: function(res) {
+        wx.hideLoading();
+        wx.hideNavigationBarLoading();
+      },
     })
 
   },
@@ -156,7 +167,9 @@ Page({
                 icon: 'success',
                 duration: 2000,
                 success: function() {
-                  console.log('asdfasdf')
+                  wx.redirectTo({
+                    url: '../account/account'
+                  })
                 }
               });
               var user = that.data.user;
@@ -182,7 +195,6 @@ Page({
     })
   },
   bindGetUserInfo: function(e) {
-    console.log(e.detail.userInfo)
      if (e.detail.userInfo) {
       //用户按了允许授权按钮 
       wx.redirectTo({
@@ -199,6 +211,7 @@ Page({
     var that = this;
     wx.showLoading({
       title: 'Loading ....',
+      mask: true
     });
     wx.showNavigationBarLoading();
     var code = '';
@@ -210,7 +223,6 @@ Page({
           code = res.code;
           wx.getUserInfo({
             success: function (resU) {
-              console.log('asdfad')
               that.setData({
                 code: code,
                 img: resU.userInfo.avatarUrl,

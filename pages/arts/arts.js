@@ -9,27 +9,27 @@ Page({
     arts3: [],
     arts: [],
     typeArt: ['business', 'howto', 'community', 'lifestyle'],
-    typeIndex:0
+    typeIndex: 0
   },
-  changeType: function (event) {
+  changeType: function(event) {
     wx.navigateTo({
-        url: '../arts/arts?type=' + event.currentTarget.dataset.tab,
+      url: '../arts/arts?type=' + event.currentTarget.dataset.tab,
       success: function(res) {},
       fail: function(res) {},
       complete: function(res) {},
     })
   },
-  goToarts: function (event) {
+  goToarts: function(event) {
     wx.navigateTo({
       url: '../page/article?id=' + event.currentTarget.dataset.id
     })
   },
-  goTo: function (event) {
+  goTo: function(event) {
     wx.navigateTo({
       url: '../' + event.currentTarget.dataset.url
     })
   },
-  goToArt: function (event) {
+  goToArt: function(event) {
     wx.navigateTo({
       url: '../page/article?id=' + event.currentTarget.dataset.id
     })
@@ -37,11 +37,12 @@ Page({
   /**
    * 生命周期函数--监听页面加载
    */
-  onLoad: function (options) {
+  onLoad: function(options) {
     var that = this;
-    
+
     wx.showLoading({
       title: 'Loading ....',
+      mask: true
     });
     this.setData({
       typeIndex: options.type
@@ -50,14 +51,14 @@ Page({
     wx.showNavigationBarLoading();
     wx.request({
       url: 'https://tianjin.goexpats.com/api.php?object=content&action=' + that.data.typeArt[that.data.typeIndex] + '&page=0',
-      success: function (res) {
+      success: function(res) {
         var arts3 = [];
         var arts = [];
         for (var i = 0; i < res.data.obj.length; i++) {
           if (i < 3) {
             arts3.push(res.data.obj[i]);
           } else {
-            arts.push(res.data.obj[i]);            
+            arts.push(res.data.obj[i]);
           }
         }
         that.setData({
@@ -71,7 +72,7 @@ Page({
     });
     wx.request({
       url: 'https://tianjin.goexpats.com/api.php?object=gallery&action=get',
-      success: function (res) {
+      success: function(res) {
         that.setData({
           gal: res.data.obj
         });
@@ -83,50 +84,51 @@ Page({
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
-  onReady: function () {
+  onReady: function() {
 
   },
 
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow: function () {
+  onShow: function() {
 
   },
 
   /**
    * 生命周期函数--监听页面隐藏
    */
-  onHide: function () {
+  onHide: function() {
 
   },
 
   /**
    * 生命周期函数--监听页面卸载
    */
-  onUnload: function () {
+  onUnload: function() {
 
   },
 
   /**
    * 页面相关事件处理函数--监听用户下拉动作
    */
-  onPullDownRefresh: function () {
+  onPullDownRefresh: function() {
 
   },
 
   /**
    * 页面上拉触底事件的处理函数
    */
-  onReachBottom: function (event) {
+  onReachBottom: function(event) {
     var that = this;
     wx.showLoading({
       title: 'Loading ....',
+      mask: true
     });
     wx.request({
       url: 'https://tianjin.goexpats.com/api.php?object=content&action=' + that.data.typeArt[that.data.typeIndex] + '&page=' +
         that.data.page,
-      success: function (res) {
+      success: function(res) {
         that.setData({
           page: that.data.page + 1,
         });
@@ -144,6 +146,5 @@ Page({
   /**
    * 用户点击右上角分享
    */
-  onShareAppMessage: function () {
-  }
+  onShareAppMessage: function() {}
 })

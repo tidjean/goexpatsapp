@@ -38,6 +38,7 @@ Page({
     var that = this;
     wx.showLoading({
       title: 'Loading',
+      mask: true
     });
     wx.showNavigationBarLoading();
     wx.login({
@@ -143,10 +144,10 @@ Page({
   onShareAppMessage: function() {
     return {
       title: 'Wallet',
-      imageUrl: '/pictures/menu/wallet.png',      
+      imageUrl: '/pictures/menu/wallet.png',
       path: 'pages/tickets/tikets',
-      success: function (res) { },
-      fail: function (res) { }
+      success: function(res) {},
+      fail: function(res) {}
     }
   }
 })

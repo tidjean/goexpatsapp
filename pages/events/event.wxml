@@ -16,8 +16,11 @@
     <button wx:if="{{event.owner}}" bindtap="edit">
       edit
     </button>
-    <button bindtap="buyTicket" wx:if="{{event.ticket.ticketid > 0}}">
-      Buy a ticket ({{event.ticket.left}} Left)
+    <button bindtap="buyTicket" wx:if="{{event.ticket.ticketid > 0 && event.ticket.left > 0}}">
+      Buy a ticket ({{event.ticket.left}} Left) : {{event.ticket.price / 100}}元
+    </button>
+    <button  wx:if="{{event.ticket.ticketid > 0 && event.ticket.left == 0}}">
+      Tickets sold out
     </button>
     <view class="tabs">
       <view wx:if="{{currentTab == 'infos'}}" class="flex-item tab active" data-tab="infos" bindtap="tab">

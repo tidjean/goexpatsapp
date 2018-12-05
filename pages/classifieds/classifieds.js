@@ -35,6 +35,7 @@ Page({
     var that = this;
     wx.showLoading({
       title: 'Loading ....',
+      mask: true
     });
     var title = "";
     switch (options.type) {
@@ -127,6 +128,7 @@ Page({
     var that = this;
     wx.showLoading({
       title: 'Loading ....',
+      mask: true
     });
     wx.showNavigationBarLoading();
     wx.request({

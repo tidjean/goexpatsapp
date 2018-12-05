@@ -80,31 +80,45 @@ class User extends DefaultClass
 
         );
         $user = new JUser;
-        try {
-            $user->bind($udata);
-            $user->save();
-            if ($user->id == 0) {
-                $lang = &JFactory::getLanguage();
-                $lang->load('lib_joomla');
-                echo json_encode(array('success' => false, 'message' => JText::_($user->getError())));
-            } else {
-                $profile = new stdClass();
-                $profile->field_id = 1;
-                $profile->item_id = $user->id;
-                $profile->value = $openId;
 
-                // Insert the object into the user profile table.
-                $result = JFactory::getDbo()->insertObject('#__fields_values', $profile);
+        $db = JFactory::getDbo();
+        $query = $db->getQuery(true);
 
-                echo json_encode(array('success' => true, 'message' => 'Ok'));
+        $query->select($db->quoteName(array('item_id')));
+        $query->from($db->quoteName('#__fields_values'));
+        $query->where($db->quoteName('value') . ' LIKE "' . $openId . '"');
+        $db->setQuery($query);
+        $row = $db->loadRow();
 
-                if (isset($_POST['img'])) {
-                    $img = file_get_contents($_POST['img']);
-                    $i = file_put_contents(__DIR__ . '/../../images/profile/' . $user->id . '.png', $img);
+        if ($row) {
+            echo json_encode(array('success' => false, 'message' => 'Wechat ID already exists.'));
+        } else {
+            try {
+                $user->bind($udata);
+                $user->save();
+                if ($user->id == 0) {
+                    $lang = &JFactory::getLanguage();
+                    $lang->load('lib_joomla');
+                    echo json_encode(array('success' => false, 'message' => JText::_($user->getError())));
+                } else {
+                    $profile = new stdClass();
+                    $profile->field_id = 1;
+                    $profile->item_id = $user->id;
+                    $profile->value = $openId;
+
+                    // Insert the object into the user profile table.
+                    $result = JFactory::getDbo()->insertObject('#__fields_values', $profile);
+
+                    echo json_encode(array('success' => true, 'message' => 'Ok'));
+
+                    if (isset($_POST['img'])) {
+                        $img = file_get_contents($_POST['img']);
+                        $i = file_put_contents(__DIR__ . '/../../images/profile/' . $user->id . '.png', $img);
+                    }
                 }
+            } catch (Exception $ex) {
+                echo 'Exception: ', $e->getMessage(), '\n';
             }
-        } catch (Exception $ex) {
-            echo 'Exception: ', $e->getMessage(), '\n';
         }
     }
 

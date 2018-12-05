@@ -123,6 +123,7 @@ Page({
     var that = this;
     wx.showLoading({
       title: 'Loading',
+      mask: true
     });
     wx.showNavigationBarLoading();
     wx.login({
@@ -180,6 +181,7 @@ Page({
                     header: {},
                     method: 'POST',
                     success: function(resPrepaid) {
+                      console.log('prepaid:', resPrepaid);
                       var timeStamp = Math.floor(Date.now() / 1000);
                       var nonceStr = makeid();
                       wx.hideLoading();
@@ -191,8 +193,10 @@ Page({
                         signType: 'MD5',
                         paySign: resPrepaid.data.paySign,
                         success: function(resPayed) {
+                          console.log('payed::', resPayed);
                           var dataTicket = that.data.event.ticket;
                           dataTicket.userid = res2.data.obj.uid;
+                          dataTicket.timeStamp = resPrepaid.data.timeStamp;
                           wx.request({
                             url: 'https://tianjin.goexpats.com/api.php?object=ticket&action=buy',
                             data: dataTicket,
@@ -298,6 +302,7 @@ Page({
     var that = this;
     wx.showLoading({
       title: 'Loading ....',
+      mask: true
     });
     wx.showNavigationBarLoading();
 

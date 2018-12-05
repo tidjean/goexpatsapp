@@ -56,6 +56,7 @@ Page({
     var that = this;
     wx.showLoading({
       title: 'Loading',
+      mask: true
     });
     wx.showNavigationBarLoading();
     wx.login({

@@ -216,6 +216,7 @@ Page({
     var that = this;
     wx.showLoading({
       title: 'Loading ....',
+      mask: true
     });
     wx.showNavigationBarLoading();
     wx.login({
@@ -301,7 +302,7 @@ Page({
     return {
       title: this.data.place.title,
       path: '/pages/places/place?id=' + this.data.place.id,
-      imageUrl:'https://tianjin.goexpats.com/media/reviews/photos/' + that.data.place.pictures[0],
+      imageUrl: 'https://tianjin.goexpats.com/media/reviews/photos/' + that.data.place.pictures[0],
       success: function(res) {},
       fail: function(res) {}
     }

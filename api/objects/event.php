@@ -7,9 +7,9 @@ class Event extends DefaultClass
             $_GET['page'] = 0;
         }
         $page = $_GET['page'] * 20;
-        $sql = 'SELECT * FROM bak_jreviews_content as jc 
-            LEFT JOIN bak_content as c ON jc.contentid = c.id 
-            LEFT JOIN bak_jreviews_listing_totals as r ON r.listing_id = c.id  
+        $sql = 'SELECT * FROM bak_jreviews_content as jc
+            LEFT JOIN bak_content as c ON jc.contentid = c.id
+            LEFT JOIN bak_jreviews_listing_totals as r ON r.listing_id = c.id
             WHERE c.catid = 228 AND state = 1 AND ((jr_eventday >= (NOW()- INTERVAL 1 DAY) OR jr_endday >= NOW()))';
         $sql .= ' ORDER BY jc.jr_endday , jc.jr_eventday ASC';
         // LIMIT ' . $page . ', 20';
@@ -123,10 +123,10 @@ class Event extends DefaultClass
             $result_sub = $this->conn->query($sql);
             $count = $result_sub->fetch_assoc();
             $left = $row['ticket_qttperuser'] - $count['count'];
-            if ($left > 0) {
-                $row['left'] = $left;
-                $ret['ticket'] = $row;
-            }
+            // if ($left > 0) {
+            $row['left'] = $left;
+            $ret['ticket'] = $row;
+            // }
         }
 
         //get the voucher

@@ -84,6 +84,7 @@ Page({
     var that = this;
     wx.showLoading({
       title: 'Loading ....',
+      mask: true
     });
     console.log('id:::', options.id);
 
