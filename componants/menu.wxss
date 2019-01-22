@@ -120,3 +120,20 @@ image.banner {
   width: 60px;
   height: 60px;
 }
+
+.report {
+  position:fixed;
+  bottom: 100px;
+  right: 10px;
+  z-index: 99;
+  width:25px;
+  height: 25px;
+  padding: 5px;
+  border-radius: 35px;
+  background: rgba(255, 0, 0, 0.534);
+}
+
+.report image {
+  width:25px;
+  height: 25px;
+}

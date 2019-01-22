@@ -9,7 +9,7 @@ class Classified extends DefaultClass
 
         $page = $_GET['page'] * 20;
         $sql = "SELECT * FROM `bak_jreviews_content` as jc
-        LEFT JOIN `bak_content` as c ON jc.contentid = c.id WHERE jr_typeclas LIKE '*" . $_GET['type'] . "*' AND state = 1
+        LEFT JOIN `bak_content` as c ON jc.contentid = c.id WHERE jr_typeclas LIKE '*" . $_GET['type'] . "*' AND state = 1 AND access = 1
         ORDER BY `contentid` DESC
         LIMIT " . $page . ", 20";
         $ret = array();

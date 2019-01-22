@@ -1,4 +1,6 @@
 // pages/places/review_post.js
+var user = require('../../services/user.js');
+
 Page({
 
   /**
@@ -21,86 +23,39 @@ Page({
     that.setData({
       place_id: options.id,
     });
-    wx.login({
-      success: function(resL) {
-        wx.getUserInfo({
-          success: function(res) {
-            that.setData({
-              code: resL.code
-            });
-            var data = {
-              code: resL.code,
-            };
-            //check if the user exist in joomla
-            wx.request({
-              url: 'https://tianjin.goexpats.com/api.php?object=user&action=get',
-              method: 'POST',
-              data: data,
-              success: function(res2) {
-                //user doesnt not exist
-                if (res2.data.success !== true) {
-                  that.setData({
-                    nickName: '',
-                    user: {
-                      username: 'undefined',
-                      uid: 1,
-                      wechatId: 'undefined'
-                    }
-                  });
-                  wx.showModal({
-                    title: 'Account does not exist',
-                    content: 'Please click on "Ok" to create an account ( and be able to manage your posts). You may also prefer to stay anonymous',
-                    confirmText: "Ok",
-                    cancelText: "No",
-                    success: function(res) {
-                      if (res.confirm) {
-                        wx.navigateTo({
-                          url: '../account/account'
-                        })
-                      }
-                    }
-                  })
-                } else {
-                  res2.data.obj.name = encodeURI(res2.data.obj.name);
-                  that.setData({
-                    uid: res2.data.obj.uid,
-                    user: res2.data.obj
-                  });
-                }
-                wx.hideLoading();
-              },
-              fail: function() {
-                wx.hideLoading();
-              }
-            })
-          },
-          fail: function(res) {
-            wx.hideLoading();
-            that.setData({
-              nickName: '',
-              user: {
-                username: 'undefined',
-                uid: 1,
-                wechatId: 'undefined'
-              }
-            });
-            wx.showModal({
-              title: 'Not logged',
-              content: 'Please click "Ok" and allow us to get your wechat nickname or you may want to stay anonymous.',
-              confirmText: "Ok",
-              cancelText: "No",
-              success: function(res) {
-                if (res.confirm) {
-                  wx.redirectTo({
-                    url: '../account/account'
-                  })
-                }
-              }
-            })
+    var userData = user.getUser('/pages/places/review_post?id=' + options.id);
+    if (userData) {
+      wx.hideLoading();
+      wx.hideNavigationBarLoading();
+      if (userData.account != 'registered') {
+        that.setData({
+          nickName: '',
+          user: {
+            username: 'undefined',
+            uid: 1,
+            wechatId: 'undefined'
           }
         });
+        wx.showModal({
+          title: 'Account does not exist',
+          content: 'Please click on "Ok" to create an account ( and be able to manage your posts). You may also prefer to stay anonymous',
+          confirmText: "Ok",
+          cancelText: "No",
+          success: function(res) {
+            if (res.confirm) {
+              wx.navigateTo({
+                url: '../account/account'
+              })
+            }
+          }
+        })
+      } else {
+        that.setData({
+          uid: userData.uid,
+          user: userData
+        });
       }
-    });
+    }
   },
 
   /**

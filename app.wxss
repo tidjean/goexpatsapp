@@ -128,7 +128,7 @@ view {
 
 .title.short {
   font-weight: bold;
-  font-size: 24px;
+  font-size: 35px;
 }
 
 .gal, .ad {
@@ -455,22 +455,22 @@ swiper .art-item {
   /* font-size: 16px; */
   text-align: left;
   display: block;
-  line-height: 18px;
+  line-height: 25px;
   /* margin-bottom: 7px; */
 }
 
 .bulle .infos text {
   padding: 0px;
-  font-size: 12px;
-  display: inline-block;
+  font-size: 15px;
+  /* display: inline-block; */
   width: calc(100% - 54px);
 }
 
 .bulle .infos image {
   display: inline-block;
   padding: 0px 5px 0px 0px;
-  width: 18px;
-  height: 18px;
+  width: 25px;
+  height: 25px;
 }
 
 .title2 {

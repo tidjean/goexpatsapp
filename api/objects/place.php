@@ -11,7 +11,7 @@ class Place extends DefaultClass
             FROM `bak_jreviews_content` as jc
             LEFT JOIN `bak_content` as c ON jc.contentid = c.id
             LEFT JOIN `bak_jreviews_listing_totals` as r ON r.listing_id = c.id
-            WHERE state = 1";
+            WHERE state = 1 AND access = 1";
 
         if ($_GET["tag"] == 49 || !isset($_GET['tag'])) {
             $tags = $this->getMainTags(49);
@@ -41,7 +41,7 @@ class Place extends DefaultClass
             $_GET['page'] = 0;
         }
         $page = $_GET['page'] * 10;
-        $sql .= " ORDER BY jc.featured DESC, r.user_rating DESC, r.user_rating_count DESC
+        $sql .= " ORDER BY jc.featured DESC, r.user_rating_rank DESC, r.user_rating_count DESC
                     LIMIT " . $page . ", 10";
         $result = $this->conn->query($sql);
         $results = array();
@@ -82,7 +82,6 @@ class Place extends DefaultClass
         LEFT JOIN bak_jreviews_listing_totals as r ON r.listing_id = c.id
         WHERE c.`id` = " . $_GET['id'];
         $result = $this->conn->query($sql);
-
         $ret = array();
         while ($row = $result->fetch_assoc()) {
             //get the tags
@@ -110,8 +109,11 @@ class Place extends DefaultClass
             $row['user_rating_png'] = round($row['user_rating'] * 2, 0) / 2; //substr($row['user_rating'],0,3);
             $row['user_rating'] = substr($row['user_rating'], 0, 3);
 
+            // $row['desc'] = $row['introtext'];
             $row['introtext'] = strip_tags($row['introtext']);
-            $row['introtext'] = mb_substr($row['introtext'], 0, 400) . " ...";
+            $row['introtext'] = preg_replace('/\s\s+/', '----', $row['introtext']);
+            $row['introtext'] = str_replace('----', ' ', $row['introtext']);
+            $row['introtext'] = mb_substr($row['introtext'], 0, 200) . " ...";
 
             $ret = $row;
         }
@@ -136,7 +138,7 @@ class Place extends DefaultClass
 
         //get the reviews
         $userId = $this->getUserUID();
-        $sql = "SELECT c.title as title , r.comments as comments, r.userid as userid, r.title as titleReview, r.name as nameAuthor, jc.contentid, r.rating, c.created, c.images
+        $sql = "SELECT r.id as id, c.title as title , r.comments as comments, r.userid as userid, r.title as titleReview, r.name as nameAuthor, jc.contentid, r.rating, c.created, c.images
         FROM `bak_jreviews_comments` as r
         JOIN bak_jreviews_content as jc ON jc.contentid = r.pid
         LEFT JOIN bak_content as c ON jc.contentid = c.id
@@ -175,6 +177,16 @@ class Place extends DefaultClass
             $tmp['titleReview'] = $row['titleReview'];
             $tmp['idReview'] = $row['contentid'];
             $tmp['imgReview'] = $this->getImage($row);
+
+            // //get the pictures
+            $sql = "SELECT * FROM `bak_jreviews_media` WHERE `review_id` = " . $row['id'] . "
+            AND published = 1 ORDER BY `main_media` DESC ";
+            $resultP = $this->conn->query($sql);
+            $tmp['pictures'] = array();
+            while ($p = $resultP->fetch_assoc()) {
+                $tmp['pictures'][] = 'https://tianjin.goexpats.com/media/reviews/photos/' . $p['rel_path'] . $p['filename'] . '.' . $p['file_extension'];
+            }
+
             $ret['reviews'][] = $tmp;
         }
         $ret['reviewed'] = $reviewed;
@@ -215,7 +227,7 @@ class Place extends DefaultClass
         $sql = 'SELECT * FROM bak_jreviews_content as jc
         LEFT JOIN bak_content as c ON jc.contentid = c.id
         LEFT JOIN bak_jreviews_listing_totals as r ON r.listing_id = c.id
-         HERE c.catid = 228 AND state = 1
+        WHERE c.catid = 228 AND state = 1
         AND jr_eventday < (NOW()- INTERVAL 1 DAY)
         AND jr_eventlocation LIKE "*' . $_GET['id'] . '*"';
         $sql .= ' ORDER BY jc.jr_eventday DESC LIMIT 0, 10';
@@ -286,7 +298,7 @@ class Place extends DefaultClass
 
     public function getAllReviews()
     {
-        $sql = "SELECT c.title as title , r.userid as userid, r.title as titleReview, r.name as nameAuthor, jc.contentid, r.rating, c.created, c.images
+        $sql = "SELECT r.id as id, c.title as title , r.userid as userid, r.title as titleReview, r.name as nameAuthor, jc.contentid, r.rating, c.created, c.images
                 FROM `bak_jreviews_comments` as r
                 JOIN bak_jreviews_content as jc ON jc.contentid = r.pid
                 LEFT JOIN bak_content as c ON jc.contentid = c.id
@@ -322,6 +334,15 @@ class Place extends DefaultClass
             $tmp['titleReview'] = $row['titleReview'];
             $tmp['idReview'] = $row['contentid'];
             $tmp['imgReview'] = $this->getImage($row);
+
+            $sql = "SELECT * FROM `bak_jreviews_media` WHERE `review_id` = " . $row['id'] . "
+            AND published = 1 ORDER BY `main_media` DESC ";
+            $resultP = $this->conn->query($sql);
+            $tmp['pictures'] = array();
+            while ($p = $resultP->fetch_assoc()) {
+                $tmp['pictures'][] = 'https://tianjin.goexpats.com/media/reviews/photos/' . $p['rel_path'] . $p['filename'] . '.' . $p['file_extension'];
+            }
+
             $ret[] = $tmp;
         }
         echo json_encode(array('success' => true, 'obj' => $this->utf8ize($ret)), JSON_UNESCAPED_UNICODE);

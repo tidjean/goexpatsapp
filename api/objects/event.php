@@ -10,7 +10,7 @@ class Event extends DefaultClass
         $sql = 'SELECT * FROM bak_jreviews_content as jc
             LEFT JOIN bak_content as c ON jc.contentid = c.id
             LEFT JOIN bak_jreviews_listing_totals as r ON r.listing_id = c.id
-            WHERE c.catid = 228 AND state = 1 AND ((jr_eventday >= (NOW()- INTERVAL 1 DAY) OR jr_endday >= NOW()))';
+            WHERE c.catid = 228 AND state = 1 AND access = 1 AND ((jr_eventday >= (NOW()- INTERVAL 1 DAY) OR jr_endday >= NOW()))';
         $sql .= ' ORDER BY jc.jr_endday , jc.jr_eventday ASC';
         // LIMIT ' . $page . ', 20';
 
@@ -74,12 +74,10 @@ class Event extends DefaultClass
             $ret['title'] = $row['title'];
             $ret['id'] = $row['id'];
             $ret['introtext'] = strip_tags($row['introtext']);
-            $ret['introtext'] = mb_substr($ret['introtext'], 0, 400) . " ...";
-            $ret['description'] = strip_tags($row['introtext']);
-            // $ret['description'] = str_replace(array("\n", "\t", "\r"), ' ', $ret['description']);
-            $ret['description'] = preg_replace('/\s\s+/', '----', $ret['description']);
-            $ret['description'] = str_replace('----', ' ', $ret['description']);
-            // $ret['description'] = preg_replace('!\s+!', ' ', $ret['description']);
+            $ret['introtext'] = preg_replace('/\s\s+/', '----', $ret['introtext']);
+            $ret['introtext'] = str_replace('----', ' ', $ret['introtext']);
+            $ret['introtext'] = mb_substr($ret['introtext'], 0, 200) . " ...";
+
             $ret['location']['id'] = str_replace('*', '', $row['jr_eventlocation']);
             $ret['contact_name'] = $row['jr_name'];
             $ret['contact_wechat'] = $row['jr_wechatci'];
@@ -115,7 +113,7 @@ class Event extends DefaultClass
         }
 
         //get if ticket are available for selling
-        $ret['ticket'] = [];
+        $ret['tickets'] = [];
         $sql = "SELECT * FROM `bak_we_ticket_matrice` WHERE `fixed_date_expiration` >= NOW() AND `ticket_type` = 'sell' AND `related_entry` = " . $_GET['id'];
         $result = $this->conn->query($sql);
         while ($row = $result->fetch_assoc()) {
@@ -123,10 +121,10 @@ class Event extends DefaultClass
             $result_sub = $this->conn->query($sql);
             $count = $result_sub->fetch_assoc();
             $left = $row['ticket_qttperuser'] - $count['count'];
-            // if ($left > 0) {
+            $row['nb'] = 1;
             $row['left'] = $left;
             $ret['ticket'] = $row;
-            // }
+            $ret['tickets'][] = $row;
         }
 
         //get the voucher

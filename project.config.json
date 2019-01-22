@@ -31,19 +31,19 @@
 			"list": []
 		},
 		"miniprogram": {
-			"current": 0,
+			"current": 1,
 			"list": [
 				{
 					"id": 0,
 					"name": "place",
 					"pathName": "pages/places/place",
-					"query": "id=2931"
+					"query": "id=6478"
 				},
 				{
 					"id": 1,
 					"name": "event",
 					"pathName": "pages/events/event",
-					"query": "id=4345"
+					"query": "id=6543"
 				},
 				{
 					"id": -1,

@@ -26,7 +26,7 @@
 }
 
 .tabs .tab {
-  width: 25%;
+  width: 33%;
   text-align: center;
   font-size: 12px;
 }
@@ -121,7 +121,7 @@
 }
 
 .tags button {
-  font-size: 8px;
+  font-size: 10px;
   display: inline-block;
   margin-right: 3px;
   border: 1px solid #4878c0;
@@ -132,8 +132,9 @@
 
 .map_cont {
   background: white;
-  z-index:1;
+  z-index: 1;
 }
+
 map {
   z-index: 1;
 }
@@ -168,4 +169,12 @@ map {
 
 .contacts .infos, .voucher .infos {
   font-size: 12px;
+}
+
+.voucher .infos {
+  padding-top: 5px;
+}
+
+.voucher .infos text {
+  display: inline-block;
 }

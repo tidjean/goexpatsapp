@@ -222,4 +222,84 @@ class Content extends DefaultClass
             die('Unknow User');
         }
     }
+
+    private function removeSql($id)
+    {
+        $sql = "UPDATE `bak_content` SET `access` = '0', title=CONCAT('[[DEL APP]]',title) WHERE `bak_content`.`id` = " . $id;
+        $this->conn->query($sql);
+    }
+
+    public function remove()
+    {
+        $app = JFactory::getApplication('site');
+
+        $username = $_GET['name'];
+        $secret = $_GET['oid'];
+        $id = $_GET['id'];
+        // $credentials['password'] = $secret;
+        $this->removeSql($id);
+        echo json_encode(array('success' => true), JSON_UNESCAPED_UNICODE);
+
+        // $match = $this->authenticateopenid($credentials);
+
+        // if ($match == -4) {
+        //     $this->removeSql($id);
+        // } else if ($match == 1) {
+        //     $user = JFactory::getUser($_GET['uid']);
+        //     //Will authorize you as this user.
+        //     JPluginHelper::importPlugin('user');
+        //     $options = array();
+        //     $options['action'] = 'core.login.site';
+        //     $response->username = $user->username;
+        //     $result = $app->triggerEvent('onUserLogin', array((array) $response, $options));
+        //     $logged_user = JFactory::getUser();
+
+        //     $this->removeSql($id);
+        // } else if ($match == -2) {
+        //     die('Open Id do not Match');
+        // } else if ($match == 0) {
+        //     die('User do not have OpenId');
+        // } else if ($match == -1) {
+        //     die('Unknow User');
+        // }
+
+    }
+
+    public function report()
+    {
+        $body = $_POST['report'] . ' -- ' . $_POST['user'] . ' -- ' . $_POST['page']['route'] . ' -- ' . json_encode($_POST['page']['params']);
+        $config = JFactory::getConfig();
+        $to = $config->get('mailfrom');
+        $sender = array(
+            $config->get('mailfrom'),
+            $config->get('fromname'),
+        );
+
+        # Invoke JMail Class
+        $mailer = JFactory::getMailer();
+
+        # Set sender array so that my name will show up neatly in your inbox
+        $mailer->setSender($sender);
+        // $mailer->From = $config->get('mailfrom');
+        // $mailer->FromName = $config->get('fromname');
+
+        # Add a recipient -- this can be a single address (string) or an array of addresses
+        $mailer->addRecipient($to);
+
+        $mailer->setSubject("Report");
+        $mailer->setBody($body);
+
+        $mailer->Timeout = 20;
+        $mailer->SMTPDebug = true;
+
+        # If you would like to send as HTML, include this line; otherwise, leave it out
+        $mailer->isHTML();
+
+        # Send once you have set all of your options
+        $test = $mailer->send();
+
+        if ($test) {
+            echo json_encode(array('success' => true), JSON_UNESCAPED_UNICODE);
+        }
+    }
 }

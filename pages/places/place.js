@@ -1,3 +1,4 @@
+var user = require('../../services/user.js');
 // article.js
 Page({
 
@@ -180,7 +181,6 @@ Page({
           place: res.data.obj,
           id: id
         });
-        console.log('place', res.data.obj)
         that.data.markers.push({
           longitude: res.data.obj.jr_longitude,
           latitude: res.data.obj.jr_latitude,
@@ -208,6 +208,38 @@ Page({
       url: '../page/edit?id=' + that.data.place.contentid
     })
   },
+  delete: function () {
+    var that = this;
+    wx.showModal({
+      title: 'confirm',
+      content: 'Are you sure you want to delete this content?',
+      showCancel: true,
+      cancelText: 'No',
+      confirmText: 'Yes',
+      success: function(res) {
+        wx.request({
+          url: 'https://tianjin.goexpats.com/api.php?object=content&action=remove&id=' + that.data.place.contentid,
+          success: function(res) {
+            wx.showToast({
+              title: 'Success',
+              icon: 'success',
+              image: '',
+              duration: 2000,
+              mask: true,
+              success: function(res) {
+                wx.reLaunch({
+                  url: '/pages/index/index',
+                })
+              },
+            })
+          },
+        })
+      },
+      fail: function(res) {},
+      complete: function(res) {},
+    })
+  },
+
   /**
    * 生命周期函数--监听页面加载
    */
@@ -219,30 +251,14 @@ Page({
       mask: true
     });
     wx.showNavigationBarLoading();
-    wx.login({
-      success: function(resL) {
-        wx.getUserInfo({
-          success: function(usr) {
-            that.getPlace(options.id, resL.code);
-            that.setData({
-              user: usr.userInfo.nickName
-            })
-          },
-          fail: function() {
-            that.getPlace(options.id, "anonymous");
-            that.setData({
-              user: "anonymous"
-            })
-          }
-        });
-      },
-      fail: function() {
-        that.getPlace(options.id, "anonymous");
-        that.setData({
-          user: "anonymous"
-        })
-      }
-    })
+
+    var userData = user.getUser('/pages/places/place?id=' + options.id);
+    if (userData) {
+      that.setData({
+        user:userData
+      });
+      that.getPlace(options.id, user.wechatId);
+    }
 
     wx.request({
       url: 'https://tianjin.goexpats.com/api.php?object=gallery&action=get',

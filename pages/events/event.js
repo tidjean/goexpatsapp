@@ -1,3 +1,4 @@
+var user = require('../../services/user.js');
 Page({
 
   /**
@@ -119,158 +120,184 @@ Page({
       url: '../moment/moment?id=' + this.data.event.id
     })
   },
-  buyTicket: function() {
+  addTicket: function(e) {
     var that = this;
+    var index = e.currentTarget.dataset.ticket;
+    if (this.data.event.tickets[index].nb < this.data.event.tickets[index].left) {
+      that.data.event.tickets[index].nb += 1;
+      this.setData({
+        event: that.data.event
+      })
+    }
+  },
+  removeTicket: function(e) {
+    var that = this;
+    var index = e.currentTarget.dataset.ticket;
+
+    if (this.data.event.tickets[index].nb > 1) {
+      this.data.event.tickets[index].nb -= 1;
+      this.setData({
+        event: that.data.event
+      })
+    }
+  },
+  buyTicket: function(e) {
+    var that = this;
+    var index = e.currentTarget.dataset.ticket;
     wx.showLoading({
       title: 'Loading',
       mask: true
     });
     wx.showNavigationBarLoading();
-    wx.login({
-      success: function(resL) {
-        wx.getUserInfo({
+
+    var userData = user.getUser('/pages/events/event?id=' + that.data.event.id);
+    if (userData) {
+      if (userData.account != 'registered') {
+        wx.hideLoading();
+        wx.hideNavigationBarLoading();
+        wx.showModal({
+          title: 'Account does not exist',
+          content: 'Please create an account. You must have an accout to access to your tickets.',
+          confirmText: "Ok",
+          showCancel: false,
           success: function(res) {
-            that.setData({
-              code: resL.code
-            });
-            var data = {
-              code: resL.code,
-            };
-            //check if the user exist in joomla
-            wx.request({
-              url: 'https://tianjin.goexpats.com/api.php?object=user&action=get',
-              method: 'POST',
-              data: data,
-              success: function(res2) {
-                wx.hideLoading();
-                wx.hideNavigationBarLoading();
+            if (res.confirm) {
+              wx.navigateTo({
+                url: '../account/account'
+              })
+            }
+          }
+        })
+      } else {
+        function makeid() {
+          var text = "";
+          var possible = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+          for (var i = 0; i < 32; i++)
+            text += possible.charAt(Math.floor(Math.random() * possible.length));
+          return text;
+        }
 
-                //user doesnt not exist
-                if (res2.data.success !== true) {
-                  wx.showModal({
-                    title: 'Account does not exist',
-                    content: 'Please create an account. You must have an accout to access to your tickets.',
-                    confirmText: "Ok",
-                    showCancel: false,
-                    success: function(res) {
-                      if (res.confirm) {
-                        wx.navigateTo({
-                          url: '../account/account'
-                        })
+        var key = 'tianjintidjeanpeterqwe123ASDcool';
+
+        var data = {};
+        data.openid = userData.wechatId;
+        data.title = that.data.event.tickets[index].title_ticket;
+        data.price = that.data.event.tickets[index].price * that.data.event.tickets[index].nb;
+        wx.request({
+          url: 'https://tianjin.goexpats.com/api.php?object=ticket&action=prepaid',
+          data: data,
+          header: {},
+          method: 'POST',
+          success: function(resPrepaid) {
+            var timeStamp = Math.floor(Date.now() / 1000);
+            var nonceStr = makeid();
+            wx.hideLoading();
+            wx.hideNavigationBarLoading();
+            wx.requestPayment({
+              timeStamp: resPrepaid.data.timeStamp,
+              nonceStr: resPrepaid.data.nonceStr,
+              package: resPrepaid.data.package,
+              signType: 'MD5',
+              paySign: resPrepaid.data.paySign,
+              success: function(resPayed) {
+                var dataTicket = that.data.event.tickets[index];
+                dataTicket.userid = userData.uid;
+                dataTicket.timeStamp = resPrepaid.data.timeStamp;
+                dataTicket.nb = that.data.event.tickets[index].nb;
+                wx.request({
+                  url: 'https://tianjin.goexpats.com/api.php?object=ticket&action=buy',
+                  data: dataTicket,
+                  method: 'POST',
+                  success: function(res) {
+                    wx.showModal({
+                      title: 'Transaction succeed',
+                      content: 'Thank you for your purchase you will find your ticket in the Wallet. Do you want to stay on the event page or display your ticket?',
+                      showCancel: true,
+                      cancelText: "Stay",
+                      confirmText: "View",
+                      success: function(res2) {
+                        if (res2.confirm) {
+                          if (res.data.obj.id.length > 1) {
+                            wx.navigateTo({
+                              url: '../tickets/tikets?currentTab=ticket',
+                            });
+                          } else {
+                            wx.navigateTo({
+                              url: '../tickets/ticket?id=' + res.data.obj.id,
+                            });
+                          }
+                        } else {
+                          wx.navigateTo({
+                            url: '../events/event?id=' + that.data.event.id,
+                          });
+                        }
                       }
-                    }
-                  })
-                } else {
-                  function makeid() {
-                    var text = "";
-                    var possible = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-                    for (var i = 0; i < 32; i++)
-                      text += possible.charAt(Math.floor(Math.random() * possible.length));
-                    return text;
-                  }
-
-                  var key = 'tianjintidjeanpeterqwe123ASDcool';
-
-                  var data = {};
-                  data.openid = res2.data.obj.wechatId;
-                  data.title = that.data.event.ticket.title_ticket;
-                  data.price = that.data.event.ticket.price;
-                  wx.request({
-                    url: 'https://tianjin.goexpats.com/api.php?object=ticket&action=prepaid',
-                    data: data,
-                    header: {},
-                    method: 'POST',
-                    success: function(resPrepaid) {
-                      console.log('prepaid:', resPrepaid);
-                      var timeStamp = Math.floor(Date.now() / 1000);
-                      var nonceStr = makeid();
-                      wx.hideLoading();
-                      wx.hideNavigationBarLoading();
-                      wx.requestPayment({
-                        timeStamp: resPrepaid.data.timeStamp,
-                        nonceStr: resPrepaid.data.nonceStr,
-                        package: resPrepaid.data.package,
-                        signType: 'MD5',
-                        paySign: resPrepaid.data.paySign,
-                        success: function(resPayed) {
-                          console.log('payed::', resPayed);
-                          var dataTicket = that.data.event.ticket;
-                          dataTicket.userid = res2.data.obj.uid;
-                          dataTicket.timeStamp = resPrepaid.data.timeStamp;
-                          wx.request({
-                            url: 'https://tianjin.goexpats.com/api.php?object=ticket&action=buy',
-                            data: dataTicket,
-                            method: 'POST',
-                            success: function(res) {
-                              wx.showModal({
-                                title: 'Transaction succeed',
-                                content: 'Thank you for your purchase you will find your ticket in the Wallet. Do you want to stay on the event page or display your ticket?',
-                                showCancel: true,
-                                cancelText: "Stay",
-                                confirmText: "View",
-                                success: function(res2) {
-                                  if (res2.confirm) {
-                                    wx.navigateTo({
-                                      url: '../tickets/ticket?id=' + res.data.obj.id,
-                                    });
-                                  } else {
-                                    wx.navigateTo({
-                                      url: '../events/event?id=' + that.data.event.id,
-                                    });
-                                  }
-                                }
-                              });
-                            },
-                            fail: function(res) {},
-                            complete: function(res) {},
-                          })
-                        },
-                        fail: function(res) {},
-                      })
-                    },
-                    fail: function(res) {
-                      console.log('fail prepayid', res);
-                      wx.hideLoading();
-                      wx.hideNavigationBarLoading();
-                    },
-                  });
-                }
+                    });
+                  },
+                  fail: function(res) {},
+                  complete: function(res) {},
+                })
               },
-              fail: function() {
-                wx.hideLoading();
-                wx.hideNavigationBarLoading();
-              }
+              fail: function(res) {},
             })
           },
           fail: function(res) {
             wx.hideLoading();
             wx.hideNavigationBarLoading();
-
-            that.setData({
-              user: ''
-            });
-            wx.showModal({
-              title: 'Not logged',
-              content: 'Please allow us to get your wechat nickname and create account. You must have an accout to access to your tickets.',
-              confirmText: "Ok",
-              showCancel: false,
-              success: function(res) {
-                if (res.confirm) {
-                  wx.navigateTo({
-                    url: '../account/account'
-                  })
-                }
-              }
-            })
-          }
+          },
         });
       }
-    });
+    } else {
+      wx.showModal({
+        title: 'Not logged',
+        content: 'Please allow us to get your wechat nickname and create account. You must have an accout to access to your tickets.',
+        confirmText: "Ok",
+        showCancel: false,
+        success: function(res) {
+          if (res.confirm) {
+            wx.navigateTo({
+              url: '../account/account'
+            })
+          }
+        }
+      })
+    }
   },
   edit: function() {
     var that = this;
     wx.navigateTo({
       url: '../page/edit?id=' + that.data.event.id
+    })
+  },
+  delete: function() {
+    var that = this;
+    wx.showModal({
+      title: 'confirm',
+      content: 'Are you sure you want to delete this content?',
+      showCancel: true,
+      cancelText: 'No',
+      confirmText: 'Yes',
+      success: function(res) {
+        wx.request({
+          url: 'https://tianjin.goexpats.com/api.php?object=content&action=remove&id=' + that.data.event.id,
+          success: function(res) {
+            wx.showToast({
+              title: 'Success',
+              icon: 'success',
+              image: '',
+              duration: 2000,
+              mask: true,
+              success: function(res) {
+                wx.reLaunch({
+                  url: '/pages/index/index',
+                })
+              },
+            })
+          },
+        })
+      },
+      fail: function(res) {},
+      complete: function(res) {},
     })
   },
   getEvent: function(id, code) {
@@ -299,6 +326,7 @@ Page({
    */
   onLoad: function(options) {
     console.log('id:::', options.id);
+
     var that = this;
     wx.showLoading({
       title: 'Loading ....',
@@ -306,30 +334,10 @@ Page({
     });
     wx.showNavigationBarLoading();
 
-    wx.login({
-      success: function(resL) {
-        wx.getUserInfo({
-          success: function(usr) {
-            that.getEvent(options.id, resL.code);
-            that.setData({
-              user: usr.userInfo.nickName
-            })
-          },
-          fail: function() {
-            that.getEvent(options.id, "anonymous");
-            that.setData({
-              user: "anonymous"
-            })
-          }
-        });
-      },
-      fail: function() {
-        that.getEvent(options.id, "anonymous");
-        that.setData({
-          user: "anonymous"
-        })
-      }
-    })
+    var userData = user.getUser('/pages/events/event?id=' + options.id);
+    if (userData) {
+      that.getEvent(options.id, userData.wechatId);
+    }
 
     wx.request({
       url: 'https://tianjin.goexpats.com/api.php?object=gallery&action=get',

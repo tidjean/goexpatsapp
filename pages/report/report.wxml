@@ -1,0 +1,6 @@
+<!--pages/report/report.wxml-->
+<view>Write your report</view>
+<form bindsubmit="submit">
+  <textarea name="report"></textarea>
+  <button form-type="submit">Send report</button>
+</form>

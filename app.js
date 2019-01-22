@@ -24,7 +24,7 @@ App({
   },
 
   globalData: {
-    userInfo: null
+    user: null
   },
   GotoAddress: function (event) {
     var where = event.currentTarget.dataset.where;

@@ -133,31 +133,32 @@ class DefaultClass
     public function getImage($row, $c = 0)
     {
 
-
 //Peter start here
-$sql = "SELECT * FROM `bak_jreviews_media` WHERE `listing_id` = " . $row['contentid'] . " AND MEDIA_TYPE='PHOTO' ORDER BY MAIN_MEDIA DESC";
-$result = $this->conn->query($sql);
-if ($result)
-$monres = $result->fetch_assoc();
-if($monres)
-$image = '/media/reviews/photos/'.$monres['rel_path'] . $monres['filename'] . '.' . $monres['file_extension'];
- if ($image == false)
-{
-$sql = "SELECT * FROM `bak_jreviews_media` WHERE `listing_id` = " . $row['id'] . " AND MEDIA_TYPE='PHOTO' ORDER BY MAIN_MEDIA DESC";
-$result = $this->conn->query($sql);
-if ($result)
-$monres = $result->fetch_assoc();
-if($monres)
-$image = '/media/reviews/photos/'.$monres['rel_path'] . $monres['filename'] . '.' . $monres['file_extension'];
+        $sql = "SELECT * FROM `bak_jreviews_media` WHERE `listing_id` = " . $row['contentid'] . " AND MEDIA_TYPE='PHOTO' ORDER BY MAIN_MEDIA DESC";
+        $result = $this->conn->query($sql);
+        if ($result) {
+            $monres = $result->fetch_assoc();
+        }
 
+        if ($monres) {
+            $image = '/media/reviews/photos/' . $monres['rel_path'] . $monres['filename'] . '.' . $monres['file_extension'];
+        }
 
-}
+        if ($image == false) {
+            $sql = "SELECT * FROM `bak_jreviews_media` WHERE `listing_id` = " . $row['id'] . " AND MEDIA_TYPE='PHOTO' ORDER BY MAIN_MEDIA DESC";
+            $result = $this->conn->query($sql);
+            if ($result) {
+                $monres = $result->fetch_assoc();
+            }
 
+            if ($monres) {
+                $image = '/media/reviews/photos/' . $monres['rel_path'] . $monres['filename'] . '.' . $monres['file_extension'];
+            }
 
+        }
 
         $img = '';
-        if ($image == false) 
-        {$image = json_decode($row['images'])->image_fulltext;}
+        if ($image == false) {$image = json_decode($row['images'])->image_fulltext;}
 
         if ($image == false) {
             preg_match('/<img.+src=[\'"](?P<src>.+?)[\'"].*>/i', $row['introtext'], $image);
@@ -248,6 +249,9 @@ $image = '/media/reviews/photos/'.$monres['rel_path'] . $monres['filename'] . '.
         }
 
         $openId = $this->getOpenId();
+        if ($openId == null) {
+            $openId = $_GET['code'];
+        }
         $GLOBALS['openId'] = $openId;
 
         $sql = "SELECT * FROM `bak_fields_values` WHERE `value` LIKE '" . $openId . "'";
@@ -274,6 +278,9 @@ $image = '/media/reviews/photos/'.$monres['rel_path'] . $monres['filename'] . '.
         $res = file_get_contents($url);
         $json = json_decode($res);
         if (!isset($json->openid)) {
+            if ($_POST['code'] != '') {
+                return $_POST['code'];
+            }
             return 0;
         }
         return $json->openid;

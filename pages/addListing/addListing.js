@@ -1,4 +1,5 @@
 // pages/addListing/addListing.js
+var user = require('../../services/user.js');
 Page({
 
   /**
@@ -32,79 +33,48 @@ Page({
       title: 'Loading',
       mask: true
     });
-    wx.login({
-      success: function(resL) {
-        wx.getUserInfo({
-          success: function(res) {
-            that.setData({
-              code: resL.code
-            });
+    var userData = user.getUser('/pages/events/event?id=' + options.id);
 
-            //check if the user exist in joomla
-            var data = {
-              code: resL.code,
-            };
-            wx.request({
-              url: 'https://tianjin.goexpats.com/api.php?object=user&action=get',
-              method: 'POST',
-              data: data,
-              success: function(res2) {
-                var tmp = [];
-                if (res2.data.success === true) {
-                  that.setData({
-                    user: res2.data.obj,
-                  });
-                } else {
-                  //user doesnt not exist
-                  that.setData({
-                    nickName: '',
-                  });
-                  wx.showModal({
-                    title: 'Account does not exist',
-                    content: 'Please click on "Ok" to create an account ( and be able to manage your posts). You may also prefer to stay anonymous',
-                    confirmText: "Ok",
-                    cancelText: "No",
-                    success: function(res) {
-                      if (res.confirm) {
-                        wx.navigateTo({
-                          url: '../account/account'
-                        })
-                      }
-                    }
-                  })
-                }
-                wx.hideLoading();
-                wx.hideNavigationBarLoading();
-              },
-              fail: function() {
-                wx.hideLoading();
-                wx.hideNavigationBarLoading();
-              }
-            })
-          },
-          fail: function(res) {
-            wx.hideLoading();
-            wx.hideNavigationBarLoading();
-            that.setData({
-              nickName: ''
-            });
-            wx.showModal({
-              title: 'Not logged',
-              content: 'Please click "Ok" and allow us to get your wechat nickname or you may want to stay anonymous.',
-              confirmText: "Ok",
-              cancelText: "No",
-              success: function(res) {
-                if (res.confirm) {
-                  wx.redirectTo({
-                    url: '../account/account'
-                  })
-                }
-              }
-            })
+    if (userData) {
+      that.setData({
+        user: userData
+      });
+      if (userData.nickName == 'nouser') {
+        wx.showModal({
+          title: 'Not logged',
+          content: 'Please click "Ok" and allow us to get your wechat nickname or you may want to stay anonymous.',
+          confirmText: "Ok",
+          cancelText: "No",
+          success: function(res) {
+            if (res.confirm) {
+              wx.redirectTo({
+                url: '../account/account'
+              })
+            }
           }
+        })
+      } else if (userData.account == 'noregistered') {
+        wx.showModal({
+          title: 'Account does not exist',
+          content: 'Please click on "Ok" to create an account ( and be able to manage your posts). You may also prefer to stay anonymous',
+          confirmText: "Ok",
+          cancelText: "No",
+          success: function(res) {
+            if (res.confirm) {
+              wx.navigateTo({
+                url: '../account/account'
+              })
+            }
+          }
+        })
+      } else if (userData.account == 'registered') {
+        that.setData({
+          user: userData,
         });
       }
-    });
+      wx.hideLoading();
+      wx.hideNavigationBarLoading();
+    }
   },
 
   /**

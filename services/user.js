@@ -1,0 +1,95 @@
+function login(url) {
+  var app = getApp();
+  wx.login({
+    success: function(resL) {
+      var code = resL.code;
+      wx.getUserInfo({
+        success: function(usr) {
+          var data = {
+            code: code,
+            alias: usr.userInfo.nickName,
+            img: usr.userInfo.avatarUrl
+          };
+          //get info from api
+          return wx.request({
+            url: 'https://tianjin.goexpats.com/api.php?object=user&action=get',
+            method: 'POST',
+            data: data,
+            success: function(res2) {
+              var tmp = [];
+              if (res2.data.success === true) {
+                tmp = Object.assign(res2.data.obj, usr.userInfo);
+                tmp.account = 'registered';
+              } else {
+                tmp = usr.userInfo;
+                tmp.code = res2.data.code;
+                tmp.uid = 1;
+                tmp.wechatId = 'undefined';
+                tmp.account = 'noregistered';
+              }
+
+              app.user = tmp;
+              if (url != '') {
+                wx.redirectTo({
+                  url: url,
+                })
+              }
+              return tmp;
+            },
+            fail: function() {
+              app.user = {
+                account: 'noregistered',
+                uid: 1,
+                wechatId: 'undefined',
+                nickName: usr.userInfo.nickName
+              };
+              if (url != '') {
+                wx.redirectTo({
+                  url: url,
+                })
+              }
+            }
+          })
+        },
+        fail: function() {
+          app.user = {
+            nickName: 'nouser'
+          };
+          if (url != '') {
+            wx.redirectTo({
+              url: url,
+            })
+          }
+        }
+      });
+    },
+    fail: function() {
+      app.user = {
+        nickName: 'nouser'
+      };
+      if (url != '') {
+        wx.redirectTo({
+          url: url,
+        })
+      }
+    }
+  })
+}
+
+function getUser(url) {
+  var app = getApp();
+  var user = app.user;
+  if (user == null) {
+    login(url);
+    return user;
+  } else {
+    return user;
+  }
+}
+
+function setUser() {
+
+}
+
+module.exports.getUser = getUser;
+module.exports.login = login;

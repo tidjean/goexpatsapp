@@ -69,6 +69,7 @@ class User extends DefaultClass
     public function create()
     {
         $openId = $this->getOpenId();
+
         $u = 'tje-' . uniqid();
         $p = 'tianjin';
         $udata = array(
@@ -91,6 +92,7 @@ class User extends DefaultClass
         $row = $db->loadRow();
 
         if ($row) {
+            var_dump($row);
             echo json_encode(array('success' => false, 'message' => 'Wechat ID already exists.'));
         } else {
             try {

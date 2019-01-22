@@ -1,4 +1,4 @@
-<view class="container cont_classified">
+<view class="container cont_classified" wx:if="{{classified.title}}">
   <menu></menu>
   <view class="separator"></view>
   <view class="bulle">
@@ -14,6 +14,10 @@
     <view class="date">{{classified.date}}</view>
     <button wx:if="{{classified.owner}}" bindtap="edit">
       edit
+    </button>
+    <view wx:if="{{classified.owner}}" class="separator"></view>
+    <button wx:if="{{classified.owner}}" bindtap="delete">
+      Delete
     </button>
   </view>
   <view class="separator"></view>

@@ -1,9 +1,9 @@
 <!--place.wxml-->
-<view class="container" wx:if="{{place.jr_englishaddress}}">
+<view class="container" wx:if="{{place.alias}}">
   <menu></menu>
   <view style="width:100%" wx:if="{{place.pictures.length}}" class="showPicture" bindtap="showPicture">
     <swiper autoplay class="cover_picture_swiper" autoplay circular interval="8000" duration="750">
-      <swiper-item wx:for="{{place.pictures}}" wx:for-item="picture">
+      <swiper-item wx:for="{{place.pictures}}" wx:key='{{$index}}' wx:for-item="picture">
         <view style="background: url(https://tianjin.goexpats.com/media/reviews/photos/{{picture}});background-size: cover;background-repeat: no-repeat;background-position: center; background-color: #f4f4f4;">
         </view>
       </swiper-item>
@@ -75,7 +75,11 @@
 
     <view wx:if="{{place.owner}}" class="separator"></view>
     <button wx:if="{{place.owner}}" bindtap="edit">
-      edit
+      Edit
+    </button>
+    <view wx:if="{{place.owner}}" class="separator"></view>
+    <button wx:if="{{place.owner}}" bindtap="delete">
+      Delete
     </button>
 
     <view class="separator"></view>
@@ -84,10 +88,10 @@
         <image src="../../pictures/menu/info.png"></image>Infos</view>
       <view wx:if="{{currentTab == 'infos'}}" class="flex-item tab active" data-tab="infos" bindtap="tab">
         <image src="../../pictures/menu/info-on.png"></image>Infos</view>
-      <view wx:if="{{currentTab != 'desc'}}" class="flex-item tab " data-tab="desc" bindtap="tab">
+      <!-- <view wx:if="{{currentTab != 'desc'}}" class="flex-item tab " data-tab="desc" bindtap="tab">
         <image src="../../pictures/menu/desc.png"></image>Description</view>
       <view wx:if="{{currentTab == 'desc'}}" class="flex-item tab active" data-tab="desc" bindtap="tab">
-        <image src="../../pictures/menu/desc-on.png"></image>Description</view>
+        <image src="../../pictures/menu/desc-on.png"></image>Description</view> -->
       <view wx:if="{{currentTab != 'events'}}" class="flex-item tab" data-tab="events" bindtap="tab">
         <image src="../../pictures/menu/events.png"></image>Events</view>
       <view wx:if="{{currentTab == 'events'}}" class="flex-item tab active" data-tab="events" bindtap="tab">
@@ -155,30 +159,44 @@
         <view class="separator"></view>
       </view>
 
-      <view class="title1">
-        Address
+      <view wx:if='{{place.jr_englishaddress || place.jr_localaddress || place.district}}'>
+        <view class="title1">
+          Address
+        </view>
+        <view class="title2">
+          click to copy
+        </view>
+        <view class='bulle'>
+          <view class="infos" bindtap="copyPinyinAddress" wx:if='{{place.jr_englishaddress}}'>
+            <image class="icon" src="../../pictures/infos_icons/location.png"></image>
+            <text>{{place.jr_englishaddress}}</text>
+            <view class="arrow">
+              >
+            </view>
+          </view>
+          <view class="infos" bindtap="copyChineseAddress" wx:if='{{place.jr_localaddress}}'>
+            <image class="icon" src="../../pictures/infos_icons/location.png"></image>
+            <text>{{place.jr_localaddress}}</text>
+            <view class="arrow">
+              >
+            </view>
+          </view>
+          <view class="infos" wx:if='{{place.district}}'>
+            <image class="icon" src="../../pictures/infos_icons/location.png"></image>
+            <text>District : {{place.district}}</text>
+          </view>
+        </view>
+        <view class="separator"></view>
       </view>
-      <view class="title2">
-        click to copy
+
+      <view class="title1">
+        <text>Description</text>
       </view>
       <view class='bulle'>
-        <view class="infos" bindtap="copyPinyinAddress" wx:if='{{place.jr_englishaddress}}'>
-          <image class="icon" src="../../pictures/infos_icons/location.png"></image>
-          <text>{{place.jr_englishaddress}}</text>
-          <view class="arrow">
-            >
-          </view>
-        </view>
-        <view class="infos" bindtap="copyChineseAddress" wx:if='{{place.jr_localaddress}}'>
-          <image class="icon" src="../../pictures/infos_icons/location.png"></image>
-          <text>{{place.jr_localaddress}}</text>
-          <view class="arrow">
-            >
-          </view>
-        </view>
-        <view class="infos" wx:if='{{place.district}}'>
-          <image class="icon" src="../../pictures/infos_icons/location.png"></image>
-          <text>District : {{place.district}}</text>
+        <view class="desc_summary">
+          <rich-text nodes="{{place.introtext}}" bindtap="goDesc">
+          </rich-text>
+          <button bindtap='goDesc' bindtap="goDesc">Read more</button>
         </view>
       </view>
       <view class="separator"></view>
@@ -198,6 +216,7 @@
         </view>
         <button class="mapButton" bindtap='showmap'>Open map</button>
       </view>
+
       <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
         <view class="ad-title">
           <text>{{gal.title}}</text>

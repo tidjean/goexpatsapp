@@ -37,9 +37,11 @@
   </view>
 </view>
 
-
+<view class='report'>
+  <image src="../pictures/menu/report.png" bindtap='report'> </image>
+</view>
 <view class="menu_bottom">
-  <image class="banner" src="/pictures/menu/menubg.png"/>
+  <image class="banner" src="/pictures/menu/menubg.png" />
   <view class="bar-menu">
     <view bindtap="goIndex" class="display-menu-item">
       <button class='share' plain="0">

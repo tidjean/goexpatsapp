@@ -3,7 +3,7 @@
   <menu></menu>
   <view style="width:100%" wx:if="{{event.pictures.length}}" class="showPicture" bindtap="showPicture">
     <swiper class="cover_picture_swiper" autoplay circular interval="5000" duration="750">
-      <swiper-item wx:for="{{event.pictures}}" wx:for-item="picture">
+      <swiper-item wx:for="{{event.pictures}}" wx:for-item="picture" wx:key="index">
         <view style="background: url(https://tianjin.goexpats.com/media/reviews/photos/{{picture}});background-size: cover;background-repeat: no-repeat;background-position: center; background-color: #f4f4f4;">
         </view>
       </swiper-item>
@@ -16,12 +16,23 @@
     <button wx:if="{{event.owner}}" bindtap="edit">
       edit
     </button>
-    <button bindtap="buyTicket" wx:if="{{event.ticket.ticketid > 0 && event.ticket.left > 0}}">
-      Buy a ticket ({{event.ticket.left}} Left) : {{event.ticket.price / 100}}元
+    <view wx:if="{{event.owner}}" class="separator"></view>
+    <button wx:if="{{event.owner}}" bindtap="delete">
+      Delete
     </button>
-    <button  wx:if="{{event.ticket.ticketid > 0 && event.ticket.left == 0}}">
-      Tickets sold out
-    </button>
+    <view wx:if="{{event.owner}}" class="separator"></view>
+
+    <view class='buytickets' wx:for='{{event.tickets}}' wx:for-item='ticket' wx:key="{{index}}">
+      <view>{{ticket.title_ticket}}</view>
+
+      <view class="buyTicket" bindtap="buyTicket" data-ticket="{{index}}" wx:if="{{ticket.ticketid > 0 && ticket.left > 0}}">
+        Buy <view class="nbTicket" wx:if="{{ticket.ticketid > 0 && ticket.left > 0}}" data-ticket="{{index}}"  catchtap='removeTicket'>-</view>{{ticket.nb}}<view class="nbTicket" catchtap='addTicket'data-ticket="{{index}}"  wx:if="{{ticket.ticketid > 0 && ticket.left > 0}}">+</view> ticket ({{ticket.left}} Left) : {{ticket.price * ticket.nb / 100}}元
+      </view>
+      
+      <button wx:if="{{ticket.ticketid > 0 && ticket.left == 0}}">
+        Tickets sold out
+      </button>
+    </view>
     <view class="tabs">
       <view wx:if="{{currentTab == 'infos'}}" class="flex-item tab active" data-tab="infos" bindtap="tab">
         <image src="../../pictures/menu/evinfo-on.png"></image>
@@ -31,14 +42,14 @@
         <image src="../../pictures/menu/evinfo.png"></image>
         Infos
       </view>
-      <view wx:if="{{currentTab == 'desc'}}" class="flex-item tab active" data-tab="desc" bindtap="tab">
+      <!-- <view wx:if="{{currentTab == 'desc'}}" class="flex-item tab active" data-tab="desc" bindtap="tab">
         <image src="../../pictures/menu/desc-on.png"></image>
         Description
       </view>
       <view wx:if="{{currentTab != 'desc'}}" class="flex-item tab " data-tab="desc" bindtap="tab">
         <image src="../../pictures/menu/desc.png"></image>
         Description
-      </view>
+      </view> -->
       <view class="flex-item tab" data-tab="venue" bindtap="gotoPlace">
         <image src="../../pictures/menu/info.png"></image>
         Venue
@@ -156,10 +167,17 @@
         <view class="separator"></view>
       </view>
 
-
-      <button bindtap="postReview">
-        View/add comment
-      </button>
+      <view class="title1">
+        <text>Description</text>
+      </view>
+      <view class='bulle'>
+        <view class="desc_summary">
+          <rich-text nodes="{{event.introtext}}" bindtap="goDesc">
+          </rich-text>
+          <button bindtap='goDesc' bindtap="goDesc">Read more</button>
+        </view>
+      </view>
+      <view class="separator"></view>
 
       <view class="separator"></view>
       <view class="map" wx:if="{{event.location.jr_longitude != '' && event.location.jr_latitude != ''}}">
@@ -178,6 +196,11 @@
         <button class="mapButton" bindtap='showmap'>Open map</button>
       </view>
       <view class="separator"></view>
+
+      <button bindtap="postReview">
+        View/add comment
+      </button>
+
       <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
         <view class="ad-title">
           <text>{{gal.title}}</text>
