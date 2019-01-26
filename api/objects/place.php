@@ -113,7 +113,11 @@ class Place extends DefaultClass
             $row['introtext'] = strip_tags($row['introtext']);
             $row['introtext'] = preg_replace('/\s\s+/', '----', $row['introtext']);
             $row['introtext'] = str_replace('----', ' ', $row['introtext']);
-            $row['introtext'] = mb_substr($row['introtext'], 0, 200) . " ...";
+            $row['readmore'] = false;
+            if ($row['introtext'] != '' && strlen($row['introtext']) > 200) {
+                $row['introtext'] = mb_substr($row['introtext'], 0, 200) . " ...";
+                $row['readmore'] = true;
+            }
 
             $ret = $row;
         }
@@ -272,9 +276,7 @@ class Place extends DefaultClass
             $ticket = new Ticket();
             $ticket->populate();
 
-            $sql = "SELECT t.ticketid, m.title_ticket FROM bak_we_ticket_ticket AS  t
-            JOIN bak_we_ticket_matrice AS m ON t.matrix_id = m.ticketid
-            WHERE t.userid = " . $userId;
+            $sql = "SELECT t.ticketid, m.title_ticket FROM bak_we_ticket_ticket AS  t JOIN bak_we_ticket_matrice AS m ON t.matrix_id = m.ticketid WHERE t.userid = " . $userId;
             if (count($eventIds) > 0) {
                 $sql .= " AND (m.related_entry = " . $_GET['id'] . " OR m.related_entry IN (" . implode(",", $eventIds) . "))";
             } else {

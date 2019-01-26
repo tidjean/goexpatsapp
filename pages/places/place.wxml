@@ -189,17 +189,19 @@
         <view class="separator"></view>
       </view>
 
-      <view class="title1">
-        <text>Description</text>
-      </view>
-      <view class='bulle'>
-        <view class="desc_summary">
-          <rich-text nodes="{{place.introtext}}" bindtap="goDesc">
-          </rich-text>
-          <button bindtap='goDesc' bindtap="goDesc">Read more</button>
+      <view wx:if='{{place.introtext}}'>
+        <view class="title1">
+          <text>Description</text>
         </view>
+        <view class='bulle'>
+          <view class="desc_summary">
+            <rich-text nodes="{{place.introtext}}" bindtap="goDesc">
+            </rich-text>
+            <button bindtap='goDesc' bindtap="goDesc" wx:if='{{place.readmore}}'>Read more</button>
+          </view>
+        </view>
+        <view class="separator"></view>
       </view>
-      <view class="separator"></view>
 
       <view class="map_cont" wx:if="{{place.jr_longitude != '' && place.jr_latitude != ''}}">
         <view class="title1" bindtap='showmap'>
@@ -215,6 +217,7 @@
           </view>
         </view>
         <button class="mapButton" bindtap='showmap'>Open map</button>
+        <button class='didi' bindtap='didi'><image src='/pictures/infos_icons/didi.png'></image> Call a didi</button>
       </view>
 
       <view class="ad" data-url="{{gal.url}}" bindtap="goTo">

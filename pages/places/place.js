@@ -208,7 +208,26 @@ Page({
       url: '../page/edit?id=' + that.data.place.contentid
     })
   },
-  delete: function () {
+  didi: function() {
+    wx.setClipboardData({
+      data: this.data.place.jr_localaddress,
+    });
+    wx.showModal({
+      title: 'Open Didi',
+      content: 'The address is into your clipboard, you can paste it in didi',
+      showCancel: false,
+      confirmText: 'Launch',
+      success: function(res) {
+        wx.navigateToMiniProgram({
+          appId: 'wxaf35009675aa0b2a',
+        })
+      },
+      fail: function(res) {},
+      complete: function(res) {},
+    })
+
+  },
+  delete: function() {
     var that = this;
     wx.showModal({
       title: 'confirm',
@@ -255,9 +274,9 @@ Page({
     var userData = user.getUser('/pages/places/place?id=' + options.id);
     if (userData) {
       that.setData({
-        user:userData
+        user: userData
       });
-      that.getPlace(options.id, user.wechatId);
+      that.getPlace(options.id, userData.wechatId);
     }
 
     wx.request({

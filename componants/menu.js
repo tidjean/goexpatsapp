@@ -125,10 +125,6 @@ Component({
       });
     },
     report: function () {
-      // wx.openSetting({
-      //   success(res) {
-      //   }
-      // })
       wx.navigateTo({
         url: '/pages/report/report',
       })

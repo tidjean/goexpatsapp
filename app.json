@@ -34,5 +34,8 @@
     "navigationBarBackgroundColor": "#4878c0",
     "navigationBarTitleText": "Tianjin Expats",
     "navigationBarTextStyle": "white"
-  }
+  },
+  "navigateToMiniProgramAppIdList": [
+    "wxaf35009675aa0b2a"
+  ]
 }

@@ -26,9 +26,11 @@
       <view>{{ticket.title_ticket}}</view>
 
       <view class="buyTicket" bindtap="buyTicket" data-ticket="{{index}}" wx:if="{{ticket.ticketid > 0 && ticket.left > 0}}">
-        Buy <view class="nbTicket" wx:if="{{ticket.ticketid > 0 && ticket.left > 0}}" data-ticket="{{index}}"  catchtap='removeTicket'>-</view>{{ticket.nb}}<view class="nbTicket" catchtap='addTicket'data-ticket="{{index}}"  wx:if="{{ticket.ticketid > 0 && ticket.left > 0}}">+</view> ticket ({{ticket.left}} Left) : {{ticket.price * ticket.nb / 100}}元
+        Buy
+        <view class="nbTicket" wx:if="{{ticket.ticketid > 0 && ticket.left > 0}}" data-ticket="{{index}}" catchtap='removeTicket'>-</view>{{ticket.nb}}
+        <view class="nbTicket" catchtap='addTicket' data-ticket="{{index}}" wx:if="{{ticket.ticketid > 0 && ticket.left > 0}}">+</view> ticket ({{ticket.left}} Left) : {{ticket.price * ticket.nb / 100}}元
       </view>
-      
+
       <button wx:if="{{ticket.ticketid > 0 && ticket.left == 0}}">
         Tickets sold out
       </button>
@@ -167,17 +169,19 @@
         <view class="separator"></view>
       </view>
 
-      <view class="title1">
-        <text>Description</text>
-      </view>
-      <view class='bulle'>
-        <view class="desc_summary">
-          <rich-text nodes="{{event.introtext}}" bindtap="goDesc">
-          </rich-text>
-          <button bindtap='goDesc' bindtap="goDesc">Read more</button>
+      <view>
+        <view class="title1">
+          <text>Description</text>
         </view>
+        <view class='bulle'>
+          <view class="desc_summary">
+            <rich-text nodes="{{event.introtext}}" bindtap="goDesc">
+            </rich-text>
+            <button bindtap='goDesc' bindtap="goDesc" wx:if='{{event.readmore}}'>Read more</button>
+          </view>
+        </view>
+        <view class="separator"></view>
       </view>
-      <view class="separator"></view>
 
       <view class="separator"></view>
       <view class="map" wx:if="{{event.location.jr_longitude != '' && event.location.jr_latitude != ''}}">
@@ -196,6 +200,13 @@
         <button class="mapButton" bindtap='showmap'>Open map</button>
       </view>
       <view class="separator"></view>
+      <view wx:if="{{event.location.didi}}">
+        <button class='didi' bindtap='didi'>
+          <image src='/pictures/infos_icons/didi.png'></image>
+          Call a didi
+        </button>
+        <view class="separator"></view>
+      </view>
 
       <button bindtap="postReview">
         View/add comment

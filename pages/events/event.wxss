@@ -112,3 +112,8 @@
   padding:10px;
   font-size:15px;
 }
+
+.didi image {
+  width:15px;
+  height: 15px;
+}

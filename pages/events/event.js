@@ -321,6 +321,24 @@ Page({
       }
     });
   },
+  didi: function () {
+    wx.setClipboardData({
+      data: this.data.event.location.didi,
+    });
+    wx.showModal({
+      title: 'Open Didi',
+      content: 'The address is into your clipboard, you can paste it in didi',
+      showCancel: false,
+      confirmText: 'Launch',
+      success: function (res) {
+        wx.navigateToMiniProgram({
+          appId: 'wxaf35009675aa0b2a',
+        })
+      },
+      fail: function (res) { },
+      complete: function (res) { },
+    })
+  },
   /**
    * 生命周期函数--监听页面加载
    */

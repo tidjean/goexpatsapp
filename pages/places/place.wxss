@@ -178,3 +178,8 @@ map {
 .voucher .infos text {
   display: inline-block;
 }
+
+.didi image {
+  width:15px;
+  height: 15px;
+}

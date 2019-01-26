@@ -76,8 +76,11 @@ class Event extends DefaultClass
             $ret['introtext'] = strip_tags($row['introtext']);
             $ret['introtext'] = preg_replace('/\s\s+/', '----', $ret['introtext']);
             $ret['introtext'] = str_replace('----', ' ', $ret['introtext']);
-            $ret['introtext'] = mb_substr($ret['introtext'], 0, 200) . " ...";
-
+            $ret['readmore'] = false;
+            if ($ret['introtext'] != '' && strlen($ret['introtext']) > 200) {
+                $ret['introtext'] = mb_substr($ret['introtext'], 0, 200) . " ...";
+                $ret['readmore'] = true;
+            }
             $ret['location']['id'] = str_replace('*', '', $row['jr_eventlocation']);
             $ret['contact_name'] = $row['jr_name'];
             $ret['contact_wechat'] = $row['jr_wechatci'];
@@ -107,6 +110,7 @@ class Event extends DefaultClass
         $result = $this->conn->query($sql);
         while ($row = $result->fetch_assoc()) {
             $ret['location']['name'] = $row['title'];
+            $ret['location']['didi'] = $row['jr_localaddress'];
             $ret['location']['address'] = $row['jr_englishaddress'] . '(' . $row['jr_localaddress'] . ')';
             $ret['location']['jr_longitude'] = $row['jr_longitude'];
             $ret['location']['jr_latitude'] = $row['jr_latitude'];

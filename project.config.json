@@ -31,13 +31,13 @@
 			"list": []
 		},
 		"miniprogram": {
-			"current": 1,
+			"current": 0,
 			"list": [
 				{
 					"id": 0,
 					"name": "place",
 					"pathName": "pages/places/place",
-					"query": "id=6478"
+					"query": "id=4445"
 				},
 				{
 					"id": 1,

@@ -2,26 +2,11 @@
 <view class="container">
   <menu></menu>
   <view class="separator"></view>
-  <!-- <view class="btn-area">
-    <button bindtap="addPlace">Add a place</button>
-  </view>
-  <view class="separator"></view>
-
-  <view class="btn-area">
-    <button bindtap="addEvent">Post an event</button>
-  </view>
-  <view class="separator"></view>
-  <view class="btn-area">
-    <button bindtap="addClassified">Post a classified</button>
-  </view>
-  <view class="separator"></view> -->
+  
   <view class='bulle'>
     <view class="infos" bindtap="addPlace">
       <image class="icon" src="../../pictures/post/location.png"></image>
-      <text>Add a place</text>
-      <view class="arrow">
-        >
-      </view>
+      <text>Add a place ></text>
     </view>
   </view>
   <view class="separator"></view>
@@ -29,21 +14,15 @@
   <view class='bulle'>
     <view class="infos" bindtap="addEvent">
       <image class="icon" src="../../pictures/post/event.png"></image>
-      <text>Post an event</text>
-      <view class="arrow">
-        >
-      </view>
+      <text>Post an event ></text>
     </view>
   </view>
   <view class="separator"></view>
-  
+
   <view class='bulle'>
     <view class="infos" bindtap="addClassified">
       <image class="icon" src="../../pictures/post/classified.png"></image>
-      <text>Post a classified</text>
-      <view class="arrow">
-        >
-      </view>
+      <text>Post a classified ></text>
     </view>
   </view>
 
