@@ -164,13 +164,19 @@ class Ticket extends DefaultClass
     {
         $userid = $_GET['id'];
 
+        $sql = "SELECT * FROM `bak_fields_values` WHERE `item_id` LIKE '" . $userid . "'";
+        $result = $this->conn->query($sql);
+        if (!$result) {
+            return -1;
+        } else {
+            $row = $result->fetch_assoc();
+            if (!$row) {
+                return -1;
+            }
+        }
+
         $update = "INSERT INTO `bak_we_ticket_users`(`id`, `type`) VALUES (" . $userid . ",1)";
-        /*
-        $update = "INSERT INTO `bak_we_ticket_users`(`id`, `type`)
-        select `item_id`,1 from bak_fields_values
-        where `item_id`
-        NOT IN (SELECT ID FROM bak_we_ticket_users WHERE 1);";
-         */
+
         $this->conn->query($update);
         $update = "UPDATE `bak_we_ticket_users` SET visit=visit+1,`lastvisit`=CURRENT_TIMESTAMP WHERE id = " . $userid;
 

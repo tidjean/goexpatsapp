@@ -49,7 +49,6 @@ class Event extends DefaultClass
         $result = $this->conn->query($sql);
         $ret = array();
         $ret['location'] = array();
-
         while ($row = $result->fetch_assoc()) {
             $this->hitpp($_GET['id'], $row['hits'], $row['fakehits']);
 
@@ -73,13 +72,19 @@ class Event extends DefaultClass
             }
             $ret['title'] = $row['title'];
             $ret['id'] = $row['id'];
-            $ret['introtext'] = strip_tags($row['introtext']);
-            $ret['introtext'] = preg_replace('/\s\s+/', '----', $ret['introtext']);
-            $ret['introtext'] = str_replace('----', ' ', $ret['introtext']);
-            $ret['readmore'] = false;
-            if ($ret['introtext'] != '' && strlen($ret['introtext']) > 200) {
-                $ret['introtext'] = mb_substr($ret['introtext'], 0, 200) . " ...";
-                $ret['readmore'] = true;
+
+            if ($row['jr_minidesc'] != '') {
+                $ret['introtext'] = $row['jr_minidesc'];
+                $ret['readmore'] = false;
+            } else {
+                $ret['introtext'] = strip_tags($row['introtext']);
+                $ret['introtext'] = preg_replace('/\s\s+/', '----', $ret['introtext']);
+                $ret['introtext'] = str_replace('----', ' ', $ret['introtext']);
+                $ret['readmore'] = false;
+                if ($ret['introtext'] != '' && strlen($ret['introtext']) > 200) {
+                    $ret['introtext'] = mb_substr($ret['introtext'], 0, 200) . " ...";
+                    $ret['readmore'] = true;
+                }
             }
             $ret['location']['id'] = str_replace('*', '', $row['jr_eventlocation']);
             $ret['contact_name'] = $row['jr_name'];
@@ -139,7 +144,7 @@ class Event extends DefaultClass
 
             $sql = "SELECT t.ticketid, m.title_ticket FROM bak_we_ticket_ticket AS  t
             JOIN bak_we_ticket_matrice AS m ON t.matrix_id = m.ticketid
-            WHERE t.userid = " . $userId . " AND m.related_entry = " . $_GET['id'];
+            WHERE t.userid = " . $userId . " AND m.related_entry = " . $_GET['id'] . ' AND t.expiry >= NOW() AND t.status != 0';
             $result = $this->conn->query($sql);
             while ($row = $result->fetch_assoc()) {
                 $tmp = array();

@@ -1,13 +1,13 @@
 //app.js
 App({
-  onLaunch: function () {
+  onLaunch: function() {
     //调用API从本地缓存中获取数据
     var logs = wx.getStorageSync('logs') || []
     logs.unshift(Date.now())
     wx.setStorageSync('logs', logs)
   },
 
-  getUserInfo: function (cb) {
+  getUserInfo: function(cb) {
     var that = this
     if (this.globalData.userInfo) {
       typeof cb == "function" && cb(this.globalData.userInfo)
@@ -15,7 +15,7 @@ App({
       //调用登录接口
       wx.getUserInfo({
         withCredentials: false,
-        success: function (res) {
+        success: function(res) {
           that.globalData.userInfo = res.userInfo
           typeof cb == "function" && cb(that.globalData.userInfo)
         }
@@ -26,7 +26,7 @@ App({
   globalData: {
     user: null
   },
-  GotoAddress: function (event) {
+  GotoAddress: function(event) {
     var where = event.currentTarget.dataset.where;
     if (where == 'home') {
       where = '';
@@ -36,9 +36,9 @@ App({
     });
   },
 
-  onLaunch:  function () {
+  onLaunch: function() {
     wx.getSetting({
-      
+
     })
     console.log(':::::::::::', getCurrentPages());
   }

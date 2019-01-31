@@ -83,6 +83,7 @@ class Place extends DefaultClass
         WHERE c.`id` = " . $_GET['id'];
         $result = $this->conn->query($sql);
         $ret = array();
+
         while ($row = $result->fetch_assoc()) {
             //get the tags
             $listTags = array();
@@ -96,12 +97,16 @@ class Place extends DefaultClass
                 }
 
             }
+
+            //tags
             $listTags = implode(',', $listTags);
-            $sql = "SELECT text, value FROM `bak_jreviews_fieldoptions` WHERE `value` in (" . $listTags . ")";
-            $result2 = $this->conn->query($sql);
             $row['tags'] = array();
-            while ($row2 = $result2->fetch_assoc()) {
-                $row['tags'][] = $row2;
+            if ($listTags) {
+                $sql = "SELECT text, value FROM `bak_jreviews_fieldoptions` WHERE `value` in (" . $listTags . ")";
+                $result2 = $this->conn->query($sql);
+                while ($row2 = $result2->fetch_assoc()) {
+                    $row['tags'][] = $row2;
+                }
             }
 
             //user rating
@@ -110,13 +115,18 @@ class Place extends DefaultClass
             $row['user_rating'] = substr($row['user_rating'], 0, 3);
 
             // $row['desc'] = $row['introtext'];
-            $row['introtext'] = strip_tags($row['introtext']);
-            $row['introtext'] = preg_replace('/\s\s+/', '----', $row['introtext']);
-            $row['introtext'] = str_replace('----', ' ', $row['introtext']);
-            $row['readmore'] = false;
-            if ($row['introtext'] != '' && strlen($row['introtext']) > 200) {
-                $row['introtext'] = mb_substr($row['introtext'], 0, 200) . " ...";
-                $row['readmore'] = true;
+            if ($row['jr_minidesc'] != '') {
+                $row['introtext'] = $row['jr_minidesc'];
+                $row['readmore'] = false;
+            } else {
+                $row['introtext'] = strip_tags($row['introtext']);
+                $row['introtext'] = preg_replace('/\s\s+/', '----', $row['introtext']);
+                $row['introtext'] = str_replace('----', ' ', $row['introtext']);
+                $row['readmore'] = false;
+                if ($row['introtext'] != '' && strlen($row['introtext']) > 200) {
+                    $row['introtext'] = mb_substr($row['introtext'], 0, 200) . " ...";
+                    $row['readmore'] = true;
+                }
             }
 
             $ret = $row;
@@ -133,6 +143,7 @@ class Place extends DefaultClass
         $sql = "SELECT * FROM `bak_jreviews_media` WHERE `listing_id` = " . $_GET['id'] . " AND published = 1 ORDER BY ordering ASC";
         $result = $this->conn->query($sql);
         $ret['pictures'] = array();
+
         while ($row = $result->fetch_assoc()) {
             $ret['pictures'][] = $row['rel_path'] . $row['filename'] . '.' . $row['file_extension'];
         }
@@ -151,6 +162,7 @@ class Place extends DefaultClass
         $result = $this->conn->query($sql);
         $ret['reviews'] = array();
         $reviewed = false;
+
         while ($row = $result->fetch_assoc()) {
             $tmp = array();
             $tmp['rating'] = substr($row['rating'], 0, 3);
@@ -276,7 +288,7 @@ class Place extends DefaultClass
             $ticket = new Ticket();
             $ticket->populate();
 
-            $sql = "SELECT t.ticketid, m.title_ticket FROM bak_we_ticket_ticket AS  t JOIN bak_we_ticket_matrice AS m ON t.matrix_id = m.ticketid WHERE t.userid = " . $userId;
+            $sql = "SELECT t.ticketid, m.title_ticket FROM bak_we_ticket_ticket AS  t JOIN bak_we_ticket_matrice AS m ON t.matrix_id = m.ticketid WHERE t.userid = " . $userId. " AND m.related_entry = " . $_GET['id'] . ' AND t.expiry >= NOW() AND t.status != 0';
             if (count($eventIds) > 0) {
                 $sql .= " AND (m.related_entry = " . $_GET['id'] . " OR m.related_entry IN (" . implode(",", $eventIds) . "))";
             } else {
