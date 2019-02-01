@@ -37,5 +37,10 @@
   },
   "navigateToMiniProgramAppIdList": [
     "wxaf35009675aa0b2a"
-  ]
+  ],
+  "permission": {
+    "scope.userLocation": {
+      "desc": "Allow access to your location?"
+    }
+  }
 }

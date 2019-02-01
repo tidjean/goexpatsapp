@@ -149,8 +149,13 @@ map {
 }
 
 .rating {
+  clear: both;
   color: gray;
   margin-top: 5px;
+}
+
+.bulle .rating .label {
+  vertical-align: middle;
 }
 
 .voucher {
@@ -168,7 +173,7 @@ map {
 }
 
 .contacts .infos, .voucher .infos {
-  font-size: 12px;
+  font-size: 16px;
 }
 
 .voucher .infos {
@@ -180,6 +185,35 @@ map {
 }
 
 .didi image {
-  width:15px;
+  width: 15px;
   height: 15px;
+}
+
+.addresses .infos text {
+  display: inline-block;
+  font-size: 16px;
+  width: calc(100% - 18px);
+  top: -14px;
+}
+
+.bulle .contacts {
+  margin-top: 5px;
+}
+
+.bulle .contacts image {
+  padding: 0px;
+}
+
+.bulle .contacts .label, .bulle .rating .label {
+  display: inline-block;
+  vertical-align: top;
+  color: gray;
+  width: 90px;
+  text-align: right;
+}
+
+.bulle .addresses .infos image {
+  vertical-align: top;
+  width: 13px;
+  height: 13px;
 }

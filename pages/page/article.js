@@ -21,7 +21,7 @@ Page({
       id: options.id
     })
 
-    var userData = user.getUser('/pages/plage/article?id=' + options.id);
+    var userData = user.getUser('/pages/page/article?id=' + options.id);
     if (userData) {
       if (userData.account != 'registered') {
         wx.hideLoading();
@@ -37,6 +37,7 @@ Page({
                 url: '../account/account'
               })
             } else {
+              console.log('---', userData);
               that.setData({
                 user: userData
               });

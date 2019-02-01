@@ -184,12 +184,7 @@ Page({
   },
   bindGetUserInfo: function(e) {
     if (e.detail.userInfo) {
-      //用户按了允许授权按钮 
-      wx.redirectTo({
-        url: 'account'
-      })
-    } else {
-      //用户按了拒绝按钮
+      user.login('/pages/account/account');
     }
   },
   /**
@@ -203,7 +198,7 @@ Page({
     });
     wx.showNavigationBarLoading();
 
-    var userData = user.getUser('/pages/events/event?id=' + options.id);
+    var userData = user.getUser('/pages/account/account');
     console.log(userData);
     if (userData) {
       that.setData({

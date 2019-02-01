@@ -22,7 +22,7 @@
   </view>
   <view class="separator"></view>
 
-  <view class="bulle desc_bulle">
+  <view class="bulle desc_bulle" wx:if='{{classified.desc}}'>
     <rich-text class="desc" nodes="{{classified.desc}}">
     </rich-text>
   </view>
@@ -34,7 +34,10 @@
   </button>
   <view class="separator"></view> -->
 
-  <view class='title1'>contact infos</view>
+  <view class='title1'>Contact Infos</view>
+  <view class="title2">
+    click to copy
+  </view>
   <view class="bulle">
     <view class="infos" wx:if="{{classified.name}}">
       <image class="icon" src="../../pictures/infos_icons/en.png"></image>

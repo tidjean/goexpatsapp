@@ -73,7 +73,7 @@ Page({
   },
   openUrl: function() {
     wx.setClipboardData({
-      data: this.data.event.contact_we,
+      data: this.data.event.contact_web,
     });
     wx.showToast({
       title: 'Copied.',

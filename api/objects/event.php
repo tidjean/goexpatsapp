@@ -74,8 +74,12 @@ class Event extends DefaultClass
             $ret['id'] = $row['id'];
 
             if ($row['jr_minidesc'] != '') {
+                if ($row['jr_minidesc'] != $row['introtext']) {
+                    $ret['readmore'] = true;
+                } else {
+                    $ret['readmore'] = false;                    
+                }
                 $ret['introtext'] = $row['jr_minidesc'];
-                $ret['readmore'] = false;
             } else {
                 $ret['introtext'] = strip_tags($row['introtext']);
                 $ret['introtext'] = preg_replace('/\s\s+/', '----', $ret['introtext']);

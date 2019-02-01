@@ -116,8 +116,12 @@ class Place extends DefaultClass
 
             // $row['desc'] = $row['introtext'];
             if ($row['jr_minidesc'] != '') {
+                if ($row['jr_minidesc'] != $row['introtext']) {
+                    $row['readmore'] = true;
+                } else {
+                    $row['readmore'] = false;                    
+                }
                 $row['introtext'] = $row['jr_minidesc'];
-                $row['readmore'] = false;
             } else {
                 $row['introtext'] = strip_tags($row['introtext']);
                 $row['introtext'] = preg_replace('/\s\s+/', '----', $row['introtext']);

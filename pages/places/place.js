@@ -214,7 +214,7 @@ Page({
     });
     wx.showModal({
       title: 'Open Didi',
-      content: 'The address is into your clipboard, you can paste it in didi',
+      content: 'We have copied the adress in your clipboard. Please click on Launch then 允许 to start Didi and paste your destination adress',
       showCancel: false,
       confirmText: 'Launch',
       success: function(res) {

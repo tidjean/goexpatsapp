@@ -53,7 +53,10 @@ function login(url) {
         },
         fail: function() {
           app.user = {
-            nickName: 'nouser'
+            nickName: 'nouser',
+            wechatId: 'undefined',
+            account: 'noPermission',
+            uid: 1,
           };
           if (url != '') {
             wx.redirectTo({
@@ -65,7 +68,10 @@ function login(url) {
     },
     fail: function() {
       app.user = {
-        nickName: 'nouser'
+        wechatId: 'undefined',
+        nickName: 'nouser',
+        account: 'noPermission',
+        uid: 1,
       };
       if (url != '') {
         wx.redirectTo({

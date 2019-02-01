@@ -110,16 +110,14 @@
       </view>
       <view class='bulle'>
         <view class="infos" bindtap='gotoPlace'>
-          <image class="icon" src="../../pictures/infos_icons/pin.png"></image>
-          <text class="text">
-      Venue : {{event.location.name}}
-    </text>
+          <image class="icon" src="../../pictures/infos_icons/place.png"></image>
+          <text class="text">{{event.location.name}}</text>
           <view class="arrow">
             >
           </view>
         </view>
         <view class="infos" wx:if="{{event.contact_name}}">
-          <image class="icon" src="../../pictures/infos_icons/en.png"></image>
+          <image class="icon" src="../../pictures/infos_icons/contact.png"></image>
           <text class="text">
       {{event.contact_name}}
     </text>

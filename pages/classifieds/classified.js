@@ -127,7 +127,7 @@ Page({
       that.setData({
         user: userData
       });
-      that.getClassified(options.id, user.wechatId);
+      that.getClassified(options.id, userData.wechatId);
     }
 
     wx.request({

@@ -25,6 +25,8 @@ Page({
 
     var userData = user.getUser('/pages/plage/edit?id=' + options.id);
     if (userData) {
+      wx.hideLoading();
+      wx.hideNavigationBarLoading();
       if (userData.account != 'registered') {
         wx.hideLoading();
         wx.hideNavigationBarLoading();

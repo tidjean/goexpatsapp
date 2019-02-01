@@ -28,7 +28,9 @@
             Add my review
           </button>
         </view>
+      </view>
 
+      <view>
         <view class="rating">
           <text class='label'>Rating :</text>
           <image class="image_rating" src="../../pictures/stars/{{place.user_rating_png}}.png"></image> ({{place.user_rating}})
@@ -49,19 +51,16 @@
           </view>
         </view>
 
-        <view class="addresses" wx:if="{{place.jr_workinghours}}">
+        <view class="contacts" wx:if="{{place.jr_workinghours}}">
           <text class='label'>Open hour :</text>
           <view class="info_contact">
             <view class="infos" wx:if="{{place.jr_workinghours != ''}}">
               <image class="icon" src="../../pictures/infos_icons/time.png"></image>
-              <text>
               {{place.jr_workinghours}}
-              </text>
             </view>
           </view>
         </view>
       </view>
-
       <view wx:if="place.voucher.length > 0" class="voucher">
         <view class="infos" wx:for="{{place.voucher}}" wx:key="ticket.id" wx:for-item="ticket">
           <image class="icon" src="../../pictures/infos_icons/ticket.png"></image>
@@ -111,21 +110,21 @@
       <view class='bulle'>
         <view class="infos" wx:if="{{place.jr_localname}}" bindtap="copylocalname">
           <image class="icon" src="../../pictures/infos_icons/ch.png"></image>
-          <text>{{place.jr_localname}}</text>
+          <text class="text">{{place.jr_localname}}</text>
           <view class="arrow">
             >
           </view>
         </view>
         <view class="infos" wx:if="{{place.jr_pinyinname}}" bindtap="copypinyinname">
           <image class="icon" src="../../pictures/infos_icons/pinyin.png"></image>
-          <text>{{place.jr_pinyinname}}</text>
+          <text class="text">{{place.jr_pinyinname}}</text>
           <view class="arrow">
             >
           </view>
         </view>
         <view class="infos" wx:if="{{place.jr_englishname}}" bindtap="copyenglishname">
           <image class="icon" src="../../pictures/infos_icons/en.png"></image>
-          <text>{{place.jr_englishname}}</text>
+          <text class="text">{{place.jr_englishname}}</text>
           <view class="arrow">
             >
           </view>
@@ -143,14 +142,14 @@
         <view class='bulle'>
           <view class="infos" wx:if="{{place.jr_websiteurl}}" bindtap="openUrl">
             <image class="icon" src="../../pictures/infos_icons/http.png"></image>
-            <text>{{place.jr_websiteurl}}</text>
+            <text class="text">{{place.jr_websiteurl}}</text>
             <view class="arrow">
               >
             </view>
           </view>
           <view class="infos" wx:if="{{place.jr_email}}" bindtap="copyMail">
             <image class="icon" src="../../pictures/infos_icons/mail.png"></image>
-            <text>{{place.jr_email}}</text>
+            <text class="text">{{place.jr_email}}</text>
             <view class="arrow">
               >
             </view>
@@ -159,7 +158,7 @@
         <view class="separator"></view>
       </view>
 
-      <view wx:if='{{place.jr_englishaddress || place.jr_localaddress || place.district}}'>
+      <view wx:if='{{place.jr_englishaddress || place.jr_localaddress}}'>
         <view class="title1">
           Address
         </view>
@@ -167,23 +166,19 @@
           click to copy
         </view>
         <view class='bulle'>
-          <view class="infos" bindtap="copyPinyinAddress" wx:if='{{place.jr_englishaddress}}'>
-            <image class="icon" src="../../pictures/infos_icons/location.png"></image>
-            <text>{{place.jr_englishaddress}}</text>
-            <view class="arrow">
-              >
-            </view>
-          </view>
           <view class="infos" bindtap="copyChineseAddress" wx:if='{{place.jr_localaddress}}'>
-            <image class="icon" src="../../pictures/infos_icons/location.png"></image>
-            <text>{{place.jr_localaddress}}</text>
+            <image class="icon" src="../../pictures/infos_icons/ch.png"></image>
+            <text class="text nopoint">{{place.jr_localaddress}}</text>
+            <view class="arrow">
+              >
+            </view>
+          <view class="infos" bindtap="copyPinyinAddress" wx:if='{{place.jr_englishaddress}}'>
+            <image class="icon" src="../../pictures/infos_icons/en.png"></image>
+            <text class="text nopoint">{{place.jr_englishaddress}}</text>
             <view class="arrow">
               >
             </view>
           </view>
-          <view class="infos" wx:if='{{place.district}}'>
-            <image class="icon" src="../../pictures/infos_icons/location.png"></image>
-            <text>District : {{place.district}}</text>
           </view>
         </view>
         <view class="separator"></view>
@@ -217,7 +212,8 @@
           </view>
         </view>
         <button class="mapButton" bindtap='showmap'>Open map</button>
-        <button class='didi' bindtap='didi'><image src='/pictures/infos_icons/didi.png'></image> Call a didi</button>
+        <button class='didi' bindtap='didi'>
+          <image src='/pictures/infos_icons/didi.png'></image> Call a didi</button>
       </view>
 
       <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
