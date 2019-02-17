@@ -4,11 +4,12 @@ Page({
   /**
    * 页面的初始数据
    */
-  data: {
+  data: { 
     reviews: [],
     gal: {}
   },
   goto: function(event) {
+    console.log(event)
     wx.navigateTo({
       url: '../places/place?id=' + event.currentTarget.dataset.id
     })

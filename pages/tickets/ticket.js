@@ -1,4 +1,6 @@
 // pages/tickets/ticket.js
+var user = require('../../services/user.js');
+
 Page({
 
   /**
@@ -41,44 +43,12 @@ Page({
       mask: true
     });
     wx.showNavigationBarLoading();
-    wx.login({
-      success: function(resL) {
-        wx.getUserInfo({
-          success: function(res) {
-            that.setData({
-              code: resL.code
-            });
-            var data = {
-              code: resL.code,
-            };
-            //check if the user exist in joomla
 
-            wx.showNavigationBarLoading();
-            wx.request({
-              url: 'https://tianjin.goexpats.com/api.php?object=ticket&action=get&id=' + options.id + '&code=' + resL.code,
-              success: function(res) {
-                that.setData({
-                  ticket: res.data.obj,
-                });
-                wx.hideLoading();
-                wx.hideNavigationBarLoading();
-              }
-            });
-
-          },
-          fail: function() {
-            wx.hideLoading();
-            wx.hideNavigationBarLoading();
-          }
-        })
-      },
-      fail: function(res) {
+    var userData = user.getUser('/pages/tickets/ticket?id=' + options.id);
+    if (userData) {
+      if (userData.account != 'registered') {
         wx.hideLoading();
         wx.hideNavigationBarLoading();
-
-        that.setData({
-          nickName: ''
-        });
         wx.showModal({
           title: 'Not logged',
           content: 'Please allow us to get your wechat nickname and create account. You must have an accout to access to your tickets.',
@@ -92,8 +62,27 @@ Page({
             }
           }
         });
+      } else {
+        that.setData({
+          user: userData
+        });
+        wx.showLoading({
+          title: 'Loading',
+          mask: true
+        });
+        wx.showNavigationBarLoading();
+        wx.request({
+          url: 'https://tianjin.goexpats.com/api.php?object=ticket&action=get&id=' + options.id + '&code=' + userData.wechatId,
+          success: function(res) {
+            that.setData({
+              ticket: res.data.obj,
+            });
+            wx.hideLoading();
+            wx.hideNavigationBarLoading();
+          }
+        });
       }
-    });
+    }
   },
 
   /**
@@ -145,7 +134,7 @@ Page({
     return {
       title: 'Wallet',
       imageUrl: '/pictures/menu/wallet.png',
-      path: 'pages/tickets/tikets',
+      path: 'pages/tickets/tiket',
       success: function(res) {},
       fail: function(res) {}
     }

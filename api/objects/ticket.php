@@ -164,13 +164,19 @@ class Ticket extends DefaultClass
     {
         $userid = $_GET['id'];
 
+        $sql = "SELECT * FROM `bak_fields_values` WHERE `item_id` LIKE '" . $userid . "'";
+        $result = $this->conn->query($sql);
+        if (!$result) {
+            return -1;
+        } else {
+            $row = $result->fetch_assoc();
+            if (!$row) {
+                return -1;
+            }
+        }
+
         $update = "INSERT INTO `bak_we_ticket_users`(`id`, `type`) VALUES (" . $userid . ",1)";
-        /*
-        $update = "INSERT INTO `bak_we_ticket_users`(`id`, `type`)
-        select `item_id`,1 from bak_fields_values
-        where `item_id`
-        NOT IN (SELECT ID FROM bak_we_ticket_users WHERE 1);";
-         */
+
         $this->conn->query($update);
         $update = "UPDATE `bak_we_ticket_users` SET visit=visit+1,`lastvisit`=CURRENT_TIMESTAMP WHERE id = " . $userid;
 
@@ -345,16 +351,25 @@ class Ticket extends DefaultClass
 
     public function buy()
     {
-        $sql = "INSERT INTO bak_we_ticket_ticket(`wecheck`, tickename, `userid`,`matrix_id`,`expiry` ,`status`, `filename`, `deleted_by_user`, `point_toget`, `point_reddemed`, `date`)
+        if (isset($_POST['nb'])) {
+            $nb = $_POST['nb'];
+        } else {
+            $nb = 1;
+        }
+        $ids = array();
+        for ($i = 0; $i < $nb; $i++) {
+            $sql = "INSERT INTO bak_we_ticket_ticket(`wecheck`, tickename, `userid`,`matrix_id`,`expiry` ,`status`, `filename`, `deleted_by_user`, `point_toget`, `point_reddemed`, `date`)
         SELECT  LEFT(UUID(),32), '" . $_POST['design'] . "', " . $_POST['userid'] . ", " . $_POST['ticketid'] . ", '" . $_POST['fixed_date_expiration'] . "', 1, '" . $_POST['design'] . "', 0, 0, 0, '" . date('Y-m-d H:i:s', $_POST['timeStamp']) . "';";
 
-        $this->conn->query($sql);
+            $this->conn->query($sql);
 
-        $id = $this->conn->insert_id;
-        if (!$id) {
+            $ids[] = $this->conn->insert_id;
+        }
+
+        if (empty($ids)) {
             echo json_encode(array('success' => false, 'obj' => ['error' => 'no insert']), JSON_UNESCAPED_UNICODE);
         } else {
-            echo json_encode(array('success' => true, 'obj' => ['id' => $id]), JSON_UNESCAPED_UNICODE);
+            echo json_encode(array('success' => true, 'obj' => ['id' => $ids]), JSON_UNESCAPED_UNICODE);
         }
     }
 

@@ -1,3 +1,4 @@
+var user = require('../../services/user.js')
 //index.js
 //获取应用实例
 var app = getApp()
@@ -72,7 +73,9 @@ Page({
   },
   onLoad: function() {
     var that = this;
+    
     wx.showNavigationBarLoading();
+    user.getUser('');
     wx.request({
       url: 'https://tianjin.goexpats.com/api.php?object=feed&action=get2',
       success: function(res) {

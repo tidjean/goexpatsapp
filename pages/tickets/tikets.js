@@ -1,4 +1,6 @@
 // tikets.js
+var user = require('../../services/user.js');
+
 Page({
 
   /**
@@ -59,83 +61,55 @@ Page({
       mask: true
     });
     wx.showNavigationBarLoading();
-    wx.login({
-      success: function(resL) {
-        wx.getUserInfo({
-          success: function(res) {
-            that.setData({
-              code: resL.code
-            });
-            var data = {
-              code: resL.code,
-            };
-            //check if the user exist in joomla
-            wx.request({
-              url: 'https://tianjin.goexpats.com/api.php?object=user&action=get',
-              method: 'POST',
-              data: data,
-              success: function(res2) {
-                //user doesnt not exist
-                if (res2.data.success !== true) {
-                  wx.hideLoading();
-                  wx.hideNavigationBarLoading();
-                  wx.showModal({
-                    title: 'Account does not exist',
-                    content: 'Please create an account. You must have an accout to access to your tickets.',
-                    confirmText: "Ok",
-                    showCancel: false,
+    if (options.currentTab != '') {
+      that.setData({
+        currentTab: options.currentTab
+      })
+    }
 
-                  })
-                } else {
-                  wx.request({
-                    url: 'https://tianjin.goexpats.com/api.php?object=ticket&action=getAll&id=' + res2.data.obj.uid,
-                    success: function(resT) {
-                      that.setData({
-                        fidelities: resT.data.obj['fidelity'],
-                        tickets: resT.data.obj['tickets'],
-                        expired: resT.data.obj['expired'],
-                        buyTickets: resT.data.obj['buyTickets']
-                      });
-                      wx.hideLoading();
-                      wx.hideNavigationBarLoading();
-                    },
-                    fail: function(res) {
-                      wx.hideLoading();
-                      wx.hideNavigationBarLoading();
-                    },
-                  })
-                }
-              },
-              fail: function() {
-                wx.hideLoading();
-                wx.hideNavigationBarLoading();
-              }
-            })
+    var userData = user.getUser('/pages/tickets/tickets');
+    if (userData) {
+      if (userData.account != 'registered') {
+        wx.hideLoading();
+        wx.hideNavigationBarLoading();
+        wx.showModal({
+          title: 'Account does not exist',
+          content: 'Please create an account. You must have an accout to access to your tickets.',
+          confirmText: "Ok",
+          showCancel: false,
+          success: function(res) {
+            if (res.confirm) {
+              wx.redirectTo({
+                url: '../account/account'
+              })
+            }
+          }
+        })
+      } else {
+        wx.showLoading({
+          title: 'Loading',
+          mask: true
+        });
+        wx.showNavigationBarLoading();
+        wx.request({
+          url: 'https://tianjin.goexpats.com/api.php?object=ticket&action=getAll&id=' + userData.uid,
+          success: function(resT) {
+            that.setData({
+              fidelities: resT.data.obj['fidelity'],
+              tickets: resT.data.obj['tickets'],
+              expired: resT.data.obj['expired'],
+              buyTickets: resT.data.obj['buyTickets']
+            });
+            wx.hideLoading();
+            wx.hideNavigationBarLoading();
           },
           fail: function(res) {
             wx.hideLoading();
             wx.hideNavigationBarLoading();
-
-            that.setData({
-              nickName: ''
-            });
-            wx.showModal({
-              title: 'Not logged',
-              content: 'Please allow us to get your wechat nickname and create account. You must have an accout to access to your tickets.',
-              confirmText: "Ok",
-              showCancel: false,
-              success: function(res) {
-                if (res.confirm) {
-                  wx.redirectTo({
-                    url: '../account/account'
-                  })
-                }
-              }
-            });
-          }
-        });
+          },
+        })
       }
-    });
+    }
   },
 
   /**

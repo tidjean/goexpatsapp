@@ -128,79 +128,111 @@ Page({
         })
       }
     });
-    wx.login({
-      success: function(resL) {
-        wx.getUserInfo({
-          success: function(res) {
-            that.setData({
-              code: resL.code
-            });
-
-            //check if the user exist in joomla
-            var data = {
-              code: resL.code,
-            };
-            wx.request({
-              url: 'https://tianjin.goexpats.com/api.php?object=user&action=get',
-              method: 'POST',
-              data: data,
-              success: function(res2) {
-                var tmp = [];
-                if (res2.data.success === true) {
-                  that.setData({
-                    nickName: res2.data.obj.name,
-                  });
-                } else {
-                  //user doesnt not exist
-                  that.setData({
-                    nickName: '',
-                  });
-                  wx.showModal({
-                    title: 'Account does not exist',
-                    content: 'Please click on "Ok" to create an account ( and be able to manage your posts). You may also prefer to stay anonymous',
-                    confirmText: "Ok",
-                    cancelText: "No",
-                    success: function(res) {
-                      if (res.confirm) {
-                        wx.navigateTo({
-                          url: '../account/account'
-                        })
-                      }
-                    }
-                  })
-                }
-                that.setData({
-                  user: tmp
-                });
-                wx.hideLoading();
-              },
-              fail: function() {
-                wx.hideLoading();
-              }
-            })
-          },
-          fail: function(res) {
-            wx.hideLoading();
-            that.setData({
-              nickName: ''
-            });
-            wx.showModal({
-              title: 'Not logged',
-              content: 'Please click "Ok" and allow us to get your wechat nickname or you may want to stay anonymous.',
-              confirmText: "Ok",
-              cancelText: "No",
-              success: function(res) {
-                if (res.confirm) {
-                  wx.redirectTo({
-                    url: '../account/account'
-                  })
-                }
-              }
-            })
+    
+    var userData = user.getUser('/pages/page/article?id=' + options.id);
+    if (userData) {
+      if (userData.account != 'registered') {
+        wx.hideLoading();
+        wx.hideNavigationBarLoading();
+        wx.showModal({
+          title: 'Account does not exist',
+          content: 'Please click on "Ok" to create an account ( and be able to manage your posts). You may also prefer to stay anonymous',
+          confirmText: "Ok",
+          cancelText: "No",
+          success: function (res) {
+            if (res.confirm) {
+              wx.navigateTo({
+                url: '../account/account'
+              })
+            } else {
+              console.log('---', userData);
+              that.setData({
+                user: userData
+              });
+            }
           }
+        })
+      } else {
+        that.setData({
+          uid: userData.uid,
+          user: userData
         });
       }
-    });
+    }
+
+    // wx.login({
+    //   success: function(resL) {
+    //     wx.getUserInfo({
+    //       success: function(res) {
+    //         that.setData({
+    //           code: resL.code
+    //         });
+
+    //         //check if the user exist in joomla
+    //         var data = {
+    //           code: resL.code,
+    //         };
+    //         wx.request({
+    //           url: 'https://tianjin.goexpats.com/api.php?object=user&action=get',
+    //           method: 'POST',
+    //           data: data,
+    //           success: function(res2) {
+    //             var tmp = [];
+    //             if (res2.data.success === true) {
+    //               that.setData({
+    //                 nickName: res2.data.obj.name,
+    //               });
+    //             } else {
+    //               //user doesnt not exist
+    //               that.setData({
+    //                 nickName: '',
+    //               });
+    //               wx.showModal({
+    //                 title: 'Account does not exist',
+    //                 content: 'Please click on "Ok" to create an account ( and be able to manage your posts). You may also prefer to stay anonymous',
+    //                 confirmText: "Ok",
+    //                 cancelText: "No",
+    //                 success: function(res) {
+    //                   if (res.confirm) {
+    //                     wx.navigateTo({
+    //                       url: '../account/account'
+    //                     })
+    //                   }
+    //                 }
+    //               })
+    //             }
+    //             that.setData({
+    //               user: tmp
+    //             });
+    //             wx.hideLoading();
+    //           },
+    //           fail: function() {
+    //             wx.hideLoading();
+    //           }
+    //         })
+    //       },
+    //       fail: function(res) {
+    //         wx.hideLoading();
+    //         that.setData({
+    //           nickName: ''
+    //         });
+    //         wx.showModal({
+    //           title: 'Not logged',
+    //           content: 'Please click "Ok" and allow us to get your wechat nickname or you may want to stay anonymous.',
+    //           confirmText: "Ok",
+    //           cancelText: "No",
+    //           success: function(res) {
+    //             if (res.confirm) {
+    //               wx.redirectTo({
+    //                 url: '../account/account'
+    //               })
+    //             }
+    //           }
+    //         })
+    //       }
+    //     });
+    //   }
+    // });
   },
   /**
    * 生命周期函数--监听页面初次渲染完成

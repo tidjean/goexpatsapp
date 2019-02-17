@@ -26,12 +26,21 @@
     "pages/howto/howto",
     "pages/lifestyle/lifestyle",
     "pages/community/community",
-    "pages/business/business"
+    "pages/business/business",
+    "pages/report/report"
   ],
   "window": {
     "backgroundTextStyle": "light",
     "navigationBarBackgroundColor": "#4878c0",
     "navigationBarTitleText": "Tianjin Expats",
     "navigationBarTextStyle": "white"
+  },
+  "navigateToMiniProgramAppIdList": [
+    "wxaf35009675aa0b2a"
+  ],
+  "permission": {
+    "scope.userLocation": {
+      "desc": "Allow access to your location?"
+    }
   }
 }

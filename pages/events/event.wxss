@@ -49,11 +49,6 @@
   height: 40px;
 }
 
-.infos_date .text {
-  top: 4px;
-  width: inherit;
-}
-
 .tabs {
   display: flex;
   flex-direction: row;
@@ -61,7 +56,7 @@
 }
 
 .tab {
-  width: 25%;
+  width: 33%;
   text-align: center;
   padding: 15px 0px;
   font-size: 12px;
@@ -85,4 +80,35 @@
 
 .desc_summary {
   padding: 10px;
+}
+
+.buytickets {
+  text-align: center;
+}
+
+.buyTicket {
+  display: inline-block;
+}
+
+.nbTicket {
+  width: 35px;
+  display: inline-block;
+}
+
+.buytickets {
+  width: 100%;
+}
+
+.buyTicket {
+  background: #4878c0;
+  color: white;
+  border-radius: 15px;
+  width:calc(100% - 20px);
+  padding:10px;
+  font-size:15px;
+}
+
+.didi image {
+  width:15px;
+  height: 15px;
 }

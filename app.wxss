@@ -128,7 +128,7 @@ view {
 
 .title.short {
   font-weight: bold;
-  font-size: 24px;
+  font-size: 35px;
 }
 
 .gal, .ad {
@@ -150,7 +150,6 @@ view {
   padding: 0px 10px;
   width: calc(100% - 20px);
 }
-
 
 /* Menu  */
 
@@ -436,41 +435,42 @@ swiper .art-item {
 .bulle .info_contact {
   display: inline-block;
   text-align: right;
-  width: calc(100% - 65px);
+  width: calc(100% - 9s5px);
   margin-left: 5px;
-}
-
-.bulle .contacts, .bulle .addresses {
-  margin-top: 5px;
-}
-
-.bulle .contacts .label, .bulle .addresses .label {
-  display: inline-block;
-  vertical-align: top;
-  color: gray;
 }
 
 .bulle .infos {
   border: none;
   /* font-size: 16px; */
   text-align: left;
-  display: block;
-  line-height: 18px;
+  display: inline-block;
+  line-height: 25px;
+  vertical-align: top;
   /* margin-bottom: 7px; */
 }
 
 .bulle .infos text {
   padding: 0px;
-  font-size: 12px;
+  font-size: 15px;
   display: inline-block;
-  width: calc(100% - 54px);
+  width: calc(100% - 26px);
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bulle .infos text.nopoint {
+  text-overflow: inherit;
+  white-space: inherit;
+  overflow: visible;
 }
 
 .bulle .infos image {
   display: inline-block;
   padding: 0px 5px 0px 0px;
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
 }
 
 .title2 {

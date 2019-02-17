@@ -123,6 +123,11 @@ Component({
       wx.reLaunch({
         url: '../account/account'
       });
-    }
+    },
+    report: function () {
+      wx.navigateTo({
+        url: '/pages/report/report',
+      })
+    }, 
   }
 })

@@ -1,4 +1,6 @@
 // pages/classifieds/classified.js
+var user = require('../../services/user.js');
+
 Page({
 
   /**
@@ -53,6 +55,38 @@ Page({
       url: '../page/edit?id=' + that.data.classified.id
     })
   },
+
+  delete: function() {
+    var that = this;
+    wx.showModal({
+      title: 'confirm',
+      content: 'Are you sure you want to delete this content?',
+      showCancel: true,
+      cancelText: 'No',
+      confirmText: 'Yes',
+      success: function(res) {
+        wx.request({
+          url: 'https://tianjin.goexpats.com/api.php?object=content&action=remove&id=' + that.data.classified.id,
+          success: function(res) {
+            wx.showToast({
+              title: 'Success',
+              icon: 'success',
+              image: '',
+              duration: 2000,
+              mask: true,
+              success: function(res) {
+                wx.reLaunch({
+                  url: '/pages/index/index',
+                })
+              },
+            })
+          },
+        })
+      },
+      fail: function(res) {},
+      complete: function(res) {},
+    })
+  },
   getClassified: function(id, code) {
     var that = this;
     wx.request({
@@ -88,30 +122,13 @@ Page({
     });
     console.log('id:::', options.id);
 
-    wx.login({
-      success: function(resL) {
-        wx.getUserInfo({
-          success: function(usr) {
-            that.getClassified(options.id, resL.code);
-            that.setData({
-              user: usr.userInfo.nickName
-            })
-          },
-          fail: function() {
-            that.getClassified(options.id, "anonymous");
-            that.setData({
-              user: "anonymous"
-            })
-          }
-        });
-      },
-      fail: function() {
-        that.getEvent(options.id, "anonymous");
-        that.setData({
-          user: "anonymous"
-        })
-      }
-    })
+    var userData = user.getUser('/pages/classifieds/classified?id=' + options.id);
+    if (userData) {
+      that.setData({
+        user: userData
+      });
+      that.getClassified(options.id, userData.wechatId);
+    }
 
     wx.request({
       url: 'https://tianjin.goexpats.com/api.php?object=gallery&action=get',

@@ -1,0 +1,107 @@
+// pages/report/report.js
+var user = require('../../services/user.js');
+Page({
+
+  /**
+   * Page initial data
+   */
+  data: {
+
+  },
+
+  submit: function(e) {
+    wx.showNavigationBarLoading();
+    wx.showLoading({
+      title: 'Loading ....',
+      mask: true
+    });
+    var pages = getCurrentPages();
+    var pageTmp = pages[pages.length - 2];
+    var page = {
+      route: pageTmp.route,
+      params: pageTmp.options
+    }
+
+    var userData = user.getUser();
+    var data = {
+      report: e.detail.value.report,
+      page: page,
+      user: userData.nickName
+    }
+    wx.request({
+      url: 'https://tianjin.goexpats.com/api.php?object=content&action=report',
+      data: data,
+      method: 'POST',
+      dataType: 'json',
+      responseType: 'text',
+      success: function(res) {
+        wx.navigateBack({
+          delta: 1,
+        })
+        wx.hideLoading();
+        wx.hideNavigationBarLoading();
+        wx.showToast({
+          title: 'Report sent.',
+          icon: 'success',
+          duration: 2000,
+        });
+      },
+      fail: function(res) {},
+      complete: function(res) {},
+    })
+  },
+
+  /**
+   * Lifecycle function--Called when page load
+   */
+  onLoad: function(options) {},
+
+  /**
+   * Lifecycle function--Called when page is initially rendered
+   */
+  onReady: function() {
+
+  },
+
+  /**
+   * Lifecycle function--Called when page show
+   */
+  onShow: function() {
+
+  },
+
+  /**
+   * Lifecycle function--Called when page hide
+   */
+  onHide: function() {
+
+  },
+
+  /**
+   * Lifecycle function--Called when page unload
+   */
+  onUnload: function() {
+
+  },
+
+  /**
+   * Page event handler function--Called when user drop down
+   */
+  onPullDownRefresh: function() {
+
+  },
+
+  /**
+   * Called when page reach bottom
+   */
+  onReachBottom: function() {
+
+  },
+
+  /**
+   * Called when user click on the top right corner to share
+   */
+  onShareAppMessage: function() {
+
+  }
+})

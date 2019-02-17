@@ -1,4 +1,5 @@
 // pages/account/account.js
+var user = require('../../services/user.js');
 Page({
 
   /**
@@ -20,47 +21,46 @@ Page({
     });
     wx.showNavigationBarLoading();
     var that = this;
-    wx.login({
-      success: function(resU) {
-        var data = {
-          id: that.data.user.uid,
-          password: e.detail.value.password,
-          email: e.detail.value.email,
-          name: e.detail.value.name,
-          username: e.detail.value.username,
-          code: resU.code,
-          img: that.data.img
-        };
 
-        wx.request({
-          url: 'https://tianjin.goexpats.com/api.php?object=user&action=save',
-          method: 'POST',
-          data: data,
-          success: function(res) {
-            wx.hideLoading();
-            wx.hideNavigationBarLoading();
-            if (res.data.success == true) {
-              wx.showToast({
-                title: 'Saved!',
-                icon: 'success',
-                duration: 2000
-              });
-            } else {
-              wx.showModal({
-                title: "Error",
-                content: res.data.message,
-                confirmText: "Ok",
-                showCancel: false
-              });
-            }
-          },
-          fail: function() {
-            wx.hideLoading();
-          }
-        });
+    var data = {
+      id: that.data.user.uid,
+      password: e.detail.value.password,
+      email: e.detail.value.email,
+      name: e.detail.value.name,
+      username: e.detail.value.username,
+      code: that.data.user.wechatId,
+      img: that.data.img
+    };
+
+    wx.request({
+      url: 'https://tianjin.goexpats.com/api.php?object=user&action=save',
+      method: 'POST',
+      data: data,
+      success: function(res) {
+        wx.hideLoading();
+        wx.hideNavigationBarLoading();
+        if (res.data.success == true) {
+          wx.showToast({
+            title: 'Saved!',
+            icon: 'success',
+            duration: 2000
+          });
+          user.login();
+        } else {
+          wx.showModal({
+            title: "Error",
+            content: res.data.message,
+            confirmText: "Ok",
+            showCancel: false
+          });
+        }
+      },
+      fail: function() {
+        wx.hideLoading();
       }
     });
   },
+
   showEditName: function() {
     if (this.data.edit) {
       wx.showModal({
@@ -95,15 +95,15 @@ Page({
 
     wx.showLoading({
       title: 'Loading',
-      mask:true
+      mask: true
     });
     wx.showNavigationBarLoading();
 
     var data = {
       name: e.detail.value.name,
       jompas: e.detail.value.password,
-      oid: that.data.code,
-      img: that.data.img
+      oid: that.data.user.code,
+      img: that.data.user.img
     }
 
     wx.request({
@@ -118,9 +118,7 @@ Page({
             confirmText: "Ok",
             showCancel: false,
             success: function() {
-              wx.navigateTo({
-                url: '../account/account',
-              })
+              user.login('/pages/account/account');
             }
           })
         } else {
@@ -142,18 +140,17 @@ Page({
   },
   createAccount: function() {
     var that = this;
-    wx.login({
-      success: function(resU) {
         var data = {
-          code: resU.code,
-          alias: that.data.alias,
-          img: that.data.img
+          code: that.data.user.code,
+          alias: that.data.user.nickName,
+          img: that.data.user.avatarUrl
         };
         wx.showLoading({
           title: 'Loading...',
           mask: true,
         });
         wx.showNavigationBarLoading();
+        console.log(data, that.data.user)
         wx.request({
           url: 'https://tianjin.goexpats.com/api.php?object=user&action=create',
           method: 'POST',
@@ -167,15 +164,8 @@ Page({
                 icon: 'success',
                 duration: 2000,
                 success: function() {
-                  wx.redirectTo({
-                    url: '../account/account'
-                  })
-                }
-              });
-              var user = that.data.user;
-              that.setData({
-                action: 'Save',
-                user: that.data.user
+                  user.login('/pages/account/account');
+                  }
               });
             } else {
               wx.showModal({
@@ -191,17 +181,10 @@ Page({
             wx.hideNavigationBarLoading();
           }
         })
-      }
-    })
   },
   bindGetUserInfo: function(e) {
-     if (e.detail.userInfo) {
-      //用户按了允许授权按钮 
-      wx.redirectTo({
-        url: 'account'
-      })
-    } else {
-      //用户按了拒绝按钮
+    if (e.detail.userInfo) {
+      user.login('/pages/account/account');
     }
   },
   /**
@@ -214,70 +197,30 @@ Page({
       mask: true
     });
     wx.showNavigationBarLoading();
-    var code = '';
 
-    wx.login({
-      success: function(res) {
-        if (res.code) {
-          //Initiate network request
-          code = res.code;
-          wx.getUserInfo({
-            success: function (resU) {
-              that.setData({
-                code: code,
-                img: resU.userInfo.avatarUrl,
-                user: resU.userInfo,
-                alias: resU.userInfo.nickName
-              });
-              var data = {
-                code: code,
-                alias: resU.userInfo.nickName,
-                img: resU.userInfo.avatarUrl
-              };
-              wx.request({
-                url: 'https://tianjin.goexpats.com/api.php?object=user&action=get',
-                method: 'POST',
-                data: data,
-                success: function(res2) {
-                  var tmp = [];
-                  if (res2.data.success === true) {
-                    tmp = Object.assign(res2.data.obj, resU.userInfo);
-                    that.setData({
-                      action: 'Save'
-                    });
-                  } else {
-                    tmp = resU.userInfo;
-                    that.setData({
-                      code: res2.data.code,
-                      action: 'Create account'
-                    });
-                  }
-
-                  that.setData({
-                    user: tmp
-                  });
-                  wx.hideLoading();
-                  wx.hideNavigationBarLoading();
-                },
-                fail: function() {
-                  wx.hideLoading();
-                  wx.hideNavigationBarLoading();
-                }
-              })
-            },
-            fail: function() {
-              that.setData({
-                action: 'askPermission'
-              });
-              wx.hideLoading();
-              wx.hideNavigationBarLoading();
-            }
-          });
-        } else {
-          console.log('Failed to obtain user login status!' + res.errMsg)
-        }
+    var userData = user.getUser('/pages/account/account');
+    console.log(userData);
+    if (userData) {
+      that.setData({
+        user: userData
+      });
+      if (userData.nickName == 'nouser') {
+        that.setData({
+          action: 'askPermission'
+        });
+      } else if (userData.account == 'noregistered') {
+        that.setData({
+          code: userData.code,
+          action: 'Create account'
+        });
+      } else if (userData.account == 'registered') {
+        that.setData({
+          action: 'Save'
+        });
       }
-    });
+      wx.hideLoading();
+      wx.hideNavigationBarLoading();
+    }
   },
 
   /**

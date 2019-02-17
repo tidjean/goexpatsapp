@@ -1,3 +1,4 @@
+var user = require('../../services/user.js');
 // article.js
 Page({
 
@@ -180,7 +181,6 @@ Page({
           place: res.data.obj,
           id: id
         });
-        console.log('place', res.data.obj)
         that.data.markers.push({
           longitude: res.data.obj.jr_longitude,
           latitude: res.data.obj.jr_latitude,
@@ -208,6 +208,57 @@ Page({
       url: '../page/edit?id=' + that.data.place.contentid
     })
   },
+  didi: function() {
+    wx.setClipboardData({
+      data: this.data.place.jr_localaddress,
+    });
+    wx.showModal({
+      title: 'Open Didi',
+      content: 'We have copied the adress in your clipboard. Please click on Launch then 允许 to start Didi and paste your destination adress',
+      showCancel: false,
+      confirmText: 'Launch',
+      success: function(res) {
+        wx.navigateToMiniProgram({
+          appId: 'wxaf35009675aa0b2a',
+        })
+      },
+      fail: function(res) {},
+      complete: function(res) {},
+    })
+
+  },
+  delete: function() {
+    var that = this;
+    wx.showModal({
+      title: 'confirm',
+      content: 'Are you sure you want to delete this content?',
+      showCancel: true,
+      cancelText: 'No',
+      confirmText: 'Yes',
+      success: function(res) {
+        wx.request({
+          url: 'https://tianjin.goexpats.com/api.php?object=content&action=remove&id=' + that.data.place.contentid,
+          success: function(res) {
+            wx.showToast({
+              title: 'Success',
+              icon: 'success',
+              image: '',
+              duration: 2000,
+              mask: true,
+              success: function(res) {
+                wx.reLaunch({
+                  url: '/pages/index/index',
+                })
+              },
+            })
+          },
+        })
+      },
+      fail: function(res) {},
+      complete: function(res) {},
+    })
+  },
+
   /**
    * 生命周期函数--监听页面加载
    */
@@ -219,30 +270,14 @@ Page({
       mask: true
     });
     wx.showNavigationBarLoading();
-    wx.login({
-      success: function(resL) {
-        wx.getUserInfo({
-          success: function(usr) {
-            that.getPlace(options.id, resL.code);
-            that.setData({
-              user: usr.userInfo.nickName
-            })
-          },
-          fail: function() {
-            that.getPlace(options.id, "anonymous");
-            that.setData({
-              user: "anonymous"
-            })
-          }
-        });
-      },
-      fail: function() {
-        that.getPlace(options.id, "anonymous");
-        that.setData({
-          user: "anonymous"
-        })
-      }
-    })
+
+    var userData = user.getUser('/pages/places/place?id=' + options.id);
+    if (userData) {
+      that.setData({
+        user: userData
+      });
+      that.getPlace(options.id, userData.wechatId);
+    }
 
     wx.request({
       url: 'https://tianjin.goexpats.com/api.php?object=gallery&action=get',

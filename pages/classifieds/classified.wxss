@@ -5,21 +5,9 @@
   padding-right: 10px;
   width: 95%;
 }
-/* 
+
 .cont_classified {
-  margin:0px 10px;
-} */
-
-.infos {
-  font-size: 14px;
-  /* background:#F8F8F8; */
-  border-bottom: 1px solid #f8f8f8;
-  line-height: 28px;
-}
-
-.icon {
-  position: relative;
-  top: 5px;
+  padding: 0px 5px;
 }
 
 .desc {
