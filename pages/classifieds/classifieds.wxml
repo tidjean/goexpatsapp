@@ -1,78 +1,21 @@
 <view class="container">
-  <menu></menu>
+    <menu></menu>
 
-  <view class="center">{{title}}</view>
-  <view class="art-list">
-    <view wx:for="{{classifieds3}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.id}}" data-type="{{art.catid}}" bindtap="goToClassified">
-      <view class="art-img flex-item">
-        <image src="{{art.img}}"></image>
-      </view>
-      <view class="art-text flex-item">
-        <view>
-          {{art.title}}
-        </view>
-        <view>
-          <text class="art-desc">{{art.introtext}}</text>
-        </view>
-      </view>
-      <view class="relative">
-        <view class='user'>
-          <view class='photo'>
-            <image src='{{art.userImg}}' />
-          </view>
-          <view class='name'>
-            {{art.name}}
-          </view>
-        </view>
+    <view class="center">{{title}}</view>
+    <view class="art-list">
+        <classified wx:for="{{classifieds3}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></classified>
 
-        <view class="art-date">
-          <text>{{art.date}}</text>
+        <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
+            <view class="ad-title">
+                <text>{{gal.title}}</text>
+            </view>
+            <view class="ad-image">
+                <image src="https://tianjin.goexpats.com/{{gal.img}}"></image>
+            </view>
         </view>
-      </view>
-      <view wx:if='{{comment}}'>
-        {{art.comments}}
-      </view>
+        <view class='separator'></view>
+
+        <classified wx:for="{{classifieds}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></classified>
+
     </view>
-
-    <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
-      <view class="ad-title">
-        <text>{{gal.title}}</text>
-      </view>
-      <view class="ad-image">
-        <image src="https://tianjin.goexpats.com/{{gal.img}}"></image>
-      </view>
-    </view>
-    <view class='separator'></view>
-
-    <view wx:for="{{classifieds}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.id}}" data-type="{{art.catid}}" bindtap="goToClassified">
-      <view class="art-img flex-item">
-        <image src="{{art.img}}"></image>
-      </view>
-      <view class="art-text flex-item">
-        <view>
-          {{art.title}}
-        </view>
-        <view>
-          <text class="art-desc">{{art.introtext}}</text>
-        </view>
-      </view>
-      <view class="relative">
-        <view class='user'>
-          <view class='photo'>
-            <image src='{{art.userImg}}' />
-          </view>
-          <view class='name'>
-            {{art.name}}
-          </view>
-        </view>
-
-        <view class="art-date">
-          <text>{{art.date}}</text>
-        </view>
-      </view>
-      <view wx:if='{{comment}}'>
-        {{art.comments}}
-      </view>
-    </view>
-  </view>
 </view>

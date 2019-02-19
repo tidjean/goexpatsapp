@@ -28,6 +28,7 @@ class Event extends DefaultClass
     public function parseAll($row)
     {
         $tmp = array();
+        // var_dump($row);die();
         $tmp['title'] = $row['title'];
         $tmp['id'] = $row['id'];
         $tmp['date'] = date('D, d M Y', strtotime($row['jr_eventday']));
@@ -181,6 +182,9 @@ class Event extends DefaultClass
             }
             $ret['comments'][] = $tmp;
         }
+
+        //get the related entry
+        $ret['relatedEntries'] = $this->getRelatedEntries($_GET['id']);
 
         echo json_encode(array('success' => true, 'obj' => $this->utf8ize($ret)), JSON_UNESCAPED_UNICODE);
     }

@@ -138,11 +138,6 @@ Page({
       currentTab: event.currentTarget.dataset.tab
     });
   },
-  gotoEvent: function(event) {
-    wx.navigateTo({
-      url: '../events/event?id=' + event.currentTarget.dataset.id
-    })
-  },
   GotoAddress: function(event) {
     var where = event.currentTarget.dataset.where;
     if (where == 'home') {

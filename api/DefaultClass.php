@@ -331,36 +331,39 @@ class DefaultClass
                 if ($i > 0) {
                     $sql = "SELECT * FROM `bak_jreviews_content` AS jc
                     LEFT JOIN `bak_content` as c ON jc.contentid = c.id
+                    LEFT JOIN `bak_jreviews_listing_totals` as r ON r.listing_id = c.id
                     WHERE contentid = " . $i . " AND state = 1 AND access = 1";
                     $result2 = $this->conn->query($sql);
                     while ($row2 = $result2->fetch_assoc()) {
 
                         //Classified
-                        if ($row['jr_typeclas'] != '') {
+                        if ($row2['jr_typeclas'] != '') {
                             $classified = new Classified();
-                            $tmp = $classified->parseAll($row);
+                            $tmp = $classified->parseAll($row2);
                             $entries['classifieds'][] = $tmp;
                         }
                         //places
-                        elseif ($row['jr_businesstype'] != '') {
+                        elseif ($row2['jr_businesstype'] != '') {
                             $place = new Place();
-                            $tmp = $place->parseAll($row);
+                            $tmp = $place->parseAll($row2);
                             $entries['places'][] = $tmp;
                         }
                         //event
-                        elseif ($row['catid'] = 228) {
-                            $event = new Classified();
-                            $tmp = $event->parseAll($row);
-                            $entries['evemts'][] = $tmp;
+                        elseif ($row2['catid'] == 228) {
+                            $event = new event();
+                            $tmp = $event->parseAll($row2);
+                            $entries['events'][] = $tmp;
                         }
                         // article
-                        elseif ($row['catid'] == 56 || $row['catid'] == 57 || $row['catid'] == 65 || $row['catid'] == 72) {
+                        elseif ($row2['catid'] == 56 || $row2['catid'] == 57 || $row2['catid'] == 65 || $row2['catid'] == 72) {
                             $tmp = array();
-                            $tmp['title'] = $row['title'];
-                            $tmp['id'] = $row['id'];
-                            $tmp['img'] = $this->getImage($row);
-                            $ret[] = $tmp;
+                            $tmp['title'] = $row2['title'];
+                            $tmp['id'] = $row2['id'];
+                            $tmp['img'] = $this->getImage($row2);
                             $entries['articles'][] = $tmp;
+                        } else {
+                            // var_dump($row2);
+                            // die();
                         }
                     }
                 }

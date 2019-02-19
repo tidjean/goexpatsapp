@@ -13,7 +13,7 @@ Page({
   },
   search: function (event) {
     wx.navigateTo({
-      url: '../places/places?search=' + event.detail.value,
+      url: '../search/search?q=' + event.detail.value,
     })
   },
   goTo: function(event) {
@@ -29,11 +29,6 @@ Page({
   goPlaces: function() {
     wx.navigateTo({
       url: '../places/places'
-    })
-  },
-  goEvent: function(event) {
-    wx.navigateTo({
-      url: '../events/event?id=' + event.currentTarget.dataset.id
     })
   },
   goEvents: function() {

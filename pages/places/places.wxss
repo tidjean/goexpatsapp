@@ -96,10 +96,3 @@ form input {
   width: 150px;
   display: inline-block;
 }
-
-.number {
-  background: #4878c0;
-  color: white;
-  padding: 1px 5px;
-  border-radius: 3px;
-}

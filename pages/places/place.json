@@ -1,6 +1,10 @@
 {
-  "usingComponents": {
-    "menu": "../../componants/menu",
-    "review": "../../componants/review"
-  }
+    "usingComponents": {
+        "menu": "../../componants/menu",
+        "review": "../../componants/review",
+        "place": "../../componants/place",
+        "art": "../../componants/art",
+        "classified": "../../componants/classified",
+        "event":"../../componants/event"
+    }
 }

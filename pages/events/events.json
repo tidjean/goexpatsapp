@@ -1,5 +1,6 @@
 {
-  "usingComponents": {
-    "menu": "../../componants/menu"
-  }
+    "usingComponents": {
+        "menu": "../../componants/menu",
+        "event": "../../componants/event"
+    }
 }

@@ -23,11 +23,7 @@ Page({
       url: '../' + event.currentTarget.dataset.url
     })
   },
-  goToClassified: function(event) { // Article's details
-    wx.navigateTo({
-      url: '../classifieds/classified?id=' + event.currentTarget.dataset.id
-    })
-  },
+  
   /**
    * 生命周期函数--监听页面加载
    */

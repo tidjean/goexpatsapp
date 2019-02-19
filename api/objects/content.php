@@ -302,4 +302,52 @@ class Content extends DefaultClass
             echo json_encode(array('success' => true), JSON_UNESCAPED_UNICODE);
         }
     }
+
+    public function search() {
+        $entries = array();
+        $entries['classifieds'] = array();
+        $entries['places'] = array();
+        $entries['articles'] = array();
+        $entries['events'] = array();
+
+        $sql = "SELECT * FROM `bak_jreviews_content` AS jc
+                    LEFT JOIN `bak_content` as c ON jc.contentid = c.id
+                    LEFT JOIN `bak_jreviews_listing_totals` as r ON r.listing_id = c.id
+                    WHERE title LIKE '%" . $_GET['q'] . "%' AND state = 1 AND access = 1
+                    ORDER BY `hits` DESC";
+        $result2 = $this->conn->query($sql);
+        while ($row2 = $result2->fetch_assoc()) {
+
+            //Classified
+            if ($row2['jr_typeclas'] != '') {
+                $classified = new Classified();
+                $tmp = $classified->parseAll($row2);
+                $entries['classifieds'][] = $tmp;
+            }
+            //places
+            elseif ($row2['jr_businesstype'] != '') {
+                $place = new Place();
+                $tmp = $place->parseAll($row2);
+                $entries['places'][] = $tmp;
+            }
+            //event
+            elseif ($row2['catid'] == 228) {
+                $event = new Event();
+                $tmp = $event->parseAll($row2);
+                $entries['events'][] = $tmp;
+            }
+            // article
+            elseif ($row2['catid'] == 56 || $row2['catid'] == 57 || $row2['catid'] == 65 || $row2['catid'] == 72) {
+                $tmp = array();
+                $tmp['title'] = $row2['title'];
+                $tmp['id'] = $row2['id'];
+                $tmp['img'] = $this->getImage($row2);
+                $entries['articles'][] = $tmp;
+            } else {
+                // var_dump($row2);
+                // die();
+            }
+        }
+        echo json_encode(array('success' => true, 'obj' => $entries), JSON_UNESCAPED_UNICODE);
+    }
 }

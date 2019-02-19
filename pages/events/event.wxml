@@ -1,50 +1,50 @@
 <!--event.wxml-->
 <view class="container" wx:if="{{event.title}}">
-  <menu></menu>
-  <view style="width:100%" wx:if="{{event.pictures.length}}" class="showPicture" bindtap="showPicture">
-    <swiper class="cover_picture_swiper" autoplay circular interval="5000" duration="750">
-      <swiper-item wx:for="{{event.pictures}}" wx:for-item="picture" wx:key="index">
-        <view style="background: url(https://tianjin.goexpats.com/media/reviews/photos/{{picture}});background-size: cover;background-repeat: no-repeat;background-position: center; background-color: #f4f4f4;">
+    <menu></menu>
+    <view style="width:100%" wx:if="{{event.pictures.length}}" class="showPicture" bindtap="showPicture">
+        <swiper class="cover_picture_swiper" autoplay circular interval="5000" duration="750">
+            <swiper-item wx:for="{{event.pictures}}" wx:for-item="picture" wx:key="index">
+                <view style="background: url(https://tianjin.goexpats.com/media/reviews/photos/{{picture}});background-size: cover;background-repeat: no-repeat;background-position: center; background-color: #f4f4f4;">
+                </view>
+            </swiper-item>
+        </swiper>
+    </view>
+    <view class='sub_contnaire'>
+        <view class="title {{longTitle}}">
+            <text>{{event.title}}</text>
         </view>
-      </swiper-item>
-    </swiper>
-  </view>
-  <view class='sub_contnaire'>
-    <view class="title {{longTitle}}">
-      <text>{{event.title}}</text>
-    </view>
-    <button wx:if="{{event.owner}}" bindtap="edit">
-      edit
-    </button>
-    <view wx:if="{{event.owner}}" class="separator"></view>
-    <button wx:if="{{event.owner}}" bindtap="delete">
-      Delete
-    </button>
-    <view wx:if="{{event.owner}}" class="separator"></view>
+        <button wx:if="{{event.owner}}" bindtap="edit">
+            edit
+        </button>
+        <view wx:if="{{event.owner}}" class="separator"></view>
+        <button wx:if="{{event.owner}}" bindtap="delete">
+            Delete
+        </button>
+        <view wx:if="{{event.owner}}" class="separator"></view>
 
-    <view class='buytickets' wx:for='{{event.tickets}}' wx:for-item='ticket' wx:key="{{index}}">
-      <view>{{ticket.title_ticket}}</view>
+        <view class='buytickets' wx:for='{{event.tickets}}' wx:for-item='ticket' wx:key="{{index}}">
+            <view>{{ticket.title_ticket}}</view>
 
-      <view class="buyTicket" bindtap="buyTicket" data-ticket="{{index}}" wx:if="{{ticket.ticketid > 0 && ticket.left > 0}}">
-        Buy
-        <view class="nbTicket" wx:if="{{ticket.ticketid > 0 && ticket.left > 0}}" data-ticket="{{index}}" catchtap='removeTicket'>-</view>{{ticket.nb}}
-        <view class="nbTicket" catchtap='addTicket' data-ticket="{{index}}" wx:if="{{ticket.ticketid > 0 && ticket.left > 0}}">+</view> ticket ({{ticket.left}} Left) : {{ticket.price * ticket.nb / 100}}元
-      </view>
+            <view class="buyTicket" bindtap="buyTicket" data-ticket="{{index}}" wx:if="{{ticket.ticketid > 0 && ticket.left > 0}}">
+                Buy
+                <view class="nbTicket" wx:if="{{ticket.ticketid > 0 && ticket.left > 0}}" data-ticket="{{index}}" catchtap='removeTicket'>-</view>{{ticket.nb}}
+                <view class="nbTicket" catchtap='addTicket' data-ticket="{{index}}" wx:if="{{ticket.ticketid > 0 && ticket.left > 0}}">+</view> ticket ({{ticket.left}} Left) : {{ticket.price * ticket.nb / 100}}元
+            </view>
 
-      <button wx:if="{{ticket.ticketid > 0 && ticket.left == 0}}">
-        Tickets sold out
-      </button>
-    </view>
-    <view class="tabs">
-      <view wx:if="{{currentTab == 'infos'}}" class="flex-item tab active" data-tab="infos" bindtap="tab">
-        <image src="../../pictures/menu/evinfo-on.png"></image>
-        Infos
-      </view>
-      <view wx:if="{{currentTab != 'infos'}}" class="flex-item tab" data-tab="infos" bindtap="tab">
-        <image src="../../pictures/menu/evinfo.png"></image>
-        Infos
-      </view>
-      <!-- <view wx:if="{{currentTab == 'desc'}}" class="flex-item tab active" data-tab="desc" bindtap="tab">
+            <button wx:if="{{ticket.ticketid > 0 && ticket.left == 0}}">
+                Tickets sold out
+            </button>
+        </view>
+        <view class="tabs">
+            <view wx:if="{{currentTab == 'infos'}}" class="flex-item tab active" data-tab="infos" bindtap="tab">
+                <image src="../../pictures/menu/evinfo-on.png"></image>
+                Infos
+            </view>
+            <view wx:if="{{currentTab != 'infos'}}" class="flex-item tab" data-tab="infos" bindtap="tab">
+                <image src="../../pictures/menu/evinfo.png"></image>
+                Infos
+            </view>
+            <!-- <view wx:if="{{currentTab == 'desc'}}" class="flex-item tab active" data-tab="desc" bindtap="tab">
         <image src="../../pictures/menu/desc-on.png"></image>
         Description
       </view>
@@ -52,178 +52,192 @@
         <image src="../../pictures/menu/desc.png"></image>
         Description
       </view> -->
-      <view class="flex-item tab" data-tab="venue" bindtap="gotoPlace">
-        <image src="../../pictures/menu/info.png"></image>
-        Venue
-      </view>
-      <view class="flex-item tab" data-tab="infos" bindtap="moment">
-        <image src="../../pictures/menu/moment.png"></image>
-        Share on moments
-      </view>
-    </view>
+            <view class="flex-item tab" data-tab="venue" bindtap="gotoPlace">
+                <image src="../../pictures/menu/info.png"></image>
+                Venue
+            </view>
+            <view class="flex-item tab" data-tab="infos" bindtap="moment">
+                <image src="../../pictures/menu/moment.png"></image>
+                Share on moments
+            </view>
+        </view>
 
-    <view id="desc" wx:if="{{currentTab == 'desc'}}">
-      <view class="desc_summary">
-        <rich-text nodes="{{event.introtext}}" bindtap="goDesc">
-        </rich-text>
-        <button bindtap='goDesc' bindtap="goDesc">Read more</button>
-      </view>
-      <view class="separator"></view>
+        <view id="desc" wx:if="{{currentTab == 'desc'}}">
+            <view class="desc_summary">
+                <rich-text nodes="{{event.introtext}}" bindtap="goDesc">
+                </rich-text>
+                <button bindtap='goDesc' bindtap="goDesc">Read more</button>
+            </view>
+            <view class="separator"></view>
 
-      <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
-        <view class="ad-title">
-          <text>{{gal.title}}</text>
+            <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
+                <view class="ad-title">
+                    <text>{{gal.title}}</text>
+                </view>
+                <view class="ad-image">
+                    <image src="https://tianjin.goexpats.com/{{gal.img}}"></image>
+                </view>
+            </view>
         </view>
-        <view class="ad-image">
-          <image src="https://tianjin.goexpats.com/{{gal.img}}"></image>
-        </view>
-      </view>
-    </view>
 
-    <view id="infos" wx:if="{{currentTab == 'infos'}}">
-      <view class="title1">
-        <text>Event infos</text>
-      </view>
-      <view class='bulle'>
-        <view style="width:100%" class='infos infos_date'>
-          <image class="icon" src="../../pictures/infos_icons/time.png"></image>
-          <text class="text">{{event.start}}</text>
-        </view>
-        <view style="width:100%" wx:if="{{event.end}}" class='infos infos_date'>
-          <image class="icon" src="../../pictures/infos_icons/time.png"></image>
-          <text class="text"> Till {{event.end}}</text>
-        </view>
-        <view class="infos" wx:if="{{event.price}}">
-          <image class="icon" src="../../pictures/infos_icons/price.png"></image>
-          <text class="text">
+        <view id="infos" wx:if="{{currentTab == 'infos'}}">
+            <view class="title1">
+                <text>Event infos</text>
+            </view>
+            <view class='bulle'>
+                <view style="width:100%" class='infos infos_date'>
+                    <image class="icon" src="../../pictures/infos_icons/time.png"></image>
+                    <text class="text">{{event.start}}</text>
+                </view>
+                <view style="width:100%" wx:if="{{event.end}}" class='infos infos_date'>
+                    <image class="icon" src="../../pictures/infos_icons/time.png"></image>
+                    <text class="text"> Till {{event.end}}</text>
+                </view>
+                <view class="infos" wx:if="{{event.price}}">
+                    <image class="icon" src="../../pictures/infos_icons/price.png"></image>
+                    <text class="text">
           Price : {{event.price}}
         </text>
-        </view>
-      </view>
-      <view class="separator"></view>
+                </view>
+            </view>
+            <view class="separator"></view>
 
-      <view class="title1" bindtap='showmap'>
-        Booking infos
-      </view>
-      <view class="title2" bindtap='showmap'>
-        click to open map
-      </view>
-      <view class='bulle'>
-        <view class="infos" bindtap='gotoPlace'>
-          <image class="icon" src="../../pictures/infos_icons/place.png"></image>
-          <text class="text">{{event.location.name}}</text>
-          <view class="arrow">
-            >
-          </view>
-        </view>
-        <view class="infos" wx:if="{{event.contact_name}}">
-          <image class="icon" src="../../pictures/infos_icons/contact.png"></image>
-          <text class="text">
+            <view class="title1" bindtap='showmap'>
+                Booking infos
+            </view>
+            <view class="title2" bindtap='showmap'>
+                click to open map
+            </view>
+            <view class='bulle'>
+                <view class="infos" bindtap='gotoPlace'>
+                    <image class="icon" src="../../pictures/infos_icons/place.png"></image>
+                    <text class="text">{{event.location.name}}</text>
+                    <view class="arrow">
+                        >
+                    </view>
+                </view>
+                <view class="infos" wx:if="{{event.contact_name}}">
+                    <image class="icon" src="../../pictures/infos_icons/contact.png"></image>
+                    <text class="text">
       {{event.contact_name}}
     </text>
-        </view>
-        <view class="infos" wx:if="{{event.contact_tel}}" bindtap="makecall">
-          <image class="icon" src="../../pictures/infos_icons/phone.png"></image>
-          <text class="text">
+                </view>
+                <view class="infos" wx:if="{{event.contact_tel}}" bindtap="makecall">
+                    <image class="icon" src="../../pictures/infos_icons/phone.png"></image>
+                    <text class="text">
       {{event.contact_tel}}
     </text>
-          <view class="arrow">
-            >
-          </view>
-        </view>
-        <view class="infos" wx:if="{{event.contact_email}}" bindtap="copyMail">
-          <image class="icon" src="../../pictures/infos_icons/mail.png"></image>
-          <text class="text">
+                    <view class="arrow">
+                        >
+                    </view>
+                </view>
+                <view class="infos" wx:if="{{event.contact_email}}" bindtap="copyMail">
+                    <image class="icon" src="../../pictures/infos_icons/mail.png"></image>
+                    <text class="text">
       {{event.contact_email}}
     </text>
-        </view>
-        <view class="infos" wx:if="{{event.contact_wechat}}" bindtap="copyWechat">
-          <image class="icon" src="../../pictures/infos_icons/wechat.png"></image>
-          <text class="text">
+                </view>
+                <view class="infos" wx:if="{{event.contact_wechat}}" bindtap="copyWechat">
+                    <image class="icon" src="../../pictures/infos_icons/wechat.png"></image>
+                    <text class="text">
       {{event.contact_wechat}}
     </text>
-        </view>
-        <view class="infos" wx:if="{{event.contact_web}}" bindtap="openUrl">
-          <image class="icon" src="../../pictures/infos_icons/http.png"></image>
-          <text class="text">
+                </view>
+                <view class="infos" wx:if="{{event.contact_web}}" bindtap="openUrl">
+                    <image class="icon" src="../../pictures/infos_icons/http.png"></image>
+                    <text class="text">
         {{event.contact_web}}
       </text>
-        </view>
-      </view>
-      <view class="separator"></view>
+                </view>
+            </view>
+            <view class="separator"></view>
 
-      <view wx:if="{{event.voucher.length > 0}}">
-        <view class="tile1">
-          Voucher
-        </view>
-        <view class="bulle">
-          <view class="infos" wx:for="{{event.voucher}}" wx:key="ticket.id" wx:for-item="ticket">
-            <image class="icon" src="../../pictures/infos_icons/ticket.png"></image>
-            <text bindtap='goticket' data-ticketid='{{ticket.id}}'>
+            <view wx:if="{{event.voucher.length > 0}}">
+                <view class="tile1">
+                    Voucher
+                </view>
+                <view class="bulle">
+                    <view class="infos" wx:for="{{event.voucher}}" wx:key="ticket.id" wx:for-item="ticket">
+                        <image class="icon" src="../../pictures/infos_icons/ticket.png"></image>
+                        <text bindtap='goticket' data-ticketid='{{ticket.id}}'>
               {{ticket.title}}
             </text>
-          </view>
-        </view>
-        <view class="separator"></view>
-      </view>
+                    </view>
+                </view>
+                <view class="separator"></view>
+            </view>
 
-      <view>
-        <view class="title1">
-          <text>Description</text>
-        </view>
-        <view class='bulle'>
-          <view class="desc_summary">
-            <rich-text nodes="{{event.introtext}}" bindtap="goDesc">
-            </rich-text>
-            <button bindtap='goDesc' bindtap="goDesc" wx:if='{{event.readmore}}'>Read more</button>
-          </view>
-        </view>
-        <view class="separator"></view>
-      </view>
+            <view>
+                <view class="title1">
+                    <text>Description</text>
+                </view>
+                <view class='bulle'>
+                    <view class="desc_summary">
+                        <rich-text nodes="{{event.introtext}}" bindtap="goDesc">
+                        </rich-text>
+                        <button bindtap='goDesc' bindtap="goDesc" wx:if='{{event.readmore}}'>Read more</button>
+                    </view>
+                </view>
+                <view class="separator"></view>
+            </view>
 
-      <view class="separator"></view>
-      <view class="map" wx:if="{{event.location.jr_longitude != '' && event.location.jr_latitude != ''}}">
-        <view class="title1" bindtap='showmap'>
-          Map
-        </view>
-        <view class="title2" bindtap='showmap'>
-          click to open map
-        </view>
-        <view class="bulle">
-          <view class="mapLive">
-            <map style="width:100%;" longitude="{{event.location.jr_longitude}}" latitude="{{event.location.jr_latitude}}" markers="{{markers}}">
-            </map>
-          </view>
-        </view>
-        <button class="mapButton" bindtap='showmap'>Open map</button>
-      </view>
-      <view class="separator"></view>
-      <view wx:if="{{event.location.didi}}">
-        <button class='didi' bindtap='didi'>
-          <image src='/pictures/infos_icons/didi.png'></image>
-          Call a didi
-        </button>
-        <view class="separator"></view>
-      </view>
+            <view class="separator"></view>
+            <view class="map" wx:if="{{event.location.jr_longitude != '' && event.location.jr_latitude != ''}}">
+                <view class="title1" bindtap='showmap'>
+                    Map
+                </view>
+                <view class="title2" bindtap='showmap'>
+                    click to open map
+                </view>
+                <view class="bulle">
+                    <view class="mapLive">
+                        <map style="width:100%;" longitude="{{event.location.jr_longitude}}" latitude="{{event.location.jr_latitude}}" markers="{{markers}}">
+                        </map>
+                    </view>
+                </view>
+                <button class="mapButton" bindtap='showmap'>Open map</button>
+            </view>
+            <view class="separator"></view>
+            <view wx:if="{{event.location.didi}}">
+                <button class='didi' bindtap='didi'>
+                    <image src='/pictures/infos_icons/didi.png'></image>
+                    Call a didi
+                </button>
+                <view class="separator"></view>
+            </view>
 
-      <button bindtap="postReview">
-        View/add comment
-      </button>
+            <button bindtap="postReview">
+                View/add comment
+            </button>
 
-      <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
-        <view class="ad-title">
-          <text>{{gal.title}}</text>
+            <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
+                <view class="ad-title">
+                    <text>{{gal.title}}</text>
+                </view>
+                <view class="ad-image">
+                    <image src="https://tianjin.goexpats.com/{{gal.img}}"></image>
+                </view>
+            </view>
+            <view class="separator"></view>
+
+            <view>
+                <comment art="{{comment}}" wx:for="{{event.comments}}" wx:for-item="comment" wx:key="$index"></comment>
+            </view>
+            <view class="separator"></view>
+
+            <view wx:if="{{event.relatedEntries.classifieds.length > 0 || event.relatedEntries.places.length > 0 || event.relatedEntries.events.length > 0 || event.relatedEntries.articles.length > 0 }}">
+                <view class="title1">
+                    <text>Related entries</text>
+                </view>
+                <!-- <view class='bulle'> -->
+                <place wx:for="{{event.relatedEntries.places}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></place>
+                <event wx:for="{{event.relatedEntries.events}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></event>
+                <classified wx:for="{{event.relatedEntries.classifieds}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></classified>
+                <art wx:for="{{event.relatedEntries.articles}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></art>
+                <!-- </view> -->
+                <view class="separator"></view>
+            </view>
         </view>
-        <view class="ad-image">
-          <image src="https://tianjin.goexpats.com/{{gal.img}}"></image>
-        </view>
-      </view>
     </view>
-  </view>
-
-  <view class="separator"></view>
-  <view>
-    <comment art="{{comment}}" wx:for="{{event.comments}}" wx:for-item="comment" wx:key="$index"></comment>
-  </view>
 
 </view>

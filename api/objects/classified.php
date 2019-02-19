@@ -23,7 +23,7 @@ class Classified extends DefaultClass
         echo json_encode(array('success' => true, 'obj' => $ret), JSON_UNESCAPED_UNICODE);
     }
 
-    public function parseAll($ow)
+    public function parseAll($row)
     {
         $tmp = array();
         $tmp['id'] = $row['contentid'];
@@ -98,6 +98,10 @@ class Classified extends DefaultClass
             }
             $ret['comments'][] = $tmp;
         }
+
+        //get the related entry
+        $ret['relatedEntries'] = $this->getRelatedEntries($_GET['id']);
+        
         echo json_encode(array('success' => true, 'obj' => $ret), JSON_UNESCAPED_UNICODE);
     }
 

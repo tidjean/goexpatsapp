@@ -1,76 +1,56 @@
 <view class="container">
-  <menu></menu>
-  <view style="width:100%">
-    <form bindsubmit="formSubmit" bindreset="formReset">
-      <view class="inputContnaire">
-        <input placeholder="Type here to find a place" confirm-type="search" bindconfirm="searchName" value="{{name}}" />
-      </view>
-    </form>
-  </view>
-  <view class="tags_cont">
-    <view class="tag" wx:for="{{mainTags}}" wx:key="art.id" wx:for-item="art">
-      <image wx:if="{{lastTag != art.id}}" src="../../pictures/places_tags/{{art.img}}.png" bindtap="selectTagIcone" data-id="{{art.id}}"></image>
-      <image wx:if="{{lastTag == art.id}}" src="../../pictures/places_tags/{{art.img}}-off.png" bindtap="selectTagIcone" data-id="{{art.id}}"></image>
+    <menu></menu>
+    <view style="width:100%">
+        <form bindsubmit="formSubmit" bindreset="formReset">
+            <view class="inputContnaire">
+                <input placeholder="Type here to find a place" confirm-type="search" bindconfirm="searchName" value="{{name}}" />
+            </view>
+        </form>
     </view>
-  </view>
-  <image class="banner" src="/pictures/menu/banner.png" />
-  
-  <view class="separator"></view>
-  <view class="tags">
-    <button data-value="{{tag}}" wx:for="{{tags}}" wx:key="tag.value" wx:for-item="tag" bindtap='selectTag'>
-      {{tag.text}}
-    </button>
-  </view>
-  <view class="separator"></view>
-  <view class="center">List Places</view>
-  <view class="art-list">
-    <view wx:for="{{placesFirst}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.id}}" bindtap="goto">
-      <view class="art-img flex-item">
-        <image src="{{art.img}}"></image>
-      </view>
-      <view class="art-text flex-item">
-        <text class=""><text class="number">{{index +1 }}</text> {{art.title}}</text>
-        <view class="">
-          <image class="image_rating" src="../../pictures/stars/{{art.user_rating_png}}.png"></image> ({{art.user_rating}})
+    <view class="tags_cont">
+        <view class="tag" wx:for="{{mainTags}}" wx:key="art.id" wx:for-item="art">
+            <image wx:if="{{lastTag != art.id}}" src="../../pictures/places_tags/{{art.img}}.png" bindtap="selectTagIcone" data-id="{{art.id}}"></image>
+            <image wx:if="{{lastTag == art.id}}" src="../../pictures/places_tags/{{art.img}}-off.png" bindtap="selectTagIcone" data-id="{{art.id}}"></image>
         </view>
-      </view>
     </view>
-  </view>
-  <view class="separator"></view>
-  <view class="gal gal2" data-url="{{gal.url}}" bindtap="goTo">
-    <view class="gal-title">
-      <text>{{gal.title}}</text>
+    <image class="banner" src="/pictures/menu/banner.png" />
+
+    <view class="separator"></view>
+    <view class="tags">
+        <button data-value="{{tag}}" wx:for="{{tags}}" wx:key="tag.value" wx:for-item="tag" bindtap='selectTag'>
+            {{tag.text}}
+        </button>
     </view>
-    <view class="gal-image">
-      <image src="https://tianjin.goexpats.com/{{gal.img}}"></image>
+    <view class="separator"></view>
+    <view class="center">List Places</view>
+    <view class="art-list">
+        <place wx:for="{{placesFirst}}" wx:key="art.id" wx:for-item="art" art="{{art}}" number="{{index + 1 }}"></place>
     </view>
-  </view>
-  <view class="separator"></view>
-  <view class="art-list">
-    <view wx:for="{{placesSecond}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.id}}" bindtap="goto">
-      <view class="art-img flex-item">
-        <image src="{{art.img}}"></image>
-      </view>
-      <view class="art-text flex-item">
-        <text class=""><text class="number">{{index + 4 }}</text> {{art.title}}</text>
-        <view class="">
-          <image class="image_rating" src="../../pictures/stars/{{art.user_rating_png}}.png"></image> ({{art.user_rating}})
+    <view class="separator"></view>
+    <view class="gal gal2" data-url="{{gal.url}}" bindtap="goTo">
+        <view class="gal-title">
+            <text>{{gal.title}}</text>
         </view>
-      </view>
+        <view class="gal-image">
+            <image src="https://tianjin.goexpats.com/{{gal.img}}"></image>
+        </view>
     </view>
-  </view>
-  <view class="separator"></view>
-  <view class="pagination">
-    <button class="previous" bindtap='previousPage' wx:if="{{page != 0}}">Previous page</button>
-    <view class="between" wx:if="{{page != 0}}">
+    <view class="separator"></view>
+    <view class="art-list">
+        <place wx:for="{{placesSecond}}" wx:key="art.id" wx:for-item="art" art="{{art}}" number="{{index + 4 }}"></place>
     </view>
-    <view class="one-between" wx:if="{{page == 0}}">
+    <view class="separator"></view>
+    <view class="pagination">
+        <button class="previous" bindtap='previousPage' wx:if="{{page != 0}}">Previous page</button>
+        <view class="between" wx:if="{{page != 0}}">
+        </view>
+        <view class="one-between" wx:if="{{page == 0}}">
+        </view>
+        <button class="next" bindtap='nextPage' wx:if="{{next}}">Next page</button>
     </view>
-    <button class="next" bindtap='nextPage' wx:if="{{next}}">Next page</button>
-  </view>
-  <view class="separator"></view>
-  <view>
-    <map id="map" longitude="{{longitude}}" latitude="{{latitude}}" scale="13" controls="{{controls}}" bindcontroltap="controltap" markers="{{markers}}" bindmarkertap="markertap" show-location style="width: 100%; height: 300px;"></map>
-  </view>
-  <view class="separator"></view>
+    <view class="separator"></view>
+    <view>
+        <map id="map" longitude="{{longitude}}" latitude="{{latitude}}" scale="13" controls="{{controls}}" bindcontroltap="controltap" markers="{{markers}}" bindmarkertap="markertap" show-location style="width: 100%; height: 300px;"></map>
+    </view>
+    <view class="separator"></view>
 </view>

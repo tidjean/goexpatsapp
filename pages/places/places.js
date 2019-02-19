@@ -219,11 +219,6 @@ Page({
     });
     that.search('');
   },
-  goto: function(event) {
-    wx.navigateTo({
-      url: '../places/place?id=' + event.currentTarget.dataset.id
-    })
-  },
   onReachBottom: function(event) {},
   onLoad: function(options) {
     var that = this;

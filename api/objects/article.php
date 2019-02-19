@@ -65,6 +65,9 @@ class Article extends DefaultClass
             $ret['comments'][] = $tmp;
         }
         echo json_encode(array('success' => true, 'obj' => $ret), JSON_UNESCAPED_UNICODE);
+
+        //get the related entry
+        $ret['relatedEntries'] = $this->getRelatedEntries($_GET['id']);
     }
 
     public function init()
