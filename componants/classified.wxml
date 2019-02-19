@@ -1,0 +1,30 @@
+<view class="flex-wrp art-item" data-id="{{art.id}}" data-type="{{art.catid}}" bindtap="goToClassified">
+      <view class="art-img flex-item">
+        <image src="{{art.img}}"></image>
+      </view>
+      <view class="art-text flex-item">
+        <view>
+          {{art.title}}
+        </view>
+        <view>
+          <text class="art-desc">{{art.introtext}}</text>
+        </view>
+      </view>
+      <view class="relative">
+        <view class='user'>
+          <view class='photo'>
+            <image src='{{art.userImg}}' />
+          </view>
+          <view class='name'>
+            {{art.name}}
+          </view>
+        </view>
+
+        <view class="art-date">
+          <text>{{art.date}}</text>
+        </view>
+      </view>
+      <view wx:if='{{comment}}'>
+        {{art.comments}}
+      </view>
+    </view>

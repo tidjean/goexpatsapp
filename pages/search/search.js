@@ -1,0 +1,113 @@
+// pages/search/search.js
+Page({
+
+    /**
+     * Page initial data
+     */
+    data: {
+        query: '',
+        results: {},
+        activeClass: ''
+
+    },
+    searchF: function() {
+        var that = this;
+        wx.showLoading({
+            title: 'Loading ....',
+            mask: true
+        });
+        wx.showNavigationBarLoading();
+        wx.request({
+            url: 'https://tianjin.goexpats.com/api.php?object=content&action=search&q=' + that.data.query,
+
+            success: function(res) {
+                console.log('res', res);
+                that.setData({
+                    results: res.data.obj
+                })
+            },
+            complete: function(res) {
+                wx.hideLoading();
+                wx.hideNavigationBarLoading();
+            },
+        })
+
+    },
+
+    searchE: function(event) {
+        this.setData({
+            query: event.detail.value
+        });
+        this.searchF();
+    },
+    arc: function(event) {
+        var that = this;
+        if (that.data.activeClass == event.currentTarget.dataset.arc) {
+            that.setData({
+                activeClass:'',
+            })
+        } else {
+            that.setData({
+                activeClass: event.currentTarget.dataset.arc,
+            })
+        }
+    },
+    /**
+     * Lifecycle function--Called when page load
+     */
+    onLoad: function(options) {
+        this.setData({
+            query: options.q
+        });
+        this.searchF();
+    },
+
+    /**
+     * Lifecycle function--Called when page is initially rendered
+     */
+    onReady: function() {
+
+    },
+
+    /**
+     * Lifecycle function--Called when page show
+     */
+    onShow: function() {
+
+    },
+
+    /**
+     * Lifecycle function--Called when page hide
+     */
+    onHide: function() {
+
+    },
+
+    /**
+     * Lifecycle function--Called when page unload
+     */
+    onUnload: function() {
+
+    },
+
+    /**
+     * Page event handler function--Called when user drop down
+     */
+    onPullDownRefresh: function() {
+
+    },
+
+    /**
+     * Called when page reach bottom
+     */
+    onReachBottom: function() {
+
+    },
+
+    /**
+     * Called when user click on the top right corner to share
+     */
+    onShareAppMessage: function() {
+
+    }
+})

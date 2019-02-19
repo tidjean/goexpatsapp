@@ -1,0 +1,13 @@
+<view  class="flex-wrp art-item" data-id="{{art.id}}" bindtap="gotoEvent">
+    <view class="art-img flex-item">
+        <image src="{{art.img}}"></image>
+    </view>
+    <view class="art-text flex-item">
+        <view>
+            <text class="">{{art.title}}</text>
+        </view>
+        <view>
+            <text>{{art.date}}</text>
+        </view>
+    </view>
+</view>
