@@ -17,27 +17,33 @@ class Event extends DefaultClass
         $ret = array();
         $result = $this->conn->query($sql);
         while ($row = $result->fetch_assoc()) {
-            $tmp = array();
-            $tmp['title'] = $row['title'];
-            $tmp['id'] = $row['id'];
-            $tmp['date'] = date('D, d M Y', strtotime($row['jr_eventday']));
-            if ($row['jr_timestart'] != '') {
-                $tmp['date'] .= ' at ' . $row['jr_timestart'];
-            }
-            if ($row['jr_endday'] != '0000-00-00 00:00:00') {
-                $tmp['end'] = date('D, d M Y', strtotime($row['jr_endday']));
-                if ($row['jr_timeend'] != '') {
-                    $tmp['end'] .= ' at ' . $row['jr_timeend'];
-                }
-            } else {
-                $tmp['end'] = '';
-            }
-            $tmp['img'] = $this->getImage($row);
+            $tmp = $this->parseAll($row);
             $ret[] = $tmp;
         }
 
         echo json_encode(
             array('success' => true, 'obj' => $this->utf8ize($ret)), JSON_UNESCAPED_UNICODE);
+    }
+
+    public function parseAll($row)
+    {
+        $tmp = array();
+        $tmp['title'] = $row['title'];
+        $tmp['id'] = $row['id'];
+        $tmp['date'] = date('D, d M Y', strtotime($row['jr_eventday']));
+        if ($row['jr_timestart'] != '') {
+            $tmp['date'] .= ' at ' . $row['jr_timestart'];
+        }
+        if ($row['jr_endday'] != '0000-00-00 00:00:00') {
+            $tmp['end'] = date('D, d M Y', strtotime($row['jr_endday']));
+            if ($row['jr_timeend'] != '') {
+                $tmp['end'] .= ' at ' . $row['jr_timeend'];
+            }
+        } else {
+            $tmp['end'] = '';
+        }
+        $tmp['img'] = $this->getImage($row);
+        return $tmp;
     }
 
     public function get()
@@ -77,7 +83,7 @@ class Event extends DefaultClass
                 if ($row['jr_minidesc'] != $row['introtext']) {
                     $ret['readmore'] = true;
                 } else {
-                    $ret['readmore'] = false;                    
+                    $ret['readmore'] = false;
                 }
                 $ret['introtext'] = $row['jr_minidesc'];
             } else {
@@ -158,6 +164,23 @@ class Event extends DefaultClass
             }
         }
         $ret['voucher'] = $voucher;
+
+        //get the comments
+        $ret['comments'] = array();
+        $sql = "SELECT * FROM `bak_jreviews_comments` WHERE `pid` = " . $_GET['id'] . " ORDER BY `id` DESC ";
+        $result = $this->conn->query($sql);
+        while ($row = $result->fetch_assoc()) {
+            $tmp = array();
+            $tmp['name'] = $row['name'];
+            $tmp['title'] = $row['title'];
+            $tmp['comment'] = $row['comments'];
+            if (file_exists('/data/tianjin/images/profile/' . $row['userid'] . '.png')) {
+                $tmp['userImg'] = 'https://tianjin.goexpats.com/images/profile/' . $row['userid'] . '.png';
+            } else {
+                $tmp['userImg'] = '/pictures/menu/account.png';
+            }
+            $ret['comments'][] = $tmp;
+        }
 
         echo json_encode(array('success' => true, 'obj' => $this->utf8ize($ret)), JSON_UNESCAPED_UNICODE);
     }

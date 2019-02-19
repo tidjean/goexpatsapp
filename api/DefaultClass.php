@@ -14,16 +14,16 @@ class DefaultClass
     public function hitpp($cid, $old_hit, $old_fake)
     {
         //change hit = 1
-        $fake_hit = rand(0, 2);
-        $new_hit = $old_hit + $fake_hit + 1;
-        $new_fake = $old_fake + $fake_hit;
-        $sql = "UPDATE `bak_content` SET `hits` = '" . $new_hit . "'  WHERE `bak_content`.`id` = " . $cid . ";";
-        $sql2 = "UPDATE `bak_content` SET  `fakehits` = '" . $new_fake . "'    WHERE `bak_content`.`id` = " . $cid . ";";
-        $sql3 = "UPDATE `bak_content` SET  `appview` = `appview`+1    WHERE `bak_content`.`id` = " . $cid . ";";
+        // $fake_hit = rand(0, 2);
+        // $new_hit = $old_hit + $fake_hit + 1;
+        // $new_fake = $old_fake + $fake_hit;
+        // $sql = "UPDATE `bak_content` SET `hits` = '" . $new_hit . "'  WHERE `bak_content`.`id` = " . $cid . ";";
+        // $sql2 = "UPDATE `bak_content` SET  `fakehits` = '" . $new_fake . "'    WHERE `bak_content`.`id` = " . $cid . ";";
+        // $sql3 = "UPDATE `bak_content` SET  `appview` = `appview`+1    WHERE `bak_content`.`id` = " . $cid . ";";
 
-        $this->conn->query($sql);
-        $this->conn->query($sql2);
-        $this->conn->query($sql3);
+        // $this->conn->query($sql);
+        // $this->conn->query($sql2);
+        // $this->conn->query($sql3);
     }
 
     public function utf8ize($d)
@@ -310,5 +310,63 @@ class DefaultClass
         } else {
             return 0;
         }
+    }
+
+    protected function getRelatedEntries($id)
+    {
+        $entries = array();
+        $entries['classifieds'] = array();
+        $entries['places'] = array();
+        $entries['articles'] = array();
+        $entries['events'] = array();
+
+        $sql = "SELECT * FROM `bak_jreviews_content` WHERE contentid = " . $id;
+        $result = $this->conn->query($sql);
+        while ($row = $result->fetch_assoc()) {
+            $ids = $row['jr_relatedentries'];
+            // var_dump($ids);die();
+            $ids = explode('*', $ids);
+            foreach ($ids as $i) {
+
+                if ($i > 0) {
+                    $sql = "SELECT * FROM `bak_jreviews_content` AS jc
+                    LEFT JOIN `bak_content` as c ON jc.contentid = c.id
+                    WHERE contentid = " . $i . " AND state = 1 AND access = 1";
+                    $result2 = $this->conn->query($sql);
+                    while ($row2 = $result2->fetch_assoc()) {
+
+                        //Classified
+                        if ($row['jr_typeclas'] != '') {
+                            $classified = new Classified();
+                            $tmp = $classified->parseAll($row);
+                            $entries['classifieds'][] = $tmp;
+                        }
+                        //places
+                        elseif ($row['jr_businesstype'] != '') {
+                            $place = new Place();
+                            $tmp = $place->parseAll($row);
+                            $entries['places'][] = $tmp;
+                        }
+                        //event
+                        elseif ($row['catid'] = 228) {
+                            $event = new Classified();
+                            $tmp = $event->parseAll($row);
+                            $entries['evemts'][] = $tmp;
+                        }
+                        // article
+                        elseif ($row['catid'] == 56 || $row['catid'] == 57 || $row['catid'] == 65 || $row['catid'] == 72) {
+                            $tmp = array();
+                            $tmp['title'] = $row['title'];
+                            $tmp['id'] = $row['id'];
+                            $tmp['img'] = $this->getImage($row);
+                            $ret[] = $tmp;
+                            $entries['articles'][] = $tmp;
+                        }
+                    }
+                }
+            }
+        }
+        // die();
+        return $entries;
     }
 }

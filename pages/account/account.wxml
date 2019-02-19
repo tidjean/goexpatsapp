@@ -7,7 +7,8 @@
 
     <view wx:if="{{action == 'Save'}}">
       <view class="avatar">
-        <image src='{{user.avatarUrl}}'></image>
+        <image src='https://tianjin.goexpats.com/images/profile/{{user.uid}}.png' bindtap='chooseAvatar'></image>
+        <view>Click to edit</view>
       </view>
       <view class="separator"></view>
       <form bindsubmit="formSubmit">

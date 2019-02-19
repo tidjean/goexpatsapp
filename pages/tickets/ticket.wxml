@@ -3,7 +3,8 @@
   <view wx:if='{{ticket.id > 0}}'>
 
     <view class="bulle2">
-      <image class="deco" src='{{ticket.image}}'></image>
+      <image wx:if="{{ticket.listing.type == 'place'}}" bindtap='goPlace' data-id='{{ticket.listing.id}}' class="deco" src='{{ticket.image}}'></image>
+      <image wx:if="{{ticket.listing.type == 'event'}}" bindtap='goEvent' data-id='{{ticket.listing.id}}' class="deco" src='{{ticket.image}}'></image>
       <view class="title">
         {{ticket.listing.title}} - {{ticket.title}}
       </view>
@@ -21,7 +22,12 @@
       <view class="separator"></view>
 
       <view class="qrcode" bindtap='showQr'>
-        <image src='{{ticket.qrImage}}'></image>
+        <view>
+          <image src='{{ticket.qrImage}}'></image>
+        </view>
+        <view>
+          (click to open)
+        </view>
       </view>
       <view class="separator"></view>
 

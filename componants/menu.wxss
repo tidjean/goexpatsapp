@@ -126,14 +126,14 @@ image.banner {
   bottom: 100px;
   right: 10px;
   z-index: 99;
-  width:30px;
-  height: 30px;
+  width:35px;
+  height: 35px;
   /* padding: 5px; */
   /* border-radius: 35px; */
   /* background: rgba(255, 0, 0, 0.534); */
 }
 
 .report image {
-  width:30px;
-  height: 30px;
+  width:35px;
+  height: 35px;
 }

@@ -37,7 +37,6 @@ Page({
                 url: '../account/account'
               })
             } else {
-              console.log('---', userData);
               that.setData({
                 user: userData
               });

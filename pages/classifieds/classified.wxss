@@ -25,3 +25,7 @@
   max-height: 250px;
   overflow: scroll;
 }
+
+.cont_classified {
+  margin-bottom: 100px;
+}

@@ -46,14 +46,7 @@ class Place extends DefaultClass
         $result = $this->conn->query($sql);
         $results = array();
         while ($row = $result->fetch_assoc()) {
-            $tmp = array();
-            $tmp['title'] = $row['title'];
-            $tmp['id'] = $row['id'];
-            $tmp['user_rating_png'] = round($row['user_rating'] * 2, 0) / 2; //substr($row['user_rating'],0,3);
-            $tmp['user_rating'] = substr($row['user_rating'], 0, 3);
-            $tmp['img'] = $this->getImage($row);
-            $tmp['jr_longitude'] = $row['jr_longitude'];
-            $tmp['jr_latitude'] = $row['jr_latitude'];
+            $tmp = $this->parseAll($row);
             $ret[] = $tmp;
         }
 
@@ -75,6 +68,18 @@ class Place extends DefaultClass
             )), JSON_UNESCAPED_UNICODE);
     }
 
+    public function parseAll($row)
+    {
+        $tmp = array();
+        $tmp['title'] = $row['title'];
+        $tmp['id'] = $row['id'];
+        $tmp['user_rating_png'] = round($row['user_rating'] * 2, 0) / 2; //substr($row['user_rating'],0,3);
+        $tmp['user_rating'] = substr($row['user_rating'], 0, 3);
+        $tmp['img'] = $this->getImage($row);
+        $tmp['jr_longitude'] = $row['jr_longitude'];
+        $tmp['jr_latitude'] = $row['jr_latitude'];
+        return $tmp;
+    }
     public function get()
     {
         $sql = "SELECT * FROM bak_jreviews_content as jc
@@ -119,7 +124,7 @@ class Place extends DefaultClass
                 if ($row['jr_minidesc'] != $row['introtext']) {
                     $row['readmore'] = true;
                 } else {
-                    $row['readmore'] = false;                    
+                    $row['readmore'] = false;
                 }
                 $row['introtext'] = $row['jr_minidesc'];
             } else {
@@ -292,7 +297,7 @@ class Place extends DefaultClass
             $ticket = new Ticket();
             $ticket->populate();
 
-            $sql = "SELECT t.ticketid, m.title_ticket FROM bak_we_ticket_ticket AS  t JOIN bak_we_ticket_matrice AS m ON t.matrix_id = m.ticketid WHERE t.userid = " . $userId. " AND m.related_entry = " . $_GET['id'] . ' AND t.expiry >= NOW() AND t.status != 0';
+            $sql = "SELECT t.ticketid, m.title_ticket FROM bak_we_ticket_ticket AS  t JOIN bak_we_ticket_matrice AS m ON t.matrix_id = m.ticketid WHERE t.userid = " . $userId . " AND m.related_entry = " . $_GET['id'] . ' AND t.expiry >= NOW() AND t.status != 0';
             if (count($eventIds) > 0) {
                 $sql .= " AND (m.related_entry = " . $_GET['id'] . " OR m.related_entry IN (" . implode(",", $eventIds) . "))";
             } else {
@@ -310,6 +315,9 @@ class Place extends DefaultClass
         // test if the user is owner
         $ret['owner'] = $userId == $ret['created_by'];
         $ret['voucher'] = $voucher;
+
+        //get the related entry
+        $ret['relatedEntries'] = $this->getRelatedEntries($_GET['id']);
 
         echo json_encode(array('success' => true, 'obj' => $this->utf8ize($ret)), JSON_UNESCAPED_UNICODE);
     }

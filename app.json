@@ -27,7 +27,8 @@
     "pages/lifestyle/lifestyle",
     "pages/community/community",
     "pages/business/business",
-    "pages/report/report"
+    "pages/report/report",
+    "pages/arts/art"
   ],
   "window": {
     "backgroundTextStyle": "light",

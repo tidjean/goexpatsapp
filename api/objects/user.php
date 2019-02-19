@@ -21,11 +21,11 @@ class User extends DefaultClass
         if ($ret === []) {
             echo json_encode(array('success' => false, 'code' => $GLOBALS['openId']), JSON_UNESCAPED_UNICODE);
         } else {
-            echo json_encode(array('success' => true, 'obj' => $ret), JSON_UNESCAPED_UNICODE);
-            if (isset($_POST['img'])) {
+            if (isset($_POST['img']) && !file_exists(__DIR__ . '/../../images/profile/' . $uid . '.png')) {
                 $img = file_get_contents($_POST['img']);
                 $i = file_put_contents(__DIR__ . '/../../images/profile/' . $ret['uid'] . '.png', $img);
             }
+            echo json_encode(array('success' => true, 'obj' => $ret), JSON_UNESCAPED_UNICODE);
         }
     }
 
@@ -57,7 +57,7 @@ class User extends DefaultClass
                 echo json_encode(array('success' => true, 'message' => 'Ok'));
             }
 
-            if (isset($_POST['img'])) {
+            if (isset($_POST['img']) && !file_exists(__DIR__ . '/../../images/profile/' . $uid . '.png')) {
                 $img = file_get_contents($_POST['img']);
                 $i = file_put_contents(__DIR__ . '/../../images/profile/' . $uid . '.png', $img);
             }
@@ -113,7 +113,7 @@ class User extends DefaultClass
 
                     echo json_encode(array('success' => true, 'message' => 'Ok'));
 
-                    if (isset($_POST['img'])) {
+                    if (isset($_POST['img']) && !file_exists(__DIR__ . '/../../images/profile/' . $user->id . '.png')) {
                         $img = file_get_contents($_POST['img']);
                         $i = file_put_contents(__DIR__ . '/../../images/profile/' . $user->id . '.png', $img);
                     }
@@ -184,5 +184,16 @@ class User extends DefaultClass
             }
         }
         $app->logout();
+    }
+
+    public function uploadImage()
+    {
+        $uid = $this->getUserUID();
+        if ($uid > 0) {
+            $tempFileName = $_FILES["file"]["tmp_name"];
+            $r = move_uploaded_file($tempFileName, __DIR__ . '/../../images/profile/' . $uid . '.png');
+        }
+        var_dump($_GET);
+        var_dump($r);
     }
 }

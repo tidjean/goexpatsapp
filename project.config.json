@@ -31,19 +31,20 @@
 			"list": []
 		},
 		"miniprogram": {
-			"current": 6,
+			"current": 0,
 			"list": [
 				{
 					"id": 0,
 					"name": "place",
 					"pathName": "pages/places/place",
-					"query": "id=2931"
+					"query": "id=6623",
+					"scene": null
 				},
 				{
 					"id": 1,
 					"name": "event",
 					"pathName": "pages/events/event",
-					"query": "id=3249"
+					"query": "id=6635"
 				},
 				{
 					"id": -1,
@@ -73,7 +74,7 @@
 					"id": 6,
 					"name": "classified",
 					"pathName": "pages/classifieds/classified",
-					"query": "id=6530"
+					"query": "id=6400"
 				},
 				{
 					"id": -1,
@@ -92,6 +93,12 @@
 					"name": "article",
 					"pathName": "pages/page/article",
 					"query": "id=3662"
+				},
+				{
+					"id": 10,
+					"name": "article",
+					"pathName": "pages/arts/art",
+					"query": "id=3555"
 				}
 			]
 		}

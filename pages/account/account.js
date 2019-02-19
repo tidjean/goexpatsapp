@@ -12,7 +12,41 @@ Page({
     edit: true,
     alias: ''
   },
+  chooseAvatar : function () {
+    var that = this;
+    wx.showLoading({
+      title: 'Loading ....',
+      mask: true
+    });
+    wx.showNavigationBarLoading();
 
+    wx.chooseImage({
+      count: 0,
+      sizeType: [],
+      sourceType: [],
+      success: function(res) {
+        var tempFilePaths = res.tempFilePaths
+        wx.uploadFile({
+          url: 'https://tianjin.goexpats.com/api.php?object=user&action=uploadImage&code=' + that.data.user.wechatId,
+          filePath: tempFilePaths[0],
+          name: 'file',
+          formData: {
+            'code': that.data.user.wechatId,
+          },
+          data: {
+            code: that.data.user.wechatId,
+          },
+          complete: function (res) {
+            wx.redirectTo({
+              url: '/pages/account/account',
+            })
+          }
+        })
+      },
+      fail: function(res) {},
+      complete: function(res) {},
+    })
+  },
   formSubmit: function(e) {
     var that = this;
     wx.showLoading({

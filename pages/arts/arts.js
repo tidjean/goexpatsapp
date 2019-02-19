@@ -31,7 +31,7 @@ Page({
   },
   goToArt: function(event) {
     wx.navigateTo({
-      url: '../page/article?id=' + event.currentTarget.dataset.id
+      url: '../arts/art?id=' + event.currentTarget.dataset.id
     })
   },
   /**

@@ -7,11 +7,12 @@
 
 .qrcode {
   text-align: center;
+  font-size: 12px;
 }
 
 .qrcode image {
-  width: 200px;
-  height: 200px;
+  width: 120px;
+  height: 120px;
 }
 
 .goto button {

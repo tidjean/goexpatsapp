@@ -9,38 +9,44 @@ class Classified extends DefaultClass
 
         $page = $_GET['page'] * 20;
         $sql = "SELECT * FROM `bak_jreviews_content` as jc
-        LEFT JOIN `bak_content` as c ON jc.contentid = c.id WHERE jr_typeclas LIKE '*" . $_GET['type'] . "*' AND state = 1 AND access = 1
+        LEFT JOIN `bak_content` as c ON jc.contentid = c.id
+        WHERE jr_typeclas LIKE '*" . $_GET['type'] . "*' AND state = 1 AND access = 1
         ORDER BY `contentid` DESC
         LIMIT " . $page . ", 20";
         $ret = array();
         $result = $this->conn->query($sql);
         // output data of each row
         while ($row = $result->fetch_assoc()) {
-            $tmp = array();
-            $tmp['id'] = $row['contentid'];
-            $tmp['title'] = $row['title'];
-            $tmp['date'] = date('D, d M Y', strtotime($row['created']));
-            $tmp['img'] = $this->getImage($row);
-            $tmp['introtext'] = strip_tags($row['introtext']);
-            $tmp['introtext'] = mb_substr($tmp['introtext'], 0, 80) . " ...";
-            $tmp['userid'] = $row['userid'];
-
-            if ($row['created_by'] == 0) {
-                $tmp['name'] = $row['created_by_alias'];
-                $tmp['userImg'] = '/pictures/menu/account.png';
-            } else {
-                $user = new JUser($row['created_by']);
-                $tmp['name'] = $user->name;
-                if (file_exists('/data/tianjin/images/profile/' . $row['created_by'] . '.png')) {
-                    $tmp['userImg'] = 'https://tianjin.goexpats.com/images/profile/' . $row['created_by'] . '.png';
-                } else {
-                    $tmp['userImg'] = '/pictures/menu/account.png';
-                }
-            }
-
+            $tmp = $this->parseAll($row);
             $ret[] = $tmp;
         }
         echo json_encode(array('success' => true, 'obj' => $ret), JSON_UNESCAPED_UNICODE);
+    }
+
+    public function parseAll($ow)
+    {
+        $tmp = array();
+        $tmp['id'] = $row['contentid'];
+        $tmp['title'] = $row['title'];
+        $tmp['date'] = date('D, d M Y', strtotime($row['created']));
+        $tmp['img'] = $this->getImage($row);
+        $tmp['introtext'] = strip_tags($row['introtext']);
+        $tmp['introtext'] = mb_substr($tmp['introtext'], 0, 80) . " ...";
+        $tmp['userid'] = $row['userid'];
+
+        if ($row['created_by'] == 0) {
+            $tmp['name'] = $row['created_by_alias'];
+            $tmp['userImg'] = '/pictures/menu/account.png';
+        } else {
+            $user = new JUser($row['created_by']);
+            $tmp['name'] = $user->name;
+            if (file_exists('/data/tianjin/images/profile/' . $row['created_by'] . '.png')) {
+                $tmp['userImg'] = 'https://tianjin.goexpats.com/images/profile/' . $row['created_by'] . '.png';
+            } else {
+                $tmp['userImg'] = '/pictures/menu/account.png';
+            }
+        }
+        return $tmp;
     }
 
     public function get()
@@ -76,6 +82,22 @@ class Classified extends DefaultClass
             $ret['pictures'][] = 'defaultImage3.jpg';
         }
 
+        //get the comments
+        $ret['comments'] = array();
+        $sql = "SELECT * FROM `bak_jreviews_comments` WHERE `pid` = " . $_GET['id'] . " ORDER BY `id` DESC ";
+        $result = $this->conn->query($sql);
+        while ($row = $result->fetch_assoc()) {
+            $tmp = array();
+            $tmp['name'] = $row['name'];
+            $tmp['title'] = $row['title'];
+            $tmp['comment'] = $row['comments'];
+            if (file_exists('/data/tianjin/images/profile/' . $row['userid'] . '.png')) {
+                $tmp['userImg'] = 'https://tianjin.goexpats.com/images/profile/' . $row['userid'] . '.png';
+            } else {
+                $tmp['userImg'] = '/pictures/menu/account.png';
+            }
+            $ret['comments'][] = $tmp;
+        }
         echo json_encode(array('success' => true, 'obj' => $ret), JSON_UNESCAPED_UNICODE);
     }
 

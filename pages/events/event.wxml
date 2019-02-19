@@ -220,4 +220,10 @@
       </view>
     </view>
   </view>
+
+  <view class="separator"></view>
+  <view>
+    <comment art="{{comment}}" wx:for="{{event.comments}}" wx:for-item="comment" wx:key="$index"></comment>
+  </view>
+
 </view>
