@@ -118,7 +118,7 @@ class Feed extends DefaultClass
                         $tmp['name'] = $row['nameAuthor'];
                     }
                     if (file_exists('/data/tianjin/images/profile/' . $row['userid'] . '.png')) {
-                        $tmp['userImg'] = 'https://tianjin.goexpats.com/images/profile/' . $row['userid'] . '.png';
+                        $tmp['userImg'] = $this->urlApi . 'images/profile/' . $row['userid'] . '.png';
                     } else {
                         $tmp['userImg'] = '/pictures/menu/account.png';
                     }
@@ -161,7 +161,7 @@ class Feed extends DefaultClass
                             $tmp['name'] = $row['nameAuthor'];
                         }
                         if (file_exists('/data/tianjin/images/profile/' . $row['userid'] . '.png')) {
-                            $tmp['userImg'] = 'https://tianjin.goexpats.com/images/profile/' . $row['userid'] . '.png';
+                            $tmp['userImg'] = $this->urlApi . 'images/profile/' . $row['userid'] . '.png';
                         } else {
                             $tmp['userImg'] = '/pictures/menu/account.png';
                         }

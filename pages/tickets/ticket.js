@@ -1,5 +1,6 @@
 // pages/tickets/ticket.js
 var user = require('../../services/user.js');
+var app = getApp();
 
 Page({
 
@@ -72,7 +73,7 @@ Page({
         });
         wx.showNavigationBarLoading();
         wx.request({
-          url: 'https://tianjin.goexpats.com/api.php?object=ticket&action=get&id=' + options.id + '&code=' + userData.wechatId,
+          url: app.globalData.urlApi + 'api.php?object=ticket&action=get&id=' + options.id + '&code=' + userData.wechatId,
           success: function(res) {
             that.setData({
               ticket: res.data.obj,

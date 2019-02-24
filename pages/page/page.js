@@ -1,4 +1,6 @@
 // article.js
+var app = getApp();
+
 Page({
 
   /**
@@ -24,7 +26,7 @@ Page({
       mask: true
     });
     wx.request({
-      url: 'https://tianjin.goexpats.com/api.php?object=content&action=getArticle&id=' + options.id,
+      url: app.globalData.urlApi + 'api.php?object=content&action=getArticle&id=' + options.id,
       success: function(res) {
         that.setData({
           article: res.data.obj,
@@ -33,7 +35,7 @@ Page({
       }
     });
     wx.request({
-      url: 'https://tianjin.goexpats.com/api.php?object=gallery&action=get',
+      url: app.globalData.urlApi + 'api.php?object=gallery&action=get',
       success: function(res) {
         that.setData({
           gal: res.data.obj

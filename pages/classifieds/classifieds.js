@@ -1,4 +1,6 @@
 // pages/classifieds/classifieds.js
+var app = getApp();
+
 Page({
 
   /**
@@ -53,7 +55,7 @@ Page({
       title: title
     });
     wx.request({
-      url: 'https://tianjin.goexpats.com/api.php?object=classified&action=getAll&page=0&type=' + that.data.typeC,
+      url: app.globalData.urlApi + 'api.php?object=classified&action=getAll&page=0&type=' + that.data.typeC,
       success: function(res) {
         var c3 = [];
         var call = [];
@@ -73,7 +75,7 @@ Page({
       }
     });
     wx.request({
-      url: 'https://tianjin.goexpats.com/api.php?object=gallery&action=get',
+      url: app.globalData.urlApi + 'api.php?object=gallery&action=get',
       success: function(res) {
         that.setData({
           gal: res.data.obj
@@ -128,7 +130,7 @@ Page({
     });
     wx.showNavigationBarLoading();
     wx.request({
-      url: 'https://tianjin.goexpats.com/api.php?object=classified&action=getAll&page=' +
+      url: app.globalData.urlApi + 'api.php?object=classified&action=getAll&page=' +
         that.data.page + '&type=' + that.data.typeC,
       success: function(res) {
         that.setData({

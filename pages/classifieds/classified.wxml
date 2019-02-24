@@ -5,7 +5,7 @@
         <view style="width:100%" wx:if="{{classified.pictures.length}}" class="showPicture" bindtap="showPicture">
             <swiper autoplay circular interval="5000" duration="750">
                 <swiper-item wx:for="{{classified.pictures}}" wx:for-item="picture">
-                    <view style="background: url(https://tianjin.goexpats.com/media/reviews/photos/{{picture}});background-size: cover;background-repeat: no-repeat;background-position: center; background-color: #f4f4f4;border-top-left-radius:15px;border-top-right-radius:15px;">
+                    <view style="background: url({{urlAPI}}media/reviews/photos/{{picture}});background-size: cover;background-repeat: no-repeat;background-position: center; background-color: #f4f4f4;border-top-left-radius:15px;border-top-right-radius:15px;">
                     </view>
                 </swiper-item>
             </swiper>
@@ -94,7 +94,7 @@
             <text>{{gal.title}}</text>
         </view>
         <view class="ad-image">
-            <image src="https://tianjin.goexpats.com/{{gal.img}}"></image>
+            <image src="{{gal.img}}"></image>
         </view>
     </view>
 

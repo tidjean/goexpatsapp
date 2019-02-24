@@ -227,7 +227,7 @@ class Place extends DefaultClass
                 }
                 $tmp['userid'] = $row['userid'];
                 if (file_exists('/data/tianjin/images/profile/' . $row['userid'] . '.png')) {
-                    $tmp['userImg'] = 'https://tianjin.goexpats.com/images/profile/' . $row['userid'] . '.png';
+                    $tmp['userImg'] = $this->urlApi . 'images/profile/' . $row['userid'] . '.png';
                 } else {
                     $tmp['userImg'] = '/pictures/menu/account.png';
                 }
@@ -243,7 +243,7 @@ class Place extends DefaultClass
             $resultP = $this->conn->query($sql);
             $tmp['pictures'] = array();
             while ($p = $resultP->fetch_assoc()) {
-                $tmp['pictures'][] = 'https://tianjin.goexpats.com/media/reviews/photos/' . $p['rel_path'] . $p['filename'] . '.' . $p['file_extension'];
+                $tmp['pictures'][] = $this->urlApi . 'media/reviews/photos/' . $p['rel_path'] . $p['filename'] . '.' . $p['file_extension'];
             }
 
             $ret['reviews'][] = $tmp;
@@ -413,7 +413,7 @@ class Place extends DefaultClass
                     $tmp['name'] = $row['nameAuthor'];
                 }
                 if (file_exists('/data/tianjin/images/profile/' . $row['userid'] . '.png')) {
-                    $tmp['userImg'] = 'https://tianjin.goexpats.com/images/profile/' . $row['userid'] . '.png';
+                    $tmp['userImg'] = $this->urlApi . 'images/profile/' . $row['userid'] . '.png';
                 } else {
                     $tmp['userImg'] = '/pictures/menu/account.png';
                 }
@@ -428,7 +428,7 @@ class Place extends DefaultClass
             $resultP = $this->conn->query($sql);
             $tmp['pictures'] = array();
             while ($p = $resultP->fetch_assoc()) {
-                $tmp['pictures'][] = 'https://tianjin.goexpats.com/media/reviews/photos/' . $p['rel_path'] . $p['filename'] . '.' . $p['file_extension'];
+                $tmp['pictures'][] = $this->urlApi . 'media/reviews/photos/' . $p['rel_path'] . $p['filename'] . '.' . $p['file_extension'];
             }
 
             $ret[] = $tmp;
@@ -528,12 +528,12 @@ class Place extends DefaultClass
 
         // echo json_encode(array('success' => true), JSON_UNESCAPED_UNICODE);
 
-        // file_get_contents("https://tianjin.goexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=recalculateRatingRanks");
-        // file_get_contents("https://tianjin.goexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep1&");
-        // file_get_contents("https://tianjin.goexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep2&success=true&str=");
-        // file_get_contents("https://tianjin.goexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep3&success=true&str=");
-        // file_get_contents("https://tianjin.goexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep4&success=true&str=");
-        // file_get_contents("https://tianjin.goexpats.com/administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep5&success=true&str=");
+        // file_get_contents($this->urlApi . "administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=recalculateRatingRanks");
+        // file_get_contents($this->urlApi . "administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep1&");
+        // file_get_contents($this->urlApi . "administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep2&success=true&str=");
+        // file_get_contents($this->urlApi . "administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep3&success=true&str=");
+        // file_get_contents($this->urlApi . "administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep4&success=true&str=");
+        // file_get_contents($this->urlApi . "administrator/index.php?option=com_jreviews&format=ajax&data[controller]=admin/admin_reviews&data[action]=rebuildStep5&success=true&str=");
 
         $app = JFactory::getApplication('site');
 

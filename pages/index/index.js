@@ -1,6 +1,7 @@
-var user = require('../../services/user.js')
+var user = require('../../services/user.js');
+var app = getApp();
+
 //index.js
-//获取应用实例
 var app = getApp()
 Page({
   data: {
@@ -68,11 +69,10 @@ Page({
   },
   onLoad: function() {
     var that = this;
-    
     wx.showNavigationBarLoading();
     user.getUser('');
     wx.request({
-      url: 'https://tianjin.goexpats.com/api.php?object=feed&action=get2',
+        url: app.globalData.urlApi + 'api.php?object=feed&action=get2',
       success: function(res) {
         that.setData({
           reviews: res.data.obj.reviews,
@@ -84,7 +84,7 @@ Page({
       }
     });
     wx.request({
-      url: 'https://tianjin.goexpats.com/api.php?object=gallery&action=get',
+      url: app.globalData.urlApi + 'api.php?object=gallery&action=get',
       success: function(res) {
         that.setData({
           gal: res.data.obj

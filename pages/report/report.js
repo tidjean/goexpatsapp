@@ -1,5 +1,7 @@
 // pages/report/report.js
 var user = require('../../services/user.js');
+var app = getApp();
+
 Page({
 
   /**
@@ -29,7 +31,7 @@ Page({
       user: userData.nickName
     }
     wx.request({
-      url: 'https://tianjin.goexpats.com/api.php?object=content&action=report',
+      url: app.globalData.urlApi + 'api.php?object=content&action=report',
       data: data,
       method: 'POST',
       dataType: 'json',

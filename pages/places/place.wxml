@@ -4,7 +4,7 @@
     <view style="width:100%" wx:if="{{place.pictures.length}}" class="showPicture" bindtap="showPicture">
         <swiper autoplay class="cover_picture_swiper" autoplay circular interval="8000" duration="750">
             <swiper-item wx:for="{{place.pictures}}" wx:key='{{$index}}' wx:for-item="picture">
-                <view style="background: url(https://tianjin.goexpats.com/media/reviews/photos/{{picture}});background-size: cover;background-repeat: no-repeat;background-position: center; background-color: #f4f4f4;">
+                <view style="background: url({{urlAPI}}media/reviews/photos/{{picture}});background-size: cover;background-repeat: no-repeat;background-position: center; background-color: #f4f4f4;">
                 </view>
             </swiper-item>
         </swiper>
@@ -19,7 +19,7 @@
             </button>
         </view>
         <view class='bulle'>
-            <view class="icone" style="background: url(https://tianjin.goexpats.com/media/reviews/photos/{{place.pictures[0]}});background-size: cover;background-repeat: no-repeat;background-position: center; background-color: #f4f4f4;">
+            <view class="icone" style="background: url({{urlAPI}}media/reviews/photos/{{place.pictures[0]}});background-size: cover;background-repeat: no-repeat;background-position: center; background-color: #f4f4f4;">
             </view>
             <view class="content">
                 <view class="titleAndReview">
@@ -232,7 +232,7 @@
                     <text>{{gal.title}}</text>
                 </view>
                 <view class="ad-image">
-                    <image src="https://tianjin.goexpats.com/{{gal.img}}"></image>
+                    <image src="{{gal.img}}"></image>
                 </view>
             </view>
             <view class="separator"></view>
@@ -256,7 +256,7 @@
                     <text>{{gal.title}}</text>
                 </view>
                 <view class="ad-image">
-                    <image src="https://tianjin.goexpats.com/{{gal.img}}"></image>
+                    <image src="{{gal.img}}"></image>
                 </view>
             </view>
             <view class="separator"></view>
@@ -284,7 +284,7 @@
                     <text>{{gal.title}}</text>
                 </view>
                 <view class="ad-image">
-                    <image src="https://tianjin.goexpats.com/{{gal.img}}"></image>
+                    <image src="{{gal.img}}"></image>
                 </view>
             </view>
             <view class="separator"></view>
@@ -308,7 +308,7 @@
                     <text>{{gal.title}}</text>
                 </view>
                 <view class="ad-image">
-                    <image src="https://tianjin.goexpats.com/{{gal.img}}"></image>
+                    <image src="{{gal.img}}"></image>
                 </view>
             </view>
         </view>

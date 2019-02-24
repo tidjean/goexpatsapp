@@ -1,5 +1,7 @@
 // pages/addListing/addListing.js
 var user = require('../../services/user.js');
+var app = getApp();
+
 Page({
 
   /**

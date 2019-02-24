@@ -1,2 +1,1 @@
-    <web-view wx:if="{{userid != ''}}" src="https://tianjin.goexpats.com/api.php?object=content&action=post_item&uid={{uid}}&oid={{openid}}&dest={{dest}}"></web-view>    
-   <!-- https://tianjin.goexpats.com/we_log.php?name={{name}}&oid={{userid}}&dest={{dest}}   -->
+    <web-view wx:if="{{userid != ''}}" src="{{urlApi}}api.php?object=content&action=post_item&uid={{uid}}&oid={{openid}}&dest={{dest}}"></web-view>    

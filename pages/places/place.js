@@ -1,4 +1,6 @@
 var user = require('../../services/user.js');
+var app = getApp();
+
 // article.js
 Page({
 
@@ -126,7 +128,7 @@ Page({
         var urls = [];
         this.data.place.pictures.forEach(function(e, i) {
             // http simple, not https
-            urls.push("https://tianjin.goexpats.com/media/reviews/photos/" + e);
+            urls.push(app.globalData.urlApi + "media/reviews/photos/" + e);
         });
         wx.previewImage({
             current: '', // 当前显示图片的http链接
@@ -165,7 +167,7 @@ Page({
     getPlace: function(id, code) {
         var that = this;
         wx.request({
-            url: 'https://tianjin.goexpats.com/api.php?object=place&action=get&id=' + id + "&code=" + code,
+            url: app.globalData.urlApi + 'api.php?object=place&action=get&id=' + id + "&code=" + code,
             success: function(res) {
                 if (res.data.obj.title.length > 30) {
                     that.setData({
@@ -232,7 +234,7 @@ Page({
             confirmText: 'Yes',
             success: function(res) {
                 wx.request({
-                    url: 'https://tianjin.goexpats.com/api.php?object=content&action=remove&id=' + that.data.place.contentid,
+                    url: app.globalData.urlApi + 'api.php?object=content&action=remove&id=' + that.data.place.contentid,
                     success: function(res) {
                         wx.showToast({
                             title: 'Success',
@@ -280,7 +282,7 @@ Page({
         });
         wx.showNavigationBarLoading();
         wx.request({
-            url: 'https://tianjin.goexpats.com/api.php?object=place&action=vote&code=' + userData.wechatId,
+            url: app.globalData.urlApi + 'api.php?object=place&action=vote&code=' + userData.wechatId,
             data: data,
             method: 'POST',
             success: function(res) {
@@ -324,7 +326,7 @@ Page({
         }
 
         wx.request({
-            url: 'https://tianjin.goexpats.com/api.php?object=gallery&action=get',
+            url: app.globalData.urlApi + 'api.php?object=gallery&action=get',
             success: function(res) {
                 that.setData({
                     gal: res.data.obj
@@ -381,7 +383,7 @@ Page({
         return {
             title: this.data.place.title,
             path: '/pages/places/place?id=' + this.data.place.id,
-            imageUrl: 'https://tianjin.goexpats.com/media/reviews/photos/' + that.data.place.pictures[0],
+            imageUrl: app.globalData.urlApi + 'media/reviews/photos/' + that.data.place.pictures[0],
             success: function(res) {},
             fail: function(res) {}
         }

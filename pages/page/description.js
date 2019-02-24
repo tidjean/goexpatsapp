@@ -1,4 +1,6 @@
 // pages/page/description.js
+var app = getApp();
+
 Page({
 
     /**
@@ -18,8 +20,13 @@ Page({
             id: options.id,
         });
         var that = this;
+
+        that.setData({
+            urlApi: app.globalData.urlApi
+        });
+        
         wx.request({
-            url: 'https://tianjin.goexpats.com/api.php?object=content&action=getTitle&id=' + options.id,
+            url: app.globalData.urlApi + 'api.php?object=content&action=getTitle&id=' + options.id,
             success: function(res) {
                 that.setData({
                     title: res.data.title,

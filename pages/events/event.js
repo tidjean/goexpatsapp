@@ -1,4 +1,6 @@
 var user = require('../../services/user.js');
+var app = getApp();
+
 Page({
 
   /**
@@ -39,7 +41,7 @@ Page({
   showPicture: function() {
     var urls = [];
     this.data.event.pictures.forEach(function(e, i) {
-      urls.push("https://tianjin.goexpats.com/media/reviews/photos/" + e);
+      urls.push(app.globalData.urlApi + "media/reviews/photos/" + e);
     });
     wx.previewImage({
       current: '', // 当前显示图片的http链接
@@ -184,7 +186,7 @@ Page({
         data.title = that.data.event.tickets[index].title_ticket;
         data.price = that.data.event.tickets[index].price * that.data.event.tickets[index].nb;
         wx.request({
-          url: 'https://tianjin.goexpats.com/api.php?object=ticket&action=prepaid',
+          url: app.globalData.urlApi + 'api.php?object=ticket&action=prepaid',
           data: data,
           header: {},
           method: 'POST',
@@ -205,7 +207,7 @@ Page({
                 dataTicket.timeStamp = resPrepaid.data.timeStamp;
                 dataTicket.nb = that.data.event.tickets[index].nb;
                 wx.request({
-                  url: 'https://tianjin.goexpats.com/api.php?object=ticket&action=buy',
+                  url: app.globalData.urlApi + 'api.php?object=ticket&action=buy',
                   data: dataTicket,
                   method: 'POST',
                   success: function(res) {
@@ -279,7 +281,7 @@ Page({
       confirmText: 'Yes',
       success: function(res) {
         wx.request({
-          url: 'https://tianjin.goexpats.com/api.php?object=content&action=remove&id=' + that.data.event.id,
+          url: app.globalData.urlApi + 'api.php?object=content&action=remove&id=' + that.data.event.id,
           success: function(res) {
             wx.showToast({
               title: 'Success',
@@ -303,7 +305,7 @@ Page({
   getEvent: function(id, code) {
     var that = this;
     wx.request({
-      url: 'https://tianjin.goexpats.com/api.php?object=event&action=get&id=' + id + '&code=' + code,
+      url: app.globalData.urlApi + 'api.php?object=event&action=get&id=' + id + '&code=' + code,
       success: function(res) {
         var markers = [];
         markers.push({
@@ -346,11 +348,16 @@ Page({
     console.log('id:::', options.id);
 
     var that = this;
+
     wx.showLoading({
       title: 'Loading ....',
       mask: true
     });
     wx.showNavigationBarLoading();
+
+    that.setData({
+      urlApi: app.globalData.urlApi
+    });
 
     var userData = user.getUser('/pages/events/event?id=' + options.id);
     if (userData) {
@@ -358,7 +365,7 @@ Page({
     }
 
     wx.request({
-      url: 'https://tianjin.goexpats.com/api.php?object=gallery&action=get',
+      url: app.globalData.urlApi + 'api.php?object=gallery&action=get',
       success: function(res) {
         that.setData({
           gal: res.data.obj
@@ -416,7 +423,7 @@ Page({
     return {
       title: this.data.event.title,
       path: '/pages/events/event?id=' + this.data.event.id,
-      imageUrl: 'https://tianjin.goexpats.com/media/reviews/photos/' + this.data.event.pictures[0],
+      imageUrl: app.globalData.urlApi + 'media/reviews/photos/' + this.data.event.pictures[0],
       success: function(res) {},
       fail: function(res) {}
     }

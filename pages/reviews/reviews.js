@@ -1,4 +1,6 @@
 // reviews.js
+var app = getApp();
+
 Page({
 
   /**
@@ -30,7 +32,7 @@ Page({
     });
     wx.showNavigationBarLoading();
     wx.request({
-      url: 'https://tianjin.goexpats.com/api.php?object=place&action=getAllReviews',
+      url: app.globalData.urlApi + 'api.php?object=place&action=getAllReviews',
       success: function(res) {
         that.setData({
           reviews: res.data.obj,
@@ -40,7 +42,7 @@ Page({
       }
     });
     wx.request({
-      url: 'https://tianjin.goexpats.com/api.php?object=gallery&action=get',
+      url: app.globalData.urlApi + 'api.php?object=gallery&action=get',
       success: function(res) {
         that.setData({
           gal: res.data.obj

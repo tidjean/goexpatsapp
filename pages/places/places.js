@@ -1,4 +1,5 @@
 var user = require('../../services/user.js');
+var app = getApp();
 
 Page({
   data: {
@@ -112,7 +113,8 @@ Page({
   },
   search: function(name) {
     var that = this;
-    var url = 'https://tianjin.goexpats.com/api.php?object=place&action=getAll';
+    var url = app.globalData.urlApi + 'api.php?object=place&action=getAll';
+    
     if (name != '' && name != undefined) {
       url = url + '&name=' + name;
     } else {
@@ -254,7 +256,7 @@ Page({
       that.search('');
     }
     wx.request({
-      url: 'https://tianjin.goexpats.com/api.php?object=gallery&action=get',
+      url: app.globalData.urlApi + 'api.php?object=gallery&action=get',
       success: function(res) {
         that.setData({
           gal: res.data.obj

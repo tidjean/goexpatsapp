@@ -10,7 +10,7 @@
                 <text>{{gal.title}}</text>
             </view>
             <view class="ad-image">
-                <image src="https://tianjin.goexpats.com/{{gal.img}}"></image>
+                <image src="{{gal.img}}"></image>
             </view>
         </view>
         <view class='separator'></view>

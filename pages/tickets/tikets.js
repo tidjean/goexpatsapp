@@ -1,5 +1,6 @@
 // tikets.js
 var user = require('../../services/user.js');
+var app = getApp();
 
 Page({
 
@@ -92,7 +93,7 @@ Page({
         });
         wx.showNavigationBarLoading();
         wx.request({
-          url: 'https://tianjin.goexpats.com/api.php?object=ticket&action=getAll&id=' + userData.uid,
+          url: app.globalData.urlApi + 'api.php?object=ticket&action=getAll&id=' + userData.uid,
           success: function(resT) {
             that.setData({
               fidelities: resT.data.obj['fidelity'],
