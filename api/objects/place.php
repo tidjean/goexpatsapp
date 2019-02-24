@@ -62,9 +62,40 @@ class Place extends DefaultClass
             $tags = $this->getSubTags($pid);
         }
 
+
+        //votes system
+        if (isset($_GET['tag'])) {
+            $db = JFactory::getDbo();
+
+            $query = $db->getQuery(true)
+            ->select($db->quoteName(array('title', 'id')))
+            ->from($db->quoteName('#__votes_master'))
+            ->where($db->quoteName('category_id') . ' LIKE ' . $db->quote($_GET['tag']), 'AND')
+            ->where($db->quoteName('state') . ' =  1');
+            $db->setQuery($query);
+            $master = $db->loadObjectList();
+            
+            if (count($master) > 0 ){
+                $master = $master[0];
+                $userId = $this->getUserUID();
+
+                $query = $db->getQuery(true)
+                ->select($db->quoteName(array('listing_id', 'id')))
+                ->from($db->quoteName('#__votes_user'))
+                ->where($db->quoteName('user') . ' = ' . $db->quote($userId), 'AND')
+                ->where($db->quoteName('master_id') . '=' . $db->quote($master->id), 'AND')
+                ->where($db->quoteName('state') . ' =  1');
+                $db->setQuery($query);
+                $myvote = $db->loadObjectList();
+                $master->myvote = $myvote[0];
+            }
+        } else {
+            $master = array();
+        }
+        
         echo json_encode(
             array('success' => true, 'obj' => $this->utf8ize($ret), 'options' => array(
-                'tags' => $tags,
+                'tags' => $tags, 'votes' => $master
             )), JSON_UNESCAPED_UNICODE);
     }
 
@@ -80,6 +111,7 @@ class Place extends DefaultClass
         $tmp['jr_latitude'] = $row['jr_latitude'];
         return $tmp;
     }
+
     public function get()
     {
         $sql = "SELECT * FROM bak_jreviews_content as jc
@@ -106,11 +138,13 @@ class Place extends DefaultClass
             //tags
             $listTags = implode(',', $listTags);
             $row['tags'] = array();
+            $idsTags =  array();
             if ($listTags) {
-                $sql = "SELECT text, value FROM `bak_jreviews_fieldoptions` WHERE `value` in (" . $listTags . ")";
+                $sql = "SELECT `text`, `value` FROM `bak_jreviews_fieldoptions` WHERE `value` in (" . $listTags . ")";
                 $result2 = $this->conn->query($sql);
                 while ($row2 = $result2->fetch_assoc()) {
                     $row['tags'][] = $row2;
+                    $idsTags[] = $row2['id'];
                 }
             }
 
@@ -319,6 +353,34 @@ class Place extends DefaultClass
         //get the related entry
         $ret['relatedEntries'] = $this->getRelatedEntries($_GET['id']);
 
+
+        //get the votes
+        $db = JFactory::getDbo();
+
+        $query = $db->getQuery(true)
+        ->select($db->quoteName(array('title', 'id')))
+        ->from($db->quoteName('#__votes_master'))
+        ->where($db->quoteName('category_id') . ' in (' . $listTags . ')', 'AND')
+        ->where($db->quoteName('state') . ' =  1');
+        $db->setQuery($query);
+        $masters = $db->loadObjectList();
+
+        foreach($masters as $k => $m) {
+                
+                $userId = $this->getUserUID();
+
+                $query = $db->getQuery(true)
+                ->select($db->quoteName(array('listing_id', 'id')))
+                ->from($db->quoteName('#__votes_user'))
+                ->where($db->quoteName('user') . ' = ' . $db->quote($userId), 'AND')
+                ->where($db->quoteName('master_id') . '=' . $db->quote($m->id), 'AND')
+                ->where($db->quoteName('state') . ' =  1');
+                $db->setQuery($query);
+                $myvote = $db->loadObjectList();
+                $masters[$k]->myvote = $myvote[0];
+        }
+        $ret['votes'] = $masters;
+
         echo json_encode(array('success' => true, 'obj' => $this->utf8ize($ret)), JSON_UNESCAPED_UNICODE);
     }
 
@@ -508,5 +570,34 @@ class Place extends DefaultClass
         } else if ($match == -1) {
             die('Unknow User');
         }
+    }
+
+    public function vote() {
+        $userId = $this->getUserUID();
+        if ($userId == 0) {
+            echo json_encode(array('success' => false, 'message' => 'Cannot vote anonymously'), JSON_UNESCAPED_UNICODE);
+            return;
+        }
+
+        $data = new stdClass();
+
+        $now = new JDate();
+        $now = $now->toSql();
+
+        $data->user = $userId;
+        $data->created_by = $userId;
+        $data->modified_by = $userId;
+        $data->listing_id = $_POST['listing_id'];
+        $data->master_id = $_POST['master_id'];
+        $data->created_time = $now;
+        $data->modified_time = $now;
+        $data->state = 1;
+
+
+        // Insert the object into the user profile table.
+        $result = JFactory::getDbo()->insertObject('#__votes_user', $data);
+                
+                    
+        echo json_encode(array('success' => true, 'obj' => $result), JSON_UNESCAPED_UNICODE);
     }
 }

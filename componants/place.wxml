@@ -8,4 +8,10 @@
             <image class="image_rating" src="/pictures/stars/{{art.user_rating_png}}.png"></image> ({{art.user_rating}})
         </view>
     </view>
+    <view class="vote" wx:if="{{vote.id > 0}}">
+        <button catchtap='vote' wx:if="{{vote.myvote.listing_id == null}}" data-id='{{art.id}}'>vote</button>
+        <button wx:if="{{vote.myvote.listing_id == art.id}}">voted</button>
+        <button wx:if="{{vote.myvote.listing_id != null && vote.myvote.listing_id != art.id}}" >not voted</button>
+
+    </view>
 </view>

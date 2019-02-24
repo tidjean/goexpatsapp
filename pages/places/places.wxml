@@ -23,8 +23,13 @@
     </view>
     <view class="separator"></view>
     <view class="center">List Places</view>
+    <view wx:if="{{vote.id > 0 }}" class="bulle">
+    This category has a vote, please select the best one for the title of : {{vote.title}}
+    You can vote once and cannot change it later.
+    </view>
+    <view class="separator"></view>
     <view class="art-list">
-        <place wx:for="{{placesFirst}}" wx:key="art.id" wx:for-item="art" art="{{art}}" number="{{index + 1 }}"></place>
+        <place wx:for="{{placesFirst}}" wx:key="art.id" wx:for-item="art" art="{{art}}" number="{{index + 1 }}" vote="{{vote}}"></place>
     </view>
     <view class="separator"></view>
     <view class="gal gal2" data-url="{{gal.url}}" bindtap="goTo">
@@ -37,7 +42,7 @@
     </view>
     <view class="separator"></view>
     <view class="art-list">
-        <place wx:for="{{placesSecond}}" wx:key="art.id" wx:for-item="art" art="{{art}}" number="{{index + 4 }}"></place>
+        <place wx:for="{{placesSecond}}" wx:key="art.id" wx:for-item="art" art="{{art}}" number="{{index + 4 }}" vote="{{vote}}" ></place>
     </view>
     <view class="separator"></view>
     <view class="pagination">

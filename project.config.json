@@ -37,7 +37,7 @@
 					"id": 0,
 					"name": "place",
 					"pathName": "pages/places/place",
-					"query": "id=6623",
+					"query": "id=2931",
 					"scene": null
 				},
 				{
@@ -47,10 +47,11 @@
 					"query": "id=6635"
 				},
 				{
-					"id": -1,
+					"id": 2,
 					"name": "places",
 					"pathName": "pages/places/places",
-					"query": ""
+					"query": "tag=western",
+					"scene": null
 				},
 				{
 					"id": 3,

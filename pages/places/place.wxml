@@ -72,6 +72,16 @@
         </view>
         <!-- end first bull -->
 
+        <view wx:if="{{place.votes.length > 0}}" class="separator"></view>
+        <view wx:if="{{place.votes.length > 0}}" class="bulle">
+            <view wx:for="{{place.votes}}" wx:for-item="vote" wx:key="{{vote.id}}">
+                {{vote.title}}:
+                <button catchtap='vote' wx:if="{{vote.myvote == null}}" data-id='{{vote.id}}'>vote</button>
+                <button wx:if="{{vote.myvote.listing_id == place.id}}" >voted</button>
+                <button wx:if="{{vote.myvote != null && vote.myvote.listing_id != place.id}}">not voted</button>
+            </view>
+        </view>
+
         <view wx:if="{{place.owner}}" class="separator"></view>
         <button wx:if="{{place.owner}}" bindtap="edit">
             Edit

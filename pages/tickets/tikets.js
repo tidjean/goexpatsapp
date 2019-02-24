@@ -67,7 +67,7 @@ Page({
       })
     }
 
-    var userData = user.getUser('/pages/tickets/tickets');
+    var userData = user.getUser('/pages/tickets/tikets');
     if (userData) {
       if (userData.account != 'registered') {
         wx.hideLoading();

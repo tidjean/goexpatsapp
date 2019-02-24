@@ -10,7 +10,8 @@ Page({
         action: 'loading',
         id: '',
         edit: true,
-        alias: ''
+        alias: '',
+        version:0
     },
     chooseAvatar: function() {
         var that = this;
@@ -46,7 +47,10 @@ Page({
                 })
             },
             fail: function(res) {},
-            complete: function(res) {},
+            complete: function(res) {
+                wx.hideLoading();
+                wx.hideNavigationBarLoading();
+            },
         })
     },
     formSubmit: function(e) {
@@ -233,7 +237,12 @@ Page({
             mask: true
         });
         wx.showNavigationBarLoading();
-
+        
+        var version = Math.floor((Math.random() * 100) + 1);
+        that.setData({
+            version:version
+        });
+        
         var userData = user.getUser('/pages/account/account');
         console.log(userData);
         if (userData) {

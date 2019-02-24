@@ -17,6 +17,15 @@ class User extends DefaultClass
             //test if the name can be change
             $string = substr($ret['username'], 0, 4);
             $ret['change'] = $string == 'tje-';
+            $datetime1 = new DateTime(substr($row['registerDate'], 0, 10));
+            $date2 = new DateTime(date('Y-m-d'));
+            $interval = $datetime1->diff($date2);
+            $day =  $interval->format('%a');
+            if ($string == 'tje-' && $day > 1) {
+                $ret['forceEmail'] = true;
+            } else {
+                $ret['forceEmail'] = false;
+            }
         }
         if ($ret === []) {
             echo json_encode(array('success' => false, 'code' => $GLOBALS['openId']), JSON_UNESCAPED_UNICODE);

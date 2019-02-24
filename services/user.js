@@ -20,6 +20,19 @@ function login(url) {
               if (res2.data.success === true) {
                 tmp = Object.assign(res2.data.obj, usr.userInfo);
                 tmp.account = 'registered';
+                // if (tmp.forceEmail) {
+                //     wx.showModal({
+                //         title: 'Change your email',
+                //         content: 'Please setup your email blablabla',
+                //         showCancel: false,
+                //         confirmText: 'Ok',
+                //         success: function(res) {
+                //             wx.navigateTo({
+                //                 url: '/pages/account/account'
+                //             })
+                //         }
+                //     })
+                // }
               } else {
                 tmp = usr.userInfo;
                 tmp.code = res2.data.code;

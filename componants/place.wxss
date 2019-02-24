@@ -1,70 +1,82 @@
-
 .art-item {
-  padding: 5px 0px;
-  font-size: 13px;
-  text-align: left;
-  width: 100%;
-  background: #f7f7f7;
-  border-radius: 15px;
-  margin-bottom: 10px;
+    padding: 5px 0px;
+    font-size: 13px;
+    text-align: left;
+    width: 100%;
+    background: #f7f7f7;
+    border-radius: 15px;
+    margin-bottom: 10px;
+    position: relative;
 }
 
 .art-img {
-  margin-top: 15px;
-  display: inline-block;
+    margin-top: 15px;
+    display: inline-block;
 }
 
 .art-desc {
-  color: #999;
+    color: #999;
 }
 
 .art-img image {
-  width: 100px;
-  height: 75px;
-  border-radius: 15px;
+    width: 100px;
+    height: 75px;
+    border-radius: 15px;
 }
 
 .art-text {
-  padding-left: 10px;
-  padding-top: 15px;
-  display: inline-block;
-  width: calc(100% - 140px);
-  vertical-align: top;
+    padding-left: 10px;
+    padding-top: 15px;
+    display: inline-block;
+    width: calc(100% - 140px);
+    vertical-align: top;
 }
 
 .art-item .user {
-  display: inline-block;
+    display: inline-block;
 }
 
 .art-item .user .photo {
-  display: inline-block;
-  width: 40px;
-  height: 40px;
-  background: #4878c0;
-  border-radius: 40px;
-  position: relative;
-  z-index: 2;
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    background: #4878c0;
+    border-radius: 40px;
+    position: relative;
+    z-index: 2;
 }
 
 .art-item .user .photo image {
-  width: 30px;
-  height: 30px;
-  border-radius: 30px;
-  margin-top: 5px;
-  margin-left: 5px;
-  background: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 30px;
+    margin-top: 5px;
+    margin-left: 5px;
+    background: white;
 }
 
 .image_rating {
-  width: 60px;
-  height: 20px;
-  position: relative;
-  top: 5px;
+    width: 60px;
+    height: 20px;
+    position: relative;
+    top: 5px;
 }
 
 .number {
-  background: #4878c0;
-  color: white;
-  padding: 1px 5px;
-  border-radius: 3px;
+    background: #4878c0;
+    color: white;
+    padding: 1px 5px;
+    border-radius: 3px;
+}
+
+.vote {
+    width: 70px;
+    float: right;
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+}
+
+.vote button {
+    font-size:12px;
 }

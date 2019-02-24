@@ -1,4 +1,5 @@
-var app = getApp()
+var user = require('../../services/user.js');
+
 Page({
   data: {
     markers: [],
@@ -8,6 +9,7 @@ Page({
     page: 0,
     tags: [],
     tag: 0,
+    vote:{},
     district: 0,
     lastTag: "restaurant",
     name: '',
@@ -16,6 +18,7 @@ Page({
     latitude: 0,
     longitude: 0,
     next: true,
+    user:{},
     mainTags: [{
         id: "restaurant",
         name: "Restaurants Dining",
@@ -110,11 +113,13 @@ Page({
   search: function(name) {
     var that = this;
     var url = 'https://tianjin.goexpats.com/api.php?object=place&action=getAll';
-    console.log('name: ', name)
     if (name != '' && name != undefined) {
       url = url + '&name=' + name;
     } else {
       url = url + '&tag=' + that.data.lastTag + '&page=' + that.data.page;
+    }
+      if (that.data.user.account == 'registered') {
+        url = url + '&code=' + that.data.user.wechatId;
     }
     wx.request({
       url: url,
@@ -125,6 +130,7 @@ Page({
         that.setData({
           tags: cats,
           tag: 0,
+          vote: res.data.options.votes
         });
         that.setPlaces(res.data.obj);
         that.setData({
@@ -221,6 +227,7 @@ Page({
   },
   onReachBottom: function(event) {},
   onLoad: function(options) {
+    
     var that = this;
     that.getCenterLocation(); // Good position of map view
     wx.showLoading({
@@ -231,6 +238,15 @@ Page({
       that.setData({
         lastTag: options.tag
       });
+        var userData = user.getUser('/pages/places/places?tag=' + options.tag);
+        this.setData({
+            user: userData
+        });
+    } else {
+        var userData = user.getUser('/pages/places/places');
+        this.setData({
+            user: userData
+        });
     }
     if (options.search != '') {
       that.search(options.search);
