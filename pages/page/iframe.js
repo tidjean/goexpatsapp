@@ -1,4 +1,6 @@
 // pages/page/iframe.js
+var app = getApp();
+
 Page({
 
   /**
@@ -14,7 +16,7 @@ Page({
   onLoad: function (options) {
     wx.hideShareMenu();
     this.setData({
-      url: options.url,
+        url: app.globalData.urlApi +  options.url,
     });
   },
 

@@ -10,7 +10,6 @@
     "pages/reviews/reviews",
     "pages/places/review_post",
     "pages/page/description",
-    "pages/inquiries/inquiries",
     "pages/classifieds/classifieds",
     "pages/classifieds/classified",
     "pages/classifieds/post",
@@ -23,10 +22,6 @@
     "pages/page/article",
     "pages/arts/arts",
     "pages/page/edit",
-    "pages/howto/howto",
-    "pages/lifestyle/lifestyle",
-    "pages/community/community",
-    "pages/business/business",
     "pages/report/report"
   ],
   "window": {

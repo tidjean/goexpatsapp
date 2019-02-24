@@ -1,3 +1,5 @@
+var app = getApp();
+
 Page({
 
   /**
@@ -74,7 +76,7 @@ Page({
       mask: true
     });
     wx.request({
-      url: 'https://tianjin.goexpats.com/api.php?object=event&action=get&id=' + e.detail.value.id,
+      url: app.globalData.urlApi + 'api.php?object=event&action=get&id=' + e.detail.value.id,
       success: function(res) {
         var timetmp = res.data.obj.start.split(',');
         var timetmp2 = timetmp[1].split(' ');
@@ -114,12 +116,12 @@ Page({
     data.price = e.detail.value.price;
     data.time = e.detail.value.time;
     data.qrcode = that.data.id;
-    data.image = 'https://tianjin.goexpats.com/media/reviews/photos/' + that.data.pictures[that.data.image];
+    data.image = app.globalData.urlApi + 'media/reviews/photos/' + that.data.pictures[that.data.image];
     data.desc = e.detail.value.desc;
     data.color = that.data.selectedColor;
     data.style = that.data.style;
     wx.request({
-      url: 'https://tianjin.goexpats.com/qrcode/poster/new/create.php?id=' + that.data.id,
+      url: app.globalData.urlApi + 'qrcode/poster/new/create.php?id=' + that.data.id,
       method: 'POST',
       data: data,
       success: function(res) {
@@ -135,7 +137,7 @@ Page({
   },
   showPicture: function() {
     var urls = [
-      "https://tianjin.goexpats.com/qrcode/poster/new/" + this.data.demoImage
+      app.globalData.urlApi + "qrcode/poster/new/" + this.data.demoImage
     ];
     wx.previewImage({
       current: '', // 当前显示图片的http链接
@@ -151,8 +153,13 @@ Page({
       title: 'Loading',
       mask: true
     });
+
+    that.setData({
+      urlApi: app.globalData.urlApi
+    });
+
     wx.request({
-      url: 'https://tianjin.goexpats.com/api.php?object=event&action=get&id=' + options.id,
+      url: app.globalData.urlApi + 'api.php?object=event&action=get&id=' + options.id,
       success: function(res) {
         that.setData({
           id: options.id,

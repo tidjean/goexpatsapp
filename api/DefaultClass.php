@@ -3,6 +3,7 @@
 class DefaultClass
 {
     public $conn;
+    public $urlApi = 'https://tianjin.goexpats.com/';
 
     public function DefaultClass()
     {
@@ -37,8 +38,8 @@ class DefaultClass
             $d = str_replace(' </span>', '&nbsp;</span> ', $d);
             $d = str_replace(' <span', '&nbsp;<span', $d);
             $d = html_entity_decode($d);
-            $d = str_replace('src="', 'src="https://tianjin.goexpats.com/', $d);
-            $d = str_replace('https://tianjin.goexpats.com/https://tianjin.goexpats.com', 'https://tianjin.goexpats.com', $d);
+            $d = str_replace('src="', 'src="' . $this->urlApi, $d);
+            $d = str_replace($this->urlApi.$this->urlApi, $this->urlApi, $d);
             $d = str_replace('<img', '<img style="width:100%;"', $d);
             return $d;
         }
@@ -184,7 +185,7 @@ class DefaultClass
             } else {
                 $dest = implode('.', $dest);
             }
-            $img = 'https://tianjin.goexpats.com/' . $dest;
+            $img = $this->urlApi . $dest;
         }
         // die($img);
         return $img;

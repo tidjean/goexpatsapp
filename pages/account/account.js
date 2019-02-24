@@ -1,5 +1,7 @@
 // pages/account/account.js
 var user = require('../../services/user.js');
+var app = getApp();
+
 Page({
 
   /**
@@ -33,7 +35,7 @@ Page({
     };
 
     wx.request({
-      url: 'https://tianjin.goexpats.com/api.php?object=user&action=save',
+      url: app.globalData.urlApi + 'api.php?object=user&action=save',
       method: 'POST',
       data: data,
       success: function(res) {
@@ -107,7 +109,7 @@ Page({
     }
 
     wx.request({
-      url: 'https://tianjin.goexpats.com/api.php?object=user&action=link',
+      url: app.globalData.urlApi + 'api.php?object=user&action=link',
       data: data,
       method: 'POST',
       success: function(res) {
@@ -152,7 +154,7 @@ Page({
         wx.showNavigationBarLoading();
         console.log(data, that.data.user)
         wx.request({
-          url: 'https://tianjin.goexpats.com/api.php?object=user&action=create',
+          url: app.globalData.urlApi + 'api.php?object=user&action=create',
           method: 'POST',
           data: data,
           success: function(res) {

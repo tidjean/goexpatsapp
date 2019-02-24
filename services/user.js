@@ -12,7 +12,7 @@ function login(url) {
           };
           //get info from api
           return wx.request({
-            url: 'https://tianjin.goexpats.com/api.php?object=user&action=get',
+            url: app.globalData.urlApi + 'api.php?object=user&action=get',
             method: 'POST',
             data: data,
             success: function(res2) {

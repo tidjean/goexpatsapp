@@ -1,5 +1,6 @@
 // pages/classifieds/classified.js
 var user = require('../../services/user.js');
+var app = getApp();
 
 Page({
 
@@ -66,7 +67,7 @@ Page({
       confirmText: 'Yes',
       success: function(res) {
         wx.request({
-          url: 'https://tianjin.goexpats.com/api.php?object=content&action=remove&id=' + that.data.classified.id,
+          url: app.globalData.urlApi + 'api.php?object=content&action=remove&id=' + that.data.classified.id,
           success: function(res) {
             wx.showToast({
               title: 'Success',
@@ -90,7 +91,7 @@ Page({
   getClassified: function(id, code) {
     var that = this;
     wx.request({
-      url: 'https://tianjin.goexpats.com/api.php?object=classified&action=get&id=' + id + '&code=' + code,
+      url: app.globalData.urlApi + 'api.php?object=classified&action=get&id=' + id + '&code=' + code,
       success: function(res) {
         res.data.obj.id = id;
         that.setData({
@@ -104,7 +105,7 @@ Page({
     var urls = [];
     this.data.classified.pictures.forEach(function(e, i) {
       // http simple, not https
-      urls.push("https://tianjin.goexpats.com/media/reviews/photos/" + e);
+      urls.push(app.globalData.urlApi + "media/reviews/photos/" + e);
     });
     wx.previewImage({
       current: '', // 当前显示图片的http链接
@@ -121,6 +122,9 @@ Page({
       mask: true
     });
     console.log('id:::', options.id);
+      that.setData({
+          urlApi: app.globalData.urlApi
+      });
 
     var userData = user.getUser('/pages/classifieds/classified?id=' + options.id);
     if (userData) {
@@ -131,7 +135,7 @@ Page({
     }
 
     wx.request({
-      url: 'https://tianjin.goexpats.com/api.php?object=gallery&action=get',
+      url: app.globalData.urlApi + 'api.php?object=gallery&action=get',
       success: function(res) {
         that.setData({
           gal: res.data.obj
@@ -187,7 +191,7 @@ Page({
   onShareAppMessage: function() {
     return {
       title: this.data.classified.title,
-      imageUrl: 'https://tianjin.goexpats.com/media/reviews/photos/' + this.data.classified.pictures[0],
+      imageUrl: app.globalData.urlApi + 'media/reviews/photos/' + this.data.classified.pictures[0],
       success: function(res) {},
       fail: function(res) {}
     }

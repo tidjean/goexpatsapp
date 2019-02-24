@@ -1,4 +1,5 @@
-var app = getApp()
+var app = getApp();
+
 Page({
   data: {
     markers: [],
@@ -109,7 +110,8 @@ Page({
   },
   search: function(name) {
     var that = this;
-    var url = 'https://tianjin.goexpats.com/api.php?object=place&action=getAll';
+    console.log(app.globalData)
+    var url = app.globalData.urlApi + 'api.php?object=place&action=getAll';
     console.log('name: ', name)
     if (name != '' && name != undefined) {
       url = url + '&name=' + name;
@@ -243,7 +245,7 @@ Page({
       that.search('');
     }
     wx.request({
-      url: 'https://tianjin.goexpats.com/api.php?object=gallery&action=get',
+      url: app.globalData.urlApi + 'api.php?object=gallery&action=get',
       success: function(res) {
         that.setData({
           gal: res.data.obj

@@ -32,7 +32,7 @@ class Classified extends DefaultClass
                 $user = new JUser($row['created_by']);
                 $tmp['name'] = $user->name;
                 if (file_exists('/data/tianjin/images/profile/' . $row['created_by'] . '.png')) {
-                    $tmp['userImg'] = 'https://tianjin.goexpats.com/images/profile/' . $row['created_by'] . '.png';
+                    $tmp['userImg'] = $this->urlApi . 'images/profile/' . $row['created_by'] . '.png';
                 } else {
                     $tmp['userImg'] = '/pictures/menu/account.png';
                 }
