@@ -142,7 +142,7 @@ class Content extends DefaultClass
 
         $header = '<head>
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	    <base href="' .$this->urlApi .'" />
+	    <base href="' . $this->urlApi . '" />
         <link href="/index.php?format=feed&amp;type=rss" rel="alternate" type="application/rss+xml" title="RSS 2.0" />
         <link href="/index.php?format=feed&amp;type=atom" rel="alternate" type="application/atom+xml" title="Atom 1.0" />
         <link href="/plugins/system/rokbox/assets/styles/rokbox.css" rel="stylesheet" type="text/css" />
@@ -267,7 +267,7 @@ class Content extends DefaultClass
 
     public function report()
     {
-        $body = $_POST['report'] . ' -- ' . $_POST['user'] . ' -- ' . $_POST['page']['route'] . ' -- ' . json_encode($_POST['page']['params']);
+        $body = $_POST['report'] . ' -- ' . $_POST['userId'] . ' -- ' . $_POST['user'] . ' -- ' . $_POST['page']['route'] . ' -- ' . json_encode($_POST['page']['params']);
         $config = JFactory::getConfig();
         $to = $config->get('mailfrom');
         $sender = array(
@@ -303,7 +303,8 @@ class Content extends DefaultClass
         }
     }
 
-    public function search() {
+    public function search()
+    {
         $entries = array();
         $entries['classifieds'] = array();
         $entries['places'] = array();

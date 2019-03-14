@@ -68,7 +68,7 @@ class Classified extends DefaultClass
             $ret['desc'] = $row['introtext'];
             $ret['title'] = $row['title'];
             $ret['date'] = date('D, d M Y', strtotime($row['created']));
-            $ret['owner'] = $userId == $row['created_by'];
+            $ret['owner'] = ($userId == $ret['created_by'] && $userId != 0);
         }
 
         //get the pictures
@@ -101,7 +101,7 @@ class Classified extends DefaultClass
 
         //get the related entry
         $ret['relatedEntries'] = $this->getRelatedEntries($_GET['id']);
-        
+
         echo json_encode(array('success' => true, 'obj' => $ret), JSON_UNESCAPED_UNICODE);
     }
 

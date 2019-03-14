@@ -28,7 +28,8 @@ Page({
     var data = {
       report: e.detail.value.report,
       page: page,
-      user: userData.nickName
+      user: userData.nickName,
+      userId: userData.uid
     }
     wx.request({
       url: app.globalData.urlApi + 'api.php?object=content&action=report',

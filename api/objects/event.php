@@ -104,7 +104,7 @@ class Event extends DefaultClass
             $ret['contact_tel'] = $row['jr_telephoneinf'];
             $ret['contact_web'] = $row['jr_web'];
             $ret['price'] = $row['jr_eventprice'];
-            $ret['owner'] = $userId == $row['created_by'];
+            $ret['owner'] = ($userId == $ret['created_by'] && $userId != 0);
         }
 
         //get the pictures

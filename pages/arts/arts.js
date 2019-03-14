@@ -31,11 +31,6 @@ Page({
       url: '../' + event.currentTarget.dataset.url
     })
   },
-  goToArt: function(event) {
-    wx.navigateTo({
-      url: '../arts/art?id=' + event.currentTarget.dataset.id
-    })
-  },
   /**
    * 生命周期函数--监听页面加载
    */

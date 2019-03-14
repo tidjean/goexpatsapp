@@ -3,6 +3,7 @@ class Place extends DefaultClass
 {
     public function getAll()
     {
+        $db = JFactory::getDbo();
         if (!isset($_GET['page'])) {
             $_GET['page'] = 0;
         }
@@ -62,29 +63,26 @@ class Place extends DefaultClass
             $tags = $this->getSubTags($pid);
         }
 
-
         //votes system
         if (isset($_GET['tag'])) {
-            $db = JFactory::getDbo();
-
             $query = $db->getQuery(true)
-            ->select($db->quoteName(array('title', 'id')))
-            ->from($db->quoteName('#__votes_master'))
-            ->where($db->quoteName('category_id') . ' LIKE ' . $db->quote($_GET['tag']), 'AND')
-            ->where($db->quoteName('state') . ' =  1');
+                ->select($db->quoteName(array('title', 'id')))
+                ->from($db->quoteName('#__votes_master'))
+                ->where($db->quoteName('category_id') . ' LIKE ' . $db->quote($_GET['tag']), 'AND')
+                ->where($db->quoteName('state') . ' =  1');
             $db->setQuery($query);
             $master = $db->loadObjectList();
-            
-            if (count($master) > 0 ){
+
+            if (count($master) > 0) {
                 $master = $master[0];
                 $userId = $this->getUserUID();
 
                 $query = $db->getQuery(true)
-                ->select($db->quoteName(array('listing_id', 'id')))
-                ->from($db->quoteName('#__votes_user'))
-                ->where($db->quoteName('user') . ' = ' . $db->quote($userId), 'AND')
-                ->where($db->quoteName('master_id') . '=' . $db->quote($master->id), 'AND')
-                ->where($db->quoteName('state') . ' =  1');
+                    ->select($db->quoteName(array('listing_id', 'id')))
+                    ->from($db->quoteName('#__votes_user'))
+                    ->where($db->quoteName('user') . ' = ' . $db->quote($userId), 'AND')
+                    ->where($db->quoteName('master_id') . '=' . $db->quote($master->id), 'AND')
+                    ->where($db->quoteName('state') . ' =  1');
                 $db->setQuery($query);
                 $myvote = $db->loadObjectList();
                 $master->myvote = $myvote[0];
@@ -92,10 +90,10 @@ class Place extends DefaultClass
         } else {
             $master = array();
         }
-        
+
         echo json_encode(
             array('success' => true, 'obj' => $this->utf8ize($ret), 'options' => array(
-                'tags' => $tags, 'votes' => $master
+                'tags' => $tags, 'votes' => $master,
             )), JSON_UNESCAPED_UNICODE);
     }
 
@@ -114,6 +112,8 @@ class Place extends DefaultClass
 
     public function get()
     {
+        $db = JFactory::getDbo();
+
         $sql = "SELECT * FROM bak_jreviews_content as jc
         LEFT JOIN bak_content as c ON jc.contentid = c.id
         LEFT JOIN bak_jreviews_listing_totals as r ON r.listing_id = c.id
@@ -138,7 +138,7 @@ class Place extends DefaultClass
             //tags
             $listTags = implode(',', $listTags);
             $row['tags'] = array();
-            $idsTags =  array();
+            $idsTags = array();
             if ($listTags) {
                 $sql = "SELECT `text`, `value` FROM `bak_jreviews_fieldoptions` WHERE `value` in (" . $listTags . ")";
                 $result2 = $this->conn->query($sql);
@@ -309,17 +309,7 @@ class Place extends DefaultClass
             } else {
                 $tmp['end'] = '';
             }
-            // $image = json_decode($row['images'])->image_fulltext;
 
-            // if ($image == false) {
-            //     $image = '/miniapp/default.gif';
-            // } else {
-            //     $image = $image;
-            // }
-            // $dest = explode('.', $image);
-            // $dest[count($dest) - 2] = $dest[count($dest) - 2] . '_50_50';
-            // $dest = implode('.', $dest);
-            // $tmp['img'] = $this->image_resize($image, $dest, 50, 50, 1);
             $tmp['img'] = $this->getImage($row);
 
             $ret['old_events'][] = $tmp;
@@ -347,39 +337,87 @@ class Place extends DefaultClass
         }
 
         // test if the user is owner
-        $ret['owner'] = $userId == $ret['created_by'];
+        $ret['owner'] = ($userId == $ret['created_by'] && $userId != 0);
         $ret['voucher'] = $voucher;
 
         //get the related entry
         $ret['relatedEntries'] = $this->getRelatedEntries($_GET['id']);
 
-
         //get the votes
         $db = JFactory::getDbo();
 
         $query = $db->getQuery(true)
-        ->select($db->quoteName(array('title', 'id')))
-        ->from($db->quoteName('#__votes_master'))
-        ->where($db->quoteName('category_id') . ' in (' . $listTags . ')', 'AND')
-        ->where($db->quoteName('state') . ' =  1');
+            ->select($db->quoteName(array('title', 'id')))
+            ->from($db->quoteName('#__votes_master'))
+            ->where($db->quoteName('category_id') . ' in (' . $listTags . ')', 'AND')
+            ->where($db->quoteName('state') . ' =  1');
         $db->setQuery($query);
         $masters = $db->loadObjectList();
 
-        foreach($masters as $k => $m) {
-                
-                $userId = $this->getUserUID();
+        foreach ($masters as $k => $m) {
 
-                $query = $db->getQuery(true)
+            $userId = $this->getUserUID();
+
+            $query = $db->getQuery(true)
                 ->select($db->quoteName(array('listing_id', 'id')))
                 ->from($db->quoteName('#__votes_user'))
                 ->where($db->quoteName('user') . ' = ' . $db->quote($userId), 'AND')
                 ->where($db->quoteName('master_id') . '=' . $db->quote($m->id), 'AND')
                 ->where($db->quoteName('state') . ' =  1');
-                $db->setQuery($query);
-                $myvote = $db->loadObjectList();
-                $masters[$k]->myvote = $myvote[0];
+            $db->setQuery($query);
+            $myvote = $db->loadObjectList();
+            $masters[$k]->myvote = $myvote[0];
         }
         $ret['votes'] = $masters;
+
+        //get the subway
+        if ($ret['jr_nearestsubwaystation'] != '') {
+            $stations = '';
+            $ids = explode("*", $ret['jr_nearestsubwaystation']);
+            foreach ($ids as $id) {
+                if ($id > 0) {
+                    $query = $db->getQuery(true);
+                    $query->select($db->quoteName(array('title')));
+                    $query->from($db->quoteName('#__content'));
+                    $query->where($db->quoteName('id') . ' = "' . $id . '"');
+                    $db->setQuery($query);
+                    $r = $db->loadRow();
+                    if ($stations != '') {
+                        $stations .= ', ';
+                    }
+                    $stations .= $r[0];
+                }
+            }
+            $ret['jr_nearestsubwaystation'] = $stations;
+        }
+        if ($ret['jr_subwaylines'] != '') {
+            $lines = '';
+            $ids = explode("*", $ret['jr_subwaylines']);
+            foreach ($ids as $id) {
+                if ($id > 0) {
+                    $query = $db->getQuery(true);
+                    $query->select($db->quoteName(array('title')));
+                    $query->from($db->quoteName('#__content'));
+                    $query->where($db->quoteName('id') . ' = "' . $id . '"');
+                    $db->setQuery($query);
+                    $r = $db->loadRow();
+                    if ($lines != '') {
+                        $lines .= ', ';
+                    }
+                    $lines .= $r[0];
+                }
+            }
+            $ret['jr_subwaylines'] = $lines;
+        }
+        if ($ret['jr_distancefromsubway'] > 0) {
+            if ($ret['jr_distancefromsubway'] < 1000) {
+                $ret['jr_distancefromsubway'] .= 'm';
+            } else {
+                $ret['jr_distancefromsubway'] /= 1000;
+                $ret['jr_distancefromsubway'] = round($ret['jr_distancefromsubway'], 1);
+                $ret['jr_distancefromsubway'] .= 'Km';
+            }
+        }
 
         echo json_encode(array('success' => true, 'obj' => $this->utf8ize($ret)), JSON_UNESCAPED_UNICODE);
     }
@@ -572,7 +610,8 @@ class Place extends DefaultClass
         }
     }
 
-    public function vote() {
+    public function vote()
+    {
         $userId = $this->getUserUID();
         if ($userId == 0) {
             echo json_encode(array('success' => false, 'message' => 'Cannot vote anonymously'), JSON_UNESCAPED_UNICODE);
@@ -593,11 +632,9 @@ class Place extends DefaultClass
         $data->modified_time = $now;
         $data->state = 1;
 
-
         // Insert the object into the user profile table.
         $result = JFactory::getDbo()->insertObject('#__votes_user', $data);
-                
-                    
+
         echo json_encode(array('success' => true, 'obj' => $result), JSON_UNESCAPED_UNICODE);
     }
 }

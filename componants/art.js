@@ -18,6 +18,10 @@ Component({
    * Component methods
    */
   methods: {
-
+    goToArt: function (event) {
+      wx.navigateTo({
+        url: '../arts/art?id=' + event.currentTarget.dataset.id
+      })
+    },
   }
 })

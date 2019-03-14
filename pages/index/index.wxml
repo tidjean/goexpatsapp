@@ -67,7 +67,7 @@
                 <text class="more" bindtap='goArticles'>More ></text>
             </view>
             <swiper class="articles" circular interval="3500" autoplay>
-                <swiper-item wx:for="{{articles}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.id}}" bindtap="goArticle">
+                <swiper-item wx:for="{{articles}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.id}}">
                     <art art="{{art}}"></art>
                 </swiper-item>
             </swiper>

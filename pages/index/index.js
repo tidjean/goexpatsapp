@@ -12,7 +12,7 @@ Page({
     articles: [],
     gal: {}
   },
-  search: function (event) {
+  search: function(event) {
     wx.navigateTo({
       url: '../search/search?q=' + event.detail.value,
     })
@@ -22,7 +22,7 @@ Page({
       url: '../' + event.currentTarget.dataset.url
     })
   },
-  goPlace: function (event) {
+  goPlace: function(event) {
     wx.navigateTo({
       url: '../places/place?id=' + event.currentTarget.dataset.id
     })
@@ -35,12 +35,6 @@ Page({
   goEvents: function() {
     wx.navigateTo({
       url: '../events/events'
-    })
-  },
-  goArticle: function(event) {
-    console.log(event.currentTarget.dataset)
-    wx.navigateTo({
-      url: '../page/article?id=' + event.currentTarget.dataset.id
     })
   },
   goArticles: function() {
@@ -72,7 +66,7 @@ Page({
     wx.showNavigationBarLoading();
     user.getUser('');
     wx.request({
-        url: app.globalData.urlApi + 'api.php?object=feed&action=get2',
+      url: app.globalData.urlApi + 'api.php?object=feed&action=get2',
       success: function(res) {
         that.setData({
           reviews: res.data.obj.reviews,
