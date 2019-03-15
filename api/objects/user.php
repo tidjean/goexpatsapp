@@ -54,7 +54,6 @@ class User extends DefaultClass
             $udata['password'] = $_POST['password'];
             $udata['password2'] = $_POST['password'];
         }
-        // var_dump($user);die();
         try {
             $user->bind($udata);
             $user->save();

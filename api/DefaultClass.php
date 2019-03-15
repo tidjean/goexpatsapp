@@ -14,17 +14,17 @@ class DefaultClass
     }
     public function hitpp($cid, $old_hit, $old_fake)
     {
-        //change hit = 1
-        // $fake_hit = rand(0, 2);
-        // $new_hit = $old_hit + $fake_hit + 1;
-        // $new_fake = $old_fake + $fake_hit;
-        // $sql = "UPDATE `bak_content` SET `hits` = '" . $new_hit . "'  WHERE `bak_content`.`id` = " . $cid . ";";
-        // $sql2 = "UPDATE `bak_content` SET  `fakehits` = '" . $new_fake . "'    WHERE `bak_content`.`id` = " . $cid . ";";
-        // $sql3 = "UPDATE `bak_content` SET  `appview` = `appview`+1    WHERE `bak_content`.`id` = " . $cid . ";";
+        // change hit = 1
+        $fake_hit = 0;//rand(0, 2);
+        $new_hit = $old_hit + $fake_hit + 1;
+        $new_fake = $old_fake + $fake_hit;
+        $sql = "UPDATE `bak_content` SET `hits` = '" . $new_hit . "'  WHERE `bak_content`.`id` = " . $cid . ";";
+        $sql2 = "UPDATE `bak_content` SET  `fakehits` = '" . $new_fake . "'    WHERE `bak_content`.`id` = " . $cid . ";";
+        $sql3 = "UPDATE `bak_content` SET  `appview` = `appview`+1    WHERE `bak_content`.`id` = " . $cid . ";";
 
-        // $this->conn->query($sql);
-        // $this->conn->query($sql2);
-        // $this->conn->query($sql3);
+        $this->conn->query($sql);
+        $this->conn->query($sql2);
+        $this->conn->query($sql3);
     }
 
     public function utf8ize($d)
