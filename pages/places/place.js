@@ -262,7 +262,7 @@ Page({
             master_id: event.currentTarget.dataset.id
         }
         var userData = user.getUser();
-        if (userData.account == 'noregistered') {
+        if (userData.account == 'noregistered' || userData.account == 'noPermission') {
             wx.showModal({
                 title: 'Need to be register',
                 content: 'Please create or link your account first to be abble to vote',
@@ -275,35 +275,38 @@ Page({
                     })
                 },
             })
+        } else {
+            wx.showLoading({
+                title: 'Loading ....',
+                mask: true
+            });
+            wx.showNavigationBarLoading();
+            wx.request({
+                url: app.globalData.urlApi + 'api.php?object=place&action=vote&code=' + userData.wechatId,
+                data: data,
+                method: 'POST',
+                success: function(res) {
+                    wx.showModal({
+                        title: 'Thank you',
+                        content: 'Thank you for your vote',
+                        confirmText: 'you\'re welcome',
+                        showCancel: false,
+                        complete: function(res) {
+                            if (res.confirm) {
+                                wx.navigateTo({
+                                    url: '../places/place?id=' + that.data.place.id
+                                })
+                            }
+                        },
+                    })
+                },
+                fail: function(res) {},
+                complete: function(res) {
+                    wx.hideLoading();
+                    wx.hideNavigationBarLoading();
+                },
+            })
         }
-        wx.showLoading({
-            title: 'Loading ....',
-            mask: true
-        });
-        wx.showNavigationBarLoading();
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=place&action=vote&code=' + userData.wechatId,
-            data: data,
-            method: 'POST',
-            success: function(res) {
-                wx.showModal({
-                    title: 'Thank you',
-                    content: 'Thank you for your vote',
-                    confirmText: 'you\'re welcome',
-                    showCancel: false,
-                    complete: function(res) {
-                        wx.navigateTo({
-                            url: '../places/place?id=' + that.data.place.id
-                        })
-                    },
-                })
-            },
-            fail: function(res) {},
-            complete: function(res) {
-                wx.hideLoading();
-                wx.hideNavigationBarLoading();
-            },
-        })
     },
     /**
      * 生命周期函数--监听页面加载

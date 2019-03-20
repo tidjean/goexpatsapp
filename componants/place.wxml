@@ -9,9 +9,9 @@
         </view>
     </view>
     <view class="vote" wx:if="{{vote.id > 0}}">
-        <button catchtap='vote' wx:if="{{vote.myvote.listing_id == null}}" data-id='{{art.id}}'>vote</button>
-        <button wx:if="{{vote.myvote.listing_id == art.id}}">voted</button>
-        <button wx:if="{{vote.myvote.listing_id != null && vote.myvote.listing_id != art.id}}" >not voted</button>
+        <button catchtap='vote' wx:if="{{vote.myvote.listing_id == null}}" data-id='{{art.id}}'><image src="/pictures/buttons/vote.png"></image> Vote</button>
+        <button wx:if="{{vote.myvote.listing_id == art.id}}"><image src="/pictures/buttons/vote.png"></image>Voted!</button>
+        <button wx:if="{{vote.myvote.listing_id != null && vote.myvote.listing_id != art.id}}"  class="disable"><image src="/pictures/buttons/vote.png"></image> Voted</button>
 
     </view>
 </view>

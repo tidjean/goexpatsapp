@@ -310,6 +310,7 @@ class Content extends DefaultClass
         $entries['places'] = array();
         $entries['articles'] = array();
         $entries['events'] = array();
+        $entries['others'] = array();
 
         $sql = "SELECT * FROM `bak_jreviews_content` AS jc
                     LEFT JOIN `bak_content` as c ON jc.contentid = c.id
@@ -345,6 +346,12 @@ class Content extends DefaultClass
                 $tmp['img'] = $this->getImage($row2);
                 $entries['articles'][] = $tmp;
             } else {
+                $tmp = array();
+                $tmp['title'] = $row2['title'];
+                $tmp['id'] = $row2['id'];
+                $tmp['catid'] = $row2['catid'];
+                $tmp['img'] = $this->getImage($row2);
+                $entries['others'][] = $tmp;
                 // var_dump($row2);
                 // die();
             }

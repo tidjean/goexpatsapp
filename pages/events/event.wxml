@@ -66,7 +66,8 @@
             <view class="desc_summary">
                 <rich-text nodes="{{event.introtext}}" bindtap="goDesc">
                 </rich-text>
-                <button bindtap='goDesc' bindtap="goDesc">Read more</button>
+                <button bindtap='goDesc' bindtap="goDesc">
+                    <image src="/pictures/buttons/readmore.png"></image> Read more</button>
             </view>
             <view class="separator"></view>
 
@@ -175,7 +176,8 @@
                     <view class="desc_summary">
                         <rich-text nodes="{{event.introtext}}" bindtap="goDesc">
                         </rich-text>
-                        <button bindtap='goDesc' bindtap="goDesc" wx:if='{{event.readmore}}'>Read more</button>
+                        <button bindtap='goDesc' bindtap="goDesc" wx:if='{{event.readmore}}'>
+                            <image src="/pictures/buttons/readmore.png"></image> Read more</button>
                     </view>
                 </view>
                 <view class="separator"></view>
@@ -195,7 +197,8 @@
                         </map>
                     </view>
                 </view>
-                <button class="mapButton" bindtap='showmap'>Open map</button>
+                <button class="mapButton" bindtap='showmap'>
+                    <image src='/pictures/buttons/map.png'></image>Open map</button>
             </view>
             <view class="separator"></view>
             <view wx:if="{{event.location.didi}}">
@@ -207,7 +210,7 @@
             </view>
 
             <button bindtap="postReview">
-                View/add comment
+                <image src="/pictures/buttons/comment.png"></image> Add comment
             </button>
 
             <view class="ad" data-url="{{gal.url}}" bindtap="goTo">

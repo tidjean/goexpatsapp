@@ -580,7 +580,7 @@ class Place extends DefaultClass
         $dest = $_GET['dest'];
         $to_review = $_GET['to_review'];
 
-        $dest = '/add-review/index.php?option=com_content&clean=titlereview&view=article&id=' . $to_review;
+        $dest = '/add-review/index.php?option=com_content&clean=titlereview&view=article&is_review=1&id=' . $to_review;
 
         $credentials['password'] = $secret;
 

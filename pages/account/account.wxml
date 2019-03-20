@@ -1,121 +1,121 @@
 <!--pages/account/account.wxml-->
 <view class="container">
-  <menu></menu>
-  <view class="separator"></view>
+    <menu></menu>
+    <view class="separator"></view>
 
-  <view wx:if="{{action != 'loading' && action != 'askPermission'}}">
+    <view wx:if="{{action != 'loading' && action != 'askPermission'}}">
 
-    <view wx:if="{{action == 'Save'}}">
-      <view class="avatar">
-        <image src='https://tianjin.goexpats.com/images/profile/{{user.uid}}.png?v={{version}}' bindtap='chooseAvatar'></image>
-        <view>Click to edit</view>
-      </view>
-      <view class="separator"></view>
-      <form bindsubmit="formSubmit">
-        <view class="infos label">
-          <image class="icon"></image>
-          <text wx:if="{{action != 'Save'}}">
+        <view wx:if="{{action == 'Save'}}">
+            <view class="avatar">
+                <image src='https://tianjin.goexpats.com/images/profile/{{user.uid}}.png?v={{version}}' bindtap='chooseAvatar'></image>
+                <view>Click to edit</view>
+            </view>
+            <view class="separator"></view>
+            <form bindsubmit="formSubmit">
+                <view class="infos label">
+                    <image class="icon"></image>
+                    <text wx:if="{{action != 'Save'}}">
               Create an account
           </text>
-          <text wx:if="{{action == 'Save'}}">
+                    <text wx:if="{{action == 'Save'}}">
               Edit my account
           </text>
+                </view>
+                <view class="inputContnaire first">
+                    <view class="label">Name:
+                        <text class="mandatory">*</text>
+                    </view>
+                    <input value="{{user.name}}" class="section" name="name" placeholder="Name" />
+                </view>
+                <view class="inputContnaire">
+                    <view class="label">Login:
+                    </view>
+                    <input wx:if="{{user.change}}" value="{{user.username}}" class="section" name="username" bindtap='showEditName' />
+                    <input disabled="true" wx:if="{{!user.change}}" value="{{user.username}}" class="section" name="username" bindtap='editName' />
+                </view>
+                <view class="inputContnaire">
+                    <view class="label">Email:
+                        <text class="mandatory">*</text>
+                    </view>
+                    <input value="{{user.email}}" class="section" name="email" placeholder="Email" />
+                </view>
+                <view class="inputContnaire">
+                    <view class="label">Password:
+                        <text class="mandatory">*</text>
+                    </view>
+                    <input class="section" password="true" name="password" placeholder="Password" />
+                </view>
+                <view class="btn-area">
+                    <button form-type='submit'>
+                        {{action}}
+                    </button>
+                </view>
+            </form>
         </view>
-        <view class="inputContnaire first">
-          <view class="label">Name:
-            <text class="mandatory">*</text>
-          </view>
-          <input value="{{user.name}}" class="section" name="name" placeholder="Name" />
-        </view>
-        <view class="inputContnaire">
-          <view class="label">Login:
-          </view>
-          <input wx:if="{{user.change}}" value="{{user.username}}" class="section" name="username" bindtap='showEditName' />
-          <input disabled="true" wx:if="{{!user.change}}" value="{{user.username}}" class="section" name="username" bindtap='editName' />
-        </view>
-        <view class="inputContnaire">
-          <view class="label">Email:
-            <text class="mandatory">*</text>
-          </view>
-          <input value="{{user.email}}" class="section" name="email" placeholder="Email" />
-        </view>
-        <view class="inputContnaire">
-          <view class="label">Password:
-            <text class="mandatory">*</text>
-          </view>
-          <input class="section" password="true" name="password" placeholder="Password" />
-        </view>
-        <view class="btn-area">
-          <button form-type='submit'>
-            {{action}}
-          </button>
-        </view>
-      </form>
-    </view>
-    <view wx:if="{{action != 'Save'}}">
-      <view class="infos label">
-        <image class="icon"></image>
-        <text>
-            Connect with your wechat account
+        <view wx:if="{{action != 'Save'}}">
+            <view class="infos label">
+                <image class="icon"></image>
+                <text>
+            Create a new account on tianjin.goexpats.com
         </text>
-      </view>
-      <view class="btn-area">
-        <button bindtap='createAccount'>
-          link
-        </button>
-      </view>
-      <view class="separator"></view>
-      <view class="or">
-        OR
-      </view>
-      <view class="separator"></view>
-      <view class="infos label">
-        <image class="icon"></image>
-        <text>
+            </view>
+            <view class="btn-area">
+                <button bindtap='createAccount'>
+                    Create account
+                </button>
+            </view>
+            <view class="separator"></view>
+            <view class="or">
+                OR
+            </view>
+            <view class="separator"></view>
+            <view class="infos label">
+                <image class="icon"></image>
+                <text>
             Sign in with you credentials from tianjin.goexpats.com
         </text>
-      </view>
-      <form bindsubmit="linkAccount">
-        <view class="inputContnaire  first">
-          <view class="label">Login:
-            <text class="mandatory">*</text>
-          </view>
-          <input class="section" name="name" placeholder="Login" />
+            </view>
+            <form bindsubmit="linkAccount">
+                <view class="inputContnaire  first">
+                    <view class="label">Login:
+                        <text class="mandatory">*</text>
+                    </view>
+                    <input class="section" name="name" placeholder="Login" />
+                </view>
+                <view class="inputContnaire">
+                    <view class="label">Password:
+                        <text class="mandatory">*</text>
+                    </view>
+                    <input class="section" password="true" name="password" placeholder="Password" />
+                </view>
+                <view class="btn-area">
+                    <button form-type='submit'>
+                        Sign in
+                    </button>
+                </view>
+            </form>
         </view>
-        <view class="inputContnaire">
-          <view class="label">Password:
-            <text class="mandatory">*</text>
-          </view>
-          <input class="section" password="true" name="password" placeholder="Password" />
+
+        <view class="separator" wx:if="{{action == 'Save'}}"></view>
+
+        <view class="bulle" wx:if="{{action == 'Save'}}">
+            Name is your public name visible by the community
         </view>
-        <view class="btn-area">
-          <button form-type='submit'>
-            Sign in
-          </button>
+        <view class="separator"></view>
+        <view class="bulle" wx:if="{{action == 'Save'}}">
+            Set up a correct email in order to receive notifications
         </view>
-      </form>
-    </view>
+        <view class="separator"></view>
+        <view class="bulle" wx:if="{{action == 'Save'}}">
+            Use this login/password to login to tianjin.goexpats.com
+        </view>
+        <view class="separator"></view>
 
-    <view class="separator" wx:if="{{action == 'Save'}}"></view>
-
-    <view class="bulle" wx:if="{{action == 'Save'}}">
-      Name is your public name visible by the community
     </view>
-    <view class="separator"></view>
-    <view class="bulle" wx:if="{{action == 'Save'}}">
-      Set up a correct email in order to receive notifications
+    <view wx:if="{{action == 'askPermission'}}">
+        <view class="bulle">
+            Please allow login via public info, in order to access your tailored part of the application
+        </view>
+        <button class="authorize" open-type="getUserInfo" bindgetuserinfo="bindGetUserInfo">Authorize</button>
     </view>
-    <view class="separator"></view>
-    <view class="bulle" wx:if="{{action == 'Save'}}">
-      Use this login/password to login to tianjin.goexpats.com
-    </view>
-    <view class="separator"></view>
-
-  </view>
-  <view wx:if="{{action == 'askPermission'}}">
-    <view class="bulle">
-      Please allow login via public info, in order to access your tailored part of the application
-    </view>
-    <button class="authorize" open-type="getUserInfo" bindgetuserinfo="bindGetUserInfo">Authorize</button>
-  </view>
 </view>

@@ -35,7 +35,8 @@ Component({
                 master_id: this.data.vote.id
             }
             var userData = user.getUser();
-            if (userData.account == 'noregistered') {
+            console.log(userData)
+            if (userData.account == 'noregistered' || userData.account == 'noPermission') {
                 wx.showModal({
                     title: 'Need to be register',
                     content: 'Please create or link your account first to be abble to vote',
@@ -43,40 +44,44 @@ Component({
                     cancelText: 'No',
                     confirmText: 'Ok',
                     success: function(res) {
-                        wx.navigateTo({
-                            url: '/pages/account/account',
+                        console.log(res)
+                        if (res.confirm) {
+                            wx.navigateTo({
+                                url: '/pages/account/account',
+                            })
+                        }
+                    },
+                })
+            } else {
+                wx.showLoading({
+                    title: 'Loading ....',
+                    mask: true
+                });
+                wx.showNavigationBarLoading();
+                wx.request({
+                    url: 'https://tianjin.goexpats.com/api.php?object=place&action=vote&code=' + userData.wechatId,
+                    data: data,
+                    method: 'POST',
+                    success: function(res) {
+                        wx.showModal({
+                            title: 'Thank you',
+                            content: 'Thank you for your vote',
+                            confirmText: 'you\'re welcome',
+                            showCancel: false,
+                            complete: function(res) {
+                                wx.navigateTo({
+                                    url: '../places/place?id=' + event.currentTarget.dataset.id
+                                })
+                            },
                         })
+                    },
+                    fail: function(res) {},
+                    complete: function(res) {
+                        wx.hideLoading();
+                        wx.hideNavigationBarLoading();
                     },
                 })
             }
-            wx.showLoading({
-                title: 'Loading ....',
-                mask: true
-            });
-            wx.showNavigationBarLoading();
-            wx.request({
-                url: 'https://tianjin.goexpats.com/api.php?object=place&action=vote&code=' + userData.wechatId,
-                data: data,
-                method: 'POST',
-                success: function(res) {
-                    wx.showModal({
-                        title: 'Thank you',
-                        content: 'Thank you for your vote',
-                        confirmText: 'you\'re welcome',
-                        showCancel:false,
-                        complete: function(res) {
-                            wx.navigateTo({
-                                url: '../places/place?id=' + event.currentTarget.dataset.id
-                            })
-                        },
-                    })
-                },
-                fail: function(res) {},
-                complete: function(res) {
-                    wx.hideLoading();
-                    wx.hideNavigationBarLoading();
-                },
-            })
         }
     }
 })

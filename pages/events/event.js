@@ -3,429 +3,429 @@ var app = getApp();
 
 Page({
 
-  /**
-   * 页面的初始数据
-   */
-  data: {
-    event: {},
-    gal: {},
-    markers: [],
-    currentTab: 'infos',
-    longTitle: 'short'
-  },
-  goTo: function(event) {
-    wx.navigateTo({
-      url: '../' + event.currentTarget.dataset.url
-    })
-  },
-  gotoPlace: function(event) {
-    wx.navigateTo({
-      url: '../places/place?id=' + this.data.event.location.id
-    })
-  },
-  goticket: function(event) {
-    wx.navigateTo({
-      url: '../tickets/ticket?id=' + event.currentTarget.dataset.ticketid,
-    })
-  },
-  tab: function(event) {
-    this.setData({
-      currentTab: event.currentTarget.dataset.tab
-    });
-  },
-  postReview: function() {
-    wx.navigateTo({
-      url: '../places/review_post?id=' + this.data.event.id
-    });
-  },
-  showPicture: function() {
-    var urls = [];
-    this.data.event.pictures.forEach(function(e, i) {
-      urls.push(app.globalData.urlApi + "media/reviews/photos/" + e);
-    });
-    wx.previewImage({
-      current: '', // 当前显示图片的http链接
-      urls: urls // 需要预览的图片http链接列表 
-    })
-  },
-  makecall: function() {
-    wx.makePhoneCall({
-      phoneNumber: this.data.event.contact_tel
-    });
-  },
-  copyMail: function() {
-    wx.setClipboardData({
-      data: this.data.event.contact_email,
-    });
-    wx.showToast({
-      title: 'Copied.',
-      icon: 'success',
-      duration: 2000
-    })
-  },
-  copyWechat: function() {
-    wx.setClipboardData({
-      data: this.data.event.contact_wechat,
-    });
-    wx.showToast({
-      title: 'Copied.',
-      icon: 'success',
-      duration: 2000
-    })
-  },
-  openUrl: function() {
-    wx.setClipboardData({
-      data: this.data.event.contact_web,
-    });
-    wx.showToast({
-      title: 'Copied.',
-      icon: 'success',
-      duration: 2000
-    })
-  },
-  showmap: function() {
-    var that = this;
-    wx.openLocation({
-      latitude: parseFloat(that.data.event.location.jr_latitude),
-      longitude: parseFloat(that.data.event.location.jr_longitude),
-      scale: 28,
-      name: that.data.event.location.name,
-      address: that.data.event.location.address
-    });
-  },
-  GotoAddress: function(event) {
-    var where = event.currentTarget.dataset.where;
-    if (where == 'home') {
-      where = 'index';
-    }
-    wx.navigateTo({
-      url: '../' + where + '/' + where
-    });
-  },
-  goDesc: function() {
-    wx.navigateTo({
-      url: '../page/description?id=' + this.data.event.id
-    })
-  },
-  showmap: function() {
-    var that = this;
-    wx.openLocation({
-      latitude: parseFloat(that.data.event.location.jr_latitude),
-      longitude: parseFloat(that.data.event.location.jr_longitude),
-      scale: 28,
-      name: that.data.event.location.name,
-      // address: that.data.event.location.address
-    });
-  },
-  moment: function() {
-    wx.navigateTo({
-      url: '../moment/moment?id=' + this.data.event.id
-    })
-  },
-  addTicket: function(e) {
-    var that = this;
-    var index = e.currentTarget.dataset.ticket;
-    if (this.data.event.tickets[index].nb < this.data.event.tickets[index].left) {
-      that.data.event.tickets[index].nb += 1;
-      this.setData({
-        event: that.data.event
-      })
-    }
-  },
-  removeTicket: function(e) {
-    var that = this;
-    var index = e.currentTarget.dataset.ticket;
-
-    if (this.data.event.tickets[index].nb > 1) {
-      this.data.event.tickets[index].nb -= 1;
-      this.setData({
-        event: that.data.event
-      })
-    }
-  },
-  buyTicket: function(e) {
-    var that = this;
-    var index = e.currentTarget.dataset.ticket;
-    wx.showLoading({
-      title: 'Loading',
-      mask: true
-    });
-    wx.showNavigationBarLoading();
-
-    var userData = user.getUser('/pages/events/event?id=' + that.data.event.id);
-    if (userData) {
-      if (userData.account != 'registered') {
-        wx.hideLoading();
-        wx.hideNavigationBarLoading();
-        wx.showModal({
-          title: 'Account does not exist',
-          content: 'Please create an account. You must have an accout to access to your tickets.',
-          confirmText: "Ok",
-          showCancel: false,
-          success: function(res) {
-            if (res.confirm) {
-              wx.navigateTo({
-                url: '../account/account'
-              })
-            }
-          }
+    /**
+     * 页面的初始数据
+     */
+    data: {
+        event: {},
+        gal: {},
+        markers: [],
+        currentTab: 'infos',
+        longTitle: 'short'
+    },
+    goTo: function(event) {
+        wx.navigateTo({
+            url: '../' + event.currentTarget.dataset.url
         })
-      } else {
-        function makeid() {
-          var text = "";
-          var possible = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-          for (var i = 0; i < 32; i++)
-            text += possible.charAt(Math.floor(Math.random() * possible.length));
-          return text;
+    },
+    gotoPlace: function(event) {
+        wx.navigateTo({
+            url: '../places/place?id=' + this.data.event.location.id
+        })
+    },
+    goticket: function(event) {
+        wx.navigateTo({
+            url: '../tickets/ticket?id=' + event.currentTarget.dataset.ticketid,
+        })
+    },
+    tab: function(event) {
+        this.setData({
+            currentTab: event.currentTarget.dataset.tab
+        });
+    },
+    postReview: function() {
+        wx.navigateTo({
+            url: '../places/review_post?id=' + this.data.event.id
+        });
+    },
+    showPicture: function() {
+        var urls = [];
+        this.data.event.pictures.forEach(function(e, i) {
+            urls.push(app.globalData.urlApi + "media/reviews/photos/" + e);
+        });
+        wx.previewImage({
+            current: '', // 当前显示图片的http链接
+            urls: urls // 需要预览的图片http链接列表 
+        })
+    },
+    makecall: function() {
+        wx.makePhoneCall({
+            phoneNumber: this.data.event.contact_tel
+        });
+    },
+    copyMail: function() {
+        wx.setClipboardData({
+            data: this.data.event.contact_email,
+        });
+        wx.showToast({
+            title: 'Copied.',
+            icon: 'success',
+            duration: 2000
+        })
+    },
+    copyWechat: function() {
+        wx.setClipboardData({
+            data: this.data.event.contact_wechat,
+        });
+        wx.showToast({
+            title: 'Copied.',
+            icon: 'success',
+            duration: 2000
+        })
+    },
+    openUrl: function() {
+        wx.setClipboardData({
+            data: this.data.event.contact_web,
+        });
+        wx.showToast({
+            title: 'Copied.',
+            icon: 'success',
+            duration: 2000
+        })
+    },
+    showmap: function() {
+        var that = this;
+        wx.openLocation({
+            latitude: parseFloat(that.data.event.location.jr_latitude),
+            longitude: parseFloat(that.data.event.location.jr_longitude),
+            scale: 28,
+            name: that.data.event.location.name,
+            address: that.data.event.location.address
+        });
+    },
+    GotoAddress: function(event) {
+        var where = event.currentTarget.dataset.where;
+        if (where == 'home') {
+            where = 'index';
         }
+        wx.navigateTo({
+            url: '../' + where + '/' + where
+        });
+    },
+    goDesc: function() {
+        wx.navigateTo({
+            url: '../page/description?id=' + this.data.event.id
+        })
+    },
+    showmap: function() {
+        var that = this;
+        wx.openLocation({
+            latitude: parseFloat(that.data.event.location.jr_latitude),
+            longitude: parseFloat(that.data.event.location.jr_longitude),
+            scale: 28,
+            name: that.data.event.location.name,
+            // address: that.data.event.location.address
+        });
+    },
+    moment: function() {
+        wx.navigateTo({
+            url: '../moment/moment?id=' + this.data.event.id
+        })
+    },
+    addTicket: function(e) {
+        var that = this;
+        var index = e.currentTarget.dataset.ticket;
+        if (this.data.event.tickets[index].nb < this.data.event.tickets[index].left) {
+            that.data.event.tickets[index].nb += 1;
+            this.setData({
+                event: that.data.event
+            })
+        }
+    },
+    removeTicket: function(e) {
+        var that = this;
+        var index = e.currentTarget.dataset.ticket;
 
-        var key = 'tianjintidjeanpeterqwe123ASDcool';
+        if (this.data.event.tickets[index].nb > 1) {
+            this.data.event.tickets[index].nb -= 1;
+            this.setData({
+                event: that.data.event
+            })
+        }
+    },
+    buyTicket: function(e) {
+        var that = this;
+        var index = e.currentTarget.dataset.ticket;
+        wx.showLoading({
+            title: 'Loading',
+            mask: true
+        });
+        wx.showNavigationBarLoading();
 
-        var data = {};
-        data.openid = userData.wechatId;
-        data.title = that.data.event.tickets[index].title_ticket;
-        data.price = that.data.event.tickets[index].price * that.data.event.tickets[index].nb;
-        wx.request({
-          url: app.globalData.urlApi + 'api.php?object=ticket&action=prepaid',
-          data: data,
-          header: {},
-          method: 'POST',
-          success: function(resPrepaid) {
-            var timeStamp = Math.floor(Date.now() / 1000);
-            var nonceStr = makeid();
-            wx.hideLoading();
-            wx.hideNavigationBarLoading();
-            wx.requestPayment({
-              timeStamp: resPrepaid.data.timeStamp,
-              nonceStr: resPrepaid.data.nonceStr,
-              package: resPrepaid.data.package,
-              signType: 'MD5',
-              paySign: resPrepaid.data.paySign,
-              success: function(resPayed) {
-                var dataTicket = that.data.event.tickets[index];
-                dataTicket.userid = userData.uid;
-                dataTicket.timeStamp = resPrepaid.data.timeStamp;
-                dataTicket.nb = that.data.event.tickets[index].nb;
-                wx.request({
-                  url: app.globalData.urlApi + 'api.php?object=ticket&action=buy',
-                  data: dataTicket,
-                  method: 'POST',
-                  success: function(res) {
-                    wx.showModal({
-                      title: 'Transaction succeed',
-                      content: 'Thank you for your purchase you will find your ticket in the Wallet. Do you want to stay on the event page or display your ticket?',
-                      showCancel: true,
-                      cancelText: "Stay",
-                      confirmText: "View",
-                      success: function(res2) {
-                        if (res2.confirm) {
-                          if (res.data.obj.id.length > 1) {
+        var userData = user.getUser('/pages/events/event?id=' + that.data.event.id);
+        if (userData) {
+            if (userData.account != 'registered') {
+                wx.hideLoading();
+                wx.hideNavigationBarLoading();
+                wx.showModal({
+                    title: 'Account does not exist',
+                    content: 'Please create an account. You must have an accout to access to your tickets.',
+                    confirmText: "Ok",
+                    showCancel: false,
+                    success: function(res) {
+                        if (res.confirm) {
                             wx.navigateTo({
-                              url: '../tickets/tikets?currentTab=ticket',
-                            });
-                          } else {
-                            wx.navigateTo({
-                              url: '../tickets/ticket?id=' + res.data.obj.id,
-                            });
-                          }
-                        } else {
-                          wx.navigateTo({
-                            url: '../events/event?id=' + that.data.event.id,
-                          });
+                                url: '../account/account'
+                            })
                         }
-                      }
-                    });
-                  },
-                  fail: function(res) {},
-                  complete: function(res) {},
+                    }
                 })
-              },
-              fail: function(res) {},
+            } else {
+                function makeid() {
+                    var text = "";
+                    var possible = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+                    for (var i = 0; i < 32; i++)
+                        text += possible.charAt(Math.floor(Math.random() * possible.length));
+                    return text;
+                }
+
+                var key = 'tianjintidjeanpeterqwe123ASDcool';
+
+                var data = {};
+                data.openid = userData.wechatId;
+                data.title = that.data.event.tickets[index].title_ticket;
+                data.price = that.data.event.tickets[index].price * that.data.event.tickets[index].nb;
+                wx.request({
+                    url: app.globalData.urlApi + 'api.php?object=ticket&action=prepaid',
+                    data: data,
+                    header: {},
+                    method: 'POST',
+                    success: function(resPrepaid) {
+                        var timeStamp = Math.floor(Date.now() / 1000);
+                        var nonceStr = makeid();
+                        wx.hideLoading();
+                        wx.hideNavigationBarLoading();
+                        wx.requestPayment({
+                            timeStamp: resPrepaid.data.timeStamp,
+                            nonceStr: resPrepaid.data.nonceStr,
+                            package: resPrepaid.data.package,
+                            signType: 'MD5',
+                            paySign: resPrepaid.data.paySign,
+                            success: function(resPayed) {
+                                var dataTicket = that.data.event.tickets[index];
+                                dataTicket.userid = userData.uid;
+                                dataTicket.timeStamp = resPrepaid.data.timeStamp;
+                                dataTicket.nb = that.data.event.tickets[index].nb;
+                                wx.request({
+                                    url: app.globalData.urlApi + 'api.php?object=ticket&action=buy',
+                                    data: dataTicket,
+                                    method: 'POST',
+                                    success: function(res) {
+                                        wx.showModal({
+                                            title: 'Transaction succeed',
+                                            content: 'Thank you for your purchase you will find your ticket in the Wallet. Do you want to stay on the event page or display your ticket?',
+                                            showCancel: true,
+                                            cancelText: "Stay",
+                                            confirmText: "View",
+                                            success: function(res2) {
+                                                if (res2.confirm) {
+                                                    if (res.data.obj.id.length > 1) {
+                                                        wx.navigateTo({
+                                                            url: '../tickets/tikets?currentTab=ticket',
+                                                        });
+                                                    } else {
+                                                        wx.navigateTo({
+                                                            url: '../tickets/ticket?id=' + res.data.obj.id,
+                                                        });
+                                                    }
+                                                } else {
+                                                    wx.navigateTo({
+                                                        url: '../events/event?id=' + that.data.event.id,
+                                                    });
+                                                }
+                                            }
+                                        });
+                                    },
+                                    fail: function(res) {},
+                                    complete: function(res) {},
+                                })
+                            },
+                            fail: function(res) {},
+                        })
+                    },
+                    fail: function(res) {
+                        wx.hideLoading();
+                        wx.hideNavigationBarLoading();
+                    },
+                });
+            }
+        } else {
+            wx.showModal({
+                title: 'Not logged',
+                content: 'Please allow us to get your wechat nickname and create account. You must have an accout to access to your tickets.',
+                confirmText: "Ok",
+                showCancel: false,
+                success: function(res) {
+                    if (res.confirm) {
+                        wx.navigateTo({
+                            url: '../account/account'
+                        })
+                    }
+                }
             })
-          },
-          fail: function(res) {
-            wx.hideLoading();
-            wx.hideNavigationBarLoading();
-          },
-        });
-      }
-    } else {
-      wx.showModal({
-        title: 'Not logged',
-        content: 'Please allow us to get your wechat nickname and create account. You must have an accout to access to your tickets.',
-        confirmText: "Ok",
-        showCancel: false,
-        success: function(res) {
-          if (res.confirm) {
-            wx.navigateTo({
-              url: '../account/account'
-            })
-          }
         }
-      })
-    }
-  },
-  edit: function() {
-    var that = this;
-    wx.navigateTo({
-      url: '../page/edit?id=' + that.data.event.id
-    })
-  },
-  delete: function() {
-    var that = this;
-    wx.showModal({
-      title: 'confirm',
-      content: 'Are you sure you want to delete this content?',
-      showCancel: true,
-      cancelText: 'No',
-      confirmText: 'Yes',
-      success: function(res) {
-        wx.request({
-          url: app.globalData.urlApi + 'api.php?object=content&action=remove&id=' + that.data.event.id,
-          success: function(res) {
-            wx.showToast({
-              title: 'Success',
-              icon: 'success',
-              image: '',
-              duration: 2000,
-              mask: true,
-              success: function(res) {
-                wx.reLaunch({
-                  url: '/pages/index/index',
+    },
+    edit: function() {
+        var that = this;
+        wx.navigateTo({
+            url: '../page/edit?id=' + that.data.event.id
+        })
+    },
+    delete: function() {
+        var that = this;
+        wx.showModal({
+            title: 'confirm',
+            content: 'Are you sure you want to delete this content?',
+            showCancel: true,
+            cancelText: 'No',
+            confirmText: 'Yes',
+            success: function(res) {
+                wx.request({
+                    url: app.globalData.urlApi + 'api.php?object=content&action=remove&id=' + that.data.event.id,
+                    success: function(res) {
+                        wx.showToast({
+                            title: 'Success',
+                            icon: 'success',
+                            image: '',
+                            duration: 2000,
+                            mask: true,
+                            success: function(res) {
+                                wx.reLaunch({
+                                    url: '/pages/index/index',
+                                })
+                            },
+                        })
+                    },
                 })
-              },
-            })
-          },
+            },
+            fail: function(res) {},
+            complete: function(res) {},
         })
-      },
-      fail: function(res) {},
-      complete: function(res) {},
-    })
-  },
-  getEvent: function(id, code) {
-    var that = this;
-    wx.request({
-      url: app.globalData.urlApi + 'api.php?object=event&action=get&id=' + id + '&code=' + code,
-      success: function(res) {
-        var markers = [];
-        markers.push({
-          longitude: res.data.obj.location.jr_longitude,
-          latitude: res.data.obj.location.jr_latitude,
-          iconPath: '/pictures/infos_icons/here.png'
+    },
+    getEvent: function(id, code) {
+        var that = this;
+        wx.request({
+            url: app.globalData.urlApi + 'api.php?object=event&action=get&id=' + id + '&code=' + code,
+            success: function(res) {
+                var markers = [];
+                markers.push({
+                    longitude: res.data.obj.location.jr_longitude,
+                    latitude: res.data.obj.location.jr_latitude,
+                    iconPath: '/pictures/infos_icons/here.png'
 
+                });
+                that.setData({
+                    event: res.data.obj,
+                    markers: markers,
+                });
+                wx.hideLoading();
+                wx.hideNavigationBarLoading();
+            }
         });
-        that.setData({
-          event: res.data.obj,
-          markers: markers,
+    },
+    didi: function() {
+        wx.setClipboardData({
+            data: this.data.event.location.didi,
         });
-        wx.hideLoading();
-        wx.hideNavigationBarLoading();
-      }
-    });
-  },
-  didi: function () {
-    wx.setClipboardData({
-      data: this.data.event.location.didi,
-    });
-    wx.showModal({
-      title: 'Open Didi',
-      content: 'The address is into your clipboard, you can paste it in didi',
-      showCancel: false,
-      confirmText: 'Launch',
-      success: function (res) {
-        wx.navigateToMiniProgram({
-          appId: 'wxaf35009675aa0b2a',
+        wx.showModal({
+            title: 'Open Didi',
+            content: 'The address is into your clipboard, you can paste it in didi',
+            showCancel: false,
+            confirmText: 'Launch',
+            success: function(res) {
+                wx.navigateToMiniProgram({
+                    appId: 'wxaf35009675aa0b2a',
+                })
+            },
+            fail: function(res) {},
+            complete: function(res) {},
         })
-      },
-      fail: function (res) { },
-      complete: function (res) { },
-    })
-  },
-  /**
-   * 生命周期函数--监听页面加载
-   */
-  onLoad: function(options) {
-    console.log('id:::', options.id);
+    },
+    /**
+     * 生命周期函数--监听页面加载
+     */
+    onLoad: function(options) {
+        console.log('id:::', options.id);
 
-    var that = this;
+        var that = this;
 
-    wx.showLoading({
-      title: 'Loading ....',
-      mask: true
-    });
-    wx.showNavigationBarLoading();
-
-    that.setData({
-      urlApi: app.globalData.urlApi
-    });
-
-    var userData = user.getUser('/pages/events/event?id=' + options.id);
-    if (userData) {
-      that.getEvent(options.id, userData.wechatId);
-    }
-
-    wx.request({
-      url: app.globalData.urlApi + 'api.php?object=gallery&action=get',
-      success: function(res) {
-        that.setData({
-          gal: res.data.obj
+        wx.showLoading({
+            title: 'Loading ....',
+            mask: true
         });
-      }
-    })
-  },
+        wx.showNavigationBarLoading();
 
-  /**
-   * 生命周期函数--监听页面初次渲染完成
-   */
-  onReady: function() {
+        that.setData({
+            urlApi: app.globalData.urlApi
+        });
 
-  },
+        var userData = user.getUser('/pages/events/event?id=' + options.id);
+        if (userData) {
+            that.getEvent(options.id, userData.wechatId);
+        }
 
-  /**
-   * 生命周期函数--监听页面显示
-   */
-  onShow: function() {
+        wx.request({
+            url: app.globalData.urlApi + 'api.php?object=gallery&action=get',
+            success: function(res) {
+                that.setData({
+                    gal: res.data.obj
+                });
+            }
+        })
+    },
 
-  },
+    /**
+     * 生命周期函数--监听页面初次渲染完成
+     */
+    onReady: function() {
 
-  /**
-   * 生命周期函数--监听页面隐藏
-   */
-  onHide: function() {
+    },
 
-  },
+    /**
+     * 生命周期函数--监听页面显示
+     */
+    onShow: function() {
 
-  /**
-   * 生命周期函数--监听页面卸载
-   */
-  onUnload: function() {
+    },
 
-  },
+    /**
+     * 生命周期函数--监听页面隐藏
+     */
+    onHide: function() {
 
-  /**
-   * 页面相关事件处理函数--监听用户下拉动作
-   */
-  onPullDownRefresh: function() {
+    },
 
-  },
+    /**
+     * 生命周期函数--监听页面卸载
+     */
+    onUnload: function() {
 
-  /**
-   * 页面上拉触底事件的处理函数
-   */
-  onReachBottom: function() {
+    },
 
-  },
+    /**
+     * 页面相关事件处理函数--监听用户下拉动作
+     */
+    onPullDownRefresh: function() {
 
-  /**
-   * 用户点击右上角分享
-   */
-  onShareAppMessage: function() {
-    return {
-      title: this.data.event.title,
-      path: '/pages/events/event?id=' + this.data.event.id,
-      imageUrl: app.globalData.urlApi + 'media/reviews/photos/' + this.data.event.pictures[0],
-      success: function(res) {},
-      fail: function(res) {}
+    },
+
+    /**
+     * 页面上拉触底事件的处理函数
+     */
+    onReachBottom: function() {
+
+    },
+
+    /**
+     * 用户点击右上角分享
+     */
+    onShareAppMessage: function() {
+        return {
+            title: this.data.event.title,
+            path: '/pages/events/event?id=' + this.data.event.id,
+            imageUrl: app.globalData.urlApi + 'media/reviews/photos/' + this.data.event.pictures[0],
+            success: function(res) {},
+            fail: function(res) {}
+        }
     }
-  }
 })

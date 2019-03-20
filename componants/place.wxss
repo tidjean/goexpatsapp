@@ -70,7 +70,7 @@
 }
 
 .vote {
-    width: 70px;
+    width: 110px;
     float: right;
     position: absolute;
     bottom: 10px;
@@ -79,4 +79,13 @@
 
 .vote button {
     font-size:12px;
+}
+
+.vote button image {
+    position:relative;
+    top:4px;
+}
+
+.vote button.disable {
+    background: gray;
 }

@@ -26,7 +26,7 @@
         <rich-text class="desc" nodes="{{classified.desc}}">
         </rich-text>
     </view>
-    <!-- <button class="{{buttonclass}}" bindtap="openDesc">Read more</button> -->
+    <!-- <button class="{{buttonclass}}" bindtap="openDesc"><image src="/pictures/buttons/readmore.png"></image> Read more</button> -->
     <view class="separator"></view>
     <!-- 
   <button bindtap="edit">
@@ -85,7 +85,7 @@
 
     <view class="separator"></view>
     <button bindtap="postReview">
-        View/add comment
+        <image src="/pictures/buttons/comment.png"></image> Add comment
     </button>
 
     <view class="separator"></view>

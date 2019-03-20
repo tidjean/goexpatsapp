@@ -27,6 +27,27 @@ class User extends DefaultClass
                 $ret['forceEmail'] = false;
             }
         }
+        $ticket = new Ticket();
+        $ticket->populate($uid);
+
+        $user = new JUser($uid);
+        $udata = array(
+            'lastvisitDate' => date('Y-m-d h:i:s'),
+        );
+        try {
+            if ($user->id > 0) {
+                $user->bind($udata);
+                $user->save();
+            }
+            if (count($user->getErrors()) > 0) {
+                $lang = &JFactory::getLanguage();
+                $lang->load('lib_joomla');
+                // echo json_encode(array('success' => false, 'message' => JText::_($user->getError())));
+            } else {
+            }
+        } catch (Exception $ex) {
+            echo 'Exception: ', $e->getMessage(), '\n';
+        }
         if ($ret === []) {
             echo json_encode(array('success' => false, 'code' => $GLOBALS['openId']), JSON_UNESCAPED_UNICODE);
         } else {
@@ -46,8 +67,8 @@ class User extends DefaultClass
         $uid = $this->getUserUID();
         $user = new JUser($uid);
         $udata = array(
-            'name' => $_POST['name'],
-            'username' => $_POST['username'],
+            'name' => ltrim(trim($_POST['name'])),
+            'username' => ltrim(trim($_POST['username'])),
             'email' => $_POST['email'],
         );
         if ($_POST['password'] != '') {

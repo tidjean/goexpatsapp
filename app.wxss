@@ -1,277 +1,277 @@
 /**app.wxss**/
 
 .container {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  box-sizing: border-box;
-  overflow: hidden;
-  background: #fff;
-  padding-bottom: 75px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+    overflow: hidden;
+    background: #fff;
+    padding-bottom: 75px;
 }
 
 .banner {
-  width: 100%;
-  height: 25px;
-  display: block;
+    width: 100%;
+    height: 25px;
+    display: block;
 }
 
 .icon {
-  width: 24px;
-  height: 24px;
+    width: 24px;
+    height: 24px;
 }
 
 view {
-  /* background: white;
+    /* background: white;
    *//* width: 100%; */
-  display: block;
+    display: block;
 }
 
 /*List article  */
 
 .art-list {
-  padding-left: 15px;
-  padding-right: 15px;
+    padding-left: 15px;
+    padding-right: 15px;
 }
 
 .art-item {
-  padding: 5px 0px;
-  font-size: 13px;
-  text-align: left;
-  width: 100%;
-  background: #f7f7f7;
-  border-radius: 15px;
-  margin-bottom: 10px;
+    padding: 5px 0px;
+    font-size: 13px;
+    text-align: left;
+    width: 100%;
+    background: #f7f7f7;
+    border-radius: 15px;
+    margin-bottom: 10px;
 }
 
 .art-img {
-  margin-top: 15px;
-  display: inline-block;
+    margin-top: 15px;
+    display: inline-block;
 }
 
 .art-desc {
-  color: #999;
+    color: #999;
 }
 
 .art-img image {
-  width: 100px;
-  height: 75px;
-  border-radius: 15px;
+    width: 100px;
+    height: 75px;
+    border-radius: 15px;
 }
 
 .art-text {
-  padding-left: 10px;
-  padding-top: 15px;
-  display: inline-block;
-  width: calc(100% - 140px);
-  vertical-align: top;
+    padding-left: 10px;
+    padding-top: 15px;
+    display: inline-block;
+    width: calc(100% - 140px);
+    vertical-align: top;
 }
 
 .art-item .user {
-  display: inline-block;
+    display: inline-block;
 }
 
 .art-item .user .photo {
-  display: inline-block;
-  width: 40px;
-  height: 40px;
-  background: #4878c0;
-  border-radius: 40px;
-  position: relative;
-  z-index: 2;
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    background: #4878c0;
+    border-radius: 40px;
+    position: relative;
+    z-index: 2;
 }
 
 .art-item .user .photo image {
-  width: 30px;
-  height: 30px;
-  border-radius: 30px;
-  margin-top: 5px;
-  margin-left: 5px;
-  background: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 30px;
+    margin-top: 5px;
+    margin-left: 5px;
+    background: white;
 }
 
 .relative {
-  position: relative;
-  padding-bottom: 10px;
-  padding-left: 10px;
+    position: relative;
+    padding-bottom: 10px;
+    padding-left: 10px;
 }
 
 .art-date {
-  float: right;
-  position: relative;
-  top: 30px;
-  left: -10px;
+    float: right;
+    position: relative;
+    top: 30px;
+    left: -10px;
 }
 
 .art-item .user .name {
-  display: inline-block;
-  background: #4878c0;
-  height: 30px;
-  line-height: 30px;
-  border-top-right-radius: 15px;
-  border-bottom-right-radius: 15px;
-  padding: 0px 15px;
-  position: relative;
-  top: -9px;
-  left: -15px;
-  color: white;
-  z-index: 1;
+    display: inline-block;
+    background: #4878c0;
+    height: 30px;
+    line-height: 30px;
+    border-top-right-radius: 15px;
+    border-bottom-right-radius: 15px;
+    padding: 0px 15px;
+    position: relative;
+    top: -9px;
+    left: -15px;
+    color: white;
+    z-index: 1;
 }
 
 /* Gallery  */
 
 .title {
-  width: 100%;
-  font-size: 16px;
+    width: 100%;
+    font-size: 16px;
 }
 
 .title.short {
-  font-weight: bold;
-  font-size: 35px;
+    font-weight: bold;
+    font-size: 35px;
 }
 
 .gal, .ad {
-  width: 100%;
+    width: 100%;
 }
 
 .gal-title, .ad-title {
-  text-align: center;
-  color: gray;
+    text-align: center;
+    color: gray;
 }
 
 .gal-image image, .ad-image image {
-  border-radius: 25px;
-  width: 100%;
-  height: 40vw;
+    border-radius: 25px;
+    width: 100%;
+    height: 40vw;
 }
 
 .gal2 {
-  padding: 0px 10px;
-  width: calc(100% - 20px);
+    padding: 0px 10px;
+    width: calc(100% - 20px);
 }
 
 /* Menu  */
 
 .mainMenu {
-  width: 100%;
-  display: flex;
-  flex-direction: row;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
 }
 
 .menuTab {
-  width: 20%;
-  font-size: 12px;
-  text-align: center;
+    width: 20%;
+    font-size: 12px;
+    text-align: center;
 }
 
 .menuTab image {
-  width: 50px;
-  height: 50px;
-  display: block;
-  margin: auto;
+    width: 50px;
+    height: 50px;
+    display: block;
+    margin: auto;
 }
 
 .btn {
-  background: #f8f8f8;
-  width: 100%;
-  text-align: left;
-  padding: 5px 10px;
+    background: #f8f8f8;
+    width: 100%;
+    text-align: left;
+    padding: 5px 10px;
 }
 
 .separator {
-  /* height: 1px;
+    /* height: 1px;
   border-bottom: 1px solid gray;
   width: 90%;
   margin: auto; */
-  height: 15px;
-  width: 100%;
-  /* background: #f4f4f4; */
+    height: 15px;
+    width: 100%;
+    /* background: #f4f4f4; */
 }
 
 .image_rating {
-  width: 60px;
-  height: 20px;
-  position: relative;
-  top: 5px;
+    width: 60px;
+    height: 20px;
+    position: relative;
+    top: 5px;
 }
 
 #menu {
-  width: 100%;
-  margin-bottom: 30px;
+    width: 100%;
+    margin-bottom: 30px;
 }
 
 .menu-item {
-  width: 25%;
-  text-align: center;
-  float: left;
+    width: 25%;
+    text-align: center;
+    float: left;
 }
 
 .menu-item image {
-  width: 60px;
-  height: 60px;
+    width: 60px;
+    height: 60px;
 }
 
 .text_link {
-  font-size: 12px;
-  position: relative;
-  top: -3px;
-  display: block;
+    font-size: 12px;
+    position: relative;
+    top: -3px;
+    display: block;
 }
 
 .menu-article {
-  background: orange;
-  width: 70px;
-  line-height: 70px;
-  height: 70px;
-  border-radius: 70px;
-  font-size: 8px;
-  margin: auto;
-  color: white;
+    background: orange;
+    width: 70px;
+    line-height: 70px;
+    height: 70px;
+    border-radius: 70px;
+    font-size: 8px;
+    margin: auto;
+    color: white;
 }
 
 .menu-article2 {
-  background: orangered;
+    background: orangered;
 }
 
 .menu-article4 {
-  background: orangered;
+    background: orangered;
 }
 
 .center {
-  text-align: center;
+    text-align: center;
 }
 
 /* Forms  */
 
 .mandatory {
-  color: red;
+    color: red;
 }
 
 textarea {
-  width: inherit;
-  background: white;
+    width: inherit;
+    background: white;
 }
 
 input {
-  height: 30px;
+    height: 30px;
 }
 
 .inputContnaire {
-  border-bottom: 1px solid #f4f4f4;
-  padding: 15px 0px;
-  background: #4878c0;
+    border-bottom: 1px solid #f4f4f4;
+    padding: 15px 0px;
+    background: #4878c0;
 }
 
 .inputContnaire.first {
-  border-top: 1px solid #f4f4f4;
-  background: white;
+    border-top: 1px solid #f4f4f4;
+    background: white;
 }
 
 .inputContnaire .label {
-  float: left;
-  width: 120px;
-  padding-left: 5px;
+    float: left;
+    width: 120px;
+    padding-left: 5px;
 }
 
 /* .inputContnaire .label::after {
@@ -279,211 +279,220 @@ input {
 } */
 
 .inputContnaire input, .inputContnaire picker {
-  float: rigth;
-  text-align: right;
-  padding-right: 5px;
+    float: rigth;
+    text-align: right;
+    padding-right: 5px;
 }
 
 button {
-  background: #4878c0;
-  color: white;
-  border-radius: 15px;
+    background: #4878c0;
+    color: white;
+    border-radius: 15px;
+}
+
+button.disable {
+    background: gray;
+}
+
+button image {
+    width: 15px;
+    height: 15px;
 }
 
 .form-style {
-  background: #f4f4f4;
+    background: #f4f4f4;
 }
 
 .separator_form {
-  background: #f4f4f4;
-  height: 20px;
+    background: #f4f4f4;
+    height: 20px;
 }
 
 .btn-area {
-  background: #f4f4f4;
-  margin: 0px 20px;
+    background: #f4f4f4;
+    margin: 0px 20px;
 }
 
 .form-group-title {
-  padding: 10px 0px;
-  text-align: center;
+    padding: 10px 0px;
+    text-align: center;
 }
 
 /* Listing and events information  */
 
 .infos {
-  width: 100%;
-  /* padding: 15px 5px; */
-  border-top: 1px solid #f4f4f4;
-  font-size: 13px;
-  display: flex;
-  flex-direction: row;
+    width: 100%;
+    /* padding: 15px 5px; */
+    border-top: 1px solid #f4f4f4;
+    font-size: 13px;
+    display: flex;
+    flex-direction: row;
 }
 
 .infos.label {
-  text-align: center;
-  text-decoration: underline;
+    text-align: center;
+    text-decoration: underline;
 }
 
 .infos.first {
-  border-top: none;
+    border-top: none;
 }
 
 .infos text {
-  line-height: 13px;
-  position: relative;
-  top: -5px;
+    line-height: 13px;
+    position: relative;
+    top: -5px;
 }
 
 .infos image {
-  width: 25px;
-  height: 25px;
+    width: 25px;
+    height: 25px;
 }
 
 .infos image, .infos .text, .arrow {
-  padding: 15px 0px;
+    padding: 15px 0px;
 }
 
 .infos .text {
-  width: calc(100% - 60px);
+    width: calc(100% - 60px);
 }
 
 .arrow {
-  font-size: 20px;
-  padding-right: 5px;
-  /* display:inline-block; */
-  width: 30px;
-  display: none;
+    font-size: 20px;
+    padding-right: 5px;
+    /* display:inline-block; */
+    width: 30px;
+    display: none;
 }
 
 .infos image, .infos text, .arrow {
-  padding: 15px 0px;
+    padding: 15px 0px;
 }
 
 .infos text {
-  width: calc(100% - 60px);
+    width: calc(100% - 60px);
 }
 
 .showPicture view {
-  height: 250px;
-  width: 100%;
+    height: 250px;
+    width: 100%;
 }
 
 .cover_picture_swiper {
-  height: 250px;
+    height: 250px;
 }
 
 swiper .art-item {
-  padding: 0px;
+    padding: 0px;
 }
 
 .sub_contnaire {
-  background: white;
-  position: relative;
-  top: -25px;
-  border-top-left-radius: 25px;
-  border-top-right-radius: 25px;
-  background: white;
-  padding: 20px 15px 0px 15px;
+    background: white;
+    position: relative;
+    top: -25px;
+    border-top-left-radius: 25px;
+    border-top-right-radius: 25px;
+    background: white;
+    padding: 20px 15px 0px 15px;
 }
 
 .bulle {
-  padding: 15px;
-  border-radius: 15px;
-  box-shadow: 0px 0px 10px gainsboro;
-  margin: 5px 10px 0px 10px;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0px 0px 10px gainsboro;
+    margin: 5px 10px 0px 10px;
 }
 
 .bulle2 {
-  /* padding: 15px; */
-  border-radius: 15px;
-  box-shadow: 0px 6px 10px gainsboro;
-  margin: 5px 10px 0px 10px;
+    /* padding: 15px; */
+    border-radius: 15px;
+    box-shadow: 0px 6px 10px gainsboro;
+    margin: 5px 10px 0px 10px;
 }
 
 .bulle .icone {
-  display: inline-block;
-  width: 70px;
-  height: 70px;
-  border-radius: 70px;
-  vertical-align: top;
+    display: inline-block;
+    width: 70px;
+    height: 70px;
+    border-radius: 70px;
+    vertical-align: top;
 }
 
 .bulle .content {
-  padding-left: 5px;
-  width: calc(100% - 76px);
-  display: inline-block;
-  font-size: 12px;
+    padding-left: 5px;
+    width: calc(100% - 76px);
+    display: inline-block;
+    font-size: 12px;
 }
 
 .bulle .titleAndReview text {
-  font-size: 24px;
+    font-size: 24px;
 }
 
 .bulle .titleAndReview button {
-  /* display: inline-block; */
-  font-size: 12px;
-  float: right;
+    /* display: inline-block; */
+    font-size: 12px;
+    float: right;
 }
 
 .bulle .text {
-  color: gray;
-  display: inline-block;
-  font-size: 12px;
+    color: gray;
+    display: inline-block;
+    font-size: 12px;
 }
 
 .bulle .info_contact {
-  display: inline-block;
-  text-align: right;
-  width: calc(100% - 9s5px);
-  margin-left: 5px;
+    display: inline-block;
+    text-align: right;
+    width: calc(100% - 9s5px);
+    margin-left: 5px;
 }
 
 .bulle .infos {
-  border: none;
-  /* font-size: 16px; */
-  text-align: left;
-  display: inline-block;
-  line-height: 25px;
-  vertical-align: top;
-  /* margin-bottom: 7px; */
+    border: none;
+    /* font-size: 16px; */
+    text-align: left;
+    display: inline-block;
+    line-height: 25px;
+    vertical-align: top;
+    /* margin-bottom: 7px; */
 }
 
 .bulle .infos text {
-  padding: 0px;
-  font-size: 15px;
-  display: inline-block;
-  width: calc(100% - 26px);
-  text-align: right;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+    padding: 0px;
+    font-size: 15px;
+    display: inline-block;
+    width: calc(100% - 26px);
+    text-align: right;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .bulle .infos text.nopoint {
-  text-overflow: inherit;
-  white-space: inherit;
-  overflow: visible;
+    text-overflow: inherit;
+    white-space: inherit;
+    overflow: visible;
 }
 
 .bulle .infos image {
-  display: inline-block;
-  padding: 0px 5px 0px 0px;
-  width: 20px;
-  height: 20px;
+    display: inline-block;
+    padding: 0px 5px 0px 0px;
+    width: 20px;
+    height: 20px;
 }
 
 .title2 {
-  color: gray;
-  font-size: 11px;
-  margin-bottom: 5px;
+    color: gray;
+    font-size: 11px;
+    margin-bottom: 5px;
 }
 
 .mapButton {
-  position: relative;
-  top: -15px;
-  width: 150px;
-  margin: auto;
-  z-index: 9;
-  line-height: 2em;
+    position: relative;
+    top: -15px;
+    width: 150px;
+    margin: auto;
+    z-index: 9;
+    line-height: 2em;
 }

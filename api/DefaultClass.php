@@ -12,6 +12,7 @@ class DefaultClass
         $this->conn = $this->conn;
         $this->conn->query("SET NAMES 'utf8'");
     }
+    
     public function hitpp($cid, $old_hit, $old_fake)
     {
         // change hit = 1
@@ -320,6 +321,7 @@ class DefaultClass
         $entries['places'] = array();
         $entries['articles'] = array();
         $entries['events'] = array();
+        $ids_used = array();
 
         $sql = "SELECT * FROM `bak_jreviews_content` WHERE contentid = " . $id;
         $result = $this->conn->query($sql);
@@ -342,18 +344,21 @@ class DefaultClass
                             $classified = new Classified();
                             $tmp = $classified->parseAll($row2);
                             $entries['classifieds'][] = $tmp;
+                            $ids_used[] = $row2['contentid'];
                         }
                         //places
                         elseif ($row2['jr_businesstype'] != '') {
                             $place = new Place();
                             $tmp = $place->parseAll($row2);
                             $entries['places'][] = $tmp;
+                            $ids_used[] = $row2['contentid'];
                         }
                         //event
                         elseif ($row2['catid'] == 228) {
                             $event = new event();
                             $tmp = $event->parseAll($row2);
                             $entries['events'][] = $tmp;
+                            $ids_used[] = $row2['contentid'];
                         }
                         // article
                         elseif ($row2['catid'] == 56 || $row2['catid'] == 57 || $row2['catid'] == 65 || $row2['catid'] == 72) {
@@ -362,6 +367,7 @@ class DefaultClass
                             $tmp['id'] = $row2['id'];
                             $tmp['img'] = $this->getImage($row2);
                             $entries['articles'][] = $tmp;
+                            $ids_used[] = $row2['contentid'];
                         } else {
                             // var_dump($row2);
                             // die();
@@ -370,7 +376,52 @@ class DefaultClass
                 }
             }
         }
-        // die();
+
+        $sql = "SELECT * FROM `bak_jreviews_content` WHERE jr_relatedentries LIKE '%" . $id . "%'";
+        $result = $this->conn->query($sql);
+        while ($row = $result->fetch_assoc()) {
+            $i = $row['contentid'];
+
+            if ($i > 0) {
+                $sql = "SELECT * FROM `bak_jreviews_content` AS jc
+                LEFT JOIN `bak_content` as c ON jc.contentid = c.id
+                LEFT JOIN `bak_jreviews_listing_totals` as r ON r.listing_id = c.id
+                WHERE contentid = " . $i . " AND state = 1 AND access = 1";
+                $result2 = $this->conn->query($sql);
+                while ($row2 = $result2->fetch_assoc()) {
+
+                    //Classified
+                    if ($row2['jr_typeclas'] != '' && !in_array($row2['contentid'], $ids_used)) {
+                        $classified = new Classified();
+                        $tmp = $classified->parseAll($row2);
+                        $entries['classifieds'][] = $tmp;
+                    }
+                    //places
+                    elseif ($row2['jr_businesstype'] != '' && !in_array($row2['contentid'], $ids_used)) {
+                        $place = new Place();
+                        $tmp = $place->parseAll($row2);
+                        $entries['places'][] = $tmp;
+                    }
+                    //event
+                    elseif ($row2['catid'] == 228 && !in_array($row2['contentid'], $ids_used)) {
+                        $event = new event();
+                        $tmp = $event->parseAll($row2);
+                        $entries['events'][] = $tmp;
+                    }
+                    // article
+                    elseif (($row2['catid'] == 56 || $row2['catid'] == 57 || $row2['catid'] == 65 || $row2['catid'] == 72) && !in_array($row2['contentid'], $ids_used)) {
+                        $tmp = array();
+                        $tmp['title'] = $row2['title'];
+                        $tmp['id'] = $row2['id'];
+                        $tmp['img'] = $this->getImage($row2);
+                        $entries['articles'][] = $tmp;
+                    } else {
+                        // var_dump($row2);
+                        // die();
+                    }
+                }
+            }
+        }
         return $entries;
     }
 }

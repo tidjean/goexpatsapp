@@ -24,8 +24,8 @@
       <view class="content">
         <view class="titleAndReview">
           <text>{{place.title}}</text>
-          <button bindtap='postReview' wx:if="{{!place.reviewed}}">
-            Add my review
+          <button bindtap='postReview' class="reviewBtn" wx:if="{{!place.reviewed}}">
+            <image src="/pictures/buttons/review.png"></image> Rate & Review
           </button>
         </view>
       </view>
@@ -76,9 +76,9 @@
     <view wx:if="{{place.votes.length > 0}}" class="bulle">
       <view wx:for="{{place.votes}}" wx:for-item="vote" wx:key="{{vote.id}}">
         {{vote.title}}:
-        <button catchtap='vote' wx:if="{{vote.myvote == null}}" data-id='{{vote.id}}'>vote</button>
-        <button wx:if="{{vote.myvote.listing_id == place.id}}">voted</button>
-        <button wx:if="{{vote.myvote != null && vote.myvote.listing_id != place.id}}">not voted</button>
+        <button catchtap='vote' wx:if="{{vote.myvote == null}}" data-id='{{vote.id}}'><image src="/pictures/buttons/vote.png"></image> Vote</button>
+        <button wx:if="{{vote.myvote.listing_id == place.id}}"><image src="/pictures/buttons/vote.png"></image> Voted!</button>
+        <button wx:if="{{vote.myvote != null && vote.myvote.listing_id != place.id}}" class="disable"><image src="/pictures/buttons/vote.png"></image> Voted</button>
       </view>
     </view>
 
@@ -221,9 +221,9 @@
         </view>
         <view class='bulle'>
           <view class="desc_summary ">
-            <rich-text nodes="{{place.introtext}} " bindtap="goDesc ">
+            <rich-text nodes="{{place.introtext}} " bindtap="goDesc">
             </rich-text>
-            <button bindtap='goDesc' bindtap="goDesc " wx:if='{{place.readmore}}'>Read more</button>
+            <button bindtap='goDesc' wx:if='{{place.readmore}}'><image src="/pictures/buttons/readmore.png"></image> Read more</button>
           </view>
         </view>
         <view class="separator "></view>
@@ -242,9 +242,10 @@
             </map>
           </view>
         </view>
-        <button class="mapButton " bindtap='showmap'>Open map</button>
+        <!-- <button class="mapButton " bindtap='showmap'>Open map</button> -->
+        <button class="mapButton " bindtap='showmap'><image src='/pictures/buttons/map.png'></image>Open map</button>
         <button class='didi' bindtap='didi'>
-          <image src='/pictures/infos_icons/didi.png'></image> Call a didi</button>
+          <image src='/pictures/buttons/didi.png'></image> Call a didi</button>
       </view>
       <view class="separator "></view>
 
@@ -284,7 +285,7 @@
 
       <view class="event_title" wx:if="{{place.events.length > 0}}">Upcoming events</view>
       <view class="art-list">
-        <event wx:for="{{place.events}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.id}}" bindtap="gotoEvent">
+    <event wx:for="{{place.events}}" wx:key="art.id" wx:for-item="art"  art="{{art}}"> 
         </event>
       </view>
       <view class="separator"></view>
@@ -295,7 +296,7 @@
       </view>
       <view class="event_title" wx:if="{{place.old_events.length > 0}}">Past events</view>
       <view class="art-list" wx:if="{{place.old_events.length > 0}}">
-        <event wx:for="{{place.old_events}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.id}}" bindtap="gotoEvent"></event>
+        <event wx:for="{{place.old_events}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></event>
       </view>
     </view>
 
@@ -320,7 +321,7 @@
         <rich-text nodes="{{place.introtext}}" bindtap="goDesc">
         </rich-text>
         <view class='fadingText'></view>
-        <button bindtap='goDesc' class="descButton">Read more</button>
+        <button bindtap='goDesc' class="descButton"><image src="/pictures/buttons/readmore.png"></image> Read more</button>
       </view>
       <view class="separator"></view>
 

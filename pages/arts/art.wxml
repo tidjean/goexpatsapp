@@ -25,13 +25,13 @@
     <view class="bulle desc_bulle" wx:if='{{article.introtext}}'>
         <rich-text class="desc" nodes="{{article.introtext}}">
         </rich-text>
-        <button class="{{buttonclass}}" bindtap="openDesc">Read more</button>
+        <button class="{{buttonclass}}" bindtap="openDesc"><image src="/pictures/buttons/readmore.png"></image> Read more</button>
     </view>
     <view class="separator"></view>
 
     <view class="separator"></view>
     <button bindtap="postReview">
-        View/add comment
+        <image src="/pictures/buttons/comment.png"></image> Add comment
     </button>
 
     <view class="separator"></view>
@@ -50,7 +50,7 @@
     </view>
 
     <view class="separator"></view>
-    <view wx:if="article.relatedEntries.classifieds.length > 0 || article.relatedEntries.places.length > 0 || article.relatedEntries.events.length > 0 || article.relatedEntries.articles.length > 0 |">
+    <view wx:if="{{article.relatedEntries.classifieds.length > 0 || article.relatedEntries.places.length > 0 || article.relatedEntries.events.length > 0 || article.relatedEntries.articles.length > 0 }}">
         <view class="title1">
             <text>Related entries</text>
         </view>
