@@ -3,8 +3,8 @@
 class DefaultClass
 {
     public $conn;
-    public $urlApi = 'https://dev.goexpats.com/';
-    public $basePath = '/data/dev/';
+    public $urlApi = 'https://tianjin.goexpats.com/';
+    public $basePath = '/data/tianjin/';
     public $imagePath = 'images/';
     public $mediaPath = 'media/reviews/photos/';
     
