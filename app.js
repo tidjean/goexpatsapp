@@ -1,8 +1,6 @@
 //app.js
 App({
     onLaunch: function(query) {
-        console.log('scene111', query)
-
         // wx.loadFontFace({
         //     family: 'Varela Round',
         //     source: 'url("https://dev.goexpats.com/components/com_goexpatsapi/123.woff")',
