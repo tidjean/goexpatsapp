@@ -24,8 +24,8 @@ App({
     },
 
     globalData: {
-        urlApi: "https://dev.goexpats.com/",
+        urlApi: "https://tianjin.goexpats.com/",
         imagePath: 'images/',
-        subDomain: 'dev'
+        subDomain: 'tianjin'
     }
 });
