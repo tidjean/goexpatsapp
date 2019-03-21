@@ -104,8 +104,8 @@
 					"query": "id=3555"
 				},
 				{
-					"id": -1,
-					"name": "lifestyle",
+					"id": 11,
+					"name": "howto",
 					"pathName": "pages/howto/howto",
 					"query": "id=2931",
 					"scene": null
