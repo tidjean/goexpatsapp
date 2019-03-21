@@ -127,8 +127,7 @@ Page({
     showPicture: function() {
         var urls = [];
         this.data.place.pictures.forEach(function(e, i) {
-            // http simple, not https
-            urls.push(app.globalData.urlApi + "media/reviews/photos/" + e);
+            urls.push(e);
         });
         wx.previewImage({
             current: '', // 当前显示图片的http链接
@@ -386,7 +385,7 @@ Page({
         return {
             title: this.data.place.title,
             path: '/pages/places/place?id=' + this.data.place.id,
-            imageUrl: app.globalData.urlApi + 'media/reviews/photos/' + that.data.place.pictures[0],
+            imageUrl: that.data.place.pictures[0],
             success: function(res) {},
             fail: function(res) {}
         }

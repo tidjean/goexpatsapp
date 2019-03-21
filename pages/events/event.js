@@ -41,7 +41,7 @@ Page({
     showPicture: function() {
         var urls = [];
         this.data.event.pictures.forEach(function(e, i) {
-            urls.push(app.globalData.urlApi + "media/reviews/photos/" + e);
+            urls.push(e);
         });
         wx.previewImage({
             current: '', // 当前显示图片的http链接
@@ -423,7 +423,7 @@ Page({
         return {
             title: this.data.event.title,
             path: '/pages/events/event?id=' + this.data.event.id,
-            imageUrl: app.globalData.urlApi + 'media/reviews/photos/' + this.data.event.pictures[0],
+            imageUrl: pictures[0],
             success: function(res) {},
             fail: function(res) {}
         }

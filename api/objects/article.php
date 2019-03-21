@@ -41,10 +41,10 @@ class Article extends DefaultClass
         $result = $this->conn->query($sql);
         $ret['pictures'] = array();
         while ($row = $result->fetch_assoc()) {
-            $ret['pictures'][] = $row['rel_path'] . $row['filename'] . '.' . $row['file_extension'];
+            $ret['pictures'][] = $this->urlApi . $this->mediaPath . $row['rel_path'] . $row['filename'] . '.' . $row['file_extension'];
         }
         if (count($ret['pictures']) == 0) {
-            $ret['pictures'][] = 'defaultImage3.jpg';
+            $ret['pictures'][] = $this->urlApi . $this->mediaPath . 'defaultImage3.jpg';
         }
 
         //get the comments
@@ -57,8 +57,8 @@ class Article extends DefaultClass
             $tmp['name'] = $row['name'];
             $tmp['title'] = $row['title'];
             $tmp['comment'] = $row['comments'];
-            if (file_exists('/data/tianjin/images/profile/' . $row['userid'] . '.png')) {
-                $tmp['userImg'] = 'https://tianjin.goexpats.com/images/profile/' . $row['userid'] . '.png';
+            if (file_exists($this->basePath . $this->imagePath . 'profile/' . $row['userid'] . '.png')) {
+                $tmp['userImg'] = $this->urlApi . $this->imagePath . 'profile/' . $row['userid'] . '.png';
             } else {
                 $tmp['userImg'] = '/pictures/menu/account.png';
             }

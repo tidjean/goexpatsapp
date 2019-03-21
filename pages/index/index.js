@@ -4,97 +4,97 @@ var app = getApp();
 //index.js
 var app = getApp()
 Page({
-  data: {
-    feed: {},
-    reviews: [],
-    places: [],
-    events: [],
-    articles: [],
-    gal: {}
-  },
-  search: function(event) {
-    wx.navigateTo({
-      url: '../search/search?q=' + event.detail.value,
-    })
-  },
-  goTo: function(event) {
-    wx.navigateTo({
-      url: '../' + event.currentTarget.dataset.url
-    })
-  },
-  goPlace: function(event) {
-    wx.navigateTo({
-      url: '../places/place?id=' + event.currentTarget.dataset.id
-    })
-  },
-  goPlaces: function() {
-    wx.navigateTo({
-      url: '../places/places'
-    })
-  },
-  goEvents: function() {
-    wx.navigateTo({
-      url: '../events/events'
-    })
-  },
-  goArticles: function() {
-    wx.navigateTo({
-      url: '../arts/arts?type=0'
-    });
-  },
-  goReviews: function(event) {
-    wx.navigateTo({
-      url: '../reviews/reviews'
-    })
-  },
-  goFeed: function(event) {
-    switch (event.currentTarget.dataset.type) {
-      case 'event':
+    data: {
+        feed: {},
+        reviews: [],
+        places: [],
+        events: [],
+        articles: [],
+        gal: {}
+    },
+    search: function(event) {
         wx.navigateTo({
-          url: '../events/event?id=' + event.currentTarget.dataset.id
+            url: '../search/search?q=' + event.detail.value,
         })
-        break;
-      case 'place':
+    },
+    goTo: function(event) {
         wx.navigateTo({
-          url: '../places/place?id=' + event.currentTarget.dataset.id
+            url: '../' + event.currentTarget.dataset.url
         })
-        break;
-    }
-  },
-  onLoad: function() {
-    var that = this;
-    wx.showNavigationBarLoading();
-    user.getUser('');
-    wx.request({
-      url: app.globalData.urlApi + 'api.php?object=feed&action=get2',
-      success: function(res) {
-        that.setData({
-          reviews: res.data.obj.reviews,
-          places: res.data.obj.places,
-          events: res.data.obj.events,
-          articles: res.data.obj.articles
+    },
+    goPlace: function(event) {
+        wx.navigateTo({
+            url: '../places/place?id=' + event.currentTarget.dataset.id
+        })
+    },
+    goPlaces: function() {
+        wx.navigateTo({
+            url: '../places/places'
+        })
+    },
+    goEvents: function() {
+        wx.navigateTo({
+            url: '../events/events'
+        })
+    },
+    goArticles: function() {
+        wx.navigateTo({
+            url: '../arts/arts?type=0'
         });
-        wx.hideNavigationBarLoading();
-      }
-    });
-    wx.request({
-      url: app.globalData.urlApi + 'api.php?object=gallery&action=get',
-      success: function(res) {
-        that.setData({
-          gal: res.data.obj
+    },
+    goReviews: function(event) {
+        wx.navigateTo({
+            url: '../reviews/reviews'
+        })
+    },
+    goFeed: function(event) {
+        switch (event.currentTarget.dataset.type) {
+            case 'event':
+                wx.navigateTo({
+                    url: '../events/event?id=' + event.currentTarget.dataset.id
+                })
+                break;
+            case 'place':
+                wx.navigateTo({
+                    url: '../places/place?id=' + event.currentTarget.dataset.id
+                })
+                break;
+        }
+    },
+    onLoad: function() {
+        var that = this;
+        wx.showNavigationBarLoading();
+        user.getUser('');
+        wx.request({
+            url: app.globalData.urlApi + 'api.php?object=feed&action=get2',
+            success: function(res) {
+                that.setData({
+                    reviews: res.data.obj.reviews,
+                    places: res.data.obj.places,
+                    events: res.data.obj.events,
+                    articles: res.data.obj.articles
+                });
+                wx.hideNavigationBarLoading();
+            }
         });
-      }
-    })
-  },
-  /**
-   * 用户点击右上角分享
-   */
-  onShareAppMessage: function() {
-    return {
-      title: 'Tianjin Expats',
-      path: '/pages/index/index',
-      success: function(res) {},
-      fail: function(res) {}
+        wx.request({
+            url: app.globalData.urlApi + 'api.php?object=gallery&action=get',
+            success: function(res) {
+                that.setData({
+                    gal: res.data.obj
+                });
+            }
+        })
+    },
+    /**
+     * 用户点击右上角分享
+     */
+    onShareAppMessage: function() {
+        return {
+            title: 'Tianjin Expats',
+            path: '/pages/index/index',
+            success: function(res) {},
+            fail: function(res) {}
+        }
     }
-  }
 })

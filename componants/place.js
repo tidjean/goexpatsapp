@@ -59,7 +59,7 @@ Component({
                 });
                 wx.showNavigationBarLoading();
                 wx.request({
-                    url: 'https://tianjin.goexpats.com/api.php?object=place&action=vote&code=' + userData.wechatId,
+                    url: app.globalData.urlApi + 'api.php?object=place&action=vote&code=' + userData.wechatId,
                     data: data,
                     method: 'POST',
                     success: function(res) {

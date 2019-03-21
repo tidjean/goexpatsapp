@@ -4,196 +4,195 @@ var app = getApp();
 
 Page({
 
-  /**
-   * 页面的初始数据
-   */
-  data: {
-    classified: {},
-  },
-  postReview: function() {
-    wx.navigateTo({
-      url: '../places/review_post?id=' + this.data.classified.id
-    });
-  },
-  copyMail: function() {
-    wx.setClipboardData({
-      data: this.data.classified.email,
-    });
-    wx.showToast({
-      title: 'Copy email into clipboard.',
-      icon: 'success',
-      duration: 2000
-    })
-  },
-  copyWechat: function() {
-    wx.setClipboardData({
-      data: this.data.classified.wechat,
-    });
-    wx.showToast({
-      title: 'Copy wechat into clipboard.',
-      icon: 'success',
-      duration: 2000
-    })
-  },
-  openUrl: function() {
-    wx.setClipboardData({
-      data: this.data.classified.web,
-    });
-    wx.showToast({
-      title: 'Copy URL into clipboard.',
-      icon: 'success',
-      duration: 2000
-    })
-  },
-  makecall: function() {
-    wx.makePhoneCall({
-      phoneNumber: this.data.classified.tel
-    });
-  },
-  edit: function() {
-    var that = this;
-    wx.navigateTo({
-      url: '../page/edit?id=' + that.data.classified.id
-    })
-  },
-
-  delete: function() {
-    var that = this;
-    wx.showModal({
-      title: 'confirm',
-      content: 'Are you sure you want to delete this content?',
-      showCancel: true,
-      cancelText: 'No',
-      confirmText: 'Yes',
-      success: function(res) {
-        wx.request({
-          url: app.globalData.urlApi + 'api.php?object=content&action=remove&id=' + that.data.classified.id,
-          success: function(res) {
-            wx.showToast({
-              title: 'Success',
-              icon: 'success',
-              image: '',
-              duration: 2000,
-              mask: true,
-              success: function(res) {
-                wx.reLaunch({
-                  url: '/pages/index/index',
-                })
-              },
-            })
-          },
+    /**
+     * 页面的初始数据
+     */
+    data: {
+        classified: {},
+    },
+    postReview: function() {
+        wx.navigateTo({
+            url: '../places/review_post?id=' + this.data.classified.id
+        });
+    },
+    copyMail: function() {
+        wx.setClipboardData({
+            data: this.data.classified.email,
+        });
+        wx.showToast({
+            title: 'Copy email into clipboard.',
+            icon: 'success',
+            duration: 2000
         })
-      },
-      fail: function(res) {},
-      complete: function(res) {},
-    })
-  },
-  getClassified: function(id, code) {
-    var that = this;
-    wx.request({
-      url: app.globalData.urlApi + 'api.php?object=classified&action=get&id=' + id + '&code=' + code,
-      success: function(res) {
-        res.data.obj.id = id;
-        that.setData({
-          classified: res.data.obj,
+    },
+    copyWechat: function() {
+        wx.setClipboardData({
+            data: this.data.classified.wechat,
         });
-        wx.hideLoading();
-      }
-    });
-  },
-  showPicture: function() {
-    var urls = [];
-    this.data.classified.pictures.forEach(function(e, i) {
-      // http simple, not https
-      urls.push(app.globalData.urlApi + "media/reviews/photos/" + e);
-    });
-    wx.previewImage({
-      current: '', // 当前显示图片的http链接
-      urls: urls // 需要预览的图片http链接列表 
-    })
-  },
-  /**
-   * 生命周期函数--监听页面加载
-   */
-  onLoad: function(options) {
-    var that = this;
-    wx.showLoading({
-      title: 'Loading ....',
-      mask: true
-    });
-    console.log('id:::', options.id);
-      that.setData({
-          urlApi: app.globalData.urlApi
-      });
-
-    var userData = user.getUser('/pages/classifieds/classified?id=' + options.id);
-    if (userData) {
-      that.setData({
-        user: userData
-      });
-      that.getClassified(options.id, userData.wechatId);
-    }
-
-    wx.request({
-      url: app.globalData.urlApi + 'api.php?object=gallery&action=get',
-      success: function(res) {
-        that.setData({
-          gal: res.data.obj
+        wx.showToast({
+            title: 'Copy wechat into clipboard.',
+            icon: 'success',
+            duration: 2000
+        })
+    },
+    openUrl: function() {
+        wx.setClipboardData({
+            data: this.data.classified.web,
         });
-      }
-    });
-  },
-  /**
-   * 生命周期函数--监听页面初次渲染完成
-   */
-  onReady: function() {
+        wx.showToast({
+            title: 'Copy URL into clipboard.',
+            icon: 'success',
+            duration: 2000
+        })
+    },
+    makecall: function() {
+        wx.makePhoneCall({
+            phoneNumber: this.data.classified.tel
+        });
+    },
+    edit: function() {
+        var that = this;
+        wx.navigateTo({
+            url: '../page/edit?id=' + that.data.classified.id
+        })
+    },
 
-  },
+    delete: function() {
+        var that = this;
+        wx.showModal({
+            title: 'confirm',
+            content: 'Are you sure you want to delete this content?',
+            showCancel: true,
+            cancelText: 'No',
+            confirmText: 'Yes',
+            success: function(res) {
+                wx.request({
+                    url: app.globalData.urlApi + 'api.php?object=content&action=remove&id=' + that.data.classified.id,
+                    success: function(res) {
+                        wx.showToast({
+                            title: 'Success',
+                            icon: 'success',
+                            image: '',
+                            duration: 2000,
+                            mask: true,
+                            success: function(res) {
+                                wx.reLaunch({
+                                    url: '/pages/index/index',
+                                })
+                            },
+                        })
+                    },
+                })
+            },
+            fail: function(res) {},
+            complete: function(res) {},
+        })
+    },
+    getClassified: function(id, code) {
+        var that = this;
+        wx.request({
+            url: app.globalData.urlApi + 'api.php?object=classified&action=get&id=' + id + '&code=' + code,
+            success: function(res) {
+                res.data.obj.id = id;
+                that.setData({
+                    classified: res.data.obj,
+                });
+                wx.hideLoading();
+            }
+        });
+    },
+    showPicture: function() {
+        var urls = [];
+        this.data.classified.pictures.forEach(function(e, i) {
+            urls.push(e);
+        });
+        wx.previewImage({
+            current: '', // 当前显示图片的http链接
+            urls: urls // 需要预览的图片http链接列表 
+        })
+    },
+    /**
+     * 生命周期函数--监听页面加载
+     */
+    onLoad: function(options) {
+        var that = this;
+        wx.showLoading({
+            title: 'Loading ....',
+            mask: true
+        });
+        console.log('id:::', options.id);
+        that.setData({
+            urlApi: app.globalData.urlApi
+        });
 
-  /**
-   * 生命周期函数--监听页面显示
-   */
-  onShow: function() {
+        var userData = user.getUser('/pages/classifieds/classified?id=' + options.id);
+        if (userData) {
+            that.setData({
+                user: userData
+            });
+            that.getClassified(options.id, userData.wechatId);
+        }
 
-  },
+        wx.request({
+            url: app.globalData.urlApi + 'api.php?object=gallery&action=get',
+            success: function(res) {
+                that.setData({
+                    gal: res.data.obj
+                });
+            }
+        });
+    },
+    /**
+     * 生命周期函数--监听页面初次渲染完成
+     */
+    onReady: function() {
 
-  /**
-   * 生命周期函数--监听页面隐藏
-   */
-  onHide: function() {
+    },
 
-  },
+    /**
+     * 生命周期函数--监听页面显示
+     */
+    onShow: function() {
 
-  /**
-   * 生命周期函数--监听页面卸载
-   */
-  onUnload: function() {
+    },
 
-  },
+    /**
+     * 生命周期函数--监听页面隐藏
+     */
+    onHide: function() {
 
-  /**
-   * 页面相关事件处理函数--监听用户下拉动作
-   */
-  onPullDownRefresh: function() {
+    },
 
-  },
+    /**
+     * 生命周期函数--监听页面卸载
+     */
+    onUnload: function() {
 
-  /**
-   * 页面上拉触底事件的处理函数
-   */
-  onReachBottom: function() {
+    },
 
-  },
+    /**
+     * 页面相关事件处理函数--监听用户下拉动作
+     */
+    onPullDownRefresh: function() {
 
-  /**
-   * 用户点击右上角分享
-   */
-  onShareAppMessage: function() {
-    return {
-      title: this.data.classified.title,
-      imageUrl: app.globalData.urlApi + 'media/reviews/photos/' + this.data.classified.pictures[0],
-      success: function(res) {},
-      fail: function(res) {}
+    },
+
+    /**
+     * 页面上拉触底事件的处理函数
+     */
+    onReachBottom: function() {
+
+    },
+
+    /**
+     * 用户点击右上角分享
+     */
+    onShareAppMessage: function() {
+        return {
+            title: this.data.classified.title,
+            imageUrl: this.data.classified.pictures[0],
+            success: function(res) {},
+            fail: function(res) {}
+        }
     }
-  }
 })

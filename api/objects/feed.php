@@ -117,7 +117,7 @@ class Feed extends DefaultClass
                     if ($tmp['name'] == null) {
                         $tmp['name'] = $row['nameAuthor'];
                     }
-                    if (file_exists('/data/tianjin/images/profile/' . $row['userid'] . '.png')) {
+                    if (file_exists($this->basePath . $this->imagePath . 'profile/' . $row['userid'] . '.png')) {
                         $tmp['userImg'] = $this->urlApi . 'images/profile/' . $row['userid'] . '.png';
                     } else {
                         $tmp['userImg'] = '/pictures/menu/account.png';
@@ -160,7 +160,7 @@ class Feed extends DefaultClass
                         if ($tmp['name'] == null) {
                             $tmp['name'] = $row['nameAuthor'];
                         }
-                        if (file_exists('/data/tianjin/images/profile/' . $row['userid'] . '.png')) {
+                        if (file_exists($this->basePath . $this->imagePath . 'profile/' . $row['userid'] . '.png')) {
                             $tmp['userImg'] = $this->urlApi . 'images/profile/' . $row['userid'] . '.png';
                         } else {
                             $tmp['userImg'] = '/pictures/menu/account.png';

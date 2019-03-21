@@ -188,10 +188,10 @@ class Place extends DefaultClass
         $ret['pictures'] = array();
 
         while ($row = $result->fetch_assoc()) {
-            $ret['pictures'][] = $row['rel_path'] . $row['filename'] . '.' . $row['file_extension'];
+            $ret['pictures'][] = $this->urlApi . $this->mediaPath . $row['rel_path'] . $row['filename'] . '.' . $row['file_extension'];
         }
         if (count($ret['pictures']) == 0) {
-            $ret['pictures'][] = 'defaultImage.jpg';
+            $ret['pictures'][] = $this->urlApi . $this->mediaPath . 'defaultImage.jpg';
         }
 
         //get the reviews
@@ -226,7 +226,7 @@ class Place extends DefaultClass
                     $tmp['name'] = $row['nameAuthor'];
                 }
                 $tmp['userid'] = $row['userid'];
-                if (file_exists('/data/tianjin/images/profile/' . $row['userid'] . '.png')) {
+                if (file_exists($this->basePath . $this->imagePath . 'profile/' . $row['userid'] . '.png')) {
                     $tmp['userImg'] = $this->urlApi . 'images/profile/' . $row['userid'] . '.png';
                 } else {
                     $tmp['userImg'] = '/pictures/menu/account.png';
@@ -243,7 +243,7 @@ class Place extends DefaultClass
             $resultP = $this->conn->query($sql);
             $tmp['pictures'] = array();
             while ($p = $resultP->fetch_assoc()) {
-                $tmp['pictures'][] = $this->urlApi . 'media/reviews/photos/' . $p['rel_path'] . $p['filename'] . '.' . $p['file_extension'];
+                $tmp['pictures'][] = $this->urlApi . $this->mediaPath . $p['rel_path'] . $p['filename'] . '.' . $p['file_extension'];
             }
 
             $ret['reviews'][] = $tmp;
@@ -450,7 +450,7 @@ class Place extends DefaultClass
                 if ($tmp['name'] == null) {
                     $tmp['name'] = $row['nameAuthor'];
                 }
-                if (file_exists('/data/tianjin/images/profile/' . $row['userid'] . '.png')) {
+                if (file_exists($this->basePath . $this->imagePath . 'profile/' . $row['userid'] . '.png')) {
                     $tmp['userImg'] = $this->urlApi . 'images/profile/' . $row['userid'] . '.png';
                 } else {
                     $tmp['userImg'] = '/pictures/menu/account.png';
@@ -466,7 +466,7 @@ class Place extends DefaultClass
             $resultP = $this->conn->query($sql);
             $tmp['pictures'] = array();
             while ($p = $resultP->fetch_assoc()) {
-                $tmp['pictures'][] = $this->urlApi . 'media/reviews/photos/' . $p['rel_path'] . $p['filename'] . '.' . $p['file_extension'];
+                $tmp['pictures'][] = $this->urlApi . $this->mediaPath . $p['rel_path'] . $p['filename'] . '.' . $p['file_extension'];
             }
 
             $ret[] = $tmp;

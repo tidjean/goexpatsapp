@@ -18,7 +18,7 @@ class Gallery extends DefaultClass
                     $data = explode(';', $data[0]);
                     $gallery['title'] = $data[0];
                     $gallery['url'] = $data[1];
-                    $gallery['img'] = $data[2];
+                    $gallery['img'] = $this->urlApi . $data[2];
                 }
                 $c++;
             }

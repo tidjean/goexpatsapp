@@ -18,7 +18,7 @@ Page({
         });
         wx.showNavigationBarLoading();
         wx.request({
-            url: 'https://tianjin.goexpats.com/api.php?object=content&action=search&q=' + that.data.query,
+            url: app.globalData.urlApi + 'api.php?object=content&action=search&q=' + that.data.query,
 
             success: function(res) {
                 console.log('res', res);

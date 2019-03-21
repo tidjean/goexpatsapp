@@ -5,7 +5,7 @@
         <view style="width:100%" wx:if="{{article.pictures.length}}" class="showPicture" bindtap="showPicture">
             <swiper autoplay circular interval="5000" duration="750">
                 <swiper-item wx:for="{{article.pictures}}" wx:for-item="picture" wx:key="$index">
-                    <view style="background: url(https://tianjin.goexpats.com/media/reviews/photos/{{picture}});background-size: cover;background-repeat: no-repeat;background-position: center; background-color: #f4f4f4;border-top-left-radius:15px;border-top-right-radius:15px;">
+                    <view style="background: url({{picture}});background-size: cover;background-repeat: no-repeat;background-position: center; background-color: #f4f4f4;border-top-left-radius:15px;border-top-right-radius:15px;">
                     </view>
                 </swiper-item>
             </swiper>

@@ -3,8 +3,11 @@
 class DefaultClass
 {
     public $conn;
-    public $urlApi = 'https://tianjin.goexpats.com/';
-
+    public $urlApi = 'https://dev.goexpats.com/';
+    public $basePath = '/data/dev/';
+    public $imagePath = 'images/';
+    public $mediaPath = 'media/reviews/photos/';
+    
     public function DefaultClass()
     {
         $jm = new JConfig();
@@ -143,7 +146,7 @@ class DefaultClass
         }
 
         if ($monres) {
-            $image = '/media/reviews/photos/' . $monres['rel_path'] . $monres['filename'] . '.' . $monres['file_extension'];
+            $image = $this->mediaPath . $monres['rel_path'] . $monres['filename'] . '.' . $monres['file_extension'];
         }
 
         if ($image == false) {
@@ -154,7 +157,7 @@ class DefaultClass
             }
 
             if ($monres) {
-                $image = '/media/reviews/photos/' . $monres['rel_path'] . $monres['filename'] . '.' . $monres['file_extension'];
+                $image = $this->mediaPath . $monres['rel_path'] . $monres['filename'] . '.' . $monres['file_extension'];
             }
 
         }

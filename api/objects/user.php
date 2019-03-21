@@ -26,7 +26,14 @@ class User extends DefaultClass
             } else {
                 $ret['forceEmail'] = false;
             }
+            if (isset($_POST['img']) || file_exists(__DIR__ . '/../../images/profile/' . $uid . '.png')) {
+                $ret['imgUrl'] = $this->urlApi . 'images/profile/' . $ret['uid'] . '.png';
+            } else {
+                $ret['imgUrl'] = '';
+            }
         }
+
+
         $ticket = new Ticket();
         $ticket->populate($uid);
 
