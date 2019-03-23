@@ -50,6 +50,7 @@ class Event extends DefaultClass
     public function get()
     {
         $userId = $this->getUserUID();
+        
         $sql = "SELECT * FROM bak_jreviews_content as jc
                 LEFT JOIN bak_content as c ON jc.contentid = c.id
                 WHERE c.`id` = " . $_GET['id'];
@@ -104,7 +105,7 @@ class Event extends DefaultClass
             $ret['contact_tel'] = $row['jr_telephoneinf'];
             $ret['contact_web'] = $row['jr_web'];
             $ret['price'] = $row['jr_eventprice'];
-            $ret['owner'] = ($userId == $ret['created_by'] && $userId != 0);
+            $ret['owner'] = ($userId == $row['created_by'] && $userId != 0);
         }
 
         //get the pictures
