@@ -238,7 +238,7 @@
         </view>
         <view class="bulle ">
           <view class="mapLive ">
-            <map style="width:100%; " longitude="{{place.jr_longitude}} " latitude="{{place.jr_latitude}} " markers="{{markers}} ">
+            <map style="width:100%; " longitude="{{place.jr_longitude}}" latitude="{{place.jr_latitude}}" markers="{{markers}}">
             </map>
           </view>
         </view>

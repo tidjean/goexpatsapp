@@ -13,6 +13,8 @@
 	"appid": "wx57d2f234802d3fda",
 	"projectname": "TianjinExpatsApp",
 	"isGameTourist": false,
+	"simulatorType": "wechat",
+	"simulatorPluginLibVersion": {},
 	"condition": {
 		"search": {
 			"current": -1,

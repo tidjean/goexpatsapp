@@ -183,7 +183,11 @@ Page({
                     iconPath: '/pictures/infos_icons/here.png'
                 });
                 that.setData({
-                    markers: that.data.markers,
+                    markers: [{
+                        longitude: res.data.obj.jr_longitude,
+                        latitude: res.data.obj.jr_latitude,
+                        iconPath: '/pictures/infos_icons/here.png'
+                    }],
                 });
                 wx.hideLoading();
                 wx.hideNavigationBarLoading();

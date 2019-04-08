@@ -41,5 +41,6 @@
         "scope.userLocation": {
             "desc": "Allow access to your location?"
         }
-    }
+    },
+    "sitemapLocation": "sitemap.json"
 }
