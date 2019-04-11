@@ -510,3 +510,7 @@ swiper .art-item {
     top: 8px;
     margin-right: 10px;
 }
+
+button.didi {
+    background: #ff7f41;
+}

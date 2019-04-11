@@ -230,7 +230,3 @@ map {
 .vote button.disable {
     background: gray;
 }
-
-.didi {
-    background: #ff7f41;
-}
