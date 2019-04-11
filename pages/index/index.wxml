@@ -10,16 +10,18 @@
     <view class="separator"></view>
 
     <view class="container_index">
-        <view class="title">
-            Last reviews
-            <text class="more" bindtap='goReviews'>More ></text>
+        <view wx:if="{{reviews.length > 0}}">
+            <view class="title">
+                Last reviews
+                <text class="more" bindtap='goReviews'>More ></text>
+            </view>
+            <swiper class="reviews" circular interval="3500" autoplay>
+                <swiper-item wx:for="{{reviews}}" wx:key="art.idReview" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.idReview}}" bindtap="goPlace">
+                    <review art="{{art}}"></review>
+                </swiper-item>
+            </swiper>
+            <view class="separator"></view>
         </view>
-        <swiper class="reviews" circular interval="3500" autoplay>
-            <swiper-item wx:for="{{reviews}}" wx:key="art.idReview" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.idReview}}" bindtap="goPlace">
-                <review art="{{art}}"></review>
-            </swiper-item>
-        </swiper>
-        <view class="separator"></view>
 
         <view class="title">
             New places
@@ -51,16 +53,18 @@
         <view class="separator"></view>
 
         <view class="cont">
-            <view class="block_list">
-                <view class="title">
-                    Upcoming events
-                    <text class="more" bindtap='goEvents'>More ></text>
+            <view wx:if="{{reviews.length > 0}}">
+                <view class="block_list">
+                    <view class="title">
+                        Upcoming events
+                        <text class="more" bindtap='goEvents'>More ></text>
+                    </view>
+                    <view class="art-list-index">
+                        <event wx:for="{{events}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></event>
+                    </view>
                 </view>
-                <view class="art-list-index">
-                    <event wx:for="{{events}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></event>
-                </view>
+                <view class="separator"></view>
             </view>
-            <view class="separator"></view>
 
             <view class="title">
                 Last articles

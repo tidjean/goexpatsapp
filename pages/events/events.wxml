@@ -1,6 +1,15 @@
 <view class="container">
     <menu></menu>
     <view class="separator"></view>
+
+    <view class='postItem'>
+        <button bindtap='addEvent'>
+            <image src="/pictures/menu/post.png"></image>
+            <text>Add an event</text>
+        </button>
+    </view>
+    <view class="separator"></view>
+
     <view class="center">Upcoming Events</view>
     <view class="art-list">
         <event wx:for="{{eventsFirst}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></event>
@@ -16,4 +25,13 @@
         <view class="separator"></view>
         <event wx:for="{{eventsSecond}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></event>
     </view>
+    <view class="separator"></view>
+
+    <view class='postItem'>
+        <button bindtap='addEvent'>
+            <image src="/pictures/menu/post.png"></image>
+            <text>Add an event</text>
+        </button>
+    </view>
+    <view class="separator"></view>
 </view>

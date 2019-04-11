@@ -423,7 +423,7 @@ Page({
         return {
             title: this.data.event.title,
             path: '/pages/events/event?id=' + this.data.event.id,
-            imageUrl: pictures[0],
+            imageUrl: this.data.event.pictures[0],
             success: function(res) {},
             fail: function(res) {}
         }

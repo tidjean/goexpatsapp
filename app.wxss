@@ -496,3 +496,21 @@ swiper .art-item {
     z-index: 9;
     line-height: 2em;
 }
+
+.postItem button {
+    width:300px;
+    margin: auto;
+    color:white;
+}
+
+.postItem button image {
+    width: 30px;
+    height: 30px;
+    position: relative;
+    top: 8px;
+    margin-right: 10px;
+}
+
+button.didi {
+    background: #ff7f41;
+}

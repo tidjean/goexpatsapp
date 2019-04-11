@@ -1,41 +1,46 @@
 {
-  "pages": [
-    "pages/index/index",
-    "pages/page/page",
-    "pages/places/places",
-    "pages/places/place",
-    "pages/events/events",
-    "pages/events/event",
-    "pages/tickets/tikets",
-    "pages/reviews/reviews",
-    "pages/places/review_post",
-    "pages/page/description",
-    "pages/classifieds/classifieds",
-    "pages/classifieds/classified",
-    "pages/classifieds/post",
-    "pages/account/account",
-    "pages/page/iframe",
-    "pages/tickets/ticket",
-    "pages/page/post_listing",
-    "pages/addListing/addListing",
-    "pages/moment/moment",
-    "pages/page/article",
-    "pages/arts/arts",
-    "pages/page/edit",
-    "pages/report/report"
-  ],
-  "window": {
-    "backgroundTextStyle": "light",
-    "navigationBarBackgroundColor": "#4878c0",
-    "navigationBarTitleText": "Tianjin Expats",
-    "navigationBarTextStyle": "white"
-  },
-  "navigateToMiniProgramAppIdList": [
-    "wxaf35009675aa0b2a"
-  ],
-  "permission": {
-    "scope.userLocation": {
-      "desc": "Allow access to your location?"
-    }
-  }
+    "pages": [
+        "pages/index/index",
+        "pages/page/page",
+        "pages/places/places",
+        "pages/places/place",
+        "pages/events/events",
+        "pages/events/event",
+        "pages/tickets/tikets",
+        "pages/reviews/reviews",
+        "pages/places/review_post",
+        "pages/page/description",
+        "pages/classifieds/classifieds",
+        "pages/classifieds/classified",
+        "pages/classifieds/post",
+        "pages/account/account",
+        "pages/page/iframe",
+        "pages/tickets/ticket",
+        "pages/page/post_listing",
+        "pages/addListing/addListing",
+        "pages/moment/moment",
+        "pages/page/article",
+        "pages/arts/arts",
+        "pages/page/edit",
+        "pages/report/report",
+        "pages/howto/howto",
+        "pages/lifestyle/lifestyle",
+        "pages/community/community",
+        "pages/business/business"
+    ],
+    "window": {
+        "backgroundTextStyle": "light",
+        "navigationBarBackgroundColor": "#4878c0",
+        "navigationBarTitleText": "Tianjin Expats",
+        "navigationBarTextStyle": "white"
+    },
+    "navigateToMiniProgramAppIdList": [
+        "wxaf35009675aa0b2a"
+    ],
+    "permission": {
+        "scope.userLocation": {
+            "desc": "Allow access to your location?"
+        }
+    },
+    "sitemapLocation": "sitemap.json"
 }

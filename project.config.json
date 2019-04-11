@@ -13,6 +13,8 @@
 	"appid": "wx57d2f234802d3fda",
 	"projectname": "TianjinExpatsApp",
 	"isGameTourist": false,
+	"simulatorType": "wechat",
+	"simulatorPluginLibVersion": {},
 	"condition": {
 		"search": {
 			"current": -1,
@@ -31,7 +33,7 @@
 			"list": []
 		},
 		"miniprogram": {
-			"current": 1,
+			"current": 11,
 			"list": [
 				{
 					"id": 0,
@@ -102,6 +104,13 @@
 					"name": "article",
 					"pathName": "pages/arts/art",
 					"query": "id=3555"
+				},
+				{
+					"id": 11,
+					"name": "howto",
+					"pathName": "pages/howto/howto",
+					"query": "id=2931",
+					"scene": null
 				}
 			]
 		}

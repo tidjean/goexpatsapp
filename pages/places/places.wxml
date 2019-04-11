@@ -7,6 +7,7 @@
             </view>
         </form>
     </view>
+
     <view class="tags_cont">
         <view class="tag" wx:for="{{mainTags}}" wx:key="art.id" wx:for-item="art">
             <image wx:if="{{lastTag != art.id}}" src="../../pictures/places_tags/{{art.img}}.png" bindtap="selectTagIcone" data-id="{{art.id}}"></image>
@@ -14,8 +15,16 @@
         </view>
     </view>
     <image class="banner" src="/pictures/menu/banner.png" />
-
     <view class="separator"></view>
+
+    <view class='postItem'>
+        <button bindtap='addPlace'>
+            <image src="/pictures/menu/post.png"></image>
+            <text>Add a place</text>
+        </button>
+    </view>
+    <view class="separator"></view>
+
     <view class="tags">
         <button data-value="{{tag}}" wx:for="{{tags}}" wx:key="tag.value" wx:for-item="tag" bindtap='selectTag'>
             {{tag.text}}
@@ -24,8 +33,7 @@
     <view class="separator"></view>
     <view class="center">List Places</view>
     <view wx:if="{{vote.id > 0 }}" class="bulle">
-    This category has a vote, please select the best one for the title of : {{vote.title}}
-    You can vote once and cannot change it later.
+        This category has a vote, please select the best one for the title of : {{vote.title}} You can vote once and cannot change it later.
     </view>
     <view class="separator"></view>
     <view class="art-list">
@@ -42,7 +50,7 @@
     </view>
     <view class="separator"></view>
     <view class="art-list">
-        <place wx:for="{{placesSecond}}" wx:key="art.id" wx:for-item="art" art="{{art}}" number="{{index + 4 }}" vote="{{vote}}" ></place>
+        <place wx:for="{{placesSecond}}" wx:key="art.id" wx:for-item="art" art="{{art}}" number="{{index + 4 }}" vote="{{vote}}"></place>
     </view>
     <view class="separator"></view>
     <view class="pagination">
@@ -54,8 +62,19 @@
         <button class="next" bindtap='nextPage' wx:if="{{next}}">Next page</button>
     </view>
     <view class="separator"></view>
+
     <view>
-        <map id="map" longitude="{{longitude}}" latitude="{{latitude}}" scale="13" controls="{{controls}}" bindcontroltap="controltap" markers="{{markers}}" bindmarkertap="markertap" show-location style="width: 100%; height: 300px;"></map>
+        <!-- longitude="{{longitude}}" latitude="{{latitude}}" scale="13"  -->
+        <map id="map" controls="{{controls}}" bindcontroltap="controltap" markers="{{markers}}" bindmarkertap="markertap" show-location style="width: 100%; height: 300px;" include-points='{{points}}'></map>
     </view>
     <view class="separator"></view>
+
+    <view class='postItem'>
+        <button bindtap='addPlace'>
+            <image src="/pictures/menu/post.png"></image>
+            <text>Add a place</text>
+        </button>
+    </view>
+    <view class="separator"></view>
+
 </view>

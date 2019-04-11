@@ -1,95 +1,112 @@
 /* tikets.wxss */
 
 .art-item-full {
-  min-height: 200px;
-  width: calc(100% - 20px);
-  margin: 0px 10px 10px 10px;
-  background: white;
-  box-shadow: 3px 6px 10px gray;
+    min-height: 200px;
+    width: calc(100% - 20px);
+    margin: 0px 10px 10px 10px;
+    background: white;
+    box-shadow: 3px 6px 10px gray;
+    padding: 0px;
+}
+
+.art-item-full.voucher {
+    background: #5dc6a7;
+}
+
+.art-item-full.fidelity {
+    background: #f5ae5b;
+}
+
+.art-item-full.discount {
+    background: #5fc2f6;
+}
+
+.art-item-full.ticket {
+    background: #ef6666;
 }
 
 .deco {
-  background-size: cover;
-  height: 150px;
-  border-top-left-radius: 15px;
-  border-top-right-radius: 15px;
+    background-size: cover;
+    height: 150px;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
 }
 
 .cont {
-  height: 50px;
-  padding: 10px;
+    height: 50px;
+    padding: 10px;
 }
 
 .showcondition {
-  position: absolute;
-  right: 5px;
-  bottom: 125px;
-  width: 60px;
-  margin-right: 5px;
+    position: absolute;
+    right: 5px;
+    bottom: 125px;
+    width: 60px;
+    margin-right: 5px;
 }
 
 .goto {
-  position: absolute;
-  right: 5px;
-  bottom: 65px;
-  width: 60px;
-  margin-right: 5px;
+    position: absolute;
+    right: 5px;
+    bottom: 65px;
+    width: 60px;
+    margin-right: 5px;
 }
 
 .goQr {
-  position: absolute;
-  right: 5px;
-  bottom: 5px;
-  width: 60px;
-  margin-right: 5px;
+    position: absolute;
+    right: 5px;
+    bottom: 5px;
+    width: 60px;
+    margin-right: 5px;
 }
 
 .goQr button, .goto button, .showcondition button {
-  padding: 5px;
-  line-height: initial;
-  font-size: 12px;
+    padding: 5px;
+    line-height: initial;
+    font-size: 12px;
 }
 
 .title {
-  padding: 10px 0px;
+    padding: 10px 0px;
 }
 
 .title view, .goto, .cont, .goQr, .showcondition {
-  background: transparent;
+    background: transparent;
 }
 
 .tabs {
-  display: flex;
-  flex-direction: row;
-  width: 100%;
-  padding: 10px 0px;
-  margin-bottom: 10px;
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    padding: 10px 0px;
+    margin-bottom: 10px;
 }
 
 .tabs .tab {
-  width: 25%;
-  text-align: center;
-  font-size: 10px;
+    width: 25%;
+    text-align: center;
+    font-size: 10px;
 }
 
 .tab.active {
-  color: #4878c0;
-  font-weight: bold;
-  font-size: 13px;
+    color: #4878c0;
+    font-weight: bold;
+    font-size: 13px;
 }
 
 .tab.active image {
-  width: 60px;
-  height: 60px;
+    width: 60px;
+    height: 60px;
 }
 
 .tab image {
-  width: 50px;
-  height: 50px;
-  margin: auto;
-  display: block;
+    width: 50px;
+    height: 50px;
+    margin: auto;
+    display: block;
 }
 
 .tabs .tab:last-child {
-  border-right: none;
+    border-right: none;
 }

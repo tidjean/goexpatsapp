@@ -6,9 +6,12 @@ class Article extends DefaultClass
         $userId = $this->getUserUID();
 
         $sql = "SELECT *
-        FROM `bak_jreviews_content` as jc
-        LEFT JOIN `bak_content` as c ON jc.contentid = c.id
+        FROM `bak_content` as c
         WHERE c.id = " . $_GET['id'];
+        // $sql = "SELECT *
+        // FROM `bak_jreviews_content` as jc
+        // LEFT JOIN `bak_content` as c ON jc.contentid = c.id
+        // WHERE c.id = " . $_GET['id'];
         // die($sql);
         $result = $this->conn->query($sql);
         $ret = [];
