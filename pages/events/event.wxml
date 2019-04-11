@@ -34,8 +34,9 @@
             <button wx:if="{{ticket.ticketid > 0 && ticket.left == 0}}">
                 Tickets sold out
             </button>
+            <view class="separator"></view>
         </view>
-        <view class="tabs">
+        <!-- <view class="tabs">
             <view wx:if="{{currentTab == 'infos'}}" class="flex-item tab active" data-tab="infos" bindtap="tab">
                 <image src="../../pictures/menu/evinfo-on.png"></image>
                 Infos
@@ -44,14 +45,14 @@
                 <image src="../../pictures/menu/evinfo.png"></image>
                 Infos
             </view>
-            <!-- <view wx:if="{{currentTab == 'desc'}}" class="flex-item tab active" data-tab="desc" bindtap="tab">
+            <view wx:if="{{currentTab == 'desc'}}" class="flex-item tab active" data-tab="desc" bindtap="tab">
         <image src="../../pictures/menu/desc-on.png"></image>
         Description
       </view>
       <view wx:if="{{currentTab != 'desc'}}" class="flex-item tab " data-tab="desc" bindtap="tab">
         <image src="../../pictures/menu/desc.png"></image>
         Description
-      </view> -->
+      </view> 
             <view class="flex-item tab" data-tab="venue" bindtap="gotoPlace">
                 <image src="../../pictures/menu/info.png"></image>
                 Venue
@@ -60,9 +61,9 @@
                 <image src="../../pictures/menu/moment.png"></image>
                 Share on moments
             </view>
-        </view>
+        </view> -->
 
-        <view id="desc" wx:if="{{currentTab == 'desc'}}">
+        <!-- <view id="desc" wx:if="{{currentTab == 'desc'}}">
             <view class="desc_summary">
                 <rich-text nodes="{{event.introtext}}" bindtap="goDesc">
                 </rich-text>
@@ -79,7 +80,7 @@
                     <image src="{{gal.img}}"></image>
                 </view>
             </view>
-        </view>
+        </view> -->
 
         <view id="infos" wx:if="{{currentTab == 'infos'}}">
             <view class="title1">
@@ -96,9 +97,22 @@
                 </view>
                 <view class="infos" wx:if="{{event.price}}">
                     <image class="icon" src="../../pictures/infos_icons/price.png"></image>
-                    <text class="text">
-          Price : {{event.price}}
-        </text>
+                    <text class="text">Price : {{event.price}}</text>
+                </view>
+            </view>
+            <view class="separator"></view>
+
+            <view class="title1" bindtap='showmap'>
+                Venue
+            </view>
+            <view class="title2" bindtap='showmap'>
+                click to open the venue's page
+            </view>
+            <view class='bulle'>
+                <view class="infos" data-tab="venue" bindtap="gotoPlace">
+                    <text class="text">{{event.location.name}}</text>
+                    <text class="text nopoint">{{event.location.didi}}</text>
+                    <text class="text nopoint">{{event.location.address}}</text>
                 </view>
             </view>
             <view class="separator"></view>
@@ -203,7 +217,7 @@
             <view class="separator"></view>
             <view wx:if="{{event.location.didi}}">
                 <button class='didi' bindtap='didi'>
-                    <image src='/pictures/infos_icons/didi.png'></image>
+                    <image src='/pictures/buttons/didi.png'></image>
                     Call a didi
                 </button>
                 <view class="separator"></view>
@@ -242,5 +256,4 @@
             </view>
         </view>
     </view>
-
 </view>

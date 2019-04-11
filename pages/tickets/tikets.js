@@ -13,8 +13,7 @@ Page({
     fidelities: [],
     buyTickets: [],
     discounts: [],
-    currentTab: 'voucher',
-    voucherClass: 'active'
+    currentTab: '',
   },
   goTicket: function(event) {
     wx.navigateTo({

@@ -1,5 +1,14 @@
 <view class="container">
     <menu></menu>
+    <view class="separator"></view>
+
+    <view class='postItem'>
+        <button bindtap='addClassified'>
+            <image src="/pictures/menu/post.png"></image>
+            <text>Add a classified</text>
+        </button>
+    </view>
+    <view class="separator"></view>
 
     <view class="center">{{title}}</view>
     <view class="art-list">
@@ -16,6 +25,6 @@
         <view class='separator'></view>
 
         <classified wx:for="{{classifieds}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></classified>
-
     </view>
+    <view class="separator"></view>
 </view>

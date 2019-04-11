@@ -233,6 +233,11 @@ Page({
         });
         that.search('');
     },
+    addPlace: function() {
+        wx.navigateTo({
+            url: '../page/post_listing?openid=' + this.data.user.wechatId + '&dest=add-place&uid=' + this.data.user.uid
+        })
+    },
     onReachBottom: function(event) {},
     onLoad: function(options) {
 

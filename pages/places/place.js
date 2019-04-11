@@ -173,6 +173,7 @@ Page({
                         longTitle: "long"
                     });
                 }
+                res.data.obj.old_events3 = res.data.obj.old_events.slice(0, 3);
                 that.setData({
                     place: res.data.obj,
                     id: id
@@ -310,6 +311,13 @@ Page({
                 },
             })
         }
+    },
+    showOldEvent: function() {
+        var that = this;
+        that.data.place.old_events3 = that.data.place.old_events;
+        that.setData({
+            place: that.data.place
+        })
     },
     /**
      * 生命周期函数--监听页面加载

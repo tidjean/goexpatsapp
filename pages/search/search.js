@@ -110,6 +110,12 @@ Page({
      * Called when user click on the top right corner to share
      */
     onShareAppMessage: function() {
-
+        var that = this;
+        return {
+            title: "Searh : " + that.data.query,
+            path: '/pages/search/search?q=' + that.data.query,
+            success: function (res) { },
+            fail: function (res) { }
+        }
     }
 })
