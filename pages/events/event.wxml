@@ -31,7 +31,7 @@
                 <view class="nbTicket" catchtap='addTicket' data-ticket="{{index}}" wx:if="{{ticket.ticketid > 0 && ticket.left > 0}}">+</view> ticket ({{ticket.left}} Left) : {{ticket.price * ticket.nb / 100}}元
             </view>
 
-            <button wx:if="{{ticket.ticketid > 0 && ticket.left == 0}}">
+            <button wx:if="{{ticket.ticketid > 0 && ticket.left <= 0}}">
                 Tickets sold out
             </button>
             <view class="separator"></view>
