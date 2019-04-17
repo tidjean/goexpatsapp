@@ -231,6 +231,18 @@ Page({
             user.login('/pages/account/account');
         }
     },
+    arc: function(event) {
+        var that = this;
+        if (that.data.activeClass == event.currentTarget.dataset.arc) {
+            that.setData({
+                activeClass: '',
+            })
+        } else {
+            that.setData({
+                activeClass: event.currentTarget.dataset.arc,
+            })
+        }
+    },
     /**
      * 生命周期函数--监听页面加载
      */

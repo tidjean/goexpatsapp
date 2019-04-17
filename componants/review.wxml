@@ -1,38 +1,38 @@
-<view class="art-item">
-  <view class="art-img flex-item">
-    <image src="{{art.imgReview}}"></image>
-  </view>
-  <view class="art-text flex-item">
-    <view>
-      {{art.titleReview}}
+<view class="art-item" bindtap='click'>
+    <view class="art-img flex-item">
+        <image src="{{art.imgReview}}"></image>
+    </view>
+    <view class="art-text flex-item">
+        <view>
+            {{art.titleReview}}
+        </view>
+        <view>
+            <image class="image_rating" src="/pictures/stars/{{art.rating_png}}.png"></image> ({{art.rating}})
+        </view>
+        <view>
+            <text class="">{{art.title}}</text>
+        </view>
+        <view>
+            <text>{{art.date}}</text>
+        </view>
     </view>
     <view>
-      <image class="image_rating" src="/pictures/stars/{{art.rating_png}}.png"></image> ({{art.rating}})
+        <view class='user'>
+            <view class='photo'>
+                <image src='{{art.userImg}}' />
+            </view>
+            <view class='name'>
+                {{art.name}}
+            </view>
+        </view>
     </view>
-    <view>
-      <text class="">{{art.title}}</text>
+    <view wx:if='{{comment}}'>
+        {{art.comments}}
     </view>
-    <view>
-      <text>{{art.date}}</text>
+    <view class="pictures" wx:if='art.pictures.length' catchtap='showPicures' id='pictures'>
+        <view wx:for='{{art.pictures}}' wx:for-item="picture" wx:key='index' class="picture">
+            <view style="background: url('{{picture}}');background-size: cover;background-repeat: no-repeat;background-position: center; background-color: #f4f4f4;height:50px;">
+            </view>
+        </view>
     </view>
-  </view>
-  <view>
-    <view class='user'>
-      <view class='photo'>
-        <image src='{{art.userImg}}' />
-      </view>
-      <view class='name'>
-        {{art.name}}
-      </view>
-    </view>
-  </view>
-  <view wx:if='{{comment}}'>
-    {{art.comments}}
-  </view>
-  <view class="pictures" wx:if='art.pictures.length' catchtap='showPicures' id ='pictures'>
-    <view wx:for='{{art.pictures}}' wx:for-item="picture" wx:key='index' class="picture">
-      <view style="background: url('{{picture}}');background-size: cover;background-repeat: no-repeat;background-position: center; background-color: #f4f4f4;height:50px;">
-      </view>
-    </view>
-  </view>
 </view>

@@ -358,4 +358,14 @@ class Content extends DefaultClass
         }
         echo json_encode(array('success' => true, 'obj' => $entries), JSON_UNESCAPED_UNICODE);
     }
+
+    public function counter()
+    {
+        $db = JFactory::getDbo();
+        $query = $db->getQuery(true);
+        $data = (object) $_POST;
+        var_dump($data);
+        $result = JFactory::getDbo()->insertObject('#__counter_view', $data);
+        var_dump($result);
+    }
 }

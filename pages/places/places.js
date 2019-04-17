@@ -318,7 +318,6 @@ Page({
     },
     setMarker: function(longitude, latitude, img, id, title) {
         var that = this;
-        console.log(latitude, longitude);
         if (latitude != 0 && longitude != 0) {
             that.data.markers.push({
                 id: id,
