@@ -68,7 +68,7 @@ class Classified extends DefaultClass
             $ret['desc'] = $row['introtext'];
             $ret['title'] = $row['title'];
             $ret['date'] = date('D, d M Y', strtotime($row['created']));
-            $ret['owner'] = ($userId == $ret['created_by'] && $userId != 0);
+            $ret['owner'] = ($userId == $row['created_by'] && $userId != 0);
         }
 
         //get the pictures

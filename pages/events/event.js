@@ -185,6 +185,10 @@ Page({
                 data.openid = userData.wechatId;
                 data.title = that.data.event.tickets[index].title_ticket;
                 data.price = that.data.event.tickets[index].price * that.data.event.tickets[index].nb;
+                data.nb = that.data.event.tickets[index].nb;
+                data.mer = that.data.event.tickets[index];
+                data.userid = userData.uid;
+
                 wx.request({
                     url: app.globalData.urlApi + 'api.php?object=ticket&action=prepaid',
                     data: data,
