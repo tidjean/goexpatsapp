@@ -13,6 +13,14 @@
         <view class="title {{longTitle}}">
             <text>{{event.title}}</text>
         </view>
+
+        <view wx:if='{{!event.IUserComming}}'>
+            <button bindtap='planningGo'>
+                I am planning to come
+            </button>
+            <view class="separator"></view>
+        </view>
+
         <button wx:if="{{event.owner}}" bindtap="edit">
             edit
         </button>
@@ -237,11 +245,6 @@
             </view>
             <view class="separator"></view>
 
-            <view>
-                <comment art="{{comment}}" wx:for="{{event.comments}}" wx:for-item="comment" wx:key="$index"></comment>
-            </view>
-            <view class="separator"></view>
-
             <view wx:if="{{event.relatedEntries.classifieds.length > 0 || event.relatedEntries.places.length > 0 || event.relatedEntries.events.length > 0 || event.relatedEntries.articles.length > 0 }}">
                 <view class="title1">
                     <text>Related entries</text>
@@ -254,6 +257,36 @@
                 <!-- </view> -->
                 <view class="separator"></view>
             </view>
+
+            <view wx:if="{{event.userComming.length > 0}}">
+                <view class="title1">
+                    People going
+                </view>
+                <view class="bulle">
+                    <button wx:if="{{event.owner}}" bindtap="clearListComming">
+                        Clear the list
+                    </button>
+                    <view wx:if="{{event.owner}}" class="separator"></view>
+
+                    <view wx:for="{{event.userComming}}" wx:key="$index" wx:for-item="userc">
+                        <view class='user'>
+                            <view class='photo'>
+                                <image src='{{userc.userImg}}' />
+                            </view>
+                            <view class='name'>
+                                {{userc.name}}
+                            </view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="separator"></view>
+
+            <view>
+                <comment art="{{comment}}" wx:for="{{event.comments}}" wx:for-item="comment" wx:key="$index"></comment>
+            </view>
+            <view class="separator"></view>
+
         </view>
     </view>
 </view>

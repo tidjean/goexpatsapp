@@ -233,9 +233,10 @@ Page({
                                                         });
                                                     }
                                                 } else {
-                                                    wx.navigateTo({
-                                                        url: '../events/event?id=' + that.data.event.id,
-                                                    });
+                                                    var userData = user.getUser('/pages/events/event?id=' + that.data.event.id);
+                                                    if (userData) {
+                                                        that.getEvent(that.data.event.id, userData.wechatId);
+                                                    }
                                                 }
                                             }
                                         });
@@ -343,6 +344,45 @@ Page({
             },
             fail: function(res) {},
             complete: function(res) {},
+        })
+    },
+    planningGo: function() {
+        var that = this;
+        wx.showLoading({
+            title: 'Loading ....',
+            mask: true
+        });
+        wx.showNavigationBarLoading();
+
+        var userData = user.getUser();
+        wx.request({
+            url: app.globalData.urlApi + 'api.php?object=event&action=planningGo&id=' + this.data.event.id + '&uid=' + userData.uid,
+            success: function(res) {
+                var userData = user.getUser('/pages/events/event?id=' + that.data.event.id);
+                if (userData) {
+                    that.getEvent(that.data.event.id, userData.wechatId);
+                }
+            },
+        })
+    },
+
+    clearListComming: function() {
+        var that = this;
+        wx.showLoading({
+            title: 'Loading ....',
+            mask: true
+        });
+        wx.showNavigationBarLoading();
+
+        var userData = user.getUser();
+        wx.request({
+            url: app.globalData.urlApi + 'api.php?object=event&action=planningGoClean&id=' + this.data.event.id,
+            success: function(res) {
+                var userData = user.getUser('/pages/events/event?id=' + that.data.event.id);
+                if (userData) {
+                    that.getEvent(that.data.event.id, userData.wechatId);
+                }
+            },
         })
     },
     /**

@@ -50,7 +50,7 @@ class Event extends DefaultClass
     public function get()
     {
         $userId = $this->getUserUID();
-        
+
         $sql = "SELECT * FROM bak_jreviews_content as jc
                 LEFT JOIN bak_content as c ON jc.contentid = c.id
                 WHERE c.`id` = " . $_GET['id'];
@@ -187,6 +187,58 @@ class Event extends DefaultClass
         //get the related entry
         $ret['relatedEntries'] = $this->getRelatedEntries($_GET['id']);
 
+        //get the people plan to go
+        $db = JFactory::getDbo();
+        $query = $db->getQuery(true);
+
+        $query->select($db->quoteName(array('u.name', 'e.uid')));
+        $query->from($db->quoteName('#__going_event', 'e'));
+        $query->join('LEFT', $db->quoteName('#__users', 'u') . ' ON (' . $db->quoteName('e.uid') . ' = ' . $db->quoteName('u.id') . ')');
+        $query->where($db->quoteName('e.lid') . ' = ' . $_GET['id']);
+        $db->setQuery($query);
+        $res = $db->loadAssocList();
+
+        $ret['IUserComming'] = false;
+        foreach ($res as $k => $r) {
+            if ($userId != 0 && $userId == $r['uid']) {
+                $ret['IUserComming'] = true;
+            }
+
+            if (file_exists($this->basePath . $this->imagePath . 'profile/' . $r['uid'] . '.png')) {
+                $res[$k]['userImg'] = $this->urlApi . $this->imagePath . 'profile/' . $r['uid'] . '.png';
+            } else {
+                $res[$k]['userImg'] = '/pictures/menu/account.png';
+            }
+        }
+        $ret['userComming'] = $res;
+
         echo json_encode(array('success' => true, 'obj' => $this->utf8ize($ret)), JSON_UNESCAPED_UNICODE);
+    }
+
+    public function planningGO()
+    {
+        $db = JFactory::getDbo();
+        $query = $db->getQuery(true);
+        $data = new stdClass();
+        $data->lid = $_GET['id'];
+        $data->uid = $_GET['uid'];
+        var_dump($data);
+        $result = JFactory::getDbo()->insertObject('#__going_event', $data);
+        var_dump($result);
+    }
+
+    public function planningGoClean()
+    {
+        $db = JFactory::getDbo();
+        $query = $db->getQuery(true);
+
+        $query->delete($db->quoteName('#__going_event'));
+        $query->where($db->quoteName('lid') . ' = ' . $_GET['id']);
+
+        $db->setQuery($query);
+        $result = $db->execute();
+
+        echo json_encode(array('success' => true, 'message' => 'OK'), JSON_UNESCAPED_UNICODE);
+
     }
 }

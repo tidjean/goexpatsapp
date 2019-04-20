@@ -1,114 +1,152 @@
 /* event.wxss */
 
 .btn-map {
-  font-size: 12px;
-  background: white;
-  padding: 5px;
-  display: flex;
-  flex-direction: row;
-  overflow: hidden;
+    font-size: 12px;
+    background: white;
+    padding: 5px;
+    display: flex;
+    flex-direction: row;
+    overflow: hidden;
 }
 
 .location {
-  width: 100%;
+    width: 100%;
 }
 
 .location_map {
-  width: 100%;
-  font-size: 12px;
+    width: 100%;
+    font-size: 12px;
 }
 
 .date {
-  width: 100%;
-  font-size: 12px;
-  padding-left: 10px;
+    width: 100%;
+    font-size: 12px;
+    padding-left: 10px;
 }
 
 .title {
-  color: #6b7a8f;
-  font-size: 32px;
-  text-align: center;
-  padding: 0px;
-  margin-top: 15px;
-  margin-bottom: 15px;
+    color: #6b7a8f;
+    font-size: 32px;
+    text-align: center;
+    padding: 0px;
+    margin-top: 15px;
+    margin-bottom: 15px;
 }
 
 .title.long {
-  font-size: 16px;
+    font-size: 16px;
 }
 
 .icon-map {
-  width: 80%;
-  margin: auto;
+    width: 80%;
+    margin: auto;
 }
 
 .icon-map image {
-  position: relative;
-  top: 0px;
-  width: 100%;
-  height: 40px;
+    position: relative;
+    top: 0px;
+    width: 100%;
+    height: 40px;
 }
 
 .tabs {
-  display: flex;
-  flex-direction: row;
-  width: 100%;
+    display: flex;
+    flex-direction: row;
+    width: 100%;
 }
 
 .tab {
-  width: 33%;
-  text-align: center;
-  padding: 15px 0px;
-  font-size: 12px;
+    width: 33%;
+    text-align: center;
+    padding: 15px 0px;
+    font-size: 12px;
 }
 
 .tab image {
-  width: 50px;
-  height: 50px;
-  margin: auto;
-  display: block;
+    width: 50px;
+    height: 50px;
+    margin: auto;
+    display: block;
 }
 
 .tab.active image {
-  width: 57px;
-  height: 57px;
+    width: 57px;
+    height: 57px;
 }
 
 .ad {
-  margin-top: 15px;
+    margin-top: 15px;
 }
 
 .desc_summary {
-  padding: 10px;
+    padding: 10px;
 }
 
 .buytickets {
-  text-align: center;
+    text-align: center;
 }
 
 .buyTicket {
-  display: inline-block;
+    display: inline-block;
 }
 
 .nbTicket {
-  width: 35px;
-  display: inline-block;
+    width: 35px;
+    display: inline-block;
 }
 
 .buytickets {
-  width: 100%;
+    width: 100%;
 }
 
 .buyTicket {
-  background: #4878c0;
-  color: white;
-  border-radius: 15px;
-  width:calc(100% - 20px);
-  padding:10px;
-  font-size:15px;
+    background: #4878c0;
+    color: white;
+    border-radius: 15px;
+    width: calc(100% - 20px);
+    padding: 10px;
+    font-size: 15px;
 }
 
 .didi image {
-  width:15px;
-  height: 15px;
+    width: 15px;
+    height: 15px;
+}
+
+.user {
+    display: inline-block;
+}
+
+.user .photo {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    background: #4878c0;
+    border-radius: 40px;
+    position: relative;
+    z-index: 2;
+}
+
+.user .photo image {
+    width: 30px;
+    height: 30px;
+    border-radius: 30px;
+    margin-top: 5px;
+    margin-left: 5px;
+    background: #4878c0;
+}
+
+.user .name {
+    display: inline-block;
+    background: #4878c0;
+    height: 30px;
+    line-height: 30px;
+    border-top-right-radius: 15px;
+    border-bottom-right-radius: 15px;
+    padding: 0px 15px;
+    position: relative;
+    top: -9px;
+    left: -15px;
+    color: white;
+    z-index: 1;
 }
