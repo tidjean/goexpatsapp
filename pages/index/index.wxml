@@ -2,7 +2,7 @@
 <view class="container">
     <view class="topBlueBloc">
         <view>
-            <input class="" placeholder="Search" bindconfirm='search' />
+            <input class="" placeholder="Search" bindconfirm='search'  confirm-type="search"/>
         </view>
         <menu display="1"></menu>
     </view>
