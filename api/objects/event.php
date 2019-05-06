@@ -81,9 +81,18 @@ class Event extends DefaultClass
             $ret['title'] = $row['title'];
             $ret['id'] = $row['id'];
 
+            $ret['readmoreWechat'] = false;
+            if ($row['jr_wechatad'] != '')
+            {
+                $ret['readmore'] = false;
+                $ret['readmoreWechat'] = $row['jr_wechatad'];
+            }
             if ($row['jr_minidesc'] != '') {
                 if ($row['jr_minidesc'] != $row['introtext']) {
-                    $ret['readmore'] = true;
+                    if (!$row['jr_wechatad'])
+                    {
+                        $ret['readmore'] = true;
+                    }
                 } else {
                     $ret['readmore'] = false;
                 }
@@ -93,7 +102,7 @@ class Event extends DefaultClass
                 $ret['introtext'] = preg_replace('/\s\s+/', '----', $ret['introtext']);
                 $ret['introtext'] = str_replace('----', ' ', $ret['introtext']);
                 $ret['readmore'] = false;
-                if ($ret['introtext'] != '' && strlen($ret['introtext']) > 200) {
+                if ($ret['introtext'] != '' && strlen($ret['introtext']) > 200 && !$row['jr_wechatad']) {
                     $ret['introtext'] = mb_substr($ret['introtext'], 0, 200) . " ...";
                     $ret['readmore'] = true;
                 }
@@ -218,7 +227,6 @@ class Event extends DefaultClass
     public function planningGO()
     {
         $db = JFactory::getDbo();
-        $query = $db->getQuery(true);
         $data = new stdClass();
         $data->lid = $_GET['id'];
         $data->uid = $_GET['uid'];

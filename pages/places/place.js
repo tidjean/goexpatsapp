@@ -163,6 +163,12 @@ Page({
             url: '../page/description?id=' + this.data.place.contentid
         })
     },
+    goWechatDesc: function() {
+        var url = encodeURIComponent(this.data.place.readmoreWechat);
+        wx.navigateTo({
+            url: '../page/iframe?url=' + url
+        })
+    },
     getPlace: function(id, code) {
         var that = this;
         wx.request({

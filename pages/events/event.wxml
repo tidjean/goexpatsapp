@@ -198,7 +198,9 @@
                     <view class="desc_summary">
                         <rich-text nodes="{{event.introtext}}" bindtap="goDesc">
                         </rich-text>
-                        <button bindtap='goDesc' bindtap="goDesc" wx:if='{{event.readmore}}'>
+                        <button bindtap='goDesc' wx:if='{{event.readmore}}'>
+                            <image src="/pictures/buttons/readmore.png"></image> Read more</button>
+                        <button bindtap='goWechatDesc' wx:if='{{event.readmoreWechat}}'>
                             <image src="/pictures/buttons/readmore.png"></image> Read more</button>
                     </view>
                 </view>

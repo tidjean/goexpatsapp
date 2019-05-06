@@ -107,6 +107,12 @@ Page({
             url: '../page/description?id=' + this.data.event.id
         })
     },
+    goWechatDesc: function() {
+        var url = encodeURIComponent(this.data.event.readmoreWechat);
+        wx.navigateTo({
+            url: '../page/iframe?url=' + url
+        })
+    },
     showmap: function() {
         var that = this;
         wx.openLocation({
@@ -206,6 +212,24 @@ Page({
                             signType: 'MD5',
                             paySign: resPrepaid.data.paySign,
                             success: function(resPayed) {
+
+                                //add a counter 
+                                var date = Date.now();
+                                var dataCounter = {
+                                    userId: userData.uid,
+                                    url: '/ticket/paid',
+                                    params: resPayed,
+                                    session: userData.session,
+                                    time: new Date().toISOString().slice(0, 19).replace('T', ' ')
+                                }
+
+                                wx.request({
+                                    url: app.globalData.urlApi + 'api.php?object=content&action=counter',
+                                    data: dataCounter,
+                                    method: 'POST',
+                                    dataType: 'json',
+                                })
+
                                 var dataTicket = that.data.event.tickets[index];
                                 dataTicket.userid = userData.uid;
                                 dataTicket.timeStamp = resPrepaid.data.timeStamp;
@@ -215,6 +239,24 @@ Page({
                                     data: dataTicket,
                                     method: 'POST',
                                     success: function(res) {
+
+
+                                        //add a counter 
+                                        var date = Date.now();
+                                        dataCounter = {
+                                            userId: userData.uid,
+                                            url: '/ticket/created',
+                                            params: 'ticketId : ' + res.data.obj.id,
+                                            session: userData.session,
+                                            time: new Date().toISOString().slice(0, 19).replace('T', ' ')
+                                        }
+                                        wx.request({
+                                            url: app.globalData.urlApi + 'api.php?object=content&action=counter',
+                                            data: dataCounter,
+                                            method: 'POST',
+                                            dataType: 'json',
+                                        })
+
                                         wx.showModal({
                                             title: 'Transaction succeed',
                                             content: 'Thank you for your purchase you will find your ticket in the Wallet. Do you want to stay on the event page or display your ticket?',

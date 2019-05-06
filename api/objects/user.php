@@ -1,4 +1,5 @@
 <?php
+
 class User extends DefaultClass
 {
     public function get()
@@ -123,6 +124,8 @@ class User extends DefaultClass
             }
 
             $ret['entries'] = $entries;
+
+            //populate the tichets
             $ticket = new Ticket();
             $ticket->populate($uid);
         }
@@ -393,4 +396,297 @@ class User extends DefaultClass
         var_dump($_GET);
         var_dump($r);
     }
+
+    public function hongbao()
+    {
+        //get the hongbao configuration
+        $str = file_get_contents(__DIR__ . '/../hongbao.json');
+        $json = json_decode($str, true);
+
+        $db = JFactory::getDbo();
+
+        /*LISTINGS*/
+
+        //get the lists of listings IDs
+        $query = $db->getQuery(true);
+        $query->select($db->quoteName('related_id'));
+        $query->from($db->quoteName('#__hongbao'));
+        $query->where($db->quoteName('related_type') . ' LIKE "listing"');
+        $db->setQuery($query);
+        $ids_sql = $db->loadRowList();
+        $ids = array();
+        foreach ($ids_sql as $id) {
+            $ids[] = $id[0];
+        }
+
+        // Create a new query object.
+        $query = $db->getQuery(true);
+
+        // Select all records from the user profile table where key begins with "custom.".
+        // Order it by the ordering field.
+        $conditions = array();
+        $conditions[] = $db->quoteName('c.created_by') . ' = ' . $_GET['id'];
+        $conditions[] = $db->quoteName('c.created') . ' >= "' . $json['start'] . ' 00:00:00"';
+        $conditions[] = $db->quoteName('c.created') . ' < "' . $json['end'] . ' 00:00:00"';
+        $conditions[] = $db->quoteName('jc.jr_typeclas') . ' NOT LIKE "%job-offer%"';
+        if (count($ids) > 0) {
+            $conditions[] = $db->quoteName('c.id') . ' NOT IN (' . implode(',', $ids) . ')';
+        }
+
+        $query->select($db->quoteName(array('c.title', 'c.id')));
+        $query->from($db->quoteName('#__content', 'c'));
+        $query->join('INNER', $db->quoteName('#__jreviews_content', 'jc') . ' ON (' . $db->quoteName('jc.contentid') . ' = ' . $db->quoteName('c.id') . ')');
+        $query->where($conditions);
+
+        // Reset the query using our newly populated query object.
+        $db->setQuery($query);
+        $res = $db->loadAssocList();
+
+        //create the hongbao
+        foreach ($res as $r) {
+            $data = new stdClass();
+            $data->status = 0;
+            $data->related_id = $r['id'];
+            $data->related_type = 'listing';
+            $data->uid = $_GET['id'];
+            $data->date = date('Y-m-d M:i:s');
+            $data->rmb = rand($json['min_price'], $json['max_price']);
+            $result = JFactory::getDbo()->insertObject('#__hongbao', $data);
+        }
+
+        /*REVIEW and COMMENTS*/
+
+        //get the lists of reviews IDs
+        $query = $db->getQuery(true);
+        $query->select($db->quoteName('related_id'));
+        $query->from($db->quoteName('#__hongbao'));
+        $query->where($db->quoteName('related_type') . ' LIKE "review"');
+        $db->setQuery($query);
+        $ids_sql = $db->loadRowList();
+        $ids = array();
+        foreach ($ids_sql as $id) {
+            $ids[] = $id[0];
+        }
+
+        // Select all records from the user profile table where key begins with "custom.".
+        // Order it by the ordering field.
+        $query = $db->getQuery(true);
+        $conditions = array();
+        $conditions[] = $db->quoteName('c.userid') . ' = ' . $_GET['id'];
+        $conditions[] = $db->quoteName('c.created') . ' >= "' . $json['start'] . ' 00:00:00"';
+        $conditions[] = $db->quoteName('c.created') . ' < "' . $json['end'] . ' 00:00:00"';
+        if (count($ids) > 0) {
+            $conditions[] = $db->quoteName('c.id') . ' NOT IN (' . implode(',', $ids) . ')';
+        }
+
+        $query->select($db->quoteName(array('c.title', 'c.id')));
+        $query->from($db->quoteName('#__jreviews_comments', 'c'));
+        $query->where($conditions);
+
+        // Reset the query using our newly populated query object.
+        $db->setQuery($query);
+        $res = $db->loadAssocList();
+
+        //create the hongbao
+        foreach ($res as $r) {
+            $data = new stdClass();
+            $data->status = 0;
+            $data->related_id = $r['id'];
+            $data->related_type = 'review';
+            $data->uid = $_GET['id'];
+            $data->date = date('Y-m-d M:i:s');
+            $data->rmb = rand($json['min_price'], $json['max_price']);
+            $result = JFactory::getDbo()->insertObject('#__hongbao', $data);
+        }
+
+        /*ACTION*/
+        $conditions = array();
+        $conditions[] = $db->quoteName('uid') . ' = ' . $_GET['id'];
+        $conditions[] = $db->quoteName('status') . ' = 0';
+        $query = $db->getQuery(true);
+        $query->select($db->quoteName(array('id', 'related_type', 'related_id')));
+        $query->from($db->quoteName('#__hongbao'));
+        $query->where($conditions);
+        $db->setQuery($query);
+        $res = $db->loadAssoc();
+
+        if ($res['related_type'] === 'listing') {
+            $query = $db->getQuery(true);
+            $query->select($db->quoteName('title'));
+            $query->from($db->quoteName('#__content'));
+            $query->where($db->quoteName('id') . ' = ' . $res['related_id']);
+            $db->setQuery($query);
+            $res2 = $db->loadAssoc();
+        }
+        $res['title'] = $res2['title'];
+
+        $ret = $this->sendMoney(1, $_GET['openId'], $desc = 'testhongbao');
+
+        echo json_encode(array('success' => true, 'message' => $ret));
+    }
+
+    /**    * [xmltoarray xml格式转换为数组]
+     * * @param  [type] $xml [xml]
+     * * @return [type]      [xml 转化为array]
+     * */
+    public function xmltoarray($xml)
+    {
+        //禁止引用外部xml实体
+        libxml_disable_entity_loader(true);
+        $xmlstring = simplexml_load_string($xml, 'SimpleXMLElement', LIBXML_NOCDATA);
+        $val = json_decode(json_encode($xmlstring), true);
+        return $val;
+    }
+    /**
+     * * [arraytoxml 将数组转换成xml格式（简单方法）:]
+     * * @param  [type] $data [数组]
+     * * @return [type]       [array 转 xml]
+     * */
+    public function arraytoxml($data)
+    {
+        $str = '<xml>';
+        foreach ($data as $key => $val) {
+            // if (is_numeric($val)){
+                $str.="<".$key.">".$val."</".$key.">";
+            // }else{
+                // $str.="<".$key."><![CDATA[". $val ."]]></".$key.">";
+            // }
+        }$str .= '</xml>';
+        return utf8_encode($str);
+    }
+    /**
+     * * [createNoncestr 生成随机字符串]
+     * * @param  integer $length [长度]
+     * * @return [type]          [字母大小写加数字]
+     * */
+    public function createNoncestr($length = 32)
+    {
+        $chars = "ABCDEFGHIJKLMNOPQRSTUVWXYabcdefghijklmnopqrstuvwxyz0123456789";
+        $str = "";
+        for ($i = 0; $i < $length; $i++) {
+            $str .= substr($chars, mt_rand(0, strlen($chars) - 1), 1);
+        }
+        return $str;
+    }
+    /**
+     * * [curl_post_ssl 发送curl_post数据]
+     * @param  [type]  $url     [发送地址]
+     * @param  [type]  $xmldata [发送文件格式]
+     * @param  [type]  $second [设置执行最长秒数]
+     * @param  [type]  $aHeader [设置头部]
+     * @return [type]           [description]
+     */
+    public function curl_post_ssl($url, $xmldata, $second = 30, $aHeader = array())
+    {
+        $isdir = $this->basePath . "/api/wechat/"; //证书位置;绝对路径
+        $ch = curl_init(); //初始化curl
+        curl_setopt($ch, CURLOPT_TIMEOUT, $second); //设置执行最长秒数
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1); //要求结果为字符串且输出到屏幕上
+        curl_setopt($ch, CURLOPT_URL, $url); //抓取指定网页
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false); // 终止从服务端进行验证
+        curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false); //
+        curl_setopt($ch, CURLOPT_SSLCERTTYPE, 'PEM'); //证书类型
+        curl_setopt($ch, CURLOPT_SSLCERT, $isdir . 'apiclient_cert.pem'); //证书位置
+        curl_setopt($ch, CURLOPT_SSLKEYTYPE, 'PEM'); //CURLOPT_SSLKEY中规定的私钥的加密类型
+        curl_setopt($ch, CURLOPT_SSLKEY, $isdir . 'apiclient_key.pem'); //证书位置
+        curl_setopt($ch, CURLOPT_CAINFO, 'PEM');
+        curl_setopt($ch, CURLOPT_CAINFO, $isdir . 'rootca.pem');
+        if (count($aHeader) >= 1) {
+            curl_setopt($ch, CURLOPT_HTTPHEADER, $aHeader); //设置头部
+        }
+        curl_setopt($ch, CURLOPT_POST, 1); //post提交方式
+        curl_setopt($ch, CURLOPT_POSTFIELDS, $xmldata); //全部数据使用HTTP协议中的"POST"操作来发送
+        $data = curl_exec($ch); //执行回话
+        if ($data) {
+            curl_close($ch);
+            return $data;
+        } else {
+            $error = curl_errno($ch);
+            echo "call faild, errorCode:$error\n";
+            curl_close($ch);
+            return false;
+        }
+    }
+
+    // const APPID = 'wx57d2f234802d3fda';
+    // const MCHID = '1487351292';
+    // const KEY = 'tianjintidjeanpeterqwe123ASDcool';
+    // const APPSECRET = 'tianjintidjeanpeterqwe123ASDcool';
+    // const IP = '47.105.132.114';
+
+    /**
+     * * [sendMoney 企业付款到零钱]
+     * @param  [type] $amount     [发送的金额（分）目前发送金额不能少于1元]
+     * @param  [type] $re_openid  [发送人的 openid]
+     * @param  string $desc       [企业付款描述信息 (必填)]
+     * @param  string $check_name [收款用户姓名 (选填)]
+     * @return [type]             [description]    */
+    public function sendMoney($amount, $re_openid, $desc = '测试', $check_name = '')
+    {
+        $total_amount = $amount;
+        define("APPID2", "wx57d2f234802d3fda"); // 商户账号appid
+        define("MCHID2", "1487351292"); // 商户号 d
+        define("SECRECT_KEY2", "tianjintidjeanpeterqwe123ASDcool"); //支付密钥签名
+        define("IP", "47.105.132.114"); //IP
+
+        $data = array(
+            'wxappid' => 'wx57d2f234802d3fda', //商户账号appid
+            'mch_id' => '1487351292', //商户号
+            'nonce_str' => $this->createNoncestr(), //随机字符串
+            'mch_billno' => $this->createNoncestr(28),
+            'send_name' => 'Goexpats',
+            'partner_trade_no' => date('YmdHis') . rand(1000, 9999), //商户订单号
+            're_openid' => $re_openid, //用户openid
+            'check_name' => 'NO_CHECK', //校验用户姓名选项,
+            're_user_name' => 'Tidjean', //收款用户姓名
+            'total_amount' => 100, //金额
+            'total_num' => 1, //金额
+            'wishing' => $desc, //企业付款描述信息
+            'act_name' => 'thanks', //企业付款描述信息
+            'remark' => 'thanksremarks', //企业付款描述信息
+            'spbill_create_ip' => '47.105.132.114', //Ip地址
+        ); //生成签名算法
+        // $data = array(
+        //     'mch_appid' => 'wx57d2f234802d3fda', //商户账号appid
+        //     'mchid' => '1487351292', //商户号
+        //     'nonce_str' => $this->createNoncestr(), //随机字符串
+        //     // 'mch_billno' => $this->createNoncestr(28),
+        //     // 'send _name' => 'Goexpats',
+        //     'partner_trade_no' => date('YmdHis') . rand(1000, 9999), //商户订单号
+        //     'openid' => $re_openid, //用户openid
+        //     'check_name' => 'NO_CHECK', //校验用户姓名选项,
+        //     // 're_user_name' => 'Tidjean', //收款用户姓名
+        //     'amount' => 100, //金额
+        //     'total_num' => 1, //金额
+        //     'desc' => $desc, //企业付款描述信息
+        //     // 'act_name' => 'thanks', //企业付款描述信息
+        //     // 'remark' => 'thanksremarks', //企业付款描述信息
+        //     'spbill_create_ip' => '47.105.132.114', //Ip地址
+        // ); //生成签名算法
+        $secrect_key = 'tianjintidjeanpeterqwe123ASDcool'; ///这个就是个API密码。MD5 32位。
+        // $data = array_filter($data);
+        ksort($data);
+        $str = '';
+        foreach ($data as $k => $v) {
+            $str .= $k . '=' . $v . '&';
+        }
+        $str .= 'key=tianjintidjeanpeterqwe123ASDcool';// . $secrect_key;
+        var_dump($str);
+        $data['sign'] = strtoupper(md5($str)); //生成签名算法
+        // $data['sign'] = md5($str); //生成签名算法
+        var_dump($data);
+        
+        $xml = $this->arraytoxml($data);
+        var_dump($xml);
+        // $url = 'https://api.mch.weixin.qq.com/mmpaymkttransfers/promotion/transfers'; //调用接口
+        $url = 'Https://api.mch.weixin.qq.com/mmpaymkttransfers/sendredpack';
+        $res = $this->curl_post_ssl($url, $xml);
+        $return = $this->xmltoarray($res);
+        print_r($return);
+
+        $responseObj = simplexml_load_string($res, 'SimpleXMLElement', LIBXML_NOCDATA);
+        echo $res = $responseObj->return_code; //SUCCESS  如果返回来SUCCESS,则发生成功，处理自己的逻辑
+        return $res;
+    }
+
 }

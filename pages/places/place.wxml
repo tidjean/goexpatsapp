@@ -229,6 +229,8 @@
                         </rich-text>
                         <button bindtap='goDesc' wx:if='{{place.readmore}}'>
                             <image src="/pictures/buttons/readmore.png"></image> Read more</button>
+                        <button bindtap='goWechatDesc' wx:if='{{place.readmoreWechat}}'>
+                            <image src="/pictures/buttons/readmore.png"></image> Read more</button>
                     </view>
                 </view>
                 <view class="separator "></view>

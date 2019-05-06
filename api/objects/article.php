@@ -5,20 +5,28 @@ class Article extends DefaultClass
     {
         $userId = $this->getUserUID();
 
-        $sql = "SELECT *
-        FROM `bak_content` as c
-        WHERE c.id = " . $_GET['id'];
         // $sql = "SELECT *
-        // FROM `bak_jreviews_content` as jc
-        // LEFT JOIN `bak_content` as c ON jc.contentid = c.id
+        // FROM `bak_content` as c
         // WHERE c.id = " . $_GET['id'];
-        // die($sql);
+        $sql = "SELECT *
+        FROM `bak_jreviews_content` as jc
+        LEFT JOIN `bak_content` as c ON jc.contentid = c.id
+        WHERE c.id = " . $_GET['id'];
         $result = $this->conn->query($sql);
         $ret = [];
         while ($row = $result->fetch_assoc()) {
+            $ret['readmoreWechat'] = false;
+            if ($row['jr_wechatad'] != '')
+            {
+                $ret['readmore'] = false;
+                $ret['readmoreWechat'] = $row['jr_wechatad'];
+            }
             if ($row['jr_minidesc'] != '') {
                 if ($row['jr_minidesc'] != $row['introtext']) {
-                    $ret['readmore'] = true;
+                    if (!$row['jr_wechatad'])
+                    {
+                        $ret['readmore'] = true;
+                    }
                 } else {
                     $ret['readmore'] = false;
                 }
@@ -28,7 +36,7 @@ class Article extends DefaultClass
                 $ret['introtext'] = preg_replace('/\s\s+/', '----', $ret['introtext']);
                 $ret['introtext'] = str_replace('----', ' ', $ret['introtext']);
                 $ret['readmore'] = false;
-                if ($ret['introtext'] != '' && strlen($ret['introtext']) > 200) {
+                if ($ret['introtext'] != '' && strlen($ret['introtext']) > 200 && !$row['jr_wechatad']) {
                     $ret['introtext'] = mb_substr($ret['introtext'], 0, 200) . " ...";
                     $ret['readmore'] = true;
                 }

@@ -154,9 +154,18 @@ class Place extends DefaultClass
             $row['user_rating'] = substr($row['user_rating'], 0, 3);
 
             // $row['desc'] = $row['introtext'];
+            $row['readmoreWechat'] = false;
+            if ($row['jr_wechatad'] != '')
+            {
+                $row['readmore'] = false;
+                $row['readmoreWechat'] = $row['jr_wechatad'];
+            }
             if ($row['jr_minidesc'] != '') {
                 if ($row['jr_minidesc'] != $row['introtext']) {
-                    $row['readmore'] = true;
+                    if (!$row['jr_wechatad'])
+                    {
+                        $row['readmore'] = true;
+                    }
                 } else {
                     $row['readmore'] = false;
                 }
@@ -166,7 +175,7 @@ class Place extends DefaultClass
                 $row['introtext'] = preg_replace('/\s\s+/', '----', $row['introtext']);
                 $row['introtext'] = str_replace('----', ' ', $row['introtext']);
                 $row['readmore'] = false;
-                if ($row['introtext'] != '' && strlen($row['introtext']) > 200) {
+                if ($row['introtext'] != '' && strlen($row['introtext']) > 200 && !$row['jr_wechatad']) {
                     $row['introtext'] = mb_substr($row['introtext'], 0, 200) . " ...";
                     $row['readmore'] = true;
                 }

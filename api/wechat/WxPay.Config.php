@@ -26,6 +26,7 @@ class WxPayConfig
     const MCHID = '1487351292';
     const KEY = 'tianjintidjeanpeterqwe123ASDcool';
     const APPSECRET = '97c7b4a1af6a71055ea0d5807f6f0bbb';
+    const IP = '47.105.132.114';
 
     //=======【证书路径设置】=====================================
     /**

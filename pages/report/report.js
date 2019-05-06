@@ -12,7 +12,8 @@ Page({
     },
 
     submit: function(e) {
-        if (e.value.repport == '') {
+        console.log(e)
+        if (e.detail.value.report == '') {
             wx.showModal({
                 title: 'Error',
                 content: 'Please fill the description of your repport.',

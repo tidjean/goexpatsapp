@@ -4,25 +4,25 @@ class Ticket extends DefaultClass
     public function getAll()
     {
         $userid = $_GET['id'];
-        
+
         $this->populate();
 
         $sql = "select * from bak_we_ticket_ticket as  t WHERE userid = " . $userid . ";";
         $result = $this->conn->query($sql);
         if (!$result) {return -1;}
-        
+
         $expired = array();
         $rewardka = array();
         $coupon = array();
         $buyTickets = array();
-        
+
         while ($row = $result->fetch_assoc()) {
             $sql2 = "select * from bak_we_ticket_matrice as t
             LEFT JOIN bak_content as c ON t.related_entry = c.id
             WHERE ticketid = " . $row[matrix_id] . ";";
             $result2 = $this->conn->query($sql2);
             $matrix = $result2->fetch_assoc();
-            
+
             $tmp = array();
             $tmp['id'] = $row['ticketid'];
             $tmp['title'] = $matrix['title_ticket'];
@@ -37,11 +37,11 @@ class Ticket extends DefaultClass
             }
             $tmp['id'] = $row['ticketid'];
             $tmp['expire'] = $row[expiry];
-            
+
             if ($row[status] > 0) {$tickcond = " - You still have " . $row[status] . " ticket(s)";}
             $tmp['condition'] = $matrix[conditions] . $tickcond;
             $tickcond = "";
-            
+
             if ($row[status] != 0 && (strtotime($row[expiry]) > strtotime(now))) {
                 if ($row[point_toget] > 0) {
                     $tmp['points'] = $row[reachPoint] . "/" . $row[point_toget];
@@ -390,7 +390,6 @@ class Ticket extends DefaultClass
         $input->SetNotify_url("http://paysdk.weixin.qq.com/example/notify.php");
         $input->SetTrade_type("JSAPI");
         $input->SetOpenid($_POST['openid']);
-
         $order = WxPayApi::unifiedOrder($input);
         $jsApiParameters = $tools->GetJsApiParameters($order);
         echo ($jsApiParameters);

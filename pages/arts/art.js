@@ -83,6 +83,12 @@ Page({
             url: '../page/article?id=' + that.data.article.id,
         })
     },
+    goWechatDesc: function () {
+        var url = encodeURIComponent(this.data.article.readmoreWechat);
+        wx.navigateTo({
+            url: '../page/iframe?url=' + url
+        })
+    },
     /**
      * 生命周期函数--监听页面加载
      */

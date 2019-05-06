@@ -362,10 +362,8 @@ class Content extends DefaultClass
     public function counter()
     {
         $db = JFactory::getDbo();
-        $query = $db->getQuery(true);
         $data = (object) $_POST;
-        var_dump($data);
         $result = JFactory::getDbo()->insertObject('#__counter_view', $data);
-        var_dump($result);
+        echo json_encode(array('success' => true, 'message' => 'OK'), JSON_UNESCAPED_UNICODE);
     }
 }
