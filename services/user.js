@@ -122,8 +122,28 @@
             if (user.account == 'register') {
                 getHongbao(user.uid, user.wechatId);
             }
+            tracking(user, url)
             return user;
         }
+    }
+
+    function tracking(userData, url) {
+        var url2 = url.split('=');
+        url2 = url2.slice(1);
+        var dataCounter = {
+            userId: userData.uid,
+            url: url,
+            params: url2,
+            session: userData.session,
+            time: new Date().toISOString().slice(0, 19).replace('T', ' ')
+        }
+
+        wx.request({
+            url: app.globalData.urlApi + 'api.php?object=content&action=counter',
+            data: dataCounter,
+            method: 'POST',
+            dataType: 'json',
+        })
     }
 
     function getHongbao(uid, openId) {

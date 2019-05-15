@@ -9,6 +9,7 @@ Page({
     data: {
         event: {},
         gal: {},
+        user: {},
         markers: [],
         currentTab: 'infos',
         longTitle: 'short'
@@ -446,6 +447,9 @@ Page({
         });
 
         var userData = user.getUser('/pages/events/event?id=' + options.id);
+        that.setData({
+            user:userData
+        });
         if (userData) {
             that.getEvent(options.id, userData.wechatId);
         }

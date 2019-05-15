@@ -14,7 +14,7 @@
             <text>{{event.title}}</text>
         </view>
 
-        <view wx:if='{{!event.IUserComming}}'>
+        <view wx:if='{{!event.IUserComming && user.uid > 1}}'>
             <button bindtap='planningGo'>
                 I am planning to come
             </button>
@@ -116,10 +116,14 @@
             <view class="title2" bindtap='showmap'>
                 click to open the venue's page
             </view>
-            <view class='bulle'>
-                <view class="infos" data-tab="venue" bindtap="gotoPlace">
+            <view class='bulle' data-tab="venue" bindtap="gotoPlace">
+                <view class="infos">
                     <text class="text">{{event.location.name}}</text>
+                </view>
+                <view class="infos">
                     <text class="text nopoint">{{event.location.didi}}</text>
+                </view>
+                <view class="infos">
                     <text class="text nopoint">{{event.location.address}}</text>
                 </view>
             </view>

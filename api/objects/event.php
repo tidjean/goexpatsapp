@@ -203,7 +203,11 @@ class Event extends DefaultClass
         $query->select($db->quoteName(array('u.name', 'e.uid')));
         $query->from($db->quoteName('#__going_event', 'e'));
         $query->join('LEFT', $db->quoteName('#__users', 'u') . ' ON (' . $db->quoteName('e.uid') . ' = ' . $db->quoteName('u.id') . ')');
-        $query->where($db->quoteName('e.lid') . ' = ' . $_GET['id']);
+        $conditions = array();
+        $conditions[] = $db->quoteName('e.lid') . ' = ' . $_GET['id'];
+        $conditions[] = $db->quoteName('e.uid') . ' != 1';
+   
+        $query->where($conditions);
         $db->setQuery($query);
         $res = $db->loadAssocList();
 

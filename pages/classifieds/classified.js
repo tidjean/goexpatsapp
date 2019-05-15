@@ -10,6 +10,12 @@ Page({
     data: {
         classified: {},
     },
+
+    goTo: function (event) {
+        wx.navigateTo({
+            url: '../' + event.currentTarget.dataset.url
+        })
+    },
     postReview: function() {
         wx.navigateTo({
             url: '../places/review_post?id=' + this.data.classified.id
