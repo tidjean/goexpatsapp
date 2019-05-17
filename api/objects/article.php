@@ -5,47 +5,51 @@ class Article extends DefaultClass
     {
         $userId = $this->getUserUID();
 
-        // $sql = "SELECT *
-        // FROM `bak_content` as c
-        // WHERE c.id = " . $_GET['id'];
         $sql = "SELECT *
         FROM `bak_jreviews_content` as jc
         LEFT JOIN `bak_content` as c ON jc.contentid = c.id
         WHERE c.id = " . $_GET['id'];
         $result = $this->conn->query($sql);
         $ret = [];
-        while ($row = $result->fetch_assoc()) {
-            $ret['readmoreWechat'] = false;
-            if ($row['jr_wechatad'] != '')
-            {
-                $ret['readmore'] = false;
-                $ret['readmoreWechat'] = $row['jr_wechatad'];
-            }
-            if ($row['jr_minidesc'] != '') {
-                if ($row['jr_minidesc'] != $row['introtext']) {
-                    if (!$row['jr_wechatad'])
-                    {
-                        $ret['readmore'] = true;
-                    }
-                } else {
-                    $ret['readmore'] = false;
-                }
-                $ret['introtext'] = $row['jr_minidesc'];
-            } else {
-                $ret['introtext'] = strip_tags($row['introtext']);
-                $ret['introtext'] = preg_replace('/\s\s+/', '----', $ret['introtext']);
-                $ret['introtext'] = str_replace('----', ' ', $ret['introtext']);
-                $ret['readmore'] = false;
-                if ($ret['introtext'] != '' && strlen($ret['introtext']) > 200 && !$row['jr_wechatad']) {
-                    $ret['introtext'] = mb_substr($ret['introtext'], 0, 200) . " ...";
+        $row = $result->fetch_assoc();
+        if ($row == null) {
+            $sql = "SELECT *
+            FROM `bak_content` as c
+            WHERE c.id = " . $_GET['id'];
+            $result = $this->conn->query($sql);
+            $ret = [];
+            $row = $result->fetch_assoc();
+        }
+        // while ($row = $result->fetch_assoc()) {
+        $ret['readmoreWechat'] = false;
+        if ($row['jr_wechatad'] != '') {
+            $ret['readmore'] = false;
+            $ret['readmoreWechat'] = $row['jr_wechatad'];
+        }
+        if ($row['jr_minidesc'] != '') {
+            if ($row['jr_minidesc'] != $row['introtext']) {
+                if (!$row['jr_wechatad']) {
                     $ret['readmore'] = true;
                 }
+            } else {
+                $ret['readmore'] = false;
             }
-
-            $ret['title'] = $row['title'];
-            $ret['date'] = date('D, d M Y', strtotime($row['created']));
-            $ret['owner'] = $userId == $row['created_by'];
+            $ret['introtext'] = $row['jr_minidesc'];
+        } else {
+            $ret['introtext'] = strip_tags($row['introtext']);
+            $ret['introtext'] = preg_replace('/\s\s+/', '----', $ret['introtext']);
+            $ret['introtext'] = str_replace('----', ' ', $ret['introtext']);
+            $ret['readmore'] = false;
+            if ($ret['introtext'] != '' && strlen($ret['introtext']) > 200 && !$row['jr_wechatad']) {
+                $ret['introtext'] = mb_substr($ret['introtext'], 0, 200) . " ...";
+                $ret['readmore'] = true;
+            }
         }
+
+        $ret['title'] = $row['title'];
+        $ret['date'] = date('D, d M Y', strtotime($row['created']));
+        $ret['owner'] = $userId == $row['created_by'];
+        // }
 
         //get the pictures
         $sql = "SELECT * FROM `bak_jreviews_media` WHERE `listing_id` = " . $_GET['id'] . "  AND published = 1";
@@ -78,7 +82,7 @@ class Article extends DefaultClass
 
         //get the related entry
         $ret['relatedEntries'] = $this->getRelatedEntries($_GET['id']);
-        
+
         echo json_encode(array('success' => true, 'obj' => $ret), JSON_UNESCAPED_UNICODE);
     }
 
