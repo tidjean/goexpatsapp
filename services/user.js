@@ -128,7 +128,8 @@
     }
 
     function tracking(userData, url) {
-        if (url == '') {
+        console.log('---', url);
+        if (url == '' || typeof url === "undefined") {
             return;
         }
         var url2 = url.split('=');
