@@ -16,7 +16,7 @@
 
         <view wx:if='{{!event.IUserComming && user.uid > 1}}'>
             <button bindtap='planningGo'>
-                I am planning to come
+                I am planning to go
             </button>
             <view class="separator"></view>
         </view>

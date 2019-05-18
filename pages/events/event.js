@@ -397,7 +397,7 @@ Page({
         });
         wx.showNavigationBarLoading();
 
-        var userData = user.getUser();
+        var userData = user.getUser('planningToGo?id=' + this.data.event.id);
         wx.request({
             url: app.globalData.urlApi + 'api.php?object=event&action=planningGo&id=' + this.data.event.id + '&uid=' + userData.uid,
             success: function(res) {
@@ -417,7 +417,6 @@ Page({
         });
         wx.showNavigationBarLoading();
 
-        var userData = user.getUser();
         wx.request({
             url: app.globalData.urlApi + 'api.php?object=event&action=planningGoClean&id=' + this.data.event.id,
             success: function(res) {

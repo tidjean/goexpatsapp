@@ -128,6 +128,9 @@
     }
 
     function tracking(userData, url) {
+        if (url == '') {
+            return;
+        }
         var url2 = url.split('=');
         url2 = url2.slice(1);
         var dataCounter = {

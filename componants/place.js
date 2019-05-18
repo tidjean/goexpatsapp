@@ -34,7 +34,7 @@ Component({
                 listing_id: event.currentTarget.dataset.id,
                 master_id: this.data.vote.id
             }
-            var userData = user.getUser();
+            var userData = user.getUser('vote?id=' + data.listing_id + '&master=' + data.master_id);
             console.log(userData)
             if (userData.account == 'noregistered' || userData.account == 'noPermission') {
                 wx.showModal({
