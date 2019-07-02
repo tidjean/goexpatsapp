@@ -26,6 +26,7 @@ App({
     globalData: {
         urlApi: "https://dev.goexpats.com/",
         imagePath: 'images/',
-        subDomain: 'dev'
+        subDomain: 'dev',
+        title: "Dev"
     }
 });

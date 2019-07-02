@@ -91,7 +91,7 @@ Page({
      */
     onShareAppMessage: function() {
         return {
-            title: 'Tianjin Expats',
+            title: app.globalData.title + ' GoExpats',
             path: '/pages/index/index',
             success: function(res) {},
             fail: function(res) {}
