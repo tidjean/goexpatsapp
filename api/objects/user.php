@@ -18,7 +18,7 @@ class User extends DefaultClass
 
             //test if the name can be change
             $string = substr($ret['username'], 0, 4);
-            $ret['change'] = $string == 'tje-';
+            $ret['change'] = $string == 'tje-' | $string == '';
             $datetime1 = new DateTime(substr($row['registerDate'], 0, 10));
             $date2 = new DateTime(date('Y-m-d'));
             $interval = $datetime1->diff($date2);
