@@ -273,7 +273,6 @@
                         Clear the list
                     </button>
                     <view wx:if="{{event.owner}}" class="separator"></view>
-
                     <view wx:for="{{event.userComming}}" wx:key="$index" wx:for-item="userc">
                         <view class='user'>
                             <view class='photo'>

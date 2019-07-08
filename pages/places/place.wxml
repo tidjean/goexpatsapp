@@ -207,7 +207,7 @@
                         <image class="icon " src="../../pictures/infos_icons/subway.png "></image>
                         <text class="text nopoint ">{{place.jr_nearestsubwaystation }}</text>
                     </view>
-                    <view class="infos " wx:if="{{place. jr_subwaylines !='' }} ">
+                    <view class="infos" wx:if="{{place.jr_subwaylines !=''}}">
                         <image class="icon" src="../../pictures/infos_icons/subline.png"></image>
                         <text class="text nopoint">{{place. jr_subwaylines }}</text>
                     </view>
@@ -236,7 +236,7 @@
                 <view class="separator "></view>
             </view>
 
-            <view class="map_cont " wx:if="{{place.jr_longitude !='' && place.jr_latitude !='' }} ">
+            <view class="map_cont " wx:if="{{place.jr_longitude != '' && place.jr_latitude != ''}}">
                 <view class="title1 " bindtap='showmap'>
                     Map
                 </view>
@@ -294,10 +294,10 @@
             </view>
             <view class="separator"></view>
 
-            <!-- <view class='bulle'> -->
-            <view class="title1">Reviews</view>
-            <review wx:for="{{place.reviews}}" wx:key="review.id" wx:for-item="review" art="{{review}}" comment></review>
-            <!-- </view> -->
+            <view wx:if="{{ place.reviews.length > 0}}">
+                <view class="title1">Reviews</view>
+                <review wx:for="{{place.reviews}}" wx:key="review.id" wx:for-item="review" art="{{review}}" comment></review>
+            </view>
             <view class="separator"></view>
         </view>
     </view>

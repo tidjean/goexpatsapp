@@ -11,7 +11,7 @@ Page({
         article: {},
     },
 
-    goTo: function (event) {
+    goTo: function(event) {
         wx.navigateTo({
             url: '../' + event.currentTarget.dataset.url
         })
@@ -38,23 +38,25 @@ Page({
             cancelText: 'No',
             confirmText: 'Yes',
             success: function(res) {
-                wx.request({
-                    url: app.globalData.urlApi + 'api.php?object=content&action=remove&id=' + that.data.article.id,
-                    success: function(res) {
-                        wx.showToast({
-                            title: 'Success',
-                            icon: 'success',
-                            image: '',
-                            duration: 2000,
-                            mask: true,
-                            success: function(res) {
-                                wx.reLaunch({
-                                    url: '/pages/index/index',
-                                })
-                            },
-                        })
-                    },
-                })
+                if (res.confirm) {
+                    wx.request({
+                        url: app.globalData.urlApi + 'api.php?object=content&action=remove&id=' + that.data.article.id,
+                        success: function(res) {
+                            wx.showToast({
+                                title: 'Success',
+                                icon: 'success',
+                                image: '',
+                                duration: 2000,
+                                mask: true,
+                                success: function(res) {
+                                    wx.reLaunch({
+                                        url: '/pages/index/index',
+                                    })
+                                },
+                            })
+                        },
+                    })
+                }
             },
             fail: function(res) {},
             complete: function(res) {},
@@ -89,7 +91,7 @@ Page({
             url: '../page/article?id=' + that.data.article.id,
         })
     },
-    goWechatDesc: function () {
+    goWechatDesc: function() {
         var url = encodeURIComponent(this.data.article.readmoreWechat);
         wx.navigateTo({
             url: '../page/iframe?url=' + url

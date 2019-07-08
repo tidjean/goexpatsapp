@@ -328,23 +328,25 @@ Page({
             cancelText: 'No',
             confirmText: 'Yes',
             success: function(res) {
-                wx.request({
-                    url: app.globalData.urlApi + 'api.php?object=content&action=remove&id=' + that.data.event.id,
-                    success: function(res) {
-                        wx.showToast({
-                            title: 'Success',
-                            icon: 'success',
-                            image: '',
-                            duration: 2000,
-                            mask: true,
-                            success: function(res) {
-                                wx.reLaunch({
-                                    url: '/pages/index/index',
-                                })
-                            },
-                        })
-                    },
-                })
+                if (res.confirm) {
+                    wx.request({
+                        url: app.globalData.urlApi + 'api.php?object=content&action=remove&id=' + that.data.event.id,
+                        success: function(res) {
+                            wx.showToast({
+                                title: 'Success',
+                                icon: 'success',
+                                image: '',
+                                duration: 2000,
+                                mask: true,
+                                success: function(res) {
+                                    wx.reLaunch({
+                                        url: '/pages/index/index',
+                                    })
+                                },
+                            })
+                        },
+                    })
+                }
             },
             fail: function(res) {},
             complete: function(res) {},
@@ -447,7 +449,7 @@ Page({
 
         var userData = user.getUser('/pages/events/event?id=' + options.id);
         that.setData({
-            user:userData
+            user: userData
         });
         if (userData) {
             that.getEvent(options.id, userData.wechatId);

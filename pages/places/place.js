@@ -18,7 +18,7 @@ Page({
         user: "",
         longTitle: 'short'
     },
-    goTo: function (event) {
+    goTo: function(event) {
         wx.navigateTo({
             url: '../' + event.currentTarget.dataset.url
         })
@@ -242,23 +242,25 @@ Page({
             cancelText: 'No',
             confirmText: 'Yes',
             success: function(res) {
-                wx.request({
-                    url: app.globalData.urlApi + 'api.php?object=content&action=remove&id=' + that.data.place.contentid,
-                    success: function(res) {
-                        wx.showToast({
-                            title: 'Success',
-                            icon: 'success',
-                            image: '',
-                            duration: 2000,
-                            mask: true,
-                            success: function(res) {
-                                wx.reLaunch({
-                                    url: '/pages/index/index',
-                                })
-                            },
-                        })
-                    },
-                })
+                if (res.confirm) {
+                    wx.request({
+                        url: app.globalData.urlApi + 'api.php?object=content&action=remove&id=' + that.data.place.contentid,
+                        success: function(res) {
+                            wx.showToast({
+                                title: 'Success',
+                                icon: 'success',
+                                image: '',
+                                duration: 2000,
+                                mask: true,
+                                success: function(res) {
+                                    wx.reLaunch({
+                                        url: '/pages/index/index',
+                                    })
+                                },
+                            })
+                        },
+                    })
+                }
             },
             fail: function(res) {},
             complete: function(res) {},
@@ -279,9 +281,11 @@ Page({
                 cancelText: 'No',
                 confirmText: 'Ok',
                 success: function(res) {
-                    wx.navigateTo({
-                        url: '/pages/account/account',
-                    })
+                    if (res.confirm) {
+                        wx.navigateTo({
+                            url: '/pages/account/account',
+                        })
+                    }
                 },
             })
         } else {

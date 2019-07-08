@@ -24,8 +24,8 @@
                                     getHongbao(tmp.uid, tmp.wechatId);
                                     if (tmp.forceEmail) {
                                         wx.showModal({
-                                            title: 'Change your email',
-                                            content: 'Dear user, for your account safety please update your account with a valid username and email.',
+                                            title: 'Change your infos',
+                                            content: 'Dear user, for the safety of your account please update your account with valid username and login.',
                                             showCancel: false,
                                             confirmText: 'Ok',
                                             success: function(res) {

@@ -44,7 +44,6 @@ Component({
                     cancelText: 'No',
                     confirmText: 'Ok',
                     success: function(res) {
-                        console.log(res)
                         if (res.confirm) {
                             wx.navigateTo({
                                 url: '/pages/account/account',
