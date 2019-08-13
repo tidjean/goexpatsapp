@@ -155,15 +155,13 @@ class Place extends DefaultClass
 
             // $row['desc'] = $row['introtext'];
             $row['readmoreWechat'] = false;
-            if ($row['jr_wechatad'] != '')
-            {
+            if ($row['jr_wechatad'] != '') {
                 $row['readmore'] = false;
                 $row['readmoreWechat'] = $row['jr_wechatad'];
             }
             if ($row['jr_minidesc'] != '') {
                 if ($row['jr_minidesc'] != $row['introtext']) {
-                    if (!$row['jr_wechatad'])
-                    {
+                    if (!$row['jr_wechatad']) {
                         $row['readmore'] = true;
                     }
                 } else {
@@ -357,9 +355,12 @@ class Place extends DefaultClass
 
         $query = $db->getQuery(true)
             ->select($db->quoteName(array('title', 'id')))
-            ->from($db->quoteName('#__votes_master'))
-            ->where($db->quoteName('category_id') . ' in (' . $listTags . ')', 'AND')
-            ->where($db->quoteName('state') . ' =  1');
+            ->from($db->quoteName('#__votes_master'));
+
+        if ($listTags != '') {
+            $query->where($db->quoteName('category_id') . ' in (' . $listTags . ')', 'AND');
+        }
+        $query->where($db->quoteName('state') . ' =  1');
         $db->setQuery($query);
         $masters = $db->loadObjectList();
 
@@ -378,7 +379,6 @@ class Place extends DefaultClass
             $masters[$k]->myvote = $myvote[0];
         }
         $ret['votes'] = $masters;
-
         //get the subway
         if ($ret['jr_nearestsubwaystation'] != '') {
             $stations = '';
@@ -417,6 +417,8 @@ class Place extends DefaultClass
                 }
             }
             $ret['jr_subwaylines'] = $lines;
+        } else {
+            $ret['jr_subwaylines'] = '';
         }
         if ($ret['jr_distancefromsubway'] > 0) {
             if ($ret['jr_distancefromsubway'] < 1000) {
@@ -426,6 +428,8 @@ class Place extends DefaultClass
                 $ret['jr_distancefromsubway'] = round($ret['jr_distancefromsubway'], 1);
                 $ret['jr_distancefromsubway'] .= 'Km';
             }
+        } else {
+            $ret['jr_distancefromsubway'] = '';
         }
 
         echo json_encode(array('success' => true, 'obj' => $this->utf8ize($ret)), JSON_UNESCAPED_UNICODE);

@@ -363,6 +363,7 @@ class Content extends DefaultClass
     {
         $db = JFactory::getDbo();
         $data = (object) $_POST;
+        $data->time = JFactory::getDate()->format('Y-m-d h:i:s');
         $result = JFactory::getDbo()->insertObject('#__counter_view', $data);
         echo json_encode(array('success' => true, 'message' => 'OK'), JSON_UNESCAPED_UNICODE);
     }

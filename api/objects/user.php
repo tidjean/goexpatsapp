@@ -18,12 +18,13 @@ class User extends DefaultClass
 
             //test if the name can be change
             $string = substr($ret['username'], 0, 4);
+            $string2 = substr($ret['email'], 0, 4);
             $ret['change'] = $string == 'tje-' | $string == '';
             $datetime1 = new DateTime(substr($row['registerDate'], 0, 10));
             $date2 = new DateTime(date('Y-m-d'));
             $interval = $datetime1->diff($date2);
             $day = $interval->format('%a');
-            if ($string == 'tje-' && $day > 1) {
+            if (($string == 'tje-'|| $string2 == 'tje-') && $day > 1) {
                 $ret['forceEmail'] = true;
             } else {
                 $ret['forceEmail'] = false;
@@ -132,7 +133,7 @@ class User extends DefaultClass
 
         $user = new JUser($uid);
         $udata = array(
-            'lastvisitDate' => date('Y-m-d h:i:s'),
+            'lastvisitDate' => JFactory::getDate()->format('Y-m-d h:i:s'),
         );
         try {
             if ($user->id > 0) {
@@ -140,12 +141,15 @@ class User extends DefaultClass
                 $user->save();
 
                 jimport('joomla.user.helper');
-                JUserHelper::addUserToGroup($user->id, 9);
+                JUserHelper::removeUserFromGroup($user->id, 2);
+                JUserHelper::addUserToGroup($user->id, 10);
+                $user = new JUser($uid);
+                $ret['group'] = $user->groups;
             }
             if (count($user->getErrors()) > 0) {
                 $lang = &JFactory::getLanguage();
                 $lang->load('lib_joomla');
-                // echo json_encode(array('success' => false, 'message' => JText::_($user->getError())));
+                echo json_encode(array('success' => false, 'message' => JText::_($user->getError())));
             } else {
             }
         } catch (Exception $e) {
@@ -275,7 +279,7 @@ class User extends DefaultClass
             'password' => $p,
             'email' => $u . '@tianjinexpats.com',
             'guess' => false,
-            'groups' => array(2, 9), // set the usergroup(s) here (id)
+            'groups' => array(10), // set the usergroup(s) here (id)
 
         );
         $user = new JUser;
@@ -375,7 +379,8 @@ class User extends DefaultClass
                 $result = JFactory::getDbo()->insertObject('#__fields_values', $profile);
 
                 jimport('joomla.user.helper');
-                JUserHelper::addUserToGroup($successid, 9);
+                JUserHelper::removeUserFromGroup($successid, 2);
+                JUserHelper::addUserToGroup($successid, 10);
 
                 echo json_encode(array('success' => true, 'message' => 'Ok'));
 

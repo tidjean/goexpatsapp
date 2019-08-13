@@ -82,15 +82,13 @@ class Event extends DefaultClass
             $ret['id'] = $row['id'];
 
             $ret['readmoreWechat'] = false;
-            if ($row['jr_wechatad'] != '')
-            {
+            if ($row['jr_wechatad'] != '') {
                 $ret['readmore'] = false;
                 $ret['readmoreWechat'] = $row['jr_wechatad'];
             }
             if ($row['jr_minidesc'] != '') {
                 if ($row['jr_minidesc'] != $row['introtext']) {
-                    if (!$row['jr_wechatad'])
-                    {
+                    if (!$row['jr_wechatad']) {
                         $ret['readmore'] = true;
                     }
                 } else {
@@ -206,24 +204,30 @@ class Event extends DefaultClass
         $conditions = array();
         $conditions[] = $db->quoteName('e.lid') . ' = ' . $_GET['id'];
         $conditions[] = $db->quoteName('e.uid') . ' != 1';
-   
+
         $query->where($conditions);
         $db->setQuery($query);
         $res = $db->loadAssocList();
 
         $ret['IUserComming'] = false;
+        $ret['userComming'] = array();
         foreach ($res as $k => $r) {
-            if ($userId != 0 && $userId == $r['uid']) {
-                $ret['IUserComming'] = true;
-            }
-
-            if (file_exists($this->basePath . $this->imagePath . 'profile/' . $r['uid'] . '.png')) {
-                $res[$k]['userImg'] = $this->urlApi . $this->imagePath . 'profile/' . $r['uid'] . '.png';
+            // var_dump($res[$k]['name']);
+            if ($res[$k]['name'] == null) {
+                unset($res[$k]);
             } else {
-                $res[$k]['userImg'] = '/pictures/menu/account.png';
+                if ($userId != 0 && $userId == $r['uid']) {
+                    $ret['IUserComming'] = true;
+                }
+
+                if (file_exists($this->basePath . $this->imagePath . 'profile/' . $r['uid'] . '.png')) {
+                    $res[$k]['userImg'] = $this->urlApi . $this->imagePath . 'profile/' . $r['uid'] . '.png';
+                } else {
+                    $res[$k]['userImg'] = '/pictures/menu/account.png';
+                }
+                $ret['userComming'][] = $res[$k];
             }
         }
-        $ret['userComming'] = $res;
 
         echo json_encode(array('success' => true, 'obj' => $this->utf8ize($ret)), JSON_UNESCAPED_UNICODE);
     }
