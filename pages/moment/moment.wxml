@@ -1,186 +1,107 @@
 <view class="container">
-  <menu></menu>
-  <view class="form-style">
-    <!-- <view wx:if="{{id == 0}}">
-      <form bindsubmit="formId">
-        <view class="separator"></view>
-        <view class="form-group-title">Informations:</view>
-        <view class="inputContnaire first">
-          <view class="label">
-            Place ID:
-            <text class="mandatory">*</text>
-          </view>
-          <input class="section" name="id" placeholder="please put event's ID" />
-        </view>
-        <view class="separator"></view>
-        <view class="btn-area">
-          <button form-type='submit'>
-            Submit
-          </button>
-        </view>
-        <view class="separator"></view>
-      </form>
-    </view> -->
-    <!-- <view wx:if="{{id != 0}}"> -->
-    <view>
-      <form bindsubmit="formSubmit">
-        <view class="separator"></view>
-        <view class="form-group-title">Start by a color</view>
-        <view class='bulle'>
-          <view wx:for="{{colors}}" wx:key="index" wx:for-item="color" bindtap='selectColor' class="colorCont" data-value="{{color}}">
-            <button wx:if="{{color == selectedColor}}" class="pickColor selected" style='background-color:{{color}}'>
-            </button>
-            <button wx:if="{{color != selectedColor}}" class="pickColor" style='background-color:{{color}}'>
-            </button>
-          </view>
-        </view>
-        <view class="separator"></view>
-        <view class="form-group-title">Pick a style</view>
-        <view class="styles bulle">
-          <view wx:if="{{style != 'easy'}}" class="style" bindtap='selectStyle' data-value="easy">
-            Easy
-            <view class="defDesign">
-              A minimal design, perfect if you a have an already design (adapt to your design size)
-            </view>
-          </view>
-          <view wx:if="{{style == 'easy'}}" class="style active">
-            Easy
-            <view class="defDesign">
-              A minimal design, perfect if you a have an already design (adapt to your design size)
-            </view>
-          </view>
-          <view wx:if="{{style != 'insert'}}" class="style" bindtap='selectStyle' data-value="insert">
-            Insert
-            <view class="defDesign">
-              Focus on the title and description of your event (fixed size)
-            </view>
-          </view>
-          <view wx:if="{{style == 'insert'}}" class="style active">
-            Insert
-            <view class="defDesign">
-              Focus on the title and description of your event (fixed size)
-            </view>
-          </view>
-          <view wx:if="{{style != 'squared'}}" class="style" bindtap='selectStyle' data-value="squared">
-            Squared
-            <view class="defDesign">
-              A very professional neutral design (fixed size)
-            </view>
-          </view>
-          <view wx:if="{{style == 'squared'}}" class="style active">
-            Squared
-            <view class="defDesign">
-              A very professional neutral design (fixed size)
-            </view>
-          </view>
-          <view wx:if="{{style != 'bubbled'}}" class="style" bindtap='selectStyle' data-value="bubbled">
-            Bubbled
-            <view class="defDesign">
-              Get all important info in a eyes-catchy bubble (fixed size)
-            </view>
-          </view>
-          <view wx:if="{{style == 'bubbled'}}" class="style active">
-            Bubbled
-            <view class="defDesign">
-              Get all important info in a eyes-catchy bubble (fixed size)
-            </view>
-          </view>
-        </view>
-        <view class="separator"></view>
-        <view class="form-group-title">Tunes your content</view>
-        <view class="bulle">
-          <view class="inputContnaire">
-            <image class="icon" src="../../pictures/infos_icons/title.png"></image>
-            <view class="label">
-              Title:
-              <text class="mandatory">*</text>
-            </view>
-            <input class="section" value="{{title}}" name="title" placeholder="please put a title" />
-          </view>
-          <view class="inputContnaire">
-            <image class="icon" src="../../pictures/infos_icons/location.png"></image>
-            <view class="label">Place</view>
-            <input class="section" value="{{place}}" name="place" placeholder="please put the place name" />
-          </view>
-          <view class="inputContnaire">
-            <image class="icon" src="../../pictures/infos_icons/calendar.png"></image>          
-            <view class="label">Week day</view>
-            <input class="section" value="{{wday}}" name="wday" placeholder="Enter the day of the week" />
-          </view>
-          <view class="inputContnaire">
-            <image class="icon" src="../../pictures/infos_icons/calendar.png"></image>
-            <view class="label">Month</view>
-            <input class="section" value="{{month}}" name="month" placeholder="Enter the month" />
-          </view>
-          <view class="inputContnaire">
-            <image class="icon" src="../../pictures/infos_icons/calendar.png"></image>          
-            <view class="label">Day</view>
-            <input class="section" value="{{day}}" name="day" placeholder="Enter the day" />
-          </view>
-          <view class="inputContnaire">
-            <image class="icon" src="../../pictures/infos_icons/time.png"></image>          
-            <view class="label">Time</view>
-            <input class="section" value="{{time}}" name="time" placeholder="Enter the start time" />
-          </view>
-          <view class="inputContnaire">
-            <image class="icon" src="../../pictures/infos_icons/price.png"></image>          
-            <view class="label">Price</view>
-            <input class="section" value="{{price}}" name="price" placeholder="Enter price in RMB" />
-          </view>
-          <view class="inputContnaire">
-            <image class="icon" src="../../pictures/infos_icons/remarks.png"></image>          
-            <view class="label">Remarks</view>
-            <input class="section"/>            
-          </view>
-          <textarea maxlength="3000" placeholder="Write the description" name="desc" value='{{description}}' bindinput="textarea">
-          </textarea>
-        </view>
-        <view class="separator"></view>
-        <view class="form-group-title">Select your image</view>
-        <view class='bulle'>
-          <view class="inputContnaire">
-            <view wx:for="{{pictures}}" wx:key="index" wx:for-item="picture" class="imagePreview" bindtap='selectPicture' data-index='{{index}}'>
-              <view wx:if="{{image == index}}" class="selected contnaire">
-                <view style="background: url({{urlApi}}media/reviews/photos/{{picture}});background-size: contain;background-repeat: no-repeat;background-position: center; background-color: #b5b5b5;">
-                </view>
-              </view>
-              <view wx:if="{{image != index}}" class="contnaire">
-                <view style="background: url({{urlApi}}media/reviews/photos/{{picture}});background-size: contain;background-repeat: no-repeat;background-position: center; background-color: #b5b5b5;">
-                </view>
-              </view>
-            </view>
-          </view>
-          <view class="separator"></view>
-          <view wx:if="{{demoImage != ''}}">
-            <view class="form-group-title">Then click on submit, tunes your setting until you are happy</view>
-            <view bindtap="showPicture" style="background: url({{urlApi}}qrcode/poster/new/{{demoImage}});background-size: contain;background-repeat: no-repeat;background-position: center; background-color: #b5b5b5;height:300px">
-            </view>
-          </view>
-          <view class="separator"></view>
-          <view class="btn-area">
-            <button form-type='submit'>
-              Submit
-            </button>
-          </view>
-        </view>
-        <view>
-          <view class="separator"></view>
-          <view class="bulle">
-            Press submit to create your poster. Make changes until you are happy with your results!
-          </view>
-          <view class="separator"></view>
+    <menu></menu>
+    <view class="separator"></view>
 
-          <view class="bulle">
-            Long press and hold to save the image to your phone, share it in groups and on your moments!
-          </view>
-          <view class="separator"></view>
-
-          <view class='bulle'>
-            People can now scan the QR code and view your custom event page!
-          </view>
-        </view>
-        <view class="separator"></view>
-      </form>
+    <view class="form-group-title">POSTER MAKER</view>
+    <view class="bulle">
+        Design a poster in 5 seconds. Share to your moments and groups!
     </view>
-  </view>
+    <view class="separator"></view>
+
+    <view class="form-style">
+        <view wx:if="{{form}}">
+            <!-- <formMain > -->
+            <form bindsubmit="formSubmit">
+                <view class="separator"></view>
+
+                <view class="form-group-title">Pick a main color</view>
+                <view class='bulle'>
+                    <color-picker class="color-picker" colorData="{{colorData}}" rpxRatio="{{rpxRatio}}" bindchangecolor="onChangeColor"></color-picker>
+                </view>
+                <view class="separator"></view>
+
+                <view class="form-group-title">Tune your content</view>
+                <view class="bulle">
+                    <formComponant name="{{input.name}}" wx:for="{{inputs}}" wx:key="$index" wx:for-item="input" input="{{input}}" value="{{input.value}}" bindinput="{{input.value}}"></formComponant>
+                </view>
+                <view class="separator"></view>
+
+                <view class="form-group-title">Select your image</view>
+                <view class='bulle'>
+                    <view class="inputContnaire">
+                        <view wx:for="{{pictures}}" wx:key="index" wx:for-item="picture" class="imagePreview" bindtap='selectPicture' data-index='{{index}}'>
+                            <view wx:if="{{image == index}}" class="selected contnaire">
+                                <view style="background: url({{picture}});background-size: contain;background-repeat: no-repeat;background-position: center; background-color: #b5b5b5;">
+                                </view>
+                            </view>
+                            <view wx:if="{{image != index}}" class="contnaire">
+                                <view style="background: url({{picture}});background-size: contain;background-repeat: no-repeat;background-position: center; background-color: #b5b5b5;">
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+                <view class="separator"></view>
+
+                <view class="btn-area">
+                    <button form-type='submit'>
+                        DESIGN!
+                    </button>
+                </view>
+                <view class="separator"></view>
+            </form>
+        </view>
+
+        <view>
+            <view class="form-group-title">Choose a style</view>
+            <view class='bulle'>
+                <view class="inputContnaire">
+                    <view wx:for="{{miniatures}}" wx:key="index" wx:for-item="picture" class="imagePreview miniature">
+                        <view wx:if="{{miniature == index}}" class="selected contnaire">
+                            <view style="background: url({{picture}});background-size: contain;background-repeat: no-repeat;background-position: center; background-color: #b5b5b5;">
+                            </view>
+                        </view>
+                        <view wx:if="{{miniature != index}}" class="contnaire" bindtap='selectStyle' data-style='{{index}}'>
+                            <view style="background: url({{picture}});background-size: contain;background-repeat: no-repeat;background-position: center; background-color: #b5b5b5;">
+                            </view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="separator"></view>
+
+            <view class="bulle">
+                You can download the unique QRcode and add it to your own creation. Scanning it will brings readers directly to your page.
+            </view>
+            <view class="separator"></view>
+
+            <view class="bulle" bindtap="openFinal" data-pos="0">
+                <view style="background: url({{qrcode}});background-size: contain;background-repeat: no-repeat;background-position: center; background-color: #b5b5b5;height:200px;"></view>
+            </view>
+            <view class="separator"></view>
+
+            <view class="bulle" wx:if="{{picture1 != ''}}" bindtap="openFinalDesign" data-pos="1">
+                <image src="{{picture1}}" mode="aspectFit"></image>
+            </view>
+            <view wx:if="{{showFull}}" class="fullImage" bindlongpress="savePicture">
+            <view class="close" bindtap="closeFull">X</view>
+                <image src="{{picture1}}" mode="aspectFit"></image>
+                <text>Congratulation! For you poster desing, longtap to save it on your phone and share it later, or go back to make further ajustements.</text>
+            </view>
+    
+            <view class="separator"></view>
+            <button bindtap="reForm" wx:if="{{form}}">
+                Back to the top
+            </button>
+        </view>
+
+        <view class="separator"></view>
+        <view class="separator"></view>
+        <view class="separator"></view>
+        <view class="separator"></view>
+        <view class="separator"></view>
+        <view class="separator"></view>
+        <view class="separator"></view>
+        <view class="separator"></view>
+    </view>
 </view>

@@ -85,6 +85,12 @@
             </view>
         </view>
 
+        <!-- SHARE MOMENT -->
+        <view class="shareMoment" bindtap="moment">
+            <image src="/pictures/menu/wechatmoment.png"></image>
+        </view>
+
+        <!-- EDIT/REMOVE -->
         <view wx:if="{{place.owner}}" class="separator"></view>
         <button wx:if="{{place.owner}}" bindtap="edit">
             Edit

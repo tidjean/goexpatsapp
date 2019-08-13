@@ -49,7 +49,7 @@
 					"id": 0,
 					"name": "place",
 					"pathName": "pages/places/place",
-					"query": "id=6015",
+					"query": "id=7159",
 					"scene": null
 				},
 				{
@@ -120,6 +120,13 @@
 					"name": "howto",
 					"pathName": "pages/howto/howto",
 					"query": "id=2931",
+					"scene": null
+				},
+				{
+					"id": 12,
+					"name": "moment",
+					"pathName": "pages/moment/moment",
+					"query": "id=3249",
 					"scene": null
 				}
 			]

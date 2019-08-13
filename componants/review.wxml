@@ -6,7 +6,7 @@
         <view>
             {{art.titleReview}}
         </view>
-        <view>
+        <view wx:if="{{art.rating != 0.0}}">
             <image class="image_rating" src="/pictures/stars/{{art.rating_png}}.png"></image> ({{art.rating}})
         </view>
         <view>

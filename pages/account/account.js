@@ -194,7 +194,6 @@ Page({
             mask: true,
         });
         wx.showNavigationBarLoading();
-        console.log(data, that.data.user)
         wx.request({
             url: app.globalData.urlApi + 'api.php?object=user&action=create',
             method: 'POST',
@@ -253,14 +252,18 @@ Page({
             mask: true
         });
         wx.showNavigationBarLoading();
-
+        
         var version = Math.floor((Math.random() * 100) + 1);
         that.setData({
             version: version
         });
-
-        var userData = user.getUser('/pages/account/account');
-        console.log(userData);
+ 
+        var userData = null;
+        if (options.reload) {
+            var userData = user.getUser('/pages/account/account');
+        } else {
+            user.getUser('/pages/account/account?reload=1', true);
+        }
         if (userData) {
             that.setData({
                 user: userData

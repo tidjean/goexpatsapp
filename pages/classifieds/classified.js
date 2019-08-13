@@ -11,7 +11,7 @@ Page({
         classified: {},
     },
 
-    goTo: function (event) {
+    goTo: function(event) {
         wx.navigateTo({
             url: '../' + event.currentTarget.dataset.url
         })
@@ -115,6 +115,11 @@ Page({
         wx.previewImage({
             current: '', // 当前显示图片的http链接
             urls: urls // 需要预览的图片http链接列表 
+        })
+    },
+    moment: function() {
+        wx.navigateTo({
+            url: '../moment/moment?id=' + this.data.classified.id
         })
     },
     /**

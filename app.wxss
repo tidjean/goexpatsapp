@@ -1,4 +1,4 @@
-/**app.wxss**/
+finputContnaire/**app.wxss**/
 
 .container {
     height: 100%;
@@ -274,10 +274,6 @@ input {
     padding-left: 5px;
 }
 
-/* .inputContnaire .label::after {
-  content: ' :';
-} */
-
 .inputContnaire input, .inputContnaire picker {
     float: rigth;
     text-align: right;
@@ -504,4 +500,17 @@ swiper .art-item {
 
 button.didi {
     background: #ff7f41;
+}
+
+.shareMoment {
+    width: 35px;
+    height: 35px;
+    position: fixed;
+    right: 10px;
+    bottom: 150px;
+    z-index: 99;
+}
+.shareMoment image {
+    width: 35px;
+    height: 35px;
 }

@@ -12,6 +12,14 @@
         </view>
         <view class="">{{classified.title}}</view>
         <view class="date">{{classified.date}}</view>
+
+        
+        <!-- SHARE MOMENT -->
+        <view class="shareMoment" bindtap="moment">
+            <image src="/pictures/menu/wechatmoment.png"></image>
+        </view>
+
+        <!-- EDIT/REMOVE -->
         <button wx:if="{{classified.owner}}" bindtap="edit">
             edit
         </button>

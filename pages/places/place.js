@@ -328,6 +328,11 @@ Page({
             place: that.data.place
         })
     },
+    moment: function () {
+        wx.navigateTo({
+            url: '../moment/moment?id=' + this.data.place.id
+        })
+    },
     /**
      * 生命周期函数--监听页面加载
      */

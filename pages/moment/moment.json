@@ -1,5 +1,7 @@
 {
-  "usingComponents": {
-    "menu": "../../componants/menu"
-  }
+    "usingComponents": {
+        "menu": "../../componants/menu",
+        "color-picker": "/componants/we-color-picker/color-picker",
+        "formComponant": "/componants/form/formComponant"
+    }
 }

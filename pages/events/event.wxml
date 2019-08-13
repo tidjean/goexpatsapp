@@ -10,6 +10,9 @@
         </swiper>
     </view>
     <view class='sub_contnaire'>
+        <view class="shareMoment" bindtap="moment">
+            <image src="/pictures/menu/wechatmoment.png"></image>
+        </view>
         <view class="title {{longTitle}}">
             <text>{{event.title}}</text>
         </view>

@@ -22,10 +22,10 @@
                                     tmp = Object.assign(res2.data.obj, usr.userInfo);
                                     tmp.account = 'registered';
                                     getHongbao(tmp.uid, tmp.wechatId);
-                                    if (tmp.forceEmail) {
+                                    if (tmp.forceEmail && url != '/pages/account/account' && url != '/pages/account/account?reload=1') {
                                         wx.showModal({
                                             title: 'Change your infos',
-                                            content: 'Dear user, for the safety of your account please update your account with valid username and login.',
+                                            content: 'Dear user, for the safety of your account please update your account details with a valid email and choose a login.',
                                             showCancel: false,
                                             confirmText: 'Ok',
                                             success: function(res) {
@@ -112,9 +112,12 @@
         return text;
     }
 
-    function getUser(url) {
+    function getUser(url, force = false) {
         var app = getApp();
         var user = app.user;
+        if (force) {
+            user = null;
+        }
         if (user == null) {
             login(url);
             return user;
@@ -128,7 +131,6 @@
     }
 
     function tracking(userData, url) {
-        console.log('---', url);
         if (url == '' || typeof url === "undefined") {
             return;
         }
