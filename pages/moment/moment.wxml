@@ -84,24 +84,16 @@
                 <image src="{{picture1}}" mode="aspectFit"></image>
             </view>
             <view wx:if="{{showFull}}" class="fullImage" bindlongpress="savePicture">
-            <view class="close" bindtap="closeFull">X</view>
+                <view class="close" bindtap="closeFull">X</view>
                 <image src="{{picture1}}" mode="aspectFit"></image>
                 <text>Congratulation! For you poster desing, longtap to save it on your phone and share it later, or go back to make further ajustements.</text>
             </view>
-    
+
             <view class="separator"></view>
             <button bindtap="reForm" wx:if="{{form}}">
                 Back to the top
             </button>
         </view>
-
-        <view class="separator"></view>
-        <view class="separator"></view>
-        <view class="separator"></view>
-        <view class="separator"></view>
-        <view class="separator"></view>
-        <view class="separator"></view>
-        <view class="separator"></view>
         <view class="separator"></view>
     </view>
 </view>

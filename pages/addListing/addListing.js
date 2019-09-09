@@ -35,9 +35,10 @@ Page({
             title: 'Loading',
             mask: true
         });
-        var userData = user.getUser('/pages/events/event?id=' + options.id);
+        var userData = user.getUser('/pages/addListing/addListing');
 
         if (userData) {
+            console.log(userData);
             that.setData({
                 user: userData
             });

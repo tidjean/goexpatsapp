@@ -42,7 +42,7 @@ menu {
 .bar-menu {
     width: 100%;
     height: 45px;
-    padding-top: 4px;
+    padding-top: 3px;
 }
 
 .display-menu-item {
@@ -119,7 +119,7 @@ image.banner {
 
 .postIcon {
     position: fixed;
-    bottom: 20px;
+    bottom: 10px;
     left: calc(50% - 30px);
     z-index: 10;
 }
