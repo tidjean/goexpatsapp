@@ -3,6 +3,7 @@
         "menu": "../../componants/menu",
         "review": "../../componants/review",
         "art": "../../componants/art",
-        "event": "../../componants/event"
+        "event": "../../componants/event",
+        "gallery": "../../componants/gallery"
     }
 }

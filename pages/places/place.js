@@ -18,11 +18,6 @@ Page({
         user: "",
         longTitle: 'short'
     },
-    goTo: function(event) {
-        wx.navigateTo({
-            url: '../' + event.currentTarget.dataset.url
-        })
-    },
     goGroup: function() {
         wx.navigateTo({
             url: '../page/artipagecle?id=3156'

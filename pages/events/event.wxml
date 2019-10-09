@@ -47,51 +47,6 @@
             </button>
             <view class="separator"></view>
         </view>
-        <!-- <view class="tabs">
-            <view wx:if="{{currentTab == 'infos'}}" class="flex-item tab active" data-tab="infos" bindtap="tab">
-                <image src="../../pictures/menu/evinfo-on.png"></image>
-                Infos
-            </view>
-            <view wx:if="{{currentTab != 'infos'}}" class="flex-item tab" data-tab="infos" bindtap="tab">
-                <image src="../../pictures/menu/evinfo.png"></image>
-                Infos
-            </view>
-            <view wx:if="{{currentTab == 'desc'}}" class="flex-item tab active" data-tab="desc" bindtap="tab">
-        <image src="../../pictures/menu/desc-on.png"></image>
-        Description
-      </view>
-      <view wx:if="{{currentTab != 'desc'}}" class="flex-item tab " data-tab="desc" bindtap="tab">
-        <image src="../../pictures/menu/desc.png"></image>
-        Description
-      </view> 
-            <view class="flex-item tab" data-tab="venue" bindtap="gotoPlace">
-                <image src="../../pictures/menu/info.png"></image>
-                Venue
-            </view>
-            <view class="flex-item tab" data-tab="infos" bindtap="moment">
-                <image src="../../pictures/menu/moment.png"></image>
-                Share on moments
-            </view>
-        </view> -->
-
-        <!-- <view id="desc" wx:if="{{currentTab == 'desc'}}">
-            <view class="desc_summary">
-                <rich-text nodes="{{event.introtext}}" bindtap="goDesc">
-                </rich-text>
-                <button bindtap='goDesc' bindtap="goDesc">
-                    <image src="/pictures/buttons/readmore.png"></image> Read more</button>
-            </view>
-            <view class="separator"></view>
-
-            <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
-                <view class="ad-title">
-                    <text>{{gal.title}}</text>
-                </view>
-                <view class="ad-image">
-                    <image src="{{gal.img}}"></image>
-                </view>
-            </view>
-        </view> -->
 
         <view id="infos" wx:if="{{currentTab == 'infos'}}">
             <view class="title1">
@@ -244,15 +199,7 @@
                 <image src="/pictures/buttons/comment.png"></image> Add comment
             </button>
 
-            <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
-                <view class="ad-title">
-                    <text>{{gal.title}}</text>
-                </view>
-                <view class="ad-image">
-                    <image src="{{gal.img}}"></image>
-                </view>
-            </view>
-            <view class="separator"></view>
+            <gallery></gallery>
 
             <view wx:if="{{event.relatedEntries.classifieds.length > 0 || event.relatedEntries.places.length > 0 || event.relatedEntries.events.length > 0 || event.relatedEntries.articles.length > 0 }}">
                 <view class="title1">

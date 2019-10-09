@@ -6,7 +6,7 @@
                 var code = resL.code;
                 wx.getLocation({
                     altitude: true,
-                    complete: function (resLocation) {
+                    complete: function(resLocation) {
                         wx.getUserInfo({
                             success: function(usr) {
                                 var data = {
@@ -26,7 +26,7 @@
                                             tmp = Object.assign(res2.data.obj, usr.userInfo);
 
                                             tmp.location = resLocation,
-                                            tmp.account = 'registered';
+                                                tmp.account = 'registered';
                                             getHongbao(tmp.uid, tmp.wechatId);
                                             if (tmp.forceEmail && url != '/pages/account/account' && url != '/pages/account/account?reload=1') {
                                                 wx.showModal({
@@ -46,7 +46,7 @@
                                             tmp.code = res2.data.code;
                                             tmp.uid = 1;
                                             tmp.location = resLocation,
-                                            tmp.wechatId = 'undefined';
+                                                tmp.wechatId = 'undefined';
                                             tmp.account = 'noregistered';
                                         }
 
@@ -103,7 +103,6 @@
                     account: 'noPermission',
                     session: makeSession(),
                     uid: 1,
-                    location: resLocation,
                 };
                 if (url != '') {
                     wx.redirectTo({
@@ -147,6 +146,9 @@
         if (url == '' || typeof url === "undefined") {
             return;
         }
+        if (userData == '' || typeof userData === "undefined") {
+            return;
+        }
         var url2 = url.split('=');
         url2 = url2.slice(1);
         var dataCounter = {
@@ -157,7 +159,6 @@
             time: new Date().toISOString().slice(0, 19).replace('T', ' '),
             location: userData.location
         }
-        console.log(dataCounter);
         wx.request({
             url: app.globalData.urlApi + 'api.php?object=content&action=counter',
             data: dataCounter,

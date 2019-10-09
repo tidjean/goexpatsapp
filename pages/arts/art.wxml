@@ -1,7 +1,7 @@
 <view class="container cont_article" wx:if="{{article.title}}">
     <menu></menu>
     <view class="separator"></view>
-    <view class="bulle">
+    <view class="bulle bullenopadding">
         <view style="width:100%" wx:if="{{article.pictures.length}}" class="showPicture" bindtap="showPicture">
             <swiper autoplay circular interval="5000" duration="750">
                 <swiper-item wx:for="{{article.pictures}}" wx:for-item="picture" wx:key="$index">
@@ -10,8 +10,10 @@
                 </swiper-item>
             </swiper>
         </view>
-        <view class="">{{article.title}}</view>
-        <view class="date">{{article.date}}</view>
+        <view class="titleBulle">
+            <view class="">{{article.title}}</view>
+            <view class="date">{{article.date}}</view>
+        </view>
         <button wx:if="{{article.owner}}" bindtap="edit">
             edit
         </button>
@@ -38,18 +40,10 @@
     <button bindtap="postReview">
         <image src="/pictures/buttons/comment.png"></image> Add comment
     </button>
-
     <view class="separator"></view>
-    <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
-        <view class="ad-title">
-            <text>{{gal.title}}</text>
-        </view>
-        <view class="ad-image">
-            <image src="{{gal.img}}"></image>
-        </view>
-    </view>
 
-    <view class="separator"></view>
+    <gallery></gallery>
+
     <view>
         <comment art="{{comment}}" wx:for="{{article.comments}}" wx:for-item="comment" wx:key="$index"></comment>
     </view>

@@ -14,15 +14,9 @@
     <view class="art-list">
         <event wx:for="{{eventsFirst}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></event>
         <view class="separator"></view>
-        <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
-            <view class="ad-title">
-                <text>{{gal.title}}</text>
-            </view>
-            <view class="ad-image">
-                <image src="{{gal.img}}"></image>
-            </view>
-        </view>
-        <view class="separator"></view>
+
+        <gallery></gallery>
+
         <event wx:for="{{eventsSecond}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></event>
     </view>
     <view class="separator"></view>

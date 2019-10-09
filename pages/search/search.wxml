@@ -44,4 +44,7 @@
             </view>
         </view>
     </view>
+    <view class="padding">
+        <gallery></gallery>
+    </view>
 </view>

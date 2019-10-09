@@ -263,15 +263,7 @@
             </view>
             <view class="separator "></view>
 
-            <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
-                <view class="ad-title ">
-                    <text>{{gal.title}}</text>
-                </view>
-                <view class="ad-image ">
-                    <image src="{{gal.img}}"></image>
-                </view>
-            </view>
-            <view class="separator "></view>
+            <gallery></gallery>
 
             <view wx:if="{{place.relatedEntries.classifieds.length> 0 || place.relatedEntries.places.length > 0 || place.relatedEntries.events.length > 0 || place.relatedEntries.articles.length > 0 }}">
                 <view class="title1">

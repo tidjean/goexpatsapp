@@ -1,6 +1,7 @@
 {
     "usingComponents": {
         "menu": "../../componants/menu",
-        "event": "../../componants/event"
+        "event": "../../componants/event",
+        "gallery": "../../componants/gallery"
     }
 }

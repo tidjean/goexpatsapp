@@ -11,24 +11,17 @@ Page({
         article: {},
     },
 
-    goTo: function(event) {
-        wx.navigateTo({
-            url: '../' + event.currentTarget.dataset.url
-        })
-    },
     postReview: function() {
         wx.navigateTo({
             url: '../places/review_post?id=' + this.data.article.id
         });
     },
-
     edit: function() {
         var that = this;
         wx.navigateTo({
             url: '../page/edit?id=' + that.data.article.id
         })
     },
-
     delete: function() {
         var that = this;
         wx.showModal({
@@ -88,7 +81,7 @@ Page({
     openDesc: function() {
         var that = this;
         wx.navigateTo({
-            url: '../page/article?id=' + that.data.article.id,
+            url: '../page/description?id=' + this.data.article.id
         })
     },
     goWechatDesc: function() {
@@ -115,15 +108,6 @@ Page({
             });
             that.getarticle(options.id, userData.wechatId);
         }
-
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=gallery&action=get',
-            success: function(res) {
-                that.setData({
-                    gal: res.data.obj
-                });
-            }
-        });
     },
     /**
      * 生命周期函数--监听页面初次渲染完成

@@ -1,5 +1,10 @@
 /* place.wxss */
 
+.container {
+    padding-left: 0px;
+    padding-right: 0px;
+}
+
 .btn-map {
     font-size: 12px;
     background: white;
@@ -22,7 +27,7 @@
     flex-direction: row;
     width: 100%;
     padding: 10px 0px;
-    margin-bottom: 10px;
+    margin-bottom: 10px
 }
 
 .tabs .tab {

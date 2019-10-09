@@ -8,11 +8,6 @@ Page({
         eventsSecond: [],
         gal: {}
     },
-    goTo: function(event) {
-        wx.navigateTo({
-            url: '../' + event.currentTarget.dataset.url
-        })
-    },
     goto: function(event) {
         wx.navigateTo({
             url: '../events/event?id=' + event.currentTarget.dataset.id

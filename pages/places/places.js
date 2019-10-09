@@ -88,11 +88,6 @@ Page({
             url: '../page/artipagecle?id=3156'
         })
     },
-    goTo: function(event) {
-        wx.navigateTo({
-            url: '../' + event.currentTarget.dataset.url
-        })
-    },
     setPlaces: function(places) {
         var first = [];
         var second = [];

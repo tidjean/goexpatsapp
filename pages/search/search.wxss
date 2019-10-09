@@ -1,5 +1,6 @@
 .container {
-    margin-bottom: 100px;
+    padding-left: 0px;
+    padding-right: 0px;
 }
 .topBlueBloc {
   background: #4878c0;

@@ -20,12 +20,6 @@ Page({
             url: '../page/page?id=3156'
         })
     },
-
-    goTo: function(event) {
-        wx.navigateTo({
-            url: '../' + event.currentTarget.dataset.url
-        })
-    },
     addClassified: function() {
         wx.navigateTo({
             url: '../page/post_listing?openid=' + this.data.user.wechatId + '&dest=add-ads&uid=' + this.data.user.uid
@@ -84,14 +78,6 @@ Page({
                 });
                 wx.hideLoading();
                 wx.hideNavigationBarLoading();
-            }
-        });
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=gallery&action=get',
-            success: function(res) {
-                that.setData({
-                    gal: res.data.obj
-                });
             }
         });
     },

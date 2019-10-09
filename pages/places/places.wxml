@@ -32,34 +32,31 @@
     </view>
     <view class="separator"></view>
     <view class="center">List Places</view>
-    <view wx:if="{{vote.id > 0 }}" class="bulle">
-        This category has a vote, please select the best one for the title of : {{vote.title}} You can vote once and cannot change it later.
-    </view>
-    <view class="separator"></view>
-    <view class="art-list">
-        <place wx:for="{{placesFirst}}" wx:key="art.id" wx:for-item="art" art="{{art}}" number="{{index + 1 }}" vote="{{vote}}"></place>
-    </view>
-    <view class="separator"></view>
-    <view class="gal gal2" data-url="{{gal.url}}" bindtap="goTo">
-        <view class="gal-title">
-            <text>{{gal.title}}</text>
+
+    <view class="padding">
+        <view wx:if="{{vote.id > 0 }}" class="bulle">
+            This category has a vote, please select the best one for the title of : {{vote.title}} You can vote once and cannot change it later.
         </view>
-        <view class="gal-image">
-            <image src="{{gal.img}}"></image>
+        <view class="separator"></view>
+        <view class="art-list">
+            <place wx:for="{{placesFirst}}" wx:key="art.id" wx:for-item="art" art="{{art}}" number="{{index + 1 }}" vote="{{vote}}"></place>
         </view>
-    </view>
-    <view class="separator"></view>
-    <view class="art-list">
-        <place wx:for="{{placesSecond}}" wx:key="art.id" wx:for-item="art" art="{{art}}" number="{{index + 4 }}" vote="{{vote}}"></place>
-    </view>
-    <view class="separator"></view>
-    <view class="pagination">
-        <button class="previous" bindtap='previousPage' wx:if="{{page != 0}}">Previous page</button>
-        <view class="between" wx:if="{{page != 0}}">
+        <view class="separator"></view>
+
+        <gallery></gallery>
+
+        <view class="art-list">
+            <place wx:for="{{placesSecond}}" wx:key="art.id" wx:for-item="art" art="{{art}}" number="{{index + 4 }}" vote="{{vote}}"></place>
         </view>
-        <view class="one-between" wx:if="{{page == 0}}">
+        <view class="separator"></view>
+        <view class="pagination">
+            <button class="previous" bindtap='previousPage' wx:if="{{page != 0}}">Previous page</button>
+            <view class="between" wx:if="{{page != 0}}">
+            </view>
+            <view class="one-between" wx:if="{{page == 0}}">
+            </view>
+            <button class="next" bindtap='nextPage' wx:if="{{next}}">Next page</button>
         </view>
-        <button class="next" bindtap='nextPage' wx:if="{{next}}">Next page</button>
     </view>
     <view class="separator"></view>
 

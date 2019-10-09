@@ -1,101 +1,105 @@
 /**index.wxss**/
 
+.container-index {
+    padding-left: 0px;
+    padding-right: 0px;
+}
+
 .container_index {
-  padding: 0px 20px;
+    padding: 0px 20px;
 }
 
 .topBlueBloc {
-  background: #4878c0;
-  padding: 20px 10px;
+    background: #4878c0;
+    padding: 20px 10px;
 }
 
 .topBlueBloc input {
-  width: calc(100% - 12px);
-  padding-left: 10px;
-  border: 1px solid gray;
-  border-radius: 10px;
-  display: inline-block;
-  background: white;
+    width: calc(100% - 12px);
+    padding-left: 10px;
+    border: 1px solid gray;
+    border-radius: 10px;
+    display: inline-block;
+    background: white;
 }
 
 .topBlueBloc image {
-  width: 30px;
-  height: 30px;
-  /* margin-left: 10px; */
+    width: 30px;
+    height: 30px;
+    /* margin-left: 10px; */
 }
 
 .block_list {
-  width: 100%;
-  margin-top: 10px;
-  margin-bottom: 10px;
+    width: 100%;
+    margin-top: 10px;
+    margin-bottom: 10px;
 }
 
 .block_title {
-  text-align: center;
-  padding-top: 20px;
+    text-align: center;
+    padding-top: 20px;
 }
 
 .img-feed {
-  width: 20px;
-  height: 47px;
+    width: 20px;
+    height: 47px;
 }
 
 .cont {
-  width: 100%;
+    width: 100%;
 }
 
 .sponso_places {
-  height: 200px;
-  border-radius: 15px;
-  box-shadow: 3px 6px 10px gray;
-  /* margin-top: 10px; */
+    height: 200px;
+    border-radius: 15px;
+    box-shadow: 3px 6px 10px gray;
+    /* margin-top: 10px; */
 }
 
-
 .sponso_place_image {
-  height: 100px;
-  width: 100%;
-  background: gray;
-  border-top-left-radius: 15px;
-  border-top-right-radius: 15px;
+    height: 100px;
+    width: 100%;
+    background: gray;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
 }
 
 .sponso_place_title {
-  background-color: #4878c0;
-  color: white;
-  position: relative;
-  height: 30px;
-  max-height: 30px;
-  line-height: 30px;
-  padding: 5px 15px;
-  border-radius: 15px;
-  padding-left: 15px;
-  padding-right: 15px;
-  margin-left: 20px;
-  margin-right: 20px;
-  display: inline-block;
-  top: -20px;
+    background-color: #4878c0;
+    color: white;
+    position: relative;
+    height: 30px;
+    max-height: 30px;
+    line-height: 30px;
+    padding: 5px 15px;
+    border-radius: 15px;
+    padding-left: 15px;
+    padding-right: 15px;
+    margin-left: 20px;
+    margin-right: 20px;
+    display: inline-block;
+    top: -20px;
 }
 
 .sponso_place_text {
-  padding: 0px 15px;
-  color: gray;
-  font-size: 12px;
-  position: relative;
-  top: -20px;
+    padding: 0px 15px;
+    color: gray;
+    font-size: 12px;
+    position: relative;
+    top: -20px;
 }
 
 .reviews {
-  margin-top: 10px;
+    margin-top: 10px;
 }
 
 .articles {
-  margin-top: 10px;
-  height: 100px;
+    margin-top: 10px;
+    height: 100px;
 }
 
 .more {
-  float: right;
-  color: #999;
-  font-size: 12px;
+    float: right;
+    color: #999;
+    font-size: 12px;
 }

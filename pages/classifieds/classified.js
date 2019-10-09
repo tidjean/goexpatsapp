@@ -10,12 +10,6 @@ Page({
     data: {
         classified: {},
     },
-
-    goTo: function(event) {
-        wx.navigateTo({
-            url: '../' + event.currentTarget.dataset.url
-        })
-    },
     postReview: function() {
         wx.navigateTo({
             url: '../places/review_post?id=' + this.data.classified.id
@@ -122,6 +116,18 @@ Page({
             url: '../moment/moment?id=' + this.data.classified.id
         })
     },
+    openDesc: function() {
+        var that = this;
+        wx.navigateTo({
+            url: '../page/description?id=' + this.data.classified.id
+        })
+    },
+    goWechatDesc: function() {
+        var url = encodeURIComponent(this.data.classified.readmoreWechat);
+        wx.navigateTo({
+            url: '../page/iframe?url=' + url
+        })
+    },
     /**
      * 生命周期函数--监听页面加载
      */
@@ -143,15 +149,6 @@ Page({
             });
             that.getClassified(options.id, userData.wechatId);
         }
-
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=gallery&action=get',
-            success: function(res) {
-                that.setData({
-                    gal: res.data.obj
-                });
-            }
-        });
     },
     /**
      * 生命周期函数--监听页面初次渲染完成

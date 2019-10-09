@@ -1,7 +1,7 @@
 <view class="container cont_classified" wx:if="{{classified.title}}">
     <menu></menu>
     <view class="separator"></view>
-    <view class="bulle">
+    <view class="bulle bullenopadding">
         <view style="width:100%" wx:if="{{classified.pictures.length}}" class="showPicture" bindtap="showPicture">
             <swiper autoplay circular interval="5000" duration="750">
                 <swiper-item wx:for="{{classified.pictures}}" wx:for-item="picture">
@@ -10,10 +10,11 @@
                 </swiper-item>
             </swiper>
         </view>
-        <view class="">{{classified.title}}</view>
-        <view class="date">{{classified.date}}</view>
+        <view class="titleBulle">
+            <view class="">{{classified.title}}</view>
+            <view class="date">{{classified.date}}</view>
+        </view>
 
-        
         <!-- SHARE MOMENT -->
         <view class="shareMoment" bindtap="moment">
             <image src="/pictures/menu/wechatmoment.png"></image>
@@ -30,9 +31,15 @@
     </view>
     <view class="separator"></view>
 
-    <view class="bulle desc_bulle" wx:if='{{classified.desc}}'>
-        <rich-text class="desc" nodes="{{classified.desc}}">
+    <view class="bulle desc_bulle" wx:if='{{classified.introtext}}'>
+        <rich-text class="desc" nodes="{{classified.introtext}}">
         </rich-text>
+        <button class="{{buttonclass}}" wx:if='{{classified.readmore}}' bindtap="openDesc">
+            <image src="/pictures/buttons/readmore.png"></image>
+            Read more
+        </button>
+        <button bindtap='goWechatDesc' wx:if='{{classified.readmoreWechat}}'>
+            <image src="/pictures/buttons/readmore.png"></image> Read more</button>
     </view>
     <view class="separator"></view>
 
@@ -89,18 +96,10 @@
     <button bindtap="postReview">
         <image src="/pictures/buttons/comment.png"></image> Add comment
     </button>
-
     <view class="separator"></view>
-    <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
-        <view class="ad-title">
-            <text>{{gal.title}}</text>
-        </view>
-        <view class="ad-image">
-            <image src="{{gal.img}}"></image>
-        </view>
-    </view>
 
-    <view class="separator"></view>
+    <gallery></gallery>
+
     <view>
         <comment art="{{comment}}" wx:for="{{classified.comments}}" wx:for-item="comment" wx:key="$index"></comment>
     </view>

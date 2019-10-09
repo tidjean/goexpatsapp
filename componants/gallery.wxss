@@ -1,0 +1,19 @@
+.gal {
+    width: 100%;
+}
+
+.gal-title {
+    text-align: center;
+    color: gray;
+}
+
+.gal-image image {
+    border-radius: 25px;
+    width: 100%;
+    height: 40vw;
+}
+
+.gal2 {
+    padding: 0px 10px;
+    width: calc(100% - 20px);
+}

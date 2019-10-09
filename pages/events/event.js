@@ -14,11 +14,6 @@ Page({
         currentTab: 'infos',
         longTitle: 'short'
     },
-    goTo: function(event) {
-        wx.navigateTo({
-            url: '../' + event.currentTarget.dataset.url
-        })
-    },
     gotoPlace: function(event) {
         wx.navigateTo({
             url: '../places/place?id=' + this.data.event.location.id

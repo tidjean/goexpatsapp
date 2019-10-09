@@ -17,11 +17,6 @@ Page({
             url: '../search/search?q=' + event.detail.value,
         })
     },
-    goTo: function(event) {
-        wx.navigateTo({
-            url: '../' + event.currentTarget.dataset.url
-        })
-    },
     goPlace: function(event) {
         wx.navigateTo({
             url: '../places/place?id=' + event.currentTarget.dataset.id
@@ -77,14 +72,6 @@ Page({
                 wx.hideNavigationBarLoading();
             }
         });
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=gallery&action=get',
-            success: function(res) {
-                that.setData({
-                    gal: res.data.obj
-                });
-            }
-        })
     },
     /**
      * 用户点击右上角分享
