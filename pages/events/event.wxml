@@ -55,11 +55,15 @@
             <view class='bulle'>
                 <view style="width:100%" class='infos infos_date'>
                     <image class="icon" src="../../pictures/infos_icons/time.png"></image>
-                    <text class="text">{{event.start}}</text>
+                    <text class="text">{{event.date}}</text>
                 </view>
-                <view style="width:100%" wx:if="{{event.end}}" class='infos infos_date'>
+                <view style="width:100%" class='infos infos_date' wx:if="{{event.date2}}">
                     <image class="icon" src="../../pictures/infos_icons/time.png"></image>
-                    <text class="text"> Till {{event.end}}</text>
+                    <text class="text">{{event.date2}}</text>
+                </view>
+                <view style="width:100%" wx:if="{{event.end}}" class='infos infos_date'  wx:if="{{event.date3}}">
+                    <image class="icon" src="../../pictures/infos_icons/time.png"></image>
+                    <text class="text">{{event.date3}}</text>
                 </view>
                 <view class="infos" wx:if="{{event.price}}">
                     <image class="icon" src="../../pictures/infos_icons/price.png"></image>
@@ -78,10 +82,10 @@
                 <view class="infos">
                     <text class="text">{{event.location.name}}</text>
                 </view>
-                <view class="infos">
+                <view class="infos"  wx:if="{{event.location.didi}}">
                     <text class="text nopoint">{{event.location.didi}}</text>
                 </view>
-                <view class="infos">
+                <view class="infos" wx:if="{{event.location.address != '()'}}">
                     <text class="text nopoint">{{event.location.address}}</text>
                 </view>
             </view>
@@ -215,8 +219,11 @@
             </view>
 
             <view wx:if="{{event.userComming.length > 0}}">
-                <view class="title1">
-                    People going
+                <view class="title1"  wx:if="{{event.userComming.length == 1}}">
+                    1 member are attending
+                </view>
+                <view class="title1"  wx:if="{{event.userComming.length > 1}}">
+                    {{event.userComming.length}} members are attending
                 </view>
                 <view class="bulle">
                     <button wx:if="{{event.owner}}" bindtap="clearListComming">

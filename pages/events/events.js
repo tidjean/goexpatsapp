@@ -60,14 +60,6 @@ Page({
                 wx.hideNavigationBarLoading();
             }
         });
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=gallery&action=get',
-            success: function(res) {
-                that.setData({
-                    gal: res.data.obj
-                });
-            }
-        })
     },
 
     /**

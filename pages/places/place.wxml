@@ -101,25 +101,6 @@
         </button>
         <view class="separator"></view>
 
-        <!-- <view class="tabs">
-      <view wx:if="{{currentTab != 'infos'}}" class="flex-item tab" data-tab="infos" bindtap="tab">
-        <image src="../../pictures/menu/info.png"></image>Infos</view>
-      <view wx:if="{{currentTab == 'infos'}}" class="flex-item tab active" data-tab="infos" bindtap="tab">
-        <image src="../../pictures/menu/info-on.png"></image>Infos</view>
-      <view wx:if="{{currentTab != 'desc'}}" class="flex-item tab " data-tab="desc" bindtap="tab">
-        <image src="../../pictures/menu/desc.png"></image>Description</view>
-      <view wx:if="{{currentTab == 'desc'}}" class="flex-item tab active" data-tab="desc" bindtap="tab">
-        <image src="../../pictures/menu/desc-on.png"></image>Description</view> 
-      <view wx:if="{{currentTab != 'events'}}" class="flex-item tab" data-tab="events" bindtap="tab">
-        <image src="../../pictures/menu/events.png"></image>Events</view>
-      <view wx:if="{{currentTab == 'events'}}" class="flex-item tab active" data-tab="events" bindtap="tab">
-        <image src="../../pictures/menu/events-on.png"></image>Events</view>
-      <view wx:if="{{currentTab != 'reviews'}}" class="flex-item tab" data-tab="reviews" bindtap="tab">
-        <image src="../../pictures/menu/reviews.png"></image>Reviews</view>
-      <view wx:if="{{currentTab == 'reviews'}}" class="flex-item tab active" data-tab="reviews" bindtap="tab">
-        <image src="../../pictures/menu/reviews-on.png"></image>Reviews</view>
-    </view> -->
-
         <view class="infos_cont">
             <view class="title1">
                 Place's name:
