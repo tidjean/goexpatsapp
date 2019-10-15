@@ -24,6 +24,36 @@
             <view class="separator"></view>
         </view>
 
+        <view wx:if="{{event.userComming.length > 0}}">
+            <view class="title1" wx:if="{{event.userComming.length == 1}}">
+                1 member are attending
+            </view>
+            <view class="title1" wx:if="{{event.userComming.length > 1}}">
+                {{event.userComming.length}} members are attending
+            </view>
+            <view id="attending" class="bulle attending {{classColapseAttending}}">
+                <button wx:if="{{event.owner}}" bindtap="clearListComming">
+                    Clear the list
+                </button>
+                <view wx:if="{{event.owner}}" class="separator"></view>
+                <view wx:for="{{event.userComming}}" wx:key="$index" wx:for-item="userc" class="listAttending">
+                    <view class='user'>
+                        <view class='photo'>
+                            <image src='{{userc.userImg}}' />
+                        </view>
+                        <view class='name'>
+                            {{userc.name}}
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="collapseButton" wx:if="{{classColapseAttending != 'open' && event.userComming.length > 2}}">
+            <button bindtap="uncollapseAttending">Show all</button>
+        </view>
+        <view class="separator"></view>
+
+
         <button wx:if="{{event.owner}}" bindtap="edit">
             edit
         </button>
@@ -61,7 +91,7 @@
                     <image class="icon" src="../../pictures/infos_icons/time.png"></image>
                     <text class="text">{{event.date2}}</text>
                 </view>
-                <view style="width:100%" wx:if="{{event.end}}" class='infos infos_date'  wx:if="{{event.date3}}">
+                <view style="width:100%" wx:if="{{event.end}}" class='infos infos_date' wx:if="{{event.date3}}">
                     <image class="icon" src="../../pictures/infos_icons/time.png"></image>
                     <text class="text">{{event.date3}}</text>
                 </view>
@@ -82,7 +112,7 @@
                 <view class="infos">
                     <text class="text">{{event.location.name}}</text>
                 </view>
-                <view class="infos"  wx:if="{{event.location.didi}}">
+                <view class="infos" wx:if="{{event.location.didi}}">
                     <text class="text nopoint">{{event.location.didi}}</text>
                 </view>
                 <view class="infos" wx:if="{{event.location.address != '()'}}">
@@ -217,32 +247,6 @@
                 <!-- </view> -->
                 <view class="separator"></view>
             </view>
-
-            <view wx:if="{{event.userComming.length > 0}}">
-                <view class="title1"  wx:if="{{event.userComming.length == 1}}">
-                    1 member are attending
-                </view>
-                <view class="title1"  wx:if="{{event.userComming.length > 1}}">
-                    {{event.userComming.length}} members are attending
-                </view>
-                <view class="bulle">
-                    <button wx:if="{{event.owner}}" bindtap="clearListComming">
-                        Clear the list
-                    </button>
-                    <view wx:if="{{event.owner}}" class="separator"></view>
-                    <view wx:for="{{event.userComming}}" wx:key="$index" wx:for-item="userc">
-                        <view class='user'>
-                            <view class='photo'>
-                                <image src='{{userc.userImg}}' />
-                            </view>
-                            <view class='name'>
-                                {{userc.name}}
-                            </view>
-                        </view>
-                    </view>
-                </view>
-            </view>
-            <view class="separator"></view>
 
             <view>
                 <comment art="{{comment}}" wx:for="{{event.comments}}" wx:for-item="comment" wx:key="$index"></comment>

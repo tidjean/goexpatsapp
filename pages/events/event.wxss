@@ -154,4 +154,26 @@
     left: -15px;
     color: white;
     z-index: 1;
+    font-size: 10px;
+}
+
+.listAttending {
+    display: inline;
+}
+
+.attending {
+    height: 100px;
+    overflow: hidden;
+}
+
+.attending.open {
+    height: auto;
+}
+
+.collapseButton {
+    width: 50%;
+    margin: auto;
+    position: relative;
+    top: -15px;
+    z-index: 2;
 }

@@ -12,7 +12,8 @@ Page({
         user: {},
         markers: [],
         currentTab: 'infos',
-        longTitle: 'short'
+        longTitle: 'short',
+        classColapseAttending: 'close'
     },
     gotoPlace: function(event) {
         wx.navigateTo({
@@ -424,12 +425,16 @@ Page({
             },
         })
     },
+    uncollapseAttending: function() {
+        this.setData({
+            classColapseAttending: 'open'
+        });
+    },
     /**
      * 生命周期函数--监听页面加载
      */
     onLoad: function(options) {
         console.log('id:::', options.id);
-
         var that = this;
 
         wx.showLoading({
@@ -450,14 +455,7 @@ Page({
             that.getEvent(options.id, userData.wechatId);
         }
 
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=gallery&action=get',
-            success: function(res) {
-                that.setData({
-                    gal: res.data.obj
-                });
-            }
-        })
+
     },
 
     /**
