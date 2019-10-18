@@ -43,7 +43,7 @@
 			"list": []
 		},
 		"miniprogram": {
-			"current": 0,
+			"current": 13,
 			"list": [
 				{
 					"id": 0,
@@ -127,6 +127,13 @@
 					"name": "moment",
 					"pathName": "pages/moment/moment",
 					"query": "id=3249",
+					"scene": null
+				},
+				{
+					"id": 13,
+					"name": "eview_post",
+					"pathName": "pages/places/review_post",
+					"query": "id=3249&review=1",
 					"scene": null
 				}
 			]

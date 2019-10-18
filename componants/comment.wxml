@@ -17,4 +17,10 @@
     <view wx:if='{{art.comment}}'>
         {{art.comment}}
     </view>
+    <view class="pictures" wx:if='art.pictures.length' catchtap='showPicures' id='pictures'>
+        <view wx:for='{{art.pictures}}' wx:for-item="picture" wx:key='index' class="picture">
+            <view style="background: url('{{picture}}');background-size: cover;background-repeat: no-repeat;background-position: center; background-color: #f4f4f4;height:50px;">
+            </view>
+        </view>
+    </view>
 </view>

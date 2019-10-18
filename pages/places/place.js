@@ -144,7 +144,7 @@ Page({
     },
     postReview: function() {
         wx.navigateTo({
-            url: '../places/review_post?id=' + this.data.place.id
+            url: '../places/review_post?id=' + this.data.place.id + '&review=1' 
         });
     },
     searchTag: function(event) {

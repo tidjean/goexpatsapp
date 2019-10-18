@@ -229,7 +229,7 @@
                 <view class="separator"></view>
             </view>
 
-            <button bindtap="postReview">
+            <button bindtap="postReview" wx:if="{{!event.reviewed}}">
                 <image src="/pictures/buttons/comment.png"></image> Add comment
             </button>
 

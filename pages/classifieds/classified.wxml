@@ -91,12 +91,12 @@
             </view>
         </view>
     </view>
-
     <view class="separator"></view>
-    <button bindtap="postReview">
+    
+    <button bindtap="postReview" wx:if="{{!classified.reviewed}}">
         <image src="/pictures/buttons/comment.png"></image> Add comment
     </button>
-    <view class="separator"></view>
+    <view class="separator" wx:if="{{!classified.reviewed}}"></view>
 
     <gallery></gallery>
 
