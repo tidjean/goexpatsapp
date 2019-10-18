@@ -74,7 +74,7 @@ Page({
         wx.hideNavigationBarLoading();
         wx.showModal({
           title: 'Account does not exist',
-          content: 'Please create an account. You must have an accout to access to your tickets.',
+            content: 'Please create an account before make your purchase.',
           confirmText: "Ok",
           showCancel: false,
           success: function(res) {

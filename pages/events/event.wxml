@@ -49,7 +49,7 @@
             </view>
         </view>
         <view class="collapseButton" wx:if="{{classColapseAttending != 'open' && event.userComming.length > 2}}">
-            <button bindtap="uncollapseAttending">Show all</button>
+            <button bindtap="uncollapseAttending">></button>
         </view>
         <view class="separator"></view>
 

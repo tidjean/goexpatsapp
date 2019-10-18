@@ -162,7 +162,7 @@
 }
 
 .attending {
-    height: 100px;
+    max-height: 100px;
     overflow: hidden;
 }
 
@@ -171,7 +171,8 @@
 }
 
 .collapseButton {
-    width: 50%;
+    width: 46px;
+    transform: rotate(90deg);
     margin: auto;
     position: relative;
     top: -15px;
