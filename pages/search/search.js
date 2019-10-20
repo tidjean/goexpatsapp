@@ -42,6 +42,8 @@ Page({
         });
         this.searchF();
     },
+    
+    //arcodeon function to collapse/uncollapse
     arc: function(event) {
         var that = this;
         if (that.data.activeClass == event.currentTarget.dataset.arc) {

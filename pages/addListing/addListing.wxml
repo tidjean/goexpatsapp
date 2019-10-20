@@ -1,29 +1,191 @@
-<!--pages/addListing/addListing.wxml-->
 <view class="container">
-  <menu></menu>
-  <view class="separator"></view>
-  
-  <view class='bulle'>
-    <view class="infos" bindtap="addPlace">
-      <image class="icon" src="../../pictures/post/location.png"></image>
-      <text>Add a place ></text>
-    </view>
-  </view>
-  <view class="separator"></view>
 
-  <view class='bulle'>
-    <view class="infos" bindtap="addEvent">
-      <image class="icon" src="../../pictures/post/event.png"></image>
-      <text>Post an event ></text>
-    </view>
-  </view>
-  <view class="separator"></view>
+    <!-- MAIN -->
+    <view wx:if='{{action=="main"}}'>
+        <form bindsubmit="formSubmit">
+            <view class="inputContnaire first left">
+                <input placeholder='Write a title' name='title'></input>
+            </view>
+            <view class="inputContnaire left" wx:if="{{nickName == ''}}">
+                <input class="section" name="alias" placeholder="Please enter your alias" />
+            </view>
+            <textarea maxlength="400" placeholder="Write your content" name="comment" value='{{comment}}' bindinput="textarea">
+            </textarea>
+            <view class="separator"></view>
 
-  <view class='bulle'>
-    <view class="infos" bindtap="addClassified">
-      <image class="icon" src="../../pictures/post/classified.png"></image>
-      <text>Post a classified ></text>
-    </view>
-  </view>
+            <view class="title1">
+                Pictures:
+            </view>
+            <view class="bulle images">
+                <view wx:for="{{images}}" wx:for-item="image" wx:key="$index" class="imageCont">
+                    <image src="{{image}}" mode="aspectFit" bindtap="imageClick" data-i="{{index}}"></image>
+                </view>
+                <view class="buttonAddImage" bindtap='addPicture'>
+                    +
+                </view>
+                <view wx:if="{{images.length}}">Click on the picture to remove it or display it.</view>
+            </view>
+            <view class="separator"></view>
 
+            <view class="btn-area">
+                <button form-type='submit'>
+                    Add my content
+                </button>
+            </view>
+            <view class="separator"></view>
+        </form>
+    </view>
+
+    <!-- PLACE -->
+    <view wx:if="{{action=='place'}}">
+        <view class="separator"></view>
+        <view class="title1">
+            Place type:
+        </view>
+        <view class="bulle">
+            <checkbox-group bindchange="checkboxChange">
+                <view wx:for="{{items}}">
+                    <label class="checkbox">
+                        <checkbox value="{{item.value}}" checked="{{item.checked}}" />{{item.text}}
+                    </label>
+                </view>
+            </checkbox-group>
+        </view>
+        <view class="separator"></view>
+
+        <view class="btn-area">
+            <button bindtap="validPlace">
+                Add my place
+            </button>
+        </view>
+    </view>
+
+
+    <!-- EVENT -->
+    <view wx:if="{{action=='event'}}">
+        <view class="separator"></view>
+        <view>{{items.year}} year {{items.month}} month {{items.day}} day</view>
+        <picker-view indicator-style="height: 50px;" style="width: 100%; height: 300px;" value="{{items.value}}" bindchange="bindChangeDate">
+            <picker-view-column>
+                <view wx:for="{{items.years}}" style="line-height: 50px">{{item}}</view>
+            </picker-view-column>
+            <picker-view-column>
+                <view wx:for="{{items.months}}" style="line-height: 50px">{{item}}</view>
+            </picker-view-column>
+            <picker-view-column>
+                <view wx:for="{{items.days}}" style="line-height: 50px">{{item}}</view>
+            </picker-view-column>
+        </picker-view>
+        <view class="separator"></view>
+
+        <view class="btn-area">
+            <button bindtap="validEvent">
+                Add my event
+            </button>
+        </view>
+    </view>
+
+    <!-- REVIEW -->
+    <view wx:if="{{action=='review'}}">
+        <view class="separator"></view>
+        <view class="topBlueBloc">
+            <view>
+                <input class="" placeholder="Search" value="{{query}}" bindconfirm='searchListing' />
+            </view>
+        </view>
+
+        <!-- RESULTS -->
+        <view>
+            <view>
+                <view bindtap='arc' data-arc="places" class="title-arc">
+                    Places ({{items.places.length}})
+                </view>
+                <view wx:if='{{activeClass == "places"}}' class="arc-container">
+                    <place wx:for="{{items.places}}" wx:key="art.id" wx:for-item="art" art="{{art}}" noaction bindtap="selectReview" data-id="{{art.id}}"></place>
+                </view>
+            </view>
+
+            <view>
+                <view bindtap='arc' data-arc="events" class="title-arc">
+                    Events ({{items.events.length}})
+                </view>
+                <view wx:if='{{activeClass == "events"}}' class="arc-container">
+                    <event wx:for="{{items.events}}" wx:key="art.id" wx:for-item="art" art="{{art}}" bindtap="selectComment" data-id="{{art.id}}" noaction></event>
+                </view>
+            </view>
+
+            <view>
+                <view bindtap='arc' data-arc="articles" class="title-arc">
+                    Articles ({{items.articles.length}})
+                </view>
+                <view wx:if='{{activeClass == "articles"}}' class="arc-container">
+                    <art wx:for="{{items.articles}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></art>
+                </view>
+            </view>
+
+            <view>
+                <view bindtap='arc' data-arc="classifieds" class="title-arc">
+                    Classifieds ({{items.classifieds.length}})
+                </view>
+                <view wx:if='{{activeClass == "classifieds"}}' class="arc-container">
+                    <classified wx:for="{{items.classifieds}}" wx:key="art.id" wx:for-item="art" art="{{art}}" noaction bindtap="selectComment" data-id="{{art.id}}"></classified>
+                </view>
+            </view>
+        </view>
+    </view>
+
+    <!-- RATING -->
+    <view wx:if="{{action=='ranking'}}">
+        <view class="separator"></view>
+        <view class="title1">
+            Ratings:
+        </view>
+        <form bindsubmit="validReview">
+
+            <view class="bulle">
+                <label>Environmement</label>
+                <slider name="environment" show-value min="1" max='5' value='5' />
+                <label>Quality:</label>
+                <slider name="quality" show-value min="1" max='5' value='5' />
+                <label>Service:</label>
+                <slider name="service" show-value min="1" max='5' value='5' />
+                <label>Price:</label>
+                <slider name="price" show-value min="1" max='5' value='5' />
+                <label>Expatready:</label>
+                <slider name="expatready" show-value min="1" max='5' value='5' />
+            </view>
+        </form>
+        <view class="separator"></view>
+
+        <view class="btn-area">
+            <button bindtap="validReview" form-type='submit'>
+                Add my review
+            </button>
+        </view>
+    </view>
+
+    <!-- CLASSIFIED -->
+    <view wx:if="{{action=='classified'}}">
+        <view class="separator"></view>
+        <view class="separator"></view>
+        <view class="title1">
+            Classified type:
+        </view>
+        <view class="bulle">
+            <checkbox-group>
+                <view wx:for="{{items}}">
+                    <label class="checkbox">
+                        <checkbox value="{{item.value}}" checked="{{item.checked}}" />{{item.text}}
+                    </label>
+                </view>
+            </checkbox-group>
+        </view>
+        <view class="separator"></view>
+
+        <view class="btn-area">
+            <button bindtap="validClassified">
+                Add my classified
+            </button>
+        </view>
+    </view>
 </view>

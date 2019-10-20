@@ -168,11 +168,11 @@
     }
 
     function getHongbao(uid, openId) {
-        // wx.request({
-        //     url: app.globalData.urlApi + 'api.php?object=user&action=hongbao&id=' + uid + '&openId=' + openId,
-        //     success: function(res) {
-        //     },
-        // })
+        wx.request({
+            url: app.globalData.urlApi + 'api.php?object=user&action=hongbao&id=' + uid + '&openId=' + openId,
+            success: function(res) {
+            },
+        })
     }
 
     module.exports.getUser = getUser;

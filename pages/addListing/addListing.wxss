@@ -1,12 +1,70 @@
-/* pages/addListing/addListing.wxss */
-.arrow {
-  display: inline-block;
-  padding:0px;
-  color:gray;
+.container{
+    padding:0;
 }
 
-.bulle .infos text {
-  font-size: 15px;
-  padding-left:10px;
-  width: calc(100% - 69px);
+.inputContnaire.left input {
+    text-align: left;
+    float: inherit;
+}
+
+.images .imageCont {
+    width: 50%;
+    height: 100px;
+    display: inline-block;
+}
+
+.images  image {
+    width: 100%;
+    height: 100%;
+    background: ghostwhite;
+}
+
+.buttonAddImage {
+    background: gray;
+    display: inline-block;
+    width: 50%;
+    height: 100px;
+    margin: 0;
+    vertical-align: top;
+    text-align: center;
+    line-height: 100px;
+    font-size: 30px;
+    color: white;
+}
+
+.topBlueBloc {
+    background: #4878c0;
+    padding: 20px 10px;
+}
+
+.topBlueBloc input {
+    width: calc(100% - 12px);
+    padding-left: 10px;
+    border: 1px solid gray;
+    border-radius: 10px;
+    display: inline-block;
+    background: white;
+}
+
+.arc-container {
+    padding: 0px 10px;
+}
+
+.view-arc {
+    transition: 1s;
+    height: 0px;
+    overflow: hidden;
+}
+
+.active {
+    height: 100%;
+}
+
+.title-arc {
+    border-bottom: 1px solid gray;
+    background: rgb(44, 44, 44);
+    text-align: center;
+    width: 100%;
+    padding: 10px 0px;
+    color: white;
 }

@@ -9,6 +9,7 @@ Component({
         art: Object,
         number: Number,
         vote: Object,
+        noaction: Boolean
     },
 
     /**
@@ -18,6 +19,7 @@ Component({
         art: {},
         number: 0,
         vote: {},
+        noaction: false
     },
 
     /**
@@ -25,9 +27,11 @@ Component({
      */
     methods: {
         goto: function(event) {
-            wx.navigateTo({
-                url: '../places/place?id=' + event.currentTarget.dataset.id
-            })
+            if (!this.data.noaction) {
+                wx.navigateTo({
+                    url: '../places/place?id=' + event.currentTarget.dataset.id
+                })
+            }
         },
         vote: function(event) {
             var data = {

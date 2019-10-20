@@ -4,14 +4,16 @@ Component({
      * Component properties
      */
     properties: {
-        art: Object
+        art: Object,
+        noaction: Boolean
     },
 
     /**
      * Component initial data
      */
     data: {
-        art: {}
+        art: {},
+        noaction: false
     },
 
     /**
@@ -19,9 +21,11 @@ Component({
      */
     methods: {
         goToClassified: function(event) { // Article's details
-            wx.navigateTo({
-                url: '../classifieds/classified?id=' + event.currentTarget.dataset.id
-            })
+            if (!this.data.noaction) {
+                wx.navigateTo({
+                    url: '../classifieds/classified?id=' + event.currentTarget.dataset.id
+                })
+            }
         },
     }
 })

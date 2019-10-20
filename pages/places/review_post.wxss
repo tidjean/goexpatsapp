@@ -26,6 +26,6 @@
     vertical-align: top;
     text-align: center;
     line-height: 100px;
-    font-size:30px;
-    color:white;
+    font-size: 30px;
+    color: white;
 }
