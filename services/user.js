@@ -27,7 +27,7 @@
 
                                             tmp.location = resLocation,
                                                 tmp.account = 'registered';
-                                            getHongbao(tmp.uid, tmp.wechatId);
+                                            // getHongbao(tmp.uid, tmp.wechatId);
                                             if (tmp.forceEmail && url != '/pages/account/account' && url != '/pages/account/account?reload=1') {
                                                 wx.showModal({
                                                     title: 'Change your infos',
@@ -134,9 +134,9 @@
             login(url);
             return user;
         } else {
-            if (user.account == 'register') {
-                getHongbao(user.uid, user.wechatId);
-            }
+            // if (user.account == 'register') {
+            //     getHongbao(user.uid, user.wechatId);
+            // }
             tracking(user, url)
             return user;
         }

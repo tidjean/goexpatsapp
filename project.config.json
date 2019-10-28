@@ -19,7 +19,7 @@
 		}
 	},
 	"compileType": "miniprogram",
-	"libVersion": "2.5.2",
+	"libVersion": "2.6.6",
 	"appid": "wx57d2f234802d3fda",
 	"projectname": "TianjinExpatsApp",
 	"isGameTourist": false,
@@ -42,6 +42,10 @@
 			"currentL": -1,
 			"list": []
 		},
+		"gamePlugin": {
+			"current": -1,
+			"list": []
+		},
 		"miniprogram": {
 			"current": 13,
 			"list": [
@@ -49,7 +53,7 @@
 					"id": 0,
 					"name": "place",
 					"pathName": "pages/places/place",
-					"query": "id=7159",
+					"query": "id=2931",
 					"scene": null
 				},
 				{

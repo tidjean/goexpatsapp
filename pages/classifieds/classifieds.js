@@ -22,7 +22,7 @@ Page({
     },
     addClassified: function() {
         wx.navigateTo({
-            url: '../page/post_listing?openid=' + this.data.user.wechatId + '&dest=add-ads&uid=' + this.data.user.uid
+            url: '/pages/addListing/addListing?type=classified'
         })
     },
     /**

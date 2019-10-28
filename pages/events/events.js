@@ -33,7 +33,7 @@ Page({
     },
     addEvent: function() {
         wx.navigateTo({
-            url: '../page/post_listing?openid=' + this.data.user.wechatId + '&dest=add-event&uid=' + this.data.user.uid
+            url: '/pages/addListing/addListing?type=event'
         })
     },
     /**

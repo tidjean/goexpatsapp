@@ -11,13 +11,20 @@ Page({
         listing_id: 0,
         user: {},
         images: [],
-        review: false
+        review: false,
+        rating: {
+            environment: 5,
+            quality: 5,
+            service: 5,
+            price: 5,
+            expatready: 5,
+        }
     },
     formSubmit: function(e) {
         var that = this;
 
         //loading
-        wx.hideShareMenu();
+        wx.showNavigationBarLoading();
         wx.showLoading({
             title: 'Loading',
             mask: true
@@ -25,8 +32,9 @@ Page({
 
         //prepare the data to send
         var dataPost = e.detail.value;
-        dataPost.listing_id = this.data.listing_id;
+        dataPost.listing_id = that.data.listing_id;
         dataPost.review = that.data.review;
+        dataPost.rating = that.data.rating;
 
         //send the request
         var userData = user.getUser();
@@ -39,6 +47,11 @@ Page({
             method: 'POST',
             success: function(res) {
 
+                //get the last page
+                var pages = getCurrentPages();
+                var page = pages[pages.length - 2];
+                var red = "/" + page.route + "?id=" + page.options.id;
+
                 //upload the images if there is some
                 if (that.data.images.length) {
                     dataPost.reviewId = res.data.obj.id;
@@ -48,7 +61,7 @@ Page({
 
                         //send to the server
                         uploadTask[i] = wx.uploadFile({
-                            url: app.globalData.urlApi + 'api.php?object=media&action=add&listing_id=' + dataPost.listing_id + '&review_id=' + res.data.obj.id + '&user_id=' + userData.uid,
+                            url: app.globalData.urlApi + 'api.php?object=media&action=add&listing_id=' + dataPost.listing_id + '&review_id=' + res.data.obj.id + '&user_id=' + userData.uid + '&type=review',
                             filePath: that.data.images[i],
                             name: 'file',
                         })
@@ -58,29 +71,50 @@ Page({
                         var totalfinished = 0;
                         uploadTask[i].onProgressUpdate(function(res) {
                             if (res.progress == 100) {
+                                console.log('total', totalfinished)
                                 totalfinished++;
                             }
                             if (totalfinished == uploadTask.length) {
-                                var pages = getCurrentPages();
-                                var page = pages[pages.length - 2];
-                                var red = "/" + page.route + "?id=" + page.options.id;
-
-                                wx.navigateTo({
-                                    url: red,
-                                });
+                                that.redirect(red);
                             }
                         });
                     }
+                } else {
+                    that.redirect(red);
                 }
             },
             fail: function(res) {},
             complete: function(res) {},
         })
     },
+    redirect: function(red) {
+        var userData = user.getUser();
+        if (userData.account == 'registered') {
+            wx.navigateTo({
+                url: red,
+            });
+        } else {
+            wx.hideLoading();
+            wx.hideNavigationBarLoading();
+            wx.showModal({
+                title: 'No account',
+                content: 'You post without logging first, your comment will need to  be approuved by our team before being published',
+                confirmText: 'Ok',
+                showCancel: false,
+                success: function(res) {
+                    wx.navigateTo({
+                        url: red,
+                    });
+                },
+                fail: function(res) {},
+                complete: function(res) {},
+            })
+        }
+    },
     addPicture: function() {
         var that = this;
         wx.chooseImage({
-            count: 5,
+            count: 9 - that.data.images.length,
             sizeType: ['original', 'compressed'],
             sourceType: ['album', 'camera'],
             success(res) {
@@ -115,7 +149,14 @@ Page({
             fail: function(res) {},
             complete: function(res) {},
         })
-
+    },
+    bindchangeStars(e) {
+        console.log(e);
+        var tmp = this.data.rating;
+        tmp[e.currentTarget.id] = e.detail.value;
+        this.setData({
+            rating: tmp
+        })
     },
     /**
      * 生命周期函数--监听页面加载

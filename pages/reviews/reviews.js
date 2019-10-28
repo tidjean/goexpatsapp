@@ -17,6 +17,11 @@ Page({
             url: '../places/place?id=' + event.currentTarget.dataset.id
         })
     },
+    addReview: function () {
+        wx.navigateTo({
+            url: '/pages/addListing/addListing?type=review'
+        })
+    },
     /**
      * 生命周期函数--监听页面加载
      */

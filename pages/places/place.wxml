@@ -37,7 +37,7 @@
                     <!-- from {{place.user_rating_count}} member(s)  -->
                 </view>
 
-                <view class='contacts'>
+                <view class='contacts' wx:if="{{place.jr_telephone || place.jr_wechat}}">
                     <text class='label'>Contact:</text>
                     <view class="info_contact">
                         <view class="infos" wx:if="{{place.jr_telephone}}" bindtap="makecall">
@@ -102,37 +102,38 @@
         <view class="separator"></view>
 
         <view class="infos_cont">
-            <view class="title1">
-                Place's name:
-            </view>
-            <view class="title2">
-                click to copy
-            </view>
-            <view class='bulle'>
-                <view class="infos" wx:if="{{place.jr_localname}}" bindtap="copylocalname">
-                    <image class="icon" src="../../pictures/infos_icons/ch.png"></image>
-                    <text class="text">{{place.jr_localname}}</text>
-                    <view class="arrow">
-                        >
+            <view wx:if="{{place.jr_localname || place.jr_pinyinname || place.jr_englishname}}">
+                <view class="title1">
+                    Place's name:
+                </view>
+                <view class="title2">
+                    click to copy
+                </view>
+                <view class='bulle'>
+                    <view class="infos" wx:if="{{place.jr_localname}}" bindtap="copylocalname">
+                        <image class="icon" src="../../pictures/infos_icons/ch.png"></image>
+                        <text class="text">{{place.jr_localname}}</text>
+                        <view class="arrow">
+                            >
+                        </view>
+                    </view>
+                    <view class="infos" wx:if="{{place.jr_pinyinname}}" bindtap="copypinyinname">
+                        <image class="icon" src="../../pictures/infos_icons/pinyin.png"></image>
+                        <text class="text">{{place.jr_pinyinname}}</text>
+                        <view class="arrow">
+                            >
+                        </view>
+                    </view>
+                    <view class="infos" wx:if="{{place.jr_englishname}}" bindtap="copyenglishname">
+                        <image class="icon" src="../../pictures/infos_icons/en.png"></image>
+                        <text class="text">{{place.jr_englishname}}</text>
+                        <view class="arrow">
+                            >
+                        </view>
                     </view>
                 </view>
-                <view class="infos" wx:if="{{place.jr_pinyinname}}" bindtap="copypinyinname">
-                    <image class="icon" src="../../pictures/infos_icons/pinyin.png"></image>
-                    <text class="text">{{place.jr_pinyinname}}</text>
-                    <view class="arrow">
-                        >
-                    </view>
-                </view>
-                <view class="infos" wx:if="{{place.jr_englishname}}" bindtap="copyenglishname">
-                    <image class="icon" src="../../pictures/infos_icons/en.png"></image>
-                    <text class="text">{{place.jr_englishname}}</text>
-                    <view class="arrow">
-                        >
-                    </view>
-                </view>
+                <view class="separator"></view>
             </view>
-            <view class="separator"></view>
-
             <view wx:if="{{place.jr_websiteurl || place.jr_email}}">
                 <view class="title1">
                     Contact
@@ -185,7 +186,7 @@
                 <view class="separator"></view>
             </view>
 
-            <view wx:if="{{place.jr_nearestsubwaystation != '' || place. jr_subwaylines != '' || place.jr_distancefromsubway != ''}}">
+            <view wx:if="{{place.jr_nearestsubwaystation  || place. jr_subwaylines || place.jr_distancefromsubway}}">
                 <view class="title1">
                     Subway
                 </view>

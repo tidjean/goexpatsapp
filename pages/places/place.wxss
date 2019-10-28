@@ -27,7 +27,7 @@
     flex-direction: row;
     width: 100%;
     padding: 10px 0px;
-    margin-bottom: 10px
+    margin-bottom: 10px;
 }
 
 .tabs .tab {
@@ -218,12 +218,20 @@ map {
     padding: 0px;
 }
 
+.bulle .rating .label {
+    vertical-align: inherit !important;
+}
+
 .bulle .contacts .label, .bulle .rating .label {
     display: inline-block;
     vertical-align: top;
     color: gray;
     width: 90px;
     text-align: right;
+}
+
+.bulle .contacts .label {
+    padding: 15px 0px;
 }
 
 .bulle .addresses .infos image {

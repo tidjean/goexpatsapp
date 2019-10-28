@@ -2,7 +2,7 @@
 <view class="container container-index">
     <view class="topBlueBloc">
         <view>
-            <input class="" placeholder="Search" bindconfirm='search'  confirm-type="search"/>
+            <input class="" placeholder="Search" bindconfirm='search' confirm-type="search" />
         </view>
         <menu display="1"></menu>
     </view>
@@ -23,24 +23,26 @@
             <view class="separator"></view>
         </view>
 
-        <view class="title">
-            New places
-            <text class="more" bindtap='goPlaces'>More ></text>
+        <view wx:if="{{places.length > 0}}">
+            <view class="title">
+                New places
+                <text class="more" bindtap='goPlaces'>More ></text>
+            </view>
+            <swiper class="sponso_places" autoplay circular>
+                <swiper-item wx:for='{{places}}' wx:key='place.id' wx:for-item="place" bindtap='goPlace' data-id='{{place.id}}'>
+                    <view class="sponso_place_image" style="background:url('{{place.img}}');background-size:cover;">
+                        <!-- <image src='{{place.img}}'></image> -->
+                    </view>
+                    <view class="sponso_place_title">
+                        {{place.title}}
+                    </view>
+                    <view class="sponso_place_text">
+                        {{place.introtext}}
+                    </view>
+                </swiper-item>
+            </swiper>
+            <view class="separator"></view>
         </view>
-        <swiper class="sponso_places" autoplay circular>
-            <swiper-item wx:for='{{places}}' wx:key='place.id' wx:for-item="place" bindtap='goPlace' data-id='{{place.id}}'>
-                <view class="sponso_place_image" style="background:url('{{place.img}}');background-size:cover;">
-                    <!-- <image src='{{place.img}}'></image> -->
-                </view>
-                <view class="sponso_place_title">
-                    {{place.title}}
-                </view>
-                <view class="sponso_place_text">
-                    {{place.introtext}}
-                </view>
-            </swiper-item>
-        </swiper>
-        <view class="separator"></view>
 
         <view class="cont">
             <view wx:if="{{events.length > 0}}">
@@ -57,16 +59,19 @@
             </view>
 
             <gallery></gallery>
-            <view class="title">
-                Last articles
-                <text class="more" bindtap='goArticles'>More ></text>
+
+            <view wx:if="{{articles.length > 0}}">
+                <view class="title">
+                    Last articles
+                    <text class="more" bindtap='goArticles'>More ></text>
+                </view>
+                <swiper class="articles" circular interval="3500" autoplay>
+                    <swiper-item wx:for="{{articles}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.id}}">
+                        <art art="{{art}}"></art>
+                    </swiper-item>
+                </swiper>
+                <view class="separator"></view>
             </view>
-            <swiper class="articles" circular interval="3500" autoplay>
-                <swiper-item wx:for="{{articles}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.id}}">
-                    <art art="{{art}}"></art>
-                </swiper-item>
-            </swiper>
-            <view class="separator"></view>
 
         </view>
     </view>

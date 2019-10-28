@@ -1,5 +1,3 @@
-<!-- <web-view wx:if="{{user.uid > 0}}" src="{{urlApi}}api.php?object=place&action=postReview&uid={{user.uid}}&oid={{user.wechatId}}&to_review={{place_id}}"></web-view> -->
-<!-- {{urlApi}}we_log.php?name={{user.username}}&oid={{user.wechatId}}&to_review={{place_id}}  -->
 <view class="container">
     <form bindsubmit="formSubmit">
         <view class="inputContnaire first left">
@@ -12,33 +10,35 @@
         </textarea>
         <view class="separator"></view>
 
-        <view class="title1"  wx:if="{{review}}">
-            Ratings:
-        </view>
-        <view class="bulle" wx:if="{{review}}">
-            <label>Environmement</label>
-            <slider name="environment" show-value min="1" max='5' value='5' />
-            <label>Quality:</label>
-            <slider name="quality" show-value min="1" max='5' value='5' />
-            <label>Service:</label>
-            <slider name="service" show-value min="1" max='5' value='5' />
-            <label>Price:</label>
-            <slider name="price" show-value min="1" max='5' value='5' />
-            <label>Expatready:</label>
-            <slider name="expatready" show-value min="1" max='5' value='5' />
-        </view>
+            <wux-cell-group  wx:if="{{review}}" title="Rating">
+                <wux-cell title="Environmement" hover-class="none" >
+                    <wux-rater slot="footer" allow-half allow-clear allow-touch-move default-value="{{ rating.environment }}"  bind:change="bindchangeStars" id="environment"/>
+                </wux-cell>
+                <wux-cell title="Quality" hover-class="none">
+                    <wux-rater slot="footer" allow-half allow-clear allow-touch-move default-value="{{ rating.quality }}"  bind:change="bindchangeStars" id="quality"/>
+                </wux-cell>
+                <wux-cell title="Service" hover-class="none">
+                    <wux-rater slot="footer" allow-half allow-clear allow-touch-move default-value="{{ rating.service }}"  bind:change="bindchangeStars" id="service"/>
+                </wux-cell>
+                <wux-cell title="Price" hover-class="none">
+                    <wux-rater slot="footer" allow-half allow-clear allow-touch-move default-value="{{ rating.price }}"  bind:change="bindchangeStars" id="price"/>
+                </wux-cell>
+                <wux-cell title="Expatready" hover-class="none">
+                    <wux-rater slot="footer" allow-half allow-clear allow-touch-move default-value="{{ rating.expatready }}"  bind:change="bindchangeStars" id="expatready"/>
+                </wux-cell>
+            </wux-cell-group>
         <view class="separator" wx:if="{{review}}"></view>
 
         <view class="title1">
-            Pictures:
+            Pictures (9max):
         </view>
         <view class="bulle images">
             <view wx:for="{{images}}" wx:for-item="image" wx:key="$index" class="imageCont">
-                <image src="{{image}}" mode="aspectFit" bindtap="imageClick" data-i="{{index}}"></image>
+                <image src="{{image}}" mode="aspectFill" bindtap="imageClick" data-i="{{index}}"></image>
 
             </view>
-            <view class="buttonAddImage" bindtap='addPicture'>
-                +
+            <view class="imageCont" bindtap='addPicture' wx:if="{{images.length < 5}}">
+                <image mode="scaleToFill" src="/pictures/buttons/apn.png"></image>
             </view>
             <view wx:if="{{images.length}}">Click on the picture to remove it or display it.</view>
         </view>

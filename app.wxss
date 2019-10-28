@@ -241,7 +241,7 @@ input {
 .inputContnaire {
     border-bottom: 1px solid #f4f4f4;
     padding: 15px 0px;
-    background: #4878c0;
+    /* background: #4878c0; */
 }
 
 .inputContnaire.first {
@@ -502,4 +502,8 @@ button.didi {
 .shareMoment image {
     width: 35px;
     height: 35px;
+}
+
+.no-padding {
+    padding: 0 !important;
 }

@@ -102,74 +102,68 @@
             </view>
             <view class="separator"></view>
 
-            <view class="title1" bindtap='showmap'>
-                Venue
-            </view>
-            <view class="title2" bindtap='showmap'>
-                click to open the venue's page
-            </view>
-            <view class='bulle' data-tab="venue" bindtap="gotoPlace">
-                <view class="infos">
-                    <text class="text">{{event.location.name}}</text>
+            <view wx:if="{{event.location.name || event.location.name || event.location.adder}}">
+                <view class="title1" bindtap='showmap'>
+                    Venue
                 </view>
-                <view class="infos" wx:if="{{event.location.didi}}">
-                    <text class="text nopoint">{{event.location.didi}}</text>
+                <view class="title2" bindtap='showmap'>
+                    click to open the venue's page
                 </view>
-                <view class="infos" wx:if="{{event.location.address != '()'}}">
-                    <text class="text nopoint">{{event.location.address}}</text>
+                <view class='bulle' data-tab="venue" bindtap="gotoPlace">
+                    <view class="infos">
+                        <text class="text">{{event.location.name}}</text>
+                    </view>
+                    <view class="infos" wx:if="{{event.location.didi}}">
+                        <text class="text nopoint">{{event.location.didi}}</text>
+                    </view>
+                    <view class="infos" wx:if="{{event.location.address != '()'}}">
+                        <text class="text nopoint">{{event.location.address}}</text>
+                    </view>
                 </view>
+                <view class="separator"></view>
             </view>
-            <view class="separator"></view>
 
-            <view class="title1" bindtap='showmap'>
-                Booking infos
-            </view>
-            <view class="title2" bindtap='showmap'>
-                click to open map
-            </view>
-            <view class='bulle'>
-                <view class="infos" bindtap='gotoPlace'>
-                    <image class="icon" src="../../pictures/infos_icons/place.png"></image>
-                    <text class="text">{{event.location.name}}</text>
-                    <view class="arrow">
-                        >
+            <view wx:if="{{event.location.name || event.contact_name || event.contact_tel || event.contact_email || event.contact_wechat || event.contact_web}}">
+                <view class="title1" bindtap='showmap'>
+                    Booking infos
+                </view>
+                <view class="title2" bindtap='showmap'>
+                    click to open map
+                </view>
+                <view class='bulle'>
+                    <view class="infos" bindtap='gotoPlace'>
+                        <image class="icon" src="../../pictures/infos_icons/place.png"></image>
+                        <text class="text">{{event.location.name}}</text>
+                        <view class="arrow">
+                            >
+                        </view>
+                    </view>
+                    <view class="infos" wx:if="{{event.contact_name}}">
+                        <image class="icon" src="../../pictures/infos_icons/contact.png"></image>
+                        <text class="text">{{event.contact_name}}</text>
+                    </view>
+                    <view class="infos" wx:if="{{event.contact_tel}}" bindtap="makecall">
+                        <image class="icon" src="../../pictures/infos_icons/phone.png"></image>
+                        <text class="text">{{event.contact_tel}}</text>
+                        <view class="arrow">
+                            >
+                        </view>
+                    </view>
+                    <view class="infos" wx:if="{{event.contact_email}}" bindtap="copyMail">
+                        <image class="icon" src="../../pictures/infos_icons/mail.png"></image>
+                        <text class="text">{{event.contact_email}}</text>
+                    </view>
+                    <view class="infos" wx:if="{{event.contact_wechat}}" bindtap="copyWechat">
+                        <image class="icon" src="../../pictures/infos_icons/wechat.png"></image>
+                        <text class="text">{{event.contact_wechat}}</text>
+                    </view>
+                    <view class="infos" wx:if="{{event.contact_web}}" bindtap="openUrl">
+                        <image class="icon" src="../../pictures/infos_icons/http.png"></image>
+                        <text class="text">{{event.contact_web}}</text>
                     </view>
                 </view>
-                <view class="infos" wx:if="{{event.contact_name}}">
-                    <image class="icon" src="../../pictures/infos_icons/contact.png"></image>
-                    <text class="text">
-      {{event.contact_name}}
-    </text>
-                </view>
-                <view class="infos" wx:if="{{event.contact_tel}}" bindtap="makecall">
-                    <image class="icon" src="../../pictures/infos_icons/phone.png"></image>
-                    <text class="text">
-      {{event.contact_tel}}
-    </text>
-                    <view class="arrow">
-                        >
-                    </view>
-                </view>
-                <view class="infos" wx:if="{{event.contact_email}}" bindtap="copyMail">
-                    <image class="icon" src="../../pictures/infos_icons/mail.png"></image>
-                    <text class="text">
-      {{event.contact_email}}
-    </text>
-                </view>
-                <view class="infos" wx:if="{{event.contact_wechat}}" bindtap="copyWechat">
-                    <image class="icon" src="../../pictures/infos_icons/wechat.png"></image>
-                    <text class="text">
-      {{event.contact_wechat}}
-    </text>
-                </view>
-                <view class="infos" wx:if="{{event.contact_web}}" bindtap="openUrl">
-                    <image class="icon" src="../../pictures/infos_icons/http.png"></image>
-                    <text class="text">
-        {{event.contact_web}}
-      </text>
-                </view>
+                <view class="separator"></view>
             </view>
-            <view class="separator"></view>
 
             <view wx:if="{{event.voucher.length > 0}}">
                 <view class="tile1">
@@ -204,7 +198,7 @@
             </view>
 
             <view class="separator"></view>
-            <view class="map" wx:if="{{event.location.jr_longitude != '' && event.location.jr_latitude != ''}}">
+            <view class="map" wx:if="{{event.location.jr_longitude && event.location.jr_latitude}}">
                 <view class="title1" bindtap='showmap'>
                     Map
                 </view>

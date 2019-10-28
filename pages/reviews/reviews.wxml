@@ -2,6 +2,14 @@
     <menu></menu>
     <view class="separator"></view>
 
+    <view class='postItem'>
+        <button bindtap='addReview'>
+            <image src="/pictures/menu/post.png"></image>
+            <text>Add a classified</text>
+        </button>
+    </view>
+    <view class="separator"></view>
+
     <gallery></gallery>
 
     <view class="center">Reviews</view>

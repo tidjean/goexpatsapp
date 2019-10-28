@@ -43,6 +43,7 @@
     </view>
     <view class="separator"></view>
 
+    <view wx:if="{{classified.name || classified.tel || classified.email || classified.wechat || classified.name}}">
     <view class='title1'>Contact Infos</view>
     <view class="title2">
         click to copy
@@ -92,7 +93,8 @@
         </view>
     </view>
     <view class="separator"></view>
-    
+    </view>
+
     <button bindtap="postReview" wx:if="{{!classified.reviewed}}">
         <image src="/pictures/buttons/comment.png"></image> Add comment
     </button>
