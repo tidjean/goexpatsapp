@@ -37,7 +37,8 @@
     "navigateToMiniProgramAppIdList": [
         "wxaf35009675aa0b2a",
         "wx4e3c6003bcc2dbe8",
-        "wx33390b5108810691"
+        "wx33390b5108810691",
+        "wx834f27cbcede4edc"
     ],
     "permission": {
         "scope.userLocation": {
