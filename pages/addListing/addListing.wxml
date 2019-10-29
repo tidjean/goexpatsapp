@@ -24,8 +24,8 @@
             </view>
             <view class="separator"></view>
 
-            <view class="inputContnaire first left" wx:if="{{nickName == ''}}">
-                <input class="section" name="alias" placeholder="Please enter your alias" value="{{dataPost.title}}" />
+            <view class="inputContnaire first left" wx:if="{{user.account != 'registered'}}">
+                <input class="section" name="alias" placeholder="Enter your speudo" value="{{dataPost.title}}" />
             </view>
             <view class="separator"></view>
 

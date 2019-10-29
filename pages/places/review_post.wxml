@@ -42,7 +42,7 @@
         <view class="separator"></view>
 
 
-        <view class="inputContnaire first left" wx:if="{{nickName == ''}}">
+        <view class="inputContnaire first left" wx:if="{{account != 'registered'}}">
             <input class="section" name="alias" placeholder="Enter your speudo" />
         </view>
         <view class="separator"></view>

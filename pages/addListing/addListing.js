@@ -42,12 +42,20 @@ Page({
                 showCancel: false,
                 confirmText: 'Ok',
             })
+        } else if (that.data.user.account != 'registered' && e.detail.value.alias == '') {
+            wx.showModal({
+                title: 'Error',
+                content: 'Please enter your speudo.',
+                showCancel: false,
+                confirmText: 'Ok',
+            })
         } else {
 
             //Save the title and the body
             var tmp = that.data.dataPost;
             tmp.title = e.detail.value.title;
             tmp.comment = e.detail.value.comment;
+            tmp.alias = e.detail.value.alias;
             that.setData({
                 dataPost: tmp
             });
@@ -430,6 +438,8 @@ Page({
                 var returnData = res.data.obj;
 
                 if (res.data.success) {
+                    userData = user.getUser();
+                    if (userData.account == 'registered') {
                     wx.showModal({
                         title: 'SUCCESS',
                         content: 'You will be redirected to the content you just added, you can still edit it',
@@ -438,6 +448,7 @@ Page({
 
                         },
                     });
+                    } 
                     //define retrunr URL
                     var urlR = '';
                     switch (returnData.return.type) {

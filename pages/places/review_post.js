@@ -24,69 +24,100 @@ Page({
     formSubmit: function(e) {
         var that = this;
 
-        //loading
-        wx.showNavigationBarLoading();
-        wx.showLoading({
-            title: 'Loading',
-            mask: true
-        });
+        if (e.detail.value.title == '' && e.detail.value.comment == '') {
+            wx.showModal({
+                title: 'Error',
+                content: 'Please input a title and a body',
+                showCancel: false,
+                confirmText: 'Ok',
+            })
+        } else if (e.detail.value.title == '') {
+            wx.showModal({
+                title: 'Error',
+                content: 'Please input a title.',
+                showCancel: false,
+                confirmText: 'Ok',
+            })
+        } else if (e.detail.value.comment == '') {
+            wx.showModal({
+                title: 'Error',
+                content: 'Please input a body.',
+                showCancel: false,
+                confirmText: 'Ok',
+            })
+        } else if (that.data.user.account != 'registered' && e.detail.value.alias == '') {
+            wx.showModal({
+                title: 'Error',
+                content: 'Please enter your speudo.',
+                showCancel: false,
+                confirmText: 'Ok',
+            })
+        } else {
 
-        //prepare the data to send
-        var dataPost = e.detail.value;
-        dataPost.listing_id = that.data.listing_id;
-        dataPost.review = that.data.review;
-        dataPost.rating = that.data.rating;
+            //loading
+            wx.showNavigationBarLoading();
+            wx.showLoading({
+                title: 'Loading',
+                mask: true
+            });
 
-        //send the request
-        var userData = user.getUser();
-        user.tracking(userData, 'review/post', dataPost);
+            //prepare the data to send
+            var dataPost = e.detail.value;
+            dataPost.listing_id = that.data.listing_id;
+            dataPost.review = that.data.review;
+            dataPost.rating = that.data.rating;
 
-        var url = app.globalData.urlApi + 'api.php?object=content&action=postReview&code=' + userData.wechatId;
-        wx.request({
-            url: url,
-            data: dataPost,
-            method: 'POST',
-            success: function(res) {
+            //send the request
+            var userData = user.getUser();
+            user.tracking(userData, 'review/post', dataPost);
 
-                //get the last page
-                var pages = getCurrentPages();
-                var page = pages[pages.length - 2];
-                var red = "/" + page.route + "?id=" + page.options.id;
+            var url = app.globalData.urlApi + 'api.php?object=content&action=postReview&code=' + userData.wechatId;
+            wx.request({
+                url: url,
+                data: dataPost,
+                method: 'POST',
+                success: function(res) {
 
-                //upload the images if there is some
-                if (that.data.images.length) {
-                    dataPost.reviewId = res.data.obj.id;
+                    //get the last page
+                    var pages = getCurrentPages();
+                    var page = pages[pages.length - 2];
+                    var red = "/" + page.route + "?id=" + page.options.id;
 
-                    var uploadTask = [];
-                    for (var i = 0; i < that.data.images.length; i++) {
+                    //upload the images if there is some
+                    if (that.data.images.length) {
+                        dataPost.reviewId = res.data.obj.id;
 
-                        //send to the server
-                        uploadTask[i] = wx.uploadFile({
-                            url: app.globalData.urlApi + 'api.php?object=media&action=add&listing_id=' + dataPost.listing_id + '&review_id=' + res.data.obj.id + '&user_id=' + userData.uid + '&type=review',
-                            filePath: that.data.images[i],
-                            name: 'file',
-                        })
+                        var uploadTask = [];
+                        for (var i = 0; i < that.data.images.length; i++) {
+
+                            //send to the server
+                            uploadTask[i] = wx.uploadFile({
+                                url: app.globalData.urlApi + 'api.php?object=media&action=add&listing_id=' + dataPost.listing_id + '&review_id=' + res.data.obj.id + '&user_id=' + userData.uid + '&type=review',
+                                filePath: that.data.images[i],
+                                name: 'file',
+                            })
+                        }
+
+                        for (var i = 0; i < that.data.images.length; i++) {
+                            var totalfinished = 0;
+                            uploadTask[i].onProgressUpdate(function(res) {
+                                if (res.progress == 100) {
+                                    console.log('total', totalfinished)
+                                    totalfinished++;
+                                }
+                                if (totalfinished == uploadTask.length) {
+                                    that.redirect(red);
+                                }
+                            });
+                        }
+                    } else {
+                        that.redirect(red);
                     }
-
-                    for (var i = 0; i < that.data.images.length; i++) {
-                        var totalfinished = 0;
-                        uploadTask[i].onProgressUpdate(function(res) {
-                            if (res.progress == 100) {
-                                console.log('total', totalfinished)
-                                totalfinished++;
-                            }
-                            if (totalfinished == uploadTask.length) {
-                                that.redirect(red);
-                            }
-                        });
-                    }
-                } else {
-                    that.redirect(red);
-                }
-            },
-            fail: function(res) {},
-            complete: function(res) {},
-        })
+                },
+                fail: function(res) {},
+                complete: function(res) {},
+            })
+        }
     },
     redirect: function(red) {
         var userData = user.getUser();
