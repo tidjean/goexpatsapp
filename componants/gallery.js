@@ -20,7 +20,6 @@ Component({
     methods: {
         goTo: function(event) {
             var that = this;
-            console.log(this.data.gal)
             if (this.data.gal.appid) {
                 console.log('addWITHappid');
                 wx.navigateToMiniProgram({

@@ -44,61 +44,58 @@
     <view class="separator"></view>
 
     <view wx:if="{{classified.name || classified.tel || classified.email || classified.wechat || classified.name}}">
-    <view class='title1'>Contact Infos</view>
-    <view class="title2">
-        click to copy
-    </view>
-    <view class="bulle">
-        <view class="infos" wx:if="{{classified.name}}">
-            <image class="icon" src="../../pictures/infos_icons/en.png"></image>
-            <text class="text">
+        <view class='title1'>Contact Infos</view>
+        <view class="title2">
+            click to copy
+        </view>
+        <view class="bulle">
+            <view class="infos" wx:if="{{classified.name}}">
+                <image class="icon" src="../../pictures/infos_icons/en.png"></image>
+                <text class="text">
         {{classified.name}}
       </text>
-        </view>
-        <view class="infos" wx:if="{{classified.tel}}" bindtap="makecall">
-            <image class="icon" src="../../pictures/infos_icons/phone.png"></image>
-            <text class="text">
+            </view>
+            <view class="infos" wx:if="{{classified.tel}}" bindtap="makecall">
+                <image class="icon" src="../../pictures/infos_icons/phone.png"></image>
+                <text class="text">
         {{classified.tel}}
       </text>
-            <view class="arrow">
-                >
+                <view class="arrow">
+                    >
+                </view>
             </view>
-        </view>
-        <view class="infos" wx:if="{{classified.email}}" bindtap="copyMail">
-            <image class="icon" src="../../pictures/infos_icons/mail.png"></image>
-            <text class="text">
+            <view class="infos" wx:if="{{classified.email}}" bindtap="copyMail">
+                <image class="icon" src="../../pictures/infos_icons/mail.png"></image>
+                <text class="text">
         {{classified.email}}
       </text>
-            <view class="arrow">
-                >
+                <view class="arrow">
+                    >
+                </view>
             </view>
-        </view>
-        <view class="infos" wx:if="{{classified.wechat}}" bindtap="copyWechat">
-            <image class="icon" src="../../pictures/infos_icons/wechat.png"></image>
-            <text class="text">
+            <view class="infos" wx:if="{{classified.wechat}}" bindtap="copyWechat">
+                <image class="icon" src="../../pictures/infos_icons/wechat.png"></image>
+                <text class="text">
         {{classified.wechat}}
       </text>
-            <view class="arrow">
-                >
+                <view class="arrow">
+                    >
+                </view>
             </view>
-        </view>
-        <view class="infos" wx:if="{{classified.web}}" bindtap="openUrl">
-            <image class="icon" src="../../pictures/infos_icons/http.png"></image>
-            <text class="text">
+            <view class="infos" wx:if="{{classified.web}}" bindtap="openUrl">
+                <image class="icon" src="../../pictures/infos_icons/http.png"></image>
+                <text class="text">
         {{classified.web}}
       </text>
-            <view class="arrow">
-                >
+                <view class="arrow">
+                    >
+                </view>
             </view>
         </view>
-    </view>
-    <view class="separator"></view>
+        <view class="separator"></view>
     </view>
 
-    <button bindtap="postReview" wx:if="{{!classified.reviewed}}">
-        <image src="/pictures/buttons/comment.png"></image> Add comment
-    </button>
-    <view class="separator" wx:if="{{!classified.reviewed}}"></view>
+    <review-inline lid="{{classified.id}}" wx:if="{{!classified.reviewed}}" />
 
     <gallery></gallery>
 

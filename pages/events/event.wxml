@@ -24,36 +24,38 @@
             <view class="separator"></view>
         </view>
 
-        <view wx:if="{{event.userComming.length > 0}}">
+        <view wx:if="{{event.userComming.length > 0}}" bindtap="uncollapseAttending">
             <view class="title1" wx:if="{{event.userComming.length == 1}}">
                 1 member are attending
             </view>
             <view class="title1" wx:if="{{event.userComming.length > 1}}">
                 {{event.userComming.length}} members are attending
             </view>
-            <view id="attending" class="bulle attending {{classColapseAttending}}">
-                <button wx:if="{{event.owner}}" bindtap="clearListComming">
+            <view class="title2" wx:if="{{classColapseAttending != 'open' && event.userComming.length > 4}}">
+                click to show all
+            </view>
+
+            <!-- CLEAR ATTENDING PEOPLE LIST -->
+            <view wx:if="{{event.owner}}">
+                <button bindtap="clearListComming">
                     Clear the list
                 </button>
+                <view class="separator"></view>
+            </view>
+            <view id="attending" class="bulle attending {{classColapseAttending}}">
                 <view wx:if="{{event.owner}}" class="separator"></view>
-                <view wx:for="{{event.userComming}}" wx:key="$index" wx:for-item="userc" class="listAttending">
-                    <view class='user'>
-                        <view class='photo'>
-                            <image src='{{userc.userImg}}' />
-                        </view>
-                        <view class='name'>
-                            {{userc.name}}
-                        </view>
-                    </view>
-                </view>
+                <wux-grids col="4" bordered="{{false}}">
+                    <wux-grid wx:for="{{event.userComming}}" wx:key="$index" wx:for-item="userc" thumb="{{userc.userImg}}" label="{{userc.name}}" />
+                </wux-grids>
             </view>
         </view>
-        <view class="collapseButton" wx:if="{{classColapseAttending != 'open' && event.userComming.length > 2}}">
-            <button bindtap="uncollapseAttending">></button>
-        </view>
+
         <view class="separator"></view>
 
+        <!-- REVIEW -->
+        <review-inline lid="{{event.id}}" wx:if="{{!event.reviewed}}" />
 
+        <!-- OWNER OPTION -->
         <button wx:if="{{event.owner}}" bindtap="edit">
             edit
         </button>

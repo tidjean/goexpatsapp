@@ -3,10 +3,7 @@
         <view class="inputContnaire first left">
             <input placeholder='Write a title' name='title'></input>
         </view>
-        <view class="inputContnaire left" wx:if="{{nickName == ''}}">
-            <input class="section" name="alias" placeholder="Please enter your alias" />
-        </view>
-        <textarea maxlength="400" placeholder="Write your review" name="comment" value='{{comment}}' bindinput="textarea">
+        <textarea maxlength="400" placeholder="Share with us some details" name="comment" value='{{comment}}' bindinput="textarea">
         </textarea>
         <view class="separator"></view>
 
@@ -41,6 +38,12 @@
                 <image mode="scaleToFill" src="/pictures/buttons/apn.png"></image>
             </view>
             <view wx:if="{{images.length}}">Click on the picture to remove it or display it.</view>
+        </view>
+        <view class="separator"></view>
+
+
+        <view class="inputContnaire first left" wx:if="{{nickName == ''}}">
+            <input class="section" name="alias" placeholder="Enter your speudo" />
         </view>
         <view class="separator"></view>
 

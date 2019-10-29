@@ -168,6 +168,7 @@
 
 .attending.open {
     height: auto;
+    max-height: 100%;
 }
 
 .collapseButton {
@@ -177,4 +178,8 @@
     position: relative;
     top: -15px;
     z-index: 2;
+}
+
+.wux-grid__bd:nth-child(2) {
+    height: 21px;
 }

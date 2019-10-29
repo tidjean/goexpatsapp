@@ -124,6 +124,13 @@
     }
 
     function getUser(url, force = false) {
+        // return {
+        //             wechatId: 'undefined',
+        //             nickName: 'nouser',
+        //             account: 'noPermission',
+        //             session: makeSession(),
+        //             uid: 1,
+        //         };
         var app = getApp();
         var user = app.user;
 

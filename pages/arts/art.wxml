@@ -36,14 +36,10 @@
     </view>
     <view class="separator"></view>
 
+    <gallery></gallery>
     <view class="separator"></view>
 
-    <button bindtap="postReview" wx:if="{{!article.reviewed}}">
-        <image src="/pictures/buttons/comment.png"></image> Add comment
-    </button>
-    <view class="separator"  wx:if="{{!article.reviewed}}"></view>
-
-    <gallery></gallery>
+    <review-inline lid="{{article.id}}" wx:if="{{!article.reviewed}}" />
 
     <view>
         <comment art="{{comment}}" wx:for="{{article.comments}}" wx:for-item="comment" wx:key="$index"></comment>

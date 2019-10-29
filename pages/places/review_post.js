@@ -1,5 +1,6 @@
-// pages/places/review_post.js
 var user = require('../../services/user.js');
+var review = require('../../services/review.js');
+
 var app = getApp();
 
 Page({
@@ -163,6 +164,13 @@ Page({
      */
     onLoad: function(options) {
         var that = this;
+
+        var comment = review.getReview();
+        if (comment) {
+            that.setData({
+                comment: comment
+            })
+        }
 
         wx.hideShareMenu();
         wx.showLoading({

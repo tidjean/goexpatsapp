@@ -274,6 +274,10 @@
             </view>
             <view class="separator"></view>
 
+
+            <!-- REVIEW -->
+            <review-inline lid="{{place.id}}" review wx:if="{{!place.reviewed}}" />
+
             <view wx:if="{{ place.reviews.length > 0}}">
                 <view class="title1">Reviews</view>
                 <review wx:for="{{place.reviews}}" wx:key="review.id" wx:for-item="review" art="{{review}}" comment></review>
