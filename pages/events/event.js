@@ -7,7 +7,7 @@ Page({
      * 页面的初始数据
      */
     data: {
-        event:null,
+        event: null,
         gal: {},
         user: {},
         markers: [],
@@ -430,13 +430,35 @@ Page({
             classColapseAttending: 'open'
         });
     },
+
+    manage() {
+        var that = this;
+        wx.showActionSheet({
+            itemList: ['Manage Pictures', 'Edit', 'Remove'],
+            success: function(res) {
+                switch (res.tapIndex) {
+                    case 0:
+                        wx.navigateTo({
+                            url: '/pages/gallery/gallery?id=' + that.data.event.id,
+                        });
+                        break;
+                    case 1:
+                        that.edit();
+                        break;
+                    case 2:
+                        that.delette();
+                        break;
+                }
+            }
+        });
+    },
     /**
      * 生命周期函数--监听页面加载
      */
     onLoad: function(options) {
         console.log('id:::', options.id);
         var that = this;
-        
+
         wx.showNavigationBarLoading();
 
         that.setData({

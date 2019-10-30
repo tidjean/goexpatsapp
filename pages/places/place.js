@@ -144,7 +144,7 @@ Page({
     },
     postReview: function() {
         wx.navigateTo({
-            url: '../places/review_post?id=' + this.data.place.id + '&review=1' 
+            url: '../places/review_post?id=' + this.data.place.id + '&review=1'
         });
     },
     searchTag: function(event) {
@@ -323,10 +323,31 @@ Page({
             place: that.data.place
         })
     },
-    moment: function () {
+    moment: function() {
         wx.navigateTo({
             url: '../moment/moment?id=' + this.data.place.id
         })
+    },
+    manage() {
+        var that = this;
+        wx.showActionSheet({
+            itemList: ['Manage Pictures', 'Edit', 'Remove'],
+            success: function(res) {
+                switch (res.tapIndex) {
+                    case 0:
+                        wx.navigateTo({
+                            url: '/pages/gallery/gallery?id=' + that.data.place.id,
+                        });
+                        break;
+                    case 1:
+                        that.edit();
+                        break;
+                    case 2:
+                        that.delette();
+                        break;
+                }
+            }
+        });
     },
     /**
      * 生命周期函数--监听页面加载

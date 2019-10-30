@@ -12,6 +12,10 @@
     <view class='sub_contnaire'>
         <view class="title {{longTitle}}">
             <text>{{place.title}}</text>
+            <view wx:if="{{place.owner}}" class="manage">
+                <button bindtap="manage">Manage</button>
+            </view>
+
         </view>
         <view class="tags">
             <button data-value="{{tag.value}}" wx:for="{{place.tags}}" wx:key="tag.value" wx:for-item="tag" bindtap='searchTag'>
@@ -89,17 +93,6 @@
         <view class="shareMoment" bindtap="moment">
             <image src="/pictures/menu/wechatmoment.png"></image>
         </view>
-
-        <!-- EDIT/REMOVE -->
-        <view wx:if="{{place.owner}}" class="separator"></view>
-        <button wx:if="{{place.owner}}" bindtap="edit">
-            Edit
-        </button>
-        <view wx:if="{{place.owner}}" class="separator"></view>
-        <button wx:if="{{place.owner}}" bindtap="delete">
-            Delete
-        </button>
-        <view class="separator"></view>
 
         <view class="infos_cont">
             <view wx:if="{{place.jr_localname || place.jr_pinyinname || place.jr_englishname}}">

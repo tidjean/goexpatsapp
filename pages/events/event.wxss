@@ -187,3 +187,13 @@
 .wux-grid__bd:nth-child(2) {
     height: 21px;
 }
+
+.manage {
+    display: inline-block;
+    position: relative;
+    top: 15px;
+}
+
+.manage button {
+    width: 90px;
+}

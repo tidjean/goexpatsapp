@@ -12,15 +12,11 @@
         </view>
         <view class="titleBulle">
             <view class="">{{article.title}}</view>
+            <view wx:if="{{article.owner}}" class="manage">
+                <button bindtap="manage">Manage</button>
+            </view>
             <view class="date">{{article.date}}</view>
         </view>
-        <button wx:if="{{article.owner}}" bindtap="edit">
-            edit
-        </button>
-        <view wx:if="{{article.owner}}" class="separator"></view>
-        <button wx:if="{{article.owner}}" bindtap="delete">
-            Delete
-        </button>
     </view>
     <view class="separator"></view>
 

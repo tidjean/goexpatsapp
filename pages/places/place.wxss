@@ -243,3 +243,7 @@ map {
 .vote button.disable {
     background: gray;
 }
+
+.manage button {
+    width: 90px;
+}

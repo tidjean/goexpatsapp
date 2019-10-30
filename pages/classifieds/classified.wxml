@@ -12,6 +12,9 @@
         </view>
         <view class="titleBulle">
             <view class="">{{classified.title}}</view>
+            <view wx:if="{{classified.owner}}" class="manage">
+                <button bindtap="manage">Manage</button>
+            </view>
             <view class="date">{{classified.date}}</view>
         </view>
 
@@ -19,15 +22,6 @@
         <view class="shareMoment" bindtap="moment">
             <image src="/pictures/menu/wechatmoment.png"></image>
         </view>
-
-        <!-- EDIT/REMOVE -->
-        <button wx:if="{{classified.owner}}" bindtap="edit">
-            edit
-        </button>
-        <view wx:if="{{classified.owner}}" class="separator"></view>
-        <button wx:if="{{classified.owner}}" bindtap="delete">
-            Delete
-        </button>
     </view>
     <view class="separator"></view>
 

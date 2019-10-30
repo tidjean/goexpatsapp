@@ -16,7 +16,7 @@
             <wux-col span="2">
             </wux-col>
             <wux-col span="10">
-                <wux-skeleton-paragraph rounded />
+                <wux-skeleton-paragraph rounded rows="10" />
             </wux-col>
         </wux-row>
     </wux-skeleton>
@@ -36,7 +36,10 @@
             <image src="/pictures/menu/wechatmoment.png"></image>
         </view>
         <view class="title {{longTitle}}">
-            <text>{{event.title}}</text>
+            <text>{{event.title}} </text>
+            <view wx:if="{{event.owner}}" class="manage">
+                <button bindtap="manage">Manage</button>
+            </view>
         </view>
 
         <view wx:if='{{!event.IUserComming && user.uid > 1}}'>
@@ -76,16 +79,6 @@
 
         <!-- REVIEW -->
         <review-inline lid="{{event.id}}" wx:if="{{!event.reviewed}}" />
-
-        <!-- OWNER OPTION -->
-        <button wx:if="{{event.owner}}" bindtap="edit">
-            edit
-        </button>
-        <view wx:if="{{event.owner}}" class="separator"></view>
-        <button wx:if="{{event.owner}}" bindtap="delete">
-            Delete
-        </button>
-        <view wx:if="{{event.owner}}" class="separator"></view>
 
         <view class='buytickets' wx:for='{{event.tickets}}' wx:for-item='ticket' wx:key="{{index}}">
             <view>{{ticket.title_ticket}}</view>

@@ -128,6 +128,27 @@ Page({
             url: '../page/iframe?url=' + url
         })
     },
+    manage() {
+        var that = this;
+        wx.showActionSheet({
+            itemList: ['Manage Pictures', 'Edit', 'Remove'],
+            success: function(res) {
+                switch (res.tapIndex) {
+                    case 0:
+                        wx.navigateTo({
+                            url: '/pages/gallery/gallery?id=' + that.data.classified.id,
+                        });
+                        break;
+                    case 1:
+                        that.edit();
+                        break;
+                    case 2:
+                        that.delette();
+                        break;
+                }
+            }
+        });
+    },
     /**
      * 生命周期函数--监听页面加载
      */
