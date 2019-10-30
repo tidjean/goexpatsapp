@@ -74,7 +74,7 @@ Page({
         wx.hideNavigationBarLoading();
         wx.showModal({
           title: 'Account does not exist',
-            content: 'Please create an account before make your purchase.',
+            content: 'Please create an account to access your wallet.',
           confirmText: "Ok",
           showCancel: false,
           success: function(res) {

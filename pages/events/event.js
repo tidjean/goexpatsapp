@@ -7,7 +7,7 @@ Page({
      * 页面的初始数据
      */
     data: {
-        event: {},
+        event:null,
         gal: {},
         user: {},
         markers: [],
@@ -436,11 +436,7 @@ Page({
     onLoad: function(options) {
         console.log('id:::', options.id);
         var that = this;
-
-        wx.showLoading({
-            title: 'Loading ....',
-            mask: true
-        });
+        
         wx.showNavigationBarLoading();
 
         that.setData({

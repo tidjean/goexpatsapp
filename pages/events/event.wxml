@@ -1,4 +1,26 @@
 <!--event.wxml-->
+<view class="skeleton" wx:if="{{event==null }}">
+    <wux-skeleton active>
+        <wux-row>
+            <wux-col span="2">
+                <wux-skeleton-avatar />
+            </wux-col>
+            <wux-col span="10">
+                <wux-skeleton-paragraph rounded/>
+            </wux-col>
+        </wux-row>
+    </wux-skeleton>
+    <view class="separator"></view>
+    <wux-skeleton active>
+        <wux-row>
+            <wux-col span="2">
+            </wux-col>
+            <wux-col span="10">
+                <wux-skeleton-paragraph rounded />
+            </wux-col>
+        </wux-row>
+    </wux-skeleton>
+</view>
 <view class="container" wx:if="{{event.title}}">
     <menu></menu>
     <view style="width:100%" wx:if="{{event.pictures.length}}" class="showPicture" bindtap="showPicture">
