@@ -32,6 +32,14 @@
                         <image src="/pictures/buttons/review.png"></image> Rate & Review
                     </button>
                 </view>
+                <view class="like">
+                    <view  wx:if="{{!place.like}}" bindtap="like">
+                        <wux-icon color="#4878c0" type="md-heart" />Add to favorites
+                    </view>
+                   <view wx:if="{{place.like}}" bindtap="like">
+                        <wux-icon color="#ccc" type="md-heart-empty" />Remove from favorites
+                    </view>
+                </view>
             </view>
 
             <view>
@@ -88,6 +96,7 @@
                     <image src="/pictures/buttons/vote.png"></image> Voted</button>
             </view>
         </view>
+        <view class="separator"></view>
 
         <!-- SHARE MOMENT -->
         <view class="shareMoment" bindtap="moment">
@@ -267,6 +276,40 @@
             </view>
             <view class="separator"></view>
 
+            <!-- ATTENDING -->
+            <view wx:if='{{!place.IUserComming && user.uid > 1}}'>
+                <button bindtap='planningGo'>
+                    I am planning to go
+                </button>
+                <view class="separator"></view>
+            </view>
+
+            <view wx:if="{{place.userComming.length > 0}}" bindtap="uncollapseAttending">
+                <view class="title1" wx:if="{{place.userComming.length == 1}}">
+                    1 member are attending
+                </view>
+                <view class="title1" wx:if="{{place.userComming.length > 1}}">
+                    {{place.userComming.length}} members are attending
+                </view>
+                <view class="title2" wx:if="{{classColapseAttending != 'open' && place.userComming.length > 4}}">
+                    click to show all
+                </view>
+
+                <!-- CLEAR ATTENDING PEOPLE LIST -->
+                <view wx:if="{{place.owner}}">
+                    <button bindtap="clearListComming">
+                        Clear the list
+                    </button>
+                    <view class="separator"></view>
+                </view>
+                <view id="attending" class="bulle attending {{classColapseAttending}}">
+                    <view wx:if="{{place.owner}}" class="separator"></view>
+                    <wux-grids col="4" bordered="{{false}}">
+                        <wux-grid wx:for="{{place.userComming}}" wx:key="$index" wx:for-item="userc" thumb="{{userc.userImg}}" label="{{userc.name}}" />
+                    </wux-grids>
+                </view>
+                <view class="separator"></view>
+            </view>
 
             <!-- REVIEW -->
             <review-inline lid="{{place.id}}" review wx:if="{{!place.reviewed}}" />

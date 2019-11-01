@@ -65,7 +65,7 @@
 }
 
 .tab {
-    width: 33%;
+    width: 50%;
     text-align: center;
     padding: 15px 0px;
     font-size: 12px;
@@ -81,10 +81,6 @@
 .tab.active image {
     width: 57px;
     height: 57px;
-}
-
-.ad {
-    margin-top: 15px;
 }
 
 .desc_summary {
@@ -196,4 +192,9 @@
 
 .manage button {
     width: 90px;
+}
+
+.attendingGrid .wux-grid__thumb{
+    width: 106rpx;
+    height: 106rpx;
 }

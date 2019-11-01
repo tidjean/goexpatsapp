@@ -7,6 +7,8 @@
         "classified": "../../componants/classified",
         "event": "../../componants/event",
         "gallery": "../../componants/gallery",
-        "review-inline": "../../componants/review-inline/review-inline"
+        "review-inline": "../../componants/review-inline/review-inline",
+        "wux-icon": "../../dist/icon/index",
+        "wux-divider": "../../dist/divider/index"
     }
 }

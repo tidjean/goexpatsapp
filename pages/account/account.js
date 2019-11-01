@@ -15,7 +15,8 @@ Page({
         alias: '',
         urlApi: app.globalData.urlApi,
         imagePath: app.globalData.imagePath,
-        version: 0
+        version: 0,
+        actionTab: 'profile'
     },
     chooseAvatar: function() {
         var that = this;
@@ -242,6 +243,13 @@ Page({
             })
         }
     },
+    onTabChange(e) {
+        this.setData({
+            actionTab: e.detail.key,
+            activeClass: ''
+        })
+    },
+    
     /**
      * 生命周期函数--监听页面加载
      */
@@ -252,12 +260,12 @@ Page({
             mask: true
         });
         wx.showNavigationBarLoading();
-        
+
         var version = Math.floor((Math.random() * 100) + 1);
         that.setData({
             version: version
         });
- 
+
         var userData = null;
         if (options.reload) {
             var userData = user.getUser('/pages/account/account');

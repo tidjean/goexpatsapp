@@ -16,6 +16,17 @@
                 <button bindtap="manage">Manage</button>
             </view>
             <view class="date">{{article.date}}</view>
+            <view class="separator"></view>
+            <wux-divider show-text="{{ false }}"/>
+
+            <view class="like">
+                <view wx:if="{{!article.like}}" bindtap="like">
+                    <wux-icon color="#4878c0" type="md-heart" />Add to favorites
+                </view>
+                <view wx:if="{{article.like}}" bindtap="like">
+                    <wux-icon color="#ccc" type="md-heart-empty" />Remove from favorites
+                </view>
+            </view>
         </view>
     </view>
     <view class="separator"></view>

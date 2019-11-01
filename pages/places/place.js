@@ -349,6 +349,93 @@ Page({
             }
         });
     },
+
+    planningGo: function() {
+        var that = this;
+        wx.showLoading({
+            title: 'Loading ....',
+            mask: true
+        });
+        wx.showNavigationBarLoading();
+
+        var userData = user.getUser();
+        wx.request({
+            url: app.globalData.urlApi + 'api.php?object=place&action=planningGo&id=' + this.data.place.id + '&uid=' + userData.uid,
+            success: function(res) {
+                that.getPlace(that.data.place.id, userData.wechatId);
+            },
+        })
+    },
+    clearListComming: function() {
+        var that = this;
+        wx.showLoading({
+            title: 'Loading ....',
+            mask: true
+        });
+        wx.showNavigationBarLoading();
+
+        wx.request({
+            url: app.globalData.urlApi + 'api.php?object=place&action=planningGoClean&id=' + this.data.place.id,
+            success: function(res) {
+                var userData = user.getUser();
+                if (userData) {
+                    that.getPlace(that.data.place.id, userData.wechatId);
+                }
+            },
+        })
+    },
+    uncollapseAttending: function() {
+        this.setData({
+            classColapseAttending: 'open'
+        });
+    },
+    like() {
+        var that = this;
+        var userData = user.getUser();
+
+        if (userData.uid < 2) {
+            wx.showModal({
+                title: 'Account does not exist',
+                content: 'Please create an account to access your wallet.',
+                confirmText: "Ok",
+                showCancel: false,
+                success: function(res) {
+                    if (res.confirm) {
+                        wx.redirectTo({
+                            url: '../account/account'
+                        })
+                    }
+                }
+            })
+        } else {
+            wx.showLoading({
+                title: 'Loading ....',
+                mask: true
+            });
+            wx.showNavigationBarLoading();
+            var userData = user.getUser();
+            wx.request({
+                url: app.globalData.urlApi + 'api.php?object=place&action=like&id=' + this.data.place.id + '&code=' + userData.wechatId,
+                success: function(res) {
+                    var tmp = that.data.place;
+                    tmp.like = !(tmp.like);
+                    that.setData({
+                        place: tmp
+                    });
+
+                    wx.showToast({
+                        title: 'Success',
+                        duration: 2000,
+                        mask: true,
+                    })
+                },
+                complete: function(res) {
+                    wx.hideLoading();
+                    wx.hideNavigationBarLoading();
+                },
+            })
+        }
+    },
     /**
      * 生命周期函数--监听页面加载
      */
@@ -368,15 +455,6 @@ Page({
             });
             that.getPlace(options.id, userData.wechatId);
         }
-
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=gallery&action=get',
-            success: function(res) {
-                that.setData({
-                    gal: res.data.obj
-                });
-            }
-        });
     },
 
     /**

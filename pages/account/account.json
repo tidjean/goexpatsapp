@@ -6,6 +6,9 @@
         "event": "../../componants/event",
         "classified": "../../componants/classified",
         "comment": "../../componants/comment",
-        "review": "../../componants/review"        
+        "review": "../../componants/review",
+        "wux-tabs": "../../dist/tabs/index",
+        "wux-tab": "../../dist/tab/index",
+        "wux-icon": "../../dist/icon/index"
     }
 }

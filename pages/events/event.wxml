@@ -37,17 +37,35 @@
         </view>
         <view class="title {{longTitle}}">
             <text>{{event.title}} </text>
-            <view wx:if="{{event.owner}}" class="manage">
-                <button bindtap="manage">Manage</button>
+        </view>
+        <view wx:if="{{event.owner}}" class="manage">
+            <button bindtap="manage">Manage</button>
+        </view>
+
+        <view class="tabs">
+            <view class="tab like">
+                <view wx:if="{{!event.like}}" bindtap="like">
+                    <wux-icon color="#4878c0" type="md-heart" />
+                    <view>
+                        Add to favorites
+                    </view>
+                </view>
+                <view wx:if="{{event.like}}" bindtap="like">
+                    <wux-icon color="#ccc" type="md-heart-empty" />
+                    <view>
+                        Remove from favorites
+                    </view>
+                </view>
+            </view>
+            <view class="tab" wx:if='{{!event.IUserComming}}'>
+                <wux-icon color="#4878c0" type="md-happy" />
+                <view bindtap='planningGo'>
+                    I am planning to go
+                </view>
+                <view class="separator"></view>
             </view>
         </view>
 
-        <view wx:if='{{!event.IUserComming && user.uid > 1}}'>
-            <button bindtap='planningGo'>
-                I am planning to go
-            </button>
-            <view class="separator"></view>
-        </view>
 
         <view wx:if="{{event.userComming.length > 0}}" bindtap="uncollapseAttending">
             <view class="title1" wx:if="{{event.userComming.length == 1}}">
@@ -70,11 +88,10 @@
             <view id="attending" class="bulle attending {{classColapseAttending}}">
                 <view wx:if="{{event.owner}}" class="separator"></view>
                 <wux-grids col="4" bordered="{{false}}">
-                    <wux-grid wx:for="{{event.userComming}}" wx:key="$index" wx:for-item="userc" thumb="{{userc.userImg}}" label="{{userc.name}}" />
+                    <wux-grid wx:for="{{event.userComming}}" wx:key="$index" wx:for-item="userc" thumb="{{userc.userImg}}" label="{{userc.name}}" wux-class="attendingGrid" />
                 </wux-grids>
             </view>
         </view>
-
         <view class="separator"></view>
 
         <!-- REVIEW -->
@@ -239,10 +256,6 @@
                 </button>
                 <view class="separator"></view>
             </view>
-
-            <button bindtap="postReview" wx:if="{{!event.reviewed}}">
-                <image src="/pictures/buttons/comment.png"></image> Add comment
-            </button>
 
             <gallery></gallery>
 

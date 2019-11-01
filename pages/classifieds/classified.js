@@ -149,6 +149,53 @@ Page({
             }
         });
     },
+    like() {
+        var that = this;
+        var userData = user.getUser();
+
+        if (userData.uid < 2) {
+            wx.showModal({
+                title: 'Account does not exist',
+                content: 'Please create an account to access your wallet.',
+                confirmText: "Ok",
+                showCancel: false,
+                success: function(res) {
+                    if (res.confirm) {
+                        wx.redirectTo({
+                            url: '../account/account'
+                        })
+                    }
+                }
+            })
+        } else {
+            wx.showLoading({
+                title: 'Loading ....',
+                mask: true
+            });
+            wx.showNavigationBarLoading();
+            var userData = user.getUser();
+            wx.request({
+                url: app.globalData.urlApi + 'api.php?object=classified&action=like&id=' + this.data.classified.id + '&code=' + userData.wechatId,
+                success: function(res) {
+                    var tmp = that.data.classified;
+                    tmp.like = !(tmp.like);
+                    that.setData({
+                        classified: tmp
+                    });
+
+                    wx.showToast({
+                        title: 'Success',
+                        duration: 2000,
+                        mask: true,
+                    })
+                },
+                complete: function(res) {
+                    wx.hideLoading();
+                    wx.hideNavigationBarLoading();
+                },
+            })
+        }
+    },
     /**
      * 生命周期函数--监听页面加载
      */

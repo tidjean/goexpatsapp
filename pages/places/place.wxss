@@ -247,3 +247,26 @@ map {
 .manage button {
     width: 90px;
 }
+
+.attending {
+    max-height: 100px;
+    overflow: hidden;
+}
+
+.attending.open {
+    height: auto;
+    max-height: 100%;
+}
+
+.collapseButton {
+    width: 46px;
+    transform: rotate(90deg);
+    margin: auto;
+    position: relative;
+    top: -15px;
+    z-index: 2;
+}
+
+.wux-grid__bd:nth-child(2) {
+    height: 21px;
+}
