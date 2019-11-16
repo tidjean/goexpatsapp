@@ -163,17 +163,17 @@ Page({
             url: '../page/iframe?url=' + url
         })
     },
-    getPlace: function(id, code) {
+    getPlace: function(id) {
         var that = this;
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=place&action=get&id=' + id + "&code=" + code,
+        app.callApi({
+            url: app.globalData.urlApi + 'api.php?object=place&action=get&id=' + id,
             success: function(res) {
                 if (res.data.obj.title.length > 30) {
                     that.setData({
                         longTitle: "long"
                     });
                 }
-                res.data.obj.old_events3 = res.data.obj.old_events.slice(0, 3);
+                // res.data.obj.old_events3 = res.data.obj.old_events.slice(0, 3);
                 that.setData({
                     place: res.data.obj,
                     id: id
@@ -238,7 +238,7 @@ Page({
             confirmText: 'Yes',
             success: function(res) {
                 if (res.confirm) {
-                    wx.request({
+                    app.callApi({
                         url: app.globalData.urlApi + 'api.php?object=content&action=remove&id=' + that.data.place.contentid,
                         success: function(res) {
                             wx.showToast({
@@ -267,54 +267,57 @@ Page({
             listing_id: this.data.place.id,
             master_id: event.currentTarget.dataset.id
         }
-        var userData = user.getUser();
-        if (userData.account == 'noregistered' || userData.account == 'noPermission') {
-            wx.showModal({
-                title: 'Need to be register',
-                content: 'Please create or link your account first to be abble to vote',
-                showCancel: true,
-                cancelText: 'No',
-                confirmText: 'Ok',
-                success: function(res) {
-                    if (res.confirm) {
-                        wx.navigateTo({
-                            url: '/pages/account/account',
+
+        user.getUser(function(userData) {
+            if (userData.account == 'noregistered' || userData.account == 'noPermission') {
+                wx.showModal({
+                    title: 'Need to be register',
+                    content: 'Please create or link your account first to be abble to vote',
+                    showCancel: true,
+                    cancelText: 'No',
+                    confirmText: 'Ok',
+                    success: function(res) {
+                        if (res.confirm) {
+                            wx.navigateTo({
+                                url: '/pages/account/account',
+                            })
+                        }
+                    },
+                })
+            } else {
+                wx.showLoading({
+                    title: 'Loading ....',
+                    mask: true
+                });
+                wx.showNavigationBarLoading();
+                app.callApi({
+                    url: app.globalData.urlApi + 'api.php?object=place&action=vote',
+                    data: data,
+                    method: 'POST',
+                    success: function(res) {
+                        wx.showModal({
+                            title: 'Thank you',
+                            content: 'Thank you for your vote',
+                            confirmText: 'you\'re welcome',
+                            showCancel: false,
+                            complete: function(res) {
+                                if (res.confirm) {
+                                    wx.navigateTo({
+                                        url: '../places/place?id=' + that.data.place.id
+                                    })
+                                }
+                            },
                         })
-                    }
-                },
-            })
-        } else {
-            wx.showLoading({
-                title: 'Loading ....',
-                mask: true
-            });
-            wx.showNavigationBarLoading();
-            wx.request({
-                url: app.globalData.urlApi + 'api.php?object=place&action=vote&code=' + userData.wechatId,
-                data: data,
-                method: 'POST',
-                success: function(res) {
-                    wx.showModal({
-                        title: 'Thank you',
-                        content: 'Thank you for your vote',
-                        confirmText: 'you\'re welcome',
-                        showCancel: false,
-                        complete: function(res) {
-                            if (res.confirm) {
-                                wx.navigateTo({
-                                    url: '../places/place?id=' + that.data.place.id
-                                })
-                            }
-                        },
-                    })
-                },
-                fail: function(res) {},
-                complete: function(res) {
-                    wx.hideLoading();
-                    wx.hideNavigationBarLoading();
-                },
-            })
-        }
+                    },
+                    fail: function(res) {},
+                    complete: function(res) {
+                        wx.hideLoading();
+                        wx.hideNavigationBarLoading();
+                    },
+                })
+            }
+        });
+
     },
     showOldEvent: function() {
         var that = this;
@@ -343,7 +346,7 @@ Page({
                         that.edit();
                         break;
                     case 2:
-                        that.delette();
+                        that.delete();
                         break;
                 }
             }
@@ -352,19 +355,54 @@ Page({
 
     planningGo: function() {
         var that = this;
-        wx.showLoading({
-            title: 'Loading ....',
-            mask: true
-        });
-        wx.showNavigationBarLoading();
+        app.loading();
 
-        var userData = user.getUser();
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=place&action=planningGo&id=' + this.data.place.id + '&uid=' + userData.uid,
-            success: function(res) {
-                that.getPlace(that.data.place.id, userData.wechatId);
-            },
-        })
+
+        user.getUser(function(userData) {
+            if (userData.account != 'registered') {
+                app.loading(false);
+
+                wx.showModal({
+                    title: 'Account does not exist',
+                    content: 'Please create an account first.',
+                    confirmText: "Ok",
+                    showCancel: true,
+                    cancelText: "No",
+                    success: function(res) {
+                        if (res.confirm) {
+                            wx.navigateTo({
+                                url: '../account/account'
+                            })
+                        }
+                    }
+                })
+            } else {
+                app.callApi({
+                    url: app.globalData.urlApi + 'api.php?object=place&action=planningGo&id=' + that.data.place.id,
+                    success: function(res) {
+                        app.callApi({
+                            url: app.globalData.urlApi + 'api.php?object=place&action=getPlanningGoApi&id=' + that.data.place.id,
+                            success: function(r) {
+                                var q = wx.createSelectorQuery().select('#attendingC').boundingClientRect().exec((restRect) => {
+                                    var place = that.data.place;
+                                    place.userComming = r.data.obj.userComming;
+                                    place.IUserComming = r.data.obj.IUserComming;
+                                    that.setData({
+                                        place: place
+                                    })
+                                    app.loading(false)
+                                    wx.pageScrollTo({
+                                        scrollTop: restRect[0].top,
+                                        duration: 500,
+                                    })
+                                })
+                            },
+                        })
+                    },
+                })
+            }
+        });
+
     },
     clearListComming: function() {
         var that = this;
@@ -374,13 +412,12 @@ Page({
         });
         wx.showNavigationBarLoading();
 
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=place&action=planningGoClean&id=' + this.data.place.id,
+        app.callApi({
+            url: app.globalData.urlApi + 'api.php?object=place&action=planningGoClean&id=' + that.data.place.id,
             success: function(res) {
-                var userData = user.getUser();
-                if (userData) {
+                user.getUser(function(userData) {
                     that.getPlace(that.data.place.id, userData.wechatId);
-                }
+                });
             },
         })
     },
@@ -391,50 +428,52 @@ Page({
     },
     like() {
         var that = this;
-        var userData = user.getUser();
-
-        if (userData.uid < 2) {
-            wx.showModal({
-                title: 'Account does not exist',
-                content: 'Please create an account to access your wallet.',
-                confirmText: "Ok",
-                showCancel: false,
-                success: function(res) {
-                    if (res.confirm) {
-                        wx.redirectTo({
-                            url: '../account/account'
-                        })
+        user.getUser(function(userData) {
+            if (userData.uid < 2) {
+                wx.showModal({
+                    title: 'Account does not exist',
+                    content: 'Please create an account to have a favorite list.',
+                    confirmText: "Ok",
+                    showCancel: true,
+                    cancelText: "No",
+                    success: function(res) {
+                        if (res.confirm) {
+                            wx.navigateTo({
+                                url: '../account/account'
+                            })
+                        }
                     }
-                }
-            })
-        } else {
-            wx.showLoading({
-                title: 'Loading ....',
-                mask: true
-            });
-            wx.showNavigationBarLoading();
-            var userData = user.getUser();
-            wx.request({
-                url: app.globalData.urlApi + 'api.php?object=place&action=like&id=' + this.data.place.id + '&code=' + userData.wechatId,
-                success: function(res) {
-                    var tmp = that.data.place;
-                    tmp.like = !(tmp.like);
-                    that.setData({
-                        place: tmp
-                    });
+                })
+            } else {
+                wx.showLoading({
+                    title: 'Loading ....',
+                    mask: true
+                });
+                wx.showNavigationBarLoading();
+                app.callApi({
+                    url: app.globalData.urlApi + 'api.php?object=place&action=like&id=' + that.data.place.id,
+                    success: function(res) {
+                        var tmp = that.data.place;
+                        tmp.like = !(tmp.like);
+                        that.setData({
+                            place: tmp
+                        });
 
-                    wx.showToast({
-                        title: 'Success',
-                        duration: 2000,
-                        mask: true,
-                    })
-                },
-                complete: function(res) {
-                    wx.hideLoading();
-                    wx.hideNavigationBarLoading();
-                },
-            })
-        }
+                        wx.showToast({
+                            title: 'Success',
+                            duration: 2000,
+                            mask: true,
+                        })
+                    },
+                    complete: function(res) {
+                        wx.hideLoading();
+                        wx.hideNavigationBarLoading();
+                    },
+                })
+            }
+
+        });
+
     },
     /**
      * 生命周期函数--监听页面加载
@@ -448,13 +487,12 @@ Page({
         });
         wx.showNavigationBarLoading();
 
-        var userData = user.getUser('/pages/places/place?id=' + options.id);
-        if (userData) {
+        user.getUser(function(userData) {
             that.setData({
                 user: userData
             });
-            that.getPlace(options.id, userData.wechatId);
-        }
+            that.getPlace(options.id);
+        });
     },
 
     /**
@@ -503,8 +541,8 @@ Page({
         var that = this;
         console.log('asdf', that.data.place.pictures[0])
         return {
-            title: this.data.place.title,
-            path: '/pages/places/place?id=' + this.data.place.id,
+            title: that.data.place.title,
+            path: '/pages/places/place?id=' + that.data.place.id,
             imageUrl: that.data.place.pictures[0],
             success: function(res) {},
             fail: function(res) {}

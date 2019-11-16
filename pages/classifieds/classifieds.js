@@ -36,11 +36,6 @@ Page({
         });
         wx.showNavigationBarLoading();
 
-        var userData = user.getUser('/pages/classifieds/classifieds');
-        this.setData({
-            user: userData
-        });
-
         var title = "";
         switch (options.type) {
             case 'job-offer':
@@ -76,8 +71,7 @@ Page({
                     classifieds: call,
                     classifieds3: c3
                 });
-                wx.hideLoading();
-                wx.hideNavigationBarLoading();
+                app.loading(false);
             }
         });
     },

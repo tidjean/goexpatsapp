@@ -1,6 +1,5 @@
 // pages/search/search.js
 var app = getApp();
-var user = require('../../services/user.js');
 
 Page({
 
@@ -19,9 +18,9 @@ Page({
             title: 'Loading ....',
             mask: true
         });
-        user.tracking(user.getUser(), '/search?q=' + that.data.query);
+        // user.tracking(user.getUser(), '/search?q=' + that.data.query);
         wx.showNavigationBarLoading();
-        wx.request({
+        app.callApi({
             url: app.globalData.urlApi + 'api.php?object=content&action=search&q=' + that.data.query,
 
             success: function(res) {

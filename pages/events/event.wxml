@@ -36,11 +36,10 @@
             <image src="/pictures/menu/wechatmoment.png"></image>
         </view>
         <view class="title {{longTitle}}">
-            <text>{{event.title}} </text>
+            {{event.title}}
         </view>
-        <view wx:if="{{event.owner}}" class="manage">
-            <button bindtap="manage">Manage</button>
-        </view>
+
+        <wux-divider show-text="{{ false }}" />
 
         <view class="tabs">
             <view class="tab like">
@@ -57,25 +56,51 @@
                     </view>
                 </view>
             </view>
-            <view class="tab" wx:if='{{!event.IUserComming}}'>
+            <view class="tab" wx:if='{{!event.IUserComming}}' bindtap='planningGo'>
                 <wux-icon color="#4878c0" type="md-happy" />
-                <view bindtap='planningGo'>
+                <view>
                     I am planning to go
                 </view>
-                <view class="separator"></view>
+            </view>
+            <view class="tab" wx:if='{{event.IUserComming}}' bindtap='planningGo'>
+                <wux-icon color="#4878c0" type="md-sad" />
+                <view>
+                    I change my mind, I won't go
+                </view>
+            </view>
+            <view class="tab" wx:if="{{event.owner}}" bindtap="manage">
+                <wux-icon color="#4878c0" type="md-settings" />
+                <view>
+                    Manage
+                </view>
             </view>
         </view>
+        <wux-divider show-text="{{ false }}" />
 
 
         <view wx:if="{{event.userComming.length > 0}}" bindtap="uncollapseAttending">
-            <view class="title1" wx:if="{{event.userComming.length == 1}}">
-                1 member are attending
-            </view>
-            <view class="title1" wx:if="{{event.userComming.length > 1}}">
-                {{event.userComming.length}} members are attending
-            </view>
+            <wux-row>
+                <wux-col span="11">
+                    <view class="title1" wx:if="{{event.userComming.length == 1}}">
+                        1 member are attending
+                    </view>
+                    <view class="title1" wx:if="{{event.userComming.length > 1}}">
+                        {{event.userComming.length}} members are attending
+                    </view>
+                </wux-col>
+                <wux-col span="1">
+                    <view class="attentindArrow">
+                        <wux-icon color="#CCC" type="ios-arrow-down" wx:if="{{classColapseAttending != 'open' && event.userComming.length > 4}}" />
+                        <wux-icon color="#CCC" type="ios-arrow-up" wx:if="{{classColapseAttending == 'open' && event.userComming.length > 4}}" />
+                    </view>
+                </wux-col>
+            </wux-row>
+
             <view class="title2" wx:if="{{classColapseAttending != 'open' && event.userComming.length > 4}}">
                 click to show all
+            </view>
+            <view class="title2" wx:if="{{classColapseAttending == 'open' && event.userComming.length > 4}}">
+                Show only the 4th first
             </view>
 
             <!-- CLEAR ATTENDING PEOPLE LIST -->
@@ -214,7 +239,7 @@
                 <view class="separator"></view>
             </view>
 
-            <view>
+            <view wx:if="{{event.introtext}}">
                 <view class="title1">
                     <text>Description</text>
                 </view>
@@ -247,15 +272,12 @@
                 </view>
                 <button class="mapButton" bindtap='showmap'>
                     <image src='/pictures/buttons/map.png'></image>Open map</button>
-            </view>
-            <view class="separator"></view>
-            <view wx:if="{{event.location.didi}}">
                 <button class='didi' bindtap='didi'>
                     <image src='/pictures/buttons/didi.png'></image>
                     Call a didi
                 </button>
-                <view class="separator"></view>
             </view>
+            <view class="separator"></view>
 
             <gallery></gallery>
 

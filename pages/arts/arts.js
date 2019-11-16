@@ -41,7 +41,7 @@ Page({
         });
 
         wx.showNavigationBarLoading();
-        wx.request({
+        app.callApi({
             url: app.globalData.urlApi + 'api.php?object=content&action=' + that.data.typeArt[that.data.typeIndex] + '&page=0',
             success: function(res) {
                 var arts3 = [];

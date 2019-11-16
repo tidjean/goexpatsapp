@@ -1,5 +1,8 @@
 // pages/account/account.js
 var user = require('../../services/user.js');
+import {
+    $wuxNotification
+} from '../../dist/index';
 var app = getApp();
 
 Page({
@@ -90,7 +93,11 @@ Page({
                         icon: 'success',
                         duration: 2000
                     });
-                    user.login();
+                    user.login(function() {
+                        wx.redirectTo({
+                            url: '/pages/account/account'
+                        })
+                    });
                 } else {
                     wx.showModal({
                         title: "Error",
@@ -163,7 +170,11 @@ Page({
                         confirmText: "Ok",
                         showCancel: false,
                         success: function() {
-                            user.login('/pages/account/account');
+                            user.login(function() {
+                                wx.redirectTo({
+                                    url: '/pages/account/account'
+                                })
+                            });
                         }
                     })
                 } else {
@@ -200,15 +211,18 @@ Page({
             method: 'POST',
             data: data,
             success: function(res) {
-                wx.hideLoading();
-                wx.hideNavigationBarLoading();
+                app.loading(false);
                 if (res.data.success == true) {
                     wx.showToast({
                         title: 'Success!',
                         icon: 'success',
                         duration: 2000,
                         success: function() {
-                            user.login('/pages/account/account');
+                            user.login(function() {
+                                wx.redirectTo({
+                                    url: '/pages/account/account'
+                                })
+                            });
                         }
                     });
                 } else {
@@ -221,14 +235,36 @@ Page({
                 }
             },
             fail: function() {
-                wx.hideLoading();
-                wx.hideNavigationBarLoading();
+                app.loading(false);
             }
         })
     },
     bindGetUserInfo: function(e) {
+        var that = this;
+        app.loading();
         if (e.detail.userInfo) {
-            user.login('/pages/account/account');
+            user.login(function(userData) {
+                if (userData.account == 'noregistered') {
+                    that.createAccount();
+                } else {
+                    that.setData({
+                        user: userData
+                    });
+                    app.callApi({
+                        url: app.globalData.urlApi + 'api.php?object=user&action=getContent',
+                        success: function (res) {
+                            var u = userData;
+                            u.entries = res.data.obj.entries;
+                            u.favorites = res.data.obj.favorites;
+                            that.setData({
+                                user: userData,
+                                action: 'Save'
+                            });
+                            app.loading(false);
+                        }
+                    })
+                }
+            })
         }
     },
     arc: function(event) {
@@ -249,7 +285,7 @@ Page({
             activeClass: ''
         })
     },
-    
+
     /**
      * 生命周期函数--监听页面加载
      */
@@ -265,22 +301,19 @@ Page({
         that.setData({
             version: version
         });
+        app.loading(false);
 
-        var userData = null;
-        if (options.reload) {
-            var userData = user.getUser('/pages/account/account');
-        } else {
-            user.getUser('/pages/account/account?reload=1', true);
-        }
-        if (userData) {
+        user.getUser(function(userData) {
             that.setData({
                 user: userData
             });
+            console.log(userData.acount)
             if (userData.nickName == 'nouser') {
                 that.setData({
                     action: 'askPermission'
                 });
             } else if (userData.account == 'noregistered') {
+                console.log('asdfa');
                 that.setData({
                     code: userData.code,
                     action: 'Create account'
@@ -289,10 +322,35 @@ Page({
                 that.setData({
                     action: 'Save'
                 });
+                app.loading();
+
+                //ask to change the login and email
+                if (userData.forceEmail) {
+                    var closeNotification = $wuxNotification().show({
+                        // image: 'http://cdn.skyvow.cn/logo.png',
+                        title: 'Missing information',
+                        text: 'Your informations are not complete, please enter them!!!',
+                        duration: 60000,
+                        onClick(data) {
+                            closeNotification();
+                        },
+                    })
+                }
+
+                app.callApi({
+                    url: app.globalData.urlApi + 'api.php?object=user&action=getContent',
+                    success: function(res) {
+                        var u = that.data.user;
+                        u.entries = res.data.obj.entries;
+                        u.favorites = res.data.obj.favorites;
+                        that.setData({
+                            user: userData
+                        });
+                        app.loading(false);
+                    }
+                })
             }
-            wx.hideLoading();
-            wx.hideNavigationBarLoading();
-        }
+        });
     },
 
     /**

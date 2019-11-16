@@ -1,5 +1,5 @@
 <form bindsubmit="send">
-    <textarea class="txtReviewCpn" placeholder="Write your comment here..." name="comment" auto-height maxlength="-1"/>
+    <input class="txtReviewCpn" placeholder="Write your comment here..." name="comment" />
     <button form-type="submit" class="sendReviewCpn">Send</button>
 </form>
 <view class="separator"></view>

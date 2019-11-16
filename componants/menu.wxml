@@ -1,83 +1,113 @@
-<view class='menu' wx:if="{{display}}">
-    <view class='line'>
-        <view bindtap="goPlaces" class="menu-item">
-            <image src="../pictures/menu/places.png"></image>
-            <text class="text_link">Places</text>
-        </view>
-        <view bindtap="goEvents" class="menu-item">
-            <image src="../pictures/menu/events-main.png"></image>
-            <text class="text_link">Events</text>
-        </view>
-        <view bindtap="goReviews" class="menu-item">
-            <image src="../pictures/menu/reviews-main.png"></image>
-            <text class="text_link">Reviews</text>
-        </view>
-        <view bindtap="goBusiness" class="menu-item">
-            <image src="../pictures/menu/lifestyle.png"></image>
-            <text class="text_link">Articles</text>
-        </view>
-    </view>
-    <view class='line'>
-        <view bindtap="goPersonales" class="menu-item">
-            <image src="../pictures/menu/personal.png"></image>
-            <text class="text_link">Personals</text>
-        </view>
-        <view bindtap="goJobs" class="menu-item">
-            <image src="../pictures/menu/jobs.png"></image>
-            <text class="text_link">Jobs</text>
-        </view>
-        <view bindtap="goEbay" class="menu-item">
-            <image src="../pictures/menu/ebay.png"></image>
-            <text class="text_link">Ebay</text>
-        </view>
-        <view bindtap="goRoomate" class="menu-item">
-            <image src="../pictures/menu/roomate.png"></image>
-            <text class="text_link">Roommates</text>
-        </view>
-    </view>
-</view>
-
 <view class='report'>
-    <image src="../pictures/menu/report.png" bindtap='report'> </image>
+    <wux-icon type="md-chatbubbles" />
+    <view>Contact us</view>
+    <!-- <image src="../pictures/menu/report.png" bindtap='report'> </image> -->
 </view>
-<view class="menu_bottom">
-    <!-- <image class="banner" src="/pictures/menu/menubg.png" /> -->
-    <image class="banner" src="/pictures/menu/banner.png" />
 
-    <view class="bar-menu">
-        <view bindtap="goIndex" class="display-menu-item">
+<view class="outBox" wx:if="{{position == 'top'}}" bindtap="openClose">
+</view>
+
+<view class="menu_bottom" disable-scroll="{{true}}" bindtouchmove="slide" style="top:{{offset}}px" bindtouchend="release">
+
+    <view id="mainmenu">
+        <image class="banner" src="/pictures/menu/banner.png" bindtap="openClose" />
+        <view>
+            <view class="bar-menu">
+                <view bindtap="goIndex" class="display-menu-item">
+                    <button class='share' plain="0">
+                        <image src="../pictures/menu/home.png"></image>
+                        <text class="text_link">Home</text>
+                    </button>
+                </view>
+                <view class="display-menu-item">
+                    <button class='share' open-type="share" plain="0">
+                        <image src='../pictures/menu/share.png'></image>
+                        <text class="text_link">Share</text>
+                    </button>
+                </view>
+
+                <view class="display-menu-item" disable-scroll="{{true}}" bindtouchmove="slide" bindtouchend="release" bindtap="openClose">
+                    <button class='share' plain="0">
+                        <wux-icon type="md-menu" size="40" color="white" />
+                        <text class="text_link" wx:if="{{position=='down'}}">Open menu</text>
+                        <text class="text_link" wx:else>Close menu</text>
+                    </button>
+                </view>
+
+                <view bindtap="goTickets" class="display-menu-item">
+                    <button class='share' plain="0">
+                        <image src="../pictures/menu/wallet.png"></image>
+                        <text class="text_link">Wallet</text>
+                    </button>
+                </view>
+                <view bindtap="goMyaccount" class="display-menu-item avatar">
+                    <button class='share' plain="0">
+                        <wux-badge dot="{{ true }}" wx:if="{{badge}}">
+                            <image src="{{accountImg}}"></image>
+                        </wux-badge>
+                        <image wx:else src="{{accountImg}}"></image>
+                        <text class="text_link">Account</text>
+                    </button>
+                </view>
+            </view>
+        </view>
+        <view class="separator"></view>
+    </view>
+
+    <view id="submenu">
+        <wux-search-bar clear placeholder="Search" cancelText="Cancel" class="search" bind:confirm="search" />
+        <view class="separator"></view>
+
+
+        <view class="addContent" bindtap="goAddListing">
             <button class='share' plain="0">
-                <image src="../pictures/menu/home.png"></image>
-                <text class="text_link">Home</text>
+                <image src="../pictures/menu/post.png"></image>
+                <text class="text_link">Add content (Place, event, classified or comment)</text>
             </button>
         </view>
-        <view class="display-menu-item">
-            <button class='share' open-type="share" plain="0">
-                <image src='../pictures/menu/share.png'></image>
-                <text class="text_link">Share</text>
-            </button>
-        </view>
-        <view class="display-menu-item" class="postHidden display-menu-item">
-            <button class='share' plain="0">
-                <!-- <image src="../pictures/menu/post.png"></image> -->
-                <text class="text_link"></text>
-            </button>
-        </view>
-        <view bindtap="goTickets" class="display-menu-item">
-            <button class='share' plain="0">
-                <image src="../pictures/menu/wallet.png"></image>
-                <text class="text_link">Wallet</text>
-            </button>
-        </view>
-        <view bindtap="goMyaccount" class="display-menu-item">
-            <button class='share' plain="0">
-                <image src="../pictures/menu/account.png"></image>
-                <text class="text_link">Account</text>
-            </button>
+
+        <view class='menu'>
+            <view class='line'>
+                <view bindtap="goPlaces" class="menu-item">
+                    <image src="../pictures/menu/places.png"></image>
+                    <text class="text_link">Places</text>
+                </view>
+                <view bindtap="goEvents" class="menu-item">
+                    <image src="../pictures/menu/events-main.png"></image>
+                    <text class="text_link">Events</text>
+                </view>
+                <view bindtap="goReviews" class="menu-item">
+                    <image src="../pictures/menu/reviews-main.png"></image>
+                    <text class="text_link">Reviews</text>
+                </view>
+                <view bindtap="goBusiness" class="menu-item">
+                    <image src="../pictures/menu/lifestyle.png"></image>
+                    <text class="text_link">Articles</text>
+                </view>
+            </view>
+            <view class='line'>
+                <view bindtap="goPersonales" class="menu-item">
+                    <image src="../pictures/menu/personal.png"></image>
+                    <text class="text_link">Personals</text>
+                </view>
+                <view bindtap="goJobs" class="menu-item">
+                    <image src="../pictures/menu/jobs.png"></image>
+                    <text class="text_link">Jobs</text>
+                </view>
+                <view bindtap="goEbay" class="menu-item">
+                    <image src="../pictures/menu/ebay.png"></image>
+                    <text class="text_link">Ebay</text>
+                </view>
+                <view bindtap="goRoomate" class="menu-item">
+                    <image src="../pictures/menu/roomate.png"></image>
+                    <text class="text_link">Roommates</text>
+                </view>
+            </view>
+            <view class="separator"></view>
         </view>
     </view>
 </view>
-
+<!-- 
 <view bindtap="goAddListing" class="postIcon">
     <image src="../pictures/menu/post.png"></image>
-</view>
+</view> -->

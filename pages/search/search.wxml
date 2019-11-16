@@ -1,10 +1,6 @@
 <view class="container">
-    <view class="topBlueBloc">
-        <view>
-            <input class="" placeholder="Search" value="{{query}}" bindconfirm='searchE' />
-        </view>
-        <menu></menu>
-    </view>
+    <wux-search-bar clear placeholder="Search" cancelText="Cancel" class="search" bind:confirm="searchE" value="{{query}}" defaultValue="{{query}}" controlled/>
+    <menu></menu>
 
     <!-- RESULTS -->
     <view>

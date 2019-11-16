@@ -1,12 +1,12 @@
+<wux-calendar id="wux-calendar" options="{{items.options}}" />
 <view>
-
     <!-- MAIN -->
-    <view wx:if='{{action=="main"}}' class="container">
+    <view class="container">
         <form bindsubmit="formSubmit">
             <view class="inputContnaire first left">
-                <input placeholder='Write a title' name='title' value="{{dataPost.title}}"></input>
+                <input placeholder='Write a caption' name='title' value="{{dataPost.title}}" focus="{{true}}"></input>
             </view>
-            <textarea maxlength="400" placeholder="Write your content" name="comment" value='{{dataPost.comment}}' bindinput="textarea">
+            <textarea maxlength="400" placeholder="Share with us some details" name="comment" value='{{dataPost.comment}}' bindinput="textarea">
             </textarea>
             <view class="separator"></view>
 
@@ -38,137 +38,6 @@
         </form>
     </view>
 
-    <!-- PLACE1 CATEGORY-->
-    <view wx:if="{{action=='place1'}}" class="container">
-        <view class="separator"></view>
-        <view class="title1">
-            Place type:
-        </view>
-        <view class="bulle">
-            <checkbox-group bindchange="checkboxChange">
-                <view wx:for="{{items}}" class="checkbox">
-                    <label>
-                        <checkbox value="{{item.value}}" checked="{{item.checked}}" />{{item.text}}
-                    </label>
-                </view>
-            </checkbox-group>
-        </view>
-        <view class="separator"></view>
-
-        <view class="btn-area">
-            <view class="back" bindtap="back" data-action="main">
-                <text>Back</text>
-            </view>
-        </view>
-        <view class="separator"></view>
-
-        <view class="btn-area" wx:if="{{!skip}}">
-            <button bindtap="validPlace1">
-                Next
-            </button>
-        </view>
-    </view>
-
-    <!-- PLACE2 LOCATION-->
-    <view wx:if="{{action=='place2'}}" class="container">
-        <view class="separator"></view>
-        <view class="title1">
-            Location:
-        </view>
-        <view class="bulle">
-            <checkbox-group bindchange="checkboxChangeAddressStatus">
-                <view wx:for="{{items.checkboxValues}}" class="checkbox">
-                    <label>
-                        <checkbox value="{{item.value}}" checked="{{item.checked}}" />{{item.text}}
-                    </label>
-                </view>
-            </checkbox-group>
-        </view>
-        <view class="separator"></view>
-
-        <form bindsubmit="validPlace2">
-            <view wx:if="{{showMap}}">
-                <map id="map" bindregionchange="mapEvent" latitude="{{items.map.lat}}" longitude="{{items.map.long}}" scale="{{items.map.scale}}">
-                    <cover-image class="mapCover" src="/pictures/infos_icons/here.png">
-                    </cover-image>
-                </map>
-                <view>Put the pin at the correct location</view>
-                <view class="separator"></view>
-
-                <view class="bulle">
-                    <view class="inputContnaire first left">
-                        <input placeholder='English/Pinyin Address' name="en_add"></input>
-                    </view>
-                    <view class="inputContnaire left">
-                        <input placeholder='Chinese Address ' name="cn_add"></input>
-                    </view>
-                </view>
-            </view>
-            <view class="separator"></view>
-
-            <view class="btn-area">
-                <button bindtap="back" data-action="place1">
-                    Back
-                </button>
-            </view>
-            <view class="separator"></view>
-
-            <view class="btn-area">
-                <button form-type='submit'>
-                    <text wx:if="{{!skip}}"> Next</text>
-                    <text wx:if="{{skip}}"> Skip</text>
-                </button>
-            </view>
-        </form>
-    </view>
-
-    <!-- PLACE3 DETAILS-->
-    <view wx:if="{{action=='place3'}}" class="container">
-        <view class="separator"></view>
-        <view class="title1">
-            Details:
-        </view>
-        <form bindsubmit="validPlace3">
-            <view class="bulle">
-                <view class="inputContnaire first left">
-                    <input placeholder='English name' name="en_name"></input>
-                </view>
-                <view class="inputContnaire left">
-                    <input placeholder='Pinyin name ' name="py_name"></input>
-                </view>
-                <view class="inputContnaire left">
-                    <input placeholder='Chinese name ' name="cn_name"></input>
-                </view>
-                <view class="inputContnaire left">
-                    <input placeholder='Phone number ' name="phone"></input>
-                </view>
-                <view class="inputContnaire left">
-                    <input placeholder='Email ' name="email"></input>
-                </view>
-                <view class="inputContnaire left">
-                    <input placeholder='Wechat ID ' name="wechat"></input>
-                </view>
-                <view class="inputContnaire left">
-                    <input placeholder='Website ' name="website"></input>
-                </view>
-            </view>
-            <view class="separator"></view>
-
-            <view class="btn-area">
-                <button bindtap="back" data-action="place2">
-                    Back
-                </button>
-            </view>
-            <view class="separator"></view>
-
-            <view class="btn-area">
-                <button form-type='submit'>
-                    Add the place
-                </button>
-            </view>
-        </form>
-    </view>
-
     <!-- EVENT -->
     <view wx:if="{{action=='event1'}}" class="container">
         <view class="separator"></view>
@@ -184,17 +53,18 @@
         </wux-cell-group>
         <view class="separator"></view>
 
-        <view class="btn-area">
-            <button bindtap="back" data-action="main">
-                Back
-            </button>
+        <view wx:if="{{skip}}">
+            Please enter a date for your event.
         </view>
-        <view class="separator"></view>
         <view class="btn-area" wx:if="{{!skip}}">
             <button bindtap="validEvent1">
                 Next
             </button>
         </view>
+        <view class="separator"></view>
+
+        <wux-divider text="Back" bindtap="back" data-action="main" />
+        <view class="separator"></view>
     </view>
 
     <!-- EVENT 2 -->
@@ -210,18 +80,16 @@
         </view>
         <view class="separator"></view>
 
-        <view class="btn-area">
-            <button bindtap="back" data-action="event1">
-                Back
-            </button>
-        </view>
-        <view class="separator"></view>
 
         <view class="btn-area">
             <button bindtap="validEvent2">
                 Skip
             </button>
         </view>
+        <view class="separator"></view>
+
+        <wux-divider text="Back" bindtap="back" data-action="event1" />
+        <view class="separator"></view>
     </view>
 
     <!-- EVENT 3 -->
@@ -254,17 +122,15 @@
             <view class="separator"></view>
 
             <view class="btn-area">
-                <button bindtap="back" data-action="event2">
-                    Back
-                </button>
-            </view>
-            <view class="separator"></view>
-
-            <view class="btn-area">
                 <button form-type='submit'>
                     Add the event
                 </button>
             </view>
+            <view class="separator"></view>
+
+            <wux-divider text="Back" bindtap="back" data-action="event2" />
+            <view class="separator"></view>
+
         </form>
     </view>
 
@@ -287,13 +153,9 @@
                 <classified wx:for="{{items.classifieds}}" wx:key="art.id" wx:for-item="art" art="{{art}}" noaction bindtap="selectComment" data-id="{{art.id}}"></classified>
             </wux-accordion>
         </wux-accordion-group>
-
         <view class="separator"></view>
-        <view class="btn-area">
-            <button bindtap="back" data-action="main">
-                Back
-            </button>
-        </view>
+
+        <wux-divider text="Back" bindtap="back" data-action="main" />
     </view>
 
     <!-- RATING -->
@@ -321,17 +183,14 @@
             <view class="separator"></view>
 
             <view class="btn-area">
-                <button bindtap="back" data-action="review">
-                    Back
-                </button>
-            </view>
-            <view class="separator"></view>
-
-            <view class="btn-area">
                 <button form-type='submit'>
                     Add my review
                 </button>
             </view>
+            <view class="separator"></view>
+
+            <wux-divider text="Back" bindtap="back" data-action="review" />
+
         </form>
     </view>
 
@@ -353,18 +212,14 @@
         </view>
         <view class="separator"></view>
 
-        <view class="btn-area">
-            <button bindtap="back" data-action="main">
-                Back
-            </button>
-        </view>
-        <view class="separator"></view>
-
         <view class="btn-area" wx:if="{{!skip}}">
             <button bindtap="validClassified1">
                 Next
             </button>
         </view>
+        <view class="separator"></view>
+
+        <wux-divider text="Back" bindtap="back" data-action="main" />
     </view>
 
     <!-- CLASSIFIED 2-->
@@ -394,17 +249,15 @@
             <view class="separator"></view>
 
             <view class="btn-area">
-                <button bindtap="back" data-action="classified1">
-                    Back
-                </button>
-            </view>
-            <view class="separator"></view>
-
-            <view class="btn-area">
                 <button form-type='submit'>
                     Add the classified
                 </button>
             </view>
+            <view class="separator"></view>
+
+            <wux-divider text="Back" bindtap="back" data-action="classified1" />
+            <view class="separator"></view>
+
         </form>
     </view>
 </view>

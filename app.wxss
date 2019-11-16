@@ -1,5 +1,17 @@
 /**app.wxss**/
 
+.wux-search-bar {
+    background-color: #4878c0 !important;
+}
+
+.wux-search-bar:before {
+    border-top: none !important;
+}
+
+.wux-search-bar:after {
+    border-bottom: none !important;
+}
+
 .container {
     height: 100%;
     display: flex;
@@ -8,7 +20,7 @@
     box-sizing: border-box;
     overflow: hidden;
     background: #fff;
-    padding-bottom: 75px;
+    padding-bottom: 100px;
     padding-left: 15px;
     padding-right: 15px;
 }
@@ -470,6 +482,10 @@ swiper .art-item {
     margin: 10px 0px;
     z-index: 9;
     line-height: 2em;
+    width: 50%;
+    display: inline-block;
+    border-top-right-radius: 0px;
+    border-bottom-right-radius: 0px;
 }
 
 .postItem button {
@@ -488,6 +504,12 @@ swiper .art-item {
 
 button.didi {
     background: #ff7f41;
+    width: 50%;
+    display: inline-block;
+    border-top-left-radius: 0px;
+    border-bottom-left-radius: 0px;
+    line-height: 2em;
+    margin: 10px 0px;
 }
 
 .shareMoment {
@@ -496,7 +518,7 @@ button.didi {
     position: fixed;
     right: 10px;
     bottom: 150px;
-    z-index: 99;
+    z-index: 9;
 }
 
 .shareMoment image {
@@ -506,4 +528,17 @@ button.didi {
 
 .no-padding {
     padding: 0 !important;
+}
+
+.tabs {
+    display: table;
+    flex-direction: row;
+    width: 100%;
+}
+
+.tab {
+    display: table-cell;
+    text-align: center;
+    padding: 15px 15px;
+    font-size: 12px;
 }

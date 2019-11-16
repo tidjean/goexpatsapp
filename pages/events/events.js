@@ -47,12 +47,7 @@ Page({
         });
         wx.showNavigationBarLoading();
 
-        var userData = user.getUser('/pages/events/events');
-        this.setData({
-            user: userData
-        });
-
-        wx.request({
+        app.callApi({
             url: app.globalData.urlApi + 'api.php?object=event&action=getAll',
             success: function(res) {
                 that.setEvents(res.data.obj);

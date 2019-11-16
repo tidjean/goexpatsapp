@@ -34,9 +34,9 @@ Page({
         wx.showNavigationBarLoading();
 
         console.log('tstart')
-        user.tracking(user.getUser(), '/page/reviews/review');
+        // user.tracking(user.getUser(), '/page/reviews/review');
 
-        wx.request({
+        app.callApi({
             url: app.globalData.urlApi + 'api.php?object=place&action=getAllReviews',
             success: function(res) {
                 that.setData({

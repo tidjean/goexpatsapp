@@ -13,6 +13,7 @@ Page({
         user: {},
         images: [],
         review: false,
+        edit: false,
         rating: {
             environment: 5,
             quality: 5,
@@ -24,24 +25,10 @@ Page({
     formSubmit: function(e) {
         var that = this;
 
-        if (e.detail.value.title == '' && e.detail.value.comment == '') {
-            wx.showModal({
-                title: 'Error',
-                content: 'Please input a title and a body',
-                showCancel: false,
-                confirmText: 'Ok',
-            })
-        } else if (e.detail.value.title == '') {
+        if (e.detail.value.title == '') {
             wx.showModal({
                 title: 'Error',
                 content: 'Please input a title.',
-                showCancel: false,
-                confirmText: 'Ok',
-            })
-        } else if (e.detail.value.comment == '') {
-            wx.showModal({
-                title: 'Error',
-                content: 'Please input a body.',
                 showCancel: false,
                 confirmText: 'Ok',
             })
@@ -68,80 +55,88 @@ Page({
             dataPost.rating = that.data.rating;
 
             //send the request
-            var userData = user.getUser();
-            user.tracking(userData, 'review/post', dataPost);
+            // user.tracking(userData, 'review/post', dataPost);
+            user.getUser(function(userData) {
 
-            var url = app.globalData.urlApi + 'api.php?object=content&action=postReview&code=' + userData.wechatId;
-            wx.request({
-                url: url,
-                data: dataPost,
-                method: 'POST',
-                success: function(res) {
+                if (that.data.edit){
+                    var url = app.globalData.urlApi + 'api.php?object=review&action=edit';
+                    dataPost.id = that.data.rid;
+                } else {
+                    var url = app.globalData.urlApi + 'api.php?object=review&action=add';
+                }
+                review.setReview('');
+                app.callApi({
+                    url: url,
+                    data: dataPost,
+                    method: 'POST',
+                    success: function(res) {
 
-                    //get the last page
-                    var pages = getCurrentPages();
-                    var page = pages[pages.length - 2];
-                    var red = "/" + page.route + "?id=" + page.options.id;
+                        //get the last page
+                        var pages = getCurrentPages();
+                        var page = pages[pages.length - 2];
+                        var red = "/" + page.route + "?id=" + page.options.id;
 
-                    //upload the images if there is some
-                    if (that.data.images.length) {
-                        dataPost.reviewId = res.data.obj.id;
+                        //upload the images if there is some
+                        if (that.data.images.length) {
+                            dataPost.reviewId = res.data.obj.id;
 
-                        var uploadTask = [];
-                        for (var i = 0; i < that.data.images.length; i++) {
+                            var uploadTask = [];
+                            for (var i = 0; i < that.data.images.length; i++) {
 
-                            //send to the server
-                            uploadTask[i] = wx.uploadFile({
-                                url: app.globalData.urlApi + 'api.php?object=media&action=add&listing_id=' + dataPost.listing_id + '&review_id=' + res.data.obj.id + '&user_id=' + userData.uid + '&type=review',
-                                filePath: that.data.images[i],
-                                name: 'file',
-                            })
+                                //send to the server
+                                uploadTask[i] = wx.uploadFile({
+                                    url: app.globalData.urlApi + 'api.php?object=media&action=add&listing_id=' + dataPost.listing_id + '&rid=' + res.data.obj.id + '&user_id=' + userData.uid + '&type=review',
+                                    filePath: that.data.images[i],
+                                    name: 'file',
+                                })
+                            }
+
+                            for (var i = 0; i < that.data.images.length; i++) {
+                                var totalfinished = 0;
+                                uploadTask[i].onProgressUpdate(function(res) {
+                                    if (res.progress == 100) {
+                                        console.log('total', totalfinished)
+                                        totalfinished++;
+                                    }
+                                    if (totalfinished == uploadTask.length) {
+                                        that.redirect(red);
+                                    }
+                                });
+                            }
+                        } else {
+                            that.redirect(red);
                         }
-
-                        for (var i = 0; i < that.data.images.length; i++) {
-                            var totalfinished = 0;
-                            uploadTask[i].onProgressUpdate(function(res) {
-                                if (res.progress == 100) {
-                                    console.log('total', totalfinished)
-                                    totalfinished++;
-                                }
-                                if (totalfinished == uploadTask.length) {
-                                    that.redirect(red);
-                                }
-                            });
-                        }
-                    } else {
-                        that.redirect(red);
-                    }
-                },
-                fail: function(res) {},
-                complete: function(res) {},
-            })
+                    },
+                    fail: function(res) {},
+                    complete: function(res) {},
+                })
+            });
         }
     },
     redirect: function(red) {
-        var userData = user.getUser();
-        if (userData.account == 'registered') {
-            wx.navigateTo({
-                url: red,
-            });
-        } else {
-            wx.hideLoading();
-            wx.hideNavigationBarLoading();
-            wx.showModal({
-                title: 'No account',
-                content: 'You post without logging first, your comment will need to  be approuved by our team before being published',
-                confirmText: 'Ok',
-                showCancel: false,
-                success: function(res) {
-                    wx.navigateTo({
-                        url: red,
-                    });
-                },
-                fail: function(res) {},
-                complete: function(res) {},
-            })
-        }
+        user.getUser(function(userData) {
+            if (userData.account == 'registered') {
+                wx.navigateTo({
+                    url: red,
+                });
+            } else {
+                wx.hideLoading();
+                wx.hideNavigationBarLoading();
+                wx.showModal({
+                    title: 'No account',
+                    content: 'You post without logging first, your comment will need to  be approuved by our team before being published',
+                    confirmText: 'Ok',
+                    showCancel: false,
+                    success: function(res) {
+                        wx.navigateTo({
+                            url: red,
+                        });
+                    },
+                    fail: function(res) {},
+                    complete: function(res) {},
+                })
+            }
+        });
     },
     addPicture: function() {
         var that = this;
@@ -183,11 +178,16 @@ Page({
         })
     },
     bindchangeStars(e) {
-        console.log(e);
         var tmp = this.data.rating;
         tmp[e.currentTarget.id] = e.detail.value;
         this.setData({
             rating: tmp
+        })
+    },
+    gallery() {
+        var that = this;
+        wx.navigateTo({
+            url: '/pages/gallery/gallery?id=' + that.data.listing_id + '&rid=' + that.data.rid,
         })
     },
     /**
@@ -196,25 +196,20 @@ Page({
     onLoad: function(options) {
         var that = this;
 
-        var comment = review.getReview();
-        if (comment) {
+        var title = review.getReview();
+        if (title) {
             that.setData({
-                comment: comment
-            })
+                title: title,
+            });
         }
 
-        wx.hideShareMenu();
-        wx.showLoading({
-            title: 'Loading',
-            mask: true
-        });
         that.setData({
             listing_id: options.id,
             urlApi: app.globalData.urlApi,
             review: options.review
         });
-        var userData = user.getUser('/pages/places/review_post?id=' + options.id);
-        if (userData) {
+
+        user.getUser(function(userData) {
             wx.hideLoading();
             wx.hideNavigationBarLoading();
             if (userData.account != 'registered') {
@@ -244,8 +239,30 @@ Page({
                     uid: userData.uid,
                     user: userData
                 });
+
+                if (options.rid > 0) {
+                    app.loading();
+                    wx.request({
+                        url: app.globalData.urlApi + 'api.php?object=review&action=get&id=' + options.rid,
+                        success: function(res) {
+                            that.setData({
+                                edit: true,
+                                rating: res.data.obj.rating,
+                                title: res.data.obj.title,
+                                comment: res.data.obj.comments,
+                                rid: options.rid,
+                                id: res.data.obj.pid,
+                                listing_id: res.data.obj.pid
+                            })
+                        },
+                        fail: function(res) {},
+                        complete: function(res) {
+                            app.loading(false);
+                        },
+                    })
+                }
             }
-        }
+        });
     },
 
     /**

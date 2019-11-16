@@ -19,12 +19,23 @@
             <view class="separator"></view>
             <wux-divider show-text="{{ false }}"/>
 
-            <view class="like">
-                <view wx:if="{{!article.like}}" bindtap="like">
-                    <wux-icon color="#4878c0" type="md-heart" />Add to favorites
+            <view class="tabs">
+                <view class="tab like">
+                    <view wx:if="{{!article.like}}" bindtap="like">
+                        <wux-icon color="#4878c0" type="md-heart" />
+                        <view>Add to favorites</view>
+                    </view>
+                    <view wx:if="{{article.like}}" bindtap="like">
+                        <wux-icon color="#ccc" type="md-heart-empty" />
+                        <view>Remove from favorites
+                        </view>
+                    </view>
                 </view>
-                <view wx:if="{{article.like}}" bindtap="like">
-                    <wux-icon color="#ccc" type="md-heart-empty" />Remove from favorites
+                <view class="tab" wx:if="{{article.owner}}" bindtap="manage">
+                    <wux-icon color="#4878c0" type="md-settings" />
+                    <view>
+                        Manage
+                    </view>
                 </view>
             </view>
         </view>

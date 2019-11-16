@@ -32,23 +32,75 @@ Component({
             })
         },
         click: function() {
-            if (this.data.click) {
-                var url = '';
-                switch (this.data.art.typeListing) {
-                    case 'place':
-                        url = '/pages/places/place?id=' + this.data.art.idListing
-                        break;
-                    case 'event':
-                        url = '/pages/events/event?id=' + this.data.art.idListing
-                        break;
-                    case 'classified':
-                        url = '/pages/classifieds/classified?id=' + this.data.art.idListing
-                        break;
-                }
-                wx.navigateTo({
-                    url: url,
-                })
+            // if (this.data.click) {
+            console.log('clicked', this.data.art.typeListing);
+            var url = '';
+            switch (this.data.art.typeListing) {
+                case 'place':
+                    url = '/pages/places/place?id=' + this.data.art.idListing
+                    break;
+                case 'event':
+                    url = '/pages/events/event?id=' + this.data.art.idListing
+                    break;
+                case 'classified':
+                    url = '/pages/classifieds/classified?id=' + this.data.art.idListing
+                    break;
+                default:
+                    url = '/pages/page/go?id=' + this.data.art.idListing
+                    break;
             }
+            console.log(url);
+            wx.navigateTo({
+                url: url,
+            })
+            // }
+        },
+        gallery() {
+            var that = this;
+            wx.navigateTo({
+                url: '/pages/gallery/gallery?id=' + this.data.art.idListing + '&rid=' + that.data.art.id,
+            })
+        },
+        edit() {
+            var that = this;
+            wx.navigateTo({
+                url: '/pages/places/review_post?review=1&rid=' + that.data.art.id,
+            })
+        },
+
+        delete() {
+            var that = this;
+
+            wx.showModal({
+                title: 'Delete?',
+                content: 'Are you sure?',
+                showCancel: true,
+                cancelText: 'No',
+                confirmText: 'Yes',
+                confirmColor: '',
+                success: function(res) {
+                    if (res.confirm) {
+                        app.loading();
+
+                        app.callApi({
+                            url: app.globalData.urlApi + 'api.php?object=review&action=delete&id=' + that.data.art.id,
+                            success: function(res) {
+                                var pages = getCurrentPages();
+                                var page = pages[pages.length - 1];
+                                var red = "/" + page.route + "?id=" + page.options.id;
+
+                                wx.redirectTo({
+                                    url: red,
+                                })
+                            },
+                        })
+                    }
+                },
+                fail: function(res) {},
+                complete: function(res) {
+                    app.loading(false);
+                },
+            })
         }
     }
 })

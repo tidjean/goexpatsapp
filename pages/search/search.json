@@ -5,6 +5,7 @@
         "art": "../../componants/art",
         "event": "../../componants/event",
         "classified": "../../componants/classified",
-        "gallery": "../../componants/gallery"
+        "gallery": "../../componants/gallery",
+        "wux-search-bar": "../../dist/search-bar/index"
     }
 }

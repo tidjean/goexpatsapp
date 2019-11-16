@@ -1,0 +1,25 @@
+<view class="container">
+    <view class="separator"></view>
+    <view class="title1">
+        Place type:
+    </view>
+    <view class="bulle">
+        <checkbox-group bindchange="checkboxChange">
+            <view wx:for="{{itemsPlace1}}" class="checkbox">
+                <label>
+                    <checkbox value="{{item.value}}" checked="{{item.checked}}" />{{item.text}}
+                </label>
+            </view>
+        </checkbox-group>
+    </view>
+    <view class="separator"></view>
+
+    <view class="btn-area" wx:if="{{!skip}}">
+        <button bindtap="validPlace1">
+            Next
+        </button>
+    </view>
+    <view class="separator"></view>
+
+    <wux-divider text="Back" bindtap="back" data-action="main" />
+</view>

@@ -84,8 +84,8 @@ Page({
             mask: true,
         });
 
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=content&action=getGallery&id=' + that.data.lid,
+        app.callApi({
+            url: app.globalData.urlApi + 'api.php?object=content&action=getGallery&id=' + that.data.lid + '&rid=' + that.data.rid,
             success: function(res) {
                 that.setData({
                     pictures: res.data.obj
@@ -138,7 +138,6 @@ Page({
     },
     back() {
         var pages = getCurrentPages();
-        console.log(pages)
         var page = pages[pages.length - 2];
         var red = "/" + page.route + "?id=" + page.options.id;
         wx.redirectTo({
@@ -169,7 +168,7 @@ Page({
 
                     //send to the server
                     uploadTask[i] = wx.uploadFile({
-                        url: app.globalData.urlApi + 'api.php?object=media&action=add&listing_id=' + that.data.lid + '&user_id=' + userData.uid + '&type=listing',
+                        url: app.globalData.urlApi + 'api.php?object=media&action=add&listing_id=' + that.data.lid + '&user_id=' + userData.uid + '&type=listing&rid=' + that.data.rid,
                         filePath: res.tempFilePaths[i],
                         name: 'file',
                     })
@@ -179,7 +178,6 @@ Page({
                     var totalfinished = 0;
                     uploadTask[i].onProgressUpdate(function (res) {
                         if (res.progress == 100) {
-                            console.log('total', totalfinished)
                             totalfinished++;
                         }
                         if (totalfinished == uploadTask.length) {
@@ -200,8 +198,9 @@ Page({
      */
     onLoad: function(options) {
         this.setData({
-            lid: options.id
-        })
+            lid: options.id,
+            rid: options.rid
+        });
         this.getPictures();
     },
 

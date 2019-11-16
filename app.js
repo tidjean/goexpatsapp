@@ -23,6 +23,28 @@ App({
         }
     },
 
+    //call api
+    callApi(data) {
+        var user = require('/services/user.js');
+        user.getUser(function(userData) {
+            data.url += '&code=' + userData.wechatId
+            wx.request(data);
+        });
+    },
+
+    loading(l = true) {
+        if (l) {
+            wx.showLoading({
+                title: 'Loading',
+                mask: true,
+            });
+            wx.showNavigationBarLoading()
+        } else {
+            wx.hideLoading();
+            wx.hideNavigationBarLoading();
+        }
+    },
+
     globalData: {
         urlApi: "https://dev.goexpats.com/",
         imagePath: 'images/',

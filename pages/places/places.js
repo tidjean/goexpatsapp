@@ -116,10 +116,8 @@ Page({
         } else {
             url = url + '&tag=' + that.data.lastTag + '&page=' + that.data.page;
         }
-        if (that.data.user.account == 'registered') {
-            url = url + '&code=' + that.data.user.wechatId;
-        }
-        wx.request({
+        
+        app.callApi({
             url: url,
             success: function(res) {
                 var cats = [];
@@ -242,18 +240,16 @@ Page({
             title: 'Loading ....',
             mask: true
         });
+
+        user.getUser(function (userData) {
+            that.setData({
+                user: userData
+            });
+        });
+
         if (typeof options.tag != 'undefined' && options.tag != '') {
             that.setData({
                 lastTag: options.tag
-            });
-            var userData = user.getUser('/pages/places/places?tag=' + options.tag);
-            this.setData({
-                user: userData
-            });
-        } else {
-            var userData = user.getUser('/pages/places/places');
-            this.setData({
-                user: userData
             });
         }
         if (options.search != '') {

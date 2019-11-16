@@ -1,22 +1,39 @@
 <!--index.wxml-->
 <view class="container container-index">
-    <view class="topBlueBloc">
-        <view>
-            <input class="" placeholder="Search" bindconfirm='search' confirm-type="search" />
-        </view>
-        <menu display="1"></menu>
-    </view>
+
+     <wux-search-bar clear placeholder="Search" cancelText="Cancel" class="search" bind:confirm="search" />
     <image class="banner" src="/pictures/menu/banner.png" />
+    <menu position="top"></menu>
     <view class="separator"></view>
 
     <view class="container_index">
+
+        <view wx:if="{{reviews.length < 1}}">
+            <wux-skeleton active>
+                <wux-skeleton-paragraph />
+            </wux-skeleton>
+            <view class="separator"></view>
+            <view class="separator"></view>
+            <view class="separator"></view>
+            <wux-skeleton active>
+                <wux-skeleton-paragraph rows="4" />
+            </wux-skeleton>
+            <view class="separator"></view>
+            <view class="separator"></view>
+            <view class="separator"></view>
+            <wux-skeleton active>
+                <wux-skeleton-paragraph rows="4" />
+            </wux-skeleton>
+            <view class="separator"></view>
+        </view>
+
         <view wx:if="{{reviews.length > 0}}">
             <view class="title">
                 Last reviews
                 <text class="more" bindtap='goReviews'>More ></text>
             </view>
             <swiper class="reviews" circular interval="3500" autoplay>
-                <swiper-item wx:for="{{reviews}}" wx:key="art.idReview" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.idReview}}" bindtap="goPlace">
+                <swiper-item wx:for="{{reviews}}" wx:key="art.idReview" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.idListing}}" bindtap="goPlace">
                     <review art="{{art}}"></review>
                 </swiper-item>
             </swiper>
@@ -59,6 +76,24 @@
             </view>
 
             <gallery></gallery>
+            <view class="separator"></view>
+
+            <view wx:if='{{coupons.length > 0}}'>
+                <view class="title">
+                    Coupons
+                    <text class="more" bindtap='goTickets'>More ></text>
+                </view>
+                <view wx:for="{{coupons}}" wx:key="ticket.id" wx:for-item="ticket" class="art-item art-item-full ticket" bindtap='goTicket' data-id='{{ticket.id}}'>
+                    <view class="deco" style="background-image:url('{{ticket.image}}')">
+                    </view>
+                    <view class="cont">
+                        <view class="titleC">
+                            {{ticket.listing.title}} - {{ticket.title}}
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="separator"></view>
 
             <view wx:if="{{articles.length > 0}}">
                 <view class="title">

@@ -1,5 +1,4 @@
 var app = getApp();
-var user = require('../../services/user.js');
 
 Page({
 
@@ -224,7 +223,6 @@ Page({
      */
     onLoad: function(options) {
         var that = this;
-        var userData = user.getUser('/pages/moment/moment?id=' + options.id);
 
         //set the ratio for the color picker
         wx.getSystemInfo({

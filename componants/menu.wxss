@@ -29,6 +29,7 @@
 
 .menu {
     width: 100%;
+    background: #4878c0;
 }
 
 menu {
@@ -50,6 +51,8 @@ menu {
     background: transparent;
     text-align: center;
     width: 20%;
+    position: relative;
+    top: -5px;
 }
 
 .display-menu-item image {
@@ -63,7 +66,7 @@ menu {
     border-radius: 0px;
     box-shadow: none;
     display: inline-block;
-    overflow: hidden;
+    overflow: visible;
     padding: 0px;
     line-height: inherit;
     color: white;
@@ -76,12 +79,10 @@ menu {
 
 .menu_bottom {
     position: fixed;
-    bottom: 0px;
     left: 0px;
     border: none;
     width: 100%;
-    /* box-shadow: 0px 0px 10px gainsboro; */
-    z-index: 10;
+    z-index: 11;
 }
 
 image.banner {
@@ -100,7 +101,7 @@ image.banner {
 }
 
 .menu_bottom .banner {
-    transform: rotate(180deg)
+    transform: rotate(180deg);
 }
 
 .menu_bottom .display-menu-item image {
@@ -108,9 +109,18 @@ image.banner {
     height: 25px;
 }
 
+.avatar image{
+    border-radius: 25px;
+}
+
 .postHidden {
-    visibility: 0;
+    top: -10px;
     color: white;
+}
+
+.postHidden image {
+    width: 50px !important;
+    height: 50px !important;
 }
 
 .postHidden .share {
@@ -133,13 +143,41 @@ image.banner {
     position: fixed;
     bottom: 100px;
     right: 10px;
-    z-index: 99;
-    width: 35px;
-    height: 35px;
-    /* padding: 5px; *//* border-radius: 35px; *//* background: rgba(255, 0, 0, 0.534); */
+    z-index: 10;
+    font-size: 10px;
+    text-align: center;
+    text-shadow: 0px 0px 10px white;
 }
 
 .report image {
     width: 35px;
     height: 35px;
+}
+
+.separator {
+    height: 15px;
+    background: #4878c0;
+}
+
+.wux-search-bar {
+    background-color: #4878c0 !important;
+}
+
+.outBox {
+    position: fixed;
+    top: 0px;
+    bottom: 0px;
+    left: 0px;
+    right: 0px;
+    z-index: 9;
+}
+
+.addContent {
+    background-color: #4878c0;
+    text-align: center;
+}
+
+.addContent image{
+    width: 70px;
+    height: 70px;
 }

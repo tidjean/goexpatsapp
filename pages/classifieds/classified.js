@@ -88,10 +88,10 @@ Page({
             complete: function(res) {},
         })
     },
-    getClassified: function(id, code) {
+    getClassified: function(id) {
         var that = this;
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=classified&action=get&id=' + id + '&code=' + code,
+        app.callApi({
+            url: app.globalData.urlApi + 'api.php?object=classified&action=get&id=' + id,
             success: function(res) {
                 res.data.obj.id = id;
                 that.setData({
@@ -143,7 +143,7 @@ Page({
                         that.edit();
                         break;
                     case 2:
-                        that.delette();
+                        that.delete();
                         break;
                 }
             }
@@ -151,72 +151,66 @@ Page({
     },
     like() {
         var that = this;
-        var userData = user.getUser();
-
-        if (userData.uid < 2) {
-            wx.showModal({
-                title: 'Account does not exist',
-                content: 'Please create an account to access your wallet.',
-                confirmText: "Ok",
-                showCancel: false,
-                success: function(res) {
-                    if (res.confirm) {
-                        wx.redirectTo({
-                            url: '../account/account'
-                        })
+        user.getUser(function (userData) {
+            if (userData.uid < 2) {
+                wx.showModal({
+                    title: 'Account does not exist',
+                    content: 'Please create an account to have a favorite list',
+                    confirmText: "Ok",
+                    showCancel: true,
+                    cancelText: 'No',
+                    success: function(res) {
+                        if (res.confirm) {
+                            wx.navigateTo({
+                                url: '../account/account'
+                            })
+                        }
                     }
-                }
-            })
-        } else {
-            wx.showLoading({
-                title: 'Loading ....',
-                mask: true
-            });
-            wx.showNavigationBarLoading();
-            var userData = user.getUser();
-            wx.request({
-                url: app.globalData.urlApi + 'api.php?object=classified&action=like&id=' + this.data.classified.id + '&code=' + userData.wechatId,
-                success: function(res) {
-                    var tmp = that.data.classified;
-                    tmp.like = !(tmp.like);
-                    that.setData({
-                        classified: tmp
-                    });
+                })
+            } else {
+                app.loading();
+                app.callApi({
+                    url: app.globalData.urlApi + 'api.php?object=classified&action=like&id=' + that.data.classified.id,
+                    success: function(res) {
+                        var tmp = that.data.classified;
+                        tmp.like = !(tmp.like);
+                        that.setData({
+                            classified: tmp
+                        });
 
-                    wx.showToast({
-                        title: 'Success',
-                        duration: 2000,
-                        mask: true,
-                    })
-                },
-                complete: function(res) {
-                    wx.hideLoading();
-                    wx.hideNavigationBarLoading();
-                },
-            })
-        }
+                        wx.showToast({
+                            title: 'Success',
+                            duration: 2000,
+                            mask: true,
+                        })
+                    },
+                    complete: function(res) {
+                        wx.hideLoading();
+                        wx.hideNavigationBarLoading();
+                    },
+                })
+            }
+        });
     },
     /**
      * 生命周期函数--监听页面加载
      */
     onLoad: function(options) {
-        var that = this;
-        wx.showLoading({
-            title: 'Loading ....',
-            mask: true
-        });
         console.log('id:::', options.id);
+        
+        var that = this;
+        app.loading();
+        
         that.setData({
             urlApi: app.globalData.urlApi
         });
 
-        var userData = user.getUser('/pages/classifieds/classified?id=' + options.id);
-        if (userData) {
+        user.getUser(function(userData){
             that.setData({
                 user: userData
             });
-            that.getClassified(options.id, userData.wechatId);
-        }
+            that.getClassified(options.id);
+        });
     },
     /**
      * 生命周期函数--监听页面初次渲染完成

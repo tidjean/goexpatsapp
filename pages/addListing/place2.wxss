@@ -1,0 +1,15 @@
+.mapCover {
+    position: absolute;
+    top: calc(50% - 12.5px);
+    left: calc(50% - 12.5px);
+    width: 25px;
+    height: 25px;
+}
+
+#map {
+    width: 100%;
+}
+
+.checkbox {
+    margin-bottom: 4px;
+}

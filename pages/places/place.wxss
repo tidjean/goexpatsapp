@@ -20,36 +20,7 @@
     font-size: 16px;
     position: relative;
     top: 13px;
-}
-
-.tabs {
-    display: flex;
-    flex-direction: row;
-    width: 100%;
-    padding: 10px 0px;
-    margin-bottom: 10px;
-}
-
-.tabs .tab {
-    width: 33%;
-    text-align: center;
-    font-size: 12px;
-}
-
-.tab image {
-    width: 50px;
-    height: 50px;
-    margin: auto;
-    display: block;
-}
-
-.tab.active image {
-    width: 57px;
-    height: 57px;
-}
-
-.tabs .tab:last-child {
-    border-right: none;
+    display: table;
 }
 
 .desc_summary {
@@ -166,10 +137,6 @@ map {
 
 .bulle .rating .label {
     vertical-align: middle;
-}
-
-.voucher {
-    border-top: 1px solid gainsboro;
 }
 
 .descButton {

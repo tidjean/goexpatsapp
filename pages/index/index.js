@@ -10,7 +10,7 @@ Page({
         places: [],
         events: [],
         articles: [],
-        gal: {}
+        coupons:[]
     },
     search: function(event) {
         wx.navigateTo({
@@ -37,9 +37,19 @@ Page({
             url: '../arts/arts?type=0'
         });
     },
-    goReviews: function(event) {
+    goReviews: function (event) {
         wx.navigateTo({
             url: '../reviews/reviews'
+        })
+    },
+    goTickets: function (event) {
+        wx.navigateTo({
+            url: '../tickets/tickets'
+        })
+    },
+    goTicket: function (event) {
+        wx.navigateTo({
+            url: '../tickets/ticket?id=' + event.currentTarget.dataset.id,
         })
     },
     goFeed: function(event) {
@@ -59,18 +69,27 @@ Page({
     onLoad: function() {
         var that = this;
         wx.showNavigationBarLoading();
-        user.getUser('');
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=feed&action=get2',
-            success: function(res) {
-                that.setData({
-                    reviews: res.data.obj.reviews,
-                    places: res.data.obj.places,
-                    events: res.data.obj.events,
-                    articles: res.data.obj.articles
-                });
-                wx.hideNavigationBarLoading();
-            }
+        user.getUser(function (user){
+            app.callApi({
+                url: app.globalData.urlApi + 'api.php?object=feed&action=get2',
+                success: function (res) {
+                    that.setData({
+                        reviews: res.data.obj.reviews,
+                        places: res.data.obj.places,
+                        events: res.data.obj.events,
+                        articles: res.data.obj.articles
+                    });
+                    wx.hideNavigationBarLoading();
+                }
+            });
+            wx.request({
+                url: app.globalData.urlApi + 'api.php?object=ticket&action=getFeedTicket&id=' + user.uid,
+                success: function (res) {
+                    that.setData({
+                       coupons: res.data.obj
+                    });
+                }
+            });
         });
     },
     /**

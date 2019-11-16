@@ -28,7 +28,9 @@
         "pages/community/community",
         "pages/business/business",
         "pages/page/go",
-        "pages/gallery/gallery"
+        "pages/gallery/gallery",
+        "pages/addListing/place2",
+        "pages/addListing/place3"
     ],
     "window": {
         "backgroundTextStyle": "light",
@@ -46,5 +48,21 @@
             "desc": "Allow access to your location?"
         }
     },
-    "sitemapLocation": "sitemap.json"
+    "sitemapLocation": "sitemap.json",
+    "usingComponents": {
+        "place": "../../componants/place",
+        "art": "../../componants/art",
+        "event": "../../componants/event",
+        "classified": "../../componants/classified",
+        "wux-cell-group": "../../dist/cell-group/index",
+        "wux-cell": "../../dist/cell/index",
+        "wux-calendar": "../../dist/calendar/index",
+        "wux-picker": "../../dist/picker/index",
+        "wux-rater": "../../dist/rater/index",
+        "wux-search-bar": "../../dist/search-bar/index",
+        "wux-accordion-group": "../../dist/accordion-group/index",
+        "wux-accordion": "../../dist/accordion/index",
+        "wux-divider": "../../dist/divider/index",
+        "wux-input": "../../dist/input/index"
+    }
 }

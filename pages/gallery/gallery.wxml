@@ -2,47 +2,63 @@
 
 <view class="container">
     <view class="separator"></view>
-    
-    <button bindtap="uploadPictures">Upload pictures</button>
-    <view class="separator"></view>
 
+    <view wx:if="{{pictures.length > 0}}">
+        <wux-row>
+            <wux-col span="6">
+                Image
+            </wux-col>
+            <wux-col span="3">
+                Order
+            </wux-col>
+            <wux-col span="3">
+                Delete
+            </wux-col>
+        </wux-row>
+        <view class="separator"></view>
 
-    <wux-row>
+        <view wx:for="{{pictures}}" wx:for-item="picture" wx:key="index">
+            <wux-row>
+                <wux-col span="6">
+                    <wux-image width="75px" height="75px" wux-class="image" shape="rounded" src="{{picture.url}}" data-index="{{index}}" bind:click="preview" loading="loading" />
+                </wux-col>
+                <wux-col span="3" bindtap="order" data-id="{{picture.id}}" data-order="{{picture.order}}">
+                    <view class="fifty">
+                        <view class="around">{{picture.order}}</view>
+                    </view>
+                </wux-col>
+                <wux-col span="3">
+                    <view class="fifty">
+                        <view class="around" bindtap="deletePicture" data-id="{{picture.id}}">
+                            <wux-icon type="md-trash" />
+                        </view>
+                    </view>
+                </wux-col>
+            </wux-row>
+            <view class="separator"></view>
+        </view>
+        <wux-divider show-text="{{ false }}" />
+    </view>
+
+    <!-- add images -->
+    <wux-row bindtap="uploadPictures">
         <wux-col span="6">
-            Image
+            <wux-image width="50px" height="50" height="50px" wux-class="image" shape="rounded" src="/pictures/buttons/apn.png" loading="loading" />
         </wux-col>
         <wux-col span="3">
-            Order
+            <view class="fifty">
+                <view class="around">add</view>
+            </view>
         </wux-col>
         <wux-col span="3">
-            Delete
+            <view class="fifty">
+                <view class="around">
+                    <wux-icon type="md-add" />
+                </view>
+            </view>
         </wux-col>
     </wux-row>
     <view class="separator"></view>
 
-    <view wx:for="{{pictures}}" wx:for-item="picture" wx:key="index">
-        <wux-row>
-            <wux-col span="6">
-                <wux-image width="50px" height="50" height="50px" wux-class="image" shape="rounded" src="{{picture.url}}" data-index="{{index}}" bind:click="preview" loading="loading" />
-            </wux-col>
-            <wux-col span="3" bindtap="order" data-id="{{picture.id}}" data-order="{{picture.order}}">
-                <view class="fifty">
-                    <view class="around">{{picture.order}}</view>
-                </view>
-            </wux-col>
-            <wux-col span="3">
-                <view class="fifty">
-                    <view class="around" bindtap="deletePicture" data-id="{{picture.id}}">
-                        <wux-icon type="md-trash" />
-                    </view>
-                </view>
-            </wux-col>
-        </wux-row>
-        <view class="separator"></view>
-    </view>
-
-    <button bindtap="uploadPictures">Upload pictures</button>
-    <view class="separator"></view>
-
-    <button bindtap="back">Go back</button>
+    <wux-divider text="Go back" bindtap="back" />
 </view>

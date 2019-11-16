@@ -11,6 +11,7 @@
         "wux-rater": "../../dist/rater/index",
         "wux-search-bar": "../../dist/search-bar/index",
         "wux-accordion-group": "../../dist/accordion-group/index",
-        "wux-accordion": "../../dist/accordion/index"
+        "wux-accordion": "../../dist/accordion/index",
+        "wux-divider": "../../dist/divider/index"
     }
 }

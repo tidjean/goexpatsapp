@@ -16,79 +16,54 @@ Page({
         dataPost: {},
         action: 'main',
         items: null,
-        checkboxValues: [],
     },
     formSubmit: function(e) {
         var that = this;
 
-        if (e.detail.value.title == '' && e.detail.value.comment == '') {
-            wx.showModal({
-                title: 'Error',
-                content: 'Please input a title and a body',
-                showCancel: false,
-                confirmText: 'Ok',
-            })
-        } else if (e.detail.value.title == '') {
+        if (e.detail.value.title == '') {
             wx.showModal({
                 title: 'Error',
                 content: 'Please input a title.',
                 showCancel: false,
                 confirmText: 'Ok',
             })
-        } else if (e.detail.value.comment == '') {
-            wx.showModal({
-                title: 'Error',
-                content: 'Please input a body.',
-                showCancel: false,
-                confirmText: 'Ok',
-            })
         } else if (that.data.user.account != 'registered' && e.detail.value.alias == '') {
             wx.showModal({
                 title: 'Error',
-                content: 'Please enter your speudo.',
+                content: 'Please write a caption.',
                 showCancel: false,
                 confirmText: 'Ok',
             })
         } else {
 
-            //Save the title and the body
-            var tmp = that.data.dataPost;
-            tmp.title = e.detail.value.title;
-            tmp.comment = e.detail.value.comment;
-            tmp.alias = e.detail.value.alias;
-            that.setData({
-                dataPost: tmp
-            });
-
             //ask type of content
-            if (typeof that.data.dataPost.type == 'undefined') {
-                var dataPost = that.data.dataPost;
-                wx.showActionSheet({
-                    itemList: ['Place', 'Event', 'Review/Comment', 'Classified'],
-                    success: function(res) {
-                        switch (res.tapIndex) {
-                            case 0:
-                                dataPost['type'] = 'place';
-                                break;
-                            case 1:
-                                dataPost['type'] = 'event';
-                                break;
-                            case 2:
-                                dataPost['type'] = 'review';
-                                break;
-                            case 3:
-                                dataPost['type'] = 'classified';
-                                break;
-                        }
-                        that.setData({
-                            dataPost: dataPost,
-                        });
-                        that.afterFirstStep(dataPost.type);
+            var s = wx.getStorageSync('dataPost')
+            s.title = e.detail.value.title;
+            s.comment = e.detail.value.comment;
+            s.alias = e.detail.value.alias;
+
+            //Save the title and the body
+            wx.showActionSheet({
+                itemList: ['Place', 'Event', 'Review/Comment', 'Classified'],
+                success: function(res) {
+                    switch (res.tapIndex) {
+                        case 0:
+                            s['type'] = 'place';
+                            break;
+                        case 1:
+                            s['type'] = 'event';
+                            break;
+                        case 2:
+                            s['type'] = 'review';
+                            break;
+                        case 3:
+                            s['type'] = 'classified';
+                            break;
                     }
-                });
-            } else {
-                that.afterFirstStep(that.data.dataPost.type);
-            }
+                    that.afterFirstStep(s.type);
+                    wx.setStorageSync('dataPost', s)
+                }
+            });
         }
     },
 
@@ -98,33 +73,36 @@ Page({
 
         switch (val) {
             case 'place':
-                action = 'place1';
-                wx.showNavigationBarLoading();
-                wx.showLoading({
-                    title: 'Loading',
-                    mask: true
-                });
-                wx.request({
-                    url: app.globalData.urlApi + 'api.php?object=place&action=getMainTagsAPI',
-                    success: function(res) {
-                        that.setData({
-                            items: res.data.obj
-                        })
-                    },
-                    complete: function(res) {
-                        wx.hideLoading();
-                        wx.hideNavigationBarLoading();
-                    },
+                wx.navigateTo({
+                    url: 'place1',
                 })
                 break;
             case 'event':
                 action = 'event1';
+                break;
+            case 'review': //review
+                action = 'review';
+                break;
+            case 'classified':
+                action = 'classified1';
+                break;
+        }
+        that.setData({
+            action: action,
+            skip: true
+        });
+        that.setItems();
+    },
+    setItems() {
+        var that = this;
+        switch (that.data.action) {
+            case 'event1':
                 var items = {
                     options: {
                         monthNames: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
                         monthNamesShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-                        dayNames: [],
-                        dayNamesShort: [],
+                        dayNames: ['Monday', 'Tuesday', 'Wednesday', 'Thursay', 'Friday', 'Saturday', 'Sunday'],
+                        dayNamesShort: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
                     },
                     valueTime: '',
                     times: [
@@ -146,13 +124,8 @@ Page({
                 setTimeout(() => {
                     that.openCalendar();
                 }, 500)
-
                 break;
-            case 'review': //review
-                action = 'review';
-                break;
-            case 'classified':
-                action = 'classified1';
+            case 'classified1':
                 wx.showNavigationBarLoading();
                 wx.showLoading({
                     title: 'Loading',
@@ -172,64 +145,31 @@ Page({
                 })
                 break;
         }
-        that.setData({
-            action: action,
-            skip: true
-        });
     },
 
     //valide the place form
     validPlace1: function(e) {
-        var tmp = this.data.dataPost;
-        tmp.categoryType = this.data.checkboxValues;
-
-        var userData = user.getUser();
-        var lat = 0;
-        var long = 0;
-        if (typeof userData.location == 'undefined') {
-            lat = 39.09556953617752;
-            long = 117.1843139049;
-        } else {
-            lat = userData.location.latitude;
-            long = userData.location.longitude;
-        }
-
-        var items = {
-            checkboxValues: [{
-                    value: 'online-service-delivery',
-                    checked: false,
-                    text: 'Online services door-2-door, delivery'
-                },
-                {
-                    value: 'physical-store',
-                    checked: false,
-                    text: 'Physical Emplacement'
-                }
-            ],
-            map: {
-                lat: lat,
-                long: long,
-                scale: 11,
-            },
-            en_add: '',
-            cn_add: ''
-        }
-        this.setData({
+        var that = this;
+        var tmp = that.data.dataPost;
+        tmp.categoryType = that.data.checkboxValues;
+        that.setData({
             dataPost: tmp,
             action: 'place2',
-            items: items,
-            checkboxValues: [],
-            skip: true,
         });
+        this.setItems();
     },
 
     //valide the place form
     validPlace2: function(e) {
         var that = this;
-        var tmp = this.data.dataPost;
-        tmp.addressStatus = this.data.checkboxValues;
+        var tmp = that.data.dataPost;
+        tmp.addressStatus = that.data.checkboxValues;
         tmp.en_add = e.detail.value.en_add;
         tmp.cn_add = e.detail.value.cn_add;
+
+        that.data.itemsPlace2.en_add = tmp.en_add;
+        that.data.itemsPlace2.cn_add = tmp.cn_add;
+
 
         //get longitude and latitude
         var ctx = wx.createMapContext('map');
@@ -240,6 +180,8 @@ Page({
                         latitude: loc.latitude,
                         longitude: loc.longitude,
                     }
+                    that.data.itemsPlace2.map.lat = loc.latitude;
+                    that.data.itemsPlace2.map.long = loc.longitude;
                     that.setData({
                         dataPost: tmp,
                         action: 'place3',
@@ -259,8 +201,8 @@ Page({
     //valide the place form
     validPlace3: function(e) {
         var that = this;
-        var tmp = this.data.dataPost;
-        tmp.addressStatus = this.data.checkboxValues;
+        var tmp = that.data.dataPost;
+        tmp.addressStatus = that.data.checkboxValues;
         tmp.en_name = e.detail.value.en_name;
         tmp.py_name = e.detail.value.py_name;
         tmp.cn_name = e.detail.value.cn_name;
@@ -268,7 +210,7 @@ Page({
         tmp.email = e.detail.value.email;
         tmp.wechat = e.detail.value.wechat;
         tmp.website = e.detail.value.website;
-        this.setData({
+        that.setData({
             dataPost: tmp
         });
         this.sendData();
@@ -276,22 +218,27 @@ Page({
 
     //valide the event form
     validEvent1: function() {
-        this.setData({
+        var that = this;
+        that.setData({
             action: "event2"
         })
 
     },
     openCalendar: function() {
         var that = this;
-        console.log('open', that.data)
+
         $wuxCalendar().open({
+            monthNames: that.data.items.options.monthNames,
+            monthNamesShort: that.data.items.options.monthNamesShort,
+            dayNames: that.data.items.options.dayNames,
+            dayNamesShort: that.data.items.options.dayNamesShort,
             value: that.data.items.valueCal,
             onChange: (values, displayValues) => {
                 console.log('onChange', values, displayValues)
-                var dataPost = this.data.dataPost;
+                var dataPost = that.data.dataPost;
 
                 dataPost.date = displayValues[0];
-                this.setData({
+                that.setData({
                     dataPost: dataPost,
                     skip: false
                 })
@@ -299,19 +246,20 @@ Page({
         })
     },
     validTime: function(e) {
+        var that = this;
 
-        console.log(e)
-        var items = this.data.items;
-        var dataPost = this.data.dataPost;
+        var items = that.data.items;
+        var dataPost = that.data.dataPost;
         items.valueTime = e.detail.value;
         dataPost.time = e.detail.label.replace(',', '');
-        this.setData({
+        that.setData({
             items: items,
             dataPost: dataPost
         })
     },
     validEvent2: function() {
-        this.setData({
+        var that = this;
+        that.setData({
             action: "event3"
         });
     },
@@ -319,14 +267,14 @@ Page({
     //skip the details of event 
     validEvent3: function(e) {
         var that = this;
-        var tmp = this.data.dataPost;
+        var tmp = that.data.dataPost;
         tmp.name = e.detail.value.name;
         tmp.price = e.detail.value.price;
         tmp.phone = e.detail.value.phone;
         tmp.email = e.detail.value.email;
         tmp.wechat = e.detail.value.wechat;
         tmp.website = e.detail.value.website;
-        this.setData({
+        that.setData({
             dataPost: tmp
         });
         this.sendData();
@@ -342,7 +290,7 @@ Page({
         tmp.rating.service = that.data.items.service;
         tmp.rating.price = that.data.items.price;
         tmp.rating.expatready = that.data.items.expatready;
-        this.setData({
+        that.setData({
             dataPost: tmp
         });
         this.sendData();
@@ -350,7 +298,8 @@ Page({
 
     //valide the classified form
     validClassified1: function() {
-        this.setData({
+        var that = this;
+        that.setData({
             skip: true,
             action: 'classified2'
         });
@@ -360,56 +309,31 @@ Page({
     //valide the classified form
     validClassified2: function(e) {
         var that = this;
-        var tmp = this.data.dataPost;
+        var tmp = that.data.dataPost;
         tmp.name = e.detail.value.name;
         tmp.phone = e.detail.value.phone;
         tmp.email = e.detail.value.email;
         tmp.wechat = e.detail.value.wechat;
         tmp.website = e.detail.value.website;
-        this.setData({
+        that.setData({
             dataPost: tmp
         });
 
         this.sendData();
     },
 
-    //checkbox of the place type
-    checkboxChange: function(e) {
-        this.setData({
-            checkboxValues: e.detail.value,
-        });
-        if (this.data.checkboxValues.length > 0) {
-            this.setData({
-                skip: false
-            })
-        } else {
-            this.setData({
-                skip: true
-            });
-        }
-    },
-
-    //checkbox of the place address status
-    checkboxChangeAddressStatus: function(e) {
-        var showMap = e.detail.value.includes('physical-store');
-        this.setData({
-            checkboxValues: e.detail.value,
-            showMap: showMap,
-            skip: false
-        })
-    },
-
     //change the value of the date for an event
     bindChangeDate: function(e) {
+        var that = this;
         var val = e.detail.value;
-        this.setData({
+        that.setData({
             items: {
-                years: this.data.items.years,
-                year: this.data.items.years[val[0]],
-                months: this.data.items.months,
-                month: this.data.items.months[val[1]],
-                days: this.data.items.days,
-                day: this.data.items.days[val[2]],
+                years: that.data.items.years,
+                year: that.data.items.years[val[0]],
+                months: that.data.items.months,
+                month: that.data.items.months[val[1]],
+                days: that.data.items.days,
+                day: that.data.items.days[val[2]],
                 value: val,
             }
         });
@@ -424,135 +348,135 @@ Page({
         });
 
         var that = this;
-        var userData = user.getUser();
+        user.getUser(function(userData) {
+            //send the request
+            var url = app.globalData.urlApi + 'api.php?object=content&action=add';
 
-        //send the request
-        var url = app.globalData.urlApi + 'api.php?object=content&action=add&code=' + userData.wechatId;
+            app.callApi({
+                url: url,
+                data: that.data.dataPost,
+                method: 'POST',
+                success: function(res) {
 
-        wx.request({
-            url: url,
-            data: this.data.dataPost,
-            method: 'POST',
-            success: function(res) {
+                    var returnData = res.data.obj;
 
-                var returnData = res.data.obj;
+                    if (res.data.success) {
+                        if (userData.account == 'registered') {
+                            wx.showModal({
+                                title: 'SUCCESS',
+                                content: 'You will be redirected to the content you just added, you can still edit it',
+                                confirmText: 'Ok',
+                                showCancel: false,
+                                success: function(res) {
 
-                if (res.data.success) {
-                    userData = user.getUser();
-                    if (userData.account == 'registered') {
-                    wx.showModal({
-                        title: 'SUCCESS',
-                        content: 'You will be redirected to the content you just added, you can still edit it',
-                        confirmText: 'Ok',
-                        success: function(res) {
-
-                        },
-                    });
-                    } 
-                    //define retrunr URL
-                    var urlR = '';
-                    switch (returnData.return.type) {
-                        case 'directory':
-                            urlR = '/pages/places/place?id=' + returnData.return.id;
-                            break;
-                        case 'events':
-                            urlR = '/pages/events/event?id=' + returnData.return.id;
-                            break;
-                        case 'classifieds':
-                            urlR = '/pages/classifieds/classified?id=' + returnData.return.id;
-                            break;
-                        default:
-                            urlR = '/pages/index/index';
-                            break;
-                    }
-
-                    //upload the images if there is some
-                    if (that.data.images.length) {
-                        var type = '';
-                        if (that.data.dataPost.type == 'review') {
-                            type = 'review';
-                        } else {
-                            type = 'listing';
-                        }
-
-                        var uploadTask = [];
-                        for (var i = 0; i < that.data.images.length; i++) {
-
-                            //send to the server
-                            if (type == 'listing') {
-                                uploadTask[i] = wx.uploadFile({
-                                    url: app.globalData.urlApi + 'api.php?object=media&action=add&listing_id=' + res.data.obj.id + '&user_id=' + userData.uid + '&type=' + type,
-                                    filePath: that.data.images[i],
-                                    name: 'file',
-                                })
-                            } else {
-                                uploadTask[i] = wx.uploadFile({
-                                    url: app.globalData.urlApi + 'api.php?object=media&action=add&listing_id=' + res.data.obj.id + '&review_id=' + res.data.obj.id + '&user_id=' + userData.uid + '&type=' + type,
-                                    filePath: that.data.images[i],
-                                    name: 'file',
-                                })
-                            }
-                        }
-
-                        for (var i = 0; i < that.data.images.length; i++) {
-                            var totalfinished = 0;
-                            uploadTask[i].onProgressUpdate(function(res) {
-                                if (res.progress == 100) {
-                                    totalfinished++;
-                                }
-                                if (totalfinished == uploadTask.length) {
-                                    that.redirect(urlR);
-                                }
+                                },
                             });
                         }
-                    } else {
-                        that.redirect(urlR);
-                    }
-                } else {
-                    wx.hideLoading();
-                    wx.hideNavigationBarLoading();
-
-                    wx.showModal({
-                        title: 'Error',
-                        content: res.data.message,
-                        confirmText: 'Ok',
-                        complete: function() {
-                            wx.hideLoading();
-                            wx: wx.hideNavigationBarLoading();
+                        //define retrunr URL
+                        var urlR = '';
+                        switch (returnData.return.type) {
+                            case 'directory':
+                                urlR = '/pages/places/place?id=' + returnData.return.id;
+                                break;
+                            case 'events':
+                                urlR = '/pages/events/event?id=' + returnData.return.id;
+                                break;
+                            case 'classifieds':
+                                urlR = '/pages/classifieds/classified?id=' + returnData.return.id;
+                                break;
+                            default:
+                                urlR = '/pages/index/index';
+                                break;
                         }
-                    });
-                }
-            },
-            fail: function(res) {},
-            complete: function(res) {},
-        })
-    },
 
-    //redirect after the content was added
-    redirect: function(red) {
-        console.log(red)
-        var userData = user.getUser();
-        if (userData.account == 'registered') {
-            wx.redirectTo({
-                url: red,
-            });
-        } else {
-            wx.hideLoading();
-            wx.hideNavigationBarLoading();
-            wx.showModal({
-                title: 'No account',
-                content: 'You post without logging first, your comment will need to  be approuved by our team before being published',
-                confirmText: 'Ok',
-                showCancel: false,
-                success: function(res) {
-                    wx.redirectTo({
-                        url: '/pages/index/index',
-                    });
+                        //upload the images if there is some
+                        if (that.data.images.length) {
+                            var type = '';
+                            if (that.data.dataPost.type == 'review') {
+                                type = 'review';
+                            } else {
+                                type = 'listing';
+                            }
+
+                            var uploadTask = [];
+                            for (var i = 0; i < that.data.images.length; i++) {
+
+                                //send to the server
+                                if (type == 'listing') {
+                                    uploadTask[i] = wx.uploadFile({
+                                        url: app.globalData.urlApi + 'api.php?object=media&action=add&listing_id=' + res.data.obj.id + '&user_id=' + userData.uid + '&type=' + type,
+                                        filePath: that.data.images[i],
+                                        name: 'file',
+                                    })
+                                } else {
+                                    uploadTask[i] = wx.uploadFile({
+                                        url: app.globalData.urlApi + 'api.php?object=media&action=add&listing_id=' + res.data.obj.id + '&review_id=' + res.data.obj.id + '&user_id=' + userData.uid + '&type=' + type,
+                                        filePath: that.data.images[i],
+                                        name: 'file',
+                                    })
+                                }
+                            }
+
+                            for (var i = 0; i < that.data.images.length; i++) {
+                                var totalfinished = 0;
+                                uploadTask[i].onProgressUpdate(function(res) {
+                                    if (res.progress == 100) {
+                                        totalfinished++;
+                                    }
+                                    if (totalfinished == uploadTask.length) {
+                                        that.redirect(urlR);
+                                    }
+                                });
+                            }
+                        } else {
+                            that.redirect(urlR);
+                        }
+                    } else {
+                        wx.hideLoading();
+                        wx.hideNavigationBarLoading();
+
+                        wx.showModal({
+                            title: 'Error',
+                            content: res.data.message,
+                            confirmText: 'Ok',
+                            complete: function() {
+                                wx.hideLoading();
+                                wx: wx.hideNavigationBarLoading();
+                            }
+                        });
+                    }
                 },
                 fail: function(res) {},
                 complete: function(res) {},
             })
-        }
+        });
+    },
+
+    //redirect after the content was added
+    redirect: function(red) {
+        user.getUser(function(userData) {
+            if (userData.account == 'registered') {
+                wx.redirectTo({
+                    url: red,
+                });
+            } else {
+                wx.hideLoading();
+                wx.hideNavigationBarLoading();
+                wx.showModal({
+                    title: 'No account',
+                    content: 'You post without logging first, your comment will need to  be approuved by our team before being published',
+                    confirmText: 'Ok',
+                    showCancel: false,
+                    success: function(res) {
+                        wx.redirectTo({
+                            url: '/pages/index/index',
+                        });
+                    },
+                    fail: function(res) {},
+                    complete: function(res) {},
+                })
+            }
+        });
     },
 
     //add picture to the librairie
@@ -639,7 +563,8 @@ Page({
 
     //actionner of the search
     searchListing: function(event) {
-        this.setData({
+        var that = this;
+        that.setData({
             query: event.detail.value
         });
         this.searchF();
@@ -647,10 +572,11 @@ Page({
 
     //select a place for an event
     selectPlaceForEvent: function(e) {
-        var tmp = this.data.dataPost;
+        var that = this;
+        var tmp = that.data.dataPost;
         tmp.place_id = e.currentTarget.dataset.id;
 
-        this.setData({
+        that.setData({
             dataPost: tmp,
             action: "event3"
         })
@@ -659,111 +585,113 @@ Page({
     //select a listing for the comment
     selectComment: function(e) {
         var that = this;
-        var tmp = this.data.dataPost;
+        var tmp = that.data.dataPost;
         tmp.listing_id = e.currentTarget.dataset.id;
         tmp.review = 0;
         tmp.type = 'review';
 
         //test if already reviewed
-        var userData = user.getUser();
-        if (userData.uid > 0) {
-            wx.showNavigationBarLoading();
-            wx.showLoading({
-                title: 'Loading',
-                mask: true
-            });
-            wx.request({
-                url: app.globalData.urlApi + 'api.php?object=content&action=testReviewed&listing_id=' + tmp.listing_id + '&code=' + userData.wechatId,
-                method: 'GET',
-                success: function(res) {
-                    if (res.data.obj.result) {
-                        wx.showModal({
-                            title: 'Already reviewed',
-                            content: 'You already reviewed on this, thank you.',
-                            showCancel: false,
-                            confirmText: 'Ok',
-                            success: function(res) {},
-                            fail: function(res) {},
-                            complete: function(res) {},
-                        })
-                    } else {
-                        that.setData({
-                            dataPost: tmp
-                        });
-                        that.sendData();
-                    }
-                },
-                fail: function(res) {},
-                complete: function(res) {
-                    wx.hideLoading();
-                    wx.hideNavigationBarLoading();
-                },
-            })
-        } else {
-            that.setData({
-                dataPost: tmp
-            });
-            that.sendData();
-        }
+        var userData = user.getUser(function(userData) {
+            if (userData.uid > 0) {
+                wx.showNavigationBarLoading();
+                wx.showLoading({
+                    title: 'Loading',
+                    mask: true
+                });
+                app.callApi({
+                    url: app.globalData.urlApi + 'api.php?object=content&action=testReviewed&listing_id=' + tmp.listing_id,
+                    method: 'GET',
+                    success: function(res) {
+                        if (res.data.obj.result) {
+                            wx.showModal({
+                                title: 'Already reviewed',
+                                content: 'You already reviewed on this, thank you.',
+                                showCancel: false,
+                                confirmText: 'Ok',
+                                success: function(res) {},
+                                fail: function(res) {},
+                                complete: function(res) {},
+                            })
+                        } else {
+                            that.setData({
+                                dataPost: tmp
+                            });
+                            that.sendData();
+                        }
+                    },
+                    fail: function(res) {},
+                    complete: function(res) {
+                        wx.hideLoading();
+                        wx.hideNavigationBarLoading();
+                    },
+                })
+            } else {
+                that.setData({
+                    dataPost: tmp
+                });
+                that.sendData();
+            }
+        });
     },
 
     //select a listing of a review
     selectReview: function(e) {
         var that = this;
-        var tmp = this.data.dataPost;
+        var tmp = that.data.dataPost;
         tmp.listing_id = e.currentTarget.dataset.id;
         tmp.review = 1;
         tmp.type = 'review';
 
         //test if already reviewed
-        var userData = user.getUser();
-        if (userData.uid > 0) {
-            wx.showNavigationBarLoading();
-            wx.showLoading({
-                title: 'Loading',
-                mask: true
-            });
-            wx.request({
-                url: app.globalData.urlApi + 'api.php?object=content&action=testReviewed&listing_id=' + tmp.listing_id + '&code=' + userData.wechatId,
-                method: 'GET',
-                success: function(res) {
-                    if (res.data.obj.result) {
-                        wx.showModal({
-                            title: 'Already reviewed',
-                            content: 'You already reviewed on this, thank you.',
-                            showCancel: false,
-                            confirmText: 'Ok',
-                            success: function(res) {},
-                            fail: function(res) {},
-                            complete: function(res) {},
-                        })
-                    } else {
-                        var items = {
-                            environment: 5,
-                            quality: 5,
-                            service: 5,
-                            price: 5,
-                            expatready: 5
+        user.getUser(function(userData) {
+            if (userData.uid > 0) {
+                wx.showNavigationBarLoading();
+                wx.showLoading({
+                    title: 'Loading',
+                    mask: true
+                });
+                app.callApi({
+                    url: app.globalData.urlApi + 'api.php?object=content&action=testReviewed&listing_id=' + tmp.listing_id,
+                    method: 'GET',
+                    success: function(res) {
+                        if (res.data.obj.result) {
+                            wx.showModal({
+                                title: 'Already reviewed',
+                                content: 'You already reviewed on this, thank you.',
+                                showCancel: false,
+                                confirmText: 'Ok',
+                                success: function(res) {},
+                                fail: function(res) {},
+                                complete: function(res) {},
+                            })
+                        } else {
+                            var items = {
+                                environment: 5,
+                                quality: 5,
+                                service: 5,
+                                price: 5,
+                                expatready: 5
+                            }
+                            that.setData({
+                                items: items,
+                                dataPost: tmp,
+                                action: "ranking"
+                            })
                         }
-                        that.setData({
-                            items: items,
-                            dataPost: tmp,
-                            action: "ranking"
-                        })
-                    }
-                },
-                fail: function(res) {},
-                complete: function(res) {
-                    wx.hideLoading();
-                    wx.hideNavigationBarLoading();
-                },
-            })
-        } else {
-            this.setData({
-                dataPost: tmp,
-                action: "ranking"
-            })
-        }
+                    },
+                    fail: function(res) {},
+                    complete: function(res) {
+                        wx.hideLoading();
+                        wx.hideNavigationBarLoading();
+                    },
+                })
+            } else {
+                that.setData({
+                    dataPost: tmp,
+                    action: "ranking"
+                })
+            }
+        });
     },
     classifiedRadioChange: function(e) {
         var that = this;
@@ -777,17 +705,25 @@ Page({
 
     //when click on rater start
     bindchangeStars(e) {
+        var that = this;
         console.log(e);
-        var tmp = this.data.rating;
+        var tmp = that.data.rating;
         tmp[e.currentTarget.id] = e.detail.value;
-        this.setData({
+        that.setData({
             rating: tmp
         })
     },
 
+    mapEvent(e) {
+        console.log(e);
+    },
+
     //back button pressed
     back(e) {
-        this.setData({
+        var that = this;
+        that.setItems();
+        that.setData({
+            skip: false,
             action: e.currentTarget.dataset.action
         })
     },
@@ -798,6 +734,12 @@ Page({
     onLoad: function(options) {
         var that = this;
 
+        var s = wx.getStorageSync('dataPost')
+        if (s == {}) {
+
+        }
+        wx.setStorageSync('dataPost', {});
+
         if (typeof options.type != 'undefined') {
             that.setData({
                 dataPost: {
@@ -805,14 +747,8 @@ Page({
                 }
             })
         }
-        wx.showNavigationBarLoading();
-        wx.showLoading({
-            title: 'Loading',
-            mask: true
-        });
-        var userData = user.getUser('/pages/addListing/addListing');
 
-        if (userData) {
+        user.getUser(function(userData) {
             that.setData({
                 user: userData
             });
@@ -851,7 +787,8 @@ Page({
             }
             wx.hideLoading();
             wx.hideNavigationBarLoading();
-        }
+        });
+
     },
 
     /**

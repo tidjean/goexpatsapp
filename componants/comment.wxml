@@ -1,4 +1,11 @@
 <view class="art-item" bindtap='click'>
+    <!-- CONTROL -->
+    <view class="control" wx:if="{{art.owner}}">
+        <wux-icon type="md-images" size="20" catchtap="gallery" />
+        <wux-icon type="md-create" size="20" catchtap="edit" />
+        <wux-icon type="md-trash" size="20" catchtap="delete" />
+    </view>
+
     <view>
         <view class='user'>
             <view class='photo'>
@@ -11,7 +18,7 @@
     </view>
     <view class="">
         <view>
-            <text class="">{{art.title}}</text>
+            <text class="">{{art.titleReview}}</text>
         </view>
     </view>
     <view wx:if='{{art.comment}}'>

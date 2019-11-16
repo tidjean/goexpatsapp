@@ -1,6 +1,6 @@
     var app = getApp();
 
-    function login(url) {
+    function login(fnExec) {
         wx.login({
             success: function(resL) {
                 var code = resL.code;
@@ -27,20 +27,7 @@
 
                                             tmp.location = resLocation,
                                                 tmp.account = 'registered';
-                                            // getHongbao(tmp.uid, tmp.wechatId);
-                                            if (tmp.forceEmail && url != '/pages/account/account' && url != '/pages/account/account?reload=1') {
-                                                wx.showModal({
-                                                    title: 'Change your infos',
-                                                    content: 'Dear user, for the safety of your account please update your account details with a valid email and choose a login.',
-                                                    showCancel: false,
-                                                    confirmText: 'Ok',
-                                                    success: function(res) {
-                                                        wx.navigateTo({
-                                                            url: '/pages/account/account'
-                                                        })
-                                                    }
-                                                })
-                                            }
+
                                         } else {
                                             tmp = usr.userInfo;
                                             tmp.code = res2.data.code;
@@ -52,12 +39,8 @@
 
                                         tmp.session = makeSession();
                                         app.user = tmp;
-                                        if (url != '') {
-                                            wx.redirectTo({
-                                                url: url,
-                                            })
-                                        }
-                                        return tmp;
+
+                                        fnExec(app.user);
                                     },
                                     fail: function() {
                                         app.user = {
@@ -68,11 +51,7 @@
                                             location: resLocation,
                                             nickName: usr.userInfo.nickName
                                         };
-                                        if (url != '') {
-                                            wx.redirectTo({
-                                                url: url,
-                                            })
-                                        }
+                                        fnExec(app.user);
                                     }
                                 })
                             },
@@ -86,11 +65,7 @@
                                     uid: 1,
                                     location: resLocation,
                                 };
-                                if (url != '') {
-                                    wx.redirectTo({
-                                        url: url,
-                                    })
-                                }
+                                fnExec(app.user);
                             }
                         });
                     },
@@ -104,11 +79,7 @@
                     session: makeSession(),
                     uid: 1,
                 };
-                if (url != '') {
-                    wx.redirectTo({
-                        url: url,
-                    })
-                }
+                fnExec(app.user);
             }
         })
     }
@@ -123,39 +94,26 @@
         return text;
     }
 
-    function getUser(url, force = false) {
-        // return {
-        //             wechatId: 'undefined',
-        //             nickName: 'nouser',
-        //             account: 'noPermission',
-        //             session: makeSession(),
-        //             uid: 1,
-        //         };
+    function getUser(fnExec = function() {}) {
+
         var app = getApp();
         var user = app.user;
 
-        if (force) {
-            user = null;
-        }
         if (user == null) {
-            login(url);
+            login(fnExec);
             return user;
         } else {
             // if (user.account == 'register') {
             //     getHongbao(user.uid, user.wechatId);
             // }
-            tracking(user, url)
+            fnExec(app.user);
+            // tracking();
             return user;
         }
     }
 
-    function tracking(userData, url, params) {
-        if (url == '' || typeof url === "undefined") {
-            return;
-        }
-        if (userData == '' || typeof userData === "undefined") {
-            return;
-        }
+    function tracking() {
+
         var url2 = url.split('=');
         url2 = url2.slice(1);
         var dataCounter = {
@@ -177,8 +135,7 @@
     function getHongbao(uid, openId) {
         wx.request({
             url: app.globalData.urlApi + 'api.php?object=user&action=hongbao&id=' + uid + '&openId=' + openId,
-            success: function(res) {
-            },
+            success: function(res) {},
         })
     }
 
