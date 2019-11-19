@@ -190,8 +190,7 @@ Page({
                         iconPath: '/pictures/infos_icons/here.png'
                     }],
                 });
-                wx.hideLoading();
-                wx.hideNavigationBarLoading();
+                app.loading(false);
             }
         });
     },

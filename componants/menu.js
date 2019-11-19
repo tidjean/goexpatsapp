@@ -13,7 +13,8 @@ Component({
         animeTop: Boolean,
         position: String,
         submenuH: Number,
-        accountImg: String
+        accountImg: String,
+        animationData: Object
     },
 
     /**
@@ -27,7 +28,8 @@ Component({
         animeTop: false,
         position: 'down',
         submenuH: 0,
-        accountImg: '../pictures/menu/account.png'
+        accountImg: '../pictures/menu/account.png',
+        animationData: {}
     },
 
     /**
@@ -178,57 +180,31 @@ Component({
                 });
             }
         },
-        release() {
+        scrollToTop: function(h) {
             var that = this;
-            if (that.data.offset <= (that.data.height - 100)) {
-                that.setData({
-                    animeTop: true,
-                    lastTouch: 0,
-                })
-                that.scrollToTop();
-            } else {
-                that.setData({
-                    animeTop: true,
-                    lastTouch: 0,
-                })
-                that.scrollToBottom();
-            }
-        },
-        scrollToTop: function() {
-            var that = this;
-            if (that.data.offset > (that.data.height) - that.data.submenuH) {
-
-                setTimeout(() => {
-                    that.setData({
-                        offset: that.data.offset - 10
-                    })
-                    that.scrollToTop();
-                }, 1)
-            } else {
-                that.setData({
-                    animeTop: false,
-                    position: 'top'
-                })
-            }
-
+            var a = wx.createAnimation({
+                duration: 400,
+                timingFunction: 'ease-in-out',
+                delay: 0,
+            })
+            a.top(that.data.height - that.data.submenuH).step()
+            that.setData({
+                animationData: a.export(),
+                position: 'top'
+            })
         },
         scrollToBottom: function() {
             var that = this;
-            if (that.data.offset < that.data.height) {
-
-                setTimeout(() => {
-                    that.setData({
-                        offset: that.data.offset + 10
-                    })
-                    that.scrollToBottom();
-                }, 1)
-            } else {
-                that.setData({
-                    animeTop: false,
-                    position: 'down'
-                })
-            }
-
+            var a = wx.createAnimation({
+                duration: 400,
+                timingFunction: 'ease-in-out',
+                delay: 0,
+            })
+            a.top(that.data.height).step()
+            that.setData({
+                animationData: a.export(),
+                position: 'down'
+            })
         },
         openClose() {
             if (this.data.position == 'top') {
@@ -260,21 +236,10 @@ Component({
                         height: res.windowHeight - diff,
                         submenuH: restRect[1].height
                     })
-                    // if (that.data.position == 'top') {
-                    //     var diff = that.data.height - that.data.submenuH;
-                    //     console.log(that.data.offset, diff)
-                    //     that.setData({
-                    //         offset: that.data.height - that.data.submenuH
-                    //     })
-                    //     console.log(that.data.offset)
-                    //     setTimeout(() => {
-                    //         that.scrollToBottom();
-                    //     }, 1500)
-                    // }
                 });
             },
         })
-        
+
 
         user.getUser(function(userData) {
             if (userData.account == 'registered') {
@@ -282,12 +247,13 @@ Component({
                 var url = app.globalData.urlApi + app.globalData.imagePath + 'profile/' + userData.uid + '.png?v=' + version;
 
                 //test if the user need to change his email.
-                
+
                 that.setData({
                     accountImg: url,
                     badge: userData.forceEmail
                 })
             }
         });
+        console.log(that.data.position)
     }
 })

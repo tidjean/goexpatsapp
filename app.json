@@ -30,7 +30,14 @@
         "pages/page/go",
         "pages/gallery/gallery",
         "pages/addListing/place2",
-        "pages/addListing/place3"
+        "pages/addListing/place3",
+        "pages/addListing/event1",
+        "pages/addListing/event2",
+        "pages/addListing/event3",
+        "pages/addListing/review1",
+        "pages/addListing/review2",
+        "pages/addListing/classified1",
+        "pages/addListing/classified2"
     ],
     "window": {
         "backgroundTextStyle": "light",

@@ -1,0 +1,25 @@
+<view class="container no-padding">
+    <wux-search-bar clear focus placeholder="Search" bind:confirm="searchListing" cancelText="" />
+
+    <!-- RESULTS -->
+    <wux-accordion-group title="Results:" accordion wx:if="{{items.places.length > 0 || items.events.length > 0 || items.articles.length > 0 || items.classifieds.length > 0}}">
+        <wux-accordion title="Places ({{items.places.length}})">
+            <place wx:for="{{items.places}}" wx:key="art.id" wx:for-item="art" art="{{art}}" noaction bindtap="selectReview" data-id="{{art.id}}"></place>
+        </wux-accordion>
+        <wux-accordion title="Events ({{items.events.length}})">
+            <event wx:for="{{items.events}}" wx:key="art.id" wx:for-item="art" art="{{art}}" bindtap="selectComment" data-id="{{art.id}}" noaction></event>
+        </wux-accordion>
+        <wux-accordion title=" Articles ({{items.articles.length}})">
+            <art wx:for="{{items.articles}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></art>
+        </wux-accordion>
+        <wux-accordion title=" Articles ({{items.classifieds.length}})">
+            <classified wx:for="{{items.classifieds}}" wx:key="art.id" wx:for-item="art" art="{{art}}" noaction bindtap="selectComment" data-id="{{art.id}}"></classified>
+        </wux-accordion>
+    </wux-accordion-group>
+    <view wx:else>
+        Please search for a place, event, article or classified to review or comment to.
+    </view>
+    <view class="separator"></view>
+
+    <wux-divider text="Back" bindtap="back" data-action="main" />
+</view>

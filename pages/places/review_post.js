@@ -85,7 +85,7 @@ Page({
 
                                 //send to the server
                                 uploadTask[i] = wx.uploadFile({
-                                    url: app.globalData.urlApi + 'api.php?object=media&action=add&listing_id=' + dataPost.listing_id + '&rid=' + res.data.obj.id + '&user_id=' + userData.uid + '&type=review',
+                                    url: app.globalData.urlApi + 'api.php?object=media&action=add&listing_id=' + dataPost.listing_id + '&review_id=' + res.data.obj.id + '&user_id=' + userData.uid + '&type=review',
                                     filePath: that.data.images[i],
                                     name: 'file',
                                 })

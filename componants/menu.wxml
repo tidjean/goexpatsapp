@@ -4,10 +4,10 @@
     <!-- <image src="../pictures/menu/report.png" bindtap='report'> </image> -->
 </view>
 
-<view class="outBox" wx:if="{{position == 'top'}}" bindtap="openClose">
+<view  class="outBox" wx:if="{{position == 'top'}}" bindtap="openClose">
 </view>
 
-<view class="menu_bottom" disable-scroll="{{true}}" bindtouchmove="slide" style="top:{{offset}}px" bindtouchend="release">
+<view animation="{{animationData}}" class="menu_bottom" disable-scroll="{{true}}" bindtouchmove="slide" style="top:{{offset}}px" >
 
     <view id="mainmenu">
         <image class="banner" src="/pictures/menu/banner.png" bindtap="openClose" />
@@ -26,11 +26,11 @@
                     </button>
                 </view>
 
-                <view class="display-menu-item" disable-scroll="{{true}}" bindtouchmove="slide" bindtouchend="release" bindtap="openClose">
+                <view class="display-menu-item" disable-scroll="{{true}}" bindtouchmove="slide" bindtap="openClose">
                     <button class='share' plain="0">
                         <wux-icon type="md-menu" size="40" color="white" />
-                        <text class="text_link" wx:if="{{position=='down'}}">Open menu</text>
-                        <text class="text_link" wx:else>Close menu</text>
+                        <text class="text_link" wx:if="{{position=='top'}}">Close menu</text>
+                        <text class="text_link" wx:else>Open menu</text>
                     </button>
                 </view>
 

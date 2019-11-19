@@ -3,7 +3,7 @@
 
      <wux-search-bar clear placeholder="Search" cancelText="Cancel" class="search" bind:confirm="search" />
     <image class="banner" src="/pictures/menu/banner.png" />
-    <menu position="top"></menu>
+    <menu></menu>
     <view class="separator"></view>
 
     <view class="container_index">

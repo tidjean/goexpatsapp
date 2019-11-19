@@ -1,5 +1,5 @@
 <!--place.wxml-->
-<view class="container" wx:if="{{place.id}}">
+<view class="container" wx:if="{{place.id}}" animation="{{animationData}}" style="transform:scale(0,0)">
     <menu></menu>
     <view style="width:100%" wx:if="{{place.pictures.length}}" class="showPicture" bindtap="showPicture">
         <swiper autoplay class="cover_picture_swiper" autoplay circular interval="8000" duration="750">

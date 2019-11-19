@@ -1,263 +1,36 @@
-<wux-calendar id="wux-calendar" options="{{items.options}}" />
-<view>
-    <!-- MAIN -->
-    <view class="container">
-        <form bindsubmit="formSubmit">
-            <view class="inputContnaire first left">
-                <input placeholder='Write a caption' name='title' value="{{dataPost.title}}" focus="{{true}}"></input>
-            </view>
-            <textarea maxlength="400" placeholder="Share with us some details" name="comment" value='{{dataPost.comment}}' bindinput="textarea">
-            </textarea>
-            <view class="separator"></view>
-
-            <view class="title1">
-                Pictures (9max):
-            </view>
-            <view class="bulle images">
-                <view wx:for="{{images}}" wx:for-item="image" wx:key="$index" class="imageCont">
-                    <image src="{{image}}" mode="aspectFill" bindtap="imageClick" data-i="{{index}}"></image>
-                </view>
-                <view class="imageCont" bindtap='addPicture' wx:if="{{images.length < 9}}">
-                    <image mode="scaleToFill" src="/pictures/buttons/apn.png"></image>
-                </view>
-                <view wx:if="{{images.length}}">Click on the picture to remove it or display it.</view>
-            </view>
-            <view class="separator"></view>
-
-            <view class="inputContnaire first left" wx:if="{{user.account != 'registered'}}">
-                <input class="section" name="alias" placeholder="Enter your speudo" value="{{dataPost.title}}" />
-            </view>
-            <view class="separator"></view>
-
-            <view class="btn-area">
-                <button form-type='submit'>
-                    Next
-                </button>
-            </view>
-            <view class="separator"></view>
-        </form>
-    </view>
-
-    <!-- EVENT -->
-    <view wx:if="{{action=='event1'}}" class="container">
-        <view class="separator"></view>
-
-        <wux-calendar id="wux-calendar" />
-
-        <wux-cell-group title="Event date">
-            <wux-cell title="Date" extra="{{ dataPost.date }}" bind:click="openCalendar" is-link></wux-cell>
-
-            <wux-picker toolbar="{{items.toolbar}}" options="{{ items.times }}" value="{{ items.valueTime }}" bind:confirm="validTime">
-                <wux-cell title="Time" is-link extra="{{ dataPost.time }}"></wux-cell>
-            </wux-picker>
-        </wux-cell-group>
-        <view class="separator"></view>
-
-        <view wx:if="{{skip}}">
-            Please enter a date for your event.
+<view class="container">
+    <form bindsubmit="formSubmit">
+        <view class="inputContnaire first left">
+            <input placeholder='Write a caption' name='title' value="{{dataPost.title}}" focus="{{true}}"></input>
         </view>
-        <view class="btn-area" wx:if="{{!skip}}">
-            <button bindtap="validEvent1">
-                Next
-            </button>
+        <textarea maxlength="400" placeholder="Share with us some details" name="comment" value='{{dataPost.comment}}' bindinput="textarea">
+        </textarea>
+        <view class="separator"></view>
+
+        <view class="title1">
+            Pictures (9max):
+        </view>
+        <view class="bulle images">
+            <view wx:for="{{images}}" wx:for-item="image" wx:key="$index" class="imageCont">
+                <image src="{{image}}" mode="aspectFill" bindtap="imageClick" data-i="{{index}}"></image>
+            </view>
+            <view class="imageCont" bindtap='addPicture' wx:if="{{images.length < 9}}">
+                <image mode="scaleToFill" src="/pictures/buttons/apn.png"></image>
+            </view>
+            <view wx:if="{{images.length}}">Click on the picture to remove it or display it.</view>
         </view>
         <view class="separator"></view>
 
-        <wux-divider text="Back" bindtap="back" data-action="main" />
-        <view class="separator"></view>
-    </view>
-
-    <!-- EVENT 2 -->
-    <view wx:if="{{action=='event2'}}" class="container no-padding">
-        <wux-search-bar clear focus placeholder="Search" bind:confirm="searchListing" cancelText="" />
-        <view class="separator"></view>
-
-        <!-- RESULTS -->
-        <view>
-            <view class="arc-container">
-                <place wx:for="{{items.places}}" wx:key="art.id" wx:for-item="art" art="{{art}}" noaction bindtap="selectPlaceForEvent" data-id="{{art.id}}"></place>
-            </view>
+        <view class="inputContnaire first left" wx:if="{{user.account != 'registered'}}">
+            <input class="section" name="alias" placeholder="Enter your speudo" value="{{dataPost.title}}" />
         </view>
         <view class="separator"></view>
-
 
         <view class="btn-area">
-            <button bindtap="validEvent2">
-                Skip
-            </button>
-        </view>
-        <view class="separator"></view>
-
-        <wux-divider text="Back" bindtap="back" data-action="event1" />
-        <view class="separator"></view>
-    </view>
-
-    <!-- EVENT 3 -->
-    <view wx:if="{{action=='event3'}}" class="container">
-        <view class="separator"></view>
-        <view class="title1">
-            Details:
-        </view>
-        <form bindsubmit="validEvent3">
-            <view class="bulle">
-                <view class="inputContnaire first left">
-                    <input placeholder='Contact name' name="name"></input>
-                </view>
-                <view class="inputContnaire left">
-                    <input placeholder='Event price ' name="price"></input>
-                </view>
-                <view class="inputContnaire left">
-                    <input placeholder='Phone number ' name="phone"></input>
-                </view>
-                <view class="inputContnaire left">
-                    <input placeholder='Email ' name="email"></input>
-                </view>
-                <view class="inputContnaire left">
-                    <input placeholder='Wechat ID ' name="wechat"></input>
-                </view>
-                <view class="inputContnaire left">
-                    <input placeholder='Website ' name="website"></input>
-                </view>
-            </view>
-            <view class="separator"></view>
-
-            <view class="btn-area">
-                <button form-type='submit'>
-                    Add the event
-                </button>
-            </view>
-            <view class="separator"></view>
-
-            <wux-divider text="Back" bindtap="back" data-action="event2" />
-            <view class="separator"></view>
-
-        </form>
-    </view>
-
-    <!-- REVIEW -->
-    <view wx:if="{{action=='review'}}" class="container no-padding">
-        <wux-search-bar clear focus placeholder="Search" bind:confirm="searchListing" cancelText="" />
-
-        <!-- RESULTS -->
-        <wux-accordion-group title="Results:" accordion>
-            <wux-accordion title="Places ({{items.places.length}})">
-                <place wx:for="{{items.places}}" wx:key="art.id" wx:for-item="art" art="{{art}}" noaction bindtap="selectReview" data-id="{{art.id}}"></place>
-            </wux-accordion>
-            <wux-accordion title="Events ({{items.events.length}})">
-                <event wx:for="{{items.events}}" wx:key="art.id" wx:for-item="art" art="{{art}}" bindtap="selectComment" data-id="{{art.id}}" noaction></event>
-            </wux-accordion>
-            <wux-accordion title=" Articles ({{items.articles.length}})">
-                <art wx:for="{{items.articles}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></art>
-            </wux-accordion>
-            <wux-accordion title=" Articles ({{items.classifieds.length}})">
-                <classified wx:for="{{items.classifieds}}" wx:key="art.id" wx:for-item="art" art="{{art}}" noaction bindtap="selectComment" data-id="{{art.id}}"></classified>
-            </wux-accordion>
-        </wux-accordion-group>
-        <view class="separator"></view>
-
-        <wux-divider text="Back" bindtap="back" data-action="main" />
-    </view>
-
-    <!-- RATING -->
-    <view wx:if="{{action=='ranking'}}" class="container">
-        <view class="separator"></view>
-        <form bindsubmit="validReview">
-
-            <wux-cell-group title="Rating">
-                <wux-cell title="Environmement" hover-class="none">
-                    <wux-rater slot="footer" allow-half allow-clear allow-touch-move default-value="{{ items.environment }}" bind:change="bindchangeStars" id="environment" />
-                </wux-cell>
-                <wux-cell title="Quality" hover-class="none">
-                    <wux-rater slot="footer" allow-half allow-clear allow-touch-move default-value="{{ items.quality }}" bind:change="bindchangeStars" id="quality" />
-                </wux-cell>
-                <wux-cell title="Service" hover-class="none">
-                    <wux-rater slot="footer" allow-half allow-clear allow-touch-move default-value="{{ items.service }}" bind:change="bindchangeStars" id="service" />
-                </wux-cell>
-                <wux-cell title="Price" hover-class="none">
-                    <wux-rater slot="footer" allow-half allow-clear allow-touch-move default-value="{{ items.price }}" bind:change="bindchangeStars" id="price" />
-                </wux-cell>
-                <wux-cell title="Expatready" hover-class="none">
-                    <wux-rater slot="footer" allow-half allow-clear allow-touch-move default-value="{{ items.expatready }}" bind:change="bindchangeStars" id="expatready" />
-                </wux-cell>
-            </wux-cell-group>
-            <view class="separator"></view>
-
-            <view class="btn-area">
-                <button form-type='submit'>
-                    Add my review
-                </button>
-            </view>
-            <view class="separator"></view>
-
-            <wux-divider text="Back" bindtap="back" data-action="review" />
-
-        </form>
-    </view>
-
-    <!-- CLASSIFIED 1-->
-    <view wx:if="{{action=='classified1'}}" class="container">
-        <view class="separator"></view>
-        <view class="separator"></view>
-        <view class="title1">
-            Classified type:
-        </view>
-        <view class="bulle">
-            <radio-group class="radio-group" bindchange="classifiedRadioChange">
-                <view wx:for="{{items}}" class="checkbox">
-                    <label class="radio">
-                        <radio value="{{item.value}}" checked="{{item.checked}}" color="#4878c0" />{{item.text}}
-                    </label>
-                </view>
-            </radio-group>
-        </view>
-        <view class="separator"></view>
-
-        <view class="btn-area" wx:if="{{!skip}}">
-            <button bindtap="validClassified1">
+            <button form-type='submit'>
                 Next
             </button>
         </view>
         <view class="separator"></view>
-
-        <wux-divider text="Back" bindtap="back" data-action="main" />
-    </view>
-
-    <!-- CLASSIFIED 2-->
-    <view wx:if="{{action=='classified2'}}" class="container">
-        <view class="separator"></view>
-        <view class="title1">
-            Contact infos:
-        </view>
-        <form bindsubmit="validClassified2">
-            <view class="bulle">
-                <view class="inputContnaire first left">
-                    <input placeholder='Contact name' name="name"></input>
-                </view>
-                <view class="inputContnaire left">
-                    <input placeholder='Phone number ' name="phone"></input>
-                </view>
-                <view class="inputContnaire left">
-                    <input placeholder='Email ' name="email"></input>
-                </view>
-                <view class="inputContnaire left">
-                    <input placeholder='Wechat ID ' name="wechat"></input>
-                </view>
-                <view class="inputContnaire left">
-                    <input placeholder='Website ' name="website"></input>
-                </view>
-            </view>
-            <view class="separator"></view>
-
-            <view class="btn-area">
-                <button form-type='submit'>
-                    Add the classified
-                </button>
-            </view>
-            <view class="separator"></view>
-
-            <wux-divider text="Back" bindtap="back" data-action="classified1" />
-            <view class="separator"></view>
-
-        </form>
-    </view>
+    </form>
 </view>

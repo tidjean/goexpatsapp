@@ -25,6 +25,7 @@ App({
 
     //call api
     callApi(data) {
+        var app = getApp();
         var user = require('/services/user.js');
         user.getUser(function(userData) {
             data.url += '&code=' + userData.wechatId

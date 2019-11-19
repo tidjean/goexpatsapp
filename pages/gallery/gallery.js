@@ -126,11 +126,11 @@ Page({
         wx.request({
             url: app.globalData.urlApi + 'api.php?object=media&action=delete&id=' + id,
             method: 'GET',
-            success: function (res) {
+            success: function(res) {
                 that.getPictures();
             },
-            fail: function (res) { },
-            complete: function (res) {
+            fail: function(res) {},
+            complete: function(res) {
                 wx.hideLoading();
                 wx.hideNavigationBarLoading();
             },
@@ -147,7 +147,7 @@ Page({
     uploadPictures() {
         var that = this;
         var uploadTask = [];
-        var userData = user.getUser();
+
 
         //set the pictures list empty
         that.setData({
@@ -164,34 +164,36 @@ Page({
                     title: 'Uploading...',
                     mask: true,
                 });
-                for (var i = 0; i < res.tempFilePaths.length; i++) {
+                user.getUser(function(userData) {
 
-                    //send to the server
-                    uploadTask[i] = wx.uploadFile({
-                        url: app.globalData.urlApi + 'api.php?object=media&action=add&listing_id=' + that.data.lid + '&user_id=' + userData.uid + '&type=listing&rid=' + that.data.rid,
-                        filePath: res.tempFilePaths[i],
-                        name: 'file',
-                    })
-                }
+                    for (var i = 0; i < res.tempFilePaths.length; i++) {
 
-                for (var i = 0; i < res.tempFilePaths.length; i++) {
-                    var totalfinished = 0;
-                    uploadTask[i].onProgressUpdate(function (res) {
-                        if (res.progress == 100) {
-                            totalfinished++;
-                        }
-                        if (totalfinished == uploadTask.length) {
-                            setTimeout(function (){
-                                that.getPictures();
-                            }, 1000);
-                        }
-                    });
-                }
+                        //send to the server
+                        uploadTask[i] = wx.uploadFile({
+                            url: app.globalData.urlApi + 'api.php?object=media&action=add&listing_id=' + that.data.lid + '&user_id=' + userData.uid + '&type=listing&review_id=' + that.data.rid,
+                            filePath: res.tempFilePaths[i],
+                            name: 'file',
+                        })
+                    }
 
+                    for (var i = 0; i < res.tempFilePaths.length; i++) {
+                        var totalfinished = 0;
+                        uploadTask[i].onProgressUpdate(function(res) {
+                            if (res.progress == 100) {
+                                totalfinished++;
+                            }
+                            if (totalfinished == uploadTask.length) {
+                                setTimeout(function() {
+                                    that.getPictures();
+                                }, 1000);
+                            }
+                        });
+                    }
+                });
             }
         })
 
-        
+
     },
     /**
      * Lifecycle function--Called when page load

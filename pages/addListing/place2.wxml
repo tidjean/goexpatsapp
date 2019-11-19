@@ -16,7 +16,7 @@
 
     <form bindsubmit="validPlace2">
         <view wx:if="{{showMap}}">
-            <map id="map" latitude="{{itemsPlace2.map.lat}}" longitude="{{itemsPlace2.map.long}}" scale="{{items.map.scale}}" bindregionchange="mapChange">
+            <map id="map" latitude="{{itemsPlace2.map.lat}}" longitude="{{itemsPlace2.map.long}}" scale="{{itemsPlace2.map.scale}}" bindregionchange="mapChange">
                 <cover-image class="mapCover" src="/pictures/infos_icons/here.png">
                 </cover-image>
             </map>
@@ -25,10 +25,10 @@
 
             <view class="bulle">
                 <view class="inputContnaire first left">
-                    <input placeholder='English/Pinyin Address' name="en_add" value="{{itemsPlace2.en_add}}"></input>
+                    <input placeholder='English/Pinyin Address'  bindblur="inputChange" data-name="en_add" value="{{itemsPlace2.en_add}}" ></input>
                 </view>
                 <view class="inputContnaire left">
-                    <input placeholder='Chinese Address ' name="cn_add" value="{{itemsPlace2.cn_add}}"></input>
+                    <input placeholder='Chinese Address ' bindblur="inputChange" data-name="cn_add" value="{{itemsPlace2.cn_add}}"></input>
                 </view>
             </view>
         </view>

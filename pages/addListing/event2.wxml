@@ -1,0 +1,23 @@
+<view class="container no-padding">
+    <wux-search-bar clear focus placeholder="Search" bind:confirm="searchListing" cancelText="" />
+    <view class="separator"></view>
+
+    <!-- RESULTS -->
+    <view>
+        <view class="arc-container">
+            <place wx:for="{{items.places}}" wx:key="art.id" wx:for-item="art" art="{{art}}" noaction bindtap="selectPlaceForEvent" data-id="{{art.id}}"></place>
+        </view>
+    </view>
+    <view class="separator"></view>
+
+
+    <view class="btn-area">
+        <button bindtap="validEvent2">
+            Skip
+        </button>
+    </view>
+    <view class="separator"></view>
+
+    <wux-divider text="Back" bindtap="back" data-action="event1" />
+    <view class="separator"></view>
+</view>

@@ -68,6 +68,7 @@ Page({
     },
     onLoad: function() {
         var that = this;
+        console.log('asdfas');
         wx.showNavigationBarLoading();
         user.getUser(function (user){
             app.callApi({

@@ -29,6 +29,17 @@ Page({
         })
 
     },
+    inputChange(e) {
+        var that = this
+        var s = wx.getStorageSync('dataPost')
+        s[e.currentTarget.dataset.name] = e.detail.value
+        wx.setStorageSync('dataPost', s)
+    },
+    back() {
+        wx.navigateBack({
+            delta: 1,
+        })
+    },
     validPlace2() {
         wx.navigateTo({
             url: 'place3',
@@ -76,14 +87,21 @@ Page({
                 map: {
                     lat: lat,
                     long: long,
-                    scale: 11,
+                    scale:11,
                 },
                 en_add: '',
                 cn_add: ''
             }
 
+            var list = ['en_add', 'cn_add']
+            for (var i = 0; i < list.length; i++) {
+                if (typeof s[list[i]] != 'undefined') {
+                    items[list[i]] = s[list[i]];
+                }
+            }
+
             if (typeof s.addressStatus != 'undefined') {
-                if (s.addressStatus.includes('online-service')) {
+                if (s.addressStatus.includes('online-service-delivery')) {
                     items.checkboxValues[0].checked = true;
                 }
                 if (s.addressStatus.includes('physical-store')) {
