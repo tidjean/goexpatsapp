@@ -1,6 +1,11 @@
     var app = getApp();
 
     function login(fnExec) {
+        var session = makeSession();
+        if (app.session == ''){
+        app.session = session
+        }
+
         wx.login({
             success: function(resL) {
                 var code = resL.code;
@@ -17,7 +22,7 @@
                                 };
                                 //get info from api
                                 return wx.request({
-                                    url: app.globalData.urlApi + 'api.php?object=user&action=get',
+                                    url: app.globalData.urlApi + 'index.php?option=com_goexpatsapi&object=user&action=get&session=' + session,
                                     method: 'POST',
                                     data: data,
                                     success: function(res2) {
@@ -33,11 +38,11 @@
                                             tmp.code = res2.data.code;
                                             tmp.uid = 1;
                                             tmp.location = resLocation,
-                                                tmp.wechatId = 'undefined';
+                                            tmp.wechatId = res2.data.code;
                                             tmp.account = 'noregistered';
                                         }
 
-                                        tmp.session = makeSession();
+                                        tmp.session = session;
                                         app.user = tmp;
 
                                         fnExec(app.user);
@@ -45,9 +50,9 @@
                                     fail: function() {
                                         app.user = {
                                             account: 'noregistered',
-                                            uid: 1,
-                                            wechatId: 'undefined',
-                                            session: makeSession(),
+                                            uid: 1, 
+                                            wechatId :res2.data.code,
+                                            session: session,
                                             location: resLocation,
                                             nickName: usr.userInfo.nickName
                                         };
@@ -60,8 +65,7 @@
                                     nickName: 'nouser',
                                     wechatId: 'undefined',
                                     account: 'noPermission',
-                                    session: makeSession(),
-                                    session: makeSession(),
+                                    session: session,
                                     uid: 1,
                                     location: resLocation,
                                 };
@@ -76,7 +80,7 @@
                     wechatId: 'undefined',
                     nickName: 'nouser',
                     account: 'noPermission',
-                    session: makeSession(),
+                    session: session,
                     uid: 1,
                 };
                 fnExec(app.user);
@@ -124,19 +128,19 @@
             time: new Date().toISOString().slice(0, 19).replace('T', ' '),
             location: userData.location
         }
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=content&action=counter',
-            data: dataCounter,
-            method: 'POST',
-            dataType: 'json',
-        })
+        // app.callApi({
+        //     url: 'object=content&action=counter',
+        //     data: dataCounter,
+        //     method: 'POST',
+        //     dataType: 'json',
+        // })
     }
 
     function getHongbao(uid, openId) {
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=user&action=hongbao&id=' + uid + '&openId=' + openId,
-            success: function(res) {},
-        })
+        // app.callApi({
+        //     url: 'object=user&action=hongbao&id=' + uid + '&openId=' + openId,
+        //     success: function(res) {},
+        // })
     }
 
     module.exports.getUser = getUser;

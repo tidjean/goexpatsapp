@@ -53,14 +53,14 @@
 					"id": 0,
 					"name": "place",
 					"pathName": "pages/places/place",
-					"query": "id=2294",
+					"query": "id=2931",
 					"scene": null
 				},
 				{
 					"id": 1,
 					"name": "event",
 					"pathName": "pages/events/event",
-					"query": "id=7654",
+					"query": "id=3249",
 					"scene": null
 				},
 				{
@@ -118,7 +118,8 @@
 					"id": 10,
 					"name": "article",
 					"pathName": "pages/arts/art",
-					"query": "id=3555"
+					"query": "id=1604",
+					"scene": null
 				},
 				{
 					"id": 11,

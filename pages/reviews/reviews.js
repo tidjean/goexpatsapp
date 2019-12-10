@@ -12,12 +12,11 @@ Page({
         gal: {}
     },
     goto: function(event) {
-        console.log(event)
         wx.navigateTo({
             url: '../places/place?id=' + event.currentTarget.dataset.id
         })
     },
-    addReview: function () {
+    addReview: function() {
         wx.navigateTo({
             url: '/pages/addListing/addListing?type=review'
         })
@@ -27,17 +26,10 @@ Page({
      */
     onLoad: function(options) {
         var that = this;
-        wx.showLoading({
-            title: 'Loading ....',
-            mask: true
-        });
-        wx.showNavigationBarLoading();
-
-        console.log('tstart')
-        // user.tracking(user.getUser(), '/page/reviews/review');
+        app.loading()
 
         app.callApi({
-            url: app.globalData.urlApi + 'api.php?object=place&action=getAllReviews',
+            url: 'object=review&action=getAll',
             success: function(res) {
                 that.setData({
                     reviews: res.data.obj,

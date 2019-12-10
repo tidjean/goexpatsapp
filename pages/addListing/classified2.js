@@ -32,31 +32,23 @@ Page({
         })
     },
 
-    submit: function (e) {
+    submit: function(e) {
         app.loading()
         var that = this;
-        user.getUser(function (userData) {
+        user.getUser(function(userData) {
             //send the request
-            var url = app.globalData.urlApi + 'api.php?object=classified&action=add';
+            var url = 'object=classified&action=add';
             var s = wx.getStorageSync("dataPost")
 
             app.callApi({
                 url: url,
                 data: s,
                 method: 'POST',
-                success: function (res) {
+                success: function(res) {
 
                     var returnData = res.data.obj;
 
                     if (res.data.success) {
-                        if (userData.account == 'registered') {
-                            wx.showModal({
-                                title: 'SUCCESS',
-                                content: 'You will be redirected to the content you just added, you can still edit it',
-                                confirmText: 'Ok',
-                                showCancel: false
-                            });
-                        }
 
                         //define retrunr URL
                         var urlR = '/pages/classifieds/classified?id=' + returnData.return.id;
@@ -72,7 +64,7 @@ Page({
 
                                 //send to the server
                                 uploadTask[i] = wx.uploadFile({
-                                    url: app.globalData.urlApi + 'api.php?object=media&action=add&listing_id=' + res.data.obj.id + '&user_id=' + userData.uid + '&type=' + type,
+                                    url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=add&listing_id=' + res.data.obj.id + '&user_id=' + userData.uid + '&type=' + type,
                                     filePath: images[i],
                                     name: 'file',
                                 })
@@ -80,7 +72,7 @@ Page({
 
                             for (var i = 0; i < images.length; i++) {
                                 var totalfinished = 0;
-                                uploadTask[i].onProgressUpdate(function (res) {
+                                uploadTask[i].onProgressUpdate(function(res) {
                                     if (res.progress == 100) {
                                         totalfinished++;
                                     }
@@ -100,15 +92,15 @@ Page({
                             title: 'Error',
                             content: res.data.message,
                             confirmText: 'Ok',
-                            complete: function () {
+                            complete: function() {
                                 wx.hideLoading();
                                 wx: wx.hideNavigationBarLoading();
                             }
                         });
                     }
                 },
-                fail: function (res) { },
-                complete: function (res) { },
+                fail: function(res) {},
+                complete: function(res) {},
             })
         });
     },
@@ -119,8 +111,8 @@ Page({
     },
 
     //redirect after the content was added
-    redirect: function (red) {
-        user.getUser(function (userData) {
+    redirect: function(red) {
+        user.getUser(function(userData) {
             if (userData.account == 'registered') {
                 wx.redirectTo({
                     url: red,
@@ -133,13 +125,13 @@ Page({
                     content: 'You post without logging first, your comment will need to  be approuved by our team before being published',
                     confirmText: 'Ok',
                     showCancel: false,
-                    success: function (res) {
+                    success: function(res) {
                         wx.redirectTo({
                             url: '/pages/index/index',
                         });
                     },
-                    fail: function (res) { },
-                    complete: function (res) { },
+                    fail: function(res) {},
+                    complete: function(res) {},
                 })
             }
             wx.removeStorageSync('dataPost')

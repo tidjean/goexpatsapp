@@ -37,7 +37,7 @@ Page({
         var that = this;
         app.loading()
         app.callApi({
-            url: app.globalData.urlApi + 'api.php?object=classified&action=getMainTagsAPI',
+            url: 'object=classified&action=getMainTagsAPI',
             success: function(res) {
                 var s = wx.getStorageSync('dataPost')
                 var skip = true
@@ -47,7 +47,6 @@ Page({
                     for (var i = 0; i < res.data.obj.length; i++) {
                         if (s.typeclass.includes(res.data.obj[i].value)) {
                             res.data.obj[i].checked = true
-                            console.log('dsdfsdf')
                         }
                     }
                 }

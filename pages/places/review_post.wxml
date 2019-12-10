@@ -7,21 +7,24 @@
         </textarea>
         <view class="separator"></view>
 
-        <wux-cell-group wx:if="{{review}}" title="Rating">
+        <wux-cell-group wx:if="{{review == 1}}" title="Rating">
+            <wux-cell>
+                Please rate the above criteria from 1 to 5. Choose zero for non relevant criteria by double tapping.
+            </wux-cell>
             <wux-cell title="Environmement" hover-class="none">
-                <wux-rater controlled slot="footer" allow-half allow-clear allow-touch-move default-value="{{ rating.environment }}" value="{{ rating.environment }}" bind:change="bindchangeStars" id="environment" />
+                <wux-rater controlled slot="footer" allow-touch-move allow-clear default-value="{{ rating.environment }}" value="{{ rating.environment }}" bind:change="bindchangeStars" id="environment" />
             </wux-cell>
             <wux-cell title="Quality" hover-class="none">
-                <wux-rater controlled slot="footer" allow-half allow-clear allow-touch-move default-value="{{ rating.quality }}" value="{{ rating.quality }}" bind:change="bindchangeStars" id="quality" />
+                <wux-rater controlled slot="footer" allow-touch-move allow-clear default-value="{{ rating.quality }}" value="{{ rating.quality }}" bind:change="bindchangeStars" id="quality" />
             </wux-cell>
             <wux-cell title="Service" hover-class="none">
-                <wux-rater controlled slot="footer" allow-half allow-clear allow-touch-move default-value="{{ rating.service }}" value="{{ rating.service }}" bind:change="bindchangeStars" id="service" />
+                <wux-rater controlled slot="footer" allow-touch-move allow-clear default-value="{{ rating.service }}" value="{{ rating.service }}" bind:change="bindchangeStars" id="service" />
             </wux-cell>
             <wux-cell title="Price" hover-class="none">
-                <wux-rater controlled slot="footer" allow-half allow-clear allow-touch-move default-value="{{ rating.price }}" value="{{ rating.price }}" bind:change="bindchangeStars" id="price" />
+                <wux-rater controlled slot="footer" allow-touch-move allow-clear default-value="{{ rating.price }}" value="{{ rating.price }}" bind:change="bindchangeStars" id="price" />
             </wux-cell>
             <wux-cell title="Expatready" hover-class="none">
-                <wux-rater controlled slot="footer" allow-half allow-clear allow-touch-move default-value="{{ rating.expatready }}" value="{{ rating.expatready }}" bind:change="bindchangeStars" id="expatready" />
+                <wux-rater controlled slot="footer" allow-touch-move allow-clear default-value="{{ rating.expatready }}" value="{{ rating.expatready }}" bind:change="bindchangeStars" id="expatready" />
             </wux-cell>
         </wux-cell-group>
         <view class="separator" wx:if="{{review}}"></view>

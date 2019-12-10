@@ -44,13 +44,13 @@
         <view class="tabs">
             <view class="tab like">
                 <view wx:if="{{!event.like}}" bindtap="like">
-                    <wux-icon color="#4878c0" type="md-heart" />
+                    <image class="favorite" src="../../pictures/buttons/fav.png"></image>
                     <view>
                         Add to favorites
                     </view>
                 </view>
                 <view wx:if="{{event.like}}" bindtap="like">
-                    <wux-icon color="#ccc" type="md-heart-empty" />
+                    <image class="favorite" src="../../pictures/buttons/unfav.png"></image>
                     <view>
                         Remove from favorites
                     </view>
@@ -65,7 +65,7 @@
             <view class="tab" wx:if='{{event.IUserComming}}' bindtap='planningGo'>
                 <wux-icon color="#4878c0" type="md-sad" />
                 <view>
-                    I change my mind, I won't go
+                    I am not going
                 </view>
             </view>
             <view class="tab" wx:if="{{event.owner}}" bindtap="manage">
@@ -96,23 +96,17 @@
                 </wux-col>
             </wux-row>
 
-            <view class="title2" wx:if="{{classColapseAttending != 'open' && event.userComming.length > 4}}">
+            <view class="title2" wx:if="{{classColapseAttending != 'open' && event.userComming.length > 3}}">
                 click to show all
             </view>
-            <view class="title2" wx:if="{{classColapseAttending == 'open' && event.userComming.length > 4}}">
-                Show only the 4th first
+            <view class="title2" wx:if="{{classColapseAttending == 'open' && event.userComming.length > 3}}">
+                Show only the 3rd first
             </view>
 
             <!-- CLEAR ATTENDING PEOPLE LIST -->
-            <view wx:if="{{event.owner}}">
-                <button bindtap="clearListComming">
-                    Clear the list
-                </button>
-                <view class="separator"></view>
-            </view>
             <view id="attending" class="bulle attending {{classColapseAttending}}">
                 <view wx:if="{{event.owner}}" class="separator"></view>
-                <wux-grids col="4" bordered="{{false}}">
+                <wux-grids col="3" bordered="{{false}}">
                     <wux-grid wx:for="{{event.userComming}}" wx:key="$index" wx:for-item="userc" thumb="{{userc.userImg}}" label="{{userc.name}}" wux-class="attendingGrid" />
                 </wux-grids>
             </view>

@@ -192,7 +192,7 @@ Page({
                 data.userId = userData.uid;
 
                 app.callApi({
-                    url: app.globalData.urlApi + 'api.php?object=ticket&action=prepaid',
+                    url: 'object=ticket&action=prepaid',
                     data: data,
                     header: {},
                     method: 'POST',
@@ -220,7 +220,7 @@ Page({
                                 }
 
                                 app.callApi({
-                                    url: app.globalData.urlApi + 'api.php?object=content&action=counter',
+                                    url: 'object=content&action=counter',
                                     data: dataCounter,
                                     method: 'POST',
                                     dataType: 'json',
@@ -231,7 +231,7 @@ Page({
                                 dataTicket.timeStamp = resPrepaid.data.timeStamp;
                                 dataTicket.nb = that.data.event.tickets[index].nb;
                                 app.callApi({
-                                    url: app.globalData.urlApi + 'api.php?object=ticket&action=buy',
+                                    url: 'object=ticket&action=buy',
                                     data: dataTicket,
                                     method: 'POST',
                                     success: function(res) {
@@ -247,7 +247,7 @@ Page({
                                             time: new Date().toISOString().slice(0, 19).replace('T', ' ')
                                         }
                                         app.callApi({
-                                            url: app.globalData.urlApi + 'api.php?object=content&action=counter',
+                                            url: 'object=content&action=counter',
                                             data: dataCounter,
                                             method: 'POST',
                                             dataType: 'json',
@@ -312,7 +312,7 @@ Page({
             success: function(res) {
                 if (res.confirm) {
                     app.callApi({
-                        url: app.globalData.urlApi + 'api.php?object=content&action=remove&id=' + that.data.event.id,
+                        url: 'object=content&action=remove&id=' + that.data.event.id,
                         success: function(res) {
                             wx.showToast({
                                 title: 'Success',
@@ -337,7 +337,7 @@ Page({
     getEvent: function(id) {
         var that = this;
         app.callApi({
-            url: app.globalData.urlApi + 'api.php?object=event&action=get&id=' + id,
+            url: 'object=event&action=get&id=' + id,
             success: function(res) {
                 var markers = [];
                 markers.push({
@@ -397,7 +397,7 @@ Page({
                 })
             } else {
                 app.callApi({
-                    url: app.globalData.urlApi + 'api.php?object=event&action=planningGo&id=' + that.data.event.id,
+                    url: 'object=event&action=planningGo&id=' + that.data.event.id,
                     success: function(res) {
                         var userData = user.getUser(function(userData) {
                             that.getEvent(that.data.event.id);
@@ -417,7 +417,7 @@ Page({
         wx.showNavigationBarLoading();
 
         app.callApi({
-            url: app.globalData.urlApi + 'api.php?object=event&action=planningGoClean&id=' + this.data.event.id,
+            url: 'object=event&action=planningGoClean&id=' + this.data.event.id,
             success: function(res) {
                 user.getUser(function(userData) {
                     that.getEvent(that.data.event.id, userData.wechatId);
@@ -426,7 +426,6 @@ Page({
         })
     },
     uncollapseAttending: function() {
-        console.log()
         if (this.data.classColapseAttending == 'close') {
             this.setData({
                 classColapseAttending: 'open'
@@ -441,7 +440,7 @@ Page({
     manage() {
         var that = this;
         wx.showActionSheet({
-            itemList: ['Manage Pictures', 'Edit', 'Remove'],
+            itemList: ['Manage Pictures', 'Edit', 'Remove', 'Clear attending list'],
             success: function(res) {
                 switch (res.tapIndex) {
                     case 0:
@@ -454,6 +453,9 @@ Page({
                         break;
                     case 2:
                         that.delete();
+                        break;
+                    case 3:
+                        that.clearListComming();
                         break;
                 }
             }
@@ -469,7 +471,7 @@ Page({
                     content: 'Please create an account to have a favorite list',
                     confirmText: "Ok",
                     showCancel: true,
-                    cancelText:'No',
+                    cancelText: 'No',
                     success: function(res) {
                         if (res.confirm) {
                             wx.navigateTo({
@@ -484,32 +486,32 @@ Page({
                     mask: true
                 });
                 wx.showNavigationBarLoading();
-                    app.callApi({
-                        url: app.globalData.urlApi + 'api.php?object=event&action=like&id=' + that.data.event.id ,
-                        success: function(res) {
-                            var tmp = that.data.event;
-                            tmp.like = !(tmp.like);
-                            that.setData({
-                                event: tmp
-                            });
+                app.callApi({
+                    url: 'object=event&action=like&id=' + that.data.event.id,
+                    success: function(res) {
+                        var tmp = that.data.event;
+                        tmp.like = !(tmp.like);
+                        that.setData({
+                            event: tmp
+                        });
 
-                            var text = '';
-                            if (tmp.like) {
-                                text = 'Event added to favorite';
-                            } else {
-                                text = 'Event removed to favorite';
-                            }
-                            wx.showToast({
-                                title: 'Success',
-                                duration: 2000,
-                                mask: true,
-                            })
-                        },
-                        complete: function(res) {
-                            wx.hideLoading();
-                            wx.hideNavigationBarLoading();
-                        },
-                    })
+                        var text = '';
+                        if (tmp.like) {
+                            text = 'Event added to favorite';
+                        } else {
+                            text = 'Event removed to favorite';
+                        }
+                        wx.showToast({
+                            title: 'Success',
+                            duration: 2000,
+                            mask: true,
+                        })
+                    },
+                    complete: function(res) {
+                        wx.hideLoading();
+                        wx.hideNavigationBarLoading();
+                    },
+                })
             }
         });
 

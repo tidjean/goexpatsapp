@@ -19,14 +19,14 @@ Page({
         if (e.detail.value.title == '') {
             wx.showModal({
                 title: 'Error',
-                content: 'Please input a title.',
+                content: 'Please enter a caption.',
                 showCancel: false,
                 confirmText: 'Ok',
             })
         } else if (that.data.user.account != 'registered' && e.detail.value.alias == '') {
             wx.showModal({
                 title: 'Error',
-                content: 'Please write a caption.',
+                content: 'Please enter your pseudo.',
                 showCancel: false,
                 confirmText: 'Ok',
             })
@@ -39,27 +39,32 @@ Page({
             s.alias = e.detail.value.alias;
 
             //Save the title and the body
-            wx.showActionSheet({
-                itemList: ['Place', 'Event', 'Review/Comment', 'Classified'],
-                success: function(res) {
-                    switch (res.tapIndex) {
-                        case 0:
-                            s['type'] = 'place';
-                            break;
-                        case 1:
-                            s['type'] = 'event';
-                            break;
-                        case 2:
-                            s['type'] = 'review';
-                            break;
-                        case 3:
-                            s['type'] = 'classified';
-                            break;
+            if (typeof s.type == 'undefined') {
+                wx.showActionSheet({
+                    itemList: ['Place', 'Event', 'Review/Comment', 'Classified'],
+                    success: function(res) {
+                        switch (res.tapIndex) {
+                            case 0:
+                                s['type'] = 'place';
+                                break;
+                            case 1:
+                                s['type'] = 'event';
+                                break;
+                            case 2:
+                                s['type'] = 'review';
+                                break;
+                            case 3:
+                                s['type'] = 'classified';
+                                break;
+                        }
+                        that.afterFirstStep(s.type);
+                        wx.setStorageSync('dataPost', s)
                     }
-                    that.afterFirstStep(s.type);
-                    wx.setStorageSync('dataPost', s)
-                }
-            });
+                });
+            } else {
+                that.afterFirstStep(s.type);
+                wx.setStorageSync('dataPost', s)
+            }
         }
     },
 
@@ -143,17 +148,11 @@ Page({
         var that = this;
 
         var s = wx.getStorageSync('dataPost')
-        if (s == {}) {
-
-        }
         wx.setStorageSync('dataPost', {});
 
         if (typeof options.type != 'undefined') {
-            that.setData({
-                dataPost: {
-                    type: options.type
-                }
-            })
+            s.type = options.type
+            wx.setStorageSync('dataPost', s);
         }
 
         user.getUser(function(userData) {

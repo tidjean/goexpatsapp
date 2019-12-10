@@ -85,7 +85,7 @@ Component({
                         app.loading();
 
                         app.callApi({
-                            url: app.globalData.urlApi + 'api.php?object=review&action=delete&id=' + that.data.art.id,
+                            url: 'object=review&action=delete&id=' + that.data.art.id,
                             success: function(res) {
                                 var pages = getCurrentPages();
                                 var page = pages[pages.length - 1];

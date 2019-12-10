@@ -68,11 +68,18 @@ Page({
     },
     onLoad: function() {
         var that = this;
-        console.log('asdfas');
         wx.showNavigationBarLoading();
         user.getUser(function (user){
             app.callApi({
-                url: app.globalData.urlApi + 'api.php?object=feed&action=get2',
+                url: 'object=ticket&action=getFeedTicket&id=' + user.uid,
+                success: function (res) {
+                    that.setData({
+                       coupons: res.data.obj
+                    });
+                }
+            });
+            app.callApi({
+                url: 'object=feed&action=get2',
                 success: function (res) {
                     that.setData({
                         reviews: res.data.obj.reviews,
@@ -81,14 +88,6 @@ Page({
                         articles: res.data.obj.articles
                     });
                     wx.hideNavigationBarLoading();
-                }
-            });
-            wx.request({
-                url: app.globalData.urlApi + 'api.php?object=ticket&action=getFeedTicket&id=' + user.uid,
-                success: function (res) {
-                    that.setData({
-                       coupons: res.data.obj
-                    });
                 }
             });
         });

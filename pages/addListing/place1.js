@@ -59,8 +59,8 @@ Page({
             skip:true
         })
         app.loading();
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=place&action=getMainTagsAPI',
+        app.callApi({
+            url: 'object=place&action=getMainTagsAPI',
             success: function(res) {
                 for (var i = 0; i < res.data.obj.length; i++ ) {
                     if (s.categoryType != null && s.categoryType.includes(res.data.obj[i].value)){

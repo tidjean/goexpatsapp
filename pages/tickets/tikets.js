@@ -90,8 +90,8 @@ Page({
                     mask: true
                 });
                 wx.showNavigationBarLoading();
-                wx.request({
-                    url: app.globalData.urlApi + 'api.php?object=ticket&action=getAll&id=' + user.uid,
+                app.callApi({
+                    url: 'object=ticket&action=getAll&id=' + user.uid,
                     success: function(resT) {
                         that.setData({
                             fidelities: resT.data.obj['fidelity'],

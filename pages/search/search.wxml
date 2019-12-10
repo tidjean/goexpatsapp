@@ -1,5 +1,5 @@
 <view class="container">
-    <wux-search-bar clear placeholder="Search" cancelText="Cancel" class="search" bind:confirm="searchE" value="{{query}}" defaultValue="{{query}}" controlled/>
+    <wux-search-bar clear placeholder="Search" cancelText="Cancel" class="search" bind:confirm="searchE" value="{{query}}" defaultValue="{{query}}" controlled bind:clear="clear" bind:cancel="clear"/>
     <menu></menu>
 
     <!-- RESULTS -->

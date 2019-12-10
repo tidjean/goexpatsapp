@@ -28,8 +28,8 @@ Page({
         });
         wx.showNavigationBarLoading();
 
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=content&action=search&q=' + that.data.query,
+        app.callApi({
+            url: 'object=content&action=search&q=' + that.data.query,
 
             success: function(res) {
                 that.setData({
@@ -74,7 +74,7 @@ Page({
         //             mask: true
         //         });
         //         app.callApi({
-        //             url: app.globalData.urlApi + 'api.php?object=content&action=testReviewed&listing_id=' + tmp.listing_id,
+        //             url: 'object=content&action=testReviewed&listing_id=' + tmp.listing_id,
         //             method: 'GET',
         //             success: function (res) {
         //                 if (res.data.obj.result) {
@@ -134,7 +134,7 @@ Page({
         //         mask: true
         //     });
         //     app.callApi({
-        //         url: app.globalData.urlApi + 'api.php?object=content&action=testReviewed&listing_id=' + tmp.listing_id,
+        //         url: 'object=content&action=testReviewed&listing_id=' + tmp.listing_id,
         //         method: 'GET',
         //         success: function (res) {
         //             if (res.data.obj.result) {
@@ -163,79 +163,75 @@ Page({
         // } else {
         app.loading();
 
-        user.getUser(function(userData) {
-            //send the request
-            var url = app.globalData.urlApi + 'api.php?object=content&action=add';
-            var s = wx.getStorageSync('dataPost')
+        //send the request
+        var url = 'object=content&action=add';
+        var s = wx.getStorageSync('dataPost')
 
-            app.callApi({
-                url: url,
-                data: s,
-                method: 'POST',
-                success: function(res) {
+        app.callApi({
+            url: url,
+            data: s,
+            method: 'POST',
+            success: function(res) {
 
-                    var returnData = res.data.obj;
+                var returnData = res.data.obj;
 
-                    if (res.data.success) {
+                if (res.data.success) {
 
-                        //define retrunr URL
-                        var urlR = '/pages/index/index';
+                    //define retrunr URL
+                    var urlR = '/pages/index/index';
 
-                        //upload the images if there is some
-                        var images = wx.getStorageSync('images');
-                        if (images.length) {
-                            var type = '';
-                            type = 'review';
-                            user.getUser(function(userData) {
+                    //upload the images if there is some
+                    var images = wx.getStorageSync('images');
+                    if (images.length) {
+                        var type = '';
+                        type = 'review';
+                        user.getUser(function(userData) {
 
-                                var uploadTask = [];
-                                for (var i = 0; i < images.length; i++) {
+                            var uploadTask = [];
+                            for (var i = 0; i < images.length; i++) {
 
-                                    //send to the server
-                                    uploadTask[i] = wx.uploadFile({
-                                        url: app.globalData.urlApi + 'api.php?object=media&action=add&listing_id=' + res.data.obj.id + '&review_id=' + res.data.obj.id + '&user_id=' + userData.uid + '&type=' + type,
-                                        filePath: images[i],
-                                        name: 'file',
-                                    })
-                                }
+                                //send to the server
+                                uploadTask[i] = wx.uploadFile({
+                                    url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=add&listing_id=' + res.data.obj.id + '&review_id=' + res.data.obj.id + '&user_id=' + userData.uid + '&type=' + type,
+                                    filePath: images[i],
+                                    name: 'file',
+                                })
+                            }
 
 
-                                for (var i = 0; i < images.length; i++) {
-                                    var totalfinished = 0;
-                                    uploadTask[i].onProgressUpdate(function(res) {
-                                        if (res.progress == 100) {
-                                            totalfinished++;
-                                        }
-                                        if (totalfinished == uploadTask.length) {
-                                            that.redirect(urlR);
-                                        }
-                                    });
-                                }
-                            });
-                        } else {
-                            that.redirect(urlR);
-                        }
-                    } else {
-                        wx.hideLoading();
-                        wx.hideNavigationBarLoading();
-
-                        wx.showModal({
-                            title: 'Error',
-                            content: res.data.message,
-                            confirmText: 'Ok',
-                            complete: function() {
-                                wx.hideLoading();
-                                wx: wx.hideNavigationBarLoading();
+                            for (var i = 0; i < images.length; i++) {
+                                var totalfinished = 0;
+                                uploadTask[i].onProgressUpdate(function(res) {
+                                    if (res.progress == 100) {
+                                        totalfinished++;
+                                    }
+                                    if (totalfinished == uploadTask.length) {
+                                        that.redirect(urlR);
+                                    }
+                                });
                             }
                         });
+                    } else {
+                        that.redirect(urlR);
                     }
-                },
-                fail: function(res) {},
-                complete: function(res) {},
-            })
-        });
-        // }
-        // });
+                } else {
+                    wx.hideLoading();
+                    wx.hideNavigationBarLoading();
+
+                    wx.showModal({
+                        title: 'Error',
+                        content: res.data.message,
+                        confirmText: 'Ok',
+                        complete: function() {
+                            wx.hideLoading();
+                            wx: wx.hideNavigationBarLoading();
+                        }
+                    });
+                }
+            },
+            fail: function(res) {},
+            complete: function(res) {},
+        })
     },
     //redirect after the content was added
     redirect: function(red) {

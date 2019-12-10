@@ -66,8 +66,8 @@ Page({
             cancelText: 'No',
             confirmText: 'Yes',
             success: function(res) {
-                wx.request({
-                    url: app.globalData.urlApi + 'api.php?object=content&action=remove&id=' + that.data.classified.id,
+                app.callApi({
+                    url: 'object=content&action=remove&id=' + that.data.classified.id,
                     success: function(res) {
                         wx.showToast({
                             title: 'Success',
@@ -91,7 +91,7 @@ Page({
     getClassified: function(id) {
         var that = this;
         app.callApi({
-            url: app.globalData.urlApi + 'api.php?object=classified&action=get&id=' + id,
+            url: 'object=classified&action=get&id=' + id,
             success: function(res) {
                 res.data.obj.id = id;
                 that.setData({
@@ -170,7 +170,7 @@ Page({
             } else {
                 app.loading();
                 app.callApi({
-                    url: app.globalData.urlApi + 'api.php?object=classified&action=like&id=' + that.data.classified.id,
+                    url: 'object=classified&action=like&id=' + that.data.classified.id,
                     success: function(res) {
                         var tmp = that.data.classified;
                         tmp.like = !(tmp.like);

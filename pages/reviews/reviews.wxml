@@ -14,6 +14,6 @@
 
     <view class="center">Reviews</view>
     <view class="art-list">
-        <review wx:for="{{reviews}}" wx:key="review.id" wx:for-item="review" art="{{review}}" data-id="{{review.idReview}}" comment bindtap="goto"></review>
+        <review wx:for="{{reviews}}" wx:key="review.id" wx:for-item="review" art="{{review}}" data-id="{{review.idListing}}" comment bindtap="goto"></review>
     </view>
 </view>

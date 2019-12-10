@@ -107,9 +107,22 @@ Page({
             placesSecond: second
         });
     },
+    clear() {
+        var that = this;
+        that.setData({
+            query: ''
+        })
+    },
+    searchE(e) {
+        var that = this
+        that.setData({
+            name: e.detail.value
+        })
+        that.search(e.detail.value)
+    },
     search: function(name) {
         var that = this;
-        var url = app.globalData.urlApi + 'api.php?object=place&action=getAll';
+        var url = 'object=place&action=getAll';
 
         if (name != '' && name != undefined) {
             url = url + '&name=' + name;

@@ -39,8 +39,8 @@ Page({
         });
         wx.showNavigationBarLoading();
 
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=content&action=search&q=' + that.data.query,
+        app.callApi({
+            url: 'object=content&action=search&q=' + that.data.query,
 
             success: function(res) {
                 that.setData({

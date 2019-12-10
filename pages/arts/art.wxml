@@ -22,11 +22,11 @@
             <view class="tabs">
                 <view class="tab like">
                     <view wx:if="{{!article.like}}" bindtap="like">
-                        <wux-icon color="#4878c0" type="md-heart" />
+                        <image class="favorite" src="../../pictures/buttons/fav.png"></image>
                         <view>Add to favorites</view>
                     </view>
                     <view wx:if="{{article.like}}" bindtap="like">
-                        <wux-icon color="#ccc" type="md-heart-empty" />
+                        <image class="favorite" src="../../pictures/buttons/unfav.png"></image>
                         <view>Remove from favorites
                         </view>
                     </view>
@@ -42,6 +42,8 @@
     </view>
     <view class="separator"></view>
 
+    <review-inline lid="{{article.id}}" wx:if="{{!article.reviewed}}" />
+
     <view class="bulle desc_bulle" wx:if='{{article.introtext}}'>
         <rich-text class="desc" nodes="{{article.introtext}}">
         </rich-text>
@@ -56,8 +58,6 @@
 
     <gallery></gallery>
     <view class="separator"></view>
-
-    <review-inline lid="{{article.id}}" wx:if="{{!article.reviewed}}" />
 
     <view>
         <comment art="{{comment}}" wx:for="{{article.comments}}" wx:for-item="comment" wx:key="$index"></comment>

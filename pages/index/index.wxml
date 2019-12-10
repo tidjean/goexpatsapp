@@ -1,8 +1,8 @@
 <!--index.wxml-->
 <view class="container container-index">
 
-     <wux-search-bar clear placeholder="Search" cancelText="Cancel" class="search" bind:confirm="search" />
-    <image class="banner" src="/pictures/menu/banner.png" />
+     <!-- <wux-search-bar clear placeholder="Search" cancelText="Cancel" class="search" bind:confirm="search" /> -->
+    <!-- <image class="banner" src="/pictures/menu/banner.png" /> -->
     <menu></menu>
     <view class="separator"></view>
 
@@ -97,7 +97,7 @@
 
             <view wx:if="{{articles.length > 0}}">
                 <view class="title">
-                    Last articles
+                    Latest articles
                     <text class="more" bindtap='goArticles'>More ></text>
                 </view>
                 <swiper class="articles" circular interval="3500" autoplay>

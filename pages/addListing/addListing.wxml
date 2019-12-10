@@ -22,7 +22,7 @@
         <view class="separator"></view>
 
         <view class="inputContnaire first left" wx:if="{{user.account != 'registered'}}">
-            <input class="section" name="alias" placeholder="Enter your speudo" value="{{dataPost.title}}" />
+            <input class="section" name="alias" placeholder="Enter your pseudo" value="{{dataPost.title}}" />
         </view>
         <view class="separator"></view>
 

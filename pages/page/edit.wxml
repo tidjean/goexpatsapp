@@ -1,1 +1,1 @@
- <web-view wx:if="{{user.uid > 0}}" src="{{urlApi}}api.php?object=content&action=edit&uid={{user.uid}}&oid={{user.wechatId}}&to_edit={{place_id}}"></web-view>
+ <web-view wx:if="{{user.uid > 0}}" src="{{urlApi}}index.php?option=com_goexpatsapi&object=content&action=edit&uid={{user.uid}}&oid={{user.wechatId}}&to_edit={{place_id}}"></web-view>

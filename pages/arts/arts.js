@@ -42,7 +42,7 @@ Page({
 
         wx.showNavigationBarLoading();
         app.callApi({
-            url: app.globalData.urlApi + 'api.php?object=content&action=' + that.data.typeArt[that.data.typeIndex] + '&page=0',
+            url: 'object=content&action=' + that.data.typeArt[that.data.typeIndex] + '&page=0',
             success: function(res) {
                 var arts3 = [];
                 var arts = [];
@@ -57,20 +57,10 @@ Page({
                     arts3: arts3,
                     arts: arts
                 });
-                console.log(that.data);
                 wx.hideLoading();
                 wx.hideNavigationBarLoading();
             }
         });
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=gallery&action=get',
-            success: function(res) {
-                that.setData({
-                    gal: res.data.obj
-                });
-            }
-        })
-
     },
 
     /**
@@ -117,8 +107,8 @@ Page({
             title: 'Loading ....',
             mask: true
         });
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=content&action=' + that.data.typeArt[that.data.typeIndex] + '&page=' +
+        app.callApi({
+            url: 'object=content&action=' + that.data.typeArt[that.data.typeIndex] + '&page=' +
                 that.data.page,
             success: function(res) {
                 that.setData({

@@ -121,7 +121,6 @@ Page({
     mapChange(e) {
         var that = this;
         var s = wx.getStorageSync('dataPost')
-        console.log(e);
         var ctx = wx.createMapContext('map');
         if (e.type == 'end' && that.data.showMap) {
             ctx.getCenterLocation({

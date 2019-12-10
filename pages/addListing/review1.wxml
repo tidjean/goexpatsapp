@@ -1,5 +1,5 @@
 <view class="container no-padding">
-    <wux-search-bar clear focus placeholder="Search" bind:confirm="searchListing" cancelText="" />
+    <wux-search-bar clear placeholder="Search" bind:confirm="searchListing" cancelText="" />
 
     <!-- RESULTS -->
     <wux-accordion-group title="Results:" accordion wx:if="{{items.places.length > 0 || items.events.length > 0 || items.articles.length > 0 || items.classifieds.length > 0}}">

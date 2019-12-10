@@ -166,14 +166,14 @@ Page({
     getPlace: function(id) {
         var that = this;
         app.callApi({
-            url: app.globalData.urlApi + 'api.php?object=place&action=get&id=' + id,
+            url: 'object=place&action=get&id=' + id,
             success: function(res) {
                 if (res.data.obj.title.length > 30) {
                     that.setData({
                         longTitle: "long"
                     });
                 }
-                // res.data.obj.old_events3 = res.data.obj.old_events.slice(0, 3);
+                res.data.obj.old_events3 = res.data.obj.old_events.slice(0, 3);
                 that.setData({
                     place: res.data.obj,
                     id: id
@@ -238,7 +238,7 @@ Page({
             success: function(res) {
                 if (res.confirm) {
                     app.callApi({
-                        url: app.globalData.urlApi + 'api.php?object=content&action=remove&id=' + that.data.place.contentid,
+                        url: 'object=content&action=remove&id=' + that.data.place.contentid,
                         success: function(res) {
                             wx.showToast({
                                 title: 'Success',
@@ -290,7 +290,7 @@ Page({
                 });
                 wx.showNavigationBarLoading();
                 app.callApi({
-                    url: app.globalData.urlApi + 'api.php?object=place&action=vote',
+                    url: 'object=place&action=vote',
                     data: data,
                     method: 'POST',
                     success: function(res) {
@@ -333,7 +333,7 @@ Page({
     manage() {
         var that = this;
         wx.showActionSheet({
-            itemList: ['Manage Pictures', 'Edit', 'Remove'],
+            itemList: ['Manage Pictures', 'Edit', 'Remove', 'Clear fan list'],
             success: function(res) {
                 switch (res.tapIndex) {
                     case 0:
@@ -347,6 +347,9 @@ Page({
                     case 2:
                         that.delete();
                         break;
+                    case 3:
+                        that.clearListComming();
+                        break;
                 }
             }
         });
@@ -355,7 +358,6 @@ Page({
     planningGo: function() {
         var that = this;
         app.loading();
-
 
         user.getUser(function(userData) {
             if (userData.account != 'registered') {
@@ -377,24 +379,18 @@ Page({
                 })
             } else {
                 app.callApi({
-                    url: app.globalData.urlApi + 'api.php?object=place&action=planningGo&id=' + that.data.place.id,
+                    url: 'object=place&action=planningGo&id=' + that.data.place.id,
                     success: function(res) {
                         app.callApi({
-                            url: app.globalData.urlApi + 'api.php?object=place&action=getPlanningGoApi&id=' + that.data.place.id,
+                            url: 'object=place&action=getPlanningGoApi&id=' + that.data.place.id,
                             success: function(r) {
-                                var q = wx.createSelectorQuery().select('#attendingC').boundingClientRect().exec((restRect) => {
-                                    var place = that.data.place;
+                                    var place = that.data.place
                                     place.userComming = r.data.obj.userComming;
                                     place.IUserComming = r.data.obj.IUserComming;
                                     that.setData({
                                         place: place
                                     })
                                     app.loading(false)
-                                    wx.pageScrollTo({
-                                        scrollTop: restRect[0].top,
-                                        duration: 500,
-                                    })
-                                })
                             },
                         })
                     },
@@ -412,7 +408,7 @@ Page({
         wx.showNavigationBarLoading();
 
         app.callApi({
-            url: app.globalData.urlApi + 'api.php?object=place&action=planningGoClean&id=' + that.data.place.id,
+            url: 'object=place&action=planningGoClean&id=' + that.data.place.id,
             success: function(res) {
                 user.getUser(function(userData) {
                     that.getPlace(that.data.place.id, userData.wechatId);
@@ -450,7 +446,7 @@ Page({
                 });
                 wx.showNavigationBarLoading();
                 app.callApi({
-                    url: app.globalData.urlApi + 'api.php?object=place&action=like&id=' + that.data.place.id,
+                    url: 'object=place&action=like&id=' + that.data.place.id,
                     success: function(res) {
                         var tmp = that.data.place;
                         tmp.like = !(tmp.like);
@@ -538,7 +534,6 @@ Page({
 
     onShareAppMessage: function() {
         var that = this;
-        console.log('asdf', that.data.place.pictures[0])
         return {
             title: that.data.place.title,
             path: '/pages/places/place?id=' + that.data.place.id,

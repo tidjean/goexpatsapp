@@ -42,11 +42,7 @@ Page({
         } else {
 
             //loading
-            wx.showNavigationBarLoading();
-            wx.showLoading({
-                title: 'Loading',
-                mask: true
-            });
+            app.loading();
 
             //prepare the data to send
             var dataPost = e.detail.value;
@@ -55,14 +51,13 @@ Page({
             dataPost.rating = that.data.rating;
 
             //send the request
-            // user.tracking(userData, 'review/post', dataPost);
             user.getUser(function(userData) {
 
                 if (that.data.edit){
-                    var url = app.globalData.urlApi + 'api.php?object=review&action=edit';
+                    var url = 'object=review&action=edit';
                     dataPost.id = that.data.rid;
                 } else {
-                    var url = app.globalData.urlApi + 'api.php?object=review&action=add';
+                    var url = 'object=review&action=add';
                 }
                 review.setReview('');
                 app.callApi({
@@ -85,7 +80,7 @@ Page({
 
                                 //send to the server
                                 uploadTask[i] = wx.uploadFile({
-                                    url: app.globalData.urlApi + 'api.php?object=media&action=add&listing_id=' + dataPost.listing_id + '&review_id=' + res.data.obj.id + '&user_id=' + userData.uid + '&type=review',
+                                    url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=add&listing_id=' + dataPost.listing_id + '&review_id=' + res.data.obj.id + '&user_id=' + userData.uid + '&type=review',
                                     filePath: that.data.images[i],
                                     name: 'file',
                                 })
@@ -95,7 +90,6 @@ Page({
                                 var totalfinished = 0;
                                 uploadTask[i].onProgressUpdate(function(res) {
                                     if (res.progress == 100) {
-                                        console.log('total', totalfinished)
                                         totalfinished++;
                                     }
                                     if (totalfinished == uploadTask.length) {
@@ -242,8 +236,8 @@ Page({
 
                 if (options.rid > 0) {
                     app.loading();
-                    wx.request({
-                        url: app.globalData.urlApi + 'api.php?object=review&action=get&id=' + options.rid,
+                    app.callApi({
+                        url: 'object=review&action=get&id=' + options.rid,
                         success: function(res) {
                             that.setData({
                                 edit: true,

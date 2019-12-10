@@ -30,7 +30,7 @@ Page({
     },
     submit() {
         var that = this
-        var url = app.globalData.urlApi + 'api.php?object=content&action=add';
+        var url = 'object=content&action=add';
         var s = wx.getStorageSync('dataPost')
         app.callApi({
             url: url,
@@ -58,12 +58,11 @@ Page({
 
                                 //send to the server
                                 uploadTask[i] = wx.uploadFile({
-                                    url: app.globalData.urlApi + 'api.php?object=media&action=add&listing_id=' + res.data.obj.id + '&review_id=' + res.data.obj.id + '&user_id=' + userData.uid + '&type=' + type,
+                                    url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=add&listing_id=' + res.data.obj.id + '&review_id=' + res.data.obj.id + '&user_id=' + userData.uid + '&type=' + type,
                                     filePath: images[i],
                                     name: 'file',
                                 })
                             }
-
 
                             for (var i = 0; i < images.length; i++) {
                                 var totalfinished = 0;

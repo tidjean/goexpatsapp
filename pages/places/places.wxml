@@ -1,11 +1,12 @@
 <view class="container">
     <menu></menu>
     <view style="width:100%">
-        <form bindsubmit="formSubmit" bindreset="formReset">
+        <!-- <form bindsubmit="formSubmit" bindreset="formReset">
             <view class="inputContnaire">
                 <input placeholder="Type here to find a place" confirm-type="search" bindconfirm="searchName" value="{{name}}" />
             </view>
-        </form>
+        </form> -->
+        <wux-search-bar clear placeholder="Search" cancelText="Cancel" class="search" bind:confirm="searchE" value="{{name}}" defaultValue="{{name}}" controlled bind:clear="clear" bind:cancel="clear"/>
     </view>
 
     <view class="tags_cont">

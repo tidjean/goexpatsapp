@@ -36,7 +36,7 @@ Page({
             success: function(res) {
                 var tempFilePaths = res.tempFilePaths
                 wx.uploadFile({
-                    url: app.globalData.urlApi + 'api.php?object=user&action=uploadImage&code=' + that.data.user.wechatId,
+                    url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=user&action=uploadImage&code=' + that.data.user.wechatId,
                     filePath: tempFilePaths[0],
                     name: 'file',
                     formData: {
@@ -80,8 +80,8 @@ Page({
             img: that.data.img
         };
 
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=user&action=save',
+        app.callApi({
+            url: 'object=user&action=save',
             method: 'POST',
             data: data,
             success: function(res) {
@@ -158,8 +158,8 @@ Page({
             img: that.data.user.img
         }
 
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=user&action=link',
+        app.callApi({
+            url: 'object=user&action=link',
             data: data,
             method: 'POST',
             success: function(res) {
@@ -192,67 +192,65 @@ Page({
                 wx.hideNavigationBarLoading();
             },
         })
-
     },
     createAccount: function() {
         var that = this;
-        var data = {
-            code: that.data.user.code,
-            alias: that.data.user.nickName,
-            img: that.data.user.avatarUrl
-        };
-        wx.showLoading({
-            title: 'Loading...',
-            mask: true,
-        });
-        wx.showNavigationBarLoading();
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=user&action=create',
-            method: 'POST',
-            data: data,
-            success: function(res) {
-                app.loading(false);
-                if (res.data.success == true) {
-                    wx.showToast({
-                        title: 'Success!',
-                        icon: 'success',
-                        duration: 2000,
-                        success: function() {
-                            user.login(function() {
-                                wx.redirectTo({
-                                    url: '/pages/account/account'
-                                })
-                            });
-                        }
-                    });
-                } else {
-                    wx.showModal({
-                        title: "Error",
-                        content: res.data.message,
-                        confirmText: "Ok",
-                        showCancel: false
-                    });
-                }
-            },
-            fail: function() {
-                app.loading(false);
+        user.getUser(function(userData) {
+            var data = {
+                code: userData.code,
+                alias: userData.nickName,
+                img: userData.avatarUrl
             }
+            app.loading()
+            app.callApi({
+                url: 'object=user&action=create',
+                method: 'POST',
+                data: data,
+                success: function(res) {
+                    app.loading(false);
+                    if (res.data.success == true) {
+                        wx.showToast({
+                            title: 'Success!',
+                            icon: 'success',
+                            duration: 2000,
+                            success: function() {
+                                user.login(function() {
+                                    wx.redirectTo({
+                                        url: '/pages/account/account'
+                                    })
+                                });
+                            }
+                        });
+                    } else {
+                        wx.showModal({
+                            title: "Error",
+                            content: res.data.message,
+                            confirmText: "Ok",
+                            showCancel: false
+                        });
+                    }
+                },
+                fail: function() {
+                    app.loading(false);
+                }
+            })
         })
     },
     bindGetUserInfo: function(e) {
-        var that = this;
-        app.loading();
+        var that = this
+        app.loading()
+        app.user = null
         if (e.detail.userInfo) {
-            user.login(function(userData) {
+            user.getUser(function(userData) {
                 if (userData.account == 'noregistered') {
-                    that.createAccount();
+                    that.createAccount()
                 } else {
                     that.setData({
                         user: userData
                     });
                     app.callApi({
-                        url: app.globalData.urlApi + 'api.php?object=user&action=getContent',
-                        success: function (res) {
+                        url: 'object=user&action=getContent',
+                        success: function(res) {
                             var u = userData;
                             u.entries = res.data.obj.entries;
                             u.favorites = res.data.obj.favorites;
@@ -260,7 +258,7 @@ Page({
                                 user: userData,
                                 action: 'Save'
                             });
-                            app.loading(false);
+                            app.loading(false)
                         }
                     })
                 }
@@ -307,13 +305,11 @@ Page({
             that.setData({
                 user: userData
             });
-            console.log(userData.acount)
             if (userData.nickName == 'nouser') {
                 that.setData({
                     action: 'askPermission'
                 });
             } else if (userData.account == 'noregistered') {
-                console.log('asdfa');
                 that.setData({
                     code: userData.code,
                     action: 'Create account'
@@ -338,7 +334,7 @@ Page({
                 }
 
                 app.callApi({
-                    url: app.globalData.urlApi + 'api.php?object=user&action=getContent',
+                    url: 'object=user&action=getContent',
                     success: function(res) {
                         var u = that.data.user;
                         u.entries = res.data.obj.entries;

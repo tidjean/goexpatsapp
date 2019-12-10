@@ -48,7 +48,7 @@ Page({
         wx.showNavigationBarLoading();
 
         app.callApi({
-            url: app.globalData.urlApi + 'api.php?object=event&action=getAll',
+            url: 'object=event&action=getAll',
             success: function(res) {
                 that.setEvents(res.data.obj);
                 wx.hideLoading();

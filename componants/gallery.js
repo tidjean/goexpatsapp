@@ -1,4 +1,5 @@
-// componants/gallery.js
+var app = getApp();
+
 Component({
     /**
      * Component properties
@@ -21,13 +22,11 @@ Component({
         goTo: function(event) {
             var that = this;
             if (this.data.gal.appid) {
-                console.log('addWITHappid');
                 wx.navigateToMiniProgram({
                     appId: this.data.gal.appid,
                     path: this.data.gal.url,
                 })
             } else {
-                console.log('addWITHappid');
                 wx.navigateTo({
                     url: '../' + event.currentTarget.dataset.url
                 })
@@ -37,8 +36,8 @@ Component({
     ready: function() {
         var app = getApp();
         var that = this;
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=gallery&action=get',
+        app.callApi({
+            url: 'object=gallery&action=get',
             success: function(res) {
                 that.setData({
                     gal: res.data.obj

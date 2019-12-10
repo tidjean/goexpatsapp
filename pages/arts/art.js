@@ -33,7 +33,7 @@ Page({
             success: function(res) {
                 if (res.confirm) {
                     app.callApi({
-                        url: app.globalData.urlApi + 'api.php?object=content&action=remove&id=' + that.data.article.id,
+                        url: 'object=content&action=remove&id=' + that.data.article.id,
                         success: function(res) {
                             wx.showToast({
                                 title: 'Success',
@@ -58,7 +58,7 @@ Page({
     getarticle: function(id, code) {
         var that = this;
         app.callApi({
-            url: app.globalData.urlApi + 'api.php?object=article&action=get&id=' + id + '&code=' + code,
+            url: 'object=article&action=get&id=' + id + '&code=' + code,
             success: function(res) {
                 res.data.obj.id = id;
                 that.setData({
@@ -133,7 +133,7 @@ Page({
             } else {
                 app.loading();
                 app.callApi({
-                    url: app.globalData.urlApi + 'api.php?object=article&action=like&id=' + that.data.article.id,
+                    url: 'object=article&action=like&id=' + that.data.article.id,
                     success: function(res) {
                         var tmp = that.data.article;
                         tmp.like = !(tmp.like);

@@ -1,5 +1,5 @@
 <!--place.wxml-->
-<view class="container" wx:if="{{place.id}}" animation="{{animationData}}" style="transform:scale(0,0)">
+<view class="container" wx:if="{{place.id}}">
     <menu></menu>
     <view style="width:100%" wx:if="{{place.pictures.length}}" class="showPicture" bindtap="showPicture">
         <swiper autoplay class="cover_picture_swiper" autoplay circular interval="8000" duration="750">
@@ -30,17 +30,24 @@
                     </button>
                 </view>
             </view>
+            <view class="separator"></view>
 
-            <view>
-                <view class="rating">
-                    <text class='label'>Rating :</text>
-                    <image class="image_rating" src="../../pictures/stars/{{place.user_rating_png}}.png"></image> ({{place.user_rating}})
-                    <!-- from {{place.user_rating_count}} member(s)  -->
-                </view>
-
-                <view class='contacts' wx:if="{{place.jr_telephone || place.jr_wechat}}">
-                    <text class='label'>Contact:</text>
-                    <view class="info_contact">
+            <view class="infosBulle">
+                <wux-row>
+                    <wux-col span="3">
+                        <view class='label'>Rating :</view>
+                    </wux-col>
+                    <wux-col span="9">
+                        <view class="infos">
+                            <wux-rater default-value="{{place.user_rating}}" disabled /> ({{place.user_rating}})
+                        </view>
+                    </wux-col>
+                </wux-row>
+                <wux-row wx:if="{{place.jr_telephone || place.jr_wechat}}">
+                    <wux-col span="3">
+                        <view class='label'>Contact:</view>
+                    </wux-col>
+                    <wux-col span="9">
                         <view class="infos" wx:if="{{place.jr_telephone}}" bindtap="makecall">
                             <image class="icon" src="../../pictures/infos_icons/phone.png"></image>
                             {{place.jr_telephone}}
@@ -49,31 +56,32 @@
                             <image class="icon" src="../../pictures/infos_icons/wechat.png"></image>
                             {{place.jr_wechat}}
                         </view>
-                    </view>
-                </view>
-
-                <view class="contacts" wx:if="{{place.jr_workinghours}}">
-                    <text class='label'>Open hour :</text>
-                    <view class="info_contact">
-                        <view class="infos" wx:if="{{place.jr_workinghours != ''}}">
+                    </wux-col>
+                </wux-row>
+                <wux-row wx:if="{{place.jr_workinghours}}">
+                    <wux-col span="3">
+                        <view class='label'>Open hour :</view>
+                    </wux-col>
+                    <wux-col span="9">
+                        <view class="infos">
                             <image class="icon" src="../../pictures/infos_icons/time.png"></image>
                             {{place.jr_workinghours}}
                         </view>
-                    </view>
-                </view>
+                    </wux-col>
+                </wux-row>
             </view>
             <wux-divider show-text="{{ false }}" />
 
             <view class="tabs">
                 <view class="tab like">
                     <view wx:if="{{!place.like}}" bindtap="like">
-                        <wux-icon color="#4878c0" type="md-heart" />
+                        <image class="favorite" src="../../pictures/buttons/fav.png"></image>
                         <view>
                             Add to favorites
                         </view>
                     </view>
                     <view wx:if="{{place.like}}" bindtap="like">
-                        <wux-icon color="#ccc" type="md-heart-empty" />
+                        <image class="favorite" src="../../pictures/buttons/unfav.png"></image>
                         <view>
                             Remove from favorites
                         </view>
@@ -83,10 +91,10 @@
                     <wux-icon color="#4878c0" type="md-happy" wx:if='{{!place.IUserComming}}' />
                     <wux-icon color="#4878c0" type="md-sad" wx:if='{{place.IUserComming}}' />
                     <view wx:if='{{!place.IUserComming}}'>
-                        Chek-in
+                        I am a fan
                     </view>
                     <view wx:if='{{place.IUserComming}}'>
-                        Check-out
+                        Not a fan
                     </view>
                     <view class="separator"></view>
                 </view>
@@ -111,6 +119,33 @@
         </view>
         <view class="separator"></view>
         <!-- end first bull -->
+
+        <view id="attendingC">
+            <view wx:if="{{place.userComming.length > 0}}" bindtap="uncollapseAttending">
+                <view class="title1" wx:if="{{place.userComming.length == 1}}">
+                    1 member fan
+                </view>
+                <view class="title1" wx:if="{{place.userComming.length > 1}}">
+                    {{place.userComming.length}} members fans
+                </view>
+                <view class="title2" wx:if="{{classColapseAttending != 'open' && place.userComming.length > 3}}">
+                    click to show all
+                </view>
+                <view class="title2" wx:if="{{classColapseAttending == 'open' && event.userComming.length > 3}}">
+                    Show only the 3rd first
+                </view>
+
+                <!-- CLEAR ATTENDING PEOPLE LIST -->
+                <view id="attending" class="bulle attending {{classColapseAttending}}">
+                    <wux-grids col="3" bordered="{{false}}">
+                        <wux-grid wx:for="{{place.userComming}}" wx:key="$index" wx:for-item="userc" thumb="{{userc.userImg}}" label="{{userc.name}}" wux-class="attendingGrid" />
+                    </wux-grids>
+                </view>
+                <view class="separator"></view>
+            </view>
+        </view>
+
+        <review-inline lid="{{place.id}}" review wx:if="{{!place.reviewed}}" />
 
         <view wx:if="{{place.votes.length > 0}}" class="bulle">
             <view wx:for="{{place.votes}}" wx:for-item="vote" wx:key="{{vote.id}}">
@@ -302,32 +337,7 @@
             </view>
             <view class="separator"></view>
 
-            <view id="attendingC">
-                <view wx:if="{{place.userComming.length > 0}}" bindtap="uncollapseAttending">
-                    <view class="title1" wx:if="{{place.userComming.length == 1}}">
-                        1 member checked-in
-                    </view>
-                    <view class="title1" wx:if="{{place.userComming.length > 1}}">
-                        {{place.userComming.length}} members checked-in
-                    </view>
-                    <view class="title2" wx:if="{{classColapseAttending != 'open' && place.userComming.length > 4}}">
-                        click to show all
-                    </view>
-
-                    <!-- CLEAR ATTENDING PEOPLE LIST -->
-                    <view id="attending" class="bulle attending {{classColapseAttending}}">
-                        <view wx:if="{{place.owner}}" class="separator"></view>
-                        <wux-grids col="4" bordered="{{false}}">
-                            <wux-grid wx:for="{{place.userComming}}" wx:key="$index" wx:for-item="userc" thumb="{{userc.userImg}}" label="{{userc.name}}" />
-                        </wux-grids>
-                    </view>
-                    <view class="separator"></view>
-                </view>
-            </view>
-
             <!-- REVIEW -->
-            <review-inline lid="{{place.id}}" review wx:if="{{!place.reviewed}}" />
-
             <view wx:if="{{ place.reviews.length > 0}}">
                 <view class="title1">Reviews</view>
                 <review wx:for="{{place.reviews}}" wx:key="review.id" wx:for-item="review" art="{{review}}" comment></review>

@@ -57,8 +57,8 @@ Page({
                 });
 
                 //send the request to switch the order
-                wx.request({
-                    url: app.globalData.urlApi + 'api.php?object=media&action=changeOrder',
+                app.callApi({
+                    url: 'object=media&action=changeOrder',
                     data: {
                         pictures: [picture1, picture2]
                     },
@@ -85,7 +85,7 @@ Page({
         });
 
         app.callApi({
-            url: app.globalData.urlApi + 'api.php?object=content&action=getGallery&id=' + that.data.lid + '&rid=' + that.data.rid,
+            url: 'object=content&action=getGallery&id=' + that.data.lid + '&rid=' + that.data.rid,
             success: function(res) {
                 that.setData({
                     pictures: res.data.obj
@@ -123,8 +123,8 @@ Page({
             pictures: {}
         });
 
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=media&action=delete&id=' + id,
+        app.callApi({
+            url: 'object=media&action=delete&id=' + id,
             method: 'GET',
             success: function(res) {
                 that.getPictures();
@@ -137,11 +137,8 @@ Page({
         })
     },
     back() {
-        var pages = getCurrentPages();
-        var page = pages[pages.length - 2];
-        var red = "/" + page.route + "?id=" + page.options.id;
-        wx.redirectTo({
-            url: red,
+        wx.navigateBack({
+            delta: 1,
         })
     },
     uploadPictures() {
@@ -170,7 +167,7 @@ Page({
 
                         //send to the server
                         uploadTask[i] = wx.uploadFile({
-                            url: app.globalData.urlApi + 'api.php?object=media&action=add&listing_id=' + that.data.lid + '&user_id=' + userData.uid + '&type=listing&review_id=' + that.data.rid,
+                            url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=add&listing_id=' + that.data.lid + '&user_id=' + userData.uid + '&type=listing&review_id=' + that.data.rid,
                             filePath: res.tempFilePaths[i],
                             name: 'file',
                         })

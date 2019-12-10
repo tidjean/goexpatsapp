@@ -55,8 +55,8 @@ Page({
             typeC: options.type,
             title: title
         });
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=classified&action=getAll&page=0&type=' + that.data.typeC,
+        app.callApi({
+            url: 'object=classified&action=getAll&page=0&type=' + that.data.typeC,
             success: function(res) {
                 var c3 = [];
                 var call = [];
@@ -121,8 +121,8 @@ Page({
             mask: true
         });
         wx.showNavigationBarLoading();
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=classified&action=getAll&page=' +
+        app.callApi({
+            url: 'object=classified&action=getAll&page=' +
                 that.data.page + '&type=' + that.data.typeC,
             success: function(res) {
                 that.setData({

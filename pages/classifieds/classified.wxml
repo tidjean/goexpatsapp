@@ -20,11 +20,11 @@
             <view class="tabs">
                 <view class="tab like">
                     <view wx:if="{{!classified.like}}" bindtap="like">
-                        <wux-icon color="#4878c0" type="md-heart" />
+                        <image class="favorite" src="../../pictures/buttons/fav.png"></image>
                         <view>Add to favorites</view>
                     </view>
                     <view wx:if="{{classified.like}}" bindtap="like">
-                        <wux-icon color="#ccc" type="md-heart-empty" />
+                        <image class="favorite" src="../../pictures/buttons/unfav.png"></image>
                         <view>Remove from favorites
                         </view>
                     </view>
@@ -37,13 +37,15 @@
                 </view>
             </view>
         </view>
-
-        <!-- SHARE MOMENT -->
-        <view class="shareMoment" bindtap="moment">
-            <image src="/pictures/menu/wechatmoment.png"></image>
-        </view>
     </view>
     <view class="separator"></view>
+
+    <!-- SHARE MOMENT -->
+    <view class="shareMoment" bindtap="moment">
+        <image src="/pictures/menu/wechatmoment.png"></image>
+    </view>
+
+    <review-inline lid="{{classified.id}}" wx:if="{{!classified.reviewed}}" />
 
     <view class="bulle desc_bulle" wx:if='{{classified.introtext}}'>
         <rich-text class="desc" nodes="{{classified.introtext}}">
@@ -108,8 +110,6 @@
         </view>
         <view class="separator"></view>
     </view>
-
-    <review-inline lid="{{classified.id}}" wx:if="{{!classified.reviewed}}" />
 
     <gallery></gallery>
 

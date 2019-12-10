@@ -21,7 +21,7 @@ Page({
         // user.tracking(user.getUser(), '/search?q=' + that.data.query);
         wx.showNavigationBarLoading();
         app.callApi({
-            url: app.globalData.urlApi + 'api.php?object=content&action=search&q=' + that.data.query,
+            url: 'object=content&action=search&q=' + that.data.query,
 
             success: function(res) {
                 that.setData({
@@ -41,19 +41,25 @@ Page({
         });
         this.searchF();
     },
-    
+
     //arcodeon function to collapse/uncollapse
     arc: function(event) {
         var that = this;
         if (that.data.activeClass == event.currentTarget.dataset.arc) {
             that.setData({
-                activeClass:'',
+                activeClass: '',
             })
         } else {
             that.setData({
                 activeClass: event.currentTarget.dataset.arc,
             })
         }
+    },
+    clear() {
+        var that = this;
+        that.setData({
+            query: ''
+        })
     },
     /**
      * Lifecycle function--Called when page load
@@ -115,8 +121,8 @@ Page({
         return {
             title: "Search : " + that.data.query,
             path: '/pages/search/search?q=' + that.data.query,
-            success: function (res) { },
-            fail: function (res) { }
+            success: function(res) {},
+            fail: function(res) {}
         }
     }
 })

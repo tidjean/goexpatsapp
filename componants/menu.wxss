@@ -1,35 +1,44 @@
-/* componants/menu.wxss */
-
 .line {
     width: 100%;
     clear: both;
 }
 
 .menu-item {
-    width: 25%;
+    width: 20%;
     text-align: center;
     display: inline-block;
-    color: white;
+    color: #4878c0;
     margin-top: 8px;
+    vertical-align: top;
 }
 
 .menu-item image {
-    width: 25px;
-    height: 25px;
+    width: 40px;
+    height: 40px;
     margin-left: 0px;
 }
 
 .text_link {
-    font-size: 12px;
+    font-size: 13px;
     position: relative;
     top: -3px;
     display: block;
     text-align: center;
 }
 
+.text_link.purple{
+    color:#9E1F63;
+}
+.text_link.yellow{
+    color:#DFA426;
+}
+.text_link.green{
+    color:#087D48;
+}
+
 .menu {
     width: 100%;
-    background: #4878c0;
+    background: #ededed;
 }
 
 menu {
@@ -37,7 +46,7 @@ menu {
 }
 
 .white {
-    color: white;
+    color: #4878c0;
 }
 
 .bar-menu {
@@ -53,6 +62,7 @@ menu {
     width: 20%;
     position: relative;
     top: -5px;
+    vertical-align: top;
 }
 
 .display-menu-item image {
@@ -69,12 +79,12 @@ menu {
     overflow: visible;
     padding: 0px;
     line-height: inherit;
-    color: white;
+    color: #4878c0;
     border: 1px solid transparent !important;
 }
 
 .share text {
-    color: white;
+    color: #4878c0;
 }
 
 .menu_bottom {
@@ -85,10 +95,24 @@ menu {
     z-index: 11;
 }
 
+.fixBMenu {
+    position: fixed;
+    left: 0px;
+    bottom: 0px;
+    width: 100%;
+    z-index: 12;
+    background: #ededed;
+}
+
 image.banner {
     width: 100%;
     height: 25px;
     display: block;
+    background: #ededed;
+}
+
+.search {
+    background-color: #ededed !important;
 }
 
 .menu_bottom .bar-menu {
@@ -97,25 +121,21 @@ image.banner {
     padding-left: 20px;
     padding-right: 20px;
     padding-bottom: 20px;
-    background: #4878c0;
+    background: #ededed;
 }
 
-.menu_bottom .banner {
-    transform: rotate(180deg);
+.display-menu-item image {
+    width: 30px;
+    height: 30px;
 }
 
-.menu_bottom .display-menu-item image {
-    width: 25px;
-    height: 25px;
-}
-
-.avatar image{
+.avatar image {
     border-radius: 25px;
 }
 
 .postHidden {
     top: -10px;
-    color: white;
+    color: #4878c0;
 }
 
 .postHidden image {
@@ -146,7 +166,7 @@ image.banner {
     z-index: 10;
     font-size: 10px;
     text-align: center;
-    text-shadow: 0px 0px 10px white;
+    text-shadow: 0px 0px 10px #4878c0;
 }
 
 .report image {
@@ -156,11 +176,11 @@ image.banner {
 
 .separator {
     height: 15px;
-    background: #4878c0;
+    background: #ededed;
 }
 
 .wux-search-bar {
-    background-color: #4878c0 !important;
+    background-color: #ededed !important;
 }
 
 .outBox {
@@ -173,11 +193,11 @@ image.banner {
 }
 
 .addContent {
-    background-color: #4878c0;
+    background-color: #ededed;
     text-align: center;
 }
 
-.addContent image{
+.addContent image {
     width: 70px;
     height: 70px;
 }

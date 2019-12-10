@@ -23,12 +23,12 @@ Component({
     data: {
         display: 0,
         lastTouch: 0,
-        offset: 10,
+        offset: -1000,
         height: 0,
         animeTop: false,
         position: 'down',
         submenuH: 0,
-        accountImg: '../pictures/menu/account.png',
+        accountImg: '../pictures/menu/account.svg',
         animationData: {}
     },
 
@@ -43,51 +43,49 @@ Component({
             })
         },
         goPlaces: function(event) {
+            this.openClose()
             wx.navigateTo({
                 url: '../places/places'
             })
         },
         goEvents: function(event) {
+            this.openClose()
             wx.navigateTo({
                 url: '../events/events'
             })
         },
         goReviews: function(event) {
+            this.openClose()
             wx.navigateTo({
                 url: '../reviews/reviews'
             })
         },
         goAddListing: function() {
+            this.openClose()
             wx.navigateTo({
                 url: '../addListing/addListing'
             })
         },
-        goConnects: function() {
-            wx.navigateTo({
-                url: '../page/page?id=3193'
-            })
-        },
-        goTickets: function(event) {
-            wx.reLaunch({
-                url: '../tickets/tikets'
-            })
-        },
         goJobs: function(event) {
+            this.openClose()
             wx.navigateTo({
                 url: '../classifieds/classifieds?type=job-offer'
             })
         },
         goPersonales: function(event) {
+            this.openClose()
             wx.navigateTo({
                 url: '../classifieds/classifieds?type=friendship-language-sports-partner'
             })
         },
         goEbay: function(event) {
+            this.openClose()
             wx.navigateTo({
                 url: '../classifieds/classifieds?type=second-hand-sales'
             })
         },
         goRoomate: function(event) {
+            this.openClose()
             wx.navigateTo({
                 url: '../classifieds/classifieds?type=roomate'
             })
@@ -97,44 +95,34 @@ Component({
                 url: '../tickets/tikets'
             })
         },
-        goTo: function(event) {
-            wx.navigateTo({
-                url: '../' + event.currentTarget.dataset.url
-            })
-        },
         goBusiness: function(event) {
+            this.openClose()
             wx.navigateTo({
                 url: '../arts/arts?type=0'
             });
         },
-        goCommunity: function(event) {
+        goWhat: function(event) {
+            this.openClose()
             wx.navigateTo({
                 url: '../arts/arts?type=2'
             });
         },
         goHowto: function(event) {
+            this.openClose()
             wx.navigateTo({
                 url: '../arts/arts?type=1'
             });
         },
         goInquiries: function(event) {
+            this.openClose()
             wx.navigateTo({
                 url: '../inquiries/inquiries'
             });
         },
-        goLifestyles: function(event) {
+        goLifestyle: function(event) {
+            this.openClose()
             wx.navigateTo({
                 url: '../arts/arts?type=3'
-            });
-        },
-        goPostclassified: function() {
-            wx.navigateTo({
-                url: '../classifieds/post'
-            })
-        },
-        tap: function() {
-            this.setData({
-                display: !this.data.display,
             });
         },
         goMyaccount: function() {
@@ -148,6 +136,7 @@ Component({
             })
         },
         search: function(event) {
+            this.openClose()
             wx.navigateTo({
                 url: '../search/search?q=' + event.detail.value,
             })
@@ -162,7 +151,6 @@ Component({
                     });
                 } else {
                     var diffY = this.data.offset - (this.data.lastTouch - e.touches[0].clientY);
-                    console.log(that.data.height, diffY, that.data.height - diffY)
                     if (diffY <= that.data.height && diffY >= that.data.height - 155) {
 
                         this.setData({
@@ -218,35 +206,50 @@ Component({
     ready: function() {
         var that = this;
 
-        var url = '../pictures/menu/account.png';
+        var url = '../pictures/menu/account.svg';
         that.setData({
-            accountImg: url
+            accountImg: url,
+            offset: -1000,
+            height: 0,
+            submenuH: 0
         })
 
         wx.getSystemInfo({
             success: function(res) {
                 var q = wx.createSelectorQuery().in(that)
-                q.select('#mainmenu').boundingClientRect();
-                q.select('#submenu').boundingClientRect();
+                q.select('#fixBMenu').boundingClientRect();
                 q.exec((restRect) => {
-                    console.log(restRect)
-                    var diff = restRect[0].height;
-                    that.setData({
-                        offset: res.windowHeight - diff,
-                        height: res.windowHeight - diff,
-                        submenuH: restRect[1].height
+                    var a = wx.createAnimation({
+                        duration: 0,
                     })
+                    var h1 = restRect[0].height
+                    // a.height(restRect[0].height)
+                    // that.setData({
+                    //     animationMh: a.export()
+                    // })
+
+                    var q = wx.createSelectorQuery().in(that)
+                    q.select('#mainmenu').boundingClientRect();
+                    q.select('#submenu').boundingClientRect();
+                    q.exec((restRect) => {
+                        var diff = restRect[0].height  + h1;
+                        that.setData({
+                            offset: res.windowHeight - diff,
+                            height: res.windowHeight - diff,
+                            submenuH: restRect[1].height
+                        })
+                        that.scrollToBottom()
+                    });
                 });
             },
         })
 
 
         user.getUser(function(userData) {
+            console.log(';;;;;;;;;;;;;;;', userData)
             if (userData.account == 'registered') {
                 var version = Math.floor((Math.random() * 100) + 1);
                 var url = app.globalData.urlApi + app.globalData.imagePath + 'profile/' + userData.uid + '.png?v=' + version;
-
-                //test if the user need to change his email.
 
                 that.setData({
                     accountImg: url,
@@ -254,6 +257,5 @@ Component({
                 })
             }
         });
-        console.log(that.data.position)
     }
 })

@@ -65,8 +65,8 @@ Page({
             });
         }
         wx.showNavigationBarLoading();
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=poster&action=poster1&style=' + that.data.style + '&id=' + that.data.id,
+        app.callApi({
+            url: 'object=poster&action=poster1&style=' + that.data.style + '&id=' + that.data.id,
             success: function(res) {
                 that.setData({
                     inputs: res.data.obj.inputs,
@@ -119,8 +119,8 @@ Page({
         data.description = e.detail.value.input2;
         data.selectedColor = that.data.colorData.pickerData.hex;
 
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=poster&action=poster2&style=' + that.data.style + '&id=' + that.data.id,
+        app.callApi({
+            url: 'object=poster&action=poster2&style=' + that.data.style + '&id=' + that.data.id,
             method: 'POST',
             data: data,
             success: function(res) {
@@ -245,8 +245,8 @@ Page({
         });
 
         //get the miniatures
-        // wx.request({
-        //     url: app.globalData.urlApi + 'api.php?object=poster&action=miniatures&id=' + that.data.id,
+        // app.callApi({
+        //     url: 'object=poster&action=miniatures&id=' + that.data.id,
         //     success: function (r) {
         //         that.setData({
         //             miniatures: r.data.obj.urls
@@ -258,7 +258,7 @@ Page({
 
         //get the qrcode
         that.setData({
-            qrcode: app.globalData.urlApi + 'api.php?object=poster&action=qrcode&id=' + options.id
+            qrcode: 'object=poster&action=qrcode&id=' + options.id
         })
     },
 

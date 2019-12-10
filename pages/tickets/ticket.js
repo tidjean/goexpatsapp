@@ -72,8 +72,8 @@ Page({
                         mask: true
                     });
                     wx.showNavigationBarLoading();
-                    wx.request({
-                        url: app.globalData.urlApi + 'api.php?object=ticket&action=get&id=' + options.id + '&code=' + user.wechatId,
+                    app.callApi({
+                        url: 'object=ticket&action=get&id=' + options.id + '&code=' + user.wechatId,
                         success: function (res) {
                             that.setData({
                                 ticket: res.data.obj,

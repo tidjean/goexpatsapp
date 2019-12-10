@@ -21,8 +21,8 @@ Page({
         });
         wx.showNavigationBarLoading();
 
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=content&action=getRedirect&id=' + options.id,
+        app.callApi({
+            url: 'object=content&action=getRedirect&id=' + options.id,
             success: function(res) {
                 var returnData = res.data.obj;
                 var urlR = '';

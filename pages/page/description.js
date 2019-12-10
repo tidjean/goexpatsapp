@@ -25,8 +25,8 @@ Page({
             urlApi: app.globalData.urlApi
         });
         
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=content&action=getTitle&id=' + options.id,
+        app.callApi({
+            url: 'object=content&action=getTitle&id=' + options.id,
             success: function(res) {
                 that.setData({
                     title: res.data.title,

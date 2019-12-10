@@ -1,5 +1,6 @@
 // componants/place.js
 var user = require('../services/user.js');
+var app = getApp();
 
 Component({
     /**
@@ -61,8 +62,8 @@ Component({
                         mask: true
                     });
                     wx.showNavigationBarLoading();
-                    wx.request({
-                        url: app.globalData.urlApi + 'api.php?object=place&action=vote&code=' + userData.wechatId,
+                    app.callApi({
+                        url: 'object=place&action=vote&code=' + userData.wechatId,
                         data: data,
                         method: 'POST',
                         success: function(res) {

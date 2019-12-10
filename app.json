@@ -57,6 +57,7 @@
     },
     "sitemapLocation": "sitemap.json",
     "usingComponents": {
+        "bulle": "../../componants/bulle",
         "place": "../../componants/place",
         "art": "../../componants/art",
         "event": "../../componants/event",
@@ -70,6 +71,11 @@
         "wux-accordion-group": "../../dist/accordion-group/index",
         "wux-accordion": "../../dist/accordion/index",
         "wux-divider": "../../dist/divider/index",
-        "wux-input": "../../dist/input/index"
+        "wux-input": "../../dist/input/index",
+        "wux-row": "../../dist/row/index",
+        "wux-col": "../../dist/col/index",
+        "wux-grids": "../../dist/grids/index",
+        "wux-grid": "../../dist/grid/index",
+        "wux-icon": "../../dist/icon/index"
     }
 }

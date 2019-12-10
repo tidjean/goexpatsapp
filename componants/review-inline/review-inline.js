@@ -22,7 +22,6 @@ Component({
      */
     methods: {
         send(e) {
-            console.log(this.data)
             review.setReview(e.detail.value.comment);
             var url = '/pages/places/review_post?id=' + this.data.lid;
             if (this.data.review) {

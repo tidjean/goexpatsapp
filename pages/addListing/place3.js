@@ -22,7 +22,7 @@ Page({
         var that = this;
         user.getUser(function(userData) {
             //send the request
-            var url = app.globalData.urlApi + 'api.php?object=place&action=add';
+            var url = 'object=place&action=add';
             var s = wx.getStorageSync("dataPost")
 
             app.callApi({
@@ -34,17 +34,6 @@ Page({
                     var returnData = res.data.obj;
 
                     if (res.data.success) {
-                        if (userData.account == 'registered') {
-                            wx.showModal({
-                                title: 'SUCCESS',
-                                content: 'You will be redirected to the content you just added, you can still edit it',
-                                confirmText: 'Ok',
-                                showCancel: false,
-                                success: function(res) {
-
-                                },
-                            });
-                        }
 
                         //define retrunr URL
                         var urlR = '/pages/places/place?id=' + returnData.return.id;
@@ -60,7 +49,7 @@ Page({
 
                                 //send to the server
                                 uploadTask[i] = wx.uploadFile({
-                                    url: app.globalData.urlApi + 'api.php?object=media&action=add&listing_id=' + res.data.obj.id + '&user_id=' + userData.uid + '&type=' + type,
+                                    url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=add&listing_id=' + res.data.obj.id + '&user_id=' + userData.uid + '&type=' + type,
                                     filePath: images[i],
                                     name: 'file',
                                 })

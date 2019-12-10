@@ -4,13 +4,13 @@
         Place type:
     </view>
     <view class="bulle">
-        <checkbox-group bindchange="checkboxChange">
+        <radio-group bindchange="checkboxChange">
             <view wx:for="{{itemsPlace1}}" class="checkbox">
                 <label>
-                    <checkbox value="{{item.value}}" checked="{{item.checked}}" />{{item.text}}
+                    <radio value="{{item.value}}" checked="{{item.checked}}"  color="#4878c0"/>{{item.text}}
                 </label>
             </view>
-        </checkbox-group>
+        </radio-group>
     </view>
     <view class="separator"></view>
 

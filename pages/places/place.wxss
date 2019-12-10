@@ -129,14 +129,16 @@ map {
     text-align: center;
 }
 
-.rating {
+.infosBulle .label {
     clear: both;
     color: gray;
-    margin-top: 5px;
+    text-align: right;
+    width: 100%;
 }
 
-.bulle .rating .label {
-    vertical-align: middle;
+.infosBulle .infos {
+    padding: 0px 0px 10px 15px;
+    border-bottom: none;
 }
 
 .descButton {
@@ -144,13 +146,9 @@ map {
     margin: auto;
 }
 
-.bulle .contacts image {
+.infosBulle image {
     width: 13px;
     height: 13px;
-}
-
-.contacts .infos, .voucher .infos {
-    font-size: 16px;
 }
 
 .voucher .infos {
@@ -236,4 +234,19 @@ map {
 
 .wux-grid__bd:nth-child(2) {
     height: 21px;
+}
+
+.attendingGrid  .wux-grid__thumb {
+    width: 106rpx;
+    height: 106rpx;
+    border-radius: 106rpx;
+    background-color: #ececec;
+}
+
+.attendingGrid  .wux-grid__label {
+    font-size: 12px;
+}
+
+.attendingGrid .wux-grid__content {
+    overflow: hidden;
 }

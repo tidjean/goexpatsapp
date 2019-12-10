@@ -1,5 +1,11 @@
 /**app.wxss**/
 
+/* @import '/dist/styles/index.wxss'; */
+
+page {
+    font-family: "Helvetica Neue", sans-serif !important;
+}
+
 .wux-search-bar {
     background-color: #4878c0 !important;
 }
@@ -327,7 +333,7 @@ button image {
 }
 
 .infos text {
-    line-height: 13px;
+    /* line-height: 13px; */
     position: relative;
     top: -5px;
 }
@@ -430,7 +436,7 @@ swiper .art-item {
 }
 
 .bulle .info_contact {
-    display: inline-block;
+    display: flex;
     text-align: right;
     width: calc(100% - 9s5px);
     margin-left: 5px;
@@ -438,9 +444,9 @@ swiper .art-item {
 
 .bulle .infos {
     text-align: left;
-    display: inline-block;
-    line-height: 25px;
-    vertical-align: top;
+    display: flex;
+    align-items: center;
+    /* line-height: 25px; *//* vertical-align: top; */
     border-bottom: solid 1px gainsboro;
 }
 
@@ -541,4 +547,13 @@ button.didi {
     text-align: center;
     padding: 15px 15px;
     font-size: 12px;
+}
+
+.favorite {
+    width: 25px;
+    height: 25px;
+}
+
+.wux-divider__text {
+    color: #ccc;
 }
