@@ -14,7 +14,7 @@ Page({
         infos_active: 'active',
         gal: {},
         markers: [],
-        place: {},
+        place: null,
         user: "",
         longTitle: 'short'
     },
@@ -474,13 +474,8 @@ Page({
      * 生命周期函数--监听页面加载
      */
     onLoad: function(options) {
-        console.log('id:::', options.id);
-        var that = this;
-        wx.showLoading({
-            title: 'Loading ....',
-            mask: true
-        });
-        wx.showNavigationBarLoading();
+        console.log('id:::', options.id)
+        var that = this
 
         user.getUser(function(userData) {
             that.setData({

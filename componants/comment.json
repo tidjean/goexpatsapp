@@ -1,6 +1,6 @@
 {
   "component": true,
   "usingComponents": {
-      "wux-icon": "../../dist/icon/index"
+    "wux-icon": "../../dist/icon/index"
   }
 }

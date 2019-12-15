@@ -1,1 +1,109 @@
-"use strict";var _baseComponent=_interopRequireDefault(require("../helpers/baseComponent")),_popupMixin=_interopRequireDefault(require("../helpers/popupMixin")),_utils=require("./utils");function _interopRequireDefault(e){return e&&e.__esModule?e:{default:e}}function ownKeys(t,e){var i=Object.keys(t);if(Object.getOwnPropertySymbols){var a=Object.getOwnPropertySymbols(t);e&&(a=a.filter(function(e){return Object.getOwnPropertyDescriptor(t,e).enumerable})),i.push.apply(i,a)}return i}function _objectSpread(t){for(var e=1;e<arguments.length;e++){var i=null!=arguments[e]?arguments[e]:{};e%2?ownKeys(i,!0).forEach(function(e){_defineProperty(t,e,i[e])}):Object.getOwnPropertyDescriptors?Object.defineProperties(t,Object.getOwnPropertyDescriptors(i)):ownKeys(i).forEach(function(e){Object.defineProperty(t,e,Object.getOwnPropertyDescriptor(i,e))})}return t}function _defineProperty(e,t,i){return t in e?Object.defineProperty(e,t,{value:i,enumerable:!0,configurable:!0,writable:!0}):e[t]=i,e}(0,_baseComponent.default)({behaviors:[(0,_popupMixin.default)("#wux-select")],properties:{prefixCls:{type:String,value:"wux-select"},value:{type:[String,Array],value:""},options:{type:Array,value:[]},multiple:{type:Boolean,value:!1},max:{type:Number,value:-1}},data:{scrollTop:0},observers:_defineProperty({},"options, multiple",function(e,t){this.setData({inputValue:this.getRealValue(e,this.data.inputValue,t)})}),methods:{getRealValue:function(e,t,i){var a=0<arguments.length&&void 0!==e?e:this.data.options,n=1<arguments.length&&void 0!==t?t:this.data.inputValue,r=2<arguments.length&&void 0!==i?i:this.data.multiple;return(0,_utils.getRealValue)(a,n,r)},updated:function(e,t){if(!this.hasFieldDecorator||t){var i=this.getRealValue(this.data.options,e);this.data.inputValue!==i&&this.setData({inputValue:i})}},setVisibleState:function(i,e){var a=this,n=1<arguments.length&&void 0!==e?e:function(){};if(this.data.popupVisible!==i){var r={mounted:!0,inputValue:this.getRealValue(this.data.options,this.data.value),popupVisible:i};this.setData(i?r:{popupVisible:i},function(){if(i){var t=r.inputValue,e=a.getFieldElem();a.hasFieldDecorator&&e&&(t=e.data.value,e.changeValue(t)),a.getBoundingClientRect(function(e){a.scrollIntoView(t,e)})}n()})}},onValueChange:function(e){if(this.data.mounted){var t=this.data,i=(t.options,t.max),a=t.multiple,n=e.detail.selectedValue;a&&1<=i&&i<n.length||(this.setScrollValue(n),this.updated(n,!0),this.triggerEvent("valueChange",this.formatPickerValue(_objectSpread({},e.detail,{value:n}))))}},scrollIntoView:function(e,t){var i=this.data,a=i.options,n=i.multiple,r=(0,_utils.getSelectIndex)(a,e,n),o=a.length,l=Array.isArray(r)?r[r.length-1]:r;-1!==l&&void 0!==l||(l=0);var u=1<=o?parseFloat(t/o*l):0;this.data.scrollTop!==u&&this.setData({scrollTop:u})},getBoundingClientRect:function(e){return this.selectComponent("#wux-select").getBoundingClientRect(e)}}});
+import baseComponent from '../helpers/baseComponent'
+import popupMixin from '../helpers/popupMixin'
+import { getSelectIndex, getRealValue } from './utils'
+
+baseComponent({
+    behaviors: [popupMixin('#wux-select')],
+    properties: {
+        prefixCls: {
+            type: String,
+            value: 'wux-select',
+        },
+        value: {
+            type: [String, Array],
+            value: '',
+        },
+        options: {
+            type: Array,
+            value: [],
+        },
+        multiple: {
+            type: Boolean,
+            value: false,
+        },
+        max: {
+            type: Number,
+            value: -1,
+        },
+    },
+    data: {
+        scrollTop: 0,
+    },
+    observers: {
+        ['options, multiple'](options, multiple) {
+            this.setData({
+                inputValue: this.getRealValue(options, this.data.inputValue, multiple),
+            })
+        },
+    },
+    methods: {
+        getRealValue(options = this.data.options, value = this.data.inputValue, multiple = this.data.multiple) {
+            return getRealValue(options, value, multiple)
+        },
+        updated(value, isForce) {
+            if (!this.hasFieldDecorator || isForce) {
+                const inputValue = this.getRealValue(this.data.options, value)
+                if (this.data.inputValue !== inputValue) {
+                    this.setData({ inputValue })
+                }
+            }
+        },
+        setVisibleState(popupVisible, callback = () => {}) {
+            if (this.data.popupVisible !== popupVisible) {
+                const params = {
+                    mounted: true,
+                    inputValue: this.getRealValue(this.data.options, this.data.value), // forceUpdate
+                    popupVisible,
+                }
+                this.setData(popupVisible ? params : { popupVisible }, () => {
+                    // collect field component & forceUpdate
+                    if (popupVisible) {
+                        let newValue = params.inputValue
+                        let field = this.getFieldElem()
+                        if (this.hasFieldDecorator && field) {
+                            newValue = field.data.value
+                            field.changeValue(newValue)
+                        }
+
+                        // scroll into view
+                        this.getBoundingClientRect((height) => {
+                            this.scrollIntoView(newValue, height)
+                        })
+                    }
+                    callback()
+                })
+            }
+        },
+        onValueChange(e) {
+            if (!this.data.mounted) return
+            const { options, max, multiple } = this.data
+            const { selectedValue: value } = e.detail
+            if (multiple && max >= 1 && max < value.length) return
+
+            this.setScrollValue(value)
+            this.updated(value, true)
+            this.triggerEvent('valueChange', this.formatPickerValue({ ...e.detail, value }))
+        },
+        scrollIntoView(value, height) {
+            const { options, multiple } = this.data
+            const index = getSelectIndex(options, value, multiple)
+            const nums = options.length
+
+            // scroll into view
+            let activeIndex = Array.isArray(index) ? index[index.length - 1] : index
+            if (activeIndex === -1 || activeIndex === undefined) {
+                activeIndex = 0
+            }
+
+            // set scrollTop
+            const scrollTop = nums >= 1 ? parseFloat(height / nums * activeIndex) : 0
+
+            if (this.data.scrollTop !== scrollTop) {
+                this.setData({ scrollTop })
+            }
+        },
+        getBoundingClientRect(callback) {
+            return this.selectComponent('#wux-select').getBoundingClientRect(callback)
+        },
+    },
+})

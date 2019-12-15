@@ -1,10 +1,14 @@
     var app = getApp();
 
     function login(fnExec) {
-        var session = makeSession();
-        if (app.session == ''){
-        app.session = session
+        var that = this
+        app.globalData.askUser = true
+        var session = '';
+        console.log(app.globalData.session)
+        if (app.globalData.session == '') {
+            app.globalData.session = makeSession();
         }
+        session = app.globalData.session
 
         wx.login({
             success: function(resL) {
@@ -21,7 +25,7 @@
                                     img: usr.userInfo.avatarUrl
                                 };
                                 //get info from api
-                                return wx.request({
+                                wx.request({
                                     url: app.globalData.urlApi + 'index.php?option=com_goexpatsapi&object=user&action=get&session=' + session,
                                     method: 'POST',
                                     data: data,
@@ -38,24 +42,25 @@
                                             tmp.code = res2.data.code;
                                             tmp.uid = 1;
                                             tmp.location = resLocation,
-                                            tmp.wechatId = res2.data.code;
+                                                tmp.wechatId = res2.data.code;
                                             tmp.account = 'noregistered';
                                         }
 
                                         tmp.session = session;
                                         app.user = tmp;
-
+                                        app.globalData.askUser = false
                                         fnExec(app.user);
                                     },
                                     fail: function() {
                                         app.user = {
                                             account: 'noregistered',
-                                            uid: 1, 
-                                            wechatId :res2.data.code,
+                                            uid: 1,
+                                            wechatId: res2.data.code,
                                             session: session,
                                             location: resLocation,
                                             nickName: usr.userInfo.nickName
                                         };
+                                        app.globalData.askUser = false
                                         fnExec(app.user);
                                     }
                                 })
@@ -69,6 +74,7 @@
                                     uid: 1,
                                     location: resLocation,
                                 };
+                                app.globalData.askUser = false
                                 fnExec(app.user);
                             }
                         });
@@ -83,6 +89,7 @@
                     session: session,
                     uid: 1,
                 };
+                app.globalData.askUser = false
                 fnExec(app.user);
             }
         })
@@ -104,7 +111,13 @@
         var user = app.user;
 
         if (user == null) {
-            login(fnExec);
+            if (app.globalData.askUser) {
+                setTimeout(function() {
+                    getUser(fnExec)
+                }, 200)
+            } else {
+                login(fnExec);
+            }
             return user;
         } else {
             // if (user.account == 'register') {

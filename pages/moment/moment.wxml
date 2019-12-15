@@ -2,9 +2,41 @@
     <menu></menu>
     <view class="separator"></view>
 
-    <view class="form-group-title">POSTER MAKER</view>
-    <view class="bulle">
-        Design a poster in 5 seconds. Share to your moments and groups!
+    <view class="bulle" bindtap="openDefaultPoster" wx:if="{{defaultPoster}}">
+        <image src="{{defaultPoster}}" mode="aspectFit" />
+    </view>
+    <view class="separator"></view>
+
+    <view class="bulle" bindtap="openQrcode">
+        Save the unique QR code and use it for your own design.
+        <view class="separator"></view>
+        <view style="background: url({{qrcode}});background-size: contain;background-repeat: no-repeat;background-position: center; background-color:white;height:200px;"></view>
+    </view>
+    <view class="separator"></view>
+    <view class="separator"></view>
+    <view class="separator"></view>
+
+    <wux-divider showText="{{false}}" />
+    <view class="separator"></view>
+    <view class="form-group-title">Or Design your own poster with our models</view>  
+    <view class="separator"></view>
+
+    <view class="form-group-title">Choose a style</view>
+    <view class='bulle'>
+        <view class="inputContnaire">
+            <view wx:for="{{miniatures}}" wx:key="index" wx:for-item="picture" class="imagePreview miniature">
+                <view wx:if="{{miniature == index}}" class="selected contnaire">
+                    <view style="background: url({{picture.url}});background-size: contain;background-repeat: no-repeat;background-position: center; background-color: #b5b5b5;">
+                    </view>
+                    <view class="miniatureText">{{picture.name}}</view>
+                </view>
+                <view wx:if="{{miniature != index}}" class="contnaire" bindtap='selectStyle' data-style='{{index}}'>
+                    <view style="background: url({{picture.url}});background-size: contain;background-repeat: no-repeat;background-position: center; background-color: #b5b5b5;">
+                    </view>
+                    <view class="miniatureText">{{picture.name}}</view>
+                </view>
+            </view>
+        </view>
     </view>
     <view class="separator"></view>
 
@@ -52,47 +84,30 @@
             </form>
         </view>
 
-        <view>
-            <view class="form-group-title">Choose a style</view>
-            <view class='bulle'>
-                <view class="inputContnaire">
-                    <view wx:for="{{miniatures}}" wx:key="index" wx:for-item="picture" class="imagePreview miniature">
-                        <view wx:if="{{miniature == index}}" class="selected contnaire">
-                            <view style="background: url({{picture}});background-size: contain;background-repeat: no-repeat;background-position: center; background-color: #b5b5b5;">
-                            </view>
-                        </view>
-                        <view wx:if="{{miniature != index}}" class="contnaire" bindtap='selectStyle' data-style='{{index}}'>
-                            <view style="background: url({{picture}});background-size: contain;background-repeat: no-repeat;background-position: center; background-color: #b5b5b5;">
-                            </view>
-                        </view>
-                    </view>
-                </view>
-            </view>
-            <view class="separator"></view>
-
-            <view class="bulle">
-                You can download the unique QRcode and add it to your own creation. Scanning it will brings readers directly to your page.
-            </view>
-            <view class="separator"></view>
-
-            <view class="bulle" bindtap="openFinal" data-pos="0">
-                <view style="background: url({{qrcode}});background-size: contain;background-repeat: no-repeat;background-position: center; background-color: #b5b5b5;height:200px;"></view>
-            </view>
-            <view class="separator"></view>
-
-            <view class="bulle" wx:if="{{picture1 != ''}}" bindtap="openFinalDesign" data-pos="1">
+        <view wx:if="{{picture1 != ''}}">
+            <view class="form-group-title">Your poster</view>
+            <view class="bulle" bindtap="openFinalDesign" data-pos="1">
                 <image src="{{picture1}}" mode="aspectFit"></image>
             </view>
             <view wx:if="{{showFull}}" class="fullImage" bindlongpress="savePicture">
                 <view class="close" bindtap="closeFull">X</view>
                 <image src="{{picture1}}" mode="aspectFit"></image>
-                <text>Congratulation! For you poster desing, longtap to save it on your phone and share it later, or go back to make further ajustements.</text>
-            </view>
+                <view class="butttomBlock">
+                    Save your poster into your phone gallery to share it with others.
+                    <view class="separator"></view>
 
-            <view class="separator"></view>
-            <button bindtap="reForm" wx:if="{{form}}">
-                Back to the top
-            </button>
+                    <wux-row>
+                        <wux-col span="5">
+                            <button bindtap="savePicture">Save</button>
+                        </wux-col>
+                        <wux-col span="2">
+                        </wux-col>
+                        <wux-col span="5">
+                            <button bindtap="closeFull">Edit</button>
+                        </wux-col>
+                    </wux-row>
+                </view>
+            </view>
         </view>
         <view class="separator"></view>
     </view>

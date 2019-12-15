@@ -37,6 +37,7 @@ Component({
         },
         click: function() {
             if (this.data.click) {
+                console.log('kjhkjlhjk', this.data.art.typeListing, this.data.art.typeListing, this.data.art.id, this.data.art.idListing)
                 var url = '';
                 switch (this.data.art.typeListing) {
                     case 'place':
@@ -49,9 +50,10 @@ Component({
                         url = '/pages/classifieds/classified?id=' + this.data.art.idListing
                         break;
                     default:
-                        url: '/pages/page/go?id=' + this.data.art.idListing
+                        url = '/pages/page/go?id=' + this.data.art.idListing
                         break;
                 }
+                console.log(url)
                 wx.navigateTo({
                     url: url,
                 })
@@ -66,13 +68,12 @@ Component({
         edit() {
             var that = this;
             wx.navigateTo({
-                url: '/pages/places/review_post?review=1&rid='  + that.data.art.id,
+                url: '/pages/places/review_post?review=1&rid=' + that.data.art.id,
             })
         },
 
         delete() {
-            var that = this;
-
+            var that = this
             wx.showModal({
                 title: 'Delete?',
                 content: 'Are you sure?',

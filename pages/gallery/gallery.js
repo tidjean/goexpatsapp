@@ -63,11 +63,11 @@ Page({
                         pictures: [picture1, picture2]
                     },
                     method: 'POST',
-                    success: function(res) {
+                    success: function (res) {
                         that.getPictures();
                     },
-                    fail: function(res) {},
-                    complete: function(res) {
+                    fail: function (res) { },
+                    complete: function (res) {
                         wx.hideLoading();
                         wx.hideNavigationBarLoading();
                     },
@@ -86,12 +86,12 @@ Page({
 
         app.callApi({
             url: 'object=content&action=getGallery&id=' + that.data.lid + '&rid=' + that.data.rid,
-            success: function(res) {
+            success: function (res) {
                 that.setData({
                     pictures: res.data.obj
                 })
             },
-            complete: function(res) {
+            complete: function (res) {
                 wx.hideLoading();
                 wx.hideNavigationBarLoading();
             },
@@ -126,11 +126,11 @@ Page({
         app.callApi({
             url: 'object=media&action=delete&id=' + id,
             method: 'GET',
-            success: function(res) {
+            success: function (res) {
                 that.getPictures();
             },
-            fail: function(res) {},
-            complete: function(res) {
+            fail: function (res) { },
+            complete: function (res) {
                 wx.hideLoading();
                 wx.hideNavigationBarLoading();
             },
@@ -161,7 +161,7 @@ Page({
                     title: 'Uploading...',
                     mask: true,
                 });
-                user.getUser(function(userData) {
+                user.getUser(function (userData) {
 
                     for (var i = 0; i < res.tempFilePaths.length; i++) {
 
@@ -175,12 +175,12 @@ Page({
 
                     for (var i = 0; i < res.tempFilePaths.length; i++) {
                         var totalfinished = 0;
-                        uploadTask[i].onProgressUpdate(function(res) {
+                        uploadTask[i].onProgressUpdate(function (res) {
                             if (res.progress == 100) {
                                 totalfinished++;
                             }
                             if (totalfinished == uploadTask.length) {
-                                setTimeout(function() {
+                                setTimeout(function () {
                                     that.getPictures();
                                 }, 1000);
                             }
@@ -195,7 +195,7 @@ Page({
     /**
      * Lifecycle function--Called when page load
      */
-    onLoad: function(options) {
+    onLoad: function (options) {
         this.setData({
             lid: options.id,
             rid: options.rid
@@ -206,49 +206,49 @@ Page({
     /**
      * Lifecycle function--Called when page is initially rendered
      */
-    onReady: function() {
+    onReady: function () {
 
     },
 
     /**
      * Lifecycle function--Called when page show
      */
-    onShow: function() {
+    onShow: function () {
 
     },
 
     /**
      * Lifecycle function--Called when page hide
      */
-    onHide: function() {
+    onHide: function () {
 
     },
 
     /**
      * Lifecycle function--Called when page unload
      */
-    onUnload: function() {
+    onUnload: function () {
 
     },
 
     /**
      * Page event handler function--Called when user drop down
      */
-    onPullDownRefresh: function() {
+    onPullDownRefresh: function () {
 
     },
 
     /**
      * Called when page reach bottom
      */
-    onReachBottom: function() {
+    onReachBottom: function () {
 
     },
 
     /**
      * Called when user click on the top right corner to share
      */
-    onShareAppMessage: function() {
+    onShareAppMessage: function () {
 
     }
 })

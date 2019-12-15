@@ -1,1 +1,319 @@
-"use strict";var _observers,_baseComponent=_interopRequireDefault(require("../helpers/baseComponent")),_classNames=_interopRequireDefault(require("../helpers/classNames")),_styleToCssString=_interopRequireDefault(require("../helpers/styleToCssString")),_debounce2=_interopRequireDefault(require("../helpers/debounce")),_utils=require("./utils");function _interopRequireDefault(e){return e&&e.__esModule?e:{default:e}}function ownKeys(t,e){var n=Object.keys(t);if(Object.getOwnPropertySymbols){var r=Object.getOwnPropertySymbols(t);e&&(r=r.filter(function(e){return Object.getOwnPropertyDescriptor(t,e).enumerable})),n.push.apply(n,r)}return n}function _objectSpread(t){for(var e=1;e<arguments.length;e++){var n=null!=arguments[e]?arguments[e]:{};e%2?ownKeys(n,!0).forEach(function(e){_defineProperty(t,e,n[e])}):Object.getOwnPropertyDescriptors?Object.defineProperties(t,Object.getOwnPropertyDescriptors(n)):ownKeys(n).forEach(function(e){Object.defineProperty(t,e,Object.getOwnPropertyDescriptor(n,e))})}return t}function _defineProperty(e,t,n){return t in e?Object.defineProperty(e,t,{value:n,enumerable:!0,configurable:!0,writable:!0}):e[t]=n,e}(0,_baseComponent.default)({relations:{"../virtual-item/index":{type:"descendant",observer:function(){this.debounce(this.updated)}}},properties:{prefixCls:{type:String,value:"wux-virtual-list"},itemHeight:{type:Number,value:50},itemBuffer:{type:Number,value:0},scrollToIndex:{type:Number,value:0},upperThreshold:{type:Number,value:50},lowerThreshold:{type:Number,value:50},scrollWithAnimation:{type:Boolean,value:!1},enableBackToTop:{type:Boolean,value:!1},disableScroll:{type:Boolean,value:!1},enablePageScroll:{type:Boolean,value:!1},height:{type:Number,value:300},debounce:{type:Number,value:0}},data:{wrapStyle:"",scrollOffset:0,innerScrollOffset:0,startIndex:0,endIndex:-1},computed:{classes:["prefixCls",function(e){return{wrap:(0,_classNames.default)(e),mask:"".concat(e,"__mask"),scrollView:"".concat(e,"__scroll-view"),scrollArea:"".concat(e,"__scroll-area")}}]},observers:(_observers={itemHeight:function(e){this.updated(e)},height:function(e){this.updatedStyle(e)},debounce:function(e){this.setScrollHandler(e)}},_defineProperty(_observers,"enablePageScroll, height, itemHeight, itemBuffer",function(){this.firstRendered&&this.onChange(this.data.scrollOffset,!0)}),_defineProperty(_observers,"scrollToIndex",function(e){this.firstRendered&&this.scrollToIndex(e)}),_observers),methods:{updated:function(e){var n=0<arguments.length&&void 0!==e?e:this.data.itemHeight,t=this.getRelationNodes("../virtual-item/index");0<t.length&&t.forEach(function(e,t){e.updated(t,n)})},updatedStyle:function(e){this.setValue((0,_styleToCssString.default)({height:e}),"wrapStyle")},setValue:function(e,t,n){var r=1<arguments.length&&void 0!==t?t:"scrollOffset",i=2<arguments.length?n:void 0;this.data[r]===e&&!i||this.setData(_defineProperty({},r,e))},loadData:function(e){var t=this,n=this.data,r=n.itemHeight,i=n.startIndex,o=n.endIndex,s=n.scrollOffset,l={items:this.items,itemHeight:r},a={startIndex:i,endIndex:o},c=(0,_utils.mapVirtualToProps)(l,a);this.setData(c,function(){"function"==typeof e&&e.call(t,_objectSpread({},c,{},a,{scrollOffset:s}))})},onChange:function(t,n,r){var i=this,e=this.data,o=e.itemHeight,s=e.height,l=e.itemBuffer,a=e.startIndex,c=e.endIndex,u=e.offsetTop,d=e.enablePageScroll,h=Math.max(0,this.items.length-1),f=t-(d?u:0),p=(0,_utils.getVisibleItemBounds)(f,s,h,o,l),g=p.startIndex!==a||p.endIndex!==c,b=t>this.data.scrollOffset?"Down":"Up",m="Up"==b&&f<a*o,v="Down"==b&&c*o-s<f;void 0===p||p.startIndex>p.endIndex||((g&&(m||v)||n)&&this.setData(p,function(){i.loadData(function(e){n&&i.setValue(t,"innerScrollOffset",!0),i.triggerEvent("change",_objectSpread({},e,{direction:b,scrollOffset:t})),"function"==typeof r&&r.call(i,_objectSpread({},e,{direction:b,scrollOffset:t}))})}),this.setValue(t))},onScroll:function(e){this.onChange(e.detail.scrollTop),this.triggerEvent("scroll",e.detail)},onScrollToUpper:function(e){this.triggerEvent("scrolltoupper",e.detail)},onScrollToLower:function(e){this.triggerEvent("scrolltolower",e.detail)},getOffsetForIndex:function(e,t,n){var r=1<arguments.length&&void 0!==t?t:this.data.itemHeight,i=2<arguments.length&&void 0!==n?n:this.items.length;return Math.max(0,Math.min(e,i-1))*r},render:function(e,t){var n=this,r=this.data.scrollOffset;Array.isArray(e)&&(this.items=e),this.firstRendered||(this.firstRendered=!0,r=this.getOffsetForIndex(this.data.scrollToIndex)),this.getBoundingClientRect(function(){return n.onChange(r,!0,t)})},scrollTo:function(e,t){if("number"==typeof e){var n=Math.max(0,Math.min(e,this.items.length*this.data.itemHeight));this.onChange(n,!0,t)}},scrollToIndex:function(e,t){"number"==typeof e&&this.onChange(this.getOffsetForIndex(e),!0,t)},setScrollHandler:function(e){var t=0<arguments.length&&void 0!==e?e:this.data.debounce;this.scrollHandler=t?(0,_debounce2.default)(this.onScroll.bind(this),t,!1):this.onScroll},noop:function(){},getBoundingClientRect:function(t,e){var n=this;if(void 0===this.data.offsetTop||e){var r=".".concat(this.data.prefixCls);wx.createSelectorQuery().in(this).select(r).boundingClientRect(function(e){e&&n.setData({offsetTop:e.top},t)}).exec()}else t.call(this)}},created:function(){this.items=[],this.firstRendered=!1},ready:function(){var e=this.data,t=e.height,n=e.debounce;this.updatedStyle(t),this.setScrollHandler(n),this.getBoundingClientRect(),this.loadData()}});
+import baseComponent from '../helpers/baseComponent'
+import classNames from '../helpers/classNames'
+import styleToCssString from '../helpers/styleToCssString'
+import debounce from '../helpers/debounce'
+import { mapVirtualToProps, getVisibleItemBounds } from './utils'
+
+baseComponent({
+    relations: {
+        '../virtual-item/index': {
+            type: 'descendant',
+            observer() {
+                this.debounce(this.updated)
+            },
+        },
+    },
+    properties: {
+        prefixCls: {
+            type: String,
+            value: 'wux-virtual-list',
+        },
+        itemHeight: {
+            type: Number,
+            value: 50,
+        },
+        itemBuffer: {
+            type: Number,
+            value: 0,
+        },
+        scrollToIndex: {
+            type: Number,
+            value: 0,
+        },
+        upperThreshold: {
+            type: Number,
+            value: 50,
+        },
+        lowerThreshold: {
+            type: Number,
+            value: 50,
+        },
+        scrollWithAnimation: {
+            type: Boolean,
+            value: false,
+        },
+        enableBackToTop: {
+            type: Boolean,
+            value: false,
+        },
+        disableScroll: {
+            type: Boolean,
+            value: false,
+        },
+        enablePageScroll: {
+            type: Boolean,
+            value: false,
+        },
+        height: {
+            type: Number,
+            value: 300,
+        },
+        debounce: {
+            type: Number,
+            value: 0,
+        },
+    },
+    data: {
+        wrapStyle: '', // 最外层容器样式
+        scrollOffset: 0, // 用于记录滚动条实际位置
+        innerScrollOffset: 0, // 用于设置滚动条位置
+        startIndex: 0, // 第一个元素的索引值
+        endIndex: -1, // 最后一个元素的索引值
+    },
+    computed: {
+        classes: ['prefixCls', function(prefixCls) {
+            const wrap = classNames(prefixCls)
+            const mask = `${prefixCls}__mask`
+            const scrollView = `${prefixCls}__scroll-view`
+            const scrollArea = `${prefixCls}__scroll-area`
+
+            return {
+                wrap,
+                mask,
+                scrollView,
+                scrollArea,
+            }
+        }],
+    },
+    observers: {
+        itemHeight(newVal) {
+            this.updated(newVal)
+        },
+        height(newVal) {
+            this.updatedStyle(newVal)
+        },
+        debounce(newVal) {
+            this.setScrollHandler(newVal)
+        },
+        ['enablePageScroll, height, itemHeight, itemBuffer']() {
+            if (this.firstRendered) {
+                this.onChange(this.data.scrollOffset, true)
+            }
+        },
+        scrollToIndex(newVal) {
+            if (this.firstRendered) {
+                this.scrollToIndex(newVal)
+            }
+        },
+    },
+    methods: {
+        /**
+         * 设置子元素的高度
+         * @param {Number} itemHeight 子元素高度
+         */
+        updated(itemHeight = this.data.itemHeight) {
+            const elements = this.getRelationNodes('../virtual-item/index')
+            if (elements.length > 0) {
+                elements.forEach((element, index) => {
+                    element.updated(index, itemHeight)
+                })
+            }
+        },
+        /**
+         * 设置最外层容器样式
+         * @param {Number} height page 高度
+         */
+        updatedStyle(height) {
+            this.setValue(styleToCssString({ height }), 'wrapStyle')
+        },
+        /**
+         * set value
+         * @param {Any} value 属性值
+         * @param {String} field 字段值
+         * @param {Boolean} isForce 是否强制更新
+         */
+        setValue(value, field = 'scrollOffset', isForce) {
+            if (this.data[field] !== value || isForce) {
+                this.setData({
+                    [field]: value,
+                })
+            }
+        },
+        /**
+         * 用于计算虚拟列表数据
+         * @param {Function} callback 设置完成后的回调函数
+         */
+        loadData(callback) {
+            const { itemHeight, startIndex, endIndex, scrollOffset } = this.data
+            const options = {
+                items: this.items,
+                itemHeight,
+            }
+            const indexes = {
+                startIndex,
+                endIndex,
+            }
+            const values = mapVirtualToProps(options, indexes)
+            this.setData(values, () => {
+                if (typeof callback === 'function') {
+                    callback.call(this, { ...values, ...indexes, scrollOffset })
+                }
+            })
+        },
+        /**
+         * 数据变化时的回调函数
+         * @param {Number} scrollOffset 记录滚动条实际位置
+         * @param {Boolean} scrolled 是否设置滚动条位置
+         * @param {Function} callback 设置完成后的回调函数
+         */
+        onChange(scrollOffset, scrolled, callback) {
+            // 计算起始点是否发生变化
+            const { itemHeight, height, itemBuffer, startIndex, endIndex, offsetTop, enablePageScroll } = this.data
+            const itemCount = Math.max(0, this.items.length - 1)
+            const listTop = enablePageScroll ? offsetTop : 0
+            const viewTop = scrollOffset - listTop
+            const state = getVisibleItemBounds(viewTop, height, itemCount, itemHeight, itemBuffer)
+            const hasChanged = state.startIndex !== startIndex || state.endIndex !== endIndex
+
+            // 计算起始点是否可视
+            const direction = scrollOffset > this.data.scrollOffset ? 'Down' : 'Up'
+            const firstItemVisible = direction === 'Up' && viewTop < startIndex * itemHeight
+            const lastItemVisible = direction === 'Down' && viewTop > (endIndex * itemHeight - height)
+
+            // 判断起始点大小
+            if (state === undefined || state.startIndex > state.endIndex) return
+
+            // 判断起始点是否发生变化及是否可视状态   
+            if (hasChanged && (firstItemVisible || lastItemVisible) || scrolled) {
+                this.setData(state, () => {
+                    this.loadData((values) => {
+                        // scroll into view
+                        if (scrolled) {
+                            this.setValue(scrollOffset, 'innerScrollOffset', true)
+                        }
+                        // trigger change
+                        this.triggerEvent('change', { ...values, direction, scrollOffset })
+                        // trigger callback
+                        if (typeof callback === 'function') {
+                            callback.call(this, { ...values, direction, scrollOffset })
+                        }
+                    })
+                })
+            }
+
+            // 记录滚动条的位置（仅记录不去设置）
+            this.setValue(scrollOffset)
+        },
+        /**
+         * 滚动时触发的事件
+         */
+        onScroll(e) {
+            this.onChange(e.detail.scrollTop)
+            this.triggerEvent('scroll', e.detail)
+        },
+        /**
+         * 滚动到顶部时触发的事件
+         */
+        onScrollToUpper(e) {
+            this.triggerEvent('scrolltoupper', e.detail)
+        },
+        /**
+         * 滚动到底部时触发的事件
+         */
+        onScrollToLower(e) {
+            this.triggerEvent('scrolltolower', e.detail)
+        },
+        /**
+         * 根据索引值获取偏移量
+         * @param {Number} index 指定的索引值
+         * @param {Number} itemHeight 子元素高度
+         * @param {Number} itemSize 子元素个数
+         */
+        getOffsetForIndex(index, itemHeight = this.data.itemHeight, itemSize = this.items.length) {
+            const realIndex = Math.max(0, Math.min(index, itemSize - 1))
+            const scrollOffset = realIndex * itemHeight
+            return scrollOffset
+        },
+        /**
+         * 更新组件
+         * @param {Array} items 实际数据列表，当需要动态加载数据时设置
+         * @param {Function} success 设置完成后的回调函数
+         */
+        render(items, success) {
+            let { scrollOffset } = this.data
+            if (Array.isArray(items)) {
+                this.items = items
+            }
+            // 首次渲染时滚动至 scrollToIndex 指定的位置
+            if (!this.firstRendered) {
+                this.firstRendered = true
+                scrollOffset = this.getOffsetForIndex(this.data.scrollToIndex)
+            }
+            this.getBoundingClientRect(() => this.onChange(scrollOffset, true, success))
+        },
+        /**
+         * 滚动到指定的位置
+         * @param {Number} scrollOffset 指定的位置
+         * @param {Function} success 设置完成后的回调函数
+         */
+        scrollTo(scrollOffset, success) {
+            if (typeof scrollOffset === 'number') {
+                const offset = Math.max(0, Math.min(scrollOffset, this.items.length * this.data.itemHeight))
+                this.onChange(offset, true, success)
+            }
+        },
+        /**
+         * 根据索引值滚动到指定的位置
+         * @param {Number} index 指定元素的索引值
+         * @param {Function} success 设置完成后的回调函数
+         */
+        scrollToIndex(index, success) {
+            if (typeof index === 'number') {
+                this.onChange(this.getOffsetForIndex(index), true, success)
+            }
+        },
+        /**
+         * 绑定滚动事件
+         * @param {Boolean} _debounce 是否防抖
+         */
+        setScrollHandler(_debounce = this.data.debounce) {
+            this.scrollHandler = _debounce ? debounce(this.onScroll.bind(this), _debounce, false) : this.onScroll
+        },
+        /**
+         * 阻止触摸移动
+         */
+        noop() {},
+        /**
+         * 获取容器的偏移量
+         * @param {Function} callback 设置完成后的回调函数
+         * @param {Boolean} isForce 是否强制更新
+         */
+        getBoundingClientRect(callback, isForce) {
+            if (this.data.offsetTop !== undefined && !isForce) {
+                callback.call(this)
+                return
+            }
+            const className = `.${this.data.prefixCls}`
+            wx
+                .createSelectorQuery()
+                .in(this)
+                .select(className)
+                .boundingClientRect((rect) => {
+                    if (!rect) return
+                    this.setData({ offsetTop: rect.top }, callback)
+                })
+                .exec()
+        },
+    },
+    created() {
+        this.items = []
+        this.firstRendered = false
+    },
+    ready() {
+        const { height, debounce } = this.data
+        this.updatedStyle(height)
+        this.setScrollHandler(debounce)
+        this.getBoundingClientRect()
+        this.loadData()
+    },
+})

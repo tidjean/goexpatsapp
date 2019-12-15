@@ -9,11 +9,26 @@ Page({
         qrcode: '',
         picture1: '',
         showFull: false,
-        miniatures: [
-            app.globalData.urlApi + 'api/phpqrcode/blsquare/thumb.jpg',
-            app.globalData.urlApi + 'api/phpqrcode/bubble/thumb.jpg',
-            app.globalData.urlApi + 'api/phpqrcode/insert/thumb.jpg'
+        miniatures: [{
+                url: app.globalData.urlApi + 'components/com_goexpatsapi/phpqrcode/simple/thumb.jpg',
+                name: 'Simple QR'
+            },
+            {
+                url: app.globalData.urlApi + 'components/com_goexpatsapi/phpqrcode/blsquare/thumb.jpg',
+                name: 'Square Text'
+            },
+
+            {
+                url: app.globalData.urlApi + 'components/com_goexpatsapi/phpqrcode/bubble/thumb.jpg',
+                name: 'Info Bubble'
+            },
+            {
+                url: app.globalData.urlApi + 'components/com_goexpatsapi/phpqrcode/insert/thumb.jpg',
+                name: 'Insert Text'
+            },
         ],
+        defaultPoster: '',
+        urlApi: app.globalData.urlApi,
         miniature: 9,
         colorData: {
             //基础色相，即左侧色盘右上顶点的颜色，由右侧的色相条控制
@@ -49,17 +64,13 @@ Page({
         var style = e.currentTarget.dataset.style
         that.setData({
             miniature: style,
-            style: e.currentTarget.dataset.style + 1
+            style: e.currentTarget.dataset.style
         });
         wx.showLoading({
             title: 'Loading',
             mask: true,
         });
         if (e.currentTarget.dataset.form) {
-            wx.pageScrollTo({
-                scrollTop: 0,
-                duration: 1000,
-            });
             that.setData({
                 form: true
             });
@@ -77,10 +88,10 @@ Page({
 
                 wx.hideLoading();
                 wx.hideNavigationBarLoading();
-                wx.pageScrollTo({
-                    scrollTop: 0,
-                    duration: 1000,
-                });
+                // wx.pageScrollTo({
+                //     scrollTop: 0,
+                //     duration: 1000,
+                // });
             },
             fail: function(res) {
                 wx.hideLoading();
@@ -217,7 +228,20 @@ Page({
             urls: urls // 需要预览的图片http链接列表 
         })
     },
-
+    openQrcode() {
+        var that = this
+        wx.previewImage({
+            current: '', // 当前显示图片的http链接
+            urls: [that.data.qrcode]
+        })
+    },
+    openDefaultPoster() {
+        var that = this
+        wx.previewImage({
+            current: '', // 当前显示图片的http链接
+            urls: [that.data.defaultPoster]
+        })
+    },
     /**
      * 生命周期函数--监听页面加载
      */
@@ -233,11 +257,14 @@ Page({
             }
         })
 
-        // wx.showNavigationBarLoading();
-        // wx.showLoading({
-        //     title: 'Loading',
-        //     mask: true
-        // });
+        app.callApi({
+            url: 'object=poster&action=get_poster&id=' + options.id,
+            success: function(res) {
+                that.setData({
+                    defaultPoster: res.data.obj.url
+                })
+            },
+        })
 
         that.setData({
             urlApi: app.globalData.urlApi,
@@ -258,7 +285,7 @@ Page({
 
         //get the qrcode
         that.setData({
-            qrcode: 'object=poster&action=qrcode&id=' + options.id
+            qrcode: app.globalData.urlApi + 'index.php?option=com_goexpatsapi&object=poster&action=qrcode&id=' + options.id
         })
     },
 

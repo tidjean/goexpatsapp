@@ -21,7 +21,7 @@ Page({
         version: 0,
         actionTab: 'profile'
     },
-    chooseAvatar: function() {
+    chooseAvatar: function () {
         var that = this;
         wx.showLoading({
             title: 'Loading ....',
@@ -33,7 +33,7 @@ Page({
             count: 1,
             sizeType: ['original', 'compressed'],
             sourceType: ['album', 'camera'],
-            success: function(res) {
+            success: function (res) {
                 var tempFilePaths = res.tempFilePaths
                 wx.uploadFile({
                     url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=user&action=uploadImage&code=' + that.data.user.wechatId,
@@ -45,7 +45,7 @@ Page({
                     data: {
                         code: that.data.user.wechatId,
                     },
-                    complete: function(res) {
+                    complete: function (res) {
                         wx.clearStorage();
                         wx.clearStorageSync();
                         wx.redirectTo({
@@ -54,14 +54,14 @@ Page({
                     }
                 })
             },
-            fail: function(res) {},
-            complete: function(res) {
+            fail: function (res) { },
+            complete: function (res) {
                 wx.hideLoading();
                 wx.hideNavigationBarLoading();
             },
         })
     },
-    formSubmit: function(e) {
+    formSubmit: function (e) {
         var that = this;
         wx.showLoading({
             title: 'Loading ....',
@@ -84,7 +84,7 @@ Page({
             url: 'object=user&action=save',
             method: 'POST',
             data: data,
-            success: function(res) {
+            success: function (res) {
                 wx.hideLoading();
                 wx.hideNavigationBarLoading();
                 if (res.data.success == true) {
@@ -93,7 +93,7 @@ Page({
                         icon: 'success',
                         duration: 2000
                     });
-                    user.login(function() {
+                    user.login(function () {
                         wx.redirectTo({
                             url: '/pages/account/account'
                         })
@@ -107,13 +107,13 @@ Page({
                     });
                 }
             },
-            fail: function() {
+            fail: function () {
                 wx.hideLoading();
             }
         });
     },
 
-    showEditName: function() {
+    showEditName: function () {
         if (this.data.edit) {
             wx.showModal({
                 title: 'Change name',
@@ -126,7 +126,7 @@ Page({
             })
         }
     },
-    editName: function() {
+    editName: function () {
         wx.showModal({
             title: "Sorry",
             content: "You cannot change login from the app, please contact the support if needed.",
@@ -134,7 +134,7 @@ Page({
             showCancel: false
         });
     },
-    editLogin: function() {
+    editLogin: function () {
         wx.showModal({
             title: "Sorry",
             content: "This is your unique and permanent ID, you can use this ID and password to login to " + app.globalData.urlApi,
@@ -142,7 +142,7 @@ Page({
             showCancel: false
         });
     },
-    linkAccount: function(e) {
+    linkAccount: function (e) {
         var that = this;
 
         wx.showLoading({
@@ -162,15 +162,15 @@ Page({
             url: 'object=user&action=link',
             data: data,
             method: 'POST',
-            success: function(res) {
+            success: function (res) {
                 if (res.data.success) {
                     wx.showModal({
                         title: 'Success!',
                         content: "You signed in!.",
                         confirmText: "Ok",
                         showCancel: false,
-                        success: function() {
-                            user.login(function() {
+                        success: function () {
+                            user.login(function () {
                                 wx.redirectTo({
                                     url: '/pages/account/account'
                                 })
@@ -186,16 +186,16 @@ Page({
                     })
                 }
             },
-            fail: function(res) {},
-            complete: function(res) {
+            fail: function (res) { },
+            complete: function (res) {
                 wx.hideLoading();
                 wx.hideNavigationBarLoading();
             },
         })
     },
-    createAccount: function() {
+    createAccount: function () {
         var that = this;
-        user.getUser(function(userData) {
+        user.getUser(function (userData) {
             var data = {
                 code: userData.code,
                 alias: userData.nickName,
@@ -206,15 +206,15 @@ Page({
                 url: 'object=user&action=create',
                 method: 'POST',
                 data: data,
-                success: function(res) {
+                success: function (res) {
                     app.loading(false);
                     if (res.data.success == true) {
                         wx.showToast({
                             title: 'Success!',
                             icon: 'success',
                             duration: 2000,
-                            success: function() {
-                                user.login(function() {
+                            success: function () {
+                                user.login(function () {
                                     wx.redirectTo({
                                         url: '/pages/account/account'
                                     })
@@ -230,18 +230,18 @@ Page({
                         });
                     }
                 },
-                fail: function() {
+                fail: function () {
                     app.loading(false);
                 }
             })
         })
     },
-    bindGetUserInfo: function(e) {
+    bindGetUserInfo: function (e) {
         var that = this
         app.loading()
         app.user = null
         if (e.detail.userInfo) {
-            user.getUser(function(userData) {
+            user.getUser(function (userData) {
                 if (userData.account == 'noregistered') {
                     that.createAccount()
                 } else {
@@ -250,7 +250,7 @@ Page({
                     });
                     app.callApi({
                         url: 'object=user&action=getContent',
-                        success: function(res) {
+                        success: function (res) {
                             var u = userData;
                             u.entries = res.data.obj.entries;
                             u.favorites = res.data.obj.favorites;
@@ -265,7 +265,7 @@ Page({
             })
         }
     },
-    arc: function(event) {
+    arc: function (event) {
         var that = this;
         if (that.data.activeClass == event.currentTarget.dataset.arc) {
             that.setData({
@@ -287,7 +287,7 @@ Page({
     /**
      * 生命周期函数--监听页面加载
      */
-    onLoad: function(options) {
+    onLoad: function (options) {
         var that = this;
         wx.showLoading({
             title: 'Loading ....',
@@ -301,7 +301,7 @@ Page({
         });
         app.loading(false);
 
-        user.getUser(function(userData) {
+        user.getUser(function (userData) {
             that.setData({
                 user: userData
             });
@@ -335,7 +335,7 @@ Page({
 
                 app.callApi({
                     url: 'object=user&action=getContent',
-                    success: function(res) {
+                    success: function (res) {
                         var u = that.data.user;
                         u.entries = res.data.obj.entries;
                         u.favorites = res.data.obj.favorites;
@@ -352,47 +352,47 @@ Page({
     /**
      * 生命周期函数--监听页面初次渲染完成
      */
-    onReady: function() {
+    onReady: function () {
 
     },
 
     /**
      * 生命周期函数--监听页面显示
      */
-    onShow: function() {
+    onShow: function () {
 
     },
 
     /**
      * 生命周期函数--监听页面隐藏
      */
-    onHide: function() {
+    onHide: function () {
 
     },
 
     /**
      * 生命周期函数--监听页面卸载
      */
-    onUnload: function() {
+    onUnload: function () {
 
     },
 
     /**
      * 页面相关事件处理函数--监听用户下拉动作
      */
-    onPullDownRefresh: function() {
+    onPullDownRefresh: function () {
 
     },
 
     /**
      * 页面上拉触底事件的处理函数
      */
-    onReachBottom: function() {
+    onReachBottom: function () {
 
     },
 
     /**
      * 用户点击右上角分享
      */
-    onShareAppMessage: function() {}
+    onShareAppMessage: function () { }
 })

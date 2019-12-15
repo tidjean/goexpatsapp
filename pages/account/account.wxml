@@ -65,20 +65,12 @@
                         </button>
                     </view>
                     <view class="separator"></view>
-
                 </form>
-
 
                 <view class="bulle">
                     Name is your public name visible by the community
-                </view>
-                <view class="separator"></view>
-                <view class="bulle">
-                    Set up a correct email in order to receive notifications
-                </view>
-                <view class="separator"></view>
-                <view class="bulle">
-                    Use this login/password to login to tianjin.goexpats.com
+                    <wux-divider showText="{{false}}" /> Set up a correct email in order to receive notifications
+                    <wux-divider showText="{{false}}" /> Use this login/password to login to tianjin.goexpats.com
                 </view>
             </view>
             <view class="separator"></view>

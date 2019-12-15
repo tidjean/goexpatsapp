@@ -1,1 +1,75 @@
-"use strict";var _baseComponent=_interopRequireDefault(require("../helpers/baseComponent")),_classNames=_interopRequireDefault(require("../helpers/classNames")),_utils=require("../popup-select/utils");function _interopRequireDefault(e){return e&&e.__esModule?e:{default:e}}function ownKeys(t,e){var n=Object.keys(t);if(Object.getOwnPropertySymbols){var r=Object.getOwnPropertySymbols(t);e&&(r=r.filter(function(e){return Object.getOwnPropertyDescriptor(t,e).enumerable})),n.push.apply(n,r)}return n}function _objectSpread(t){for(var e=1;e<arguments.length;e++){var n=null!=arguments[e]?arguments[e]:{};e%2?ownKeys(n,!0).forEach(function(e){_defineProperty(t,e,n[e])}):Object.getOwnPropertyDescriptors?Object.defineProperties(t,Object.getOwnPropertyDescriptors(n)):ownKeys(n).forEach(function(e){Object.defineProperty(t,e,Object.getOwnPropertyDescriptor(n,e))})}return t}function _defineProperty(e,t,n){return t in e?Object.defineProperty(e,t,{value:n,enumerable:!0,configurable:!0,writable:!0}):e[t]=n,e}var defaults={prefixCls:"wux-select",value:"",options:[],multiple:!1,max:-1,toolbar:{title:"请选择",cancelText:"取消",confirmText:"确定"},onChange:function(){},onConfirm:function(){},onCancel:function(){}};function runCallbacks(e,t,n){var r=t.value,o=n.data,i=o.options,s=o.multiple,l=(0,_utils.getSelectIndex)(i,r,s);"function"==typeof n.fns[e]&&n.fns[e].call(n,r,l,i)}(0,_baseComponent.default)({useFunc:!0,data:defaults,methods:{open:function(e){var t=0<arguments.length&&void 0!==e?e:{},n=this.$$mergeOptionsAndBindMethods(Object.assign({},defaults,t,{max:parseInt(t.max)}));this.$$setData(_objectSpread({visible:!0},n))},close:function(e){this.select=this.select||this.selectComponent("#wux-popup-select"),this.select&&this.select.close(e)},onConfirm:function(e){return runCallbacks("onConfirm",e.detail,this)},onCancel:function(e){return runCallbacks("onCancel",e.detail,this)},onValueChange:function(e){return runCallbacks("onChange",e.detail,this)},onVisibleChange:function(e){this.$$setData({visible:e.detail.visible})}}});
+import baseComponent from '../helpers/baseComponent'
+import classNames from '../helpers/classNames'
+import { getSelectIndex } from '../popup-select/utils'
+
+const defaults = {
+    prefixCls: 'wux-select',
+    value: '',
+    options: [],
+    multiple: false,
+    max: -1,
+    toolbar: {
+        title: '请选择',
+        cancelText: '取消',
+        confirmText: '确定',
+    },
+    onChange() {},
+    onConfirm() {},
+    onCancel() {},
+}
+
+function runCallbacks(method, values, vm) {
+    const { value } = values
+    const { options, multiple } = vm.data
+    const index = getSelectIndex(options, value, multiple)
+    if (typeof vm.fns[method] === 'function') {
+        vm.fns[method].call(vm, value, index, options)
+    }
+}
+
+baseComponent({
+    useFunc: true,
+    data: defaults,
+    methods: {
+        /**
+         * 打开
+         */
+        open(opts = {}) {
+            const options = this.$$mergeOptionsAndBindMethods(Object.assign({}, defaults, opts, {
+                max: parseInt(opts.max),
+            }))
+            this.$$setData({ visible: true, ...options })
+        },
+        /**
+         * 关闭
+         */
+        close(callback) {
+            this.select = this.select || this.selectComponent('#wux-popup-select')
+            this.select && this.select.close(callback)
+        },
+        /**
+         * 点击确定按钮时的回调函数
+         */
+        onConfirm(e) {
+            return runCallbacks('onConfirm', e.detail, this)
+        },
+        /**
+         * 点击取消按钮时的回调函数
+         */
+        onCancel(e) {
+            return runCallbacks('onCancel', e.detail, this)
+        },
+        /**
+         * 每列数据选择变化后的回调函数
+         */
+        onValueChange(e) {
+            return runCallbacks('onChange', e.detail, this)
+        },
+        /**
+         * 当显隐状态变化时回调函数
+         */
+        onVisibleChange(e) {
+            this.$$setData({ visible: e.detail.visible })
+        },
+    },
+})

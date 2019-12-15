@@ -10,9 +10,6 @@
         "review-inline": "../../componants/review-inline/review-inline",
         "wux-icon": "../../dist/icon/index",
         "wux-grids": "../../dist/grids/index",
-        "wux-grid": "../../dist/grid/index",
-        "wux-skeleton": "../../dist/skeleton/index",
-        "wux-skeleton-avatar": "../../dist/skeleton-avatar/index",
-        "wux-skeleton-paragraph": "../../dist/skeleton-paragraph/index"
+        "wux-grid": "../../dist/grid/index"
     }
 }

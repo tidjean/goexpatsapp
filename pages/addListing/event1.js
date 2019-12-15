@@ -10,7 +10,7 @@ Page({
     data: {
 
     },
-    validTime: function(e) {
+    validTime: function (e) {
         var that = this;
 
         var items = that.data.items;
@@ -24,7 +24,7 @@ Page({
             items: items,
         })
     },
-    openCalendar: function() {
+    openCalendar: function () {
         var that = this;
 
         $wuxCalendar().open({
@@ -45,7 +45,7 @@ Page({
             },
         })
     },
-    validEvent1(){
+    validEvent1() {
         wx.navigateTo({
             url: 'event2',
         })
@@ -58,7 +58,7 @@ Page({
     /**
      * Lifecycle function--Called when page load
      */
-    onLoad: function(options) {
+    onLoad: function (options) {
         var that = this
         var items = {
             options: {
@@ -91,13 +91,13 @@ Page({
             that.setData({
                 items: that.data.items,
             })
-        } 
+        }
 
         if (typeof s.date != 'undefined') {
             that.data.items.date = s.date
             that.setData({
                 items: that.data.items,
-                skip:false
+                skip: false
             })
         } else {
             that.setData({
@@ -112,49 +112,49 @@ Page({
     /**
      * Lifecycle function--Called when page is initially rendered
      */
-    onReady: function() {
+    onReady: function () {
 
     },
 
     /**
      * Lifecycle function--Called when page show
      */
-    onShow: function() {
+    onShow: function () {
 
     },
 
     /**
      * Lifecycle function--Called when page hide
      */
-    onHide: function() {
+    onHide: function () {
 
     },
 
     /**
      * Lifecycle function--Called when page unload
      */
-    onUnload: function() {
+    onUnload: function () {
 
     },
 
     /**
      * Page event handler function--Called when user drop down
      */
-    onPullDownRefresh: function() {
+    onPullDownRefresh: function () {
 
     },
 
     /**
      * Called when page reach bottom
      */
-    onReachBottom: function() {
+    onReachBottom: function () {
 
     },
 
     /**
      * Called when user click on the top right corner to share
      */
-    onShareAppMessage: function() {
+    onShareAppMessage: function () {
 
     }
 })

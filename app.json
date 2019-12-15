@@ -76,6 +76,8 @@
         "wux-col": "../../dist/col/index",
         "wux-grids": "../../dist/grids/index",
         "wux-grid": "../../dist/grid/index",
-        "wux-icon": "../../dist/icon/index"
+        "wux-icon": "../../dist/icon/index",
+        "wux-skeleton": "../../dist/skeleton/index",
+        "wux-skeleton-paragraph": "../../dist/skeleton-paragraph/index"
     }
 }

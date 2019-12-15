@@ -232,7 +232,7 @@ Component({
                     q.select('#mainmenu').boundingClientRect();
                     q.select('#submenu').boundingClientRect();
                     q.exec((restRect) => {
-                        var diff = restRect[0].height  + h1;
+                        var diff = restRect[0].height + h1;
                         that.setData({
                             offset: res.windowHeight - diff,
                             height: res.windowHeight - diff,
@@ -246,7 +246,6 @@ Component({
 
 
         user.getUser(function(userData) {
-            console.log(';;;;;;;;;;;;;;;', userData)
             if (userData.account == 'registered') {
                 var version = Math.floor((Math.random() * 100) + 1);
                 var url = app.globalData.urlApi + app.globalData.imagePath + 'profile/' + userData.uid + '.png?v=' + version;

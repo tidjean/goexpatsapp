@@ -33,7 +33,7 @@
                 <text class="more" bindtap='goReviews'>More ></text>
             </view>
             <swiper class="reviews" circular interval="3500" autoplay>
-                <swiper-item wx:for="{{reviews}}" wx:key="art.idReview" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.idListing}}" bindtap="goPlace">
+                <swiper-item wx:for="{{reviews}}" wx:key="idReview" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.idListing}}" bindtap="goPlace">
                     <review art="{{art}}"></review>
                 </swiper-item>
             </swiper>
@@ -46,7 +46,7 @@
                 <text class="more" bindtap='goPlaces'>More ></text>
             </view>
             <swiper class="sponso_places" autoplay circular>
-                <swiper-item wx:for='{{places}}' wx:key='place.id' wx:for-item="place" bindtap='goPlace' data-id='{{place.id}}'>
+                <swiper-item wx:for='{{places}}' wx:key='id' wx:for-item="place" bindtap='goPlace' data-id='{{place.id}}'>
                     <view class="sponso_place_image" style="background:url('{{place.img}}');background-size:cover;">
                         <!-- <image src='{{place.img}}'></image> -->
                     </view>
@@ -69,7 +69,7 @@
                         <text class="more" bindtap='goEvents'>More ></text>
                     </view>
                     <view class="art-list-index">
-                        <event wx:for="{{events}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></event>
+                        <event wx:for="{{events}}" wx:key="id" wx:for-item="art" art="{{art}}"></event>
                     </view>
                 </view>
                 <view class="separator"></view>
@@ -83,7 +83,7 @@
                     Coupons
                     <text class="more" bindtap='goTickets'>More ></text>
                 </view>
-                <view wx:for="{{coupons}}" wx:key="ticket.id" wx:for-item="ticket" class="art-item art-item-full ticket" bindtap='goTicket' data-id='{{ticket.id}}'>
+                <view wx:for="{{coupons}}" wx:key="id" wx:for-item="ticket" class="art-item art-item-full ticket" bindtap='goTicket' data-id='{{ticket.id}}'>
                     <view class="deco" style="background-image:url('{{ticket.image}}')">
                     </view>
                     <view class="cont">
@@ -101,7 +101,7 @@
                     <text class="more" bindtap='goArticles'>More ></text>
                 </view>
                 <swiper class="articles" circular interval="3500" autoplay>
-                    <swiper-item wx:for="{{articles}}" wx:key="art.id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.id}}">
+                    <swiper-item wx:for="{{articles}}" wx:key="id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.id}}">
                         <art art="{{art}}"></art>
                     </swiper-item>
                 </swiper>

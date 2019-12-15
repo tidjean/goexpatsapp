@@ -5,8 +5,6 @@ App({
         var logs = wx.getStorageSync('logs') || []
         logs.unshift(Date.now())
         wx.setStorageSync('logs', logs)
-        var app = getApp()
-        app.session = ''
     },
     getUserInfo: function(cb) {
         var that = this
@@ -32,10 +30,10 @@ App({
         //     data.url = app.globalData.urlApi + 'index.php?option=com_goexpatsapi&' + data.url
         //     wx.request(data)
         // } else {
-            user.getUser(function(userData) {
-                data.url = app.globalData.urlApi + 'index.php?option=com_goexpatsapi&' + data.url + '&code=' + userData.wechatId + '&session=' + app.session
-                wx.request(data)
-            })
+        user.getUser(function(userData) {
+            data.url = app.globalData.urlApi + 'index.php?option=com_goexpatsapi&' + data.url + '&code=' + userData.wechatId + '&session=' + app.globalData.session
+            wx.request(data)
+        })
         // }
     },
 
@@ -51,8 +49,10 @@ App({
             wx.hideNavigationBarLoading();
         }
     },
-
+    
     globalData: {
+        session:'',
+        askUser:false,
         urlApi: "https://dev.goexpats.com/",
         imagePath: 'images/',
         subDomain: 'dev',

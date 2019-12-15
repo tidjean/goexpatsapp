@@ -1,9 +1,31 @@
 <!--place.wxml-->
+<view class="skeleton" wx:if="{{place==null }}">
+    <wux-skeleton active>
+        <wux-row>
+            <wux-col span="2">
+                <wux-skeleton-avatar />
+            </wux-col>
+            <wux-col span="10">
+                <wux-skeleton-paragraph rounded/>
+            </wux-col>
+        </wux-row>
+    </wux-skeleton>
+    <view class="separator"></view>
+    <wux-skeleton active>
+        <wux-row>
+            <wux-col span="2">
+            </wux-col>
+            <wux-col span="10">
+                <wux-skeleton-paragraph rounded rows="10" />
+            </wux-col>
+        </wux-row>
+    </wux-skeleton>
+</view>
 <view class="container" wx:if="{{place.id}}">
     <menu></menu>
     <view style="width:100%" wx:if="{{place.pictures.length}}" class="showPicture" bindtap="showPicture">
         <swiper autoplay class="cover_picture_swiper" autoplay circular interval="8000" duration="750">
-            <swiper-item wx:for="{{place.pictures}}" wx:key='{{$index}}' wx:for-item="picture">
+            <swiper-item wx:for="{{place.pictures}}" wx:key='$index' wx:for-item="picture">
                 <view style="background: url({{picture}});background-size: cover;background-repeat: no-repeat;background-position: center; background-color: #f4f4f4;">
                 </view>
             </swiper-item>
@@ -15,7 +37,7 @@
         </view>
 
         <view class="tags">
-            <button data-value="{{tag.value}}" wx:for="{{place.tags}}" wx:key="tag.value" wx:for-item="tag" bindtap='searchTag'>
+            <button data-value="{{tag.value}}" wx:for="{{place.tags}}" wx:key="value" wx:for-item="tag" bindtap='searchTag'>
                 {{tag.text}}
             </button>
         </view>
@@ -109,7 +131,7 @@
             <view wx:if="{{place.voucher.length > 0}}" class="voucher">
                 <wux-divider show-text="{{ false }}" />
                 <view class="separator"></view>
-                <view class="infos" wx:for="{{place.voucher}}" wx:key="ticket.id" wx:for-item="ticket">
+                <view class="infos" wx:for="{{place.voucher}}" wx:key="id" wx:for-item="ticket">
                     <image class="icon" src="../../pictures/infos_icons/ticket.png"></image>
                     <text bindtap='goticket' data-ticketid='{{ticket.id}}'>
         {{ticket.title}}
@@ -148,7 +170,7 @@
         <review-inline lid="{{place.id}}" review wx:if="{{!place.reviewed}}" />
 
         <view wx:if="{{place.votes.length > 0}}" class="bulle">
-            <view wx:for="{{place.votes}}" wx:for-item="vote" wx:key="{{vote.id}}">
+            <view wx:for="{{place.votes}}" wx:for-item="vote" wx:key="id">
                 {{vote.title}}:
                 <button catchtap='vote' wx:if="{{vote.myvote == null}}" data-id='{{vote.id}}'>
                     <image src="/pictures/buttons/vote.png"></image> Vote</button>
@@ -316,23 +338,23 @@
                 <view class="title1">
                     <text>Related entries</text>
                 </view>
-                <place wx:for="{{place.relatedEntries.places}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></place>
-                <event wx:for="{{place.relatedEntries.events}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></event>
+                <place wx:for="{{place.relatedEntries.places}}" wx:key="id" wx:for-item="art" art="{{art}}"></place>
+                <event wx:for="{{place.relatedEntries.events}}" wx:key="id" wx:for-item="art" art="{{art}}"></event>
                 <classified wx:for="{{place.relatedEntries.classifieds}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></classified>
-                <art wx:for="{{place.relatedEntries.articles}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></art>
+                <art wx:for="{{place.relatedEntries.articles}}" wx:key="id" wx:for-item="art" art="{{art}}"></art>
             </view>
             <view class="separator"></view>
 
             <view wx:if="{{place.events.length > 0}}">
                 <view class="title1">Upcoming events</view>
                 <view class="art-list">
-                    <event wx:for="{{place.events}}" wx:key="art.id" wx:for-item="art" art="{{art}}">
+                    <event wx:for="{{place.events}}" wx:key="id" wx:for-item="art" art="{{art}}">
                     </event>
                 </view>
             </view>
             <view wx:if="{{place.events.length == 0 && place.old_events.length > 0}}">
                 <view class="title1">Past events</view>
-                <event wx:for="{{place.old_events3}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></event>
+                <event wx:for="{{place.old_events3}}" wx:key="id" wx:for-item="art" art="{{art}}"></event>
                 <button wx:if="{{place.old_events.length > 3 && place.old_events3.length < 4}}" bindtap="showOldEvent">Show all past events</button>
             </view>
             <view class="separator"></view>
@@ -340,7 +362,7 @@
             <!-- REVIEW -->
             <view wx:if="{{ place.reviews.length > 0}}">
                 <view class="title1">Reviews</view>
-                <review wx:for="{{place.reviews}}" wx:key="review.id" wx:for-item="review" art="{{review}}" comment></review>
+                <review wx:for="{{place.reviews}}" wx:key="id" wx:for-item="review" art="{{review}}" comment></review>
             </view>
             <view class="separator"></view>
         </view>

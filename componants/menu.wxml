@@ -25,7 +25,6 @@
 
         <view class="display-menu-item" disable-scroll="{{true}}" bindtouchmove="slide" bindtap="openClose">
             <button class='share' plain="0">
-                <!-- <wux-icon type="md-menu" size="40" color="white" /> -->
                 <image src='../pictures/menu/menu.svg'></image>
                 <text class="text_link" wx:if="{{position=='top'}}">Close menu</text>
                 <text class="text_link" wx:else>Open menu</text>
@@ -78,75 +77,59 @@
         <view class='menu'>
             <view class='line'>
                 <view bindtap="goPlaces" class="menu-item">
-                    <!-- <image src="../pictures/menu/places.svg"></image> -->
-                    <image src="../pictures/menu_old/fidelitycard.png"></image>
-                    <text class="text_link green">Places</text>
+                    <image src="../pictures/menu/places.svg"></image>
+                    <!-- <text class="text_link green">Places</text> -->
                 </view>
                 <view bindtap="goEvents" class="menu-item">
-                    <!-- <image src="../pictures/menu/events.svg"></image> -->
-                    <image src="../pictures/menu_old/fidelitycard.png"></image>
-                    <text class="text_link green">Events</text>
+                    <image src="../pictures/menu/events.svg"></image>
+                    <!-- <text class="text_link green">Events</text> -->
                 </view>
                 <view bindtap="goReviews" class="menu-item">
-                    <!-- <image src="../pictures/menu/reviews.svg"></image> -->
-                    <image src="../pictures/menu_old/fidelitycard.png"></image>
-                    <text class="text_link green">Reviews</text>
+                    <image src="../pictures/menu/reviews.svg"></image>
+                    <!-- <text class="text_link green">Reviews</text> -->
                 </view>
             </view>
             <view class='line'>
                 <view bindtap="goJobs" class="menu-item">
-                    <!-- <image src="../pictures/menu/joboff.svg"></image> -->
-                    <image src="../pictures/menu_old/tickets.png"></image>
-                    <text class="text_link yellow">Job Offers</text>
+                    <image src="../pictures/menu/joboff.svg"></image>
+                    <!-- <text class="text_link yellow">Job Offers</text> -->
                 </view>
                 <view bindtap="goPersonales" class="menu-item">
-                    <!-- <image src="../pictures/menu/personals.svg"></image> -->
-                    <image src="../pictures/menu_old/tickets.png"></image>
-                    <text class="text_link yellow">Personals</text>
+                    <image src="../pictures/menu/personals.svg"></image>
+                    <!-- <text class="text_link yellow">Personals</text> -->
                 </view>
                 <view bindtap="goEbay" class="menu-item">
-                    <!-- <image src="../pictures/menu/buysale.svg"></image> -->
-                    <image src="../pictures/menu_old/tickets.png"></image>
-                    <text class="text_link yellow">Buy / Sell</text>
+                    <image src="../pictures/menu/buysale.svg"></image>
+                    <!-- <text class="text_link yellow">Buy / Sell</text> -->
                 </view>
                 <view bindtap="goRoomate" class="menu-item">
-                    <!-- <image src="../pictures/menu/roommate.svg"></image> -->
-                    <image src="../pictures/menu_old/tickets.png"></image>
-                    <text class="text_link yellow">Roommates</text>
+                    <image src="../pictures/menu/roommate.svg"></image>
+                    <!-- <text class="text_link yellow">Roommates</text> -->
                 </view>
                 <view bindtap="goRoomate" class="menu-item">
-                    <!-- <image src="../pictures/menu/jobseek.svg"></image> -->
-                    <image src="../pictures/menu_old/tickets.png"></image>
-                    <text class="text_link yellow">Job Seekers</text>
+                    <image src="../pictures/menu/jobseek.svg"></image>
+                    <!-- <text class="text_link yellow">Job Seekers</text> -->
                 </view>
             </view>
             <view class='line'>
                 <view bindtap="goBusiness" class="menu-item">
-                    <!-- <image src="../pictures/menu/business.svg"></image> -->
-                    <image src="../pictures/menu_old/voucher.png"></image>
-                    <text class="text_link purple">Business</text>
+                    <image src="../pictures/menu/business.svg"></image>
+                    <!-- <text class="text_link purple">Business</text> -->
                 </view>
                 <view bindtap="goHowto" class="menu-item">
-                    <!-- <image src="../pictures/menu/howto.svg"></image> -->
-                    <image src="../pictures/menu_old/voucher.png"></image>
-                    <text class="text_link purple">How To</text>
+                    <image src="../pictures/menu/howto.svg"></image>
+                    <!-- <text class="text_link purple">How To</text> -->
                 </view>
                 <view bindtap="goWhat" class="menu-item">
-                    <!-- <image src="../pictures/menu/whatsup.svg"></image> -->
-                    <image src="../pictures/menu_old/voucher.png"></image>
-                    <text class="text_link purple">What's Up</text>
+                    <image src="../pictures/menu/whatsup.svg"></image>
+                    <!-- <text class="text_link purple">What's Up</text> -->
                 </view>
                 <view bindtap="goLifestyle" class="menu-item">
-                    <!-- <image src="../pictures/menu/lifestyle.svg"></image> -->
-                    <image src="../pictures/menu_old/voucher.png"></image>
-                    <text class="text_link purple">Lifestyle</text>
+                    <image src="../pictures/menu/lifestyle.svg"></image>
+                    <!-- <text class="text_link purple">Lifestyle</text> -->
                 </view>
             </view>
             <view class="separator"></view>
         </view>
     </view>
 </view>
-<!-- 
-<view bindtap="goAddListing" class="postIcon">
-    <image src="../pictures/menu/post.svg"></image>
-</view> -->
