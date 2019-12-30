@@ -27,14 +27,16 @@
     text-align: center;
 }
 
-.text_link.purple{
-    color:#9E1F63;
+.text_link.purple {
+    color: #9e1f63;
 }
-.text_link.yellow{
-    color:#DFA426;
+
+.text_link.yellow {
+    color: #dfa426;
 }
-.text_link.green{
-    color:#087D48;
+
+.text_link.green {
+    color: #087d48;
 }
 
 .menu {
@@ -109,7 +111,8 @@ image.banner {
     width: 100%;
     height: 25px;
     display: block;
-    /* background: #ededed; */
+    position: relative;
+    top: 6px;
 }
 
 .search {
