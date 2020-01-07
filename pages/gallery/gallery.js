@@ -163,13 +163,23 @@ Page({
                 });
                 user.getUser(function (userData) {
 
+                    //send to the server
                     for (var i = 0; i < res.tempFilePaths.length; i++) {
-
-                        //send to the server
                         uploadTask[i] = wx.uploadFile({
                             url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=add&listing_id=' + that.data.lid + '&user_id=' + userData.uid + '&type=listing&review_id=' + that.data.rid,
                             filePath: res.tempFilePaths[i],
                             name: 'file',
+                            success: function (res) {
+                                var data = JSON.parse(res.data)
+                                if (data.success == false) {
+                                    wx.showModal({
+                                        title: 'Error',
+                                        content: data.message,
+                                        confirmText: 'Ok',
+                                        showCancel: false
+                                    })
+                                }
+                            }
                         })
                     }
 

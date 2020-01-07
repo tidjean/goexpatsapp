@@ -106,7 +106,7 @@
                     <image src="../pictures/menu/roommate.svg"></image>
                     <!-- <text class="text_link yellow">Roommates</text> -->
                 </view>
-                <view bindtap="goRoomate" class="menu-item">
+                <view bindtap="goJobSeeker" class="menu-item">
                     <image src="../pictures/menu/jobseek.svg"></image>
                     <!-- <text class="text_link yellow">Job Seekers</text> -->
                 </view>

@@ -20,7 +20,6 @@ Page({
     bindchangeStars(e) {
         var that = this;
         var s = wx.getStorageSync('dataPost')
-        console.log(e.currentTarget.id, e.detail.value)
         s.rating[e.currentTarget.id] = e.detail.value;
         wx.setStorageSync('dataPost', s)
         that.data.items[e.currentTarget.id] = e.detail.value;
@@ -87,10 +86,7 @@ Page({
                         title: 'Error',
                         content: res.data.message,
                         confirmText: 'Ok',
-                        complete: function() {
-                            wx.hideLoading();
-                            wx: wx.hideNavigationBarLoading();
-                        }
+                        showCancel: false
                     });
                 }
             },

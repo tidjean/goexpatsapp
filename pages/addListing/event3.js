@@ -76,10 +76,7 @@ Page({
                             title: 'Error',
                             content: res.data.message,
                             confirmText: 'Ok',
-                            complete: function() {
-                                wx.hideLoading();
-                                wx: wx.hideNavigationBarLoading();
-                            }
+                            showCancel: false
                         });
                     }
                 },

@@ -39,7 +39,10 @@ Page({
         var title = "";
         switch (options.type) {
             case 'job-offer':
-                title = "Jobs";
+                title = "Jobs Offers";
+                break;
+            case 'looking-for-a-job':
+                title = "Jobs Seekers";
                 break;
             case 'roomate':
                 title = "Roommates";

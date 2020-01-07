@@ -86,12 +86,19 @@ Page({
                     form: true
                 });
 
+                //scroll a litllte to the bottom
+                var q = wx.createSelectorQuery().in(that)
+                q.select('#formMoment').boundingClientRect()
+                q.selectViewport().scrollOffset()
+                q.exec((restRect) => {
+                    wx.pageScrollTo({
+                        scrollTop: restRect[0].top + restRect[1].scrollTop,
+                        duration: 500,
+                    })
+                });
+
                 wx.hideLoading();
                 wx.hideNavigationBarLoading();
-                // wx.pageScrollTo({
-                //     scrollTop: 0,
-                //     duration: 1000,
-                // });
             },
             fail: function(res) {
                 wx.hideLoading();

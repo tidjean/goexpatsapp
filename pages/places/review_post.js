@@ -53,7 +53,7 @@ Page({
             //send the request
             user.getUser(function(userData) {
 
-                if (that.data.edit){
+                if (that.data.edit) {
                     var url = 'object=review&action=edit';
                     dataPost.id = that.data.rid;
                 } else {
@@ -65,40 +65,66 @@ Page({
                     data: dataPost,
                     method: 'POST',
                     success: function(res) {
+                        if (res.data.success) {
+                            //get the last page
+                            var pages = getCurrentPages();
+                            var page = pages[pages.length - 2];
+                            var red = "/" + page.route + "?id=" + page.options.id;
 
-                        //get the last page
-                        var pages = getCurrentPages();
-                        var page = pages[pages.length - 2];
-                        var red = "/" + page.route + "?id=" + page.options.id;
+                            //upload the images if there is some
+                            if (that.data.images.length) {
+                                dataPost.reviewId = res.data.obj.id;
 
-                        //upload the images if there is some
-                        if (that.data.images.length) {
-                            dataPost.reviewId = res.data.obj.id;
+                                var uploadTask = [];
+                                for (var i = 0; i < that.data.images.length; i++) {
 
-                            var uploadTask = [];
-                            for (var i = 0; i < that.data.images.length; i++) {
+                                    //send to the server
+                                    uploadTask[i] = wx.uploadFile({
+                                        url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=add&listing_id=' + dataPost.listing_id + '&review_id=' + res.data.obj.id + '&user_id=' + userData.uid + '&type=review&i=' + i,
+                                        filePath: that.data.images[i],
+                                        name: 'file',
+                                        success: function (res) {
+                                            var data = JSON.parse(res.data)
+                                            if (data.success == false) {
+                                                wx.showModal({
+                                                    title: 'Error',
+                                                    content: data.message,
+                                                    confirmText: 'Ok',
+                                                    showCancel: false
+                                                })
+                                                //remove the image from the list
+                                                var tmp = that.data.images;
+                                                tmp.splice(data.i, 1);
+                                                that.setData({
+                                                    images: tmp
+                                                })
+                                            }
+                                        }
+                                    })
+                                }
 
-                                //send to the server
-                                uploadTask[i] = wx.uploadFile({
-                                    url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=add&listing_id=' + dataPost.listing_id + '&review_id=' + res.data.obj.id + '&user_id=' + userData.uid + '&type=review',
-                                    filePath: that.data.images[i],
-                                    name: 'file',
-                                })
-                            }
-
-                            for (var i = 0; i < that.data.images.length; i++) {
-                                var totalfinished = 0;
-                                uploadTask[i].onProgressUpdate(function(res) {
-                                    if (res.progress == 100) {
-                                        totalfinished++;
-                                    }
-                                    if (totalfinished == uploadTask.length) {
-                                        that.redirect(red);
-                                    }
-                                });
+                                for (var i = 0; i < that.data.images.length; i++) {
+                                    var totalfinished = 0;
+                                    uploadTask[i].onProgressUpdate(function(res) {
+                                        if (res.progress == 100) {
+                                            totalfinished++;
+                                        }
+                                        if (totalfinished == uploadTask.length) {
+                                            that.redirect(red);
+                                        }
+                                    });
+                                }
+                            } else {
+                                that.redirect(red);
                             }
                         } else {
-                            that.redirect(red);
+                            app.loading(false)
+                            wx.showModal({
+                                title: 'Error',
+                                content: res.data.message,
+                                confirmText: 'Ok',
+                                showCancel: false
+                            })
                         }
                     },
                     fail: function(res) {},
@@ -108,6 +134,7 @@ Page({
         }
     },
     redirect: function(red) {
+        app.loading(false)
         user.getUser(function(userData) {
             if (userData.account == 'registered') {
                 wx.navigateTo({

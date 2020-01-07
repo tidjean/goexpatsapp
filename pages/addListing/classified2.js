@@ -45,7 +45,6 @@ Page({
                 data: s,
                 method: 'POST',
                 success: function(res) {
-
                     var returnData = res.data.obj;
 
                     if (res.data.success) {
@@ -92,10 +91,7 @@ Page({
                             title: 'Error',
                             content: res.data.message,
                             confirmText: 'Ok',
-                            complete: function() {
-                                wx.hideLoading();
-                                wx: wx.hideNavigationBarLoading();
-                            }
+                            showCancel: false
                         });
                     }
                 },

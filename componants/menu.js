@@ -84,10 +84,16 @@ Component({
                 url: '../classifieds/classifieds?type=second-hand-sales'
             })
         },
-        goRoomate: function(event) {
+        goRoomate: function (event) {
             this.openClose()
             wx.navigateTo({
                 url: '../classifieds/classifieds?type=roomate'
+            })
+        },
+        goJobSeeker: function (event) {
+            this.openClose()
+            wx.navigateTo({
+                url: '../classifieds/classifieds?type=looking-for-a-job'
             })
         },
         goTickets: function(event) {

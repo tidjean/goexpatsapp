@@ -41,7 +41,7 @@
     <view class="separator"></view>
 
     <view class="form-style">
-        <view wx:if="{{form}}">
+        <view wx:if="{{form}}" id="formMoment">
             <!-- <formMain > -->
             <form bindsubmit="formSubmit">
                 <view class="separator"></view>
