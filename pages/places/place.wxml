@@ -23,6 +23,12 @@
 </view>
 <view class="container" wx:if="{{place.id}}">
     <menu></menu>
+    <view class='moderation1' bindtap='moderations' data-state="1" wx:if="{{user.is_admin && place.state == 0}}">
+        <wux-icon type="md-thumbs-up" />
+    </view>
+    <view class='moderation2' bindtap='moderations' data-state="-2" wx:if="{{user.is_admin && place.state == 0}}">
+        <wux-icon type="md-thumbs-down" />
+    </view>
     <view style="width:100%" wx:if="{{place.pictures.length}}" class="showPicture" bindtap="showPicture">
         <swiper autoplay class="cover_picture_swiper" autoplay circular interval="8000" duration="750">
             <swiper-item wx:for="{{place.pictures}}" wx:key='$index' wx:for-item="picture">
@@ -120,7 +126,7 @@
                     </view>
                     <view class="separator"></view>
                 </view>
-                <view class="tab" wx:if="{{place.owner}}" bindtap="manage">
+                <view class="tab" wx:if="{{place.owner || user.is_admin}}" bindtap="manage">
                     <wux-icon color="#4878c0" type="md-settings" />
                     <view>
                         Manage

@@ -522,8 +522,25 @@ button.didi {
     width: 35px;
     height: 35px;
     position: fixed;
-    right: 10px;
+    right: 15px;
     bottom: 150px;
+    z-index: 9;
+}
+
+.moderation1 {
+    width: 35px;
+    height: 35px;
+    position: fixed;
+    right: 15px;
+    bottom: 250px;
+    z-index: 9;
+}
+.moderation2 {
+    width: 35px;
+    height: 35px;
+    position: fixed;
+    right: 15px;
+    bottom: 200px;
     z-index: 9;
 }
 

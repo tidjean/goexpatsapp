@@ -35,6 +35,13 @@
         <view class="shareMoment" bindtap="moment">
             <image src="/pictures/menu/wechatmoment.png"></image>
         </view>
+        <view class='moderation1' bindtap='moderations' data-state="1" wx:if="{{user.is_admin && event.state == 0}}">
+            <wux-icon type="md-thumbs-up" />
+        </view>
+        <view class='moderation2' bindtap='moderations' data-state="-2" wx:if="{{user.is_admin && event.state == 0}}">
+            <wux-icon type="md-thumbs-down" />
+        </view>
+        
         <view class="title {{longTitle}}">
             {{event.title}}
         </view>
@@ -68,7 +75,7 @@
                     I am not going
                 </view>
             </view>
-            <view class="tab" wx:if="{{event.owner}}" bindtap="manage">
+            <view class="tab" wx:if="{{event.owner || user.is_admin}}" bindtap="manage">
                 <wux-icon color="#4878c0" type="md-settings" />
                 <view>
                     Manage
@@ -105,7 +112,7 @@
 
             <!-- CLEAR ATTENDING PEOPLE LIST -->
             <view id="attending" class="bulle attending {{classColapseAttending}}">
-                <view wx:if="{{event.owner}}" class="separator"></view>
+                <view wx:if="{{event.owner  || user.is_admin}}" class="separator"></view>
                 <wux-grids col="3" bordered="{{false}}">
                     <wux-grid wx:for="{{event.userComming}}" wx:key="$index" wx:for-item="userc" thumb="{{userc.userImg}}" label="{{userc.name}}" wux-class="attendingGrid" />
                 </wux-grids>

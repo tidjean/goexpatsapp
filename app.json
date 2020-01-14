@@ -37,7 +37,8 @@
         "pages/addListing/review1",
         "pages/addListing/review2",
         "pages/addListing/classified1",
-        "pages/addListing/classified2"
+        "pages/addListing/classified2",
+        "pages/moderation/moderation"
     ],
     "window": {
         "backgroundTextStyle": "light",
@@ -62,6 +63,9 @@
         "art": "../../componants/art",
         "event": "../../componants/event",
         "classified": "../../componants/classified",
+        "menu": "../../componants/menu",
+        "comment": "../../componants/comment",
+        "review": "../../componants/review",
         "wux-cell-group": "../../dist/cell-group/index",
         "wux-cell": "../../dist/cell/index",
         "wux-calendar": "../../dist/calendar/index",

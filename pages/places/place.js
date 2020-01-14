@@ -470,6 +470,17 @@ Page({
         });
 
     },
+    moderations(e) {
+        var that = this
+        app.loading()
+        app.callApi({
+            url: 'object=listing&action=changeState&id=' + that.data.place.id + '&state=' + e.currentTarget.dataset.state,
+            success: function (res) {
+                that.getPlace(that.data.place.id)
+                app.loading(false)
+            }
+        })
+    },
     /**
      * 生命周期函数--监听页面加载
      */

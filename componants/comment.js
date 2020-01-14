@@ -1,4 +1,5 @@
 // componants/comment.js
+var user = require('../services/user.js');
 var app = getApp();
 
 Component({
@@ -101,6 +102,31 @@ Component({
                     app.loading(false);
                 },
             })
+        },
+        validate() {
+            var that = this
+            app.loading()
+            app.callApi({
+                url: 'object=review&action=validae&id=' + that.data.art.id,
+                success: function (res) {
+                    var pages = getCurrentPages();
+                    var page = pages[pages.length - 1];
+                    var red = "/" + page.route + "?id=" + page.options.id;
+
+                    wx.redirectTo({
+                        url: red,
+                    })
+                },
+            })
         }
+    },
+    ready: function() {
+        var that = this
+        user.getUser(function(userData) {
+            that.data.art.is_admin = userData.is_admin
+            that.setData({
+                art: that.data.art
+            })
+        })
     }
 })

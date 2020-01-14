@@ -1,5 +1,11 @@
 <view class="container cont_classified" wx:if="{{classified.title}}">
     <menu></menu>
+    <view class='moderation1' bindtap='moderations' data-state="1" wx:if="{{user.is_admin && classified.state == 0}}">
+        <wux-icon type="md-thumbs-up" />
+    </view>
+    <view class='moderation2' bindtap='moderations' data-state="-2" wx:if="{{user.is_admin && classified.state == 0}}">
+        <wux-icon type="md-thumbs-down" />
+    </view>
     <view class="separator"></view>
     <view class="bulle bullenopadding">
         <view style="width:100%" wx:if="{{classified.pictures.length}}" class="showPicture" bindtap="showPicture">
@@ -29,7 +35,7 @@
                         </view>
                     </view>
                 </view>
-                <view class="tab" wx:if="{{classified.owner}}" bindtap="manage">
+                <view class="tab" wx:if="{{classified.owner || user.is_admin}}" bindtap="manage">
                     <wux-icon color="#4878c0" type="md-settings" />
                     <view>
                         Manage

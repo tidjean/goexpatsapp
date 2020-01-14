@@ -12,7 +12,7 @@
         <wux-accordion title=" Articles ({{items.articles.length}})">
             <art wx:for="{{items.articles}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></art>
         </wux-accordion>
-        <wux-accordion title=" Articles ({{items.classifieds.length}})">
+        <wux-accordion title=" Classifieds ({{items.classifieds.length}})">
             <classified wx:for="{{items.classifieds}}" wx:key="art.id" wx:for-item="art" art="{{art}}" noaction bindtap="selectComment" data-id="{{art.id}}"></classified>
         </wux-accordion>
     </wux-accordion-group>

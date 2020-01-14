@@ -1,4 +1,5 @@
 // componants/review.js
+var user = require('../services/user.js');
 var app = getApp();
 
 Component({
@@ -37,7 +38,6 @@ Component({
         },
         click: function() {
             if (this.data.click) {
-                console.log('kjhkjlhjk', this.data.art.typeListing, this.data.art.typeListing, this.data.art.id, this.data.art.idListing)
                 var url = '';
                 switch (this.data.art.typeListing) {
                     case 'place':
@@ -53,7 +53,6 @@ Component({
                         url = '/pages/page/go?id=' + this.data.art.idListing
                         break;
                 }
-                console.log(url)
                 wx.navigateTo({
                     url: url,
                 })
@@ -104,6 +103,31 @@ Component({
                     app.loading(false);
                 },
             })
+        },
+        validate() {
+            var that = this
+            app.loading()
+            app.callApi({
+                url: 'object=review&action=validate&id=' + that.data.art.id,
+                success: function (res) {
+                    var pages = getCurrentPages();
+                    var page = pages[pages.length - 1];
+                    var red = "/" + page.route + "?id=" + page.options.id;
+
+                    wx.redirectTo({
+                        url: red,
+                    })
+                },
+            })
         }
+    },
+    ready: function() {
+        var that = this
+        user.getUser(function(userData) {
+            that.data.art.is_admin = userData.is_admin
+            that.setData({
+                art: that.data.art
+            })
+        })
     }
 })

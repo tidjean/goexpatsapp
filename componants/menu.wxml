@@ -1,7 +1,10 @@
-<view class='report' bindtap='report'>
+<view class='report' bindtap='moderations' wx:if="{{isAdmin}}">
+    <wux-icon type="md-chatbubbles" />
+    <view>Moderation</view>
+</view>
+<view class='report' bindtap='report' wx:else>
     <wux-icon type="md-chatbubbles" />
     <view>Contact us</view>
-    <!-- <image src="../pictures/menu/report.svg" bindtap='report'> </image> -->
 </view>
 
 <view class="outBox" wx:if="{{position == 'top'}}" bindtap="openClose">

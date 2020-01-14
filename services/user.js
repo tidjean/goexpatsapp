@@ -22,7 +22,8 @@
                                     code: code,
                                     location: resLocation,
                                     alias: usr.userInfo.nickName,
-                                    img: usr.userInfo.avatarUrl
+                                    img: usr.userInfo.avatarUrl,
+                                    is_admin: false
                                 };
                                 //get info from api
                                 wx.request({
@@ -42,8 +43,9 @@
                                             tmp.code = res2.data.code;
                                             tmp.uid = 1;
                                             tmp.location = resLocation,
-                                                tmp.wechatId = res2.data.code;
+                                            tmp.wechatId = res2.data.code;
                                             tmp.account = 'noregistered';
+                                            tmp.is_admin = false;
                                         }
 
                                         tmp.session = session;
@@ -58,7 +60,8 @@
                                             wechatId: res2.data.code,
                                             session: session,
                                             location: resLocation,
-                                            nickName: usr.userInfo.nickName
+                                            nickName: usr.userInfo.nickName,
+                                            is_admin: false
                                         };
                                         app.globalData.askUser = false
                                         fnExec(app.user);
@@ -73,6 +76,7 @@
                                     session: session,
                                     uid: 1,
                                     location: resLocation,
+                                    is_admin: false
                                 };
                                 app.globalData.askUser = false
                                 fnExec(app.user);
@@ -88,6 +92,7 @@
                     account: 'noPermission',
                     session: session,
                     uid: 1,
+                    is_admin: false
                 };
                 app.globalData.askUser = false
                 fnExec(app.user);

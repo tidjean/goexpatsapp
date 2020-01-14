@@ -1,6 +1,7 @@
 <view class="art-item" bindtap='click'>
     <!-- CONTROL -->
-    <view class="control" wx:if="{{art.owner}}">
+    <view class="control" wx:if="{{art.owner || art.is_admin}}">
+        <wux-icon type="md-thumbs-up" size="20" catchtap="validate" wx:if="{{art.is_admin &&  art.state == 0}}" />
         <wux-icon type="md-images" size="20" catchtap="gallery" />
         <wux-icon type="md-create" size="20" catchtap="edit" />
         <wux-icon type="md-trash" size="20" catchtap="delete" />

@@ -98,7 +98,7 @@ Page({
     //redirect after the content was added
     redirect: function(red) {
         user.getUser(function(userData) {
-            if (userData.account == 'registered') {
+            if (userData.is_admin) {
                 wx.redirectTo({
                     url: red,
                 });
@@ -106,8 +106,8 @@ Page({
                 wx.hideLoading();
                 wx.hideNavigationBarLoading();
                 wx.showModal({
-                    title: 'No account',
-                    content: 'You post without logging first, your comment will need to  be approuved by our team before being published',
+                    title: 'Moderation',
+                    content: 'Your post will be moderate by our team before being published',
                     confirmText: 'Ok',
                     showCancel: false,
                     success: function(res) {

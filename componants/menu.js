@@ -14,7 +14,8 @@ Component({
         position: String,
         submenuH: Number,
         accountImg: String,
-        animationData: Object
+        animationData: Object,
+        isAdmin: Boolean
     },
 
     /**
@@ -29,7 +30,8 @@ Component({
         position: 'down',
         submenuH: 0,
         accountImg: '../pictures/menu/account.svg',
-        animationData: {}
+        animationData: {},
+        isAdmin: false
     },
 
     /**
@@ -139,6 +141,11 @@ Component({
         report: function() {
             wx.navigateTo({
                 url: '/pages/report/report',
+            })
+        },
+        moderations: function () {
+            wx.navigateTo({
+                url: '/pages/moderation/moderation',
             })
         },
         search: function(event) {
@@ -257,6 +264,7 @@ Component({
                 var url = app.globalData.urlApi + app.globalData.imagePath + 'profile/' + userData.uid + '.png?v=' + version;
 
                 that.setData({
+                    isAdmin: userData.is_admin,
                     accountImg: url,
                     badge: userData.forceEmail
                 })
