@@ -1,34 +1,47 @@
-/* componants/menu.wxss */
-
 .line {
     width: 100%;
     clear: both;
 }
 
 .menu-item {
-    width: 25%;
+    width: 20%;
     text-align: center;
     display: inline-block;
-    color: white;
+    color: #4878c0;
     margin-top: 8px;
+    vertical-align: top;
+    background-image: url('https://dev.goexpats.com/ombre.svg');
 }
 
 .menu-item image {
-    width: 25px;
-    height: 25px;
+    width: 100%;
+    height: 20vw;
     margin-left: 0px;
 }
 
 .text_link {
-    font-size: 12px;
+    font-size: 13px;
     position: relative;
     top: -3px;
     display: block;
     text-align: center;
 }
 
+.text_link.purple {
+    color: #9e1f63;
+}
+
+.text_link.yellow {
+    color: #dfa426;
+}
+
+.text_link.green {
+    color: #087d48;
+}
+
 .menu {
     width: 100%;
+    background: #ededed;
 }
 
 menu {
@@ -36,13 +49,13 @@ menu {
 }
 
 .white {
-    color: white;
+    color: #4878c0;
 }
 
 .bar-menu {
     width: 100%;
     height: 45px;
-    padding-top: 4px;
+    padding-top: 3px;
 }
 
 .display-menu-item {
@@ -50,6 +63,9 @@ menu {
     background: transparent;
     text-align: center;
     width: 20%;
+    position: relative;
+    top: -5px;
+    vertical-align: top;
 }
 
 .display-menu-item image {
@@ -63,31 +79,44 @@ menu {
     border-radius: 0px;
     box-shadow: none;
     display: inline-block;
-    overflow: hidden;
+    overflow: visible;
     padding: 0px;
     line-height: inherit;
-    color: white;
+    color: #4878c0;
     border: 1px solid transparent !important;
 }
 
 .share text {
-    color: white;
+    color: #4878c0;
 }
 
 .menu_bottom {
     position: fixed;
-    bottom: 0px;
     left: 0px;
     border: none;
     width: 100%;
-    /* box-shadow: 0px 0px 10px gainsboro; */
-    z-index: 10;
+    z-index: 11;
+}
+
+.fixBMenu {
+    position: fixed;
+    left: 0px;
+    bottom: 0px;
+    width: 100%;
+    z-index: 12;
+    background: #ededed;
 }
 
 image.banner {
     width: 100%;
     height: 25px;
     display: block;
+    position: relative;
+    top: 6px;
+}
+
+.search {
+    background-color: #ededed !important;
 }
 
 .menu_bottom .bar-menu {
@@ -96,21 +125,26 @@ image.banner {
     padding-left: 20px;
     padding-right: 20px;
     padding-bottom: 20px;
-    background: #4878c0;
+    background: #ededed;
 }
 
-.menu_bottom .banner {
-    transform: rotate(180deg)
+.display-menu-item image {
+    width: 30px;
+    height: 30px;
 }
 
-.menu_bottom .display-menu-item image {
-    width: 25px;
-    height: 25px;
+.avatar image {
+    border-radius: 25px;
 }
 
 .postHidden {
-    visibility: 0;
-    color: white;
+    top: -10px;
+    color: #4878c0;
+}
+
+.postHidden image {
+    width: 50px !important;
+    height: 50px !important;
 }
 
 .postHidden .share {
@@ -119,7 +153,7 @@ image.banner {
 
 .postIcon {
     position: fixed;
-    bottom: 20px;
+    bottom: 10px;
     left: calc(50% - 30px);
     z-index: 10;
 }
@@ -133,13 +167,41 @@ image.banner {
     position: fixed;
     bottom: 100px;
     right: 10px;
-    z-index: 99;
-    width: 35px;
-    height: 35px;
-    /* padding: 5px; *//* border-radius: 35px; *//* background: rgba(255, 0, 0, 0.534); */
+    z-index: 10;
+    font-size: 10px;
+    text-align: center;
+    text-shadow: 0px 0px 10px #4878c0;
 }
 
 .report image {
     width: 35px;
     height: 35px;
+}
+
+.separator {
+    height: 15px;
+    background: #ededed;
+}
+
+.wux-search-bar {
+    background-color: #ededed !important;
+}
+
+.outBox {
+    position: fixed;
+    top: 0px;
+    bottom: 0px;
+    left: 0px;
+    right: 0px;
+    z-index: 9;
+}
+
+.addContent {
+    background-color: #ededed;
+    text-align: center;
+}
+
+.addContent image {
+    width: 70px;
+    height: 70px;
 }

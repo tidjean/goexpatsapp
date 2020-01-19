@@ -2,59 +2,22 @@
     <menu></menu>
     <!-- Menu Header -->
     <view class="separator"></view>
-    <view class="bulle">
-        <view class="tabs flex-wrp">
-            <view class="flex-item tab {{voucherClass}}" data-tab="voucher" bindtap="tab">
-                <image src="../../pictures/menu/voucher.png"></image>Voucher</view>
-            <view class="flex-item tab  {{fidelityClass}}" data-tab="fidelity" bindtap="tab">
-                <image src="../../pictures/menu/fidelitycard.png"></image>Fidelity card</view>
-            <view class="flex-item tab {{discountClass}}" data-tab="discount" bindtap="tab">
-                <image src="../../pictures/menu/discountcard.png"></image>Discount card</view>
-            <view class="flex-item tab {{ticketClass}}" data-tab="ticket" bindtap="tab">
-                <image src="../../pictures/menu/tickets.png"></image>Ticket</view>
+
+    <view class="padding">
+        <view class="bulle">
+            <view class="tabs flex-wrp">
+                <view class="flex-item tab {{voucherClass}}" data-tab="voucher" bindtap="tab">
+                    <image src="../../pictures/menu/voucher.png"></image>Voucher</view>
+                <view class="flex-item tab  {{fidelityClass}}" data-tab="fidelity" bindtap="tab">
+                    <image src="../../pictures/menu/fidelitycard.png"></image>Fidelity card</view>
+                <view class="flex-item tab {{discountClass}}" data-tab="discount" bindtap="tab">
+                    <image src="../../pictures/menu/discountcard.png"></image>Discount card</view>
+                <view class="flex-item tab {{ticketClass}}" data-tab="ticket" bindtap="tab">
+                    <image src="../../pictures/menu/tickets.png"></image>Ticket</view>
+            </view>
         </view>
     </view>
     <view class="separator"></view>
-
-    <!-- <view>
-        <view wx:for="{{buyTickets}}" wx:key="ticket.id" wx:for-item="ticket" class="art-item art-item-full" bindtap='goTicket' data-id='{{ticket.id}}'>
-            <view class="deco" style="background-image:url('{{ticket.image}}')">
-            </view>
-            <view class="cont">
-                <view class="title">
-                    {{ticket.listing.title}} - {{ticket.title}}
-                </view>
-            </view>
-        </view>
-
-        <view wx:for="{{tickets}}" wx:key="ticket.id" wx:for-item="ticket" class="art-item art-item-full" bindtap='goTicket' data-id='{{ticket.id}}'>
-            <view class="deco" style="background-image:url('{{ticket.image}}')">
-            </view>
-            <view class="cont">
-                <view class="title">
-                    {{ticket.listing.title}} - {{ticket.title}}
-                </view>
-            </view>
-        </view>
-
-        <view wx:for="{{fidelities}}" wx:key="ticket.id" wx:for-item="ticket" class="art-item art-item-full" bindtap='goTicket' data-id='{{ticket.id}}'>
-            <view class="deco" style="background-image:url('{{ticket.image}}')"></view>
-            <view class="cont">
-                <view class="title">
-                    {{ticket.listing.title}} - {{ticket.title}}
-                </view>
-            </view>
-        </view>
-
-        <view wx:for="{{discounts}}" wx:key="ticket.id" wx:for-item="ticket" class="art-item art-item-full" bindtap='goTicket' data-id='{{ticket.id}}'>
-            <view class="deco" style="background-image:url('{{ticket.image}}')"></view>
-            <view class="cont">
-                <view class="title">
-                    {{ticket.listing.title}} - {{ticket.title}}
-                </view>
-            </view>
-        </view>
-    </view> -->
 
     <view wx:if="{{currentTab == 'ticket' || currentTab == ''}}">
         <view class="bulle" wx:if='{{buyTickets.length == 0 && currentTab != ""}}'>

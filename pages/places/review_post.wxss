@@ -1,6 +1,31 @@
 /* pages/places/review_post.wxss */
 
-.inputContnaire.left input{
-  text-align: left;
-  float:inherit;
+.inputContnaire.left input {
+    text-align: left;
+    float: inherit;
+}
+
+.images .imageCont {
+    width: calc(33vw - 20px);
+    height: calc(33vw - 20px);
+    display: inline-block;
+}
+
+.images  image {
+    width: calc(100% - 10px);
+    height: calc(100% - 10px);
+    padding: 5px;
+}
+
+.buttonAddImage {
+    background: gray;
+    display: inline-block;
+    width: 50%;
+    height: 100px;
+    margin: 0;
+    vertical-align: top;
+    text-align: center;
+    line-height: 100px;
+    font-size: 30px;
+    color: white;
 }

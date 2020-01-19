@@ -1,4 +1,12 @@
 <view class="art-item" bindtap='click'>
+    <!-- CONTROL -->
+    <view class="control" wx:if="{{art.owner || art.is_admin}}">
+        <wux-icon type="md-thumbs-up" size="20" catchtap="validate" wx:if="{{art.is_admin &&  art.state == 0}}" />
+        <wux-icon type="md-images" size="20" catchtap="gallery" />
+        <wux-icon type="md-create" size="20" catchtap="edit" />
+        <wux-icon type="md-trash" size="20" catchtap="delete" />
+    </view>
+
     <view>
         <view class='user'>
             <view class='photo'>
@@ -11,10 +19,16 @@
     </view>
     <view class="">
         <view>
-            <text class="">{{art.title}}</text>
+            <text class="">{{art.titleReview}}</text>
         </view>
     </view>
     <view wx:if='{{art.comment}}'>
         {{art.comment}}
+    </view>
+    <view class="pictures" wx:if='art.pictures.length' catchtap='showPicures' id='pictures'>
+        <view wx:for='{{art.pictures}}' wx:for-item="picture" wx:key='index' class="picture">
+            <view style="background: url('{{picture}}');background-size: cover;background-repeat: no-repeat;background-position: center; background-color: #f4f4f4;height:50px;">
+            </view>
+        </view>
     </view>
 </view>

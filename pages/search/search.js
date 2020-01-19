@@ -18,12 +18,12 @@ Page({
             title: 'Loading ....',
             mask: true
         });
+        // user.tracking(user.getUser(), '/search?q=' + that.data.query);
         wx.showNavigationBarLoading();
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=content&action=search&q=' + that.data.query,
+        app.callApi({
+            url: 'object=content&action=search&q=' + that.data.query,
 
             success: function(res) {
-                console.log('res', res);
                 that.setData({
                     results: res.data.obj
                 })
@@ -35,24 +35,31 @@ Page({
         })
 
     },
-
     searchE: function(event) {
         this.setData({
             query: event.detail.value
         });
         this.searchF();
     },
+
+    //arcodeon function to collapse/uncollapse
     arc: function(event) {
         var that = this;
         if (that.data.activeClass == event.currentTarget.dataset.arc) {
             that.setData({
-                activeClass:'',
+                activeClass: '',
             })
         } else {
             that.setData({
                 activeClass: event.currentTarget.dataset.arc,
             })
         }
+    },
+    clear() {
+        var that = this;
+        that.setData({
+            query: ''
+        })
     },
     /**
      * Lifecycle function--Called when page load
@@ -112,10 +119,10 @@ Page({
     onShareAppMessage: function() {
         var that = this;
         return {
-            title: "Searh : " + that.data.query,
+            title: "Search : " + that.data.query,
             path: '/pages/search/search?q=' + that.data.query,
-            success: function (res) { },
-            fail: function (res) { }
+            success: function(res) {},
+            fail: function(res) {}
         }
     }
 })

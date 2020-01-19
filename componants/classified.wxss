@@ -48,7 +48,7 @@
     border-radius: 30px;
     margin-top: 5px;
     margin-left: 5px;
-    background: white;
+    background: #4878c0;
 }
 
 .art-item .user .name {

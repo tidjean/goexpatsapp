@@ -1,18 +1,6 @@
 .container {
-    margin-bottom: 100px;
-}
-.topBlueBloc {
-  background: #4878c0;
-  padding: 20px 10px;
-}
-
-.topBlueBloc input {
-  width: calc(100% - 12px);
-  padding-left: 10px;
-  border: 1px solid gray;
-  border-radius: 10px;
-  display: inline-block;
-  background: white;
+    padding-left: 0px;
+    padding-right: 0px;
 }
 
 .arc-container {

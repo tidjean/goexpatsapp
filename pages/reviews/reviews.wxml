@@ -1,17 +1,19 @@
 <view class="container">
-  <menu></menu>
-  <view class="separator"></view>
-  <view class="gal gal2" data-url="{{gal.url}}" bindtap="goTo">
-    <view class="ad-title">
-      <text>{{gal.title}}</text>
+    <menu></menu>
+    <view class="separator"></view>
+
+    <view class='postItem'>
+        <button bindtap='addReview'>
+            <image src="/pictures/menu/post.png"></image>
+            <text>Add a classified</text>
+        </button>
     </view>
-    <view class="ad-image">
-      <image src="{{gal.img}}"></image>
+    <view class="separator"></view>
+
+    <gallery></gallery>
+
+    <view class="center">Reviews</view>
+    <view class="art-list">
+        <review wx:for="{{reviews}}" wx:key="review.id" wx:for-item="review" art="{{review}}" data-id="{{review.idListing}}" comment bindtap="goto"></review>
     </view>
-  </view>
-  <view class="separator"></view>
-  <view class="center">Reviews</view>
-  <view class="art-list">
-    <review wx:for="{{reviews}}" wx:key="review.id" wx:for-item="review" art="{{review}}" data-id="{{review.idReview}}" comment bindtap="goto"></review>
-  </view>
 </view>

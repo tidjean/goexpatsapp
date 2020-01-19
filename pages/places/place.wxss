@@ -1,5 +1,10 @@
 /* place.wxss */
 
+.container {
+    padding-left: 0px;
+    padding-right: 0px;
+}
+
 .btn-map {
     font-size: 12px;
     background: white;
@@ -15,36 +20,7 @@
     font-size: 16px;
     position: relative;
     top: 13px;
-}
-
-.tabs {
-    display: flex;
-    flex-direction: row;
-    width: 100%;
-    padding: 10px 0px;
-    margin-bottom: 10px;
-}
-
-.tabs .tab {
-    width: 33%;
-    text-align: center;
-    font-size: 12px;
-}
-
-.tab image {
-    width: 50px;
-    height: 50px;
-    margin: auto;
-    display: block;
-}
-
-.tab.active image {
-    width: 57px;
-    height: 57px;
-}
-
-.tabs .tab:last-child {
-    border-right: none;
+    display: table;
 }
 
 .desc_summary {
@@ -153,18 +129,16 @@ map {
     text-align: center;
 }
 
-.rating {
+.infosBulle .label {
     clear: both;
     color: gray;
-    margin-top: 5px;
+    text-align: right;
+    width: 100%;
 }
 
-.bulle .rating .label {
-    vertical-align: middle;
-}
-
-.voucher {
-    border-top: 1px solid gainsboro;
+.infosBulle .infos {
+    padding: 0px 0px 10px 15px;
+    border-bottom: none;
 }
 
 .descButton {
@@ -172,13 +146,9 @@ map {
     margin: auto;
 }
 
-.bulle .contacts image {
+.infosBulle image {
     width: 13px;
     height: 13px;
-}
-
-.contacts .infos, .voucher .infos {
-    font-size: 16px;
 }
 
 .voucher .infos {
@@ -213,12 +183,20 @@ map {
     padding: 0px;
 }
 
+.bulle .rating .label {
+    vertical-align: inherit !important;
+}
+
 .bulle .contacts .label, .bulle .rating .label {
     display: inline-block;
     vertical-align: top;
     color: gray;
     width: 90px;
     text-align: right;
+}
+
+.bulle .contacts .label {
+    padding: 15px 0px;
 }
 
 .bulle .addresses .infos image {
@@ -229,4 +207,46 @@ map {
 
 .vote button.disable {
     background: gray;
+}
+
+.manage button {
+    width: 90px;
+}
+
+.attending {
+    max-height: 100px;
+    overflow: hidden;
+}
+
+.attending.open {
+    height: auto;
+    max-height: 100%;
+}
+
+.collapseButton {
+    width: 46px;
+    transform: rotate(90deg);
+    margin: auto;
+    position: relative;
+    top: -15px;
+    z-index: 2;
+}
+
+.wux-grid__bd:nth-child(2) {
+    height: 21px;
+}
+
+.attendingGrid  .wux-grid__thumb {
+    width: 106rpx;
+    height: 106rpx;
+    border-radius: 106rpx;
+    background-color: #ececec;
+}
+
+.attendingGrid  .wux-grid__label {
+    font-size: 12px;
+}
+
+.attendingGrid .wux-grid__content {
+    overflow: hidden;
 }

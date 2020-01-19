@@ -1,5 +1,14 @@
 /* event.wxss */
 
+.skeleton {
+    padding: 15px;
+}
+
+.container {
+    padding-left: 0px;
+    padding-right: 0px;
+}
+
 .btn-map {
     font-size: 12px;
     background: white;
@@ -47,35 +56,6 @@
     top: 0px;
     width: 100%;
     height: 40px;
-}
-
-.tabs {
-    display: flex;
-    flex-direction: row;
-    width: 100%;
-}
-
-.tab {
-    width: 33%;
-    text-align: center;
-    padding: 15px 0px;
-    font-size: 12px;
-}
-
-.tab image {
-    width: 50px;
-    height: 50px;
-    margin: auto;
-    display: block;
-}
-
-.tab.active image {
-    width: 57px;
-    height: 57px;
-}
-
-.ad {
-    margin-top: 15px;
 }
 
 .desc_summary {
@@ -149,4 +129,61 @@
     left: -15px;
     color: white;
     z-index: 1;
+    font-size: 10px;
+}
+
+.listAttending {
+    display: inline;
+}
+
+.attending {
+    max-height: 100px;
+    overflow: hidden;
+}
+
+.attending.open {
+    height: auto;
+    max-height: 100%;
+}
+
+.collapseButton {
+    width: 46px;
+    transform: rotate(90deg);
+    margin: auto;
+    position: relative;
+    top: -15px;
+    z-index: 2;
+}
+
+.wux-grid__bd:nth-child(2) {
+    height: 21px;
+}
+
+.manage {
+    display: inline-block;
+    position: relative;
+    top: 15px;
+}
+
+.manage button {
+    width: 90px;
+}
+
+.attendingGrid .wux-grid__thumb {
+    width: 106rpx;
+    height: 106rpx;
+    border-radius: 106rpx;
+    background-color: #ececec;
+}
+
+.attendingGrid  .wux-grid__label {
+    font-size: 12px;
+}
+
+.attendingGrid .wux-grid__content {
+    overflow: hidden;
+}
+
+.title {
+    width: calc(100% - 20px);
 }

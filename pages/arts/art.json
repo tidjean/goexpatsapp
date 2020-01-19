@@ -5,6 +5,10 @@
         "place": "../../componants/place",
         "art": "../../componants/art",
         "classified": "../../componants/classified",
-        "event": "../../componants/event"
+        "event": "../../componants/event",
+        "gallery": "../../componants/gallery",
+        "review-inline": "../../componants/review-inline/review-inline",
+        "wux-icon": "../../dist/icon/index",
+        "wux-divider": "../../dist/divider/index"
     }
 }

@@ -1,5 +1,6 @@
 // componants/place.js
 var user = require('../services/user.js');
+var app = getApp();
 
 Component({
     /**
@@ -9,6 +10,7 @@ Component({
         art: Object,
         number: Number,
         vote: Object,
+        noaction: Boolean
     },
 
     /**
@@ -18,6 +20,7 @@ Component({
         art: {},
         number: 0,
         vote: {},
+        noaction: false
     },
 
     /**
@@ -25,63 +28,65 @@ Component({
      */
     methods: {
         goto: function(event) {
-            wx.navigateTo({
-                url: '../places/place?id=' + event.currentTarget.dataset.id
-            })
+            if (!this.data.noaction) {
+                wx.navigateTo({
+                    url: '../places/place?id=' + event.currentTarget.dataset.id
+                })
+            }
         },
         vote: function(event) {
             var data = {
                 listing_id: event.currentTarget.dataset.id,
                 master_id: this.data.vote.id
             }
-            var userData = user.getUser('vote?id=' + data.listing_id + '&master=' + data.master_id);
-            console.log(userData)
-            if (userData.account == 'noregistered' || userData.account == 'noPermission') {
-                wx.showModal({
-                    title: 'Need to be register',
-                    content: 'Please create or link your account first to be abble to vote',
-                    showCancel: true,
-                    cancelText: 'No',
-                    confirmText: 'Ok',
-                    success: function(res) {
-                        console.log(res)
-                        if (res.confirm) {
-                            wx.navigateTo({
-                                url: '/pages/account/account',
-                            })
-                        }
-                    },
-                })
-            } else {
-                wx.showLoading({
-                    title: 'Loading ....',
-                    mask: true
-                });
-                wx.showNavigationBarLoading();
-                wx.request({
-                    url: app.globalData.urlApi + 'api.php?object=place&action=vote&code=' + userData.wechatId,
-                    data: data,
-                    method: 'POST',
-                    success: function(res) {
-                        wx.showModal({
-                            title: 'Thank you',
-                            content: 'Thank you for your vote',
-                            confirmText: 'you\'re welcome',
-                            showCancel: false,
-                            complete: function(res) {
+            user.getUser(function(userData) {
+
+                if (userData.account == 'noregistered' || userData.account == 'noPermission') {
+                    wx.showModal({
+                        title: 'Need to be register',
+                        content: 'Please create or link your account first to be abble to vote',
+                        showCancel: true,
+                        cancelText: 'No',
+                        confirmText: 'Ok',
+                        success: function(res) {
+                            if (res.confirm) {
                                 wx.navigateTo({
-                                    url: '../places/place?id=' + event.currentTarget.dataset.id
+                                    url: '/pages/account/account',
                                 })
-                            },
-                        })
-                    },
-                    fail: function(res) {},
-                    complete: function(res) {
-                        wx.hideLoading();
-                        wx.hideNavigationBarLoading();
-                    },
-                })
-            }
+                            }
+                        },
+                    })
+                } else {
+                    wx.showLoading({
+                        title: 'Loading ....',
+                        mask: true
+                    });
+                    wx.showNavigationBarLoading();
+                    app.callApi({
+                        url: 'object=place&action=vote&code=' + userData.wechatId,
+                        data: data,
+                        method: 'POST',
+                        success: function(res) {
+                            wx.showModal({
+                                title: 'Thank you',
+                                content: 'Thank you for your vote',
+                                confirmText: 'you\'re welcome',
+                                showCancel: false,
+                                complete: function(res) {
+                                    wx.navigateTo({
+                                        url: '../places/place?id=' + event.currentTarget.dataset.id
+                                    })
+                                },
+                            })
+                        },
+                        fail: function(res) {},
+                        complete: function(res) {
+                            wx.hideLoading();
+                            wx.hideNavigationBarLoading();
+                        },
+                    })
+                }
+            });
         }
     }
 })

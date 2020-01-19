@@ -14,14 +14,9 @@ Page({
         infos_active: 'active',
         gal: {},
         markers: [],
-        place: {},
+        place: null,
         user: "",
         longTitle: 'short'
-    },
-    goTo: function (event) {
-        wx.navigateTo({
-            url: '../' + event.currentTarget.dataset.url
-        })
     },
     goGroup: function() {
         wx.navigateTo({
@@ -149,7 +144,7 @@ Page({
     },
     postReview: function() {
         wx.navigateTo({
-            url: '../places/review_post?id=' + this.data.place.id
+            url: '../places/review_post?id=' + this.data.place.id + '&review=1'
         });
     },
     searchTag: function(event) {
@@ -168,10 +163,10 @@ Page({
             url: '../page/iframe?url=' + url
         })
     },
-    getPlace: function(id, code) {
+    getPlace: function(id) {
         var that = this;
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=place&action=get&id=' + id + "&code=" + code,
+        app.callApi({
+            url: 'object=place&action=get&id=' + id,
             success: function(res) {
                 if (res.data.obj.title.length > 30) {
                     that.setData({
@@ -195,8 +190,7 @@ Page({
                         iconPath: '/pictures/infos_icons/here.png'
                     }],
                 });
-                wx.hideLoading();
-                wx.hideNavigationBarLoading();
+                app.loading(false);
             }
         });
     },
@@ -242,23 +236,25 @@ Page({
             cancelText: 'No',
             confirmText: 'Yes',
             success: function(res) {
-                wx.request({
-                    url: app.globalData.urlApi + 'api.php?object=content&action=remove&id=' + that.data.place.contentid,
-                    success: function(res) {
-                        wx.showToast({
-                            title: 'Success',
-                            icon: 'success',
-                            image: '',
-                            duration: 2000,
-                            mask: true,
-                            success: function(res) {
-                                wx.reLaunch({
-                                    url: '/pages/index/index',
-                                })
-                            },
-                        })
-                    },
-                })
+                if (res.confirm) {
+                    app.callApi({
+                        url: 'object=content&action=remove&id=' + that.data.place.contentid,
+                        success: function(res) {
+                            wx.showToast({
+                                title: 'Success',
+                                icon: 'success',
+                                image: '',
+                                duration: 2000,
+                                mask: true,
+                                success: function(res) {
+                                    wx.reLaunch({
+                                        url: '/pages/index/index',
+                                    })
+                                },
+                            })
+                        },
+                    })
+                }
             },
             fail: function(res) {},
             complete: function(res) {},
@@ -270,52 +266,57 @@ Page({
             listing_id: this.data.place.id,
             master_id: event.currentTarget.dataset.id
         }
-        var userData = user.getUser();
-        if (userData.account == 'noregistered' || userData.account == 'noPermission') {
-            wx.showModal({
-                title: 'Need to be register',
-                content: 'Please create or link your account first to be abble to vote',
-                showCancel: true,
-                cancelText: 'No',
-                confirmText: 'Ok',
-                success: function(res) {
-                    wx.navigateTo({
-                        url: '/pages/account/account',
-                    })
-                },
-            })
-        } else {
-            wx.showLoading({
-                title: 'Loading ....',
-                mask: true
-            });
-            wx.showNavigationBarLoading();
-            wx.request({
-                url: app.globalData.urlApi + 'api.php?object=place&action=vote&code=' + userData.wechatId,
-                data: data,
-                method: 'POST',
-                success: function(res) {
-                    wx.showModal({
-                        title: 'Thank you',
-                        content: 'Thank you for your vote',
-                        confirmText: 'you\'re welcome',
-                        showCancel: false,
-                        complete: function(res) {
-                            if (res.confirm) {
-                                wx.navigateTo({
-                                    url: '../places/place?id=' + that.data.place.id
-                                })
-                            }
-                        },
-                    })
-                },
-                fail: function(res) {},
-                complete: function(res) {
-                    wx.hideLoading();
-                    wx.hideNavigationBarLoading();
-                },
-            })
-        }
+
+        user.getUser(function(userData) {
+            if (userData.account == 'noregistered' || userData.account == 'noPermission') {
+                wx.showModal({
+                    title: 'Need to be register',
+                    content: 'Please create or link your account first to be abble to vote',
+                    showCancel: true,
+                    cancelText: 'No',
+                    confirmText: 'Ok',
+                    success: function(res) {
+                        if (res.confirm) {
+                            wx.navigateTo({
+                                url: '/pages/account/account',
+                            })
+                        }
+                    },
+                })
+            } else {
+                wx.showLoading({
+                    title: 'Loading ....',
+                    mask: true
+                });
+                wx.showNavigationBarLoading();
+                app.callApi({
+                    url: 'object=place&action=vote',
+                    data: data,
+                    method: 'POST',
+                    success: function(res) {
+                        wx.showModal({
+                            title: 'Thank you',
+                            content: 'Thank you for your vote',
+                            confirmText: 'you\'re welcome',
+                            showCancel: false,
+                            complete: function(res) {
+                                if (res.confirm) {
+                                    wx.navigateTo({
+                                        url: '../places/place?id=' + that.data.place.id
+                                    })
+                                }
+                            },
+                        })
+                    },
+                    fail: function(res) {},
+                    complete: function(res) {
+                        wx.hideLoading();
+                        wx.hideNavigationBarLoading();
+                    },
+                })
+            }
+        });
+
     },
     showOldEvent: function() {
         var that = this;
@@ -324,11 +325,81 @@ Page({
             place: that.data.place
         })
     },
-    /**
-     * 生命周期函数--监听页面加载
-     */
-    onLoad: function(options) {
-        console.log('id:::', options.id);
+    moment: function() {
+        wx.navigateTo({
+            url: '../moment/moment?id=' + this.data.place.id
+        })
+    },
+    manage() {
+        var that = this;
+        wx.showActionSheet({
+            itemList: ['Manage Pictures', 'Edit', 'Remove', 'Clear fan list'],
+            success: function(res) {
+                switch (res.tapIndex) {
+                    case 0:
+                        wx.navigateTo({
+                            url: '/pages/gallery/gallery?id=' + that.data.place.id,
+                        });
+                        break;
+                    case 1:
+                        that.edit();
+                        break;
+                    case 2:
+                        that.delete();
+                        break;
+                    case 3:
+                        that.clearListComming();
+                        break;
+                }
+            }
+        });
+    },
+
+    planningGo: function() {
+        var that = this;
+        app.loading();
+
+        user.getUser(function(userData) {
+            if (userData.account != 'registered') {
+                app.loading(false);
+
+                wx.showModal({
+                    title: 'Account does not exist',
+                    content: 'Please create an account first.',
+                    confirmText: "Ok",
+                    showCancel: true,
+                    cancelText: "No",
+                    success: function(res) {
+                        if (res.confirm) {
+                            wx.navigateTo({
+                                url: '../account/account'
+                            })
+                        }
+                    }
+                })
+            } else {
+                app.callApi({
+                    url: 'object=place&action=planningGo&id=' + that.data.place.id,
+                    success: function(res) {
+                        app.callApi({
+                            url: 'object=place&action=getPlanningGoApi&id=' + that.data.place.id,
+                            success: function(r) {
+                                    var place = that.data.place
+                                    place.userComming = r.data.obj.userComming;
+                                    place.IUserComming = r.data.obj.IUserComming;
+                                    that.setData({
+                                        place: place
+                                    })
+                                    app.loading(false)
+                            },
+                        })
+                    },
+                })
+            }
+        });
+
+    },
+    clearListComming: function() {
         var that = this;
         wx.showLoading({
             title: 'Loading ....',
@@ -336,21 +407,92 @@ Page({
         });
         wx.showNavigationBarLoading();
 
-        var userData = user.getUser('/pages/places/place?id=' + options.id);
-        if (userData) {
+        app.callApi({
+            url: 'object=place&action=planningGoClean&id=' + that.data.place.id,
+            success: function(res) {
+                user.getUser(function(userData) {
+                    that.getPlace(that.data.place.id, userData.wechatId);
+                });
+            },
+        })
+    },
+    uncollapseAttending: function() {
+        this.setData({
+            classColapseAttending: 'open'
+        });
+    },
+    like() {
+        var that = this;
+        user.getUser(function(userData) {
+            if (userData.uid < 2) {
+                wx.showModal({
+                    title: 'Account does not exist',
+                    content: 'Please create an account to have a favorite list.',
+                    confirmText: "Ok",
+                    showCancel: true,
+                    cancelText: "No",
+                    success: function(res) {
+                        if (res.confirm) {
+                            wx.navigateTo({
+                                url: '../account/account'
+                            })
+                        }
+                    }
+                })
+            } else {
+                wx.showLoading({
+                    title: 'Loading ....',
+                    mask: true
+                });
+                wx.showNavigationBarLoading();
+                app.callApi({
+                    url: 'object=place&action=like&id=' + that.data.place.id,
+                    success: function(res) {
+                        var tmp = that.data.place;
+                        tmp.like = !(tmp.like);
+                        that.setData({
+                            place: tmp
+                        });
+
+                        wx.showToast({
+                            title: 'Success',
+                            duration: 2000,
+                            mask: true,
+                        })
+                    },
+                    complete: function(res) {
+                        wx.hideLoading();
+                        wx.hideNavigationBarLoading();
+                    },
+                })
+            }
+
+        });
+
+    },
+    moderations(e) {
+        var that = this
+        app.loading()
+        app.callApi({
+            url: 'object=listing&action=changeState&id=' + that.data.place.id + '&state=' + e.currentTarget.dataset.state,
+            success: function (res) {
+                that.getPlace(that.data.place.id)
+                app.loading(false)
+            }
+        })
+    },
+    /**
+     * 生命周期函数--监听页面加载
+     */
+    onLoad: function(options) {
+        console.log('id:::', options.id)
+        var that = this
+
+        user.getUser(function(userData) {
             that.setData({
                 user: userData
             });
-            that.getPlace(options.id, userData.wechatId);
-        }
-
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=gallery&action=get',
-            success: function(res) {
-                that.setData({
-                    gal: res.data.obj
-                });
-            }
+            that.getPlace(options.id);
         });
     },
 
@@ -398,10 +540,9 @@ Page({
 
     onShareAppMessage: function() {
         var that = this;
-        console.log('asdf', that.data.place.pictures[0])
         return {
-            title: this.data.place.title,
-            path: '/pages/places/place?id=' + this.data.place.id,
+            title: that.data.place.title,
+            path: '/pages/places/place?id=' + that.data.place.id,
             imageUrl: that.data.place.pictures[0],
             success: function(res) {},
             fail: function(res) {}

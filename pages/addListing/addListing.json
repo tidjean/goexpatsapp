@@ -1,5 +1,17 @@
 {
-  "usingComponents": {
-    "menu": "../../componants/menu"
-  }
+    "usingComponents": {
+        "place": "../../componants/place",
+        "art": "../../componants/art",
+        "event": "../../componants/event",
+        "classified": "../../componants/classified",
+        "wux-cell-group": "../../dist/cell-group/index",
+        "wux-cell": "../../dist/cell/index",
+        "wux-calendar": "../../dist/calendar/index",
+        "wux-picker": "../../dist/picker/index",
+        "wux-rater": "../../dist/rater/index",
+        "wux-search-bar": "../../dist/search-bar/index",
+        "wux-accordion-group": "../../dist/accordion-group/index",
+        "wux-accordion": "../../dist/accordion/index",
+        "wux-divider": "../../dist/divider/index"
+    }
 }

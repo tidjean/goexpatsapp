@@ -11,24 +11,17 @@ Page({
         article: {},
     },
 
-    goTo: function (event) {
-        wx.navigateTo({
-            url: '../' + event.currentTarget.dataset.url
-        })
-    },
     postReview: function() {
         wx.navigateTo({
             url: '../places/review_post?id=' + this.data.article.id
         });
     },
-
     edit: function() {
         var that = this;
         wx.navigateTo({
             url: '../page/edit?id=' + that.data.article.id
         })
     },
-
     delete: function() {
         var that = this;
         wx.showModal({
@@ -38,23 +31,25 @@ Page({
             cancelText: 'No',
             confirmText: 'Yes',
             success: function(res) {
-                wx.request({
-                    url: app.globalData.urlApi + 'api.php?object=content&action=remove&id=' + that.data.article.id,
-                    success: function(res) {
-                        wx.showToast({
-                            title: 'Success',
-                            icon: 'success',
-                            image: '',
-                            duration: 2000,
-                            mask: true,
-                            success: function(res) {
-                                wx.reLaunch({
-                                    url: '/pages/index/index',
-                                })
-                            },
-                        })
-                    },
-                })
+                if (res.confirm) {
+                    app.callApi({
+                        url: 'object=content&action=remove&id=' + that.data.article.id,
+                        success: function(res) {
+                            wx.showToast({
+                                title: 'Success',
+                                icon: 'success',
+                                image: '',
+                                duration: 2000,
+                                mask: true,
+                                success: function(res) {
+                                    wx.reLaunch({
+                                        url: '/pages/index/index',
+                                    })
+                                },
+                            })
+                        },
+                    })
+                }
             },
             fail: function(res) {},
             complete: function(res) {},
@@ -62,8 +57,8 @@ Page({
     },
     getarticle: function(id, code) {
         var that = this;
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=article&action=get&id=' + id + '&code=' + code,
+        app.callApi({
+            url: 'object=article&action=get&id=' + id + '&code=' + code,
             success: function(res) {
                 res.data.obj.id = id;
                 that.setData({
@@ -86,41 +81,93 @@ Page({
     openDesc: function() {
         var that = this;
         wx.navigateTo({
-            url: '../page/article?id=' + that.data.article.id,
+            url: '../page/description?id=' + this.data.article.id
         })
     },
-    goWechatDesc: function () {
+    goWechatDesc: function() {
         var url = encodeURIComponent(this.data.article.readmoreWechat);
         wx.navigateTo({
             url: '../page/iframe?url=' + url
         })
+    },
+    manage() {
+        var that = this;
+        wx.showActionSheet({
+            itemList: ['Manage Pictures', 'Edit', 'Remove'],
+            success: function(res) {
+                switch (res.tapIndex) {
+                    case 0:
+                        wx.navigateTo({
+                            url: '/pages/gallery/gallery?id=' + that.data.article.id,
+                        });
+                        break;
+                    case 1:
+                        that.edit();
+                        break;
+                    case 2:
+                        that.delete();
+                        break;
+                }
+            }
+        });
+    },
+
+    like() {
+        var that = this;
+        user.getUser(function(userData) {
+            if (userData.uid < 2) {
+                wx.showModal({
+                    title: 'Account does not exist',
+                    content: 'Please create an account to have a favorite list',
+                    confirmText: "Ok",
+                    showCancel: true,
+                    cancelText: 'No',
+                    success: function(res) {
+                        if (res.confirm) {
+                            wx.navigateTo({
+                                url: '../account/account'
+                            })
+                        }
+                    }
+                })
+            } else {
+                app.loading();
+                app.callApi({
+                    url: 'object=article&action=like&id=' + that.data.article.id,
+                    success: function(res) {
+                        var tmp = that.data.article;
+                        tmp.like = !(tmp.like);
+                        that.setData({
+                            article: tmp
+                        });
+
+                        wx.showToast({
+                            title: 'Success',
+                            duration: 2000,
+                            mask: true,
+                        })
+                    },
+                    complete: function(res) {
+                        app.loading(false);
+                    },
+                })
+            }
+        });
+
     },
     /**
      * 生命周期函数--监听页面加载
      */
     onLoad: function(options) {
         var that = this;
-        wx.showLoading({
-            title: 'Loading ....',
-            mask: true
-        });
+        app.loading
         console.log('id:::', options.id);
 
-        var userData = user.getUser('/pages/arts/art?id=' + options.id);
-        if (userData) {
+        user.getUser(function(userData) {
             that.setData({
                 user: userData
             });
-            that.getarticle(options.id, userData.wechatId);
-        }
-
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=gallery&action=get',
-            success: function(res) {
-                that.setData({
-                    gal: res.data.obj
-                });
-            }
+            that.getarticle(options.id);
         });
     },
     /**

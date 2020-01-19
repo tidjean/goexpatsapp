@@ -1,33 +1,36 @@
-
 .art-item {
-  padding: 5px 0px;
-  font-size: 13px;
-  text-align: left;
-  width: 100%;
-  background: #f7f7f7;
-  border-radius: 15px;
-  margin-bottom: 10px;
+    padding: 5px 0px;
+    font-size: 13px;
+    text-align: left;
+    width: 100%;
+    background: #f7f7f7;
+    border-radius: 15px;
+    margin-bottom: 10px;
 }
 
 .art-img {
-  margin-top: 15px;
-  display: inline-block;
+    margin-top: 15px;
+    display: inline-block;
 }
 
 .art-desc {
-  color: #999;
+    color: #999;
 }
 
 .art-img image {
-  width: 100px;
-  height: 75px;
-  border-radius: 15px;
+    width: 100px;
+    height: 75px;
+    border-radius: 15px;
 }
 
 .art-text {
-  padding-left: 10px;
-  padding-top: 15px;
-  display: inline-block;
-  width: calc(100% - 140px);
-  vertical-align: top;
+    padding-left: 10px;
+    padding-top: 15px;
+    display: inline-block;
+    width: calc(100% - 140px);
+    vertical-align: top;
+}
+
+.dates {
+    font-size: 9px;
 }

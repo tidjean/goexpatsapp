@@ -1,0 +1,5 @@
+<form bindsubmit="send">
+    <input class="txtReviewCpn" placeholder="Write your comment here..." name="comment" />
+    <button form-type="submit" class="sendReviewCpn">Send</button>
+</form>
+<view class="separator"></view>

@@ -88,11 +88,6 @@ Page({
             url: '../page/artipagecle?id=3156'
         })
     },
-    goTo: function(event) {
-        wx.navigateTo({
-            url: '../' + event.currentTarget.dataset.url
-        })
-    },
     setPlaces: function(places) {
         var first = [];
         var second = [];
@@ -112,19 +107,30 @@ Page({
             placesSecond: second
         });
     },
+    clear() {
+        var that = this;
+        that.setData({
+            query: ''
+        })
+    },
+    searchE(e) {
+        var that = this
+        that.setData({
+            name: e.detail.value
+        })
+        that.search(e.detail.value)
+    },
     search: function(name) {
         var that = this;
-        var url = app.globalData.urlApi + 'api.php?object=place&action=getAll';
+        var url = 'object=place&action=getAll';
 
         if (name != '' && name != undefined) {
             url = url + '&name=' + name;
         } else {
             url = url + '&tag=' + that.data.lastTag + '&page=' + that.data.page;
         }
-        if (that.data.user.account == 'registered') {
-            url = url + '&code=' + that.data.user.wechatId;
-        }
-        wx.request({
+        
+        app.callApi({
             url: url,
             success: function(res) {
                 var cats = [];
@@ -235,7 +241,7 @@ Page({
     },
     addPlace: function() {
         wx.navigateTo({
-            url: '../page/post_listing?openid=' + this.data.user.wechatId + '&dest=add-place&uid=' + this.data.user.uid
+            url: '/pages/addListing/addListing?type=place'
         })
     },
     onReachBottom: function(event) {},
@@ -247,18 +253,16 @@ Page({
             title: 'Loading ....',
             mask: true
         });
+
+        user.getUser(function (userData) {
+            that.setData({
+                user: userData
+            });
+        });
+
         if (typeof options.tag != 'undefined' && options.tag != '') {
             that.setData({
                 lastTag: options.tag
-            });
-            var userData = user.getUser('/pages/places/places?tag=' + options.tag);
-            this.setData({
-                user: userData
-            });
-        } else {
-            var userData = user.getUser('/pages/places/places');
-            this.setData({
-                user: userData
             });
         }
         if (options.search != '') {
@@ -266,14 +270,6 @@ Page({
         } else {
             that.search('');
         }
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=gallery&action=get',
-            success: function(res) {
-                that.setData({
-                    gal: res.data.obj
-                });
-            }
-        });
     },
     onShareAppMessage: function() {
         var name = "places";

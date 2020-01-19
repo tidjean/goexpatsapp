@@ -1,12 +1,16 @@
-/* pages/addListing/addListing.wxss */
-.arrow {
-  display: inline-block;
-  padding:0px;
-  color:gray;
+.inputContnaire.left input {
+    text-align: left;
+    float: inherit;
 }
 
-.bulle .infos text {
-  font-size: 15px;
-  padding-left:10px;
-  width: calc(100% - 69px);
+.images .imageCont {
+    width: calc(33vw - 20px);
+    height: calc(33vw - 20px);
+    display: inline-block;
+}
+
+.images  image {
+    width: calc(100% - 10px);
+    height: calc(100% - 10px);
+    padding: 5px;
 }

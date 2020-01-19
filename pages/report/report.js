@@ -12,7 +12,6 @@ Page({
     },
 
     submit: function(e) {
-        console.log(e)
         if (e.detail.value.report == '') {
             wx.showModal({
                 title: 'Error',
@@ -38,8 +37,8 @@ Page({
             user: userData.nickName,
             userId: userData.uid
         }
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=content&action=report',
+        app.callApi({
+            url: 'object=content&action=report',
             data: data,
             method: 'POST',
             dataType: 'json',
@@ -75,8 +74,8 @@ Page({
             time: new Date().toISOString().slice(0, 19).replace('T', ' ')
         }
 
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=content&action=counter',
+        app.callApi({
+            url: 'object=content&action=counter',
             data: data,
             method: 'POST',
             dataType: 'json',

@@ -1,10 +1,15 @@
 {
     "usingComponents": {
         "menu": "../../componants/menu",
-        "comment":"../../componants/comment",
+        "comment": "../../componants/comment",
         "place": "../../componants/place",
         "art": "../../componants/art",
         "classified": "../../componants/classified",
-        "event": "../../componants/event"
+        "event": "../../componants/event",
+        "gallery": "../../componants/gallery",
+        "review-inline": "../../componants/review-inline/review-inline",
+        "wux-icon": "../../dist/icon/index",
+        "wux-grids": "../../dist/grids/index",
+        "wux-grid": "../../dist/grid/index"
     }
 }

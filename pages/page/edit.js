@@ -29,32 +29,34 @@ Page({
             place_id: options.id,
         });
 
-        var userData = user.getUser('/pages/plage/edit?id=' + options.id);
-        if (userData) {
-            wx.hideLoading();
-            wx.hideNavigationBarLoading();
-            if (userData.account != 'registered') {
+        user.getUser(function (userData){
+            if (userData) {
                 wx.hideLoading();
                 wx.hideNavigationBarLoading();
-                wx.showModal({
-                    title: 'Account does not exist',
-                    content: 'Please click on "Ok" to create an account ( and be able to manage your posts). You may also prefer to stay anonymous',
-                    confirmText: "Ok",
-                    cancelText: "No",
-                    success: function(res) {
-                        if (res.confirm) {
-                            wx.navigateTo({
-                                url: '../account/account'
-                            })
+                if (userData.account != 'registered') {
+                    wx.hideLoading();
+                    wx.hideNavigationBarLoading();
+                    wx.showModal({
+                        title: 'Account does not exist',
+                        content: 'Please click on "Ok" to create an account ( and be able to manage your posts). You may also prefer to stay anonymous',
+                        confirmText: "Ok",
+                        cancelText: "No",
+                        success: function (res) {
+                            if (res.confirm) {
+                                wx.navigateTo({
+                                    url: '../account/account'
+                                })
+                            }
                         }
-                    }
-                })
-            } else {
-                that.setData({
-                    user: userData
-                });
+                    })
+                } else {
+                    that.setData({
+                        user: userData
+                    });
+                }
             }
-        }
+        });
+        
     },
 
     /**

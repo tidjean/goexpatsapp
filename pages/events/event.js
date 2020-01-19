@@ -7,17 +7,14 @@ Page({
      * 页面的初始数据
      */
     data: {
-        event: {},
+        event: null,
         gal: {},
         user: {},
         markers: [],
         currentTab: 'infos',
-        longTitle: 'short'
-    },
-    goTo: function(event) {
-        wx.navigateTo({
-            url: '../' + event.currentTarget.dataset.url
-        })
+        longTitle: 'short',
+        user: {},
+        classColapseAttending: 'close'
     },
     gotoPlace: function(event) {
         wx.navigateTo({
@@ -159,14 +156,13 @@ Page({
         });
         wx.showNavigationBarLoading();
 
-        var userData = user.getUser('/pages/events/event?id=' + that.data.event.id);
-        if (userData) {
+        user.getUser(function(userData) {
             if (userData.account != 'registered') {
                 wx.hideLoading();
                 wx.hideNavigationBarLoading();
                 wx.showModal({
                     title: 'Account does not exist',
-                    content: 'Please create an account. You must have an accout to access to your tickets.',
+                    content: 'Please create an account before make your purchase.',
                     confirmText: "Ok",
                     showCancel: false,
                     success: function(res) {
@@ -194,10 +190,10 @@ Page({
                 data.price = that.data.event.tickets[index].price * that.data.event.tickets[index].nb;
                 data.nb = that.data.event.tickets[index].nb;
                 data.mer = that.data.event.tickets[index];
-                data.userid = userData.uid;
+                data.userId = userData.uid;
 
-                wx.request({
-                    url: app.globalData.urlApi + 'api.php?object=ticket&action=prepaid',
+                app.callApi({
+                    url: 'object=ticket&action=prepaid',
                     data: data,
                     header: {},
                     method: 'POST',
@@ -224,19 +220,19 @@ Page({
                                     time: new Date().toISOString().slice(0, 19).replace('T', ' ')
                                 }
 
-                                wx.request({
-                                    url: app.globalData.urlApi + 'api.php?object=content&action=counter',
+                                app.callApi({
+                                    url: 'object=content&action=counter',
                                     data: dataCounter,
                                     method: 'POST',
                                     dataType: 'json',
                                 })
 
                                 var dataTicket = that.data.event.tickets[index];
-                                dataTicket.userid = userData.uid;
+                                dataTicket.userId = userData.uid;
                                 dataTicket.timeStamp = resPrepaid.data.timeStamp;
                                 dataTicket.nb = that.data.event.tickets[index].nb;
-                                wx.request({
-                                    url: app.globalData.urlApi + 'api.php?object=ticket&action=buy',
+                                app.callApi({
+                                    url: 'object=ticket&action=buy',
                                     data: dataTicket,
                                     method: 'POST',
                                     success: function(res) {
@@ -251,8 +247,8 @@ Page({
                                             session: userData.session,
                                             time: new Date().toISOString().slice(0, 19).replace('T', ' ')
                                         }
-                                        wx.request({
-                                            url: app.globalData.urlApi + 'api.php?object=content&action=counter',
+                                        app.callApi({
+                                            url: 'object=content&action=counter',
                                             data: dataCounter,
                                             method: 'POST',
                                             dataType: 'json',
@@ -276,10 +272,9 @@ Page({
                                                         });
                                                     }
                                                 } else {
-                                                    var userData = user.getUser('/pages/events/event?id=' + that.data.event.id);
-                                                    if (userData) {
+                                                    user.getUser(function(userData) {
                                                         that.getEvent(that.data.event.id, userData.wechatId);
-                                                    }
+                                                    });
                                                 }
                                             }
                                         });
@@ -297,21 +292,9 @@ Page({
                     },
                 });
             }
-        } else {
-            wx.showModal({
-                title: 'Not logged',
-                content: 'Please allow us to get your wechat nickname and create account. You must have an accout to access to your tickets.',
-                confirmText: "Ok",
-                showCancel: false,
-                success: function(res) {
-                    if (res.confirm) {
-                        wx.navigateTo({
-                            url: '../account/account'
-                        })
-                    }
-                }
-            })
-        }
+
+
+        });
     },
     edit: function() {
         var that = this;
@@ -328,32 +311,34 @@ Page({
             cancelText: 'No',
             confirmText: 'Yes',
             success: function(res) {
-                wx.request({
-                    url: app.globalData.urlApi + 'api.php?object=content&action=remove&id=' + that.data.event.id,
-                    success: function(res) {
-                        wx.showToast({
-                            title: 'Success',
-                            icon: 'success',
-                            image: '',
-                            duration: 2000,
-                            mask: true,
-                            success: function(res) {
-                                wx.reLaunch({
-                                    url: '/pages/index/index',
-                                })
-                            },
-                        })
-                    },
-                })
+                if (res.confirm) {
+                    app.callApi({
+                        url: 'object=content&action=remove&id=' + that.data.event.id,
+                        success: function(res) {
+                            wx.showToast({
+                                title: 'Success',
+                                icon: 'success',
+                                image: '',
+                                duration: 2000,
+                                mask: true,
+                                success: function(res) {
+                                    wx.reLaunch({
+                                        url: '/pages/index/index',
+                                    })
+                                },
+                            })
+                        },
+                    })
+                }
             },
             fail: function(res) {},
             complete: function(res) {},
         })
     },
-    getEvent: function(id, code) {
+    getEvent: function(id) {
         var that = this;
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=event&action=get&id=' + id + '&code=' + code,
+        app.callApi({
+            url: 'object=event&action=get&id=' + id,
             success: function(res) {
                 var markers = [];
                 markers.push({
@@ -391,22 +376,37 @@ Page({
     },
     planningGo: function() {
         var that = this;
-        wx.showLoading({
-            title: 'Loading ....',
-            mask: true
-        });
-        wx.showNavigationBarLoading();
+        app.loading();
 
-        var userData = user.getUser('planningToGo?id=' + this.data.event.id);
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=event&action=planningGo&id=' + this.data.event.id + '&uid=' + userData.uid,
-            success: function(res) {
-                var userData = user.getUser('/pages/events/event?id=' + that.data.event.id);
-                if (userData) {
-                    that.getEvent(that.data.event.id, userData.wechatId);
-                }
-            },
-        })
+        user.getUser(function(userData) {
+            if (userData.uid < 2) {
+                app.loading(false);
+
+                wx.showModal({
+                    title: 'Account does not exist',
+                    content: 'Please create an account first.',
+                    confirmText: "Ok",
+                    showCancel: true,
+                    cancelText: 'No',
+                    success: function(res) {
+                        if (res.confirm) {
+                            wx.redirectTo({
+                                url: '../account/account'
+                            })
+                        }
+                    }
+                })
+            } else {
+                app.callApi({
+                    url: 'object=event&action=planningGo&id=' + that.data.event.id,
+                    success: function(res) {
+                        var userData = user.getUser(function(userData) {
+                            that.getEvent(that.data.event.id);
+                        });
+                    },
+                })
+            }
+        });
     },
 
     clearListComming: function() {
@@ -417,14 +417,115 @@ Page({
         });
         wx.showNavigationBarLoading();
 
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=event&action=planningGoClean&id=' + this.data.event.id,
+        app.callApi({
+            url: 'object=event&action=planningGoClean&id=' + this.data.event.id,
             success: function(res) {
-                var userData = user.getUser('/pages/events/event?id=' + that.data.event.id);
-                if (userData) {
+                user.getUser(function(userData) {
                     that.getEvent(that.data.event.id, userData.wechatId);
-                }
+                });
             },
+        })
+    },
+    uncollapseAttending: function() {
+        if (this.data.classColapseAttending == 'close') {
+            this.setData({
+                classColapseAttending: 'open'
+            });
+        } else {
+            this.setData({
+                classColapseAttending: 'close'
+            });
+        }
+    },
+
+    manage() {
+        var that = this;
+        wx.showActionSheet({
+            itemList: ['Manage Pictures', 'Edit', 'Remove', 'Clear attending list'],
+            success: function(res) {
+                switch (res.tapIndex) {
+                    case 0:
+                        wx.navigateTo({
+                            url: '/pages/gallery/gallery?id=' + that.data.event.id,
+                        });
+                        break;
+                    case 1:
+                        that.edit();
+                        break;
+                    case 2:
+                        that.delete();
+                        break;
+                    case 3:
+                        that.clearListComming();
+                        break;
+                }
+            }
+        });
+    },
+
+    like() {
+        var that = this;
+        user.getUser(function(userData) {
+            if (userData.uid < 2) {
+                wx.showModal({
+                    title: 'Account does not exist',
+                    content: 'Please create an account to have a favorite list',
+                    confirmText: "Ok",
+                    showCancel: true,
+                    cancelText: 'No',
+                    success: function(res) {
+                        if (res.confirm) {
+                            wx.navigateTo({
+                                url: '../account/account'
+                            })
+                        }
+                    }
+                })
+            } else {
+                wx.showLoading({
+                    title: 'Loading ....',
+                    mask: true
+                });
+                wx.showNavigationBarLoading();
+                app.callApi({
+                    url: 'object=event&action=like&id=' + that.data.event.id,
+                    success: function(res) {
+                        var tmp = that.data.event;
+                        tmp.like = !(tmp.like);
+                        that.setData({
+                            event: tmp
+                        });
+
+                        var text = '';
+                        if (tmp.like) {
+                            text = 'Event added to favorite';
+                        } else {
+                            text = 'Event removed to favorite';
+                        }
+                        wx.showToast({
+                            title: 'Success',
+                            duration: 2000,
+                            mask: true,
+                        })
+                    },
+                    complete: function(res) {
+                        wx.hideLoading();
+                        wx.hideNavigationBarLoading();
+                    },
+                })
+            }
+        });
+
+    },
+    moderations(e) {
+        var that = this
+        app.loading()
+        app.callApi({
+            url: 'object=listing&action=changeState&id=' + that.data.event.id + '&state=' + e.currentTarget.dataset.state,
+            success: function(res) {
+                that.getEvent(that.data.event.id)
+                app.loading(false)
+            }
         })
     },
     /**
@@ -432,35 +533,22 @@ Page({
      */
     onLoad: function(options) {
         console.log('id:::', options.id);
-
         var that = this;
 
-        wx.showLoading({
-            title: 'Loading ....',
-            mask: true
-        });
         wx.showNavigationBarLoading();
 
         that.setData({
             urlApi: app.globalData.urlApi
         });
 
-        var userData = user.getUser('/pages/events/event?id=' + options.id);
-        that.setData({
-            user:userData
-        });
-        if (userData) {
+        user.getUser(function(userData) {
+            that.setData({
+                user: userData
+            });
             that.getEvent(options.id, userData.wechatId);
-        }
+        });
 
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=gallery&action=get',
-            success: function(res) {
-                that.setData({
-                    gal: res.data.obj
-                });
-            }
-        })
+
     },
 
     /**

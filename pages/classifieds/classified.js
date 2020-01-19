@@ -10,12 +10,6 @@ Page({
     data: {
         classified: {},
     },
-
-    goTo: function (event) {
-        wx.navigateTo({
-            url: '../' + event.currentTarget.dataset.url
-        })
-    },
     postReview: function() {
         wx.navigateTo({
             url: '../places/review_post?id=' + this.data.classified.id
@@ -72,8 +66,8 @@ Page({
             cancelText: 'No',
             confirmText: 'Yes',
             success: function(res) {
-                wx.request({
-                    url: app.globalData.urlApi + 'api.php?object=content&action=remove&id=' + that.data.classified.id,
+                app.callApi({
+                    url: 'object=content&action=remove&id=' + that.data.classified.id,
                     success: function(res) {
                         wx.showToast({
                             title: 'Success',
@@ -94,10 +88,10 @@ Page({
             complete: function(res) {},
         })
     },
-    getClassified: function(id, code) {
+    getClassified: function(id) {
         var that = this;
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=classified&action=get&id=' + id + '&code=' + code,
+        app.callApi({
+            url: 'object=classified&action=get&id=' + id,
             success: function(res) {
                 res.data.obj.id = id;
                 that.setData({
@@ -117,35 +111,116 @@ Page({
             urls: urls // 需要预览的图片http链接列表 
         })
     },
+    moment: function() {
+        wx.navigateTo({
+            url: '../moment/moment?id=' + this.data.classified.id
+        })
+    },
+    openDesc: function() {
+        var that = this;
+        wx.navigateTo({
+            url: '../page/description?id=' + this.data.classified.id
+        })
+    },
+    goWechatDesc: function() {
+        var url = encodeURIComponent(this.data.classified.readmoreWechat);
+        wx.navigateTo({
+            url: '../page/iframe?url=' + url
+        })
+    },
+    manage() {
+        var that = this;
+        wx.showActionSheet({
+            itemList: ['Manage Pictures', 'Edit', 'Remove'],
+            success: function(res) {
+                switch (res.tapIndex) {
+                    case 0:
+                        wx.navigateTo({
+                            url: '/pages/gallery/gallery?id=' + that.data.classified.id,
+                        });
+                        break;
+                    case 1:
+                        that.edit();
+                        break;
+                    case 2:
+                        that.delete();
+                        break;
+                }
+            }
+        });
+    },
+    like() {
+        var that = this;
+        user.getUser(function (userData) {
+            if (userData.uid < 2) {
+                wx.showModal({
+                    title: 'Account does not exist',
+                    content: 'Please create an account to have a favorite list',
+                    confirmText: "Ok",
+                    showCancel: true,
+                    cancelText: 'No',
+                    success: function(res) {
+                        if (res.confirm) {
+                            wx.navigateTo({
+                                url: '../account/account'
+                            })
+                        }
+                    }
+                })
+            } else {
+                app.loading();
+                app.callApi({
+                    url: 'object=classified&action=like&id=' + that.data.classified.id,
+                    success: function(res) {
+                        var tmp = that.data.classified;
+                        tmp.like = !(tmp.like);
+                        that.setData({
+                            classified: tmp
+                        });
+
+                        wx.showToast({
+                            title: 'Success',
+                            duration: 2000,
+                            mask: true,
+                        })
+                    },
+                    complete: function(res) {
+                        wx.hideLoading();
+                        wx.hideNavigationBarLoading();
+                    },
+                })
+            }
+        });
+    },
+    moderations(e) {
+        var that = this
+        app.loading()
+        app.callApi({
+            url: 'object=listing&action=changeState&id=' + that.data.classified.id + '&state=' + e.currentTarget.dataset.state,
+            success: function (res) {
+                that.getClassified(that.data.classified.id)
+                app.loading(false)
+            }
+        })
+    },
     /**
      * 生命周期函数--监听页面加载
      */
     onLoad: function(options) {
-        var that = this;
-        wx.showLoading({
-            title: 'Loading ....',
-            mask: true
-        });
         console.log('id:::', options.id);
+        
+        var that = this;
+        app.loading();
+        
         that.setData({
             urlApi: app.globalData.urlApi
         });
 
-        var userData = user.getUser('/pages/classifieds/classified?id=' + options.id);
-        if (userData) {
+        user.getUser(function(userData){
             that.setData({
                 user: userData
             });
-            that.getClassified(options.id, userData.wechatId);
-        }
-
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=gallery&action=get',
-            success: function(res) {
-                that.setData({
-                    gal: res.data.obj
-                });
-            }
+            that.getClassified(options.id);
         });
     },
     /**

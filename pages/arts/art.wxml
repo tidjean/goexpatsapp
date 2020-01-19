@@ -1,7 +1,7 @@
 <view class="container cont_article" wx:if="{{article.title}}">
     <menu></menu>
     <view class="separator"></view>
-    <view class="bulle">
+    <view class="bulle bullenopadding">
         <view style="width:100%" wx:if="{{article.pictures.length}}" class="showPicture" bindtap="showPicture">
             <swiper autoplay circular interval="5000" duration="750">
                 <swiper-item wx:for="{{article.pictures}}" wx:for-item="picture" wx:key="$index">
@@ -10,17 +10,39 @@
                 </swiper-item>
             </swiper>
         </view>
-        <view class="">{{article.title}}</view>
-        <view class="date">{{article.date}}</view>
-        <button wx:if="{{article.owner}}" bindtap="edit">
-            edit
-        </button>
-        <view wx:if="{{article.owner}}" class="separator"></view>
-        <button wx:if="{{article.owner}}" bindtap="delete">
-            Delete
-        </button>
+        <view class="titleBulle">
+            <view class="">{{article.title}}</view>
+            <view wx:if="{{article.owner}}" class="manage">
+                <button bindtap="manage">Manage</button>
+            </view>
+            <view class="date">{{article.date}}</view>
+            <view class="separator"></view>
+            <wux-divider show-text="{{ false }}"/>
+
+            <view class="tabs">
+                <view class="tab like">
+                    <view wx:if="{{!article.like}}" bindtap="like">
+                        <image class="favorite" src="../../pictures/buttons/fav.png"></image>
+                        <view>Add to favorites</view>
+                    </view>
+                    <view wx:if="{{article.like}}" bindtap="like">
+                        <image class="favorite" src="../../pictures/buttons/unfav.png"></image>
+                        <view>Remove from favorites
+                        </view>
+                    </view>
+                </view>
+                <view class="tab" wx:if="{{article.owner}}" bindtap="manage">
+                    <wux-icon color="#4878c0" type="md-settings" />
+                    <view>
+                        Manage
+                    </view>
+                </view>
+            </view>
+        </view>
     </view>
     <view class="separator"></view>
+
+    <review-inline lid="{{article.id}}" wx:if="{{!article.reviewed}}" />
 
     <view class="bulle desc_bulle" wx:if='{{article.introtext}}'>
         <rich-text class="desc" nodes="{{article.introtext}}">
@@ -34,22 +56,9 @@
     </view>
     <view class="separator"></view>
 
+    <gallery></gallery>
     <view class="separator"></view>
-    <button bindtap="postReview">
-        <image src="/pictures/buttons/comment.png"></image> Add comment
-    </button>
 
-    <view class="separator"></view>
-    <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
-        <view class="ad-title">
-            <text>{{gal.title}}</text>
-        </view>
-        <view class="ad-image">
-            <image src="{{gal.img}}"></image>
-        </view>
-    </view>
-
-    <view class="separator"></view>
     <view>
         <comment art="{{comment}}" wx:for="{{article.comments}}" wx:for-item="comment" wx:key="$index"></comment>
     </view>

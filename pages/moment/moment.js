@@ -2,232 +2,346 @@ var app = getApp();
 
 Page({
 
-  /**
-   * 页面的初始数据
-   */
-  data: {
-    colors: [
-      "#2A2464", //red
-      "#38308B",
-      "#473CB2",
-      "#6359C8",
-      "#867ED6",
+    /**
+     * 页面的初始数据
+     */
+    data: {
+        qrcode: '',
+        picture1: '',
+        showFull: false,
+        miniatures: [{
+                url: app.globalData.urlApi + 'components/com_goexpatsapi/phpqrcode/simple/thumb.jpg',
+                name: 'Simple QR'
+            },
+            {
+                url: app.globalData.urlApi + 'components/com_goexpatsapi/phpqrcode/blsquare/thumb.jpg',
+                name: 'Square Text'
+            },
 
-      "#571F24",
-      "#7E2C33",
-      "#A53841",
-      "#C44B56",
-      "#D17179",
-
-      "#254C1B",
-      "#387228",
-      "#4A9934",
-      "#5BC040",
-      "#7CCE65", //blue
-
-      "#514F1D",
-      "#78742A",
-      "#9F9A36",
-      "#C2BC46",
-      "#D0CB6B",
-
-      "#F9BB06",
-      "#FBC937",
-      "#FDD768",
-      "#FEE49A",
-      "#FFF2CC",
-    ],
-    pictures: [],
-    selectedColor: "#2A2464",
-    style: 'easy',
-    id: 0,
-    title: '',
-    place: '',
-    price: '',
-    image: 0,
-    description: '',
-    wday: '',
-    day: '',
-    month: '',
-    time: '',
-    demoImage: ''
-  },
-
-  selectColor: function(e) {
-    this.setData({
-      selectedColor: e.currentTarget.dataset.value
-    })
-  },
-
-  selectStyle: function(e) {
-    this.setData({
-      style: e.currentTarget.dataset.value
-    })
-  },
-  selectPicture: function(e) {
-    this.setData({
-      image: e.currentTarget.dataset.index
-    })
-  },
-  formId: function(e) {
-    var that = this;
-    wx.showLoading({
-      title: 'Loading',
-      mask: true
-    });
-    wx.request({
-      url: app.globalData.urlApi + 'api.php?object=event&action=get&id=' + e.detail.value.id,
-      success: function(res) {
-        var timetmp = res.data.obj.start.split(',');
-        var timetmp2 = timetmp[1].split(' ');
-        console.log(timetmp, timetmp2, res.data.start, '----')
-        that.setData({
-          id: e.detail.value.id,
-          title: res.data.obj.title,
-          place: res.data.obj.location.name,
-          price: res.data.obj.price,
-          pictures: res.data.obj.pictures,
-          description: res.data.obj.introtext.replace(/(<([^>]+)>)/ig, ""),
-          wday: timetmp[0],
-          day: timetmp2[1],
-          time: timetmp2[5],
-          month: timetmp2[2],
-        });
-        console.log(that.data)
-        wx.hideLoading();
-      },
-      fail: function(res) {
-        wx.hideLoading();
-      }
-    });
-  },
-  formSubmit: function(e) {
-    var that = this;
-    wx.showLoading({
-      title: 'Loading',
-      mask: true
-    });
-    var data = {};
-    data.title = e.detail.value.title;
-    data.place = e.detail.value.place;
-    data.month = e.detail.value.month;
-    data.day = e.detail.value.day;
-    data.weekday = e.detail.value.wday;
-    data.price = e.detail.value.price;
-    data.time = e.detail.value.time;
-    data.qrcode = that.data.id;
-    data.image = app.globalData.urlApi + 'media/reviews/photos/' + that.data.pictures[that.data.image];
-    data.desc = e.detail.value.desc;
-    data.color = that.data.selectedColor;
-    data.style = that.data.style;
-    wx.request({
-      url: app.globalData.urlApi + 'qrcode/poster/new/create.php?id=' + that.data.id,
-      method: 'POST',
-      data: data,
-      success: function(res) {
-        that.setData({
-          demoImage: res.data
+            {
+                url: app.globalData.urlApi + 'components/com_goexpatsapi/phpqrcode/bubble/thumb.jpg',
+                name: 'Info Bubble'
+            },
+            {
+                url: app.globalData.urlApi + 'components/com_goexpatsapi/phpqrcode/insert/thumb.jpg',
+                name: 'Insert Text'
+            },
+        ],
+        defaultPoster: '',
+        urlApi: app.globalData.urlApi,
+        miniature: 9,
+        colorData: {
+            //基础色相，即左侧色盘右上顶点的颜色，由右侧的色相条控制
+            hueData: {
+                colorStopRed: 255,
+                colorStopGreen: 0,
+                colorStopBlue: 0,
+            },
+            //选择点的信息（左侧色盘上的小圆点，即你选择的颜色）
+            pickerData: {
+                x: 0, //选择点x轴偏移量
+                y: 480, //选择点y轴偏移量
+                red: 0,
+                green: 0,
+                blue: 0,
+                hex: '#4878c0'
+            },
+            //色相控制条的位置
+            barY: 0
+        },
+        rpxRatio: 1,
+        form: false,
+        pictures: [],
+        style: 1,
+    },
+    onChangeColor(e) {
+        this.setData({
+            colorData: e.detail.colorData
         })
-        wx.hideLoading();
-      },
-      fail: function(res) {
-        wx.hideLoading();
-      }
-    });
-  },
-  showPicture: function() {
-    var urls = [
-      app.globalData.urlApi + "qrcode/poster/new/" + this.data.demoImage
-    ];
-    wx.previewImage({
-      current: '', // 当前显示图片的http链接
-      urls: urls // 需要预览的图片http链接列表 
-    })
-  },
-  /**
-   * 生命周期函数--监听页面加载
-   */
-  onLoad: function(options) {
-    var that = this;
-    wx.showLoading({
-      title: 'Loading',
-      mask: true
-    });
-
-    that.setData({
-      urlApi: app.globalData.urlApi
-    });
-
-    wx.request({
-      url: app.globalData.urlApi + 'api.php?object=event&action=get&id=' + options.id,
-      success: function(res) {
+    },
+    selectStyle: function(e) {
+        var that = this;
+        var style = e.currentTarget.dataset.style
         that.setData({
-          id: options.id,
-          title: res.data.obj.title,
-          place: res.data.obj.location.name,
-          price: res.data.obj.price,
-          pictures: res.data.obj.pictures,
-          description: res.data.obj.description,
-          wday: res.data.obj.wday,
-          day: res.data.obj.day,
-          time: res.data.obj.time,
-          month: res.data.obj.month,
+            miniature: style,
+            style: e.currentTarget.dataset.style
         });
-        console.log(that.data)
-        wx.hideLoading();
-      },
-      fail: function(res) {
-        wx.hideLoading();
-      }
-    });
-  },
+        wx.showLoading({
+            title: 'Loading',
+            mask: true,
+        });
+        if (e.currentTarget.dataset.form) {
+            that.setData({
+                form: true
+            });
+        }
+        wx.showNavigationBarLoading();
+        app.callApi({
+            url: 'object=poster&action=poster1&style=' + that.data.style + '&id=' + that.data.id,
+            success: function(res) {
+                that.setData({
+                    inputs: res.data.obj.inputs,
+                    pictures: res.data.obj.pictures,
+                    image: 0,
+                    form: true
+                });
 
-  /**
-   * 生命周期函数--监听页面初次渲染完成
-   */
-  onReady: function() {
+                //scroll a litllte to the bottom
+                var q = wx.createSelectorQuery().in(that)
+                q.select('#formMoment').boundingClientRect()
+                q.selectViewport().scrollOffset()
+                q.exec((restRect) => {
+                    wx.pageScrollTo({
+                        scrollTop: restRect[0].top + restRect[1].scrollTop,
+                        duration: 500,
+                    })
+                });
 
-  },
+                wx.hideLoading();
+                wx.hideNavigationBarLoading();
+            },
+            fail: function(res) {
+                wx.hideLoading();
+            }
+        });
+    },
+    selectPicture: function(e) {
+        this.setData({
+            image: e.currentTarget.dataset.index
+        })
+    },
+    reForm: function() {
+        wx.pageScrollTo({
+            scrollTop: 0,
+            duration: 1000,
+        })
+    },
 
-  /**
-   * 生命周期函数--监听页面显示
-   */
-  onShow: function() {
+    formSubmit: function(e) {
+        var that = this;
+        wx.showLoading({
+            title: 'Loading',
+            mask: true
+        });
+        wx.showNavigationBarLoading();
+        var data = {};
+        data.title = e.detail.value.input1;
+        data.place = e.detail.value.input4;
+        data.month = e.detail.value.input5;
+        data.day = e.detail.value.input6;
+        data.weekday = e.detail.value.input7;
+        data.price = e.detail.value.input3;
+        data.time = e.detail.value.input8;
+        data.qrcode = that.data.id;
+        data.image = that.data.pictures[that.data.image];
+        data.description = e.detail.value.input2;
+        data.selectedColor = that.data.colorData.pickerData.hex;
 
-  },
+        app.callApi({
+            url: 'object=poster&action=poster2&style=' + that.data.style + '&id=' + that.data.id,
+            method: 'POST',
+            data: data,
+            success: function(res) {
+                setTimeout(function() {
+                    that.setData({
+                        showFull: true
+                    });
+                    wx.downloadFile({
+                        url: res.data.obj.url, //Example only, not real resource
+                        success(res) {
+                            if (res.statusCode === 200) {
+                                that.setData({
+                                    picture1: res.tempFilePath,
+                                });
+                            }
+                        },
+                        complete: function() {
+                            wx.hideLoading();
+                            wx.hideNavigationBarLoading();
+                        }
+                    })
 
-  /**
-   * 生命周期函数--监听页面隐藏
-   */
-  onHide: function() {
+                    wx.pageScrollTo({
+                        scrollTop: 99999999999,
+                        duration: 1000,
+                    })
+                }, 5000)
+                // wx.previewImage({
+                //     current: '',
+                //     urls: [res.data.obj.url],
+                // })
 
-  },
 
-  /**
-   * 生命周期函数--监听页面卸载
-   */
-  onUnload: function() {
+            }
+        })
+    },
+    closeFull: function() {
+        this.setData({
+            showFull: false
+        })
+    },
+    openFinalDesign: function() {
+        this.setData({
+            showFull: true
+        })
+    },
+    savePicture: function() {
+        var that = this;
 
-  },
+        wx.showLoading({
+            title: 'Saving',
+            mask: true,
+        });
+        wx.showNavigationBarLoading();
 
-  /**
-   * 页面相关事件处理函数--监听用户下拉动作
-   */
-  onPullDownRefresh: function() {
+        wx.downloadFile({
+            url: that.data.picture1, //Example only, not real resource
+            success(res) {
+                if (res.statusCode === 200) {
 
-  },
+                }
+            },
+            complete: function() {
+                wx.hideLoading();
+                wx.hideNavigationBarLoading();
+            }
+        })
+        wx.saveImageToPhotosAlbum({
+            filePath: that.data.picture1,
+            complete: function() {
+                wx.hideLoading();
+                wx.hideNavigationBarLoading();
+            }
+        });
+    },
+    openFinal: function(e) {
+        var that = this;
+        var urls = [
+            this.data.qrcode,
+            this.data.picture1,
+        ];
+        wx.previewImage({
+            current: urls[e.currentTarget.dataset.pos], // 当前显示图片的http链接
+            urls: urls // 需要预览的图片http链接列表 
+        })
+    },
 
-  /**
-   * 页面上拉触底事件的处理函数
-   */
-  onReachBottom: function() {
+    showPicture: function() {
+        var urls = [
+            app.globalData.urlApi + "qrcode/poster/new/" + this.data.demoImage
+        ];
+        wx.previewImage({
+            current: '', // 当前显示图片的http链接
+            urls: urls // 需要预览的图片http链接列表 
+        })
+    },
+    openQrcode() {
+        var that = this
+        wx.previewImage({
+            current: '', // 当前显示图片的http链接
+            urls: [that.data.qrcode]
+        })
+    },
+    openDefaultPoster() {
+        var that = this
+        wx.previewImage({
+            current: '', // 当前显示图片的http链接
+            urls: [that.data.defaultPoster]
+        })
+    },
+    /**
+     * 生命周期函数--监听页面加载
+     */
+    onLoad: function(options) {
+        var that = this;
 
-  },
+        //set the ratio for the color picker
+        wx.getSystemInfo({
+            success(res) {
+                that.setData({
+                    rpxRatio: res.screenWidth / 750
+                })
+            }
+        })
 
-  /**
-   * 用户点击右上角分享
-   */
-  onShareAppMessage: function() {
+        app.callApi({
+            url: 'object=poster&action=get_poster&id=' + options.id,
+            success: function(res) {
+                that.setData({
+                    defaultPoster: res.data.obj.url
+                })
+            },
+        })
 
-  }
+        that.setData({
+            urlApi: app.globalData.urlApi,
+            id: options.id
+        });
+
+        //get the miniatures
+        // app.callApi({
+        //     url: 'object=poster&action=miniatures&id=' + that.data.id,
+        //     success: function (r) {
+        //         that.setData({
+        //             miniatures: r.data.obj.urls
+        //         });
+        //         wx.hideLoading();
+        //         wx.hideNavigationBarLoading();
+        //     }
+        // })
+
+        //get the qrcode
+        that.setData({
+            qrcode: app.globalData.urlApi + 'index.php?option=com_goexpatsapi&object=poster&action=qrcode&id=' + options.id
+        })
+    },
+
+    /**
+     * 生命周期函数--监听页面初次渲染完成
+     */
+    onReady: function() {
+
+    },
+
+    /**
+     * 生命周期函数--监听页面显示
+     */
+    onShow: function() {
+
+    },
+
+    /**
+     * 生命周期函数--监听页面隐藏
+     */
+    onHide: function() {
+
+    },
+
+    /**
+     * 生命周期函数--监听页面卸载
+     */
+    onUnload: function() {
+
+    },
+
+    /**
+     * 页面相关事件处理函数--监听用户下拉动作
+     */
+    onPullDownRefresh: function() {
+
+    },
+
+    /**
+     * 页面上拉触底事件的处理函数
+     */
+    onReachBottom: function() {
+
+    },
+
+    /**
+     * 用户点击右上角分享
+     */
+    onShareAppMessage: function() {
+
+    }
 })

@@ -1,29 +1,36 @@
-<!--pages/addListing/addListing.wxml-->
 <view class="container">
-  <menu></menu>
-  <view class="separator"></view>
-  
-  <view class='bulle'>
-    <view class="infos" bindtap="addPlace">
-      <image class="icon" src="../../pictures/post/location.png"></image>
-      <text>Add a place ></text>
-    </view>
-  </view>
-  <view class="separator"></view>
+    <form bindsubmit="formSubmit">
+        <view class="inputContnaire first left">
+            <input placeholder='Write a caption' name='title' value="{{dataPost.title}}" focus="{{true}}"></input>
+        </view>
+        <textarea maxlength="400" placeholder="Share with us some details" name="comment" value='{{dataPost.comment}}' bindinput="textarea">
+        </textarea>
+        <view class="separator"></view>
 
-  <view class='bulle'>
-    <view class="infos" bindtap="addEvent">
-      <image class="icon" src="../../pictures/post/event.png"></image>
-      <text>Post an event ></text>
-    </view>
-  </view>
-  <view class="separator"></view>
+        <view class="title1">
+            Pictures (9max):
+        </view>
+        <view class="bulle images">
+            <view wx:for="{{images}}" wx:for-item="image" wx:key="$index" class="imageCont">
+                <image src="{{image}}" mode="aspectFill" bindtap="imageClick" data-i="{{index}}"></image>
+            </view>
+            <view class="imageCont" bindtap='addPicture' wx:if="{{images.length < 9}}">
+                <image mode="scaleToFill" src="/pictures/buttons/apn.png"></image>
+            </view>
+            <view wx:if="{{images.length}}">Click on the picture to remove it or display it.</view>
+        </view>
+        <view class="separator"></view>
 
-  <view class='bulle'>
-    <view class="infos" bindtap="addClassified">
-      <image class="icon" src="../../pictures/post/classified.png"></image>
-      <text>Post a classified ></text>
-    </view>
-  </view>
+        <view class="inputContnaire first left" wx:if="{{user.account != 'registered'}}">
+            <input class="section" name="alias" placeholder="Enter your pseudo" value="{{dataPost.title}}" />
+        </view>
+        <view class="separator"></view>
 
+        <view class="btn-area">
+            <button form-type='submit'>
+                Next
+            </button>
+        </view>
+        <view class="separator"></view>
+    </form>
 </view>

@@ -1,0 +1,40 @@
+<view class="container">
+        <view class="separator"></view>
+        <view class="title1">
+            Details:
+        </view>
+            <view class="bulle">
+                <view class="inputContnaire first left">
+                    <input placeholder='English name' name="en_name" bindblur="inputChange" data-name="en_name" value="{{items.en_name}}"></input>
+                </view>
+                <view class="inputContnaire left">
+                    <input placeholder='Pinyin name ' name="py_name" bindblur="inputChange" data-name="py_name" value="{{items.py_name}}"></input>
+                </view>
+                <view class="inputContnaire left">
+                    <input placeholder='Chinese name ' name="cn_name" bindblur="inputChange" data-name="cn_name" value="{{items.cn_name}}"></input>
+                </view>
+                <view class="inputContnaire left">
+                    <input placeholder='Phone number ' name="phone" bindblur="inputChange" data-name="phone" value="{{items.phone}}"></input>
+                </view>
+                <view class="inputContnaire left">
+                    <input placeholder='Email ' name="email" bindblur="inputChange" data-name="email" value="{{items.email}}"></input>
+                </view>
+                <view class="inputContnaire left">
+                    <input placeholder='Wechat ID ' name="wechat" bindblur="inputChange" data-name="wechat" value="{{items.wechat}}"></input>
+                </view>
+                <view class="inputContnaire left">
+                    <input placeholder='Website ' name="website" bindblur="inputChange" data-name="website" value="{{items.website}}"></input>
+                </view>
+            </view>
+            <view class="separator"></view>
+
+
+            <view class="btn-area">
+                <button bindtap='validPlace3'>
+                    Add the place
+                </button>
+            </view>
+            <view class="separator"></view>
+            
+            <wux-divider text="Back" bindtap="back" data-action="place2" />
+    </view>

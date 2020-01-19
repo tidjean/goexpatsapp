@@ -1,6 +1,8 @@
-<!--pages/report/report.wxml-->
-<view>Please tell us if you found mistake, bugs or how to improve that page of the application</view>
-<form bindsubmit="submit">
-  <textarea name="report" placeholder='Type here'></textarea>
-  <button form-type="submit">Send report</button>
-</form>
+<view class="container">
+    <view class="separator"></view>
+    <view>Please tell us if you found mistake, bugs or how to improve that page of the application</view>
+    <form bindsubmit="submit">
+        <textarea name="report" placeholder='Type here'></textarea>
+        <button form-type="submit">Send report</button>
+    </form>
+</view>

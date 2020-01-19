@@ -4,6 +4,8 @@
         "place": "../../componants/place",
         "art": "../../componants/art",
         "event": "../../componants/event",
-        "classified": "../../componants/classified"
+        "classified": "../../componants/classified",
+        "gallery": "../../componants/gallery",
+        "wux-search-bar": "../../dist/search-bar/index"
     }
 }

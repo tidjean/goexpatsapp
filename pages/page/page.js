@@ -25,8 +25,8 @@ Page({
       title: 'Loading ....',
       mask: true
     });
-    wx.request({
-      url: app.globalData.urlApi + 'api.php?object=content&action=getArticle&id=' + options.id,
+    app.callApi({
+      url: 'object=content&action=getArticle&id=' + options.id,
       success: function(res) {
         that.setData({
           article: res.data.obj,
@@ -34,8 +34,8 @@ Page({
         wx.hideLoading();
       }
     });
-    wx.request({
-      url: app.globalData.urlApi + 'api.php?object=gallery&action=get',
+    app.callApi({
+      url: 'object=gallery&action=get',
       success: function(res) {
         that.setData({
           gal: res.data.obj

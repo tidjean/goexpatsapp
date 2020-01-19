@@ -6,7 +6,6 @@ App({
         logs.unshift(Date.now())
         wx.setStorageSync('logs', logs)
     },
-
     getUserInfo: function(cb) {
         var that = this
         if (this.globalData.userInfo) {
@@ -23,9 +22,40 @@ App({
         }
     },
 
+    //call api
+    callApi(data) {
+        var app = getApp()
+        var user = require('/services/user.js')
+        // if (data.url.includes('object=user')) {
+        //     data.url = app.globalData.urlApi + 'index.php?option=com_goexpatsapi&' + data.url
+        //     wx.request(data)
+        // } else {
+        user.getUser(function(userData) {
+            data.url = app.globalData.urlApi + 'index.php?option=com_goexpatsapi&' + data.url + '&code=' + userData.wechatId + '&session=' + app.globalData.session
+            wx.request(data)
+        })
+        // }
+    },
+
+    loading(l = true) {
+        if (l) {
+            wx.showLoading({
+                title: 'Loading',
+                mask: true,
+            });
+            wx.showNavigationBarLoading()
+        } else {
+            wx.hideLoading();
+            wx.hideNavigationBarLoading();
+        }
+    },
+    
     globalData: {
-        urlApi: "https://tianjin.goexpats.com/",
+        session:'',
+        askUser:false,
+        urlApi: "https://dev.goexpats.com/",
         imagePath: 'images/',
-        subDomain: 'tianjin'
+        subDomain: 'dev',
+        title: "Dev"
     }
 });

@@ -1,4 +1,4 @@
-<view  class="flex-wrp art-item" data-id="{{art.id}}" bindtap="gotoEvent">
+<view class="flex-wrp art-item" data-id="{{art.id}}" bindtap="gotoEvent">
     <view class="art-img flex-item">
         <image src="{{art.img}}"></image>
     </view>
@@ -6,8 +6,14 @@
         <view>
             <text class="">{{art.title}}</text>
         </view>
-        <view>
+        <view class="dates">
             <text>{{art.date}}</text>
+        </view>
+        <view class="dates">
+            <text>{{art.date2}}</text>
+        </view>
+        <view class="dates">
+            <text>{{art.date3}}</text>
         </view>
     </view>
 </view>

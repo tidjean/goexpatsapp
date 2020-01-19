@@ -1,0 +1,9 @@
+<view class="gal" data-url="{{gal.url}}" bindtap="goTo">
+    <view class="gal-title">
+        <text>{{gal.title}}</text>
+    </view>
+    <view class="gal-image">
+        <image src="{{gal.img}}"></image>
+    </view>
+</view>
+<view class="separator"></view>

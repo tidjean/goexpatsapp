@@ -8,11 +8,6 @@ Page({
         eventsSecond: [],
         gal: {}
     },
-    goTo: function(event) {
-        wx.navigateTo({
-            url: '../' + event.currentTarget.dataset.url
-        })
-    },
     goto: function(event) {
         wx.navigateTo({
             url: '../events/event?id=' + event.currentTarget.dataset.id
@@ -38,7 +33,7 @@ Page({
     },
     addEvent: function() {
         wx.navigateTo({
-            url: '../page/post_listing?openid=' + this.data.user.wechatId + '&dest=add-event&uid=' + this.data.user.uid
+            url: '/pages/addListing/addListing?type=event'
         })
     },
     /**
@@ -52,27 +47,14 @@ Page({
         });
         wx.showNavigationBarLoading();
 
-        var userData = user.getUser('/pages/events/events');
-        this.setData({
-            user: userData
-        });
-
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=event&action=getAll',
+        app.callApi({
+            url: 'object=event&action=getAll',
             success: function(res) {
                 that.setEvents(res.data.obj);
                 wx.hideLoading();
                 wx.hideNavigationBarLoading();
             }
         });
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=gallery&action=get',
-            success: function(res) {
-                that.setData({
-                    gal: res.data.obj
-                });
-            }
-        })
     },
 
     /**

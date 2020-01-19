@@ -1,0 +1,35 @@
+<!-- RATING -->
+<view class="container">
+    <view class="separator"></view>
+
+    <wux-cell-group title="Rating">
+        <wux-cell>
+            Please rate the above criteria from 1 to 5. Choose zero for non relevant criteria
+        </wux-cell>
+        <wux-cell title="Environmement" hover-class="none">
+            <wux-rater slot="footer" allow-touch-move allow-clear default-value="{{ items.environment }}" value="{{ items.environment }}" data-name="environment" bind:change="bindchangeStars" id="environment" controlled/>
+        </wux-cell>
+        <wux-cell title="Quality" hover-class="none">
+            <wux-rater slot="footer" allow-touch-move allow-clear default-value="{{ items.quality }}" value="{{ items.quality }}" data-name="quality" bind:change="bindchangeStars" id="quality" controlled/>
+        </wux-cell>
+        <wux-cell title="Service" hover-class="none">
+            <wux-rater slot="footer" allow-touch-move allow-clear default-value="{{ items.service }}" value="{{ items.service }}" data-name="service" bind:change="bindchangeStars" id="service" controlled />
+        </wux-cell>
+        <wux-cell title="Price" hover-class="none">
+            <wux-rater slot="footer" allow-touch-move allow-clear default-value="{{ items.price }}" value="{{ items.price }}" data-name="price" bind:change="bindchangeStars" id="price" controlled/>
+        </wux-cell>
+        <wux-cell title="Expatready" hover-class="none">
+            <wux-rater slot="footer" allow-touch-move allow-clear default-value="{{ items.expatready }}" value="{{ items.expatready }}" data-name="expatready" bind:change="bindchangeStars" id="expatready" controlled />
+        </wux-cell>
+    </wux-cell-group>
+    <view class="separator"></view>
+
+    <view class="btn-area">
+        <button bindtap='submit'>
+            Add my review
+        </button>
+    </view>
+    <view class="separator"></view>
+
+    <wux-divider text="Back" bindtap="back" data-action="review" />
+</view>

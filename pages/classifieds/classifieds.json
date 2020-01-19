@@ -1,6 +1,7 @@
 {
-  "usingComponents": {
-    "menu": "../../componants/menu",
-    "classified": "../../componants/classified"
-  }
+    "usingComponents": {
+        "menu": "../../componants/menu",
+        "classified": "../../componants/classified",
+        "gallery": "../../componants/gallery"
+    }
 }

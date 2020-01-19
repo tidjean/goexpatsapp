@@ -14,15 +14,7 @@
     <view class="art-list">
         <classified wx:for="{{classifieds3}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></classified>
 
-        <view class="ad" data-url="{{gal.url}}" bindtap="goTo">
-            <view class="ad-title">
-                <text>{{gal.title}}</text>
-            </view>
-            <view class="ad-image">
-                <image src="{{gal.img}}"></image>
-            </view>
-        </view>
-        <view class='separator'></view>
+        <gallery></gallery>
 
         <classified wx:for="{{classifieds}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></classified>
     </view>

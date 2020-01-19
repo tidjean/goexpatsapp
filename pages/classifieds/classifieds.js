@@ -20,15 +20,9 @@ Page({
             url: '../page/page?id=3156'
         })
     },
-
-    goTo: function(event) {
-        wx.navigateTo({
-            url: '../' + event.currentTarget.dataset.url
-        })
-    },
     addClassified: function() {
         wx.navigateTo({
-            url: '../page/post_listing?openid=' + this.data.user.wechatId + '&dest=add-ads&uid=' + this.data.user.uid
+            url: '/pages/addListing/addListing?type=classified'
         })
     },
     /**
@@ -42,15 +36,13 @@ Page({
         });
         wx.showNavigationBarLoading();
 
-        var userData = user.getUser('/pages/classifieds/classifieds');
-        this.setData({
-            user: userData
-        });
-
         var title = "";
         switch (options.type) {
             case 'job-offer':
-                title = "Jobs";
+                title = "Jobs Offers";
+                break;
+            case 'looking-for-a-job':
+                title = "Jobs Seekers";
                 break;
             case 'roomate':
                 title = "Roommates";
@@ -66,8 +58,8 @@ Page({
             typeC: options.type,
             title: title
         });
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=classified&action=getAll&page=0&type=' + that.data.typeC,
+        app.callApi({
+            url: 'object=classified&action=getAll&page=0&type=' + that.data.typeC,
             success: function(res) {
                 var c3 = [];
                 var call = [];
@@ -82,16 +74,7 @@ Page({
                     classifieds: call,
                     classifieds3: c3
                 });
-                wx.hideLoading();
-                wx.hideNavigationBarLoading();
-            }
-        });
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=gallery&action=get',
-            success: function(res) {
-                that.setData({
-                    gal: res.data.obj
-                });
+                app.loading(false);
             }
         });
     },
@@ -141,8 +124,8 @@ Page({
             mask: true
         });
         wx.showNavigationBarLoading();
-        wx.request({
-            url: app.globalData.urlApi + 'api.php?object=classified&action=getAll&page=' +
+        app.callApi({
+            url: 'object=classified&action=getAll&page=' +
                 that.data.page + '&type=' + that.data.typeC,
             success: function(res) {
                 that.setData({

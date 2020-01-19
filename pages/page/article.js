@@ -19,7 +19,6 @@ Page({
     onLoad: function(options) {
         var app = getApp();
         var that = this;
-       console.log(options)
         that.setData({
             id: options.id,
             urlApi: app.globalData.urlApi
@@ -41,7 +40,6 @@ Page({
                                 url: '../account/account'
                             })
                         } else {
-                            console.log('---', userData);
                             that.setData({
                                 user: userData
                             });

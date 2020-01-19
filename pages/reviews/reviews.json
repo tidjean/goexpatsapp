@@ -1,6 +1,7 @@
 {
-  "usingComponents": {
-    "menu": "../../componants/menu",
-    "review": "../../componants/review"
-  }
+    "usingComponents": {
+        "menu": "../../componants/menu",
+        "review": "../../componants/review",
+        "gallery": "../../componants/gallery"
+    }
 }
