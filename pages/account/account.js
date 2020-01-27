@@ -242,6 +242,7 @@ Page({
         app.user = null
         if (e.detail.userInfo) {
             user.getUser(function (userData) {
+                console.log('--------', userData)
                 if (userData.account == 'noregistered') {
                     that.createAccount()
                 } else {

@@ -83,7 +83,7 @@ Page({
                                         url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=add&listing_id=' + dataPost.listing_id + '&review_id=' + res.data.obj.id + '&user_id=' + userData.uid + '&type=review&i=' + i,
                                         filePath: that.data.images[i],
                                         name: 'file',
-                                        success: function (res) {
+                                        success: function(res) {
                                             var data = JSON.parse(res.data)
                                             if (data.success == false) {
                                                 wx.showModal({
@@ -233,14 +233,10 @@ Page({
         user.getUser(function(userData) {
             wx.hideLoading();
             wx.hideNavigationBarLoading();
+            user: userData
             if (userData.account != 'registered') {
                 that.setData({
                     nickName: '',
-                    user: {
-                        username: 'undefined',
-                        uid: 1,
-                        wechatId: 'undefined'
-                    }
                 });
                 wx.showModal({
                     title: 'Account does not exist',
