@@ -1,8 +1,5 @@
 <!--index.wxml-->
 <view class="container container-index">
-
-     <!-- <wux-search-bar clear placeholder="Search" cancelText="Cancel" class="search" bind:confirm="search" /> -->
-    <!-- <image class="banner" src="/pictures/menu/banner.png" /> -->
     <menu></menu>
     <view class="separator"></view>
 
@@ -78,23 +75,6 @@
             <gallery></gallery>
             <view class="separator"></view>
 
-            <view wx:if='{{coupons.length > 0}}'>
-                <view class="title">
-                    Coupons
-                    <text class="more" bindtap='goTickets'>More ></text>
-                </view>
-                <view wx:for="{{coupons}}" wx:key="id" wx:for-item="ticket" class="art-item art-item-full ticket" bindtap='goTicket' data-id='{{ticket.id}}'>
-                    <view class="deco" style="background-image:url('{{ticket.image}}')">
-                    </view>
-                    <view class="cont">
-                        <view class="titleC">
-                            {{ticket.listing.title}} - {{ticket.title}}
-                        </view>
-                    </view>
-                </view>
-            </view>
-            <view class="separator"></view>
-
             <view wx:if="{{articles.length > 0}}">
                 <view class="title">
                     Latest articles
@@ -107,6 +87,16 @@
                 </swiper>
                 <view class="separator"></view>
             </view>
+            
+            <view wx:if='{{coupons.length > 0}}'>
+                <view class="title">
+                    Coupons
+                    <text class="more" bindtap='goTickets'>More ></text>
+                </view>
+                <ticket wx:for="{{coupons}}" wx:key="ticket.id" wx:for-item="ticket" ticket='{{ticket}}'>
+                </ticket>
+            </view>
+            <view class="separator"></view>
 
         </view>
     </view>

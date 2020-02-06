@@ -16,7 +16,8 @@ Page({
         markers: [],
         place: null,
         user: "",
-        longTitle: 'short'
+        longTitle: 'short',
+        load: true
     },
     goGroup: function() {
         wx.navigateTo({
@@ -193,14 +194,6 @@ Page({
                 app.loading(false);
             }
         });
-    },
-    goticket: function(event) {
-        wx.navigateTo({
-            url: '../tickets/ticket?id=' + event.currentTarget.dataset.ticketid,
-            success: function(res) {},
-            fail: function(res) {},
-            complete: function(res) {},
-        })
     },
     edit: function() {
         var that = this;
@@ -384,13 +377,13 @@ Page({
                         app.callApi({
                             url: 'object=place&action=getPlanningGoApi&id=' + that.data.place.id,
                             success: function(r) {
-                                    var place = that.data.place
-                                    place.userComming = r.data.obj.userComming;
-                                    place.IUserComming = r.data.obj.IUserComming;
-                                    that.setData({
-                                        place: place
-                                    })
-                                    app.loading(false)
+                                var place = that.data.place
+                                place.userComming = r.data.obj.userComming;
+                                place.IUserComming = r.data.obj.IUserComming;
+                                that.setData({
+                                    place: place
+                                })
+                                app.loading(false)
                             },
                         })
                     },
@@ -475,7 +468,7 @@ Page({
         app.loading()
         app.callApi({
             url: 'object=listing&action=changeState&id=' + that.data.place.id + '&state=' + e.currentTarget.dataset.state,
-            success: function (res) {
+            success: function(res) {
                 that.getPlace(that.data.place.id)
                 app.loading(false)
             }
@@ -500,14 +493,17 @@ Page({
      * 生命周期函数--监听页面初次渲染完成
      */
     onReady: function() {
-
+        this.setData({
+            load: false
+        })
     },
-
     /**
      * 生命周期函数--监听页面显示
      */
     onShow: function() {
-
+        if (!this.data.load) {
+            this.getPlace(this.data.place.id);
+        }
     },
 
     /**

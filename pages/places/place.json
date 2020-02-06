@@ -7,6 +7,7 @@
         "classified": "../../componants/classified",
         "event": "../../componants/event",
         "gallery": "../../componants/gallery",
-        "review-inline": "../../componants/review-inline/review-inline"
+        "review-inline": "../../componants/review-inline/review-inline",
+        "ticket": "../../componants/ticketCom"
     }
 }

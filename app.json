@@ -38,7 +38,9 @@
         "pages/addListing/review2",
         "pages/addListing/classified1",
         "pages/addListing/classified2",
-        "pages/moderation/moderation"
+        "pages/moderation/moderation",
+        "pages/tickets/scan",
+        "pages/tickets/addUser"
     ],
     "window": {
         "backgroundTextStyle": "light",

@@ -41,7 +41,7 @@
         <view class='moderation2' bindtap='moderations' data-state="-2" wx:if="{{user.is_admin && event.state == 0}}">
             <wux-icon type="md-thumbs-down" />
         </view>
-        
+
         <view class="title {{longTitle}}">
             {{event.title}}
         </view>
@@ -112,7 +112,6 @@
 
             <!-- CLEAR ATTENDING PEOPLE LIST -->
             <view id="attending" class="bulle attending {{classColapseAttending}}">
-                <view wx:if="{{event.owner  || user.is_admin}}" class="separator"></view>
                 <wux-grids col="3" bordered="{{false}}">
                     <wux-grid wx:for="{{event.userComming}}" wx:key="$index" wx:for-item="userc" thumb="{{userc.userImg}}" label="{{userc.name}}" wux-class="attendingGrid" />
                 </wux-grids>
@@ -123,20 +122,13 @@
         <!-- REVIEW -->
         <review-inline lid="{{event.id}}" wx:if="{{!event.reviewed}}" />
 
-        <view class='buytickets' wx:for='{{event.tickets}}' wx:for-item='ticket' wx:key="{{index}}">
-            <view>{{ticket.title_ticket}}</view>
-
-            <view class="buyTicket" bindtap="buyTicket" data-ticket="{{index}}" wx:if="{{ticket.ticketid > 0 && ticket.left > 0}}">
-                Buy
-                <view class="nbTicket" wx:if="{{ticket.ticketid > 0 && ticket.left > 0}}" data-ticket="{{index}}" catchtap='removeTicket'>-</view>{{ticket.nb}}
-                <view class="nbTicket" catchtap='addTicket' data-ticket="{{index}}" wx:if="{{ticket.ticketid > 0 && ticket.left > 0}}">+</view> ticket ({{ticket.left}} Left) : {{ticket.price * ticket.nb / 100}}元
-            </view>
-
-            <button wx:if="{{ticket.ticketid > 0 && ticket.left <= 0}}">
-                Tickets sold out
-            </button>
-            <view class="separator"></view>
-        </view>
+        <ticket wx:for="{{event.tickets}}" wx:key="ticket.id" wx:for-item="ticket" ticket="{{ticket}}"></ticket>
+        <wux-accordion-group accordion wx:if="{{event.voucher.length > 0 || event.tickets.length == 0}}">
+            <wux-accordion title="My tickets ({{event.voucher.length}})">
+                <ticket wx:for="{{event.voucher}}" wx:key="ticket.id" wx:for-item="ticket" ticket="{{ticket}}"></ticket>
+            </wux-accordion>
+        </wux-accordion-group>
+        <view class="separator"></view>
 
         <view id="infos" wx:if="{{currentTab == 'infos'}}">
             <view class="title1">
@@ -220,21 +212,6 @@
                     <view class="infos" wx:if="{{event.contact_web}}" bindtap="openUrl">
                         <image class="icon" src="../../pictures/infos_icons/http.png"></image>
                         <text class="text">{{event.contact_web}}</text>
-                    </view>
-                </view>
-                <view class="separator"></view>
-            </view>
-
-            <view wx:if="{{event.voucher.length > 0}}">
-                <view class="tile1">
-                    Voucher
-                </view>
-                <view class="bulle">
-                    <view class="infos" wx:for="{{event.voucher}}" wx:key="ticket.id" wx:for-item="ticket">
-                        <image class="icon" src="../../pictures/infos_icons/ticket.png"></image>
-                        <text bindtap='goticket' data-ticketid='{{ticket.id}}'>
-              {{ticket.title}}
-            </text>
                     </view>
                 </view>
                 <view class="separator"></view>

@@ -68,11 +68,13 @@
                                     }
                                 })
                             },
-                            fail: function() {
+                            fail: function(r) {
+                                console.log(r,'1')
+
                                 app.user = {
                                     nickName: 'nouser',
                                     wechatId: 'undefined',
-                                    account: 'noPermission',
+                                    account: 'noPermission1',
                                     session: session,
                                     uid: 1,
                                     location: resLocation,
@@ -85,7 +87,8 @@
                     },
                 })
             },
-            fail: function() {
+            fail: function(r) {
+                console.log(r)
                 app.user = {
                     wechatId: 'undefined',
                     nickName: 'nouser',
@@ -125,9 +128,9 @@
             }
             return user;
         } else {
-            // if (user.account == 'register') {
-            //     getHongbao(user.uid, user.wechatId);
-            // }
+            if (user.account == 'registered') {
+                getHongbao(user.uid, user.wechatId);
+            }
             fnExec(app.user);
             // tracking();
             return user;
@@ -135,7 +138,6 @@
     }
 
     function tracking() {
-
         var url2 = url.split('=');
         url2 = url2.slice(1);
         var dataCounter = {
@@ -155,10 +157,6 @@
     }
 
     function getHongbao(uid, openId) {
-        // app.callApi({
-        //     url: 'object=user&action=hongbao&id=' + uid + '&openId=' + openId,
-        //     success: function(res) {},
-        // })
     }
 
     module.exports.getUser = getUser;

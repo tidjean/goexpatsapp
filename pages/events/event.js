@@ -14,16 +14,12 @@ Page({
         currentTab: 'infos',
         longTitle: 'short',
         user: {},
-        classColapseAttending: 'close'
+        classColapseAttending: 'close',
+        load:true
     },
     gotoPlace: function(event) {
         wx.navigateTo({
             url: '../places/place?id=' + this.data.event.location.id
-        })
-    },
-    goticket: function(event) {
-        wx.navigateTo({
-            url: '../tickets/ticket?id=' + event.currentTarget.dataset.ticketid,
         })
     },
     tab: function(event) {
@@ -156,7 +152,7 @@ Page({
         });
         wx.showNavigationBarLoading();
 
-        user.getUser(function(userData) {
+        user.getUser(function (userData) {
             if (userData.account != 'registered') {
                 wx.hideLoading();
                 wx.hideNavigationBarLoading();
@@ -165,7 +161,7 @@ Page({
                     content: 'Please create an account before make your purchase.',
                     confirmText: "Ok",
                     showCancel: false,
-                    success: function(res) {
+                    success: function (res) {
                         if (res.confirm) {
                             wx.navigateTo({
                                 url: '../account/account'
@@ -191,14 +187,17 @@ Page({
                 data.nb = that.data.event.tickets[index].nb;
                 data.mer = that.data.event.tickets[index];
                 data.userId = userData.uid;
+                data.ticket = that.data.event.tickets[index]
+                data.ticket.timeStamp = Math.floor(Date.now() / 1000)
+                data.ticket.userId = userData.uid;
+                data.ticket.nb = that.data.event.tickets[index].nb;
 
                 app.callApi({
                     url: 'object=ticket&action=prepaid',
                     data: data,
                     header: {},
                     method: 'POST',
-                    success: function(resPrepaid) {
-                        var timeStamp = Math.floor(Date.now() / 1000);
+                    success: function (resPrepaid) {
                         var nonceStr = makeid();
                         wx.hideLoading();
                         wx.hideNavigationBarLoading();
@@ -208,85 +207,37 @@ Page({
                             package: resPrepaid.data.package,
                             signType: 'MD5',
                             paySign: resPrepaid.data.paySign,
-                            success: function(resPayed) {
+                            success: function (resPayed) {
 
-                                //add a counter 
-                                var date = Date.now();
-                                var dataCounter = {
-                                    userId: userData.uid,
-                                    url: '/ticket/paid',
-                                    params: resPayed,
-                                    session: userData.session,
-                                    time: new Date().toISOString().slice(0, 19).replace('T', ' ')
-                                }
-
-                                app.callApi({
-                                    url: 'object=content&action=counter',
-                                    data: dataCounter,
-                                    method: 'POST',
-                                    dataType: 'json',
-                                })
-
-                                var dataTicket = that.data.event.tickets[index];
-                                dataTicket.userId = userData.uid;
-                                dataTicket.timeStamp = resPrepaid.data.timeStamp;
-                                dataTicket.nb = that.data.event.tickets[index].nb;
-                                app.callApi({
-                                    url: 'object=ticket&action=buy',
-                                    data: dataTicket,
-                                    method: 'POST',
-                                    success: function(res) {
-
-
-                                        //add a counter 
-                                        var date = Date.now();
-                                        dataCounter = {
-                                            userId: userData.uid,
-                                            url: '/ticket/created',
-                                            params: 'ticketId : ' + res.data.obj.id,
-                                            session: userData.session,
-                                            time: new Date().toISOString().slice(0, 19).replace('T', ' ')
-                                        }
-                                        app.callApi({
-                                            url: 'object=content&action=counter',
-                                            data: dataCounter,
-                                            method: 'POST',
-                                            dataType: 'json',
-                                        })
-
-                                        wx.showModal({
-                                            title: 'Transaction succeed',
-                                            content: 'Thank you for your purchase you will find your ticket in the Wallet. Do you want to stay on the event page or display your ticket?',
-                                            showCancel: true,
-                                            cancelText: "Stay",
-                                            confirmText: "View",
-                                            success: function(res2) {
-                                                if (res2.confirm) {
-                                                    if (res.data.obj.id.length > 1) {
-                                                        wx.navigateTo({
-                                                            url: '../tickets/tikets?currentTab=ticket',
-                                                        });
-                                                    } else {
-                                                        wx.navigateTo({
-                                                            url: '../tickets/ticket?id=' + res.data.obj.id,
-                                                        });
-                                                    }
-                                                } else {
-                                                    user.getUser(function(userData) {
-                                                        that.getEvent(that.data.event.id, userData.wechatId);
-                                                    });
-                                                }
+                                wx.showModal({
+                                    title: 'Transaction succeed',
+                                    content: 'Thank you for your purchase you will find your ticket in the Wallet. Do you want to stay on the event page or display your ticket?',
+                                    showCancel: true,
+                                    cancelText: "Stay",
+                                    confirmText: "View",
+                                    success: function (res2) {
+                                        if (res2.confirm) {
+                                            if (res.data.obj.id.length > 1) {
+                                                wx.navigateTo({
+                                                    url: '../tickets/tikets?currentTab=ticket',
+                                                });
+                                            } else {
+                                                wx.navigateTo({
+                                                    url: '../tickets/ticket?id=' + res.data.obj.id,
+                                                });
                                             }
-                                        });
-                                    },
-                                    fail: function(res) {},
-                                    complete: function(res) {},
-                                })
+                                        } else {
+                                            user.getUser(function (userData) {
+                                                that.getEvent(that.data.event.id, userData.wechatId);
+                                            });
+                                        }
+                                    }
+                                });
                             },
-                            fail: function(res) {},
+                            fail: function (res) { },
                         })
                     },
-                    fail: function(res) {
+                    fail: function (res) {
                         wx.hideLoading();
                         wx.hideNavigationBarLoading();
                     },
@@ -555,14 +506,18 @@ Page({
      * 生命周期函数--监听页面初次渲染完成
      */
     onReady: function() {
-
+        this.setData({
+            load: false
+        })
     },
 
     /**
      * 生命周期函数--监听页面显示
      */
     onShow: function() {
-
+        if (!this.data.load) {
+            this.getEvent(this.data.event.id);
+        }
     },
 
     /**

@@ -13,6 +13,7 @@ Page({
             name: 'ticket1',
             status: 'Expired',
             nb_use: '1',
+            isAdmin: false
         }
     },
     showQr: function() {
@@ -32,11 +33,89 @@ Page({
             url: '../events/event?id=' + event.currentTarget.dataset.id
         })
     },
+    addUser() {
+        var that = this
+        console.log(that.data)
+        app.loading()
+        app.callApi({
+            url: 'object=ticket&action=getAddUserQRCode&id=' + that.data.ticket.id,
+            success: function(res) {
+                wx.previewImage({
+                    current: '', // 当前显示图片的http链接
+                    urls: [res.data.url]
+                })
+                app.loading(false)
+            }
+        });
+    },
+    claim() {
+        var that = this
+        var ticket = require('../../services/ticketService.js')
+        ticket.claim(that.data.ticket.id)
+    },
+    buyTicket() {
+        var that = this
+        var ticket = require('../../services/ticketService.js');
+        ticket.buy(that.data.ticket.id, that.data.ticket.nb, function(){
+            wx.navigateTo({
+                url: '../tickets/ticket?id=' + that.data.ticket.id
+            })
+        })
+    },
+    addTicket: function(e) {
+        var that = this;
+        if (that.data.ticket.nb < that.data.ticket.left) {
+            that.data.ticket.nb += 1;
+            this.setData({
+                ticket: that.data.ticket
+            })
+        }
+    },
+    removeTicket: function(e) {
+        var that = this;
+        if (that.data.ticket.nb > 1) {
+            that.data.ticket.nb -= 1;
+            this.setData({
+                ticket: that.data.ticket
+            })
+        }
+    },
+    removeUser(e) {
+        var that = this
+        var id = e.currentTarget.dataset.id
+        wx.showModal({
+            title: 'Remove?/去掉？',
+            content: 'Are you sure?/你确定吗？',
+            showCancel: true,
+            cancelText: 'No/不',
+            confirmText: 'Yes/对',
+            success: function(res) {
+                if (res.confirm) {
+                    app.loading()
+                    app.callApi({
+                        url: 'object=ticket&action=removeUser&id=' + that.data.ticket.id + '&uid=' + id,
+                        success: function(res) {
+                            app.loading(false)
+                            var pages = getCurrentPages();
+                            console.log('/' + pages[pages.length - 1].route)
+                            wx.navigateTo({
+                                url: '/' + pages[pages.length - 1].route + "?id=" + that.data.ticket.id,
+                                complete: function(res) {
+                                    console.log(res)
+                                }
+                            })
+                        }
+                    });
+                }
+            },
+            fail: function(res) {},
+            complete: function(res) {},
+        })
+    },
     /**
      * 生命周期函数--监听页面加载
      */
     onLoad: function(options) {
-        console.log('id:::', options.id);
 
         var that = this;
         wx.showLoading({
@@ -45,9 +124,9 @@ Page({
         });
         wx.showNavigationBarLoading();
 
-        user.getUser(function(user) {
-            if (user) {
-                if (user.account != 'registered') {
+        user.getUser(function(userData) {
+            if (userData) {
+                if (userData.account != 'registered') {
                     wx.hideLoading();
                     wx.hideNavigationBarLoading();
                     wx.showModal({
@@ -55,7 +134,7 @@ Page({
                         content: 'Please allow us to get your wechat nickname and create account. You must have an accout to access to your tickets.',
                         confirmText: "Ok",
                         showCancel: false,
-                        success: function (res) {
+                        success: function(res) {
                             if (res.confirm) {
                                 wx.redirectTo({
                                     url: '../account/account'
@@ -65,16 +144,21 @@ Page({
                     });
                 } else {
                     that.setData({
-                        user: user
+                        user: userData
                     });
                     wx.showLoading({
                         title: 'Loading',
                         mask: true
                     });
                     wx.showNavigationBarLoading();
+                    var url = 'object=ticket&action=get&id=' + options.id
+                    if (typeof options.mid != 'undefined') {
+                        url += 'object=ticket&action=get&id=' + options.mid + '&matrix=1'
+                    }
                     app.callApi({
-                        url: 'object=ticket&action=get&id=' + options.id + '&code=' + user.wechatId,
-                        success: function (res) {
+                        url: url,
+                        success: function(res) {
+                            res.data.obj.nb = 1
                             that.setData({
                                 ticket: res.data.obj,
                             });
@@ -84,7 +168,11 @@ Page({
                     });
                 }
             }
-        });        
+
+            that.setData({
+                isAdmin: userData.is_admin
+            })
+        });
     },
 
     /**

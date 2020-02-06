@@ -22,7 +22,7 @@
 		"enhance": true
 	},
 	"compileType": "miniprogram",
-	"libVersion": "2.9.4",
+	"libVersion": "2.10.1",
 	"appid": "wx57d2f234802d3fda",
 	"projectname": "TianjinExpatsApp",
 	"isGameTourist": false,
@@ -164,6 +164,20 @@
 					"name": "pages/addListing/addListing",
 					"pathName": "pages/addListing/addListing",
 					"query": "",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "scan",
+					"pathName": "pages/tickets/scan",
+					"query": "id=28&code=5e31549415f88",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "add ticket user",
+					"pathName": "pages/tickets/addUser",
+					"query": "id=162",
 					"scene": null
 				}
 			]

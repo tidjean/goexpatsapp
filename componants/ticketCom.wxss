@@ -1,0 +1,64 @@
+.ticket {
+    border-radius: 15px;
+    margin-left: 10px;
+    margin-right: 10px;
+    height: 170px;
+    margin-bottom: 10px;
+    width: calc(100% -20px);
+}
+
+.left {
+    width: calc(80% - 4px);
+    display: inline-block;
+    border-right: 4px dashed black;
+    height: 170px;
+}
+
+.left image {
+    border-top-left-radius: 15px;
+    border-bottom-left-radius: 15px;
+}
+
+.title {
+    position: relative;
+    top: -95px;
+    background: #00000080;
+    color: white;
+    padding: 0px 10px;
+}
+
+.right {
+    width: 20%;
+    display: inline-block;
+    border-top-right-radius: 15px;
+    border-bottom-right-radius: 15px;
+    height: 170px;
+    vertical-align: top;
+}
+
+image {
+    width: 100%;
+    height: 170px;
+}
+
+.right.voucher {
+    background: #5dc6a7;
+}
+
+.right.addpoint {
+    background: #f5ae5b;
+}
+
+.right.discount {
+    background: #5fc2f6;
+}
+
+.right.sell {
+    background: #ef6666;
+}
+
+.claimBuy {
+    margin-top: 55px;
+    text-align: center;
+    color: black;
+}

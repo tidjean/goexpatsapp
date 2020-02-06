@@ -14,11 +14,7 @@ Page({
         buyTickets: [],
         discounts: [],
         currentTab: '',
-    },
-    goTicket: function(event) {
-        wx.navigateTo({
-            url: 'ticket?id=' + event.currentTarget.dataset.id,
-        })
+        load: true,
     },
     tab: function(event) {
         this.setData({
@@ -51,6 +47,33 @@ Page({
                 break;
         }
     },
+    scan() {
+        wx.scanCode({
+            onlyFromCamera: true,
+            success: function(res) {
+                console.log(res)
+                if (typeof res.path == 'undefined') {
+                    wx.showModal({
+                        title: 'Error',
+                        content: 'You need to scan a GoExpats QRcode',
+                        showCancel: false,
+                        confirmText: 'Ok',
+                    })
+                } else {
+                    wx.navigateTo({
+                        url: '/' + res.path,
+                        success: function(res) {
+                            console.log(res)
+                        },
+                        fail: function(res) {
+                            console.log(res)
+                        },
+                        complete: function(res) {},
+                    })
+                }
+            }
+        })
+    },
     /**
      * 生命周期函数--监听页面加载
      */
@@ -61,13 +84,15 @@ Page({
             mask: true
         });
         wx.showNavigationBarLoading();
-        if (options.currentTab != '') {
+        if (typeof options.currentTab != 'undefined' && options.currentTab != '') {
+            console.log('taaaabs:', typeof options.currentTab)
             that.setData({
                 currentTab: options.currentTab
             })
         }
 
         user.getUser(function(user) {
+            console.log(user)
             if (user.account != 'registered') {
                 wx.hideLoading();
                 wx.hideNavigationBarLoading();
@@ -94,10 +119,11 @@ Page({
                     url: 'object=ticket&action=getAll&id=' + user.uid,
                     success: function(resT) {
                         that.setData({
-                            fidelities: resT.data.obj['fidelity'],
-                            tickets: resT.data.obj['tickets'],
+                            tickets: resT.data.obj['voucher'],
+                            fidelities: resT.data.obj['addpoint'],
                             expired: resT.data.obj['expired'],
-                            buyTickets: resT.data.obj['buyTickets']
+                            discount: resT.data.obj['discount'],
+                            buyTickets: resT.data.obj['sell']
                         });
                         wx.hideLoading();
                         wx.hideNavigationBarLoading();
@@ -115,14 +141,20 @@ Page({
      * 生命周期函数--监听页面初次渲染完成
      */
     onReady: function() {
-
+        this.setData({
+            load: false
+        })
     },
 
     /**
      * 生命周期函数--监听页面显示
      */
     onShow: function() {
-
+        if (!this.data.load) {
+            this.onLoad({
+                currentTab: ""
+            });
+        }
     },
 
     /**

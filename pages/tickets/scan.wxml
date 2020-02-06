@@ -1,0 +1,17 @@
+<view class="container">
+    <menu></menu>
+    <view wx:if="{{message}}">
+        <view class="bulle">
+            {{message}}
+        </view>
+        <view class="separator"></view>
+
+        <button bindtap="scan">
+            Scan
+        </button>
+    </view>
+    <view wx:else>
+        Loading
+    </view>
+
+</view>

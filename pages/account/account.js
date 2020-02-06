@@ -295,7 +295,7 @@ Page({
             mask: true
         });
         wx.showNavigationBarLoading();
-
+        
         var version = Math.floor((Math.random() * 100) + 1);
         that.setData({
             version: version

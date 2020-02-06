@@ -1,6 +1,6 @@
 /**app.wxss**/
 
-/* @import '/dist/styles/index.wxss'; */
+@import '/dist/styles/index.wxss';
 
 page {
     font-family: "Helvetica Neue", sans-serif !important;
