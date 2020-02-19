@@ -1,5 +1,14 @@
+<wux-notification id="wux-notification" />
 <view class="container">
     <menu></menu>
+    <login display="{{login}}" content="Please login to access your wallet." />
+
+    <view class='moderation1' bindtap='moderations' data-state="1" wx:if="{{user.is_admin && ticket.publish == 0}}">
+        <wux-icon type="md-thumbs-up" />
+    </view>
+    <view class='moderation2' bindtap='moderations' data-state="-1" wx:if="{{user.is_admin && ticket.publish == 0}}">
+        <wux-icon type="md-thumbs-down" />
+    </view>
     <view wx:if='{{ticket.id > 0}}'>
 
         <view class="bulle2">

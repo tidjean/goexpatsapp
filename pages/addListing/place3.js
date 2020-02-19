@@ -45,6 +45,8 @@ Page({
                             type = 'listing';
 
                             var uploadTask = [];
+                            var countUpFinished = 0
+                            var totalCount = images.length
                             for (var i = 0; i < images.length; i++) {
 
                                 //send to the server
@@ -52,19 +54,22 @@ Page({
                                     url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=add&listing_id=' + res.data.obj.id + '&user_id=' + userData.uid + '&type=' + type,
                                     filePath: images[i],
                                     name: 'file',
+                                    success: function (res) {
+                                        var data = JSON.parse(res.data)
+                                        if (data.success == false) {
+                                            wx.showModal({
+                                                title: 'Error',
+                                                content: data.message,
+                                                confirmText: 'Ok',
+                                                showCancel: false
+                                            })
+                                        }
+                                        countUpFinished++
+                                        if (countUpFinished == totalCount) {
+                                            that.redirect(urlR);
+                                        }
+                                    }
                                 })
-                            }
-
-                            for (var i = 0; i < images.length; i++) {
-                                var totalfinished = 0;
-                                uploadTask[i].onProgressUpdate(function(res) {
-                                    if (res.progress == 100) {
-                                        totalfinished++;
-                                    }
-                                    if (totalfinished == uploadTask.length) {
-                                        that.redirect(urlR);
-                                    }
-                                });
                             }
                         } else {
                             that.redirect(urlR);

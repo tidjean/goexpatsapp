@@ -184,3 +184,8 @@
 .title {
     width: calc(100% - 20px);
 }
+
+.collapse {
+    max-height: 200px;
+    overflow: hidden;
+}

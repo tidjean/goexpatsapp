@@ -20,7 +20,8 @@ Page({
             service: 5,
             price: 5,
             expatready: 5,
-        }
+        },
+        anonymous: false
     },
     formSubmit: function(e) {
         var that = this;
@@ -32,7 +33,7 @@ Page({
                 showCancel: false,
                 confirmText: 'Ok',
             })
-        } else if (that.data.user.account != 'registered' && e.detail.value.alias == '') {
+        } else if ((that.data.user.account != 'registered' || that.data.anonymous) && e.detail.value.alias == '') {
             wx.showModal({
                 title: 'Error',
                 content: 'Please enter your speudo.',
@@ -46,9 +47,10 @@ Page({
 
             //prepare the data to send
             var dataPost = e.detail.value;
-            dataPost.listing_id = that.data.listing_id;
-            dataPost.review = that.data.review;
-            dataPost.rating = that.data.rating;
+            dataPost.listing_id = that.data.listing_id
+            dataPost.review = that.data.review
+            dataPost.rating = that.data.rating
+            dataPost.anonymous = that.data.anonymous
 
             //send the request
             user.getUser(function(userData) {
@@ -76,6 +78,9 @@ Page({
                                 dataPost.reviewId = res.data.obj.id;
 
                                 var uploadTask = [];
+                                var countUpFinished = 0
+                                var totalCount = that.data.images.length
+
                                 for (var i = 0; i < that.data.images.length; i++) {
 
                                     //send to the server
@@ -98,21 +103,14 @@ Page({
                                                 that.setData({
                                                     images: tmp
                                                 })
+
+                                            }
+                                            countUpFinished++
+                                            if (countUpFinished == totalCount) {
+                                                that.redirect(red);
                                             }
                                         }
                                     })
-                                }
-
-                                for (var i = 0; i < that.data.images.length; i++) {
-                                    var totalfinished = 0;
-                                    uploadTask[i].onProgressUpdate(function(res) {
-                                        if (res.progress == 100) {
-                                            totalfinished++;
-                                        }
-                                        if (totalfinished == uploadTask.length) {
-                                            that.redirect(red);
-                                        }
-                                    });
                                 }
                             } else {
                                 that.redirect(red);
@@ -211,6 +209,11 @@ Page({
             url: '/pages/gallery/gallery?id=' + that.data.listing_id + '&rid=' + that.data.rid,
         })
     },
+    anonymous(e) {
+        this.setData({
+            anonymous: e.detail.value
+        })
+    },
     /**
      * 生命周期函数--监听页面加载
      */
@@ -236,20 +239,7 @@ Page({
             user: userData
             if (userData.account != 'registered') {
                 that.setData({
-                    nickName: '',
-                });
-                wx.showModal({
-                    title: 'Account does not exist',
-                    content: 'Please click on "Ok" to create an account ( and be able to manage your posts). You may also prefer to stay anonymous',
-                    confirmText: "Ok",
-                    cancelText: "No",
-                    success: function(res) {
-                        if (res.confirm) {
-                            wx.navigateTo({
-                                url: '../account/account'
-                            })
-                        }
-                    }
+                    login: true
                 })
             } else {
                 that.setData({

@@ -36,6 +36,7 @@ Page({
                 app.callApi({
                     url: 'object=ticket&action=addUser&id=' + options.id,
                     success: function(res) {
+                        console.log(res)
                         if (res.data.success) {
                             wx.showModal({
                                 title: 'Success/成功',

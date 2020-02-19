@@ -2,27 +2,27 @@
     <view class="left" bindtap='goTicket'>
         <image show-menu-by-longpress class="mainImage" src="{{ticket.image}}" mode="aspectFill"></image>
         <view class="title">
-            <text wx:if="{{ticket.listing.title != ''}}">{{ticket.listing.title}} - </text>{{ticket.title}}
+            <text wx:if="{{ticket.listing.title.length > 0}}">{{ticket.listing.title}} - </text>{{ticket.title}}
         </view>
     </view>
     <view class="right {{ticket.type}}" bindtap='showQr'>
-        <view wx:if="{{ticket.claim == 'claim'}}" class="claimBuy">
+        <view wx:if="{{ticket.claim == 'claim' || (ticket.type == 'voucher' && !ticket.id)}}" class="claimBuy">
             <view>
                 Claim
             </view>
             <wux-icon type="md-download" />
-            <view>
+            <view wx:if="{{ticket.left}}">
                 {{ticket.left}} Left
             </view>
         </view>
 
-        <view wx:elif="{{ticket.claim == 'buy'}}" class="claimBuy">
+        <view wx:elif="{{ticket.type == 'sell' && (ticket.claim == 'buy' || !ticket.id )}}" class="claimBuy">
             <view>
                 Buy
             </view>
             <wux-icon type="md-cash" />
             <view>
-                {{ticket.left}} Left : {{ticket.price / 100}}元
+                <text wx:if="{{ticket.left}}">{{ticket.left}} Left | </text>{{ticket.price / 100}}元
             </view>
         </view>
         <image wx:else class="qrcode" src="{{ticket.qrImage}}" mode="aspectFit"></image>

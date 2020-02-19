@@ -1,4 +1,8 @@
     var app = getApp();
+    import {
+        $wuxNotification
+    } from '../dist/index'
+
 
     function login(fnExec) {
         var that = this
@@ -35,15 +39,16 @@
                                         if (res2.data.success === true) {
                                             tmp = Object.assign(res2.data.obj, usr.userInfo);
 
-                                            tmp.location = resLocation,
-                                                tmp.account = 'registered';
+                                            tmp.location = resLocation
+                                            tmp.account = 'registered'
+
 
                                         } else {
                                             tmp = usr.userInfo;
                                             tmp.code = res2.data.code;
                                             tmp.uid = 1;
                                             tmp.location = resLocation,
-                                            tmp.wechatId = res2.data.code;
+                                                tmp.wechatId = res2.data.code;
                                             tmp.account = 'noregistered';
                                             tmp.is_admin = false;
                                         }
@@ -69,7 +74,7 @@
                                 })
                             },
                             fail: function(r) {
-                                console.log(r,'1')
+                                console.log(r, '1')
 
                                 app.user = {
                                     nickName: 'nouser',
@@ -128,37 +133,97 @@
             }
             return user;
         } else {
-            if (user.account == 'registered') {
-                getHongbao(user.uid, user.wechatId);
-            }
+            // if (user.account == 'registered') {
+            //     getHongbao(user.uid, user.wechatId);
+            // }
             fnExec(app.user);
-            // tracking();
             return user;
         }
     }
 
-    function tracking() {
-        var url2 = url.split('=');
-        url2 = url2.slice(1);
-        var dataCounter = {
-            userId: userData.uid,
-            url: url,
-            params: url2,
-            session: userData.session,
-            time: new Date().toISOString().slice(0, 19).replace('T', ' '),
-            location: userData.location
-        }
-        // app.callApi({
-        //     url: 'object=content&action=counter',
-        //     data: dataCounter,
-        //     method: 'POST',
-        //     dataType: 'json',
-        // })
+    function getHongbao(uid, openId) {}
+
+    function createAccount() {
+        var that = this;
+        getUser(function(userData) {
+            var data = {
+                code: userData.code,
+                alias: userData.nickName,
+                img: userData.avatarUrl
+            }
+            app.loading()
+            app.callApi({
+                url: 'object=user&action=create',
+                method: 'POST',
+                data: data,
+                success: function(res) {
+                    app.loading(false);
+                    if (res.data.success == true) {
+                        wx.showToast({
+                            title: 'Success!',
+                            icon: 'success',
+                            duration: 2000,
+                            success: function() {
+                                var page = getCurrentPages()[getCurrentPages().length - 1]
+                                var url = '/' + page.route + '?'
+                                for (var o in page.options) {
+                                    url += o + '=' + page.options[o] + '&'
+                                }
+
+                                wx.redirectTo({
+                                    url,
+                                })
+                            }
+                        });
+                    } else {
+                        wx.showModal({
+                            title: "Error",
+                            content: res.data.message,
+                            confirmText: "Ok",
+                            showCancel: false
+                        });
+                    }
+                },
+                fail: function() {
+                    app.loading(false);
+                }
+            })
+        })
     }
 
-    function getHongbao(uid, openId) {
+    function getUnreadNotification() {
+        if (!app.globalData.getNotification) {
+            getUser(function(userData) {
+                app.callApi({
+                    url: 'object=user&action=getUnreadNotification',
+                    success: function(res2) {
+                        if (res2.data.success) {
+                            var closeNotification = $wuxNotification().show({
+                                title: 'Review completed : ' + res2.data.obj.title + ' - ' + res2.data.obj.date,
+                                text: res2.data.obj.message,
+                                duration: 8000,
+                                data: res2.data.obj,
+                                onClick(data) {
+                                    wx.navigateTo({
+                                        url: '../page/go?id=' + data.lid,
+                                        complete: (r) => console.log(r)
+                                    })
+                                },
+                            })
+                            closeNotification.then(() => {
+                                getUnreadNotification()
+                                console.log('success')
+                            })
+                        } else {
+                            app.globalData.getNotification = false
+                        }
+                    }
+                })
+            })
+        }
     }
 
     module.exports.getUser = getUser;
     module.exports.login = login;
-    module.exports.tracking = tracking;
+    module.exports.createAccount = createAccount;
+    module.exports.getUnreadNotification = getUnreadNotification;

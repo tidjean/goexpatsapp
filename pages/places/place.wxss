@@ -250,3 +250,8 @@ map {
 .attendingGrid .wux-grid__content {
     overflow: hidden;
 }
+
+.collapse {
+    max-height: 200px;
+    overflow: hidden;
+}

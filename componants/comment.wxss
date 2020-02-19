@@ -52,7 +52,6 @@
     border-radius: 30px;
     margin-top: 5px;
     margin-left: 5px;
-    background: white;
 }
 
 .art-item .user .name {

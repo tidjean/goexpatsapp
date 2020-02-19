@@ -1,5 +1,4 @@
 /**app.wxss**/
-
 @import '/dist/styles/index.wxss';
 
 page {
@@ -535,6 +534,7 @@ button.didi {
     bottom: 250px;
     z-index: 9;
 }
+
 .moderation2 {
     width: 35px;
     height: 35px;
@@ -573,4 +573,8 @@ button.didi {
 
 .wux-divider__text {
     color: #ccc;
+}
+
+.notificationSpec {
+    position: fixed !important;
 }

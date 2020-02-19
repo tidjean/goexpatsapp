@@ -15,7 +15,7 @@ Page({
         longTitle: 'short',
         user: {},
         classColapseAttending: 'close',
-        load:true
+        load: true
     },
     gotoPlace: function(event) {
         wx.navigateTo({
@@ -96,11 +96,6 @@ Page({
             url: '../' + where + '/' + where
         });
     },
-    goDesc: function() {
-        wx.navigateTo({
-            url: '../page/description?id=' + this.data.event.id
-        })
-    },
     goWechatDesc: function() {
         var url = encodeURIComponent(this.data.event.readmoreWechat);
         wx.navigateTo({
@@ -152,22 +147,12 @@ Page({
         });
         wx.showNavigationBarLoading();
 
-        user.getUser(function (userData) {
+        user.getUser(function(userData) {
             if (userData.account != 'registered') {
                 wx.hideLoading();
                 wx.hideNavigationBarLoading();
-                wx.showModal({
-                    title: 'Account does not exist',
-                    content: 'Please create an account before make your purchase.',
-                    confirmText: "Ok",
-                    showCancel: false,
-                    success: function (res) {
-                        if (res.confirm) {
-                            wx.navigateTo({
-                                url: '../account/account'
-                            })
-                        }
-                    }
+                that.setData({
+                    login: true
                 })
             } else {
                 function makeid() {
@@ -197,7 +182,7 @@ Page({
                     data: data,
                     header: {},
                     method: 'POST',
-                    success: function (resPrepaid) {
+                    success: function(resPrepaid) {
                         var nonceStr = makeid();
                         wx.hideLoading();
                         wx.hideNavigationBarLoading();
@@ -207,7 +192,7 @@ Page({
                             package: resPrepaid.data.package,
                             signType: 'MD5',
                             paySign: resPrepaid.data.paySign,
-                            success: function (resPayed) {
+                            success: function(resPayed) {
 
                                 wx.showModal({
                                     title: 'Transaction succeed',
@@ -215,7 +200,7 @@ Page({
                                     showCancel: true,
                                     cancelText: "Stay",
                                     confirmText: "View",
-                                    success: function (res2) {
+                                    success: function(res2) {
                                         if (res2.confirm) {
                                             if (res.data.obj.id.length > 1) {
                                                 wx.navigateTo({
@@ -227,17 +212,17 @@ Page({
                                                 });
                                             }
                                         } else {
-                                            user.getUser(function (userData) {
+                                            user.getUser(function(userData) {
                                                 that.getEvent(that.data.event.id, userData.wechatId);
                                             });
                                         }
                                     }
                                 });
                             },
-                            fail: function (res) { },
+                            fail: function(res) {},
                         })
                     },
-                    fail: function (res) {
+                    fail: function(res) {
                         wx.hideLoading();
                         wx.hideNavigationBarLoading();
                     },
@@ -304,6 +289,7 @@ Page({
                 });
                 wx.hideLoading();
                 wx.hideNavigationBarLoading();
+                that.collapse()
             }
         });
     },
@@ -333,19 +319,8 @@ Page({
             if (userData.uid < 2) {
                 app.loading(false);
 
-                wx.showModal({
-                    title: 'Account does not exist',
-                    content: 'Please create an account first.',
-                    confirmText: "Ok",
-                    showCancel: true,
-                    cancelText: 'No',
-                    success: function(res) {
-                        if (res.confirm) {
-                            wx.redirectTo({
-                                url: '../account/account'
-                            })
-                        }
-                    }
+                that.setData({
+                    login: true
                 })
             } else {
                 app.callApi({
@@ -418,19 +393,8 @@ Page({
         var that = this;
         user.getUser(function(userData) {
             if (userData.uid < 2) {
-                wx.showModal({
-                    title: 'Account does not exist',
-                    content: 'Please create an account to have a favorite list',
-                    confirmText: "Ok",
-                    showCancel: true,
-                    cancelText: 'No',
-                    success: function(res) {
-                        if (res.confirm) {
-                            wx.navigateTo({
-                                url: '../account/account'
-                            })
-                        }
-                    }
+                that.setData({
+                    login: true
                 })
             } else {
                 wx.showLoading({
@@ -477,6 +441,29 @@ Page({
                 that.getEvent(that.data.event.id)
                 app.loading(false)
             }
+        })
+    },
+
+    collapse() {
+        var that = this
+        console.log('iiii')
+        var q = wx.createSelectorQuery()
+        q.select('#desc').boundingClientRect()
+        q.exec((restRect) => {
+            var h = restRect[0].height
+            console.log('---', h)
+            if (h > 200) {
+                that.setData({
+                    collapse: 'collapse'
+                })
+            }
+        })
+    },
+
+    uncollapse() {
+        var that = this
+        that.setData({
+            collapse: ''
         })
     },
     /**

@@ -1,0 +1,74 @@
+<wux-notification id="wux-notification" />
+<wux-calendar id="wux-calendar" />
+<view class="container">
+    <menu></menu>
+    <login display="{{login}}" content="Please login to manage your content." quit/>
+
+    <form bindsubmit="formSubmit">
+        <wux-checkbox-group name="type" value="{{typeIndex}}" title="Type" bind:change="onChangeType">
+            <wux-checkbox title="Voucher" label="give a limited voucher" value="voucher" color="#5dc6a7" />
+            <wux-checkbox title="Discount" label="give inlimited discount" value="discount" color="#5fc2f6" />
+            <wux-checkbox title="Fidelity" label="Create a fidelity card" value="addpoint" color="#f5ae5b" />
+            <wux-checkbox title="Ticket" label="Sell limited ticket" value="sell" color="#ef6666" />
+        </wux-checkbox-group>
+        <view class="separator"></view>
+
+        <wux-cell-group title="Informations">
+            <wux-cell>
+                <wux-field name="title">
+                    <!-- <wux-input label="title" data-field="title" bind:change="onChange" /> -->
+                    <input placeholder="Title" data-field="title" bindinput="onChange"></input>
+                </wux-field>
+            </wux-cell>
+            <wux-cell title="Expiration date" extra="{{ticket.expire}}" bind:click="openCalendar"></wux-cell>
+            <wux-cell>
+                <wux-field name="ticket_qttperuser">
+                    <!-- <wux-input label="Qty/user" type="number" data-field="ticket_qttperuser" bind:change="onChange" /> -->
+                    <input placeholder="Qty/user" type="number" data-field="ticket_qttperuser" bindinput="onChange"></input>
+                </wux-field>
+            </wux-cell>
+            <wux-cell wx:if="{{ticket.type != 'discount'}}">
+                <wux-field name="qty">
+                    <!-- <wux-input label="Qty total" type="number" data-field="quantity" bind:change="onChange" /> -->
+                    <input placeholder="Qty total" type="number" data-field="quantity" bindinput="onChange"></input>
+                </wux-field>
+            </wux-cell>
+            <wux-cell wx:if="{{ticket.type == 'addpoint'}}">
+                <wux-field name="point">
+                    <!-- <wux-input label="Point to get" type="number" data-field="point_toget" bind:change="onChange" /> -->
+                    <input placeholder="Point to get" type="number" data-field="point_toget" bindinput="onChange"></input>
+                </wux-field>
+            </wux-cell>
+            <wux-cell wx:if="{{ticket.type == 'sell'}}">
+                <wux-field name="price">
+                    <!-- <wux-input label="Price" type="number"  data-field="price" bind:change="onChange"/> -->
+                    <input placeholder="Price" type="number" data-field="price" bindinput="onChange"></input>
+                </wux-field>
+            </wux-cell>
+            <wux-cell title="Conditions">
+                <wux-field name="conditions">
+                    <textarea rows="3" placeholder="Write here" data-field="conditions" bindinput="onChange" wx:if="{{!calendar}}" />
+                </wux-field>
+            </wux-cell>
+        </wux-cell-group>
+        <wux-cell-group title="Picture">
+            <wux-cell>
+                <!-- <view class="btn-area"> -->
+                <!-- <button bindtap='addPicture'>Select a picture</button> -->
+                <image bindtap='addPicture' class="imageButton" mode="scaleToFill" src="/pictures/buttons/apn.png"></image>
+
+                <!-- </view> -->
+            </wux-cell>
+        </wux-cell-group>
+
+        <wux-cell-group title="Preview">
+            <view class="separator"></view>
+
+            <ticket ticket="{{ticket}}"></ticket>
+        </wux-cell-group>
+
+        <view class="btn-area">
+            <button formType="submit">Choose place or event for the ticket</button>
+        </view>
+    </form>
+</view>

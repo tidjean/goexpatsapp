@@ -1,3 +1,4 @@
+<wux-notification id="wux-notification" />
 <view class="container no-padding">
     <wux-search-bar clear placeholder="Search" bind:confirm="searchListing" cancelText="" />
 

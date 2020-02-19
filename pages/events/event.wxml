@@ -1,3 +1,4 @@
+<wux-notification id="wux-notification" />
 <!--event.wxml-->
 <view class="skeleton" wx:if="{{event==null }}">
     <wux-skeleton active>
@@ -23,6 +24,8 @@
 </view>
 <view class="container" wx:if="{{event.title}}">
     <menu></menu>
+    <login display="{{login}}" content="Please login to manage your content." quit/>
+
     <view style="width:100%" wx:if="{{event.pictures.length}}" class="showPicture" bindtap="showPicture">
         <swiper class="cover_picture_swiper" autoplay circular interval="5000" duration="750">
             <swiper-item wx:for="{{event.pictures}}" wx:for-item="picture" wx:key="index">
@@ -217,21 +220,21 @@
                 <view class="separator"></view>
             </view>
 
-            <view wx:if="{{event.introtext}}">
-                <view class="title1">
+            <view wx:if='{{event.introtext}}'>
+                <view class="title1 ">
                     <text>Description</text>
                 </view>
                 <view class='bulle'>
-                    <view class="desc_summary">
-                        <rich-text nodes="{{event.introtext}}" bindtap="goDesc">
+                    <view class="desc_summary {{collapse}}">
+                        <rich-text id="desc" nodes="{{event.introtext}}">
                         </rich-text>
-                        <button bindtap='goDesc' wx:if='{{event.readmore}}'>
-                            <image src="/pictures/buttons/readmore.png"></image> Read more</button>
-                        <button bindtap='goWechatDesc' wx:if='{{event.readmoreWechat}}'>
-                            <image src="/pictures/buttons/readmore.png"></image> Read more</button>
                     </view>
+                    <view class="separator "></view>
+                    <button bindtap='goWechatDesc' wx:if='{{event.readmoreWechat}}'>
+                        <image src="/pictures/buttons/readmore.png"></image> Read more</button>
+                    <button bindtap='uncollapse' wx:elif='{{collapse == "collapse"}}'>
+                        <image src="/pictures/buttons/readmore.png"></image> Read more</button>
                 </view>
-                <view class="separator"></view>
             </view>
 
             <view class="separator"></view>

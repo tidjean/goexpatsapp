@@ -121,7 +121,7 @@
 					"id": 10,
 					"name": "article",
 					"pathName": "pages/arts/art",
-					"query": "id=1604",
+					"query": "id=7929",
 					"scene": null
 				},
 				{
@@ -178,6 +178,13 @@
 					"name": "add ticket user",
 					"pathName": "pages/tickets/addUser",
 					"query": "id=162",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "add ticket",
+					"pathName": "pages/tickets/addTicket",
+					"query": "id=3249",
 					"scene": null
 				}
 			]

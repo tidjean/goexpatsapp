@@ -1,3 +1,4 @@
+<wux-notification id="wux-notification" />
 <!-- RATING -->
 <view class="container">
     <view class="separator"></view>

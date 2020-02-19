@@ -1,3 +1,4 @@
+<wux-notification id="wux-notification" />
 <!--place.wxml-->
 <view class="skeleton" wx:if="{{place==null }}">
     <view class="separator"></view>
@@ -24,6 +25,8 @@
 </view>
 <view class="container" wx:if="{{place.id}}">
     <menu></menu>
+    <login display="{{login}}" content="Please login to manage your content." quit/>
+
     <view class='moderation1' bindtap='moderations' data-state="1" wx:if="{{user.is_admin && place.state == 0}}">
         <wux-icon type="md-thumbs-up" />
     </view>
@@ -155,9 +158,9 @@
         </view> -->
         <ticket wx:for="{{place.tickets}}" wx:key="ticket.id" wx:for-item="ticket" ticket="{{ticket}}"></ticket>
         <!-- <wux-accordion-group accordion wx:if="{{place.voucher.length > 0 || place.tickets.length == 0}}"> -->
-            <!-- <wux-accordion title="My tickets ({{place.voucher.length}})"> -->
-                <ticket wx:for="{{place.voucher}}" wx:key="ticket.id" wx:for-item="ticket" ticket="{{ticket}}"></ticket>
-            <!-- </wux-accordion> -->
+        <!-- <wux-accordion title="My tickets ({{place.voucher.length}})"> -->
+        <ticket wx:for="{{place.voucher}}" wx:key="ticket.id" wx:for-item="ticket" ticket="{{ticket}}"></ticket>
+        <!-- </wux-accordion> -->
         <!-- </wux-accordion-group> -->
         <view class="separator"></view>
 
@@ -318,16 +321,16 @@
                     <text>Description</text>
                 </view>
                 <view class='bulle'>
-                    <view class="desc_summary ">
-                        <rich-text nodes="{{place.introtext}} " bindtap="goDesc">
+                    <view class="desc_summary {{collapse}}">
+                        <rich-text id="desc" nodes="{{place.introtext}} ">
                         </rich-text>
-                        <button bindtap='goDesc' wx:if='{{place.readmore}}'>
-                            <image src="/pictures/buttons/readmore.png"></image> Read more</button>
-                        <button bindtap='goWechatDesc' wx:if='{{place.readmoreWechat}}'>
-                            <image src="/pictures/buttons/readmore.png"></image> Read more</button>
                     </view>
+                    <view class="separator "></view>
+                    <button bindtap='goWechatDesc' wx:if='{{place.readmoreWechat}}'>
+                        <image src="/pictures/buttons/readmore.png"></image> Read more</button>
+                    <button bindtap='uncollapse' wx:elif='{{collapse == "collapse"}}'>
+                        <image src="/pictures/buttons/readmore.png"></image> Read more</button>
                 </view>
-                <view class="separator "></view>
             </view>
 
             <view class="map_cont " wx:if="{{place.jr_longitude != '' && place.jr_latitude != ''}}">

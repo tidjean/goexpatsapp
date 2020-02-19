@@ -39,3 +39,8 @@
 .tabs .tab:last-child {
     border-right: none;
 }
+
+.options {
+    font-size: 10px;
+    color: #ccc;
+}

@@ -56,6 +56,7 @@ App({
         urlApi: "https://dev.goexpats.com/",
         imagePath: 'images/',
         subDomain: 'dev',
-        title: "Dev"
+        title: "Dev",
+        getNotification:false
     }
 });

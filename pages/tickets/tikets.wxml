@@ -1,5 +1,7 @@
+<wux-notification id="wux-notification" />
 <view class="container">
     <menu></menu>
+    <login display="{{login}}" content="Please login to access your wallet." />
     <!-- Menu Header -->
     <view class="separator"></view>
 
@@ -17,15 +19,15 @@
             </view>
             <wux-divider text="See history" data-tab="history" bindtap="tab" />
             <wux-row>
-                <wux-col span="6" class="wux-text--center">
-                    <wux-icon type="md-add" />
-                    <view>
+                <wux-col span="6" class="wux-text--center" bindtap="add">
+                    <wux-icon type="md-add" size="24" color="red" />
+                    <view class="options">
                         Add
                     </view>
                 </wux-col>
                 <wux-col span="6" class="wux-text--center" bindtap="scan">
-                    <wux-icon type="md-qr-scanner" />
-                    <view>
+                    <wux-icon type="md-qr-scanner" size="24" color="green" />
+                    <view class="options">
                         Scan
                     </view>
                 </wux-col>

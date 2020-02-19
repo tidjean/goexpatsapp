@@ -1,3 +1,4 @@
+<wux-notification id="wux-notification" />
 <view class="container">
     <menu></menu>
     <view style="width:100%">
@@ -6,7 +7,7 @@
                 <input placeholder="Type here to find a place" confirm-type="search" bindconfirm="searchName" value="{{name}}" />
             </view>
         </form> -->
-        <wux-search-bar clear placeholder="Search" cancelText="Cancel" class="search" bind:confirm="searchE" value="{{name}}" defaultValue="{{name}}" controlled bind:clear="clear" bind:cancel="clear"/>
+        <wux-search-bar clear placeholder="Search" cancelText="Cancel" class="search" bind:confirm="searchE" value="{{name}}" defaultValue="{{name}}" controlled bind:clear="clear" bind:cancel="clear" />
     </view>
 
     <view class="tags_cont">

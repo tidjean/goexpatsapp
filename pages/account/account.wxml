@@ -1,6 +1,5 @@
 <!--pages/account/account.wxml-->
 <wux-notification id="wux-notification" />
-
 <view class="container">
     <menu></menu>
     <view class="separator"></view>
@@ -23,6 +22,8 @@
                 </wux-tab>
                 <wux-tab key="favorites" title="My favorites">
                     my favorites
+                </wux-tab>
+                <wux-tab key="notifications" title="Notifications" wx:if="{{notifications.length > 0}}">
                 </wux-tab>
             </wux-tabs>
             <view class="separator"></view>
@@ -175,6 +176,15 @@
                 </view>
             </view>
         </view>
+
+        <view wx:if="{{actionTab == 'notifications'}}">
+            <view wx:for="{{notifications}}" wx:key="art.id" wx:for-item="art" bindtap="goNotificaion" data-id="{{art.lid}}">
+                <view>{{art.title}}</view>
+                <view> {{art.date}}</view>
+                <view>{{art.message}}</view>
+                <wux-divider showText="{{false}}"> </wux-divider>
+            </view>
+        </view>
     </view>
     <view class="separator"></view>
 
@@ -227,6 +237,8 @@
         </view>
         <view class="separator"></view>
 
-        <button class="authorize" open-type="getUserInfo" bindgetuserinfo="bindGetUserInfo">Authorize</button>
+        <button class="authorize" open-type="getUserInfo" bindgetuserinfo="bindGetUserInfo">
+            <image src="/pictures/buttons/login.svg" />
+        </button>
     </view>
 </view>

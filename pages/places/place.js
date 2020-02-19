@@ -17,7 +17,8 @@ Page({
         place: null,
         user: "",
         longTitle: 'short',
-        load: true
+        load: true,
+        collapse: ''
     },
     goGroup: function() {
         wx.navigateTo({
@@ -153,11 +154,6 @@ Page({
             url: '../places/places?tag=' + event.currentTarget.dataset.value
         })
     },
-    goDesc: function() {
-        wx.navigateTo({
-            url: '../page/description?id=' + this.data.place.contentid
-        })
-    },
     goWechatDesc: function() {
         var url = encodeURIComponent(this.data.place.readmoreWechat);
         wx.navigateTo({
@@ -191,7 +187,8 @@ Page({
                         iconPath: '/pictures/infos_icons/here.png'
                     }],
                 });
-                app.loading(false);
+                app.loading(false)
+                that.collapse()
             }
         });
     },
@@ -355,20 +352,8 @@ Page({
         user.getUser(function(userData) {
             if (userData.account != 'registered') {
                 app.loading(false);
-
-                wx.showModal({
-                    title: 'Account does not exist',
-                    content: 'Please create an account first.',
-                    confirmText: "Ok",
-                    showCancel: true,
-                    cancelText: "No",
-                    success: function(res) {
-                        if (res.confirm) {
-                            wx.navigateTo({
-                                url: '../account/account'
-                            })
-                        }
-                    }
+                that.setData({
+                    login: true
                 })
             } else {
                 app.callApi({
@@ -418,19 +403,8 @@ Page({
         var that = this;
         user.getUser(function(userData) {
             if (userData.uid < 2) {
-                wx.showModal({
-                    title: 'Account does not exist',
-                    content: 'Please create an account to have a favorite list.',
-                    confirmText: "Ok",
-                    showCancel: true,
-                    cancelText: "No",
-                    success: function(res) {
-                        if (res.confirm) {
-                            wx.navigateTo({
-                                url: '../account/account'
-                            })
-                        }
-                    }
+                that.setData({
+                    login: true
                 })
             } else {
                 wx.showLoading({
@@ -472,6 +446,26 @@ Page({
                 that.getPlace(that.data.place.id)
                 app.loading(false)
             }
+        })
+    },
+    collapse() {
+        var that = this
+        var q = wx.createSelectorQuery()
+        q.select('#desc').boundingClientRect()
+        q.exec((restRect) => {
+            var h = restRect[0].height
+            if (h > 200) {
+                that.setData({
+                    collapse: 'collapse'
+                })
+            }
+        })
+    },
+
+    uncollapse() {
+        var that = this
+        that.setData({
+            collapse: ''
         })
     },
     /**

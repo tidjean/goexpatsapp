@@ -21,6 +21,7 @@
         "pages/moment/moment",
         "pages/page/article",
         "pages/arts/arts",
+        "pages/arts/art",
         "pages/page/edit",
         "pages/report/report",
         "pages/howto/howto",
@@ -40,7 +41,9 @@
         "pages/addListing/classified2",
         "pages/moderation/moderation",
         "pages/tickets/scan",
-        "pages/tickets/addUser"
+        "pages/tickets/addUser",
+        "pages/tickets/addTicket",
+        "pages/tickets/addTicket2"
     ],
     "window": {
         "backgroundTextStyle": "light",
@@ -60,6 +63,7 @@
     },
     "sitemapLocation": "sitemap.json",
     "usingComponents": {
+        "login": "../../componants/login",
         "bulle": "../../componants/bulle",
         "place": "../../componants/place",
         "art": "../../componants/art",
@@ -84,6 +88,11 @@
         "wux-grid": "../../dist/grid/index",
         "wux-icon": "../../dist/icon/index",
         "wux-skeleton": "../../dist/skeleton/index",
-        "wux-skeleton-paragraph": "../../dist/skeleton-paragraph/index"
+        "wux-skeleton-paragraph": "../../dist/skeleton-paragraph/index",
+        "wux-checkbox-group": "../../dist/checkbox-group/index",
+        "wux-checkbox": "../../dist/checkbox/index",
+        "wux-textarea": "../../dist/textarea/index",
+        "wux-popup": "../../dist/popup/index",
+        "wux-notification": "../../dist/notification/index"
     }
 }

@@ -1,0 +1,7 @@
+<wux-popup closable visible="{{ display }}" title="Not logged" content="{{content}}" bind:close="onClose" >
+    <view slot="footer" class="popup__button" bindtap="close1">
+        <button class="authorize" open-type="getUserInfo" bindgetuserinfo="bindGetUserInfo">
+            <image src="/pictures/buttons/login.svg" />
+        </button>
+    </view>
+</wux-popup>

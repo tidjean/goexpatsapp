@@ -22,7 +22,7 @@ Page({
                         confirmText: 'Ok',
                     })
                 } else {
-                    wx.navigateTo({
+                    wx.redirectTo({
                         url: '/' + res.path,
                         complete: function(res) {},
                     })
@@ -62,22 +62,6 @@ Page({
                             that.setData({
                                 message: res.data.message
                             })
-                            // wx.showModal({
-                            //     title: 'Succes/成功',
-                            //     content: 'Ticket valided, do you want to continu scanning?',
-                            //     showCancel: true,
-                            //     cancelText: 'No',
-                            //     confirmText: 'Yes',
-                            //     success: function(res2) {
-                            //         if (res2.confirm) {
-                            //             
-                            //         } else {
-                            //             wx.reLaunch({
-                            //                 url: '/pages/index/index',
-                            //             })
-                            //         }
-                            //     },
-                            // })
                         } else {
                             wx.showModal({
                                 title: 'Error',
@@ -85,7 +69,7 @@ Page({
                                 showCancel: false,
                                 confirmText: 'Ok',
                                 success: function(res) {
-                                    wx.navigateTo({
+                                    wx.redirectTo({
                                         url: '/pages/tickets/tikets',
                                     })
                                 },

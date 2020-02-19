@@ -8,9 +8,9 @@
 }
 
 .left {
-    width: calc(80% - 4px);
+    width: calc(80% - 10rpx);
     display: inline-block;
-    border-right: 4px dashed black;
+    border-right: 10rpx dashed black;
     height: 170px;
 }
 

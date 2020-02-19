@@ -1,4 +1,6 @@
 <!--index.wxml-->
+<wux-notification id="wux-notification" />
+
 <view class="container container-index">
     <menu></menu>
     <view class="separator"></view>

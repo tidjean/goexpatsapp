@@ -1,5 +1,8 @@
+<wux-notification id="wux-notification" />
 <view class="container">
     <menu></menu>
+    <view class="separator"></view>
+
     <view wx:if="{{message}}">
         <view class="bulle">
             {{message}}
@@ -11,7 +14,9 @@
         </button>
     </view>
     <view wx:else>
-        Loading
+        <image src='../../pictures/buttons/scan.gif'></image>
+        <image src='../../pictures/buttons/scan2.gif'></image>
+        <image src='../../pictures/buttons/scan3.gif'></image>
     </view>
 
 </view>

@@ -1,3 +1,4 @@
+<wux-notification id="wux-notification" />
 <view class="container">
     <menu></menu>
     <view class="separator"></view>

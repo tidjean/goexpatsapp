@@ -29,22 +29,8 @@ Page({
             if (userData.account != 'registered') {
                 wx.hideLoading();
                 wx.hideNavigationBarLoading();
-                wx.showModal({
-                    title: 'Account does not exist',
-                    content: 'Please click on "Ok" to create an account ( and be able to manage your posts). You may also prefer to stay anonymous',
-                    confirmText: "Ok",
-                    cancelText: "No",
-                    success: function(res) {
-                        if (res.confirm) {
-                            wx.navigateTo({
-                                url: '../account/account'
-                            })
-                        } else {
-                            that.setData({
-                                user: userData
-                            });
-                        }
-                    }
+                that.setData({
+                    login: true
                 })
             } else {
                 that.setData({

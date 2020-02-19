@@ -1,3 +1,4 @@
+<wux-notification id="wux-notification" />
 <view class="container">
     <view class="separator"></view>
     <view>Please tell us if you found mistake, bugs or how to improve that page of the application</view>

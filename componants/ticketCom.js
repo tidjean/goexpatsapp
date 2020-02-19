@@ -20,14 +20,19 @@ Component({
     methods: {
         goTicket: function() {
             var that = this
-            if (that.data.ticket.claim == false) {
-                wx.navigateTo({
-                    url: 'ticket?id=' + that.data.ticket.id,
-                })
-            } else {
-                wx.navigateTo({
-                    url: 'ticket?mid=' + that.data.ticket.id,
-                })
+            if (that.data.ticket.id > 0) {
+                if (that.data.ticket.claim == false) {
+                    wx.navigateTo({
+                        url: '../tickets/ticket?id=' + that.data.ticket.id,
+                    })
+                } else {
+                    wx.navigateTo({
+                        url: '../tickets/ticket?mid=' + that.data.ticket.id,
+                        complete(res){
+                            console.log('---', res)
+                        }
+                    })
+                }
             }
         },
         showQr: function() {

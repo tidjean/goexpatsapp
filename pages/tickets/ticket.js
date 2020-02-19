@@ -13,8 +13,11 @@ Page({
             name: 'ticket1',
             status: 'Expired',
             nb_use: '1',
-            isAdmin: false
-        }
+            isAdmin: false,
+            user: {}
+        },
+        load: true,
+        matrix: false
     },
     showQr: function() {
         var that = this;
@@ -37,8 +40,12 @@ Page({
         var that = this
         console.log(that.data)
         app.loading()
+        var url = 'object=ticket&action=getAddUserQRCode&id=' + that.data.ticket.id
+        if (that.data.claim != false) {
+            url += '&matrix=1'
+        }
         app.callApi({
-            url: 'object=ticket&action=getAddUserQRCode&id=' + that.data.ticket.id,
+            url,
             success: function(res) {
                 wx.previewImage({
                     current: '', // 当前显示图片的http链接
@@ -56,7 +63,7 @@ Page({
     buyTicket() {
         var that = this
         var ticket = require('../../services/ticketService.js');
-        ticket.buy(that.data.ticket.id, that.data.ticket.nb, function(){
+        ticket.buy(that.data.ticket.id, that.data.ticket.nb, function() {
             wx.navigateTo({
                 url: '../tickets/ticket?id=' + that.data.ticket.id
             })
@@ -112,11 +119,37 @@ Page({
             complete: function(res) {},
         })
     },
+    moderations(e) {
+        var that = this
+        app.callApi({
+            url: 'object=ticket&action=moderation&id=' + that.data.ticket.id + '&state=' + e.currentTarget.dataset.state,
+            success: (res) => {
+                that.getTicket()
+            }
+        })
+    },
+    getTicket() {
+        var that = this
+        app.loading()
+        var url = 'object=ticket&action=get&id=' + this.data.ticket.id
+        if (that.data.matrix) {
+            url += 'object=ticket&action=get&id=' + this.data.ticket.id + '&matrix=1'
+        }
+        app.callApi({
+            url: url,
+            success: function(res) {
+                res.data.obj.nb = 1
+                that.setData({
+                    ticket: res.data.obj,
+                });
+                app.loading(false)
+            }
+        });
+    },
     /**
      * 生命周期函数--监听页面加载
      */
     onLoad: function(options) {
-
         var that = this;
         wx.showLoading({
             title: 'Loading',
@@ -125,35 +158,27 @@ Page({
         wx.showNavigationBarLoading();
 
         user.getUser(function(userData) {
+            that.setData({
+                user: userData
+            })
             if (userData) {
                 if (userData.account != 'registered') {
                     wx.hideLoading();
                     wx.hideNavigationBarLoading();
-                    wx.showModal({
-                        title: 'Not logged',
-                        content: 'Please allow us to get your wechat nickname and create account. You must have an accout to access to your tickets.',
-                        confirmText: "Ok",
-                        showCancel: false,
-                        success: function(res) {
-                            if (res.confirm) {
-                                wx.redirectTo({
-                                    url: '../account/account'
-                                })
-                            }
-                        }
-                    });
+                    that.setData({
+                        login: true
+                    })
                 } else {
                     that.setData({
                         user: userData
                     });
-                    wx.showLoading({
-                        title: 'Loading',
-                        mask: true
-                    });
-                    wx.showNavigationBarLoading();
+                    app.loading()
                     var url = 'object=ticket&action=get&id=' + options.id
                     if (typeof options.mid != 'undefined') {
                         url += 'object=ticket&action=get&id=' + options.mid + '&matrix=1'
+                        that.setData({
+                            matrix: true
+                        })
                     }
                     app.callApi({
                         url: url,
@@ -162,8 +187,7 @@ Page({
                             that.setData({
                                 ticket: res.data.obj,
                             });
-                            wx.hideLoading();
-                            wx.hideNavigationBarLoading();
+                            app.loading(false)
                         }
                     });
                 }
@@ -179,14 +203,19 @@ Page({
      * 生命周期函数--监听页面初次渲染完成
      */
     onReady: function() {
-
+        this.setData({
+            load: false
+        })
     },
 
     /**
      * 生命周期函数--监听页面显示
      */
     onShow: function() {
-
+        var that = this
+        if (!this.data.load) {
+            that.getTicket()
+        }
     },
 
     /**
