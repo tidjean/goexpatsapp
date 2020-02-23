@@ -266,7 +266,7 @@ Component({
                 that.setData({
                     isAdmin: userData.is_admin,
                     accountImg: url,
-                    badge: userData.forceEmail
+                    nbNotic: userData.notificationNb
                 })
             }
         });

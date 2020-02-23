@@ -3,7 +3,6 @@
 <view class="container">
     <menu></menu>
     <view class="separator"></view>
-
     <view wx:if="{{action != 'loading' && action != 'askPermission'}}">
 
         <view wx:if="{{action == 'Save'}}">
@@ -23,7 +22,10 @@
                 <wux-tab key="favorites" title="My favorites">
                     my favorites
                 </wux-tab>
-                <wux-tab key="notifications" title="Notifications" wx:if="{{notifications.length > 0}}">
+                <wux-tab key="notifications" wx:if="{{notifications.length > 0}}">
+                    <wux-badge count="{{user.notificationNb}}">
+                        Notifications
+                    </wux-badge>
                 </wux-tab>
             </wux-tabs>
             <view class="separator"></view>

@@ -15,7 +15,10 @@ Page({
         discounts: [],
         currentTab: '',
         load: true,
-        login:false
+        login: false,
+        urlApi: app.globalData.urlApi,
+        imagePath: app.globalData.imagePath,
+        displayMenu: false
     },
     tab: function(event) {
         this.setData({
@@ -24,6 +27,7 @@ Page({
             fidelityClass: '',
             discountClass: '',
             ticketClass: '',
+            displayMenu: false
         });
         switch (event.currentTarget.dataset.tab) {
             case 'voucher':
@@ -85,7 +89,7 @@ Page({
         app.loading()
         app.callApi({
             url: 'object=ticket&action=getAll',
-            success: function (resT) {
+            success: function(resT) {
                 that.setData({
                     tickets: resT.data.obj['voucher'],
                     fidelities: resT.data.obj['addpoint'],
@@ -96,10 +100,25 @@ Page({
                 wx.hideLoading();
                 wx.hideNavigationBarLoading();
             },
-            fail: function (res) {
+            fail: function(res) {
                 wx.hideLoading();
                 wx.hideNavigationBarLoading();
             },
+        })
+    },
+    goAccount() {
+        wx.navigateTo({
+            url: '../account/account',
+        })
+    },
+    showMenu() {
+        this.setData({
+            displayMenu: true
+        })
+    },
+    onClose() {
+        this.setData({
+            displayMenu: false
         })
     },
     /**
@@ -119,13 +138,16 @@ Page({
             })
         }
 
-        user.getUser(function(user) {
-            if (user.account != 'registered') {
+        user.getUser(function(userData) {
+            that.setData({
+                user: userData
+            })
+            if (userData.account != 'registered') {
                 wx.hideLoading();
                 wx.hideNavigationBarLoading();
 
                 that.setData({
-                    login:true
+                    login: true
                 })
             } else {
                 that.loggin()

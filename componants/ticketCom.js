@@ -28,16 +28,12 @@ Component({
                 } else {
                     wx.navigateTo({
                         url: '../tickets/ticket?mid=' + that.data.ticket.id,
-                        complete(res){
-                            console.log('---', res)
-                        }
                     })
                 }
             }
         },
         showQr: function() {
             var that = this;
-            console.log(that.data.ticket.claim)
             switch (that.data.ticket.claim) {
                 case "buy":
                     wx.showModal({

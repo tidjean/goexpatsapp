@@ -1,64 +1,138 @@
+@font-face {
+    font-family: Varela Round;
+    src: url(https://tianjin.goexpats.com/components/com_goexpatsapi/ticketfont.ttf);
+}
+
 .ticket {
-    border-radius: 15px;
-    margin-left: 10px;
-    margin-right: 10px;
-    height: 170px;
-    margin-bottom: 10px;
-    width: calc(100% -20px);
+    /* padding-top: 39%; */
+    margin-bottom: 30rpx;
+    width: 100%;
+    height: 38vw;
+    position: relative;
+    overflow: hidden;
+    color: white;
+    font-family: Varela Round;
+    border-radius: 17px;
+    box-shadow: 2px 3px 5px #221c22;
 }
 
-.left {
-    width: calc(80% - 10rpx);
-    display: inline-block;
-    border-right: 10rpx dashed black;
-    height: 170px;
+.ticketCont {
+    overflow: hidden;
+    /* border-radius: 34.12rpx; */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
 }
 
-.left image {
-    border-top-left-radius: 15px;
-    border-bottom-left-radius: 15px;
+.ombre {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
 }
 
 .title {
-    position: relative;
-    top: -95px;
-    background: #00000080;
-    color: white;
-    padding: 0px 10px;
+    width: 90%;
+    position: absolute;
+    top: 4vw;
+    padding: 10rpx 20rpx;
+    font-size: 30rpx;
+    background: #f1f2f2;
 }
 
-.right {
-    width: 20%;
-    display: inline-block;
-    border-top-right-radius: 15px;
-    border-bottom-right-radius: 15px;
-    height: 170px;
-    vertical-align: top;
+.title2 {
+    width: 90%;
+    position: absolute;
+    top: 13vw;
+    padding: 10rpx 20rpx;
+    font-size: 30rpx;
 }
 
-image {
+.voucher .title {
+    color: #68a042;
+}
+
+.addpoint .title {
+    color: #f6891f;
+}
+
+.sell .title {
+    color: #2a3f88;
+}
+
+.discount .title {
+    color: #c7166b;
+}
+
+.voucher .title2 {
+    background: #68a042;
+}
+
+.addpoint .title2 {
+    background: #f6891f;
+}
+
+.sell .title2 {
+    background: #2a3f88;
+}
+
+.discount .title2 {
+    background: #c7166b;
+}
+
+.BulleImage {
+    width: 32vw;
+    height: 100%;
+    position: absolute;
+    bottom: 0px;
+    right: 0px;
+}
+
+.buttonBuyClaim {
+    position: absolute;
+    top: calc(50% - 25rpx);
+    right: 100rpx;
+    height: 70rpx;
+    /* background: white; *//* border-radius: 70rpx; *//* text-align: center; *//* line-height: 70rpx; */
+    width: 200rpx;
+    /* font-weight: bold; *//* box-shadow: 0rpx 4rpx 8rpx black; */
+}
+
+.buttonBuyClaim image {
     width: 100%;
-    height: 170px;
+    height: 100%;
 }
 
-.right.voucher {
-    background: #5dc6a7;
+.left {
+    position: absolute;
+    bottom: 30rpx;
+    right: 20rpx;
+    font-size: 20rpx;
 }
 
-.right.addpoint {
-    background: #f5ae5b;
+.price {
+    position: absolute;
+    bottom: 57rpx;
+    right: 20rpx;
+    font-size: 40rpx;
+    /* font-weight: bold; */
 }
 
-.right.discount {
-    background: #5fc2f6;
+.qrcodeFond {
+    position: absolute;
+    bottom: 0rpx;
+    /* right: 0rpx; */
+    width: 100%;
+    height: 100%;
 }
 
-.right.sell {
-    background: #ef6666;
-}
-
-.claimBuy {
-    margin-top: 55px;
-    text-align: center;
-    color: black;
+.qrcodeImg {
+    position: absolute;
+    width: 160rpx;
+    height: 211rpx;
+    bottom: 0rpx;
+    right: 10rpx;
 }

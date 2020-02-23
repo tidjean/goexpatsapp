@@ -12,7 +12,7 @@ Page({
     /**
      * Lifecycle function--Called when page load
      */
-    onLoad: function (options) {
+    onLoad: function(options) {
         var that = this;
 
         wx.showLoading({
@@ -21,85 +21,91 @@ Page({
         });
         wx.showNavigationBarLoading();
 
-        app.callApi({
-            url: 'object=content&action=getRedirect&id=' + options.id,
-            success: function(res) {
-                var returnData = res.data.obj;
-                var urlR = '';
+        console.log(options)
+        if (options.id == -1) {
+            wx.redirectTo({
+                url: '../account/account',
+            })
+        } else {
+            app.callApi({
+                url: 'object=content&action=getRedirect&id=' + options.id,
+                success: function(res) {
+                    var returnData = res.data.obj;
+                    var urlR = '';
 
-                switch (returnData.type) {
-                    case 'directory':
-                        urlR = '/pages/places/place?id=' + returnData.id;
-                        break;
-                    case 'events':
-                        urlR = '/pages/events/event?id=' + returnData.id;
-                        break;
-                    case 'classifieds':
-                        urlR = '/pages/classifieds/classified?id=' + returnData.id;
-                        break;
-                    case 'article':
-                        urlR = '/pages/arts/art?id=' + returnData.id;
-                        break;
-                    default:
-                        urlR = '/pages/index/index';
-                        break;
-                }
-                wx.redirectTo({
-                    url: urlR
-                })
-            },
-            fail: function(res) {},
-            complete: function(res) {},
-        })
-        
+                    switch (returnData.type) {
+                        case 'directory':
+                            urlR = '/pages/places/place?id=' + returnData.id;
+                            break;
+                        case 'events':
+                            urlR = '/pages/events/event?id=' + returnData.id;
+                            break;
+                        case 'classifieds':
+                            urlR = '/pages/classifieds/classified?id=' + returnData.id;
+                            break;
+                        case 'article':
+                            urlR = '/pages/arts/art?id=' + returnData.id;
+                            break;
+                        default:
+                            urlR = '/pages/index/index';
+                            break;
+                    }
+                    wx.redirectTo({
+                        url: urlR
+                    })
+                },
+                fail: function(res) {},
+                complete: function(res) {},
+            })
+        }
     },
 
     /**
      * Lifecycle function--Called when page is initially rendered
      */
-    onReady: function () {
+    onReady: function() {
 
     },
 
     /**
      * Lifecycle function--Called when page show
      */
-    onShow: function () {
+    onShow: function() {
 
     },
 
     /**
      * Lifecycle function--Called when page hide
      */
-    onHide: function () {
+    onHide: function() {
 
     },
 
     /**
      * Lifecycle function--Called when page unload
      */
-    onUnload: function () {
+    onUnload: function() {
 
     },
 
     /**
      * Page event handler function--Called when user drop down
      */
-    onPullDownRefresh: function () {
+    onPullDownRefresh: function() {
 
     },
 
     /**
      * Called when page reach bottom
      */
-    onReachBottom: function () {
+    onReachBottom: function() {
 
     },
 
     /**
      * Called when user click on the top right corner to share
      */
-    onShareAppMessage: function () {
+    onShareAppMessage: function() {
 
     }
 })

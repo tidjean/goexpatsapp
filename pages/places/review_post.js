@@ -107,13 +107,13 @@ Page({
                                             }
                                             countUpFinished++
                                             if (countUpFinished == totalCount) {
-                                                that.redirect(red);
+                                                app.redirect(red);
                                             }
                                         }
                                     })
                                 }
                             } else {
-                                that.redirect(red);
+                                app.redirect(red);
                             }
                         } else {
                             app.loading(false)

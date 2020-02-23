@@ -66,13 +66,13 @@ Page({
                                         }
                                         countUpFinished++
                                         if (countUpFinished == totalCount) {
-                                            that.redirect(urlR);
+                                            app.redirect(urlR);
                                         }
                                     }
                                 })
                             }
                         } else {
-                            that.redirect(urlR);
+                            app.redirect(urlR);
                         }
                     } else {
                         wx.hideLoading();
@@ -97,34 +97,6 @@ Page({
         })
     },
 
-    //redirect after the content was added
-    redirect: function (red) {
-        user.getUser(function (userData) {
-            if (userData.is_admin) {
-                wx.redirectTo({
-                    url: red,
-                });
-            } else {
-                wx.hideLoading();
-                wx.hideNavigationBarLoading();
-                wx.showModal({
-                    title: 'Moderation',
-                    content: 'Your post will be moderate by our team before being published',
-                    confirmText: 'Ok',
-                    showCancel: false,
-                    success: function (res) {
-                        wx.redirectTo({
-                            url: '/pages/index/index',
-                        });
-                    },
-                    fail: function (res) { },
-                    complete: function (res) { },
-                })
-            }
-            wx.removeStorageSync('dataPost')
-            wx.removeStorageSync('images')
-        });
-    },
     /**
      * Lifecycle function--Called when page load
      */

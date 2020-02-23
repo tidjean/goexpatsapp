@@ -80,13 +80,13 @@ Page({
                                         }
                                         countUpFinished++
                                         if (countUpFinished == totalCount) {
-                                            that.redirect(urlR);
+                                            app.redirect(urlR);
                                         }
                                     }
                                 })
                             }
                         } else {
-                            that.redirect(urlR);
+                            app.redirect(urlR);
                         }
                     } else {
                         wx.hideLoading();

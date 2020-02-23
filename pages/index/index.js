@@ -72,7 +72,6 @@ Page({
     },
     onLoad: function() {
         var that = this;
-
         wx.showNavigationBarLoading();
         user.getUser(function(userData) {
             app.callApi({

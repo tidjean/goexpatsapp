@@ -1,30 +1,52 @@
-<view class="ticket" data-id='{{ticket.id}}'>
-    <view class="left" bindtap='goTicket'>
-        <image show-menu-by-longpress class="mainImage" src="{{ticket.image}}" mode="aspectFill"></image>
+<view class="ticket {{ticket.type}}" data-id='{{ticket.id}}' bindtap='goTicket'>
+    <!-- style="background:url({{ticket.image}});" -->
+
+    <!-- style="background:url({{ticket.image}});" -->
+    <image show-menu-by-longpress class="ombre" src="{{ticket.image}}" mode="aspectFill"></image>
+
+
+    <!-- <view class="ticketCont"> -->
+
         <view class="title">
-            <text wx:if="{{ticket.listing.title.length > 0}}">{{ticket.listing.title}} - </text>{{ticket.title}}
+            {{ticket.listing.title}}
         </view>
-    </view>
-    <view class="right {{ticket.type}}" bindtap='showQr'>
-        <view wx:if="{{ticket.claim == 'claim' || (ticket.type == 'voucher' && !ticket.id)}}" class="claimBuy">
-            <view>
-                Claim
+
+        <view class="title2">
+            {{ticket.title}}
+        </view>
+
+        <image show-menu-by-longpress class="BulleImage" src="../pictures/infos_icons/{{ticket.type}}.svg" mode="aspectFill"></image>
+        <!-- <image show-menu-by-longpress class="BulleImage" src="../pictures/infos_icons/bulle.svg" mode="aspectFill"></image> -->
+
+        <view wx:if="{{ticket.claim == 'claim' || (ticket.type == 'voucher' && !ticket.id)}}" class="claimBuy" catchtap='showQr'>
+            <view class="buttonBuyClaim">
+                <image src="../pictures/buttons/button_{{ticket.type}}.svg"></image>
             </view>
-            <wux-icon type="md-download" />
-            <view wx:if="{{ticket.left}}">
+            <view class="price">
+                ¥Free
+            </view>
+            <view wx:if="{{ticket.left}}" class="left">
                 {{ticket.left}} Left
             </view>
         </view>
 
-        <view wx:elif="{{ticket.type == 'sell' && (ticket.claim == 'buy' || !ticket.id )}}" class="claimBuy">
-            <view>
-                Buy
+        <view wx:elif="{{ticket.type == 'sell' && (ticket.claim == 'buy' || !ticket.id )}}" class="claimBuy" catchtap='showQr'>
+            <view class="buttonBuyClaim">
+                <image src="../pictures/buttons/button_{{ticket.type}}.svg"></image>
             </view>
-            <wux-icon type="md-cash" />
-            <view>
-                <text wx:if="{{ticket.left}}">{{ticket.left}} Left | </text>{{ticket.price / 100}}元
+            <view class="price">
+                ¥{{ticket.price / 100}}
+            </view>
+            <view wx:if="{{ticket.left}}" class="left">
+                {{ticket.left}} Left
             </view>
         </view>
-        <image wx:else class="qrcode" src="{{ticket.qrImage}}" mode="aspectFit"></image>
-    </view>
+        <view wx:else>
+            <!-- <image class="ombre" src="../pictures/infos_icons/qrcodeholder.svg" mode="aspectFill" catchtap='showQr'></image> -->
+            <image class="qrcodeImg" src="{{ticket.qrImage}}" mode="aspectFit" catchtap='showQr'></image>
+        </view>
+    <!-- </view> -->
+    <!-- <image show-menu-by-longpress class="ombre" src="{{ticket.image}}" mode=" aspectFit"></image> -->
+    <!-- <image class="ombre" src="../pictures/infos_icons/mask2.svg" mode="aspectFill"></image> -->
+    <!-- <image class="ombre" src="../pictures/infos_icons/ombre2.svg" mode="aspectFill"></image> -->
 </view>

@@ -119,7 +119,6 @@
     }
 
     function getUser(fnExec = function() {}) {
-
         var app = getApp();
         var user = app.user;
 
@@ -164,6 +163,7 @@
                             icon: 'success',
                             duration: 2000,
                             success: function() {
+                                app.user = null
                                 var page = getCurrentPages()[getCurrentPages().length - 1]
                                 var url = '/' + page.route + '?'
                                 for (var o in page.options) {
@@ -220,6 +220,10 @@
                     }
                 })
             })
+        }
+
+        function subscription() {
+            //fyzLcNHbdGKHFh-PA6p6RtXk4doDWGb3N4rSTswUx4U
         }
     }
 

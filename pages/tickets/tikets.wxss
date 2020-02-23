@@ -18,20 +18,9 @@
     padding: 0px;
 }
 
-.tab.active {
-    color: #4878c0;
-    font-weight: bold;
-    font-size: 13px;
-}
-
-.tab.active image {
-    width: 60px;
-    height: 60px;
-}
-
 .tab image {
-    width: 50px;
-    height: 50px;
+    width: 80rpx;
+    height: 55rpx;
     margin: auto;
     display: block;
 }
@@ -43,4 +32,106 @@
 .options {
     font-size: 10px;
     color: #ccc;
+}
+
+.header {
+    height: 470rpx;
+    overflow: hidden;
+}
+
+.fond1 {
+    width: 100%;
+    height: 50wdh;
+    position: absolute;
+}
+
+.gowallet {
+    width: 300rpx;
+    height: 43rpx;
+}
+
+.greenHeader {
+    padding: 30rpx 40rpx 10rpx 40rpx;
+    background-color: #6aa143;
+    color: white;
+    font-size: 50rpx;
+}
+
+.MuserImg {
+    position: relative;
+}
+
+.userImgFond {
+    position: absolute;
+    width: 124rpx;
+    height: 126rpx;
+    z-index: 1;
+}
+
+.userImg {
+    width: 120rpx;
+    height: 120rpx;
+    border-radius: 120rpx;
+    background-color: white;
+    position: relative;
+    right: -2rpx;
+    top: 2rpx;
+}
+
+.fond2 {
+    width: 80%;
+    height: 41wdh;
+    position: absolute;
+    left: 10%;
+}
+
+.subHeader {
+    width: 80%;
+    margin: auto;
+    position: relative;
+    color: white;
+    padding-top: 20rpx;
+}
+
+.containerTickets {
+    padding: 0rpx 20rpx;
+}
+
+.nbCard {
+    font-size: 50rpx;
+}
+
+.nameCard {
+    font-size: 30rpx;
+}
+
+.titeUnderline {
+    width: 60%;
+    height: 4rpx;
+    margin: auto;
+}
+
+.active .titeUnderline {
+    background-color: white;
+}
+
+.subButton {
+    position: absolute;
+    top: 270rpx;
+    right: 20rpx;
+    text-align: center;
+    height: 220rpx;
+}
+
+.iconButton {
+    margin-bottom: 20rpx;
+}
+
+image.subShadow {
+    position: absolute;
+    top: 490rpx;
+    right: 20rpx;
+    width: 60%;
+    margin: auto;
+    height: 50rpx;
 }

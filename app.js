@@ -1,10 +1,11 @@
 //app.js
 App({
     onLaunch: function() {
-        //调用API从本地缓存中获取数据
-        var logs = wx.getStorageSync('logs') || []
-        logs.unshift(Date.now())
-        wx.setStorageSync('logs', logs)
+        wx.loadFontFace({
+            family: 'Varela Round',
+            source: 'url("https://tianjin.goexpats.com/components/com_goexpatsapi/ticketfont.ttf")',
+            complete:function(r){console.log('rrr', r)}
+        })
     },
     getUserInfo: function(cb) {
         var that = this
@@ -49,14 +50,76 @@ App({
             wx.hideNavigationBarLoading();
         }
     },
-    
+
+    //redirect after post
+    redirect: function(red) {
+        user.getUser(function(userData) {
+            if (userData.is_admin) {
+                wx.redirectTo({
+                    url: red,
+                });
+            } else {
+                wx.hideLoading();
+                wx.hideNavigationBarLoading();
+
+                if (typeof res.subscriptionsSetting == 'undefined' || typeof res.subscriptionsSetting.itemSettings == 'undefined' ||
+                    typeof res.subscriptionsSetting.itemSettings[app.globalData.subscription['accept']] == 'undefined' ||
+                    typeof res.subscriptionsSetting.itemSettings[app.globalData.subscription['reject']] == 'undefined' ||
+                    res.subscriptionsSetting.itemSettings[app.globalData.subscription['accept']] != 'accept' ||
+                    res.subscriptionsSetting.itemSettings[app.globalData.subscription['reject']] != 'accept') {
+                    wx.showModal({
+                        title: 'Moderation',
+                        content: 'Your post will be moderate by our team before being published, do you want to be notified about it?',
+                        showCancel: true,
+                        cancelText: 'No',
+                        confirmText: 'Yes',
+                        success: function(res) {
+                            if (res.confirm) {
+                                wx.requestSubscribeMessage({
+                                    tmplIds: [
+                                        app.globalData.subscription['accept'],
+                                        app.globalData.subscription['reject']
+                                    ],
+                                })
+                            }
+                            wx.redirectTo({
+                                url: '/pages/index/index',
+                            });
+                        },
+                    })
+                } else {
+                    wx.showModal({
+                        title: 'Moderation',
+                        content: 'Your post will be moderate by our team before being published',
+                        confirmText: 'Ok',
+                        showCancel: false,
+                        success: function(res) {
+                            wx.redirectTo({
+                                url: '/pages/index/index',
+                            });
+                        },
+                        fail: function(res) {},
+                        complete: function(res) {},
+                    })
+                }
+
+            }
+            wx.removeStorageSync('dataPost')
+            wx.removeStorageSync('images')
+        });
+    },
+
     globalData: {
-        session:'',
-        askUser:false,
+        session: '',
+        askUser: false,
         urlApi: "https://dev.goexpats.com/",
         imagePath: 'images/',
         subDomain: 'dev',
         title: "Dev",
-        getNotification:false
+        getNotification: false,
+        subscription: {
+            accept: "fyzLcNHbdGKHFh-PA6p6RtXk4doDWGb3N4rSTswUx4U",
+            reject: "fyzLcNHbdGKHFh-PA6p6RtXk4doDWGb3N4rSTswUx4U",
+        }
     }
 });

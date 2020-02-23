@@ -67,34 +67,34 @@ Page({
         var value = e.detail.value
         var pos = e.detail.cursor
 
-        console.log('fff:', value)
         if (field == 'price') {
             value = parseInt(value.replace('.', ''), 10) + ""
-            console.log('11111', value, value.length, value)
-            if (value.length == 1) {
-                value = '0.0' + value
+            var v = value
+            if (v.length == 1) {
+                v = '0.0' + value
                 pos = 4
-            } else if (value.length == 2) {
-                value = '0.' + value
+            } else if (v.length == 2) {
+                v = '0.' + value
                 pos = 4
             } else {
-                console.log('222222', value.substr(0, value.length - 2), value.substr(value.length - 2, value.length))
-                value = value.substr(0, value.length - 2) + '.' + value.substr(value.length - 2, value.length)
+                v = v.substr(0, v.length - 2) + '.' + v.substr(value.length - 2, v.length)
                 pos = e.detail.cursor + 1
             }
         }
-        console.log('value 33333333', value)
         var ticket = that.data.ticket
         ticket[field] = value
+        if (field == 'quantity'){
+            ticket[left] = value
+        }
         that.setData({
             ticket
         })
         if (field == 'price') {
             return {
-                value: value,
+                value: v,
                 cursor: pos
             }
-        }
+        } 
     },
     addPicture() {
         var that = this;

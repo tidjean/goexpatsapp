@@ -240,15 +240,29 @@ Page({
         }
     },
     onTabChange(e) {
+        var that = this
         this.setData({
             actionTab: e.detail.key,
             activeClass: ''
         })
+        if (e.detail.key == 'notifications') {
+            app.callApi({
+                url: 'object=user&action=viewNotification',
+                success: (r) => {
+                    app.user = null
+                    user.getUser((userData) => {
+                        that.setData({
+                            user: userData
+                        })
+                    })
+                }
+            })
+        }
     },
     goNotificaion(e) {
         wx.navigateTo({
             url: '../page/go?id=' + e.currentTarget.dataset.id,
-            complete: (r)=>console.log(r)
+            complete: (r) => console.log(r)
         })
     },
     /**
@@ -281,16 +295,16 @@ Page({
                 app.loading();
 
                 //ask to change the login and email
-                if (userData.forceEmail) {
-                    var closeNotification = $wuxNotification().show({
-                        title: 'Missing information',
-                        text: 'Your informations are not complete, please enter them!!!',
-                        duration: 60000,
-                        onClick(data) {
-                            closeNotification();
-                        },
-                    })
-                }
+                // if (userData.forceEmail) {
+                //     var closeNotification = $wuxNotification().show({
+                //         title: 'Missing information',
+                //         text: 'Your informations are not complete, please enter them!!!',
+                //         duration: 60000,
+                //         onClick(data) {
+                //             closeNotification();
+                //         },
+                //     })
+                // }
 
                 app.callApi({
                     url: 'object=user&action=getContent',

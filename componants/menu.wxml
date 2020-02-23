@@ -42,10 +42,9 @@
         </view>
         <view bindtap="goMyaccount" class="display-menu-item avatar">
             <button class='share' plain="0">
-                <wux-badge dot="{{ true }}" wx:if="{{badge}}">
+                <wux-badge count="{{nbNotic}}">
                     <image src="{{accountImg}}"></image>
                 </wux-badge>
-                <image wx:else src="{{accountImg}}"></image>
                 <text class="text_link">Account</text>
             </button>
         </view>

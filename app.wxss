@@ -1,5 +1,6 @@
 /**app.wxss**/
 @import '/dist/styles/index.wxss';
+/* @import url("/pictures/ticketfont.ttf"); */
 
 page {
     font-family: "Helvetica Neue", sans-serif !important;
@@ -26,8 +27,8 @@ page {
     overflow: hidden;
     background: #fff;
     padding-bottom: 100px;
-    padding-left: 15px;
-    padding-right: 15px;
+    padding-left: 20rpx;
+    padding-right: 20rpx;
 }
 
 .banner {
