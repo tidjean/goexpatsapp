@@ -1,0 +1,7 @@
+<wux-popup closable visible="{{ display }}" title="Receive notification" content="Thank you for your submission. We will review it immediately and send you soon a notification of successful publication! " bind:close="onClose" >
+    <view slot="footer" class="popup__button">
+        <view class="footer" bindtap="notif">
+            Got it
+        </view>
+    </view>
+</wux-popup>

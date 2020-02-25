@@ -15,8 +15,10 @@ Page({
      */
     onLoad: function(options) {
         var url = decodeURIComponent(options.url);
+        console.log('url::', url)
         this.setData({
-            url: url,
+            url,
+            title: options.title
         });
     },
 
@@ -66,6 +68,11 @@ Page({
      * 用户点击右上角分享
      */
     onShareAppMessage: function() {
-
+        return {
+            title: 'Article',
+            path: '/pages/page/iframe?url=' + this.data.url + "&title=" + this.data.title,
+            success: function (res) { },
+            fail: function (res) { }
+        }
     }
 })

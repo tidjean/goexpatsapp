@@ -12,8 +12,8 @@
     overflow: hidden;
     color: white;
     font-family: Varela Round;
-    border-radius: 17px;
-    box-shadow: 2px 3px 5px #221c22;
+    border-radius: 34rpx;
+    box-shadow: 1px 1px 3px #221c22;
 }
 
 .ticketCont {
@@ -124,15 +124,15 @@
 .qrcodeFond {
     position: absolute;
     bottom: 0rpx;
-    /* right: 0rpx; */
-    width: 100%;
-    height: 100%;
+    right: 0rpx;
+    width: 177rpx;
+    height: 175rpx;
 }
 
 .qrcodeImg {
     position: absolute;
-    width: 160rpx;
-    height: 211rpx;
-    bottom: 0rpx;
-    right: 10rpx;
+    width: 100rpx;
+    height: 100rpx;
+    bottom: 50rpx;
+    right: 50rpx;
 }

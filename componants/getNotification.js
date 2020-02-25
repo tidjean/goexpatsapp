@@ -1,0 +1,65 @@
+var user = require('../services/user.js')
+var app = getApp()
+
+Component({
+    /**
+     * Component properties
+     */
+    properties: {
+        display: Boolean,
+        redirection: String,
+        anonymous: Boolean
+    },
+
+    /**
+     * Component initial data
+     */
+    data: {
+        display: true,
+        redirection: "",
+        anonymous: false
+    },
+
+    /**
+     * Component methods
+     */
+    methods: {
+        notif: function(e) {
+            var that = this
+            console.log(that.data)
+            if (!that.data.anonymous) {
+                wx.getSetting({
+                    withSubscriptions: true,
+                    success(res) {
+                        if (typeof res.subscriptionsSetting == 'undefined' || typeof res.subscriptionsSetting.itemSettings == 'undefined' ||
+                            typeof res.subscriptionsSetting.itemSettings[app.globalData.subscription['accept']] == 'undefined' ||
+                            typeof res.subscriptionsSetting.itemSettings[app.globalData.subscription['reject']] == 'undefined' ||
+                            res.subscriptionsSetting.itemSettings[app.globalData.subscription['accept']] != 'accept' ||
+                            res.subscriptionsSetting.itemSettings[app.globalData.subscription['reject']] != 'accept') {
+
+                            wx.requestSubscribeMessage({
+                                tmplIds: [
+                                    app.globalData.subscription['accept'],
+                                    // app.globalData.subscription['reject']
+                                ],
+                                complete: function() {
+                                    app.redirect(that.data.redirection)
+                                }
+                            })
+                        } else {
+                            console.log('already give')
+                            app.redirect(that.data.redirection)
+                        }
+                    }
+                })
+            } else {
+                app.redirect(that.data.redirection)
+            }
+        },
+        onClose: function() {
+            wx.redirectTo({
+                url: '../index/index',
+            })
+        }
+    },
+})

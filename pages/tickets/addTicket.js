@@ -21,6 +21,9 @@ Page({
             price: 0,
             image: '',
             ticket_qttperuser: -1,
+            listing:{
+                title:'Preview'
+            }
         },
         types: ['voucher', 'discount', 'addpoint', 'sell'],
         typeIndex: [],
@@ -49,7 +52,7 @@ Page({
             minDate: new Date().getTime(),
             onChange: (values, displayValues) => {
                 var ticket = that.data.ticket
-                ticket.expire = displayValues
+                ticket.expire = displayValues[0]
                 this.setData({
                     ticket,
                     calendar: false

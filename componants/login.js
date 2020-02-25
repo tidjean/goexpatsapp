@@ -37,16 +37,9 @@ Component({
             }
         },
         onClose: function() {
-            var that = this
-            if (that.data.quit) {
-                that.setData({
-                    display:false
-                })
-            } else {
-                wx.redirectTo({
-                    url: '../index/index',
-                })
-            }
+            wx.redirectTo({
+                url: '../index/index',
+            })
         }
     }
 })

@@ -579,3 +579,7 @@ button.didi {
 .notificationSpec {
     position: fixed !important;
 }
+
+.accordionNoPadding .wux-accordion__bd {
+    padding: 30px 0px;
+}

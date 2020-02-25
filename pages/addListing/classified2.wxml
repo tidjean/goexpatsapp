@@ -1,5 +1,6 @@
 <!-- CLASSIFIED 2-->
 <wux-notification id="wux-notification" />
+<notification display="{{notification}}"/>
 <view class="container">
     <view class="separator"></view>
     <view class="title1">

@@ -64,6 +64,7 @@
     "sitemapLocation": "sitemap.json",
     "usingComponents": {
         "login": "../../componants/login",
+        "notification": "../../componants/getNotification",
         "bulle": "../../componants/bulle",
         "place": "../../componants/place",
         "art": "../../componants/art",

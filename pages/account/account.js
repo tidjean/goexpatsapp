@@ -265,6 +265,30 @@ Page({
             complete: (r) => console.log(r)
         })
     },
+    subscribe() {
+        wx.getSetting({
+            withSubscriptions: true,
+            success(res) {
+                console.log('ll', res.subscriptionsSetting)
+
+                if (typeof res.subscriptionsSetting == 'undefined' || typeof res.subscriptionsSetting.itemSettings == 'undefined' || 
+                typeof res.subscriptionsSetting.itemSettings[app.globalData.subscription['accept']] == 'undefined' || 
+                typeof res.subscriptionsSetting.itemSettings[app.globalData.subscription['reject']] == 'undefined' || 
+                res.subscriptionsSetting.itemSettings[app.globalData.subscription['accept']] != 'accept' || 
+                res.subscriptionsSetting.itemSettings[app.globalData.subscription['reject']] != 'accept') {
+                    wx.requestSubscribeMessage({
+                        tmplIds: [
+                            app.globalData.subscription['accept'],
+                            app.globalData.subscription['reject']
+                        ],
+                        complete(res) {
+                            console.log('s', res)
+                        }
+                    })
+                }
+            }
+        })
+    },
     /**
      * 生命周期函数--监听页面加载
      */

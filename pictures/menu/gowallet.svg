@@ -1,6 +1,6 @@
 <svg id="ticket_rouge" data-name="ticket rouge" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 429.03 61.82">
   <defs>
-    <filter id="AI_FlouGaussien_2" name="AI_FlouGaussien_2">
+    <filter id="AI_FlouGaussien_2" name="AI_FlouGaussien_2" color-interpolation-filters="sRGB">
       <feGaussianBlur stdDeviation="2"/>
     </filter>
   </defs>

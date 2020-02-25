@@ -83,7 +83,7 @@ Page({
     goWechatDesc: function() {
         var url = encodeURIComponent(this.data.article.readmoreWechat);
         wx.navigateTo({
-            url: '../page/iframe?url=' + url
+            url: '../page/iframe?url=' + url + '&title=' + this.data.article.title
         })
     },
     manage() {

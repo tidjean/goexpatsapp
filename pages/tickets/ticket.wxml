@@ -22,8 +22,11 @@
             </view>
             <view class="separator"></view>
 
-            <view class="still" wx:if="{{ ticket.still > 1 }}">
-                Use left : {{ticket.still}}
+            <view class="still" wx:if="{{ticket.claim == 'buy'}}">
+                You can buy {{ticket.left}} ticket(s).
+            </view>
+            <view class="still" wx:elif="{{ ticket.left >= 1 }}">
+                Use left : {{ticket.left}}
             </view>
             <view class="expire">
                 Expire date : {{ticket.expire}}
@@ -38,14 +41,12 @@
                         <view class="nbTicket" catchtap='addTicket' data-ticket="{{index}}" wx:if="ticket.left > 0}}">+</view> ticket ({{ticket.left}} Left) : {{ticket.price * ticket.nb / 100}}元
                     </view>
 
-                    <!-- <button wx:if="{{ticket.left <= 0}}"> -->
-                    <view>
+                    <view wx:elif="{{ticket.left <= 0}}">
                         Tickets sold out
                     </view>
-                    <!-- </button> -->
                 </view>
                 <view wx:elif="{{ticket.claim == 'claim'}}">
-                    <button bindtap="claim">
+                    <button class="buyTicket" bindtap="claim">
                         Claim
                     </button>
                 </view>

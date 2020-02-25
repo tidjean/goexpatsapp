@@ -1,0 +1,6 @@
+.footer{
+    text-align: center;
+}
+.popup__button {
+    width: 100%;
+}

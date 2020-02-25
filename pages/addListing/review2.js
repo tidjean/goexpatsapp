@@ -72,13 +72,19 @@ Page({
                                     }
                                     countUpFinished++
                                     if (countUpFinished == totalCount) {
-                                        app.redirect(urlR);
+                                        app.loading(false)
+                                        that.setData({
+                                            notification: true
+                                        })
                                     }
                                 }
                             })
                         }
                     } else {
-                        app.redirect(urlR);
+                        app.loading(false)
+                        that.setData({
+                            notification: true
+                        })
                     }
                 } else {
                     wx.hideLoading();

@@ -56,17 +56,6 @@
     <button bindtap='uncollapse' wx:elif='{{collapse == "collapse"}}'>
         <image src="/pictures/buttons/readmore.png"></image> Read more</button>
 
-    <!-- <view class="bulle desc_bulle"> -->
-    <!-- <rich-text class="desc" nodes="{{article.introtext}}">
-        </rich-text>
-        <button class="{{buttonclass}}" wx:if='{{article.readmore}}' bindtap="openDesc">
-            <image src="/pictures/buttons/readmore.png"></image>
-            Read more
-        </button> -->
-
-    <button bindtap='goWechatDesc' wx:if='{{article.readmoreWechat}}'>
-        <image src="/pictures/buttons/readmore.png"></image> Read more
-    </button>
     <!-- </view> -->
     <view class="separator"></view>
 

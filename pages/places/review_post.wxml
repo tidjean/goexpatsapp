@@ -1,6 +1,7 @@
 <wux-notification id="wux-notification" />
 <view class="container">
     <login display="{{login}}" content="Please login to manage your content." quit/>
+    <notification display="{{notification}}" redirection="{{redirection}}" anonymous="{{anonymous}}"/>
 
     <form bindsubmit="formSubmit">
         <view class="inputContnaire first left">
