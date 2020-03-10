@@ -40,7 +40,7 @@ Page({
         var that = this
         console.log(that.data)
         app.loading()
-        var url = 'object=ticket&action=getAddUserQRCode&id=' + that.data.ticket.id
+        var url = 'object=ticket&action=getAddUserQRCode&id=' + that.data.ticket.mid
         if (that.data.claim != false) {
             url += '&matrix=1'
         }

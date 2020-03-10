@@ -7,10 +7,10 @@
         Details:
     </view>
     <view class="bulle">
-        <view class="inputContnaire first left">
+        <!-- <view class="inputContnaire first left">
             <input placeholder='English name' name="en_name" bindblur="inputChange" data-name="en_name" value="{{items.en_name}}"></input>
-        </view>
-        <view class="inputContnaire left">
+        </view> -->
+        <view class="inputContnaire first left">
             <input placeholder='Pinyin name ' name="py_name" bindblur="inputChange" data-name="py_name" value="{{items.py_name}}"></input>
         </view>
         <view class="inputContnaire left">

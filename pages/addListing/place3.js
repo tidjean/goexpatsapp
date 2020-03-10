@@ -7,7 +7,7 @@ Page({
      * Page initial data
      */
     data: {
-        list: ['en_name', 'py_name', 'cn_name', 'phone', 'email', 'wechat', 'website'],
+        list: ['py_name', 'cn_name', 'phone', 'email', 'wechat', 'website'],//'en_name',
         items: {}
     },
 

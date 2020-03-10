@@ -8,7 +8,6 @@
     text-align: center;
     display: inline-block;
     color: #4878c0;
-    margin-top: 8px;
     vertical-align: top;
     background-image: url('https://dev.goexpats.com/ombre.svg');
 }

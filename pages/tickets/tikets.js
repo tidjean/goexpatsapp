@@ -132,7 +132,6 @@ Page({
         });
         wx.showNavigationBarLoading();
         if (typeof options.currentTab != 'undefined' && options.currentTab != '') {
-            console.log('taaaabs:', typeof options.currentTab)
             that.setData({
                 currentTab: options.currentTab
             })

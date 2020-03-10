@@ -50,12 +50,12 @@ App({
     },
     //redirect after post
     redirect: function(red = '') {
-                if (red == '') {
+        if (red == '') {
             wx.redirectTo({
                 url: '/pages/index/index',
             });
         } else {
-            wx.redirectTo({
+            wx.reLaunch({
                 url: red,
             });
         }
@@ -73,7 +73,7 @@ App({
         getNotification: false,
         subscription: {
             accept: "fyzLcNHbdGKHFh-PA6p6RtXk4doDWGb3N4rSTswUx4U",
-            reject: "fyzLcNHbdGKHFh-PA6p6RtXk4doDWGb3N4rSTswUx4U",
+            reject: "mCahO1TH3s3GbCxJNH9hw3tEI6-AtgHpgVHcnqMB8MM",
         }
     }
 });

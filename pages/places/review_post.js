@@ -108,21 +108,48 @@ Page({
                                             countUpFinished++
                                             if (countUpFinished == totalCount) {
                                                 app.loading(false)
-                                                that.setData({
-                                                    notification: true,
-                                                    redirection: red
-                                                })
+                                                if (that.data.anonymous) {
+                                                    wx.showModal({
+                                                        title: 'Complete',
+                                                        content: 'Thank for your comment, we will review it very soon.',
+                                                        showCancel: false,
+                                                        confirmText: 'Ok',
+                                                        success: function(res) {
+                                                            wx.redirectTo({
+                                                                url: '../index/index',
+                                                            })
+                                                        },
+                                                    })
+                                                } else {
+                                                    that.setData({
+                                                        notification: true,
+                                                        redirection: red
+                                                    })
+                                                }
                                             }
                                         }
                                     })
                                 }
                             } else {
-
                                 app.loading(false)
-                                that.setData({
-                                    notification: true,
-                                    redirection: red
-                                })
+                                if (that.data.anonymous) {
+                                    wx.showModal({
+                                        title: 'Complete',
+                                        content: 'Thank for your comment, we will review it very soon.',
+                                        showCancel: false,
+                                        confirmText: 'Ok',
+                                        success: function(res) {
+                                            wx.redirectTo({
+                                                url: '../index/index',
+                                            })
+                                        },
+                                    })
+                                } else {
+                                    that.setData({
+                                        notification: true,
+                                        redirection: red
+                                    })
+                                }
                             }
                         } else {
                             app.loading(false)

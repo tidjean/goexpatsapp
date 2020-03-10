@@ -83,7 +83,8 @@
 					"id": 4,
 					"name": "ticket",
 					"pathName": "pages/tickets/ticket",
-					"query": "id=3998"
+					"query": "mid=137",
+					"scene": null
 				},
 				{
 					"id": -1,

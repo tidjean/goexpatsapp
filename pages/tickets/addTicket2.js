@@ -47,8 +47,9 @@ Page({
                                 showCancel: false,
                             })
                         } else {
-                            wx.navigateTo({
-                                url: 'tikets',
+                            that.setData({
+                                notification:true,
+                                redirection:'/pages/tickets/tikets'
                             })
                         }
                     }, 

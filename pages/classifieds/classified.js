@@ -189,13 +189,11 @@ Page({
     },
     collapse() {
         var that = this
-        console.log('iiii')
         var q = wx.createSelectorQuery()
         q.select('#desc').boundingClientRect()
         q.exec((restRect) => {
             var h = restRect[0].height
-            console.log('---', h)
-            if (h > 200) {
+            if (h > 400) {
                 that.setData({
                     collapse: 'collapse'
                 })

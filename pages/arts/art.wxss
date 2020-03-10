@@ -5,6 +5,6 @@
 }
 
 .collapse {
-    max-height: 900px;
+    max-height: 600px;
     overflow: hidden;
 }

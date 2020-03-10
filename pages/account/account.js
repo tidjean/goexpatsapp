@@ -20,7 +20,7 @@ Page({
         urlApi: app.globalData.urlApi,
         imagePath: app.globalData.imagePath,
         version: 0,
-        actionTab: 'profile',
+        actionTab: 'notifications',
         notifications: []
     },
     chooseAvatar: function() {
@@ -299,6 +299,19 @@ Page({
             version: version
         });
 
+        app.callApi({
+            url: 'object=user&action=viewNotification',
+            success: (r) => {
+                app.user = null
+                user.getUser((userData) => {
+                    that.data.user.notificationNb = userData.notificationNb
+                    that.setData({
+                        user: that.data.user
+                    })
+                })
+            }
+        })
+        
         user.getUser(function(userData) {
             that.setData({
                 user: userData
@@ -333,11 +346,11 @@ Page({
                 app.callApi({
                     url: 'object=user&action=getContent',
                     success: function(res) {
-                        var u = that.data.user;
-                        u.entries = res.data.obj.entries;
-                        u.favorites = res.data.obj.favorites;
+                        var content = {};
+                        content.entries = res.data.obj.entries;
+                        content.favorites = res.data.obj.favorites;
                         that.setData({
-                            user: userData
+                            content
                         });
                         app.loading(false);
                     }

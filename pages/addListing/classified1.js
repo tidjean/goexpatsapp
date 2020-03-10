@@ -20,6 +20,7 @@ Page({
         })
     },
     validClassified1() {
+        // wx.setStorageSync('dataPost', s)
         wx.navigateTo({
             url: 'classified2',
         })

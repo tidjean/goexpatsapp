@@ -327,6 +327,7 @@
                     <button bindtap='uncollapse' wx:elif='{{collapse == "collapse"}}'>
                         <image src="/pictures/buttons/readmore.png"></image> Read more</button>
                 </view>
+                <view class="separator "></view>
             </view>
 
             <view class="map_cont " wx:if="{{place.jr_longitude != '' && place.jr_latitude != ''}}">

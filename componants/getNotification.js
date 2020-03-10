@@ -26,7 +26,6 @@ Component({
     methods: {
         notif: function(e) {
             var that = this
-            console.log(that.data)
             if (!that.data.anonymous) {
                 wx.getSetting({
                     withSubscriptions: true,
@@ -40,14 +39,13 @@ Component({
                             wx.requestSubscribeMessage({
                                 tmplIds: [
                                     app.globalData.subscription['accept'],
-                                    // app.globalData.subscription['reject']
+                                    app.globalData.subscription['reject']
                                 ],
                                 complete: function() {
                                     app.redirect(that.data.redirection)
                                 }
                             })
                         } else {
-                            console.log('already give')
                             app.redirect(that.data.redirection)
                         }
                     }
@@ -62,4 +60,18 @@ Component({
             })
         }
     },
+    ready: function () {
+        var that = this
+        if (that.data.anonymous) {
+            wx.showModal({
+                title: 'Complete',
+                content: 'Thank for your comment, we will review it very soon.',
+                showCancel: false,
+                confirmText: 'Ok',
+                success: function(res) {},
+                fail: function(res) {},
+                complete: function(res) {},
+            })
+        }
+    }
 })

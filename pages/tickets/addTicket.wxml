@@ -20,6 +20,12 @@
                     <input placeholder="Title" data-field="title" bindinput="onChange"></input>
                 </wux-field>
             </wux-cell>
+            <wux-cell>
+                <wux-field name="Your wechat ID">
+                    <!-- <wux-input label="title" data-field="title" bind:change="onChange" /> -->
+                    <input placeholder="Your wechat ID" data-field="contact" bindinput="onChange"></input>
+                </wux-field>
+            </wux-cell>
             <wux-cell title="Expiration date" extra="{{ticket.expire}}" bind:click="openCalendar"></wux-cell>
             <wux-cell>
                 <wux-field name="ticket_qttperuser">

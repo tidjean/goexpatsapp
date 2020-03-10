@@ -446,7 +446,6 @@ Page({
 
     collapse() {
         var that = this
-        console.log('iiii')
         var q = wx.createSelectorQuery()
         q.select('#desc').boundingClientRect()
         q.exec((restRect) => {

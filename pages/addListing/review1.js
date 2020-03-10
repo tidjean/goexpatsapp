@@ -166,79 +166,80 @@ Page({
         //send the request
         var url = 'object=content&action=add';
         var s = wx.getStorageSync('dataPost')
+        user.getUser(function(userData) {
+            app.callApi({
+                url: url,
+                data: s,
+                method: 'POST',
+                success: function(res) {
 
-        app.callApi({
-            url: url,
-            data: s,
-            method: 'POST',
-            success: function(res) {
+                    var returnData = res.data.obj;
 
-                var returnData = res.data.obj;
+                    if (res.data.success) {
 
-                if (res.data.success) {
+                        //define retrunr URL
+                        var urlR = '/pages/index/index';
 
-                    //define retrunr URL
-                    var urlR = '/pages/index/index';
+                        //upload the images if there is some
+                        var images = wx.getStorageSync('images');
+                        if (images.length) {
+                            var type = '';
+                            type = 'listing';
 
-                    //upload the images if there is some
-                    var images = wx.getStorageSync('images');
-                    if (images.length) {
-                        var type = '';
-                        type = 'listing';
+                            var uploadTask = [];
+                            var countUpFinished = 0
+                            var totalCount = images.length
+                            for (var i = 0; i < images.length; i++) {
 
-                        var uploadTask = [];
-                        var countUpFinished = 0
-                        var totalCount = images.length
-                        for (var i = 0; i < images.length; i++) {
-
-                            //send to the server
-                            uploadTask[i] = wx.uploadFile({
-                                url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=add&listing_id=' + res.data.obj.id + '&user_id=' + userData.uid + '&type=' + type,
-                                filePath: images[i],
-                                name: 'file',
-                                success: function(res) {
-                                    var data = JSON.parse(res.data)
-                                    if (data.success == false) {
-                                        wx.showModal({
-                                            title: 'Error',
-                                            content: data.message,
-                                            confirmText: 'Ok',
-                                            showCancel: false
-                                        })
+                                //send to the server
+                                uploadTask[i] = wx.uploadFile({
+                                    url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=add&listing_id=' + res.data.obj.id + '&user_id=' + userData.uid + '&type=' + type,
+                                    filePath: images[i],
+                                    name: 'file',
+                                    success: function(res) {
+                                        var data = JSON.parse(res.data)
+                                        if (data.success == false) {
+                                            wx.showModal({
+                                                title: 'Error',
+                                                content: data.message,
+                                                confirmText: 'Ok',
+                                                showCancel: false
+                                            })
+                                        }
+                                        countUpFinished++
+                                        if (countUpFinished == totalCount) {
+                                            app.loading(false)
+                                            that.setData({
+                                                notification: true
+                                            })
+                                        }
                                     }
-                                    countUpFinished++
-                                    if (countUpFinished == totalCount) {
-                                        app.loading(false)
-                                        that.setData({
-                                            notification: true
-                                        })
-                                    }
-                                }
+                                })
+                            }
+                        } else {
+                            app.loading(false)
+                            that.setData({
+                                notification: true
                             })
                         }
                     } else {
-                        app.loading(false)
-                        that.setData({
-                            notification: true
-                        })
-                    }
-                } else {
-                    wx.hideLoading();
-                    wx.hideNavigationBarLoading();
+                        wx.hideLoading();
+                        wx.hideNavigationBarLoading();
 
-                    wx.showModal({
-                        title: 'Error',
-                        content: res.data.message,
-                        confirmText: 'Ok',
-                        complete: function() {
-                            wx.hideLoading();
-                            wx: wx.hideNavigationBarLoading();
-                        }
-                    });
-                }
-            },
-            fail: function(res) {},
-            complete: function(res) {},
+                        wx.showModal({
+                            title: 'Error',
+                            content: res.data.message,
+                            confirmText: 'Ok',
+                            complete: function() {
+                                wx.hideLoading();
+                                wx: wx.hideNavigationBarLoading();
+                            }
+                        });
+                    }
+                },
+                fail: function(res) {},
+                complete: function(res) {},
+            })
         })
     },
     //redirect after the content was added

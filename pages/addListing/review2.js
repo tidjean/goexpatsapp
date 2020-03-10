@@ -31,6 +31,7 @@ Page({
         var that = this
         var url = 'object=content&action=add';
         var s = wx.getStorageSync('dataPost')
+        user.getUser(function (userData) {
         app.callApi({
             url: url,
             data: s,
@@ -100,6 +101,7 @@ Page({
             },
             fail: function(res) {},
             complete: function(res) {},
+            })
         })
     },
 

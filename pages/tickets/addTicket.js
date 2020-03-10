@@ -21,8 +21,8 @@ Page({
             price: 0,
             image: '',
             ticket_qttperuser: -1,
-            listing:{
-                title:'Preview'
+            listing: {
+                title: 'Preview'
             }
         },
         types: ['voucher', 'discount', 'addpoint', 'sell'],
@@ -86,7 +86,7 @@ Page({
         }
         var ticket = that.data.ticket
         ticket[field] = value
-        if (field == 'quantity'){
+        if (field == 'quantity') {
             ticket[left] = value
         }
         that.setData({
@@ -97,7 +97,7 @@ Page({
                 value: v,
                 cursor: pos
             }
-        } 
+        }
     },
     addPicture() {
         var that = this;
@@ -117,6 +117,9 @@ Page({
     formSubmit() {
         var that = this
         var ticket = that.data.ticket
+        that.setData({
+            calendar: false
+        })
         if (ticket.type == '') {
             wx.showModal({
                 title: 'Error',

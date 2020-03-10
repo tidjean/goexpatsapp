@@ -22,12 +22,21 @@
             </view>
             <view class="separator"></view>
 
+            <view class="still" wx:if="{{ticket.claim == 'claim'}}">
+                <view>There is {{ticket.leftTotal}} ticket(s) available. </view>
+                <view>You can have {{ticket.leftTotalUser}} tickets. </view>
+                <view>You can claim {{ticket.left}} ticket(s).</view>
+            </view>
             <view class="still" wx:if="{{ticket.claim == 'buy'}}">
-                You can buy {{ticket.left}} ticket(s).
+                <view>There is {{ticket.leftTotal}} ticket(s) available. </view>
+                <view>You can have {{ticket.leftTotalUser}} tickets. </view>
+                <view>You can buy {{ticket.left}} ticket(s).</view>
             </view>
-            <view class="still" wx:elif="{{ ticket.left >= 1 }}">
-                Use left : {{ticket.left}}
-            </view>
+            <!-- <view class="still" wx:elif="{{ ticket.left >= 1 }}">
+                <view>There is {{ticket.leftTotal}} ticket(s) available. </view>
+                <view>You can have {{ticket.leftTotalUser}} tickets. </view>
+                <view>Use left {{ticket.left}} ticket(s).</view>
+            </view> -->
             <view class="expire">
                 Expire date : {{ticket.expire}}
             </view>
@@ -38,7 +47,7 @@
 
                     <view class="buyTicket" bindtap="buyTicket" data-ticket="{{index}}" wx:if="{{ticket.left > 0}}">
                         <view class="nbTicket" wx:if="{{ticket.left > 0}}" data-ticket="{{index}}" catchtap='removeTicket'>-</view>{{ticket.nb}}
-                        <view class="nbTicket" catchtap='addTicket' data-ticket="{{index}}" wx:if="ticket.left > 0}}">+</view> ticket ({{ticket.left}} Left) : {{ticket.price * ticket.nb / 100}}元
+                        <view class="nbTicket" catchtap='addTicket' data-ticket="{{index}}" wx:if="ticket.left > 0}}">+</view> ticket ({{ticket.left}} Left) : ¥{{ticket.price * ticket.nb / 100}}
                     </view>
 
                     <view wx:elif="{{ticket.left <= 0}}">
@@ -82,4 +91,10 @@
         </view>
     </view>
     <view class="separator"></view>
+
+    <view wx:if="{{isAdmin}}">
+        <view>Wechat id : {{ticket.contact.wechatid}}</view>
+        <view>Email : {{ticket.contact.email}}</view>
+        <view>Name : {{ticket.contact.name}}</view>
+    </view>
 </view>
