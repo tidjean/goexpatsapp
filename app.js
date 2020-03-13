@@ -1,15 +1,15 @@
 //app.js
 App({
-    onLaunch: function() {
+    onLaunch: function () {
         wx.loadFontFace({
             family: 'Varela Round',
             source: 'url("https://tianjin.goexpats.com/components/com_goexpatsapi/ticketfont.ttf")',
-            complete: function(r) {
+            complete: function (r) {
                 console.log('rrr', r)
             }
         })
     },
-    getUserInfo: function(cb) {
+    getUserInfo: function (cb) {
         var that = this
         if (this.globalData.userInfo) {
             typeof cb == "function" && cb(this.globalData.userInfo)
@@ -17,7 +17,7 @@ App({
             //调用登录接口
             wx.getUserInfo({
                 withCredentials: false,
-                success: function(res) {
+                success: function (res) {
                     that.globalData.userInfo = res.userInfo
                     typeof cb == "function" && cb(that.globalData.userInfo)
                 }
@@ -30,7 +30,7 @@ App({
         var app = getApp()
         var user = require('/services/user.js')
 
-        user.getUser(function(userData) {
+        user.getUser(function (userData) {
             data.url = app.globalData.urlApi + 'index.php?option=com_goexpatsapi&' + data.url + '&code=' + userData.wechatId + '&session=' + app.globalData.session
             wx.request(data)
         })
@@ -49,7 +49,7 @@ App({
         }
     },
     //redirect after post
-    redirect: function(red = '') {
+    redirect: function (red = '') {
         if (red == '') {
             wx.redirectTo({
                 url: '/pages/index/index',
@@ -66,10 +66,10 @@ App({
     globalData: {
         session: '',
         askUser: false,
-        urlApi: "https://dev.goexpats.com/",
+        urlApi: "https://tianjin.goexpats.com/",
         imagePath: 'images/',
-        subDomain: 'dev',
-        title: "Dev",
+        subDomain: 'tianjin',
+        title: "Tianjin",
         getNotification: false,
         subscription: {
             accept: "fyzLcNHbdGKHFh-PA6p6RtXk4doDWGb3N4rSTswUx4U",
