@@ -1,64 +1,27 @@
-<svg id="cutting" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 150 150">
+<svg id="add_your_content" data-name="add your content" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 140 140.11">
   <defs>
-    <filter id="AI_FlouGaussien_2" name="AI_FlouGaussien_2">
-      <feGaussianBlur stdDeviation="1"/>
-    </filter>
-    <linearGradient id="Dégradé_sans_nom_19" data-name="Dégradé sans nom 19" x1="863.28" y1="135.49" x2="968.89" y2="135.49" gradientUnits="userSpaceOnUse">
+    <linearGradient id="Dégradé_sans_nom_20" data-name="Dégradé sans nom 20" x1="483.73" y1="1182.07" x2="597.37" y2="1182.07" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#5377bb"/>
-      <stop offset="1" stop-color="#5c5ca9"/>
+      <stop offset="0.58" stop-color="#3180bf"/>
+      <stop offset="1" stop-color="#1588c3"/>
     </linearGradient>
-        <linearGradient id="Dégradé_sans_nom_20" x1="50%" y1="0%" x2="50%" y2="100%" > 
-            
-            <stop offset="0%" stop-color="#7A5FFF">
-                <animate attributeName="stop-color" values="#7A5FFF; #01FF89; #7A5FFF" dur="4s" repeatCount="indefinite"></animate>
-            </stop>
-
-            <stop offset="100%" stop-color="#01FF89">
-                <animate attributeName="stop-color" values="#01FF89; #7A5FFF; #01FF89" dur="4s" repeatCount="indefinite"></animate>
-            </stop>
-
-        </linearGradient> 
-
-
-    <linearGradient id="Dégradé_sans_nom_19-2" x1="851.04" y1="135.49" x2="980.03" y2="135.49" xlink:href="#Dégradé_sans_nom_19"/>
-    <linearGradient id="Dégradé_sans_nom_19-3" x1="952.48" y1="90.91" x2="960.55" y2="90.91" xlink:href="#Dégradé_sans_nom_19"/>
-    <linearGradient id="Dégradé_sans_nom_19-4" x1="962.9" y1="102.99" x2="970.96" y2="102.99" xlink:href="#Dégradé_sans_nom_19"/>
-    <linearGradient id="Dégradé_sans_nom_19-5" x1="969.32" y1="116.83" x2="977.38" y2="116.83" xlink:href="#Dégradé_sans_nom_19"/>
+    <filter id="AI_FlouGaussien_4" name="AI_FlouGaussien_4" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <linearGradient id="Dégradé_sans_nom_20-2" x1="597.43" y1="1162.08" x2="606.65" y2="1162.08" xlink:href="#Dégradé_sans_nom_20"/>
+    <linearGradient id="Dégradé_sans_nom_20-3" x1="590.92" y1="1147.1" x2="599.6" y2="1147.1" xlink:href="#Dégradé_sans_nom_20"/>
+    <linearGradient id="Dégradé_sans_nom_20-4" x1="579.54" y1="1134.29" x2="588.76" y2="1134.29" xlink:href="#Dégradé_sans_nom_20"/>
+    <linearGradient id="Dégradé_sans_nom_20-5" x1="470.55" y1="1182.07" x2="609.36" y2="1182.07" xlink:href="#Dégradé_sans_nom_20"/>
   </defs>
-  <title>plus</title>
-  <path d="M917.09,83.69a52.8,52.8,0,1,0,52.8,52.8A52.82,52.82,0,0,0,917.09,83.69Zm0,100.13a47.33,47.33,0,1,1,47.33-47.33A47.34,47.34,0,0,1,917.09,183.82Z" transform="translate(-840.54 -60.49)" fill="#242d67" filter="url(#AI_FlouGaussien_2)"/>
+  <title>add</title>
   <g>
-    <path d="M962.33,136.08a45.85,45.85,0,1,1-45.85-45.85A45.85,45.85,0,0,1,962.33,136.08Zm-7.29-4H921.49V98.55c0-2.2-1.65-3.85-4.4-3.85a3.76,3.76,0,0,0-3.85,3.85V132.1H879.69a4.34,4.34,0,0,0-4.4,4.4,4,4,0,0,0,4.4,4.4h33.55v33.55c0,2.2,1.65,4.4,3.85,4.4a4.34,4.34,0,0,0,4.4-4.4V140.9H955a4,4,0,0,0,4.4-4.4A4.34,4.34,0,0,0,955,132.1Z" transform="translate(-840.54 -60.49)" fill="#242d67" filter="url(#AI_FlouGaussien_2)"/>
-    <path d="M916.09,82.69a52.8,52.8,0,1,0,52.8,52.8A52.82,52.82,0,0,0,916.09,82.69Zm42.35,52.8a4,4,0,0,1-4.4,4.4H920.49v33.55a4.34,4.34,0,0,1-4.4,4.4c-2.2,0-3.85-2.2-3.85-4.4V139.89H878.68a4,4,0,0,1-4.4-4.4,4.34,4.34,0,0,1,4.4-4.4h33.55V97.54a3.76,3.76,0,0,1,3.85-3.85c2.75,0,4.4,1.65,4.4,3.85v33.55H954A4.34,4.34,0,0,1,958.44,135.49Z" transform="translate(-840.54 -60.49)" fill="url(#Dégradé_sans_nom_19)"/>
-
-</g>
-
- <g>
-  <g filter="url(#AI_FlouGaussien_2)">
-    <path d="M977,129.44a4,4,0,0,0-4,4v3a56.44,56.44,0,1,1-56.43-56.44,55.64,55.64,0,0,1,23.68,5,11,11,0,0,1,2.52,1.51,4.24,4.24,0,0,0,5.54-2c1-2,0-4-2-5A11,11,0,0,0,943.75,78a63.13,63.13,0,0,0-27.21-6A64.5,64.5,0,1,0,981,136.5V133C981,131,979,129.44,977,129.44Z" transform="translate(-840.54 -60.49)" fill="#242d67"/>
-    <path d="M967.94,108.28a4,4,0,0,0,4-4c0-2.52-1.51-4.54-4-4.54s-4,2-4,4.54A4,4,0,0,0,967.94,108.28Z" transform="translate(-840.54 -60.49)" fill="#242d67"/>
-    <path d="M974.36,122.11a4,4,0,0,0,4-4c0-2.52-1.51-4.54-4-4.54s-4,2-4,4.54A4,4,0,0,0,974.36,122.11Z" transform="translate(-840.54 -60.49)" fill="#242d67"/>
-    <path d="M957.52,96.2a4,4,0,0,0,4-4c0-2.52-1.51-4.54-4-4.54s-4,2-4,4.54A4,4,0,0,0,957.52,96.2Z" transform="translate(-840.54 -60.49)" fill="#242d67"/>
-
- </g>
-
- 
-  <path d="M976,128.44a4,4,0,0,0-4,4v3a56.44,56.44,0,1,1-56.43-56.44,55.64,55.64,0,0,1,23.68,5,11,11,0,0,1,2.52,1.51,4.24,4.24,0,0,0,5.54-2c1-2,0-4-2-5A11,11,0,0,0,942.75,77a63.13,63.13,0,0,0-27.21-6,64.5,64.5,0,1,0,64.5,64.5V132C980,129.95,978,128.44,976,128.44Z" transform="translate(-840.54 -60.49)" fill="url(#Dégradé_sans_nom_20)"/>
-<animateTransform
-            attributeName="transform"
-            begin="0s"
-            dur="20s"
-            type="rotate"
-            from="0 75 75"
-            to="360 75 75"
-            repeatCount="indefinite"
-        />   
-
-  <path d="M956.52,95.19a4,4,0,0,0,4-4c0-2.52-1.51-4.54-4-4.54s-4,2-4,4.54A4,4,0,0,0,956.52,95.19Z" transform="translate(-840.54 -60.49)" fill="url(#Dégradé_sans_nom_20)"/>
-  <path d="M966.93,107.27a4,4,0,0,0,4-4c0-2.52-1.51-4.54-4-4.54s-4,2-4,4.54A4,4,0,0,0,966.93,107.27Z" transform="translate(-840.54 -60.49)" fill="url(#Dégradé_sans_nom_20)"/>
-  <path d="M973.35,121.11a4,4,0,0,0,4-4c0-2.52-1.51-4.54-4-4.54s-4,2-4,4.54A4,4,0,0,0,973.35,121.11Z" transform="translate(-840.54 -60.49)" fill="url(#Dégradé_sans_nom_20)"/>
- </g>
-
-
-  <rect width="150" height="150" fill="none"/>
+    <path d="M540.55,1125.25a56.82,56.82,0,1,0,56.82,56.82A56.84,56.84,0,0,0,540.55,1125.25Zm45.58,56.82a4.36,4.36,0,0,1-4.73,4.73H545.28v36.11a4.67,4.67,0,0,1-4.73,4.74c-2.37,0-4.14-2.37-4.14-4.74v-36.11H500.3a4.36,4.36,0,0,1-4.73-4.73,4.67,4.67,0,0,1,4.73-4.74H536.4v-36.11a4,4,0,0,1,4.14-4.14c3,0,4.73,1.78,4.73,4.14v36.11h36.11A4.67,4.67,0,0,1,586.12,1182.07Z" transform="translate(-470.55 -1112.67)" fill="url(#Dégradé_sans_nom_20)"/>
+    <g opacity="0.3" filter="url(#AI_FlouGaussien_4)">
+      <path d="M606.21,1175.78a4.28,4.28,0,0,0-4.34,4.34v3.25a60.73,60.73,0,1,1-60.73-60.73,59.87,59.87,0,0,1,25.48,5.42,11.86,11.86,0,0,1,2.71,1.63,4.56,4.56,0,0,0,6-2.17c1.08-2.17,0-4.34-2.17-5.42a11.87,11.87,0,0,0-2.71-1.63,67.94,67.94,0,0,0-29.28-6.51,69.4,69.4,0,1,0,69.4,69.41v-3.8C610.55,1177.41,608.38,1175.78,606.21,1175.78Z" transform="translate(-470.55 -1112.67)" fill="#414042"/>
+    </g>
+    <path d="M597.43,1162a6.69,6.69,0,0,0,2.17,4.34,7.52,7.52,0,0,0,4.88,0,6.69,6.69,0,0,0,2.17-4.34,4.56,4.56,0,0,0-2.17-3.8,4.06,4.06,0,0,0-4.88,0A4.56,4.56,0,0,0,597.43,1162Z" transform="translate(-470.55 -1112.67)" fill="url(#Dégradé_sans_nom_20-2)"/>
+    <path d="M595.26,1151.71a4.28,4.28,0,0,0,4.34-4.34c0-2.71-1.63-4.88-4.34-4.88s-4.34,2.17-4.34,4.88A4.28,4.28,0,0,0,595.26,1151.71Z" transform="translate(-470.55 -1112.67)" fill="url(#Dégradé_sans_nom_20-3)"/>
+    <path d="M581.71,1138.15a4.07,4.07,0,0,0,4.88,0,4.56,4.56,0,0,0,2.17-3.8,6.7,6.7,0,0,0-2.17-4.34,7.53,7.53,0,0,0-4.88,0,6.7,6.7,0,0,0-2.17,4.34A4.56,4.56,0,0,0,581.71,1138.15Z" transform="translate(-470.55 -1112.67)" fill="url(#Dégradé_sans_nom_20-4)"/>
+    <path d="M605,1174.48a4.28,4.28,0,0,0-4.34,4.34v3.25A60.73,60.73,0,1,1,540,1121.34a59.87,59.87,0,0,1,25.48,5.42,11.86,11.86,0,0,1,2.71,1.63,4.56,4.56,0,0,0,6-2.17c1.08-2.17,0-4.34-2.17-5.42a11.87,11.87,0,0,0-2.71-1.63,67.94,67.94,0,0,0-29.28-6.51,69.4,69.4,0,1,0,69.4,69.41v-3.8C609.36,1176.11,607.19,1174.48,605,1174.48Z" transform="translate(-470.55 -1112.67)" fill="url(#Dégradé_sans_nom_20-5)"/>
+  </g>
 </svg>

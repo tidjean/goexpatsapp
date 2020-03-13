@@ -12,8 +12,16 @@
     <view wx:if='{{ticket.id > 0}}'>
 
         <view class="bulle2">
-            <image wx:if="{{ticket.listing.type == 'place'}}" bindtap='goPlace' data-id='{{ticket.listing.id}}' class="deco" src='{{ticket.image}}'></image>
-            <image wx:if="{{ticket.listing.type == 'event'}}" bindtap='goEvent' data-id='{{ticket.listing.id}}' class="deco" src='{{ticket.image}}'></image>
+            <image wx:if="{{ticket.listing.type == 'place'}}" bindtap='goPlace' data-id='{{ticket.listing.id}}' class="deco" src='{{ticket.image}}' mode="aspectFit"></image>
+            <image wx:if="{{ticket.listing.type == 'event'}}" bindtap='goEvent' data-id='{{ticket.listing.id}}' class="deco" src='{{ticket.image}}' mode="aspectFit"></image>
+            <view class="points" wx:if="{{ticket.type == 'addpoint'}}">
+                <view wx:for="{{ticket.point_reddemedArray}}" class="point_reddemed">
+                    <image mode="aspectFill" src="../../pictures/infos_icons/coche.svg"> </image>
+                </view>
+                <view wx:for="{{ticket.point_togetArray}}" class="toget">
+                    <image mode="aspectFill" src="../../pictures/infos_icons/nocoche.svg"> </image>
+                </view>
+            </view>
             <view class="title">
                 {{ticket.listing.title}} - {{ticket.title}}
             </view>
@@ -22,7 +30,7 @@
             </view>
             <view class="separator"></view>
 
-            <view class="still" wx:if="{{ticket.claim == 'claim'}}">
+            <!-- <view class="still" wx:if="{{ticket.claim == 'claim'}}">
                 <view>There is {{ticket.leftTotal}} ticket(s) available. </view>
                 <view>You can have {{ticket.leftTotalUser}} tickets. </view>
                 <view>You can claim {{ticket.left}} ticket(s).</view>
@@ -31,7 +39,7 @@
                 <view>There is {{ticket.leftTotal}} ticket(s) available. </view>
                 <view>You can have {{ticket.leftTotalUser}} tickets. </view>
                 <view>You can buy {{ticket.left}} ticket(s).</view>
-            </view>
+            </view> -->
             <!-- <view class="still" wx:elif="{{ ticket.left >= 1 }}">
                 <view>There is {{ticket.leftTotal}} ticket(s) available. </view>
                 <view>You can have {{ticket.leftTotalUser}} tickets. </view>
@@ -45,12 +53,12 @@
             <view class="qrcode">
                 <view wx:if="{{ticket.claim == 'buy'}}">
 
-                    <view class="buyTicket" bindtap="buyTicket" data-ticket="{{index}}" wx:if="{{ticket.left > 0}}">
-                        <view class="nbTicket" wx:if="{{ticket.left > 0}}" data-ticket="{{index}}" catchtap='removeTicket'>-</view>{{ticket.nb}}
-                        <view class="nbTicket" catchtap='addTicket' data-ticket="{{index}}" wx:if="ticket.left > 0}}">+</view> ticket ({{ticket.left}} Left) : ¥{{ticket.price * ticket.nb / 100}}
+                    <view class="buyTicket" bindtap="buyTicket" data-ticket="{{index}}" wx:if="{{ticket.left != 0}}">
+                        <view class="nbTicket" wx:if="{{ticket.left != 0}}" data-ticket="{{index}}" catchtap='removeTicket'>-</view>{{ticket.nb}}
+                        <view class="nbTicket" catchtap='addTicket' data-ticket="{{index}}" wx:if="ticket.left !=  0}}">+</view> ticket ({{ticket.left}} Left) : ¥{{ticket.price * ticket.nb / 100}}
                     </view>
 
-                    <view wx:elif="{{ticket.left <= 0}}">
+                    <view wx:elif="{{ticket.left == 0}}">
                         Tickets sold out
                     </view>
                 </view>

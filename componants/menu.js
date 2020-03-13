@@ -15,7 +15,8 @@ Component({
         submenuH: Number,
         accountImg: String,
         animationData: Object,
-        isAdmin: Boolean
+        isAdmin: Boolean,
+        connected: String
     },
 
     /**
@@ -31,7 +32,8 @@ Component({
         submenuH: 0,
         accountImg: '../pictures/menu/account.svg',
         animationData: {},
-        isAdmin: false
+        isAdmin: false,
+        connected: ''
     },
 
     /**
@@ -86,13 +88,13 @@ Component({
                 url: '../classifieds/classifieds?type=second-hand-sales'
             })
         },
-        goRoomate: function (event) {
+        goRoomate: function(event) {
             this.openClose()
             wx.redirectTo({
                 url: '../classifieds/classifieds?type=roomate'
             })
         },
-        goJobSeeker: function (event) {
+        goJobSeeker: function(event) {
             this.openClose()
             wx.redirectTo({
                 url: '../classifieds/classifieds?type=looking-for-a-job'
@@ -143,7 +145,7 @@ Component({
                 url: '/pages/report/report',
             })
         },
-        moderations: function () {
+        moderations: function() {
             wx.redirectTo({
                 url: '/pages/moderation/moderation',
             })
@@ -262,10 +264,11 @@ Component({
             if (userData.account == 'registered') {
                 var version = Math.floor((Math.random() * 100) + 1);
                 var url = app.globalData.urlApi + app.globalData.imagePath + 'profile/' + userData.uid + '.png?v=' + version;
-
+                var connected = 'connected'
                 that.setData({
                     isAdmin: userData.is_admin,
                     accountImg: url,
+                    connected,
                     nbNotic: userData.notificationNb
                 })
             }

@@ -54,3 +54,24 @@
     width: 35px;
     display: inline-block;
 }
+
+.points {
+    width: 100%;
+}
+
+.toget {
+    width: 10%;
+    height: 10vw;
+    display: inline-block;
+}
+
+.point_reddemed {
+    width: 10%;
+    height: 10vw;
+    display: inline-block;
+}
+
+.points image {
+    width: 100%;
+    height: 100%;
+}

@@ -71,7 +71,8 @@ Page({
     },
     addTicket: function(e) {
         var that = this;
-        if (that.data.ticket.nb < that.data.ticket.left) {
+        console.log(that.data.ticket.left)
+        if (that.data.ticket.left == 'Unlimited' || that.data.ticket.nb < that.data.ticket.left) {
             that.data.ticket.nb += 1;
             this.setData({
                 ticket: that.data.ticket
@@ -253,7 +254,7 @@ Page({
         return {
             title: 'Wallet',
             imageUrl: '/pictures/menu/wallet.png',
-            path: 'pages/tickets/tiket',
+            path: '/pages/tickets/tiket',
             success: function(res) {},
             fail: function(res) {}
         }

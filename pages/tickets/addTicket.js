@@ -69,10 +69,10 @@ Page({
         var field = e.currentTarget.dataset.field
         var value = e.detail.value
         var pos = e.detail.cursor
+        var v = value
 
         if (field == 'price') {
             value = parseInt(value.replace('.', ''), 10) + ""
-            var v = value
             if (v.length == 1) {
                 v = '0.0' + value
                 pos = 4
@@ -83,18 +83,37 @@ Page({
                 v = v.substr(0, v.length - 2) + '.' + v.substr(value.length - 2, v.length)
                 pos = e.detail.cursor + 1
             }
+        } else if (field == 'point_toget') {
+            if (value > 10) {
+                value = 10
+                v = 10
+            }
         }
+
         var ticket = that.data.ticket
         ticket[field] = value
+
         if (field == 'quantity') {
-            ticket[left] = value
+            ticket.left = value
+            console.log('+++')
+            if (value < 1 && ticket.type == 'voucher') {
+                ticket.type = 'discount'
+            } else if (value > 0 && ticket.type == 'discount') {
+                ticket.type = 'voucher'
+            }
         }
         that.setData({
             ticket
         })
-        if (field == 'price') {
+
+        if (field == 'price' || field == 'point_toget') {
             return {
                 value: v,
+                cursor: pos
+            }
+        } else if (field == 'quantity' && value <= 0) {
+            return {
+                value: '',
                 cursor: pos
             }
         }
@@ -158,6 +177,13 @@ Page({
                 wx.showModal({
                     title: 'Error',
                     content: 'Please input this field(s) : ' + fields.join(', '),
+                    confirmText: 'Ok',
+                    showCancel: false
+                })
+            } else if(ticket.ticket_qttperuser > ticket.quantity) {
+                wx.showModal({
+                    title: 'Error',
+                    content: 'Quantity per user cannot be superior than the total quantity.',
                     confirmText: 'Ok',
                     showCancel: false
                 })

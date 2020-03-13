@@ -26,13 +26,16 @@ Page({
             wx.redirectTo({
                 url: '../account/account',
             })
+        } else if (typeof options.type != 'undefined' && options.type == 'ticket') {
+            wx.redirectTo({
+                url: '/pages/tickets/tikets'
+            })
         } else {
             app.callApi({
                 url: 'object=content&action=getRedirect&id=' + options.id,
                 success: function(res) {
                     var returnData = res.data.obj;
                     var urlR = '';
-
                     switch (returnData.type) {
                         case 'directory':
                             urlR = '/pages/places/place?id=' + returnData.id;
@@ -54,7 +57,11 @@ Page({
                         url: urlR
                     })
                 },
-                fail: function(res) {},
+                fail: function(res) {
+                    wx.redirectTo({
+                        url: '../account/account'
+                    })
+                },
                 complete: function(res) {},
             })
         }

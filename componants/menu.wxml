@@ -12,42 +12,42 @@
 
 <view id="fixBMenu" class="fixBMenu">
     <view class="bar-menu">
-        <view class="separator"></view>
         <view bindtap="goIndex" class="display-menu-item">
             <button class='share' plain="0">
                 <image src="../pictures/menu/home.svg"></image>
-                <text class="text_link">Home</text>
+                <!-- <text class="text_link">Home</text> -->
             </button>
         </view>
         <view class="display-menu-item">
             <button class='share' open-type="share" plain="0">
                 <image src='../pictures/menu/share.svg'></image>
-                <text class="text_link">Share</text>
+                <!-- <text class="text_link">Share</text> -->
             </button>
         </view>
 
         <view class="display-menu-item" disable-scroll="{{true}}" bindtouchmove="slide" bindtap="openClose">
             <button class='share' plain="0">
                 <image src='../pictures/menu/menu.svg'></image>
-                <text class="text_link" wx:if="{{position=='top'}}">Close menu</text>
-                <text class="text_link" wx:else>Open menu</text>
+                <!-- <text class="text_link" wx:if="{{position=='top'}}">Close menu</text> -->
+                <!-- <text class="text_link" wx:else>Open menu</text> -->
             </button>
         </view>
 
         <view bindtap="goTickets" class="display-menu-item">
             <button class='share' plain="0">
                 <image src="../pictures/menu/wallet.svg"></image>
-                <text class="text_link">Wallet</text>
+                <!-- <text class="text_link">Wallet</text> -->
             </button>
         </view>
-        <view bindtap="goMyaccount" class="display-menu-item avatar">
+        <view bindtap="goMyaccount" class="display-menu-item avatar {{connected}}">
             <button class='share' plain="0">
-                <wux-badge count="{{nbNotic}}">
+                <wux-badge count="{{nbNotic}}" wux-class="badgeS">
                     <image src="{{accountImg}}"></image>
                 </wux-badge>
-                <text class="text_link">Account</text>
+                <!-- <text class="text_link">Account</text> -->
             </button>
         </view>
+        <view class="separator"></view>
     </view>
     <view class="separator"></view>
     <view class="separator"></view>

@@ -261,8 +261,7 @@ Page({
     },
     goNotificaion(e) {
         wx.navigateTo({
-            url: '../page/go?id=' + e.currentTarget.dataset.id,
-            complete: (r) => console.log(r)
+            url: '../page/go?id=' + e.currentTarget.dataset.id ,
         })
     },
     subscribe() {

@@ -30,7 +30,19 @@ Component({
             app.user = null
             if (e.detail.userInfo) {
                 user.getUser(function(userData) {
-                    user.createAccount()
+                    if (userData.account == 'noregistered') {
+                        user.createAccount()
+                    } else {
+                        var page = getCurrentPages()[getCurrentPages().length - 1]
+                        var url = '/' + page.route + '?'
+                        for (var o in page.options) {
+                            url += o + '=' + page.options[o] + '&'
+                        }
+
+                        wx.redirectTo({
+                            url,
+                        })
+                    }
                 })
             } else {
                 app.loading(false)

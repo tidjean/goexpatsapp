@@ -8,7 +8,6 @@
         var that = this
         app.globalData.askUser = true
         var session = '';
-        console.log(app.globalData.session)
         if (app.globalData.session == '') {
             app.globalData.session = makeSession();
         }
@@ -56,7 +55,9 @@
                                         tmp.session = session;
                                         app.user = tmp;
                                         app.globalData.askUser = false
-                                        fnExec(app.user);
+                                        if (typeof fnExec == 'function') {
+                                            fnExec(app.user);
+                                        }
                                     },
                                     fail: function() {
                                         app.user = {
@@ -74,7 +75,6 @@
                                 })
                             },
                             fail: function(r) {
-                                console.log(r, '1')
 
                                 app.user = {
                                     nickName: 'nouser',
@@ -86,14 +86,15 @@
                                     is_admin: false
                                 };
                                 app.globalData.askUser = false
-                                fnExec(app.user);
+                                if (typeof fnExec == 'function') {
+                                    fnExec(app.user);
+                                }
                             }
                         });
                     },
                 })
             },
             fail: function(r) {
-                console.log(r)
                 app.user = {
                     wechatId: 'undefined',
                     nickName: 'nouser',

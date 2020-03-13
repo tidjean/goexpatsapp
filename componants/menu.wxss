@@ -9,7 +9,7 @@
     display: inline-block;
     color: #4878c0;
     vertical-align: top;
-    background-image: url('https://dev.goexpats.com/ombre.svg');
+    /* background-image: url('https://dev.goexpats.com/ombre.svg'); */
 }
 
 .menu-item image {
@@ -83,6 +83,7 @@ menu {
     line-height: inherit;
     color: #4878c0;
     border: 1px solid transparent !important;
+    width: 100%;
 }
 
 .share text {
@@ -128,12 +129,21 @@ image.banner {
 }
 
 .display-menu-item image {
-    width: 30px;
-    height: 30px;
+    width: 100%;
+    height: 20vw;
 }
 
 .avatar image {
-    border-radius: 25px;
+    border-radius: 20vw;
+}
+
+.connected {
+    top: 3vw;
+}
+
+.connected image {
+    width: 50%;
+    height: 10vw;
 }
 
 .postHidden {
@@ -203,4 +213,8 @@ image.banner {
 .addContent image {
     width: 70px;
     height: 70px;
+}
+
+.badgeS {
+    display: block;
 }

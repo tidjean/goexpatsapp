@@ -6,10 +6,10 @@
 
     <form bindsubmit="formSubmit">
         <wux-checkbox-group name="type" value="{{typeIndex}}" title="Type" bind:change="onChangeType">
-            <wux-checkbox title="Voucher" label="give a limited voucher" value="voucher" color="#5dc6a7" />
-            <wux-checkbox title="Discount" label="give inlimited discount" value="discount" color="#5fc2f6" />
-            <wux-checkbox title="Fidelity" label="Create a fidelity card" value="addpoint" color="#f5ae5b" />
-            <wux-checkbox title="Ticket" label="Sell limited ticket" value="sell" color="#ef6666" />
+            <!-- <wux-checkbox title="Promo" label="Send a promo to your communauty" value="voucher" color="#5dc6a7" /> -->
+            <wux-checkbox title="Promo" label="Send a promo to your communauty" value="discount" color="#c7166b" />
+            <wux-checkbox title="Fidelity" label="Create a fidelity card" value="addpoint" color="#f6891f" />
+            <wux-checkbox title="Ticket" label="Sell limited ticket" value="sell" color="#2a3f88" />
         </wux-checkbox-group>
         <view class="separator"></view>
 
@@ -30,13 +30,13 @@
             <wux-cell>
                 <wux-field name="ticket_qttperuser">
                     <!-- <wux-input label="Qty/user" type="number" data-field="ticket_qttperuser" bind:change="onChange" /> -->
-                    <input placeholder="Qty/user" type="number" data-field="ticket_qttperuser" bindinput="onChange"></input>
+                    <input placeholder="Qty/user (Leave empty for unlimited)" type="number" data-field="ticket_qttperuser" bindinput="onChange"></input>
                 </wux-field>
             </wux-cell>
-            <wux-cell wx:if="{{ticket.type != 'discount'}}">
+            <wux-cell wx:if="{{ticket.type != 'addpoint'}}">
                 <wux-field name="qty">
                     <!-- <wux-input label="Qty total" type="number" data-field="quantity" bind:change="onChange" /> -->
-                    <input placeholder="Qty total" type="number" data-field="quantity" bindinput="onChange"></input>
+                    <input placeholder="Qty total (Leave empty for unlimited)" type="number" data-field="quantity" bindinput="onChange"></input>
                 </wux-field>
             </wux-cell>
             <wux-cell wx:if="{{ticket.type == 'addpoint'}}">

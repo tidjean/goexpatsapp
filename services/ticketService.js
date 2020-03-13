@@ -55,13 +55,7 @@ function buy(mid, nb, fnRet) {
                                     cancelText: "Stay",
                                     confirmText: "View",
                                     success: function(res2) {
-                                        if (res2.confirm) {
-                                            wx.navigateTo({
-                                                url: '../tickets/tikets?currentTab=ticket',
-                                            });
-                                        } else {
-                                            fnRet()
-                                        }
+                                        fnRet()
                                     }
                                 });
                             },
