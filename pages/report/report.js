@@ -23,17 +23,17 @@ Page({
             title: 'Loading ....',
             mask: true
         });
-        var pages = getCurrentPages();
-        var pageTmp = pages[pages.length - 2];
-        var page = {
-            route: pageTmp.route,
-            params: pageTmp.options
-        }
+        // var pages = getCurrentPages();
+        // var pageTmp = pages[pages.length - 2];
+        // var page = {
+        //     route: pageTmp.route,
+        //     params: pageTmp.options
+        // }
 
         var userData = user.getUser();
         var data = {
             report: e.detail.value.report,
-            page: page,
+            // page: page,
             user: userData.nickName,
             userId: userData.uid
         }
@@ -73,13 +73,6 @@ Page({
             session: userData.session,
             time: new Date().toISOString().slice(0, 19).replace('T', ' ')
         }
-
-        app.callApi({
-            url: 'object=content&action=counter',
-            data: data,
-            method: 'POST',
-            dataType: 'json',
-        })
     },
 
     /**

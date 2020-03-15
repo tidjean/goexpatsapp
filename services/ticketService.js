@@ -105,47 +105,16 @@ function claim(mid, claimLeft) {
                         wx.showModal({
                             title: claims + 'claim(s) left',
                             content: 'After claiming this voucher you will have ' + (claims - 1) + ' left to claim.',
-                            showCancel: true,
-                            cancelText: 'No',
+                            showCancel: false,
                             confirmText: 'Ok',
                             success: function(res) {
                                 if (res.confirm) {
                                     app.loading()
-                                    user.getUser(function(userData) {
-                                        if (userData.account != 'registered') {
-                                            app.loading(false)
-                                            var page = getCurrentPages()[getCurrentPages().length - 1]
-                                            page.setData({
-                                                login: true
-                                            })
-                                        } else {
-                                            app.callApi({
-                                                url: 'object=ticket&action=claim&id=' + mid,
-                                                success: function(res) {
-                                                    app.loading(false)
 
-                                                    if (res.data.success) {
-                                                        wx.navigateTo({
-                                                            url: '/pages/tickets/ticket?id=' + res.data.obj.id,
-                                                        })
-                                                    } else {
-                                                        wx.showModal({
-                                                            title: 'Error',
-                                                            content: res.data.message,
-                                                            showCancel: false,
-                                                            confirmText: 'Ok',
-                                                            success: function(res) {
-                                                                wx.navigateTo({
-                                                                    url: '/pages/tickets/tikets',
-                                                                })
-                                                            },
-                                                            fail: function(res) {},
-                                                            complete: function(res) {},
-                                                        })
-                                                    }
-                                                }
-                                            })
-                                        }
+                                    app.loading(false)
+                                    var page = getCurrentPages()[getCurrentPages().length - 1]
+                                    page.setData({
+                                        login: true
                                     })
                                 }
                             },
