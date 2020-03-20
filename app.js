@@ -1,13 +1,13 @@
 //app.js
 App({
     onLaunch: function() {
-        wx.loadFontFace({
-            family: 'Varela Round',
-            source: 'url("https://tianjin.goexpats.com/components/com_goexpatsapi/ticketfont.ttf")',
-            complete: function(r) {
-                console.log('rrr', r)
-            }
-        })
+        // wx.loadFontFace({
+        //     family: 'Varela Round',
+        //     source: 'url("https://dev.goexpats.com/components/com_goexpatsapi/123.woff")',
+        //     complete: function(r) {
+        //         console.log('rrr', r)
+        //     }
+        // })
     },
     getUserInfo: function(cb) {
         var that = this
@@ -61,6 +61,22 @@ App({
         }
         wx.removeStorageSync('dataPost')
         wx.removeStorageSync('images')
+    },
+
+    refresh() {
+        var pages = getCurrentPages()
+        var page = pages[pages.length - 1]
+        var url = "/" + page.route + "?"
+
+        for (let key in page.options) {
+            if (page.options.hasOwnProperty(key)) {
+                url = url + key + "=" + page.options[key] + "&"
+            }
+        }
+        console.log(url)
+        wx.redirectTo({
+            url
+        })
     },
 
     globalData: {

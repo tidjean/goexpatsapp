@@ -58,24 +58,9 @@ Page({
                     url: 'object=ticket&action=scan&id=' + options.id + '&wecheck=' + options.wecheck,
                     success: function(res) {
                         var title = ''
-                        if (res.data.success) {
-                            that.setData({
-                                message: res.data.message
-                            })
-                        } else {
-                            wx.showModal({
-                                title: 'Error',
-                                content: res.data.message,
-                                showCancel: false,
-                                confirmText: 'Ok',
-                                success: function(res) {
-                                    wx.redirectTo({
-                                        url: '/pages/tickets/tikets',
-                                    })
-                                },
-                            })
-                        }
-
+                        that.setData({
+                            message: res.data.message
+                        })
                     }
                 })
             }

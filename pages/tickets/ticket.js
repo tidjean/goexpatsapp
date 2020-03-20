@@ -254,7 +254,7 @@ Page({
         return {
             title: 'Wallet',
             imageUrl: '/pictures/menu/wallet.png',
-            path: '/pages/tickets/tiket',
+            path: '/pages/tickets/tikets',
             success: function(res) {},
             fail: function(res) {}
         }

@@ -13,10 +13,4 @@
             Scan
         </button>
     </view>
-    <view wx:else>
-        <image src='../../pictures/buttons/scan.gif'></image>
-        <image src='../../pictures/buttons/scan2.gif'></image>
-        <image src='../../pictures/buttons/scan3.gif'></image>
-    </view>
-
 </view>

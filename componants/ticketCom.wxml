@@ -57,10 +57,10 @@
         <image class="qrcodeImg" src="{{ticket.qrImage}}" mode="aspectFit" catchtap='showQr'></image>
     </view>
     <view class="points" wx:if="{{ticket.type == 'addpoint'}}">
-        <view wx:for="{{ticket.point_reddemedArray}}" class="point_reddemed">
+        <view wx:for="{{ticket.point_reddemedArray}}" wx:key="$index" class="point_reddemed">
             <image mode="aspectFill" src="../pictures/infos_icons/coche.svg"> </image>
         </view>
-        <view wx:for="{{ticket.point_togetArray}}" class="toget">
+        <view wx:for="{{ticket.point_togetArray}}" wx:key="$index" class="toget">
             <image mode="aspectFill" src="../pictures/infos_icons/nocoche.svg"> </image>
         </view>
     </view>

@@ -28,7 +28,7 @@
 
         <view wx:if="{{reviews.length > 0}}">
             <view class="title">
-                Last reviews
+                Latest reviews
                 <text class="more" bindtap='goReviews'>More ></text>
             </view>
             <swiper class="reviews" circular interval="3500" autoplay>

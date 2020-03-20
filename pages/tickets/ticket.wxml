@@ -30,21 +30,6 @@
             </view>
             <view class="separator"></view>
 
-            <!-- <view class="still" wx:if="{{ticket.claim == 'claim'}}">
-                <view>There is {{ticket.leftTotal}} ticket(s) available. </view>
-                <view>You can have {{ticket.leftTotalUser}} tickets. </view>
-                <view>You can claim {{ticket.left}} ticket(s).</view>
-            </view>
-            <view class="still" wx:if="{{ticket.claim == 'buy'}}">
-                <view>There is {{ticket.leftTotal}} ticket(s) available. </view>
-                <view>You can have {{ticket.leftTotalUser}} tickets. </view>
-                <view>You can buy {{ticket.left}} ticket(s).</view>
-            </view> -->
-            <!-- <view class="still" wx:elif="{{ ticket.left >= 1 }}">
-                <view>There is {{ticket.leftTotal}} ticket(s) available. </view>
-                <view>You can have {{ticket.leftTotalUser}} tickets. </view>
-                <view>Use left {{ticket.left}} ticket(s).</view>
-            </view> -->
             <view class="expire">
                 Expire date : {{ticket.expire}}
             </view>
