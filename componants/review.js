@@ -109,7 +109,7 @@ Component({
             app.loading()
             app.callApi({
                 url: 'object=review&action=validate&id=' + that.data.art.id,
-                success: function (res) {
+                success: function(res) {
                     var pages = getCurrentPages();
                     var page = pages[pages.length - 1];
                     var red = "/" + page.route + "?id=" + page.options.id;
