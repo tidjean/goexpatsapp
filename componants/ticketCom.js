@@ -7,7 +7,8 @@ Component({
      */
     properties: {
         ticket: Object,
-        login: Boolean
+        login: Boolean,
+        showBuyNumber: Boolean
     },
 
     /**
@@ -15,7 +16,8 @@ Component({
      */
     data: {
         ticket: {},
-        login: false
+        login: false,
+        showBuyNumber: false,
     },
 
     /**
@@ -43,24 +45,28 @@ Component({
                     switch (that.data.ticket.claim) {
                         case "buy":
                             if (that.data.ticket.left > 0 || that.data.ticket.left == 'Unlimited') {
-                                wx.showModal({
-                                    title: 'Buy ticket(s)',
-                                    content: 'Do you want to buy one or more ticket?',
-                                    showCancel: true,
-                                    cancelText: 'One',
-                                    confirmText: 'More',
-                                    success: function(res) {
-                                        if (res.confirm) {
-                                            wx.navigateTo({
-                                                url: '../tickets/ticket?mid=' + that.data.ticket.id
-                                            })
-                                        } else {
-                                            var ticket = require('../services/ticketService.js');
-                                            ticket.buy(that.data.ticket.id, 1, function() {})
-                                        }
-                                    },
-                                    fail: function(res) {},
-                                    complete: function(res) {},
+                                // wx.showModal({
+                                //     title: 'Buy ticket(s)',
+                                //     content: 'Do you want to buy one or more ticket?',
+                                //     showCancel: true,
+                                //     cancelText: 'One',
+                                //     confirmText: 'More',
+                                //     success: function(res) {
+                                //         if (res.confirm) {
+                                //             wx.navigateTo({
+                                //                 url: '../tickets/ticket?mid=' + that.data.ticket.id
+                                //             })
+                                //         } else {
+                                //             var ticket = require('../services/ticketService.js');
+                                //             ticket.buy(that.data.ticket.id, 1, function() {})
+                                //         }
+                                //     },
+                                //     fail: function(res) {},
+                                //     complete: function(res) {},
+                                // })
+                                that.setData({
+                                    nbTicket: 1,
+                                    showBuyNumber: true
                                 })
                             }
                             break;
@@ -84,5 +90,26 @@ Component({
                 }
             })
         },
+        onChangeNbTicket: function(e) {
+            this.setData({
+                nbTicket: e.detail.value,
+            })
+        },
+        onClosePopupTicket: function(){
+            this.setData({
+                showBuyNumber: false
+            })
+        },
+        buy: function() {
+            var ticket = require('../services/ticketService.js');
+            var that = this
+            if (typeof that.data.nbTicket == 'undefined') {
+                that.setData({
+                    nbTicket: 1
+                })
+            }
+
+            ticket.buy(that.data.ticket.id, that.data.nbTicket, function() {})
+        }
     }
 })

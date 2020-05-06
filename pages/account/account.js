@@ -209,6 +209,14 @@ Page({
                         user: userData
                     });
                     app.callApi({
+                        url: 'object=user&action=getNotification',
+                        success: function (res) {
+                            that.setData({
+                                notifications: res.data.obj
+                            });
+                        }
+                    })
+                    app.callApi({
                         url: 'object=user&action=getContent',
                         success: function(res) {
                             var u = userData;
@@ -264,30 +272,6 @@ Page({
             url: '../page/go?id=' + e.currentTarget.dataset.id ,
         })
     },
-    subscribe() {
-        wx.getSetting({
-            withSubscriptions: true,
-            success(res) {
-                console.log('ll', res.subscriptionsSetting)
-
-                if (typeof res.subscriptionsSetting == 'undefined' || typeof res.subscriptionsSetting.itemSettings == 'undefined' || 
-                typeof res.subscriptionsSetting.itemSettings[app.globalData.subscription['accept']] == 'undefined' || 
-                typeof res.subscriptionsSetting.itemSettings[app.globalData.subscription['reject']] == 'undefined' || 
-                res.subscriptionsSetting.itemSettings[app.globalData.subscription['accept']] != 'accept' || 
-                res.subscriptionsSetting.itemSettings[app.globalData.subscription['reject']] != 'accept') {
-                    wx.requestSubscribeMessage({
-                        tmplIds: [
-                            app.globalData.subscription['accept'],
-                            app.globalData.subscription['reject']
-                        ],
-                        complete(res) {
-                            console.log('s', res)
-                        }
-                    })
-                }
-            }
-        })
-    },
     /**
      * 生命周期函数--监听页面加载
      */
@@ -330,19 +314,7 @@ Page({
                 });
                 app.loading();
 
-                //ask to change the login and email
-                // if (userData.forceEmail) {
-                //     var closeNotification = $wuxNotification().show({
-                //         title: 'Missing information',
-                //         text: 'Your informations are not complete, please enter them!!!',
-                //         duration: 60000,
-                //         onClick(data) {
-                //             closeNotification();
-                //         },
-                //     })
-                // }
-
-                app.callApi({
+                 app.callApi({
                     url: 'object=user&action=getContent',
                     success: function(res) {
                         var content = {};

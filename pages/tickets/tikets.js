@@ -56,7 +56,6 @@ Page({
         wx.scanCode({
             onlyFromCamera: true,
             success: function(res) {
-                console.log(res)
                 if (typeof res.path == 'undefined') {
                     wx.showModal({
                         title: 'Error',
@@ -125,6 +124,14 @@ Page({
      * 生命周期函数--监听页面加载
      */
     onLoad: function(options) {
+        // wx.loadFontFace({
+        //     family: 'Varela Round',
+        //     source: 'url("https://dev.goexpats.com/components/com_goexpatsapi/123.woff")',
+        //     complete: function (r) {
+        //         console.log('rrr', r)
+        //     }
+        // })
+
         var that = this;
         wx.showLoading({
             title: 'Loading',

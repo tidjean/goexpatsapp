@@ -50,12 +50,11 @@ function buy(mid, nb, fnRet) {
 
                                 wx.showModal({
                                     title: 'Transaction succeed',
-                                    content: 'Thank you for your purchase you will find your ticket in the Wallet. Do you want to stay on the event page or display your ticket?',
-                                    showCancel: true,
-                                    cancelText: "Stay",
-                                    confirmText: "View",
+                                    content: 'Thank you for your purchase you will find your ticket in the Wallet.',
+                                    showCancel: false,
+                                    confirmText: "Ok",
                                     success: function(res2) {
-                                        fnRet()
+                                        app.refresh()
                                     }
                                 });
                             },
@@ -82,7 +81,9 @@ function buy(mid, nb, fnRet) {
 
 function claim(mid, claimLeft) {
     user.getUser((userData) => {
+        console.log(userData)
         if (userData.account != 'registered') {
+            console.log('1231')
             wx.hideLoading();
             wx.hideNavigationBarLoading();
             var page = getCurrentPages()[getCurrentPages().length - 1]
@@ -90,6 +91,8 @@ function claim(mid, claimLeft) {
                 login: true
             })
         } else {
+            console.log('12356465')
+
             app.callApi({
                 url: 'object=ticket&action=getClaim',
                 success: function(resClaim) {
@@ -106,48 +109,109 @@ function claim(mid, claimLeft) {
                             title: claims + 'claim(s) left',
                             content: 'After claiming this voucher you will have ' + (claims - 1) + ' left to claim.',
                             showCancel: true,
+
                             cancelText: 'No',
+
                             confirmText: 'Ok',
+
                             success: function(res) {
+
                                 if (res.confirm) {
+
                                     app.loading()
+
                                     user.getUser(function(userData) {
+
                                         if (userData.account != 'registered') {
+
                                             app.loading(false)
-                                            var page = getCurrentPages()[getCurrentPages().length - 1]
-                                            page.setData({
-                                                login: true
-                                            })
-                                        } else {
-                                            app.callApi({
-                                                url: 'object=ticket&action=claim&id=' + mid,
+
+                                            wx.showModal({
+
+                                                title: 'Account does not exist',
+
+                                                content: 'Please create an account before make your purchase.',
+
+                                                confirmText: "Ok",
+
+                                                showCancel: false,
+
                                                 success: function(res) {
+
+                                                    if (res.confirm) {
+
+                                                        wx.navigateTo({
+
+                                                            url: '../account/account'
+
+                                                        })
+
+                                                    }
+
+                                                }
+
+                                            })
+
+                                        } else {
+
+                                            app.callApi({
+
+                                                url: 'object=ticket&action=claim&id=' + mid,
+
+                                                success: function(res) {
+
                                                     app.loading(false)
 
+
+
                                                     if (res.data.success) {
+
                                                         wx.navigateTo({
+
                                                             url: '/pages/tickets/ticket?id=' + res.data.obj.id,
+
                                                         })
+
                                                     } else {
+
                                                         wx.showModal({
+
                                                             title: 'Error',
+
                                                             content: res.data.message,
+
                                                             showCancel: false,
+
                                                             confirmText: 'Ok',
+
                                                             success: function(res) {
+
                                                                 wx.navigateTo({
+
                                                                     url: '/pages/tickets/tikets',
+
                                                                 })
+
                                                             },
+
                                                             fail: function(res) {},
+
                                                             complete: function(res) {},
+
                                                         })
+
                                                     }
+
                                                 }
+
                                             })
+
                                         }
+
                                     })
+
                                 }
+
                             },
                             fail: function(res) {},
                             complete: function(res) {},

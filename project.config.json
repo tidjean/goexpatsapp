@@ -56,7 +56,7 @@
 					"id": 0,
 					"name": "place",
 					"pathName": "pages/places/place",
-					"query": "id=2931",
+					"query": "id= 2554",
 					"scene": null
 				},
 				{
@@ -150,7 +150,7 @@
 					"id": 14,
 					"name": "Go",
 					"pathName": "pages/page/go",
-					"query": "id=7664",
+					"query": "id=7978&wv=1",
 					"scene": null
 				},
 				{

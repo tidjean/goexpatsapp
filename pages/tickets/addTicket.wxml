@@ -36,7 +36,7 @@
             <wux-cell wx:if="{{ticket.type != 'addpoint'}}">
                 <wux-field name="qty">
                     <!-- <wux-input label="Qty total" type="number" data-field="quantity" bind:change="onChange" /> -->
-                    <input placeholder="Qty total (Leave empty for unlimited)" type="number" data-field="quantity" bindinput="onChange"></input>
+                    <input placeholder="Qty total (Leave empty for unlimited)" type="number" data-field="quantity" bindinput="onChange" value="{{ticket.quantity}}"></input>
                 </wux-field>
             </wux-cell>
             <wux-cell wx:if="{{ticket.type == 'addpoint'}}">

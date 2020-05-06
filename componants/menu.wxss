@@ -142,7 +142,7 @@ image.banner {
 }
 
 .connected image {
-    width: 50%;
+    width: 100%;
     height: 10vw;
 }
 
@@ -217,4 +217,9 @@ image.banner {
 
 .badgeS {
     display: block;
+    margin: auto;
+}
+
+.connected .badgeS {
+    width: 50%;
 }

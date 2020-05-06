@@ -205,8 +205,12 @@ map {
     height: 13px;
 }
 
-.vote button.disable {
-    background: gray;
+.voted {
+    color: #4878c0;
+}
+
+.disable {
+    color: gray;
 }
 
 .manage button {

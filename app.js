@@ -63,6 +63,22 @@ App({
         wx.removeStorageSync('images')
     },
 
+    refresh() {
+        var pages = getCurrentPages()
+        var page = pages[pages.length - 1]
+        var url = "/" + page.route + "?"
+
+        for (let key in page.options) {
+            if (page.options.hasOwnProperty(key)) {
+                url = url + key + "=" + page.options[key] + "&"
+            }
+        }
+        console.log(url)
+        wx.redirectTo({
+            url
+        })
+    },
+
     globalData: {
         session: '',
         askUser: false,

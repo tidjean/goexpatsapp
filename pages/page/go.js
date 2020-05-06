@@ -36,6 +36,12 @@ Page({
                 success: function(res) {
                     var returnData = res.data.obj;
                     var urlR = '';
+                    if (typeof options.wv != 'undefined' && options.wv == 1 && returnData.readmoreWechat != '') {
+                        var url = encodeURIComponent(returnData.readmoreWechat);
+                        wx.navigateTo({
+                            url: '../page/iframe?url=' + url + '&title=' + returnData.title
+                        })
+                    }
                     switch (returnData.type) {
                         case 'directory':
                             urlR = '/pages/places/place?id=' + returnData.id;

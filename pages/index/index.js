@@ -70,7 +70,21 @@ Page({
                 break;
         }
     },
-    onLoad: function() {
+    onLoad: function(options) {
+
+        var scene = decodeURIComponent(options.scene)
+        if (typeof scene != 'undefined') {
+            scene = scene.split('TT')
+            if (scene[0] == 'scan') {
+                wx.redirectTo({
+                    url: '../tickets/scan?id=' + scene[1],
+                })
+            } else if (scene[0] == 'adduser') {
+                wx.redirectTo({
+                    url: '../tickets/addUser?id=' + scene[1],
+                })
+            }
+        }
         var that = this;
         wx.showNavigationBarLoading();
         user.getUser(function(userData) {

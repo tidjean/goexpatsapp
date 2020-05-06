@@ -15,6 +15,7 @@ Page({
         ticket: {
             type: '',
             title: '',
+            contact: '',
             expire: '',
             conditions: '',
             point_toget: '',
@@ -27,13 +28,13 @@ Page({
         },
         types: ['voucher', 'discount', 'addpoint', 'sell'],
         typeIndex: [],
-        title: 'asdf',
         date: ''
     },
     onChangeType(e) {
         var that = this
         var ticket = that.data.ticket
         ticket.type = e.detail.value
+       
         that.setData({
             ticket,
             typeIndex: [e.detail.value]
@@ -72,15 +73,16 @@ Page({
         var v = value
 
         if (field == 'price') {
-            value = parseInt(value.replace('.', ''), 10) + ""
+            v = parseInt(value.replace('.', ''), 10) + ""
+            value = v
             if (v.length == 1) {
-                v = '0.0' + value
+                v = '0.0' + v
                 pos = 4
             } else if (v.length == 2) {
-                v = '0.' + value
+                v = '0.' + v
                 pos = 4
             } else {
-                v = v.substr(0, v.length - 2) + '.' + v.substr(value.length - 2, v.length)
+                v = v.substr(0, v.length - 2) + '.' + v.substr(v.length - 2, v.length)
                 pos = e.detail.cursor + 1
             }
         } else if (field == 'point_toget') {
@@ -95,7 +97,6 @@ Page({
 
         if (field == 'quantity') {
             ticket.left = value
-            console.log('+++')
             if (value < 1 && ticket.type == 'voucher') {
                 ticket.type = 'discount'
             } else if (value > 0 && ticket.type == 'discount') {
@@ -151,6 +152,9 @@ Page({
             if (ticket.title == '') {
                 fields.push('title')
             }
+            if (ticket.contact == '') {
+                fields.push('Wechat ID')
+            }
             if (ticket.conditions == '') {
                 fields.push('conditions')
             }
@@ -180,7 +184,7 @@ Page({
                     confirmText: 'Ok',
                     showCancel: false
                 })
-            } else if(ticket.ticket_qttperuser > ticket.quantity) {
+            } else if (ticket.quantity != '' && ticket.quantity != -1 && parseInt(ticket.ticket_qttperuser) > parseInt(ticket.quantity)) {
                 wx.showModal({
                     title: 'Error',
                     content: 'Quantity per user cannot be superior than the total quantity.',

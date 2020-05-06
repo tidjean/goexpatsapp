@@ -94,6 +94,7 @@
         "wux-checkbox": "../../dist/checkbox/index",
         "wux-textarea": "../../dist/textarea/index",
         "wux-popup": "../../dist/popup/index",
-        "wux-notification": "../../dist/notification/index"
+        "wux-notification": "../../dist/notification/index",
+        "wux-input-number": "../../dist/input-number/index"
     }
 }
