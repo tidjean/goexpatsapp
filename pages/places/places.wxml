@@ -37,7 +37,7 @@
 
     <view class="padding">
         <view wx:if="{{vote.id > 0 }}" class="bulle">
-            This category has a vote, please select the best one for the title of : {{vote.title}} You can vote once and cannot change it later.
+            You can vote for your favorite place in the category: {{vote.title}}. All votes are final.
         </view>
         <view class="separator"></view>
         <view class="art-list">

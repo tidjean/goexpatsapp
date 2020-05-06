@@ -64,4 +64,16 @@
             <image mode="aspectFill" src="../pictures/infos_icons/nocoche.svg"> </image>
         </view>
     </view>
+
+
 </view>
+<wux-popup closable position="bottom" visible="{{ showBuyNumber }}" bind:close="onClosePopupTicket" zIndex="99999">
+    <wux-cell-group title="Buy your ticket(s)">
+        <wux-cell hover-class="none" title="{{ticket.title}} ({{ticket.left}} left) - ¥{{ticket.price * nbTicket / 100}}"></wux-cell>
+        <wux-cell hover-class="none" title="Quantity:">
+            <wux-input-number default-value="1" min="1" max="{{ ticket.left }}" slot="footer" bind:change="onChangeNbTicket" shape="circle" /></wux-cell>
+        <wux-cell hover-class="none">
+            <button bindtap="buy" class="buy">Buy</button>
+        </wux-cell>
+    </wux-cell-group>
+</wux-popup>

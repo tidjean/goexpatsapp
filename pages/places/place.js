@@ -251,7 +251,8 @@ Page({
         })
     },
     vote: function(event) {
-        var that = this;
+        var that = this
+        app.loading()
         var data = {
             listing_id: this.data.place.id,
             master_id: event.currentTarget.dataset.id
@@ -259,49 +260,25 @@ Page({
 
         user.getUser(function(userData) {
             if (userData.account == 'noregistered' || userData.account == 'noPermission') {
-                wx.showModal({
-                    title: 'Need to be register',
-                    content: 'Please create or link your account first to be abble to vote',
-                    showCancel: true,
-                    cancelText: 'No',
-                    confirmText: 'Ok',
-                    success: function(res) {
-                        if (res.confirm) {
-                            wx.navigateTo({
-                                url: '/pages/account/account',
-                            })
-                        }
-                    },
+                app.loading(false)
+                that.setData({
+                    login: true
                 })
             } else {
-                wx.showLoading({
-                    title: 'Loading ....',
-                    mask: true
-                });
                 wx.showNavigationBarLoading();
                 app.callApi({
                     url: 'object=place&action=vote',
                     data: data,
                     method: 'POST',
                     success: function(res) {
+                        app.loading()
+                        that.getPlace(that.data.place.id)
                         wx.showModal({
                             title: 'Thank you',
                             content: 'Thank you for your vote',
                             confirmText: 'you\'re welcome',
                             showCancel: false,
-                            complete: function(res) {
-                                if (res.confirm) {
-                                    wx.navigateTo({
-                                        url: '../places/place?id=' + that.data.place.id
-                                    })
-                                }
-                            },
                         })
-                    },
-                    fail: function(res) {},
-                    complete: function(res) {
-                        wx.hideLoading();
-                        wx.hideNavigationBarLoading();
                     },
                 })
             }
@@ -407,11 +384,7 @@ Page({
                     login: true
                 })
             } else {
-                wx.showLoading({
-                    title: 'Loading ....',
-                    mask: true
-                });
-                wx.showNavigationBarLoading();
+                app.loading()
                 app.callApi({
                     url: 'object=place&action=like&id=' + that.data.place.id,
                     success: function(res) {
@@ -428,8 +401,7 @@ Page({
                         })
                     },
                     complete: function(res) {
-                        wx.hideLoading();
-                        wx.hideNavigationBarLoading();
+                        app.loading(false)
                     },
                 })
             }

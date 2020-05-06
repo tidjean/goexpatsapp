@@ -56,7 +56,6 @@ Page({
         wx.scanCode({
             onlyFromCamera: true,
             success: function(res) {
-                console.log(res)
                 if (typeof res.path == 'undefined') {
                     wx.showModal({
                         title: 'Error',

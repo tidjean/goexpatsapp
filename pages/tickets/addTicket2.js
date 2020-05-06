@@ -25,6 +25,9 @@ Page({
         ticket.related_entry = e.currentTarget.dataset.id
         wx.setStorageSync('ticket', ticket)
         app.loading()
+        if (ticket.type == 'addpoint') {
+            ticket.quantity = -1
+        }
         app.callApi({
             url: 'object=ticket&action=add',
             data: {

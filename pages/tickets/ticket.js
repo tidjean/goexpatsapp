@@ -38,7 +38,6 @@ Page({
     },
     addUser() {
         var that = this
-        console.log(that.data)
         app.loading()
         var url = 'object=ticket&action=getAddUserQRCode&id=' + that.data.ticket.mid
         if (that.data.claim != false) {
@@ -62,6 +61,14 @@ Page({
     },
     buyTicket() {
         var that = this
+        that.data.ticket.nb = 1
+        that.setData({
+            ticket: that.data.ticket,
+            showBuyNumber: true
+        })
+    },
+    buy() {
+        var that = this
         var ticket = require('../../services/ticketService.js');
         ticket.buy(that.data.ticket.id, that.data.ticket.nb, function() {
             wx.navigateTo({
@@ -69,9 +76,21 @@ Page({
             })
         })
     },
+
+    onChangeNbTicket: function (e) {
+        var that = this
+        that.data.ticket.nb = e.detail.value
+        this.setData({
+            ticket: that.data.ticket 
+        })
+    },
+    onClosePopupTicket: function () {
+        this.setData({
+            showBuyNumber: false
+        })
+    },
     addTicket: function(e) {
         var that = this;
-        console.log(that.data.ticket.left)
         if (that.data.ticket.left == 'Unlimited' || that.data.ticket.nb < that.data.ticket.left) {
             that.data.ticket.nb += 1;
             this.setData({
@@ -105,12 +124,8 @@ Page({
                         success: function(res) {
                             app.loading(false)
                             var pages = getCurrentPages();
-                            console.log('/' + pages[pages.length - 1].route)
                             wx.navigateTo({
-                                url: '/' + pages[pages.length - 1].route + "?id=" + that.data.ticket.id,
-                                complete: function(res) {
-                                    console.log(res)
-                                }
+                                url: '/' + pages[pages.length - 1].route + "?id=" + that.data.ticket.id
                             })
                         }
                     });

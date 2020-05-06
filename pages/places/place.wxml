@@ -189,13 +189,13 @@
 
         <view wx:if="{{place.votes.length > 0}}" class="bulle">
             <view wx:for="{{place.votes}}" wx:for-item="vote" wx:key="id">
-                {{vote.title}}:
+                Vote for : {{vote.title}}
                 <button catchtap='vote' wx:if="{{vote.myvote == null}}" data-id='{{vote.id}}'>
                     <image src="/pictures/buttons/vote.png"></image> Vote</button>
-                <button wx:if="{{vote.myvote.listing_id == place.id}}">
-                    <image src="/pictures/buttons/vote.png"></image> Voted!</button>
-                <button wx:if="{{vote.myvote != null && vote.myvote.listing_id != place.id}}" class="disable">
-                    <image src="/pictures/buttons/vote.png"></image> Voted</button>
+                <view wx:if="{{vote.myvote.listing_id == place.id}}" class="voted">
+                    Already voted!</view>
+                <view wx:if="{{vote.myvote != null && vote.myvote.listing_id != place.id}}" class="disable">
+                    Already voted</view>
             </view>
         </view>
         <view class="separator"></view>
