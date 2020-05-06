@@ -14,16 +14,12 @@ Page({
         currentTab: 'infos',
         longTitle: 'short',
         user: {},
-        classColapseAttending: 'close'
+        classColapseAttending: 'close',
+        load: true
     },
     gotoPlace: function(event) {
         wx.navigateTo({
             url: '../places/place?id=' + this.data.event.location.id
-        })
-    },
-    goticket: function(event) {
-        wx.navigateTo({
-            url: '../tickets/ticket?id=' + event.currentTarget.dataset.ticketid,
         })
     },
     tab: function(event) {
@@ -100,11 +96,6 @@ Page({
             url: '../' + where + '/' + where
         });
     },
-    goDesc: function() {
-        wx.navigateTo({
-            url: '../page/description?id=' + this.data.event.id
-        })
-    },
     goWechatDesc: function() {
         var url = encodeURIComponent(this.data.event.readmoreWechat);
         wx.navigateTo({
@@ -146,155 +137,6 @@ Page({
                 event: that.data.event
             })
         }
-    },
-    buyTicket: function(e) {
-        var that = this;
-        var index = e.currentTarget.dataset.ticket;
-        wx.showLoading({
-            title: 'Loading',
-            mask: true
-        });
-        wx.showNavigationBarLoading();
-
-        user.getUser(function(userData) {
-            if (userData.account != 'registered') {
-                wx.hideLoading();
-                wx.hideNavigationBarLoading();
-                wx.showModal({
-                    title: 'Account does not exist',
-                    content: 'Please create an account before make your purchase.',
-                    confirmText: "Ok",
-                    showCancel: false,
-                    success: function(res) {
-                        if (res.confirm) {
-                            wx.navigateTo({
-                                url: '../account/account'
-                            })
-                        }
-                    }
-                })
-            } else {
-                function makeid() {
-                    var text = "";
-                    var possible = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-                    for (var i = 0; i < 32; i++)
-                        text += possible.charAt(Math.floor(Math.random() * possible.length));
-                    return text;
-                }
-
-                var key = 'tianjintidjeanpeterqwe123ASDcool';
-
-                var data = {};
-                data.openid = userData.wechatId;
-                data.title = that.data.event.tickets[index].title_ticket;
-                data.price = that.data.event.tickets[index].price * that.data.event.tickets[index].nb;
-                data.nb = that.data.event.tickets[index].nb;
-                data.mer = that.data.event.tickets[index];
-                data.userId = userData.uid;
-
-                app.callApi({
-                    url: 'object=ticket&action=prepaid',
-                    data: data,
-                    header: {},
-                    method: 'POST',
-                    success: function(resPrepaid) {
-                        var timeStamp = Math.floor(Date.now() / 1000);
-                        var nonceStr = makeid();
-                        wx.hideLoading();
-                        wx.hideNavigationBarLoading();
-                        wx.requestPayment({
-                            timeStamp: resPrepaid.data.timeStamp,
-                            nonceStr: resPrepaid.data.nonceStr,
-                            package: resPrepaid.data.package,
-                            signType: 'MD5',
-                            paySign: resPrepaid.data.paySign,
-                            success: function(resPayed) {
-
-                                //add a counter 
-                                var date = Date.now();
-                                var dataCounter = {
-                                    userId: userData.uid,
-                                    url: '/ticket/paid',
-                                    params: resPayed,
-                                    session: userData.session,
-                                    time: new Date().toISOString().slice(0, 19).replace('T', ' ')
-                                }
-
-                                app.callApi({
-                                    url: 'object=content&action=counter',
-                                    data: dataCounter,
-                                    method: 'POST',
-                                    dataType: 'json',
-                                })
-
-                                var dataTicket = that.data.event.tickets[index];
-                                dataTicket.userId = userData.uid;
-                                dataTicket.timeStamp = resPrepaid.data.timeStamp;
-                                dataTicket.nb = that.data.event.tickets[index].nb;
-                                app.callApi({
-                                    url: 'object=ticket&action=buy',
-                                    data: dataTicket,
-                                    method: 'POST',
-                                    success: function(res) {
-
-
-                                        //add a counter 
-                                        var date = Date.now();
-                                        dataCounter = {
-                                            userId: userData.uid,
-                                            url: '/ticket/created',
-                                            params: 'ticketId : ' + res.data.obj.id,
-                                            session: userData.session,
-                                            time: new Date().toISOString().slice(0, 19).replace('T', ' ')
-                                        }
-                                        app.callApi({
-                                            url: 'object=content&action=counter',
-                                            data: dataCounter,
-                                            method: 'POST',
-                                            dataType: 'json',
-                                        })
-
-                                        wx.showModal({
-                                            title: 'Transaction succeed',
-                                            content: 'Thank you for your purchase you will find your ticket in the Wallet. Do you want to stay on the event page or display your ticket?',
-                                            showCancel: true,
-                                            cancelText: "Stay",
-                                            confirmText: "View",
-                                            success: function(res2) {
-                                                if (res2.confirm) {
-                                                    if (res.data.obj.id.length > 1) {
-                                                        wx.navigateTo({
-                                                            url: '../tickets/tikets?currentTab=ticket',
-                                                        });
-                                                    } else {
-                                                        wx.navigateTo({
-                                                            url: '../tickets/ticket?id=' + res.data.obj.id,
-                                                        });
-                                                    }
-                                                } else {
-                                                    user.getUser(function(userData) {
-                                                        that.getEvent(that.data.event.id, userData.wechatId);
-                                                    });
-                                                }
-                                            }
-                                        });
-                                    },
-                                    fail: function(res) {},
-                                    complete: function(res) {},
-                                })
-                            },
-                            fail: function(res) {},
-                        })
-                    },
-                    fail: function(res) {
-                        wx.hideLoading();
-                        wx.hideNavigationBarLoading();
-                    },
-                });
-            }
-
-
-        });
     },
     edit: function() {
         var that = this;
@@ -353,6 +195,7 @@ Page({
                 });
                 wx.hideLoading();
                 wx.hideNavigationBarLoading();
+                that.collapse()
             }
         });
     },
@@ -382,19 +225,8 @@ Page({
             if (userData.uid < 2) {
                 app.loading(false);
 
-                wx.showModal({
-                    title: 'Account does not exist',
-                    content: 'Please create an account first.',
-                    confirmText: "Ok",
-                    showCancel: true,
-                    cancelText: 'No',
-                    success: function(res) {
-                        if (res.confirm) {
-                            wx.redirectTo({
-                                url: '../account/account'
-                            })
-                        }
-                    }
+                that.setData({
+                    login: true
                 })
             } else {
                 app.callApi({
@@ -467,19 +299,8 @@ Page({
         var that = this;
         user.getUser(function(userData) {
             if (userData.uid < 2) {
-                wx.showModal({
-                    title: 'Account does not exist',
-                    content: 'Please create an account to have a favorite list',
-                    confirmText: "Ok",
-                    showCancel: true,
-                    cancelText: 'No',
-                    success: function(res) {
-                        if (res.confirm) {
-                            wx.navigateTo({
-                                url: '../account/account'
-                            })
-                        }
-                    }
+                that.setData({
+                    login: true
                 })
             } else {
                 wx.showLoading({
@@ -528,6 +349,28 @@ Page({
             }
         })
     },
+
+    collapse() {
+        var that = this
+        var q = wx.createSelectorQuery()
+        q.select('#desc').boundingClientRect()
+        q.exec((restRect) => {
+            var h = restRect[0].height
+            console.log('---', h)
+            if (h > 200) {
+                that.setData({
+                    collapse: 'collapse'
+                })
+            }
+        })
+    },
+
+    uncollapse() {
+        var that = this
+        that.setData({
+            collapse: ''
+        })
+    },
     /**
      * 生命周期函数--监听页面加载
      */
@@ -555,14 +398,18 @@ Page({
      * 生命周期函数--监听页面初次渲染完成
      */
     onReady: function() {
-
+        this.setData({
+            load: false
+        })
     },
 
     /**
      * 生命周期函数--监听页面显示
      */
     onShow: function() {
-
+        if (!this.data.load) {
+            this.getEvent(this.data.event.id);
+        }
     },
 
     /**

@@ -1,0 +1,22 @@
+<wux-notification id="wux-notification" />
+<view class="container">
+    <menu></menu>
+    <view class="separator"></view>
+
+    <view wx:if="{{message}}">
+        <view class="bulle">
+            {{message}}
+        </view>
+        <view class="separator"></view>
+
+        <button bindtap="scan">
+            Scan
+        </button>
+    </view>
+    <view wx:else>
+        <image src='../../pictures/buttons/scan.gif'></image>
+        <image src='../../pictures/buttons/scan2.gif'></image>
+        <image src='../../pictures/buttons/scan3.gif'></image>
+    </view>
+
+</view>

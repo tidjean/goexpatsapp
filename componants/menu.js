@@ -15,7 +15,8 @@ Component({
         submenuH: Number,
         accountImg: String,
         animationData: Object,
-        isAdmin: Boolean
+        isAdmin: Boolean,
+        connected: String
     },
 
     /**
@@ -31,7 +32,8 @@ Component({
         submenuH: 0,
         accountImg: '../pictures/menu/account.svg',
         animationData: {},
-        isAdmin: false
+        isAdmin: false,
+        connected: ''
     },
 
     /**
@@ -46,90 +48,90 @@ Component({
         },
         goPlaces: function(event) {
             this.openClose()
-            wx.navigateTo({
+            wx.redirectTo({
                 url: '../places/places'
             })
         },
         goEvents: function(event) {
             this.openClose()
-            wx.navigateTo({
+            wx.redirectTo({
                 url: '../events/events'
             })
         },
         goReviews: function(event) {
             this.openClose()
-            wx.navigateTo({
+            wx.redirectTo({
                 url: '../reviews/reviews'
             })
         },
         goAddListing: function() {
             this.openClose()
-            wx.navigateTo({
+            wx.redirectTo({
                 url: '../addListing/addListing'
             })
         },
         goJobs: function(event) {
             this.openClose()
-            wx.navigateTo({
+            wx.redirectTo({
                 url: '../classifieds/classifieds?type=job-offer'
             })
         },
         goPersonales: function(event) {
             this.openClose()
-            wx.navigateTo({
+            wx.redirectTo({
                 url: '../classifieds/classifieds?type=friendship-language-sports-partner'
             })
         },
         goEbay: function(event) {
             this.openClose()
-            wx.navigateTo({
+            wx.redirectTo({
                 url: '../classifieds/classifieds?type=second-hand-sales'
             })
         },
-        goRoomate: function (event) {
+        goRoomate: function(event) {
             this.openClose()
-            wx.navigateTo({
+            wx.redirectTo({
                 url: '../classifieds/classifieds?type=roomate'
             })
         },
-        goJobSeeker: function (event) {
+        goJobSeeker: function(event) {
             this.openClose()
-            wx.navigateTo({
+            wx.redirectTo({
                 url: '../classifieds/classifieds?type=looking-for-a-job'
             })
         },
         goTickets: function(event) {
-            wx.navigateTo({
+            wx.redirectTo({
                 url: '../tickets/tikets'
             })
         },
         goBusiness: function(event) {
             this.openClose()
-            wx.navigateTo({
+            wx.redirectTo({
                 url: '../arts/arts?type=0'
             });
         },
         goWhat: function(event) {
             this.openClose()
-            wx.navigateTo({
+            wx.redirectTo({
                 url: '../arts/arts?type=2'
             });
         },
         goHowto: function(event) {
             this.openClose()
-            wx.navigateTo({
+            wx.redirectTo({
                 url: '../arts/arts?type=1'
             });
         },
         goInquiries: function(event) {
             this.openClose()
-            wx.navigateTo({
+            wx.redirectTo({
                 url: '../inquiries/inquiries'
             });
         },
         goLifestyle: function(event) {
             this.openClose()
-            wx.navigateTo({
+            wx.redirectTo({
                 url: '../arts/arts?type=3'
             });
         },
@@ -139,18 +141,18 @@ Component({
             });
         },
         report: function() {
-            wx.navigateTo({
+            wx.redirectTo({
                 url: '/pages/report/report',
             })
         },
-        moderations: function () {
-            wx.navigateTo({
+        moderations: function() {
+            wx.redirectTo({
                 url: '/pages/moderation/moderation',
             })
         },
         search: function(event) {
             this.openClose()
-            wx.navigateTo({
+            wx.redirectTo({
                 url: '../search/search?q=' + event.detail.value,
             })
         },
@@ -262,11 +264,12 @@ Component({
             if (userData.account == 'registered') {
                 var version = Math.floor((Math.random() * 100) + 1);
                 var url = app.globalData.urlApi + app.globalData.imagePath + 'profile/' + userData.uid + '.png?v=' + version;
-
+                var connected = 'connected'
                 that.setData({
                     isAdmin: userData.is_admin,
                     accountImg: url,
-                    badge: userData.forceEmail
+                    connected,
+                    nbNotic: userData.notificationNb
                 })
             }
         });

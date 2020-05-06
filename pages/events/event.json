@@ -10,6 +10,7 @@
         "review-inline": "../../componants/review-inline/review-inline",
         "wux-icon": "../../dist/icon/index",
         "wux-grids": "../../dist/grids/index",
-        "wux-grid": "../../dist/grid/index"
+        "wux-grid": "../../dist/grid/index",
+        "ticket": "../../componants/ticketCom"
     }
 }

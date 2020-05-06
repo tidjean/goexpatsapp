@@ -63,11 +63,11 @@ Page({
                         pictures: [picture1, picture2]
                     },
                     method: 'POST',
-                    success: function (res) {
+                    success: function(res) {
                         that.getPictures();
                     },
-                    fail: function (res) { },
-                    complete: function (res) {
+                    fail: function(res) {},
+                    complete: function(res) {
                         wx.hideLoading();
                         wx.hideNavigationBarLoading();
                     },
@@ -78,22 +78,17 @@ Page({
     getPictures() {
         var that = this;
 
-        wx.showNavigationBarLoading();
-        wx.showLoading({
-            title: 'Loading',
-            mask: true,
-        });
+        app.loading()
 
         app.callApi({
             url: 'object=content&action=getGallery&id=' + that.data.lid + '&rid=' + that.data.rid,
-            success: function (res) {
+            success: function(res) {
                 that.setData({
                     pictures: res.data.obj
                 })
             },
-            complete: function (res) {
-                wx.hideLoading();
-                wx.hideNavigationBarLoading();
+            complete: function(res) {
+                app.loading(false)
             },
         })
     },
@@ -126,11 +121,11 @@ Page({
         app.callApi({
             url: 'object=media&action=delete&id=' + id,
             method: 'GET',
-            success: function (res) {
+            success: function(res) {
                 that.getPictures();
             },
-            fail: function (res) { },
-            complete: function (res) {
+            fail: function(res) {},
+            complete: function(res) {
                 wx.hideLoading();
                 wx.hideNavigationBarLoading();
             },
@@ -161,51 +156,40 @@ Page({
                     title: 'Uploading...',
                     mask: true,
                 });
-                user.getUser(function (userData) {
-
+                user.getUser(function(userData) {
+                    var countUpFinished = 0
+                    var totalCount = res.tempFilePaths.length
                     //send to the server
-                    for (var i = 0; i < res.tempFilePaths.length; i++) {
+                    for (var i = 0; i < totalCount; i++) {
                         uploadTask[i] = wx.uploadFile({
                             url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=add&listing_id=' + that.data.lid + '&user_id=' + userData.uid + '&type=listing&review_id=' + that.data.rid,
                             filePath: res.tempFilePaths[i],
                             name: 'file',
-                            success: function (res) {
+                            success: function(res) {
                                 var data = JSON.parse(res.data)
                                 if (data.success == false) {
                                     wx.showModal({
                                         title: 'Error',
                                         content: data.message,
                                         confirmText: 'Ok',
-                                        showCancel: false
+                                        showCancel: false,
                                     })
+                                }
+                                countUpFinished++
+                                if (countUpFinished == totalCount) {
+                                    that.getPictures();
                                 }
                             }
                         })
                     }
-
-                    for (var i = 0; i < res.tempFilePaths.length; i++) {
-                        var totalfinished = 0;
-                        uploadTask[i].onProgressUpdate(function (res) {
-                            if (res.progress == 100) {
-                                totalfinished++;
-                            }
-                            if (totalfinished == uploadTask.length) {
-                                setTimeout(function () {
-                                    that.getPictures();
-                                }, 1000);
-                            }
-                        });
-                    }
                 });
             }
         })
-
-
     },
     /**
      * Lifecycle function--Called when page load
      */
-    onLoad: function (options) {
+    onLoad: function(options) {
         this.setData({
             lid: options.id,
             rid: options.rid
@@ -216,49 +200,49 @@ Page({
     /**
      * Lifecycle function--Called when page is initially rendered
      */
-    onReady: function () {
+    onReady: function() {
 
     },
 
     /**
      * Lifecycle function--Called when page show
      */
-    onShow: function () {
+    onShow: function() {
 
     },
 
     /**
      * Lifecycle function--Called when page hide
      */
-    onHide: function () {
+    onHide: function() {
 
     },
 
     /**
      * Lifecycle function--Called when page unload
      */
-    onUnload: function () {
+    onUnload: function() {
 
     },
 
     /**
      * Page event handler function--Called when user drop down
      */
-    onPullDownRefresh: function () {
+    onPullDownRefresh: function() {
 
     },
 
     /**
      * Called when page reach bottom
      */
-    onReachBottom: function () {
+    onReachBottom: function() {
 
     },
 
     /**
      * Called when user click on the top right corner to share
      */
-    onShareAppMessage: function () {
+    onShareAppMessage: function() {
 
     }
 })

@@ -1,0 +1,23 @@
+.popup__button {
+    width: 100%;
+    text-align: center;
+}
+
+.authorize {
+    width: 200px;
+    margin: auto;
+    background: none;
+    padding: 0px;
+    border: none;
+    border-radius: 0px;
+    margin-top: 10px;
+}
+
+.authorize::after {
+    border: none;
+}
+
+button.authorize image {
+    width: 100%;
+    height: 50px;
+}

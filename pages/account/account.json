@@ -4,6 +4,7 @@
         "wux-tab": "../../dist/tab/index",
         "wux-icon": "../../dist/icon/index",
         "wux-divider": "../../dist/divider/index",
-        "wux-notification": "../../dist/notification/index"
+        "wux-notification": "../../dist/notification/index",
+        "wux-badge": "../../dist/badge/index"
     }
 }

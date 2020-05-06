@@ -1,3 +1,4 @@
+<wux-notification id="wux-notification" />
 <view class="container no-padding">
     <wux-search-bar clear focus placeholder="Search" bind:confirm="searchListing" cancelText="" />
     <view class="separator"></view>
@@ -9,8 +10,6 @@
         </view>
     </view>
     <view class="separator"></view>
-
-
     <view class="btn-area">
         <button bindtap="validEvent2">
             Skip

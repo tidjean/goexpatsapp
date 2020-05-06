@@ -1,5 +1,7 @@
+<wux-notification id="wux-notification" />
 <!--place.wxml-->
 <view class="skeleton" wx:if="{{place==null }}">
+    <view class="separator"></view>
     <wux-skeleton active>
         <wux-row>
             <wux-col span="2">
@@ -23,6 +25,8 @@
 </view>
 <view class="container" wx:if="{{place.id}}">
     <menu></menu>
+    <login display="{{login}}" content="Please login to manage your content." quit/>
+
     <view class='moderation1' bindtap='moderations' data-state="1" wx:if="{{user.is_admin && place.state == 0}}">
         <wux-icon type="md-thumbs-up" />
     </view>
@@ -134,7 +138,7 @@
                 </view>
             </view>
 
-            <view wx:if="{{place.voucher.length > 0}}" class="voucher">
+            <!-- <view wx:if="{{place.voucher.length > 0}}" class="voucher">
                 <wux-divider show-text="{{ false }}" />
                 <view class="separator"></view>
                 <view class="infos" wx:for="{{place.voucher}}" wx:key="id" wx:for-item="ticket">
@@ -143,10 +147,18 @@
         {{ticket.title}}
       </text>
                 </view>
-            </view>
+            </view> -->
         </view>
         <view class="separator"></view>
         <!-- end first bull -->
+
+        <ticket ticket="{{place.ticket}}" wx:if="{{place.ticket != null}}"></ticket>
+        <wux-accordion-group accordion wx:if="{{place.tickets.length > 0}}">
+            <wux-accordion title="More tickets ({{place.tickets.length}})" wux-class="accordionNoPadding">
+                <ticket wx:for="{{place.tickets}}" wx:key="ticket.id" wx:for-item="ticket" ticket="{{ticket}}"></ticket>
+            </wux-accordion>
+        </wux-accordion-group>
+        <view class="separator"></view>
 
         <view id="attendingC">
             <view wx:if="{{place.userComming.length > 0}}" bindtap="uncollapseAttending">
@@ -305,14 +317,15 @@
                     <text>Description</text>
                 </view>
                 <view class='bulle'>
-                    <view class="desc_summary ">
-                        <rich-text nodes="{{place.introtext}} " bindtap="goDesc">
+                    <view class="desc_summary {{collapse}}">
+                        <rich-text id="desc" nodes="{{place.introtext}} ">
                         </rich-text>
-                        <button bindtap='goDesc' wx:if='{{place.readmore}}'>
-                            <image src="/pictures/buttons/readmore.png"></image> Read more</button>
-                        <button bindtap='goWechatDesc' wx:if='{{place.readmoreWechat}}'>
-                            <image src="/pictures/buttons/readmore.png"></image> Read more</button>
                     </view>
+                    <view class="separator "></view>
+                    <button bindtap='goWechatDesc' wx:if='{{place.readmoreWechat}}'>
+                        <image src="/pictures/buttons/readmore.png"></image> Read more</button>
+                    <button bindtap='uncollapse' wx:elif='{{collapse == "collapse"}}'>
+                        <image src="/pictures/buttons/readmore.png"></image> Read more</button>
                 </view>
                 <view class="separator "></view>
             </view>

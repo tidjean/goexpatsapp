@@ -20,7 +20,8 @@ Page({
             service: 5,
             price: 5,
             expatready: 5,
-        }
+        },
+        anonymous: false
     },
     formSubmit: function(e) {
         var that = this;
@@ -32,7 +33,7 @@ Page({
                 showCancel: false,
                 confirmText: 'Ok',
             })
-        } else if (that.data.user.account != 'registered' && e.detail.value.alias == '') {
+        } else if ((that.data.user.account != 'registered' || that.data.anonymous) && e.detail.value.alias == '') {
             wx.showModal({
                 title: 'Error',
                 content: 'Please enter your speudo.',
@@ -46,9 +47,10 @@ Page({
 
             //prepare the data to send
             var dataPost = e.detail.value;
-            dataPost.listing_id = that.data.listing_id;
-            dataPost.review = that.data.review;
-            dataPost.rating = that.data.rating;
+            dataPost.listing_id = that.data.listing_id
+            dataPost.review = that.data.review
+            dataPost.rating = that.data.rating
+            dataPost.anonymous = that.data.anonymous
 
             //send the request
             user.getUser(function(userData) {
@@ -76,6 +78,9 @@ Page({
                                 dataPost.reviewId = res.data.obj.id;
 
                                 var uploadTask = [];
+                                var countUpFinished = 0
+                                var totalCount = that.data.images.length
+
                                 for (var i = 0; i < that.data.images.length; i++) {
 
                                     //send to the server
@@ -83,7 +88,7 @@ Page({
                                         url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=add&listing_id=' + dataPost.listing_id + '&review_id=' + res.data.obj.id + '&user_id=' + userData.uid + '&type=review&i=' + i,
                                         filePath: that.data.images[i],
                                         name: 'file',
-                                        success: function (res) {
+                                        success: function(res) {
                                             var data = JSON.parse(res.data)
                                             if (data.success == false) {
                                                 wx.showModal({
@@ -98,24 +103,53 @@ Page({
                                                 that.setData({
                                                     images: tmp
                                                 })
+
+                                            }
+                                            countUpFinished++
+                                            if (countUpFinished == totalCount) {
+                                                app.loading(false)
+                                                if (that.data.anonymous) {
+                                                    wx.showModal({
+                                                        title: 'Complete',
+                                                        content: 'Thank for your comment, we will review it very soon.',
+                                                        showCancel: false,
+                                                        confirmText: 'Ok',
+                                                        success: function(res) {
+                                                            wx.redirectTo({
+                                                                url: '../index/index',
+                                                            })
+                                                        },
+                                                    })
+                                                } else {
+                                                    that.setData({
+                                                        notification: true,
+                                                        redirection: red
+                                                    })
+                                                }
                                             }
                                         }
                                     })
                                 }
-
-                                for (var i = 0; i < that.data.images.length; i++) {
-                                    var totalfinished = 0;
-                                    uploadTask[i].onProgressUpdate(function(res) {
-                                        if (res.progress == 100) {
-                                            totalfinished++;
-                                        }
-                                        if (totalfinished == uploadTask.length) {
-                                            that.redirect(red);
-                                        }
-                                    });
-                                }
                             } else {
-                                that.redirect(red);
+                                app.loading(false)
+                                if (that.data.anonymous) {
+                                    wx.showModal({
+                                        title: 'Complete',
+                                        content: 'Thank for your comment, we will review it very soon.',
+                                        showCancel: false,
+                                        confirmText: 'Ok',
+                                        success: function(res) {
+                                            wx.redirectTo({
+                                                url: '../index/index',
+                                            })
+                                        },
+                                    })
+                                } else {
+                                    that.setData({
+                                        notification: true,
+                                        redirection: red
+                                    })
+                                }
                             }
                         } else {
                             app.loading(false)
@@ -211,6 +245,11 @@ Page({
             url: '/pages/gallery/gallery?id=' + that.data.listing_id + '&rid=' + that.data.rid,
         })
     },
+    anonymous(e) {
+        this.setData({
+            anonymous: e.detail.value
+        })
+    },
     /**
      * 生命周期函数--监听页面加载
      */
@@ -233,27 +272,10 @@ Page({
         user.getUser(function(userData) {
             wx.hideLoading();
             wx.hideNavigationBarLoading();
+            user: userData
             if (userData.account != 'registered') {
                 that.setData({
-                    nickName: '',
-                    user: {
-                        username: 'undefined',
-                        uid: 1,
-                        wechatId: 'undefined'
-                    }
-                });
-                wx.showModal({
-                    title: 'Account does not exist',
-                    content: 'Please click on "Ok" to create an account ( and be able to manage your posts). You may also prefer to stay anonymous',
-                    confirmText: "Ok",
-                    cancelText: "No",
-                    success: function(res) {
-                        if (res.confirm) {
-                            wx.navigateTo({
-                                url: '../account/account'
-                            })
-                        }
-                    }
+                    login: true
                 })
             } else {
                 that.setData({

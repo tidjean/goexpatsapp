@@ -3,3 +3,8 @@
 .manage button {
     width: 90px;
 }
+
+.collapse {
+    max-height: 600px;
+    overflow: hidden;
+}

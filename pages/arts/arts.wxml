@@ -1,23 +1,6 @@
+<wux-notification id="wux-notification" />
 <view class="container">
     <menu></menu>
-    <view class="tabs flex-wrp">
-        <view wx:if="{{typeIndex != 0}}" class="flex-item tab" data-tab="0" bindtap="changeType">
-            <image src="../../pictures/menu/biz.png"></image>Business</view>
-        <view wx:if="{{typeIndex == 0}}" class="flex-item tab active">
-            <image src="../../pictures/menu/biz-on.png"></image>Business</view>
-        <view wx:if="{{typeIndex != 1}}" class="flex-item tab " data-tab="1" bindtap="changeType">
-            <image src="../../pictures/menu/howto.png"></image>Howto</view>
-        <view wx:if="{{typeIndex == 1}}" class="flex-item tab active">
-            <image src="../../pictures/menu/howto-on.png"></image>Howto</view>
-        <view wx:if="{{typeIndex != 2}}" class="flex-item tab" data-tab="2" bindtap="changeType">
-            <image src="../../pictures/menu/what.png"></image>What's Up</view>
-        <view wx:if="{{typeIndex == 2}}" class="flex-item tab active">
-            <image src="../../pictures/menu/what-on.png"></image>What's Up</view>
-        <view wx:if="{{typeIndex != 3}}" class="flex-item tab" data-tab="3" bindtap="changeType">
-            <image src="../../pictures/menu/life.png"></image>Lifestyle</view>
-        <view wx:if="{{typeIndex == 3}}" class="flex-item tab active">
-            <image src="../../pictures/menu/life-on.png"></image>Lifestyle</view>
-    </view>
     <view class="separator"></view>
 
     <view class="art-list">

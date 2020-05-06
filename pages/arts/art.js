@@ -9,6 +9,7 @@ Page({
      */
     data: {
         article: {},
+        collapse: ''
     },
 
     postReview: function() {
@@ -64,7 +65,8 @@ Page({
                 that.setData({
                     article: res.data.obj,
                 });
-                wx.hideLoading();
+                that.collapse()
+                app.loading(false)
             }
         });
     },
@@ -78,16 +80,10 @@ Page({
             urls: urls // 需要预览的图片http链接列表 
         })
     },
-    openDesc: function() {
-        var that = this;
-        wx.navigateTo({
-            url: '../page/description?id=' + this.data.article.id
-        })
-    },
     goWechatDesc: function() {
         var url = encodeURIComponent(this.data.article.readmoreWechat);
         wx.navigateTo({
-            url: '../page/iframe?url=' + url
+            url: '../page/iframe?url=' + url + '&title=' + this.data.article.title
         })
     },
     manage() {
@@ -116,19 +112,8 @@ Page({
         var that = this;
         user.getUser(function(userData) {
             if (userData.uid < 2) {
-                wx.showModal({
-                    title: 'Account does not exist',
-                    content: 'Please create an account to have a favorite list',
-                    confirmText: "Ok",
-                    showCancel: true,
-                    cancelText: 'No',
-                    success: function(res) {
-                        if (res.confirm) {
-                            wx.navigateTo({
-                                url: '../account/account'
-                            })
-                        }
-                    }
+                that.setData({
+                    login: true
                 })
             } else {
                 app.loading();
@@ -154,6 +139,27 @@ Page({
             }
         });
 
+    },
+
+    collapse() {
+        var that = this
+        var q = wx.createSelectorQuery()
+        q.select('#desc').boundingClientRect()
+        q.exec((restRect) => {
+            var h = restRect[0].height
+            if (h > 800) {
+                that.setData({
+                    collapse: 'collapse'
+                })
+            }
+        })
+    },
+
+    uncollapse() {
+        var that = this
+        that.setData({
+            collapse: ''
+        })
     },
     /**
      * 生命周期函数--监听页面加载

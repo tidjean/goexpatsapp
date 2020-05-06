@@ -97,7 +97,8 @@ Page({
                 that.setData({
                     classified: res.data.obj,
                 });
-                wx.hideLoading();
+                app.loading(false)
+                that.collapse()
             }
         });
     },
@@ -114,12 +115,6 @@ Page({
     moment: function() {
         wx.navigateTo({
             url: '../moment/moment?id=' + this.data.classified.id
-        })
-    },
-    openDesc: function() {
-        var that = this;
-        wx.navigateTo({
-            url: '../page/description?id=' + this.data.classified.id
         })
     },
     goWechatDesc: function() {
@@ -151,21 +146,10 @@ Page({
     },
     like() {
         var that = this;
-        user.getUser(function (userData) {
+        user.getUser(function(userData) {
             if (userData.uid < 2) {
-                wx.showModal({
-                    title: 'Account does not exist',
-                    content: 'Please create an account to have a favorite list',
-                    confirmText: "Ok",
-                    showCancel: true,
-                    cancelText: 'No',
-                    success: function(res) {
-                        if (res.confirm) {
-                            wx.navigateTo({
-                                url: '../account/account'
-                            })
-                        }
-                    }
+                that.setData({
+                    login: true
                 })
             } else {
                 app.loading();
@@ -197,10 +181,30 @@ Page({
         app.loading()
         app.callApi({
             url: 'object=listing&action=changeState&id=' + that.data.classified.id + '&state=' + e.currentTarget.dataset.state,
-            success: function (res) {
+            success: function(res) {
                 that.getClassified(that.data.classified.id)
                 app.loading(false)
             }
+        })
+    },
+    collapse() {
+        var that = this
+        var q = wx.createSelectorQuery()
+        q.select('#desc').boundingClientRect()
+        q.exec((restRect) => {
+            var h = restRect[0].height
+            if (h > 400) {
+                that.setData({
+                    collapse: 'collapse'
+                })
+            }
+        })
+    },
+
+    uncollapse() {
+        var that = this
+        that.setData({
+            collapse: ''
         })
     },
     /**
@@ -208,15 +212,15 @@ Page({
      */
     onLoad: function(options) {
         console.log('id:::', options.id);
-        
+
         var that = this;
         app.loading();
-        
+
         that.setData({
             urlApi: app.globalData.urlApi
         });
 
-        user.getUser(function(userData){
+        user.getUser(function(userData) {
             that.setData({
                 user: userData
             });

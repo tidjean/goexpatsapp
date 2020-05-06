@@ -1,5 +1,7 @@
+<wux-notification id="wux-notification" />
 <view class="container cont_classified" wx:if="{{classified.title}}">
     <menu></menu>
+    <login display="{{login}}" content="Please login to manage your content." quit/>
     <view class='moderation1' bindtap='moderations' data-state="1" wx:if="{{user.is_admin && classified.state == 0}}">
         <wux-icon type="md-thumbs-up" />
     </view>
@@ -53,15 +55,21 @@
 
     <review-inline lid="{{classified.id}}" wx:if="{{!classified.reviewed}}" />
 
-    <view class="bulle desc_bulle" wx:if='{{classified.introtext}}'>
-        <rich-text class="desc" nodes="{{classified.introtext}}">
-        </rich-text>
-        <button class="{{buttonclass}}" wx:if='{{classified.readmore}}' bindtap="openDesc">
-            <image src="/pictures/buttons/readmore.png"></image>
-            Read more
-        </button>
-        <button bindtap='goWechatDesc' wx:if='{{classified.readmoreWechat}}'>
-            <image src="/pictures/buttons/readmore.png"></image> Read more</button>
+    <view wx:if='{{classified.introtext}}'>
+        <view class="title1 ">
+            <text>Description</text>
+        </view>
+        <view class='bulle'>
+            <view class="desc_summary {{collapse}}">
+                <rich-text id="desc" nodes="{{classified.introtext}} ">
+                </rich-text>
+            </view>
+            <view class="separator "></view>
+            <button bindtap='goWechatDesc' wx:if='{{classified.readmoreWechat}}'>
+                <image src="/pictures/buttons/readmore.png"></image> Read more</button>
+            <button bindtap='uncollapse' wx:elif='{{collapse == "collapse"}}'>
+                <image src="/pictures/buttons/readmore.png"></image> Read more</button>
+        </view>
     </view>
     <view class="separator"></view>
 

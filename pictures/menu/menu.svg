@@ -1,1 +1,17 @@
-<svg id="Calque_6" data-name="Calque 6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 64.35"><defs><style>.cls-1{fill:#426bb3;}</style></defs><title>menu</title><path class="cls-1" d="M492.88,2131.48h92a6,6,0,1,0,0-12h-92A6,6,0,0,0,492.88,2131.48Z" transform="translate(-486.88 -2119.48)"/><path class="cls-1" d="M584.88,2145.65h-92a6,6,0,0,0,0,12h92A6,6,0,1,0,584.88,2145.65Z" transform="translate(-486.88 -2119.48)"/><path class="cls-1" d="M584.88,2171.82h-92a6,6,0,1,0,0,12h92A6,6,0,0,0,584.88,2171.82Z" transform="translate(-486.88 -2119.48)"/></svg>
+<svg id="Menu_du_bas_2" data-name="Menu du bas 2" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 216 216">
+  <defs>
+    <linearGradient id="Dégradé_sans_nom_19" data-name="Dégradé sans nom 19" x1="497.55" y1="2100.58" x2="609.91" y2="2174.64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5377bb"/>
+      <stop offset="1" stop-color="#5c5ca9"/>
+    </linearGradient>
+    <linearGradient id="Dégradé_sans_nom_19-2" x1="482.2" y1="2123.88" x2="594.55" y2="2197.93" xlink:href="#Dégradé_sans_nom_19"/>
+    <linearGradient id="Dégradé_sans_nom_19-3" x1="466.84" y1="2147.18" x2="579.2" y2="2221.23" xlink:href="#Dégradé_sans_nom_19"/>
+  </defs>
+  <title>open menu</title>
+  <g>
+    <path d="M481.27,2136.22H598.73a7.66,7.66,0,0,0,0-15.32H481.27A7.66,7.66,0,0,0,481.27,2136.22Z" transform="translate(-432 -2097.79)" fill="url(#Dégradé_sans_nom_19)"/>
+    <path d="M598.73,2154.32H481.27a7.66,7.66,0,1,0,0,15.32H598.73A7.66,7.66,0,1,0,598.73,2154.32Z" transform="translate(-432 -2097.79)" fill="url(#Dégradé_sans_nom_19-2)"/>
+    <path d="M598.73,2187.74H481.27a7.66,7.66,0,0,0,0,15.32H598.73A7.66,7.66,0,0,0,598.73,2187.74Z" transform="translate(-432 -2097.79)" fill="url(#Dégradé_sans_nom_19-3)"/>
+  </g>
+  <rect width="216" height="216" fill="none"/>
+</svg>

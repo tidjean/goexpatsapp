@@ -1,4 +1,8 @@
+<wux-notification id="wux-notification" />
 <view class="container">
+    <login display="{{login}}" content="Please login to manage your content." quit/>
+    <notification display="{{notification}}" redirection="{{redirection}}" anonymous="{{anonymous}}"/>
+
     <form bindsubmit="formSubmit">
         <view class="inputContnaire first left">
             <input placeholder='Write a title' name='title' value="{{title}}"></input>
@@ -48,8 +52,10 @@
             </view>
         </view>
         <view class="separator"></view>
-
-        <view class="inputContnaire first left" wx:if="{{user.account != 'registered'}}">
+        <wux-cell title="Post as anonymous" wx:if="{{user.account == 'registered' && edit == false}}">
+            <wux-switch name="light" slot="footer" color="#4878c0" value="{{ anonymous}}" bind:change="anonymous" />
+        </wux-cell>
+        <view class="inputContnaire first left" wx:if="{{user.account != 'registered' || anonymous}}">
             <input class="section" name="alias" placeholder="Enter your speudo" />
         </view>
         <view class="separator"></view>

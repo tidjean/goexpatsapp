@@ -1,5 +1,5 @@
 {
-  "usingComponents": {
-    "menu": "../../componants/menu"
-  }
+    "usingComponents": {
+        "ticket": "../../componants/ticketCom"
+    }
 }

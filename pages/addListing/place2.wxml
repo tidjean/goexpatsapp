@@ -1,3 +1,4 @@
+<wux-notification id="wux-notification" />
 <view class="container">
     <view class="separator"></view>
     <view class="title1">
@@ -25,7 +26,7 @@
 
             <view class="bulle">
                 <view class="inputContnaire first left">
-                    <input placeholder='English/Pinyin Address'  bindblur="inputChange" data-name="en_add" value="{{itemsPlace2.en_add}}" ></input>
+                    <input placeholder='English/Pinyin Address' bindblur="inputChange" data-name="en_add" value="{{itemsPlace2.en_add}}"></input>
                 </view>
                 <view class="inputContnaire left">
                     <input placeholder='Chinese Address ' bindblur="inputChange" data-name="cn_add" value="{{itemsPlace2.cn_add}}"></input>

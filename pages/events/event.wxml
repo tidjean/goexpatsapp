@@ -1,3 +1,4 @@
+<wux-notification id="wux-notification" />
 <!--event.wxml-->
 <view class="skeleton" wx:if="{{event==null }}">
     <wux-skeleton active>
@@ -23,6 +24,8 @@
 </view>
 <view class="container" wx:if="{{event.title}}">
     <menu></menu>
+    <login display="{{login}}" content="Please login to manage your content." quit/>
+
     <view style="width:100%" wx:if="{{event.pictures.length}}" class="showPicture" bindtap="showPicture">
         <swiper class="cover_picture_swiper" autoplay circular interval="5000" duration="750">
             <swiper-item wx:for="{{event.pictures}}" wx:for-item="picture" wx:key="index">
@@ -41,7 +44,7 @@
         <view class='moderation2' bindtap='moderations' data-state="-2" wx:if="{{user.is_admin && event.state == 0}}">
             <wux-icon type="md-thumbs-down" />
         </view>
-        
+
         <view class="title {{longTitle}}">
             {{event.title}}
         </view>
@@ -112,7 +115,6 @@
 
             <!-- CLEAR ATTENDING PEOPLE LIST -->
             <view id="attending" class="bulle attending {{classColapseAttending}}">
-                <view wx:if="{{event.owner  || user.is_admin}}" class="separator"></view>
                 <wux-grids col="3" bordered="{{false}}">
                     <wux-grid wx:for="{{event.userComming}}" wx:key="$index" wx:for-item="userc" thumb="{{userc.userImg}}" label="{{userc.name}}" wux-class="attendingGrid" />
                 </wux-grids>
@@ -123,20 +125,13 @@
         <!-- REVIEW -->
         <review-inline lid="{{event.id}}" wx:if="{{!event.reviewed}}" />
 
-        <view class='buytickets' wx:for='{{event.tickets}}' wx:for-item='ticket' wx:key="{{index}}">
-            <view>{{ticket.title_ticket}}</view>
-
-            <view class="buyTicket" bindtap="buyTicket" data-ticket="{{index}}" wx:if="{{ticket.ticketid > 0 && ticket.left > 0}}">
-                Buy
-                <view class="nbTicket" wx:if="{{ticket.ticketid > 0 && ticket.left > 0}}" data-ticket="{{index}}" catchtap='removeTicket'>-</view>{{ticket.nb}}
-                <view class="nbTicket" catchtap='addTicket' data-ticket="{{index}}" wx:if="{{ticket.ticketid > 0 && ticket.left > 0}}">+</view> ticket ({{ticket.left}} Left) : {{ticket.price * ticket.nb / 100}}元
-            </view>
-
-            <button wx:if="{{ticket.ticketid > 0 && ticket.left <= 0}}">
-                Tickets sold out
-            </button>
-            <view class="separator"></view>
-        </view>
+        <ticket ticket="{{event.ticket}}" wx:if="{{event.ticket != null}}"></ticket>
+        <wux-accordion-group accordion wx:if="{{event.tickets.length > 0}}">
+            <wux-accordion title="More tickets ({{event.tickets.length}})" wux-class="accordionNoPadding">
+                <ticket wx:for="{{event.tickets}}" wx:key="ticket.id" wx:for-item="ticket" ticket="{{ticket}}"></ticket>
+            </wux-accordion>
+        </wux-accordion-group>
+        <view class="separator"></view>
 
         <view id="infos" wx:if="{{currentTab == 'infos'}}">
             <view class="title1">
@@ -225,36 +220,21 @@
                 <view class="separator"></view>
             </view>
 
-            <view wx:if="{{event.voucher.length > 0}}">
-                <view class="tile1">
-                    Voucher
-                </view>
-                <view class="bulle">
-                    <view class="infos" wx:for="{{event.voucher}}" wx:key="ticket.id" wx:for-item="ticket">
-                        <image class="icon" src="../../pictures/infos_icons/ticket.png"></image>
-                        <text bindtap='goticket' data-ticketid='{{ticket.id}}'>
-              {{ticket.title}}
-            </text>
-                    </view>
-                </view>
-                <view class="separator"></view>
-            </view>
-
-            <view wx:if="{{event.introtext}}">
-                <view class="title1">
+            <view wx:if='{{event.introtext}}'>
+                <view class="title1 ">
                     <text>Description</text>
                 </view>
                 <view class='bulle'>
-                    <view class="desc_summary">
-                        <rich-text nodes="{{event.introtext}}" bindtap="goDesc">
+                    <view class="desc_summary {{collapse}}">
+                        <rich-text id="desc" nodes="{{event.introtext}}">
                         </rich-text>
-                        <button bindtap='goDesc' wx:if='{{event.readmore}}'>
-                            <image src="/pictures/buttons/readmore.png"></image> Read more</button>
-                        <button bindtap='goWechatDesc' wx:if='{{event.readmoreWechat}}'>
-                            <image src="/pictures/buttons/readmore.png"></image> Read more</button>
                     </view>
+                    <view class="separator "></view>
+                    <button bindtap='goWechatDesc' wx:if='{{event.readmoreWechat}}'>
+                        <image src="/pictures/buttons/readmore.png"></image> Read more</button>
+                    <button bindtap='uncollapse' wx:elif='{{collapse == "collapse"}}'>
+                        <image src="/pictures/buttons/readmore.png"></image> Read more</button>
                 </view>
-                <view class="separator"></view>
             </view>
 
             <view class="separator"></view>

@@ -1,8 +1,9 @@
 {
 	"description": "Tianjin Expats wechat App。",
 	"setting": {
-		"urlCheck": false,
+		"urlCheck": true,
 		"es6": true,
+		"enhance": true,
 		"postcss": true,
 		"minified": true,
 		"newFeature": true,
@@ -18,11 +19,10 @@
 			"ignore": [],
 			"disablePlugins": [],
 			"outputPath": ""
-		},
-		"enhance": true
+		}
 	},
 	"compileType": "miniprogram",
-	"libVersion": "2.9.4",
+	"libVersion": "2.10.1",
 	"appid": "wx57d2f234802d3fda",
 	"projectname": "TianjinExpatsApp",
 	"isGameTourist": false,
@@ -83,7 +83,8 @@
 					"id": 4,
 					"name": "ticket",
 					"pathName": "pages/tickets/ticket",
-					"query": "id=3998"
+					"query": "mid=137",
+					"scene": null
 				},
 				{
 					"id": -1,
@@ -121,7 +122,7 @@
 					"id": 10,
 					"name": "article",
 					"pathName": "pages/arts/art",
-					"query": "id=1604",
+					"query": "id=7929",
 					"scene": null
 				},
 				{
@@ -164,6 +165,27 @@
 					"name": "pages/addListing/addListing",
 					"pathName": "pages/addListing/addListing",
 					"query": "",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "scan",
+					"pathName": "pages/tickets/scan",
+					"query": "id=28&code=5e31549415f88",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "add ticket user",
+					"pathName": "pages/tickets/addUser",
+					"query": "id=162",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "add ticket",
+					"pathName": "pages/tickets/addTicket",
+					"query": "id=3249",
 					"scene": null
 				}
 			]

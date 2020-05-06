@@ -14,11 +14,11 @@ Page({
         buyTickets: [],
         discounts: [],
         currentTab: '',
-    },
-    goTicket: function(event) {
-        wx.navigateTo({
-            url: 'ticket?id=' + event.currentTarget.dataset.id,
-        })
+        load: true,
+        login: false,
+        urlApi: app.globalData.urlApi,
+        imagePath: app.globalData.imagePath,
+        displayMenu: false
     },
     tab: function(event) {
         this.setData({
@@ -27,6 +27,7 @@ Page({
             fidelityClass: '',
             discountClass: '',
             ticketClass: '',
+            displayMenu: false
         });
         switch (event.currentTarget.dataset.tab) {
             case 'voucher':
@@ -51,6 +52,75 @@ Page({
                 break;
         }
     },
+    scan() {
+        wx.scanCode({
+            onlyFromCamera: true,
+            success: function(res) {
+                console.log(res)
+                if (typeof res.path == 'undefined') {
+                    wx.showModal({
+                        title: 'Error',
+                        content: 'You need to scan a GoExpats QRcode',
+                        showCancel: false,
+                        confirmText: 'Ok',
+                    })
+                } else {
+                    wx.navigateTo({
+                        url: '/' + res.path,
+                        success: function(res) {
+                            console.log(res)
+                        },
+                        fail: function(res) {
+                            console.log(res)
+                        },
+                        complete: function(res) {},
+                    })
+                }
+            }
+        })
+    },
+    add() {
+        wx.navigateTo({
+            url: 'addTicket',
+        })
+    },
+    loggin() {
+        var that = this
+        app.loading()
+        app.callApi({
+            url: 'object=ticket&action=getAll',
+            success: function(resT) {
+                that.setData({
+                    tickets: resT.data.obj['voucher'],
+                    fidelities: resT.data.obj['addpoint'],
+                    expired: resT.data.obj['expired'],
+                    discounts: resT.data.obj['discount'],
+                    buyTickets: resT.data.obj['sell']
+                });
+                wx.hideLoading();
+                wx.hideNavigationBarLoading();
+            },
+            fail: function(res) {
+                wx.hideLoading();
+                wx.hideNavigationBarLoading();
+            },
+        })
+    },
+    goAccount() {
+        wx.navigateTo({
+            url: '../account/account',
+        })
+    },
+    showMenu() {
+        this.setData({
+            displayMenu: true
+        })
+    },
+    onClose() {
+        this.setData({
+            displayMenu: false
+        })
+    },
     /**
      * 生命周期函数--监听页面加载
      */
@@ -61,52 +131,25 @@ Page({
             mask: true
         });
         wx.showNavigationBarLoading();
-        if (options.currentTab != '') {
+        if (typeof options.currentTab != 'undefined' && options.currentTab != '') {
             that.setData({
                 currentTab: options.currentTab
             })
         }
 
-        user.getUser(function(user) {
-            if (user.account != 'registered') {
+        user.getUser(function(userData) {
+            that.setData({
+                user: userData
+            })
+            if (userData.account != 'registered') {
                 wx.hideLoading();
                 wx.hideNavigationBarLoading();
-                wx.showModal({
-                    title: 'Account does not exist',
-                    content: 'Please create an account to access your wallet.',
-                    confirmText: "Ok",
-                    showCancel: false,
-                    success: function(res) {
-                        if (res.confirm) {
-                            wx.redirectTo({
-                                url: '../account/account'
-                            })
-                        }
-                    }
+
+                that.setData({
+                    login: true
                 })
             } else {
-                wx.showLoading({
-                    title: 'Loading',
-                    mask: true
-                });
-                wx.showNavigationBarLoading();
-                app.callApi({
-                    url: 'object=ticket&action=getAll&id=' + user.uid,
-                    success: function(resT) {
-                        that.setData({
-                            fidelities: resT.data.obj['fidelity'],
-                            tickets: resT.data.obj['tickets'],
-                            expired: resT.data.obj['expired'],
-                            buyTickets: resT.data.obj['buyTickets']
-                        });
-                        wx.hideLoading();
-                        wx.hideNavigationBarLoading();
-                    },
-                    fail: function(res) {
-                        wx.hideLoading();
-                        wx.hideNavigationBarLoading();
-                    },
-                })
+                that.loggin()
             }
         });
     },
@@ -115,14 +158,20 @@ Page({
      * 生命周期函数--监听页面初次渲染完成
      */
     onReady: function() {
-
+        this.setData({
+            load: false
+        })
     },
 
     /**
      * 生命周期函数--监听页面显示
      */
     onShow: function() {
-
+        if (!this.data.load) {
+            this.onLoad({
+                currentTab: ""
+            });
+        }
     },
 
     /**

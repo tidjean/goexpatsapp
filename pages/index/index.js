@@ -1,5 +1,9 @@
 var user = require('../../services/user.js');
 var app = getApp();
+import {
+    $wuxNotification
+} from '../../dist/index'
+
 
 //index.js
 var app = getApp()
@@ -10,7 +14,7 @@ Page({
         places: [],
         events: [],
         articles: [],
-        coupons:[]
+        coupons: []
     },
     search: function(event) {
         wx.navigateTo({
@@ -37,17 +41,17 @@ Page({
             url: '../arts/arts?type=0'
         });
     },
-    goReviews: function (event) {
+    goReviews: function(event) {
         wx.navigateTo({
             url: '../reviews/reviews'
         })
     },
-    goTickets: function (event) {
+    goTickets: function(event) {
         wx.navigateTo({
             url: '../tickets/tickets'
         })
     },
-    goTicket: function (event) {
+    goTicket: function(event) {
         wx.navigateTo({
             url: '../tickets/ticket?id=' + event.currentTarget.dataset.id,
         })
@@ -69,18 +73,19 @@ Page({
     onLoad: function() {
         var that = this;
         wx.showNavigationBarLoading();
-        user.getUser(function (user){
+        user.getUser(function(userData) {
             app.callApi({
-                url: 'object=ticket&action=getFeedTicket&id=' + user.uid,
-                success: function (res) {
+                url: 'object=ticket&action=getFeedTicket&id=' + userData.uid,
+                success: function(res) {
                     that.setData({
-                       coupons: res.data.obj
+                        coupons: res.data.obj
                     });
                 }
             });
+
             app.callApi({
                 url: 'object=feed&action=get2',
-                success: function (res) {
+                success: function(res) {
                     that.setData({
                         reviews: res.data.obj.reviews,
                         places: res.data.obj.places,
@@ -91,6 +96,9 @@ Page({
                 }
             });
         });
+    },
+    onReady: function() {
+        user.getUnreadNotification()
     },
     /**
      * 用户点击右上角分享

@@ -16,7 +16,9 @@ Page({
         markers: [],
         place: null,
         user: "",
-        longTitle: 'short'
+        longTitle: 'short',
+        load: true,
+        collapse: ''
     },
     goGroup: function() {
         wx.navigateTo({
@@ -152,11 +154,6 @@ Page({
             url: '../places/places?tag=' + event.currentTarget.dataset.value
         })
     },
-    goDesc: function() {
-        wx.navigateTo({
-            url: '../page/description?id=' + this.data.place.contentid
-        })
-    },
     goWechatDesc: function() {
         var url = encodeURIComponent(this.data.place.readmoreWechat);
         wx.navigateTo({
@@ -190,17 +187,10 @@ Page({
                         iconPath: '/pictures/infos_icons/here.png'
                     }],
                 });
-                app.loading(false);
+                app.loading(false)
+                that.collapse()
             }
         });
-    },
-    goticket: function(event) {
-        wx.navigateTo({
-            url: '../tickets/ticket?id=' + event.currentTarget.dataset.ticketid,
-            success: function(res) {},
-            fail: function(res) {},
-            complete: function(res) {},
-        })
     },
     edit: function() {
         var that = this;
@@ -362,20 +352,8 @@ Page({
         user.getUser(function(userData) {
             if (userData.account != 'registered') {
                 app.loading(false);
-
-                wx.showModal({
-                    title: 'Account does not exist',
-                    content: 'Please create an account first.',
-                    confirmText: "Ok",
-                    showCancel: true,
-                    cancelText: "No",
-                    success: function(res) {
-                        if (res.confirm) {
-                            wx.navigateTo({
-                                url: '../account/account'
-                            })
-                        }
-                    }
+                that.setData({
+                    login: true
                 })
             } else {
                 app.callApi({
@@ -384,13 +362,13 @@ Page({
                         app.callApi({
                             url: 'object=place&action=getPlanningGoApi&id=' + that.data.place.id,
                             success: function(r) {
-                                    var place = that.data.place
-                                    place.userComming = r.data.obj.userComming;
-                                    place.IUserComming = r.data.obj.IUserComming;
-                                    that.setData({
-                                        place: place
-                                    })
-                                    app.loading(false)
+                                var place = that.data.place
+                                place.userComming = r.data.obj.userComming;
+                                place.IUserComming = r.data.obj.IUserComming;
+                                that.setData({
+                                    place: place
+                                })
+                                app.loading(false)
                             },
                         })
                     },
@@ -425,19 +403,8 @@ Page({
         var that = this;
         user.getUser(function(userData) {
             if (userData.uid < 2) {
-                wx.showModal({
-                    title: 'Account does not exist',
-                    content: 'Please create an account to have a favorite list.',
-                    confirmText: "Ok",
-                    showCancel: true,
-                    cancelText: "No",
-                    success: function(res) {
-                        if (res.confirm) {
-                            wx.navigateTo({
-                                url: '../account/account'
-                            })
-                        }
-                    }
+                that.setData({
+                    login: true
                 })
             } else {
                 wx.showLoading({
@@ -475,10 +442,30 @@ Page({
         app.loading()
         app.callApi({
             url: 'object=listing&action=changeState&id=' + that.data.place.id + '&state=' + e.currentTarget.dataset.state,
-            success: function (res) {
+            success: function(res) {
                 that.getPlace(that.data.place.id)
                 app.loading(false)
             }
+        })
+    },
+    collapse() {
+        var that = this
+        var q = wx.createSelectorQuery()
+        q.select('#desc').boundingClientRect()
+        q.exec((restRect) => {
+            var h = restRect[0].height
+            if (h > 200) {
+                that.setData({
+                    collapse: 'collapse'
+                })
+            }
+        })
+    },
+
+    uncollapse() {
+        var that = this
+        that.setData({
+            collapse: ''
         })
     },
     /**
@@ -500,14 +487,17 @@ Page({
      * 生命周期函数--监听页面初次渲染完成
      */
     onReady: function() {
-
+        this.setData({
+            load: false
+        })
     },
-
     /**
      * 生命周期函数--监听页面显示
      */
     onShow: function() {
-
+        if (!this.data.load) {
+            this.getPlace(this.data.place.id);
+        }
     },
 
     /**

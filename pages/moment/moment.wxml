@@ -1,3 +1,4 @@
+<wux-notification id="wux-notification" />
 <view class="container">
     <menu></menu>
     <view class="separator"></view>
@@ -18,7 +19,7 @@
 
     <wux-divider showText="{{false}}" />
     <view class="separator"></view>
-    <view class="form-group-title">Or Design your own poster with our models</view>  
+    <view class="form-group-title">Or Design your own poster with our models</view>
     <view class="separator"></view>
 
     <view class="form-group-title">Choose a style</view>

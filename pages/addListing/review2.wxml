@@ -1,3 +1,6 @@
+<wux-notification id="wux-notification" />
+<notification display="{{notification}}"/>
+
 <!-- RATING -->
 <view class="container">
     <view class="separator"></view>

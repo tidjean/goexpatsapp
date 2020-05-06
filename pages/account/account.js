@@ -1,8 +1,9 @@
 // pages/account/account.js
-var user = require('../../services/user.js');
+var user = require('../../services/user.js')
 import {
     $wuxNotification
-} from '../../dist/index';
+} from '../../dist/index'
+
 var app = getApp();
 
 Page({
@@ -19,21 +20,18 @@ Page({
         urlApi: app.globalData.urlApi,
         imagePath: app.globalData.imagePath,
         version: 0,
-        actionTab: 'profile'
+        actionTab: 'notifications',
+        notifications: []
     },
-    chooseAvatar: function () {
-        var that = this;
-        wx.showLoading({
-            title: 'Loading ....',
-            mask: true
-        });
-        wx.showNavigationBarLoading();
+    chooseAvatar: function() {
+        var that = this
+        app.loading()
 
         wx.chooseImage({
             count: 1,
             sizeType: ['original', 'compressed'],
             sourceType: ['album', 'camera'],
-            success: function (res) {
+            success: function(res) {
                 var tempFilePaths = res.tempFilePaths
                 wx.uploadFile({
                     url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=user&action=uploadImage&code=' + that.data.user.wechatId,
@@ -45,7 +43,7 @@ Page({
                     data: {
                         code: that.data.user.wechatId,
                     },
-                    complete: function (res) {
+                    complete: function(res) {
                         wx.clearStorage();
                         wx.clearStorageSync();
                         wx.redirectTo({
@@ -54,20 +52,16 @@ Page({
                     }
                 })
             },
-            fail: function (res) { },
-            complete: function (res) {
-                wx.hideLoading();
-                wx.hideNavigationBarLoading();
+            fail: function(res) {},
+            complete: function(res) {
+                app.loading(false)
             },
         })
     },
-    formSubmit: function (e) {
+    formSubmit: function(e) {
         var that = this;
-        wx.showLoading({
-            title: 'Loading ....',
-            mask: true
-        });
-        wx.showNavigationBarLoading();
+        app.loading()
+
         var that = this;
 
         var data = {
@@ -84,16 +78,16 @@ Page({
             url: 'object=user&action=save',
             method: 'POST',
             data: data,
-            success: function (res) {
-                wx.hideLoading();
-                wx.hideNavigationBarLoading();
+            success: function(res) {
+                app.loading(false)
+
                 if (res.data.success == true) {
                     wx.showToast({
                         title: 'Saved!',
                         icon: 'success',
                         duration: 2000
-                    });
-                    user.login(function () {
+                    })
+                    user.login(function() {
                         wx.redirectTo({
                             url: '/pages/account/account'
                         })
@@ -107,13 +101,13 @@ Page({
                     });
                 }
             },
-            fail: function () {
+            fail: function() {
                 wx.hideLoading();
             }
         });
     },
 
-    showEditName: function () {
+    showEditName: function() {
         if (this.data.edit) {
             wx.showModal({
                 title: 'Change name',
@@ -126,7 +120,7 @@ Page({
             })
         }
     },
-    editName: function () {
+    editName: function() {
         wx.showModal({
             title: "Sorry",
             content: "You cannot change login from the app, please contact the support if needed.",
@@ -134,7 +128,7 @@ Page({
             showCancel: false
         });
     },
-    editLogin: function () {
+    editLogin: function() {
         wx.showModal({
             title: "Sorry",
             content: "This is your unique and permanent ID, you can use this ID and password to login to " + app.globalData.urlApi,
@@ -142,7 +136,7 @@ Page({
             showCancel: false
         });
     },
-    linkAccount: function (e) {
+    linkAccount: function(e) {
         var that = this;
 
         wx.showLoading({
@@ -162,15 +156,15 @@ Page({
             url: 'object=user&action=link',
             data: data,
             method: 'POST',
-            success: function (res) {
+            success: function(res) {
                 if (res.data.success) {
                     wx.showModal({
                         title: 'Success!',
                         content: "You signed in!.",
                         confirmText: "Ok",
                         showCancel: false,
-                        success: function () {
-                            user.login(function () {
+                        success: function() {
+                            user.login(function() {
                                 wx.redirectTo({
                                     url: '/pages/account/account'
                                 })
@@ -186,62 +180,28 @@ Page({
                     })
                 }
             },
-            fail: function (res) { },
-            complete: function (res) {
+            fail: function(res) {},
+            complete: function(res) {
                 wx.hideLoading();
                 wx.hideNavigationBarLoading();
             },
         })
     },
-    createAccount: function () {
+    createAccount: function() {
         var that = this;
-        user.getUser(function (userData) {
-            var data = {
-                code: userData.code,
-                alias: userData.nickName,
-                img: userData.avatarUrl
-            }
-            app.loading()
-            app.callApi({
-                url: 'object=user&action=create',
-                method: 'POST',
-                data: data,
-                success: function (res) {
-                    app.loading(false);
-                    if (res.data.success == true) {
-                        wx.showToast({
-                            title: 'Success!',
-                            icon: 'success',
-                            duration: 2000,
-                            success: function () {
-                                user.login(function () {
-                                    wx.redirectTo({
-                                        url: '/pages/account/account'
-                                    })
-                                });
-                            }
-                        });
-                    } else {
-                        wx.showModal({
-                            title: "Error",
-                            content: res.data.message,
-                            confirmText: "Ok",
-                            showCancel: false
-                        });
-                    }
-                },
-                fail: function () {
-                    app.loading(false);
-                }
+        user.createAccount(function(userData) {
+            wx.redirectTo({
+                url: '/pages/account/account'
             })
         })
     },
-    bindGetUserInfo: function (e) {
+    bindGetUserInfo: function(e) {
         var that = this
         app.loading()
         app.user = null
+        console.log(e)
         if (e.detail.userInfo) {
-            user.getUser(function (userData) {
+            user.getUser(function(userData) {
                 if (userData.account == 'noregistered') {
                     that.createAccount()
                 } else {
@@ -250,7 +210,7 @@ Page({
                     });
                     app.callApi({
                         url: 'object=user&action=getContent',
-                        success: function (res) {
+                        success: function(res) {
                             var u = userData;
                             u.entries = res.data.obj.entries;
                             u.favorites = res.data.obj.favorites;
@@ -263,9 +223,11 @@ Page({
                     })
                 }
             })
+        } else {
+            app.loading(false)
         }
     },
-    arc: function (event) {
+    arc: function(event) {
         var that = this;
         if (that.data.activeClass == event.currentTarget.dataset.arc) {
             that.setData({
@@ -278,30 +240,78 @@ Page({
         }
     },
     onTabChange(e) {
+        var that = this
         this.setData({
             actionTab: e.detail.key,
             activeClass: ''
         })
+        if (e.detail.key == 'notifications') {
+            app.callApi({
+                url: 'object=user&action=viewNotification',
+                success: (r) => {
+                    app.user = null
+                    user.getUser((userData) => {
+                        that.setData({
+                            user: userData
+                        })
+                    })
+                }
+            })
+        }
     },
+    goNotificaion(e) {
+        wx.navigateTo({
+            url: '../page/go?id=' + e.currentTarget.dataset.id ,
+        })
+    },
+    subscribe() {
+        wx.getSetting({
+            withSubscriptions: true,
+            success(res) {
+                console.log('ll', res.subscriptionsSetting)
 
+                if (typeof res.subscriptionsSetting == 'undefined' || typeof res.subscriptionsSetting.itemSettings == 'undefined' || 
+                typeof res.subscriptionsSetting.itemSettings[app.globalData.subscription['accept']] == 'undefined' || 
+                typeof res.subscriptionsSetting.itemSettings[app.globalData.subscription['reject']] == 'undefined' || 
+                res.subscriptionsSetting.itemSettings[app.globalData.subscription['accept']] != 'accept' || 
+                res.subscriptionsSetting.itemSettings[app.globalData.subscription['reject']] != 'accept') {
+                    wx.requestSubscribeMessage({
+                        tmplIds: [
+                            app.globalData.subscription['accept'],
+                            app.globalData.subscription['reject']
+                        ],
+                        complete(res) {
+                            console.log('s', res)
+                        }
+                    })
+                }
+            }
+        })
+    },
     /**
      * 生命周期函数--监听页面加载
      */
-    onLoad: function (options) {
+    onLoad: function(options) {
         var that = this;
-        wx.showLoading({
-            title: 'Loading ....',
-            mask: true
-        });
-        wx.showNavigationBarLoading();
-
         var version = Math.floor((Math.random() * 100) + 1);
         that.setData({
             version: version
         });
-        app.loading(false);
 
-        user.getUser(function (userData) {
+        app.callApi({
+            url: 'object=user&action=viewNotification',
+            success: (r) => {
+                app.user = null
+                user.getUser((userData) => {
+                    that.data.user.notificationNb = userData.notificationNb
+                    that.setData({
+                        user: that.data.user
+                    })
+                })
+            }
+        })
+        
+        user.getUser(function(userData) {
             that.setData({
                 user: userData
             });
@@ -321,28 +331,36 @@ Page({
                 app.loading();
 
                 //ask to change the login and email
-                if (userData.forceEmail) {
-                    var closeNotification = $wuxNotification().show({
-                        // image: 'http://cdn.skyvow.cn/logo.png',
-                        title: 'Missing information',
-                        text: 'Your informations are not complete, please enter them!!!',
-                        duration: 60000,
-                        onClick(data) {
-                            closeNotification();
-                        },
-                    })
-                }
+                // if (userData.forceEmail) {
+                //     var closeNotification = $wuxNotification().show({
+                //         title: 'Missing information',
+                //         text: 'Your informations are not complete, please enter them!!!',
+                //         duration: 60000,
+                //         onClick(data) {
+                //             closeNotification();
+                //         },
+                //     })
+                // }
 
                 app.callApi({
                     url: 'object=user&action=getContent',
-                    success: function (res) {
-                        var u = that.data.user;
-                        u.entries = res.data.obj.entries;
-                        u.favorites = res.data.obj.favorites;
+                    success: function(res) {
+                        var content = {};
+                        content.entries = res.data.obj.entries;
+                        content.favorites = res.data.obj.favorites;
                         that.setData({
-                            user: userData
+                            content
                         });
                         app.loading(false);
+                    }
+                })
+
+                app.callApi({
+                    url: 'object=user&action=getNotification',
+                    success: function(res) {
+                        that.setData({
+                            notifications: res.data.obj
+                        });
                     }
                 })
             }
@@ -352,47 +370,47 @@ Page({
     /**
      * 生命周期函数--监听页面初次渲染完成
      */
-    onReady: function () {
+    onReady: function() {
 
     },
 
     /**
      * 生命周期函数--监听页面显示
      */
-    onShow: function () {
+    onShow: function() {
 
     },
 
     /**
      * 生命周期函数--监听页面隐藏
      */
-    onHide: function () {
+    onHide: function() {
 
     },
 
     /**
      * 生命周期函数--监听页面卸载
      */
-    onUnload: function () {
+    onUnload: function() {
 
     },
 
     /**
      * 页面相关事件处理函数--监听用户下拉动作
      */
-    onPullDownRefresh: function () {
+    onPullDownRefresh: function() {
 
     },
 
     /**
      * 页面上拉触底事件的处理函数
      */
-    onReachBottom: function () {
+    onReachBottom: function() {
 
     },
 
     /**
      * 用户点击右上角分享
      */
-    onShareAppMessage: function () { }
+    onShareAppMessage: function() {}
 })

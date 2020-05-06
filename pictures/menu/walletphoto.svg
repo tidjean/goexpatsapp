@@ -1,0 +1,18 @@
+<svg id="Calque_2" data-name="Calque 2" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 208.13 211.13">
+  <defs>
+    <filter id="AI_FlouGaussien_4" name="AI_FlouGaussien_4" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <clipPath id="clip-path" transform="translate(-827.95 -281.36)">
+      <circle cx="931.14" cy="383.05" r="99.44" fill="none"/>
+    </clipPath>
+  </defs>
+  <title>photo</title>
+  <g filter="url(#AI_FlouGaussien_4)">
+    <path d="M934.43,492.49c-56,0-101.65-46.18-101.65-102.94s45.6-102.94,101.65-102.94,101.65,46.18,101.65,102.94S990.48,492.49,934.43,492.49Zm0-198.88c-52.24,0-94.74,43-94.74,95.94s42.5,95.94,94.74,95.94,94.74-43,94.74-95.94S986.67,293.61,934.43,293.61Z" transform="translate(-827.95 -281.36)" fill="#426f2a"/>
+  </g>
+  <g clip-path="url(#clip-path)">
+    <image width="727" height="727" transform="translate(1.09 0.57) scale(0.28)" xlink:href="photo1.png"/>
+  </g>
+  <path d="M931.14,487.49a102.94,102.94,0,1,1,102.94-102.94A103.06,103.06,0,0,1,931.14,487.49Zm0-198.88a95.94,95.94,0,1,0,95.94,95.94A96,96,0,0,0,931.14,288.61Z" transform="translate(-827.95 -281.36)" fill="#fff" stroke="#123803" stroke-miterlimit="10" stroke-width="0.5"/>
+</svg>

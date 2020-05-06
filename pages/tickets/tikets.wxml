@@ -1,91 +1,148 @@
+<wux-notification id="wux-notification" />
 <view class="container">
     <menu></menu>
-    <!-- Menu Header -->
-    <view class="separator"></view>
 
-    <view class="padding">
-        <view class="bulle">
+    <login display="{{login}}" content="Please login to access your wallet." />
+    <!-- Menu Header -->
+    <wux-popup closable visible="{{ displayMenu }}" title="goWALLET menu" bind:close="onClose">
+        <wux-cell-group>
+            <wux-cell bindtap="add">
+                <wux-icon type="md-add" size="24" color="red" /> Add a ticket
+            </wux-cell>
+            <wux-cell data-tab="history" bindtap="tab">
+                <wux-icon type="md-time" size="24" color="blue" /> Show history
+            </wux-cell>
+            <wux-cell bindtap="scan">
+                <wux-icon type="md-qr-scanner" size="24" color="green" /> Scan QrCode
+            </wux-cell>
+        </wux-cell-group>
+    </wux-popup>
+
+    <view class="header">
+        <image class="fond1" mode="top" src="../../pictures/menu/fondwallet1.svg"></image>
+        <view class="greenHeader">
+            <wux-row>
+                <wux-col span="9" bindtap="showMenu">
+                    <!-- <wux-icon type="ios-list" /> goWALLET -->
+                    <image class="gowallet" src="../../pictures/menu/gowallet.svg" />
+                </wux-col>
+                <wux-col span="3">
+                    <view class="MuserImg">
+                        <image class="userImgFond" src="../../pictures/menu/walletphoto.svg" />
+                        <image class="userImg" wx:if="{{user.imgUrl != ''}}" src='{{urlApi}}{{imagePath}}profile/{{user.uid}}.png?v={{version}}' bindtap='goAccount' mode="aspectFit"></image>
+                        <image class="userImg" wx:if="{{user.imgUrl == ''}}" src='{{user.avatarUrl}}' bindtap='goAccount' mode="aspectFit"></image>
+                    </view>
+                </wux-col>
+            </wux-row>
+        </view>
+        <image class="fond2" mode="top" src="../../pictures/menu/fondwallet2.svg"></image>
+        <view class="subHeader">
+
             <view class="tabs flex-wrp">
                 <view class="flex-item tab {{voucherClass}}" data-tab="voucher" bindtap="tab">
-                    <image src="../../pictures/menu/voucher.png"></image>Voucher</view>
-                <view class="flex-item tab  {{fidelityClass}}" data-tab="fidelity" bindtap="tab">
-                    <image src="../../pictures/menu/fidelitycard.png"></image>Fidelity card</view>
+                    <view>
+                        <image src="../../pictures/menu/voucher.svg"></image>
+                    </view>
+                    <view class="nbCard">
+                        {{tickets.length}}
+                    </view>
+                    <view class="nameCard">
+                        Vouchers
+                    </view>
+                    <view class="titeUnderline"></view>
+                </view>
                 <view class="flex-item tab {{discountClass}}" data-tab="discount" bindtap="tab">
-                    <image src="../../pictures/menu/discountcard.png"></image>Discount card</view>
+                    <view>
+                        <image src="../../pictures/menu/discountcard.svg"></image>
+                    </view>
+                    <view class="nbCard">
+                        {{discounts.length}}
+                    </view>
+                    <view class="nameCard">
+                        Discounts
+                    </view>
+                    <view class="titeUnderline"></view>
+                </view>
+                <view class="flex-item tab  {{fidelityClass}}" data-tab="fidelity" bindtap="tab">
+                    <view>
+                        <image src="../../pictures/menu/fidelitycard.svg"></image>
+                    </view>
+                    <view class="nbCard">
+                        {{fidelities.length}}
+                    </view>
+                    <view class="nameCard">
+                        Rewards
+                    </view>
+                    <view class="titeUnderline"></view>
+                </view>
                 <view class="flex-item tab {{ticketClass}}" data-tab="ticket" bindtap="tab">
-                    <image src="../../pictures/menu/tickets.png"></image>Ticket</view>
+                    <view>
+                        <image src="../../pictures/menu/tickets.svg"></image>
+                    </view>
+                    <view class="nbCard">
+                        {{buyTickets.length}}
+                    </view>
+                    <view class="nameCard">
+                        Tickets
+                    </view>
+                    <view class="titeUnderline"></view>
+                </view>
             </view>
         </view>
+        <image class="subShadow" src="../../pictures/menu/ticketbuttom.svg" />
     </view>
     <view class="separator"></view>
 
-    <view wx:if="{{currentTab == 'ticket' || currentTab == ''}}">
-        <view class="bulle" wx:if='{{buyTickets.length == 0 && currentTab != ""}}'>
-            <text>No ticket available.</text>
-        </view>
-        <view wx:if='{{buyTickets.length > 0}}'>
-            <view wx:for="{{buyTickets}}" wx:key="ticket.id" wx:for-item="ticket" class="art-item art-item-full ticket" bindtap='goTicket' data-id='{{ticket.id}}'>
-                <view class="deco" style="background-image:url('{{ticket.image}}')">
-                </view>
-                <view class="cont">
-                    <view class="title">
-                        {{ticket.listing.title}} - {{ticket.title}}
-                    </view>
-                </view>
-            </view>
-        </view>
-        <view class="separator"></view>
-    </view>
+    <view class="containerTickets">
 
-    <view wx:if="{{currentTab == 'voucher' || currentTab == ''}}">
-        <view class="bulle" wx:if='{{tickets.length == 0 && currentTab != ""}}'>
-            <text>No ticket available.</text>
-        </view>
-        <view wx:if='{{tickets.length > 0}}'>
-            <view wx:for="{{tickets}}" wx:key="ticket.id" wx:for-item="ticket" class="art-item art-item-full voucher" bindtap='goTicket' data-id='{{ticket.id}}'>
-                <view class="deco" style="background-image:url('{{ticket.image}}')">
-                </view>
-                <view class="cont">
-                    <view class="title">
-                        {{ticket.listing.title}} - {{ticket.title}}
-                    </view>
-                </view>
+        <view wx:if="{{currentTab == 'fidelity' || currentTab == ''}}">
+            <view class="bulle" wx:if='{{fidelities.length == 0 && currentTab != ""}}'>
+                <text>No card available.</text>
+            </view>
+            <view wx:if='{{fidelities.length > 0}}'>
+                <ticket wx:for="{{fidelities}}" wx:key="id" wx:for-item="ticket" ticket='{{ticket}}'>
+                </ticket>
             </view>
         </view>
-        <view class="separator"></view>
-    </view>
 
-    <view wx:if="{{currentTab == 'fidelity' || currentTab == ''}}">
-        <view class="bulle" wx:if='{{fidelities.length == 0 && currentTab != ""}}'>
-            <text>No card available.</text>
-        </view>
-        <view wx:if='{{fidelities.length > 0}}'>
-            <view wx:for="{{fidelities}}" wx:key="ticket.id" wx:for-item="ticket" class="art-item art-item-full fidelity" bindtap='goTicket' data-id='{{ticket.id}}'>
-                <view class="deco" style="background-image:url('{{ticket.image}}')"></view>
-                <view class="cont">
-                    <view class="title">
-                        {{ticket.listing.title}} - {{ticket.title}}
-                    </view>
-                </view>
+        <view wx:if="{{currentTab == 'ticket' || currentTab == ''}}">
+            <view class="bulle" wx:if='{{buyTickets.length == 0 && currentTab != ""}}'>
+                <text>No ticket available.</text>
+            </view>
+            <view wx:if='{{buyTickets.length > 0}}'>
+                <ticket wx:for="{{buyTickets}}" wx:key="id" wx:for-item="ticket" ticket='{{ticket}}'>
+                </ticket>
             </view>
         </view>
-        <view class="separator"></view>
-    </view>
 
-    <view wx:if="{{currentTab == 'discount' || currentTab == ''}}">
-        <view class="bulle" wx:if='{{discounts.length == 0 && currentTab != ""}}'>
-            <text>No cards available.</text>
-        </view>
-        <view wx:if='{{discounts.length > 0}}'>
-            <view wx:for="{{discounts}}" wx:key="ticket.id" wx:for-item="ticket" class="art-item art-item-full discount" bindtap='goTicket' data-id='{{ticket.id}}'>
-                <view class="deco" style="background-image:url('{{ticket.image}}')"></view>
-                <view class="cont">
-                    <view class="title">
-                        {{ticket.listing.title}} - {{ticket.title}}
-                    </view>
-                </view>
+        <view wx:if="{{currentTab == 'discount' || currentTab == ''}}">
+            <view class="bulle" wx:if='{{discounts.length == 0 && currentTab != ""}}'>
+                <text>No cards available.</text>
+            </view>
+            <view wx:if='{{discounts.length > 0}}'>
+                <ticket wx:for="{{discounts}}" wx:key="id" wx:for-item="ticket" ticket='{{ticket}}'>
+                </ticket>
             </view>
         </view>
-        <view class="separator"></view>
+
+        <view wx:if="{{currentTab == 'voucher' || currentTab == ''}}">
+            <view class="bulle" wx:if='{{tickets.length == 0 && currentTab != ""}}'>
+                <text>No ticket available.</text>
+            </view>
+            <view wx:if='{{tickets.length > 0}}'>
+                <ticket wx:for="{{tickets}}" wx:key="id" wx:for-item="ticket" ticket='{{ticket}}'>
+                </ticket>
+            </view>
+        </view>
+
+        <view wx:if="{{currentTab == 'history'}}">
+            <view class="bulle" wx:if='{{expired.length == 0}}'>
+                <text>No cards available.</text>
+            </view>
+            <view wx:if='{{expired.length > 0}}'>
+                <ticket wx:for="{{expired}}" wx:key="id" wx:for-item="ticket" ticket='{{ticket}}'>
+                </ticket>
+            </view>
+        </view>
     </view>
 </view>

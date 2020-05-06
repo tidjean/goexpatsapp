@@ -7,7 +7,7 @@ Page({
      * Page initial data
      */
     data: {
-        list: ['en_name', 'py_name', 'cn_name', 'phone', 'email', 'wechat', 'website'],
+        list: ['py_name', 'cn_name', 'phone', 'email', 'wechat', 'website'],//'en_name',
         items: {}
     },
 
@@ -45,6 +45,8 @@ Page({
                             type = 'listing';
 
                             var uploadTask = [];
+                            var countUpFinished = 0
+                            var totalCount = images.length
                             for (var i = 0; i < images.length; i++) {
 
                                 //send to the server
@@ -52,22 +54,31 @@ Page({
                                     url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=add&listing_id=' + res.data.obj.id + '&user_id=' + userData.uid + '&type=' + type,
                                     filePath: images[i],
                                     name: 'file',
+                                    success: function (res) {
+                                        var data = JSON.parse(res.data)
+                                        if (data.success == false) {
+                                            wx.showModal({
+                                                title: 'Error',
+                                                content: data.message,
+                                                confirmText: 'Ok',
+                                                showCancel: false
+                                            })
+                                        }
+                                        countUpFinished++
+                                        if (countUpFinished == totalCount) {
+                                            app.loading(false)
+                                            that.setData({
+                                                notification: true
+                                            })
+                                        }
+                                    }
                                 })
                             }
-
-                            for (var i = 0; i < images.length; i++) {
-                                var totalfinished = 0;
-                                uploadTask[i].onProgressUpdate(function(res) {
-                                    if (res.progress == 100) {
-                                        totalfinished++;
-                                    }
-                                    if (totalfinished == uploadTask.length) {
-                                        that.redirect(urlR);
-                                    }
-                                });
-                            }
                         } else {
-                            that.redirect(urlR);
+                            app.loading(false)
+                            that.setData({
+                                notification: true
+                            })
                         }
                     } else {
                         wx.hideLoading();
@@ -92,34 +103,6 @@ Page({
         })
     },
 
-    //redirect after the content was added
-    redirect: function (red) {
-        user.getUser(function (userData) {
-            if (userData.is_admin) {
-                wx.redirectTo({
-                    url: red,
-                });
-            } else {
-                wx.hideLoading();
-                wx.hideNavigationBarLoading();
-                wx.showModal({
-                    title: 'Moderation',
-                    content: 'Your post will be moderate by our team before being published',
-                    confirmText: 'Ok',
-                    showCancel: false,
-                    success: function (res) {
-                        wx.redirectTo({
-                            url: '/pages/index/index',
-                        });
-                    },
-                    fail: function (res) { },
-                    complete: function (res) { },
-                })
-            }
-            wx.removeStorageSync('dataPost')
-            wx.removeStorageSync('images')
-        });
-    },
     /**
      * Lifecycle function--Called when page load
      */

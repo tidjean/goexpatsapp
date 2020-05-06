@@ -1,10 +1,8 @@
 <!--pages/account/account.wxml-->
 <wux-notification id="wux-notification" />
-
 <view class="container">
     <menu></menu>
     <view class="separator"></view>
-
     <view wx:if="{{action != 'loading' && action != 'askPermission'}}">
 
         <view wx:if="{{action == 'Save'}}">
@@ -17,12 +15,16 @@
 
             <wux-tabs defaultCurrent="{{actionTab}}" bindchange="onTabChange">
                 <wux-tab key="profile" title="My Profile">
-
                 </wux-tab>
                 <wux-tab key="content" title="My content">
                 </wux-tab>
                 <wux-tab key="favorites" title="My favorites">
                     my favorites
+                </wux-tab>
+                <wux-tab key="notifications">
+                    <wux-badge count="{{user.notificationNb}}">
+                        Notifications
+                    </wux-badge>
                 </wux-tab>
             </wux-tabs>
             <view class="separator"></view>
@@ -79,37 +81,37 @@
         <view wx:if="{{actionTab == 'content'}}">
             <view>
                 <view bindtap='arc' data-arc="places" class="title-arc">
-                    Places ({{user.entries.places.length}})
+                    Places ({{content.entries.places.length}})
                 </view>
                 <view wx:if='{{activeClass == "places"}}' class="arc-container">
-                    <place wx:for="{{user.entries.places}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></place>
+                    <place wx:for="{{content.entries.places}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></place>
                 </view>
             </view>
 
             <view>
                 <view bindtap='arc' data-arc="events" class="title-arc">
-                    Events ({{user.entries.events.length}})
+                    Events ({{content.entries.events.length}})
                 </view>
                 <view wx:if='{{activeClass == "events"}}' class="arc-container">
-                    <event wx:for="{{user.entries.events}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></event>
+                    <event wx:for="{{content.entries.events}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></event>
                 </view>
             </view>
 
             <view>
                 <view bindtap='arc' data-arc="classifieds" class="title-arc">
-                    Classifieds ({{user.entries.classifieds.length}})
+                    Classifieds ({{content.entries.classifieds.length}})
                 </view>
                 <view wx:if='{{activeClass == "classifieds"}}' class="arc-container">
-                    <classified wx:for="{{user.entries.classifieds}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></classified>
+                    <classified wx:for="{{content.entries.classifieds}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></classified>
                 </view>
             </view>
 
             <view>
                 <view bindtap='arc' data-arc="reviews" class="title-arc">
-                    My posted reviews/comments ({{user.entries.reviews.length}})
+                    My posted reviews/comments ({{content.entries.reviews.length}})
                 </view>
                 <view wx:if='{{activeClass == "reviews"}}' class="arc-container">
-                    <view wx:for="{{user.entries.reviews}}" wx:key="art.id" wx:for-item="art">
+                    <view wx:for="{{content.entries.reviews}}" wx:key="art.id" wx:for-item="art">
                         <review click wx:if="{{art.rating != '0.0'}}" art="{{art}}"></review>
                         <comment click wx:if="{{art.rating == '0.0'}}" art="{{art}}"></comment>
                     </view>
@@ -118,10 +120,10 @@
 
             <view>
                 <view bindtap='arc' data-arc="reviewsR" class="title-arc">
-                    My received reviews/comments ({{user.entries.reviewsR.length}})
+                    My received reviews/comments ({{content.entries.reviewsR.length}})
                 </view>
                 <view wx:if='{{activeClass == "reviewsR"}}' class="arc-container">
-                    <view wx:for="{{user.entries.reviewsR}}" wx:key="art.id" wx:for-item="art">
+                    <view wx:for="{{content.entries.reviewsR}}" wx:key="art.id" wx:for-item="art">
                         <review click wx:if="{{art.rating != '0.0'}}" art="{{art}}"></review>
                         <comment click wx:if="{{art.rating == '0.0'}}" art="{{art}}"></comment>
                     </view>
@@ -130,10 +132,10 @@
 
             <view>
                 <view bindtap='arc' data-arc="articles" class="title-arc">
-                    Articles ({{user.entries.articles.length}})
+                    Articles ({{content.entries.articles.length}})
                 </view>
                 <view wx:if='{{activeClass == "articles"}}' class="arc-container">
-                    <art wx:for="{{user.entries.articles}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></art>
+                    <art wx:for="{{content.entries.articles}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></art>
                 </view>
             </view>
         </view>
@@ -141,38 +143,47 @@
         <view wx:if="{{actionTab == 'favorites'}}">
             <view>
                 <view bindtap='arc' data-arc="places" class="title-arc">
-                    Places ({{user.favorites.places.length}})
+                    Places ({{content.favorites.places.length}})
                 </view>
                 <view wx:if='{{activeClass == "places"}}' class="arc-container">
-                    <place wx:for="{{user.favorites.places}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></place>
+                    <place wx:for="{{content.favorites.places}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></place>
                 </view>
             </view>
 
             <view>
                 <view bindtap='arc' data-arc="events" class="title-arc">
-                    Events ({{user.favorites.events.length}})
+                    Events ({{content.favorites.events.length}})
                 </view>
                 <view wx:if='{{activeClass == "events"}}' class="arc-container">
-                    <event wx:for="{{user.favorites.events}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></event>
+                    <event wx:for="{{content.favorites.events}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></event>
                 </view>
             </view>
 
             <view>
                 <view bindtap='arc' data-arc="classifieds" class="title-arc">
-                    Classifieds ({{user.favorites.classifieds.length}})
+                    Classifieds ({{content.favorites.classifieds.length}})
                 </view>
                 <view wx:if='{{activeClass == "classifieds"}}' class="arc-container">
-                    <classified wx:for="{{user.favorites.classifieds}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></classified>
+                    <classified wx:for="{{content.favorites.classifieds}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></classified>
                 </view>
             </view>
 
             <view>
                 <view bindtap='arc' data-arc="articles" class="title-arc">
-                    Articles ({{user.favorites.articles.length}})
+                    Articles ({{content.favorites.articles.length}})
                 </view>
                 <view wx:if='{{activeClass == "articles"}}' class="arc-container">
-                    <art wx:for="{{user.favorites.articles}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></art>
+                    <art wx:for="{{content.favorites.articles}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></art>
                 </view>
+            </view>
+        </view>
+
+        <view wx:if="{{actionTab == 'notifications'}}">
+            <view wx:for="{{notifications}}" wx:key="art.id" wx:for-item="art" bindtap="goNotificaion" data-id="{{art.lid}}" data-type="{{art.type}}">
+                <view>{{art.title}}</view>
+                <view> {{art.date}}</view>
+                <view>{{art.message}}</view>
+                <wux-divider showText="{{false}}"> </wux-divider>
             </view>
         </view>
     </view>
@@ -227,6 +238,8 @@
         </view>
         <view class="separator"></view>
 
-        <button class="authorize" open-type="getUserInfo" bindgetuserinfo="bindGetUserInfo">Authorize</button>
+        <button class="authorize" open-type="getUserInfo" bindgetuserinfo="bindGetUserInfo">
+            <image src="/pictures/buttons/login.svg" />
+        </button>
     </view>
 </view>

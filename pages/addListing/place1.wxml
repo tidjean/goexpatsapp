@@ -1,3 +1,4 @@
+<wux-notification id="wux-notification" />
 <view class="container">
     <view class="separator"></view>
     <view class="title1">
@@ -7,7 +8,7 @@
         <radio-group bindchange="checkboxChange">
             <view wx:for="{{itemsPlace1}}" class="checkbox">
                 <label>
-                    <radio value="{{item.value}}" checked="{{item.checked}}"  color="#4878c0"/>{{item.text}}
+                    <radio value="{{item.value}}" checked="{{item.checked}}" color="#4878c0" />{{item.text}}
                 </label>
             </view>
         </radio-group>

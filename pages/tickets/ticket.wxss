@@ -1,37 +1,77 @@
 /* pages/tickets/ticket.wxss */
 
 .deco {
-  height: 55.55vw;
-  width: 100%;
+    height: 55.55vw;
+    width: 100%;
 }
 
 .qrcode {
-  text-align: center;
-  font-size: 12px;
+    text-align: center;
+    font-size: 12px;
 }
 
 .qrcode image {
-  width: 120px;
-  height: 120px;
+    width: 120px;
+    height: 120px;
 }
 
 .goto button {
-  width: 150px;
-  margin: auto;
+    width: 150px;
+    margin: auto;
 }
 
 .bulle2 image {
-  border-top-left-radius: 15px;
-  border-top-right-radius: 15px;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
 }
 
 .title {
-  padding: 0px 10px;
-  
+    padding: 0px 10px;
+    width: calc(100% - 20px);
 }
 
 .cond, .still, .expire {
-  padding: 0px 10px;
-  color:gray;
-  font-size:12px;
+    padding: 0px 10px;
+    color: gray;
+    font-size: 12px;
+}
+
+.listUser  .wux-grid__thumb {
+    background: green;
+}
+
+.buyTicket {
+    background: #4878c0;
+    color: white;
+    border-radius: 15px;
+    padding: 10px;
+    font-size: 15px;
+    display: inline-block;
+    width: 80%;
+}
+
+.nbTicket {
+    width: 35px;
+    display: inline-block;
+}
+
+.points {
+    width: 100%;
+}
+
+.toget {
+    width: 10%;
+    height: 10vw;
+    display: inline-block;
+}
+
+.point_reddemed {
+    width: 10%;
+    height: 10vw;
+    display: inline-block;
+}
+
+.points image {
+    width: 100%;
+    height: 100%;
 }

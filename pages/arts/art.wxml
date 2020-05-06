@@ -1,5 +1,8 @@
+<wux-notification id="wux-notification" />
 <view class="container cont_article" wx:if="{{article.title}}">
     <menu></menu>
+    <login display="{{login}}" content="Please login to manage your content." quit/>
+
     <view class="separator"></view>
     <view class="bulle bullenopadding">
         <view style="width:100%" wx:if="{{article.pictures.length}}" class="showPicture" bindtap="showPicture">
@@ -17,7 +20,7 @@
             </view>
             <view class="date">{{article.date}}</view>
             <view class="separator"></view>
-            <wux-divider show-text="{{ false }}"/>
+            <wux-divider show-text="{{ false }}" />
 
             <view class="tabs">
                 <view class="tab like">
@@ -44,16 +47,16 @@
 
     <review-inline lid="{{article.id}}" wx:if="{{!article.reviewed}}" />
 
-    <view class="bulle desc_bulle" wx:if='{{article.introtext}}'>
-        <rich-text class="desc" nodes="{{article.introtext}}">
-        </rich-text>
-        <button class="{{buttonclass}}" wx:if='{{article.readmore}}' bindtap="openDesc">
-            <image src="/pictures/buttons/readmore.png"></image>
-            Read more
-        </button>
-        <button bindtap='goWechatDesc' wx:if='{{article.readmoreWechat}}'>
-            <image src="/pictures/buttons/readmore.png"></image> Read more</button>
+    <view class="{{collapse}}">
+        <rich-text id="desc" nodes="{{article.introtext}}"></rich-text>
     </view>
+    <view class="separator"></view>
+    <button bindtap='goWechatDesc' wx:if='{{article.readmoreWechat}}'>
+        <image src="/pictures/buttons/readmore.png"></image> Read more</button>
+    <button bindtap='uncollapse' wx:elif='{{collapse == "collapse"}}'>
+        <image src="/pictures/buttons/readmore.png"></image> Read more</button>
+
+    <!-- </view> -->
     <view class="separator"></view>
 
     <gallery></gallery>

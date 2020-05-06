@@ -1,40 +1,43 @@
+<wux-notification id="wux-notification" />
+<notification display="{{notification}}"/>
+
 <view class="container">
-        <view class="separator"></view>
-        <view class="title1">
-            Details:
-        </view>
-        <form bindsubmit="validEvent3">
-            <view class="bulle">
-                <view class="inputContnaire first left">
-                    <input placeholder='Contact name' name="name" bindblur="inputChange" data-name="name" value="{{items.name}}"></input>
-                </view>
-                <view class="inputContnaire left">
-                    <input placeholder='Event price ' name="price" bindblur="inputChange" data-name="price" value="{{items.price}}"></input>
-                </view>
-                <view class="inputContnaire left">
-                    <input placeholder='Phone number ' name="phone" bindblur="inputChange" data-name="phone" value="{{items.phone}}"></input>
-                </view>
-                <view class="inputContnaire left">
-                    <input placeholder='Email ' name="email" bindblur="inputChange" data-name="email" value="{{items.email}}"></input>
-                </view>
-                <view class="inputContnaire left">
-                    <input placeholder='Wechat ID ' name="wechat" bindblur="inputChange" data-name="wechat" value="{{items.wechat}}"></input>
-                </view>
-                <view class="inputContnaire left">
-                    <input placeholder='Website ' name="website" bindblur="inputChange" data-name="website" value="{{items.website}}"></input>
-                </view>
-            </view>
-            <view class="separator"></view>
-
-            <view class="btn-area">
-                <button form-type='submit'>
-                    Add the event
-                </button>
-            </view>
-            <view class="separator"></view>
-
-            <wux-divider text="Back" bindtap="back" data-action="event2" />
-            <view class="separator"></view>
-
-        </form>
+    <view class="separator"></view>
+    <view class="title1">
+        Details:
     </view>
+    <form bindsubmit="validEvent3">
+        <view class="bulle">
+            <view class="inputContnaire first left">
+                <input placeholder='Contact name' name="name" bindblur="inputChange" data-name="name" value="{{items.name}}"></input>
+            </view>
+            <view class="inputContnaire left">
+                <input placeholder='Event price ' name="price" bindblur="inputChange" data-name="price" value="{{items.price}}"></input>
+            </view>
+            <view class="inputContnaire left">
+                <input placeholder='Phone number ' name="phone" bindblur="inputChange" data-name="phone" value="{{items.phone}}"></input>
+            </view>
+            <view class="inputContnaire left">
+                <input placeholder='Email ' name="email" bindblur="inputChange" data-name="email" value="{{items.email}}"></input>
+            </view>
+            <view class="inputContnaire left">
+                <input placeholder='Wechat ID ' name="wechat" bindblur="inputChange" data-name="wechat" value="{{items.wechat}}"></input>
+            </view>
+            <view class="inputContnaire left">
+                <input placeholder='Website ' name="website" bindblur="inputChange" data-name="website" value="{{items.website}}"></input>
+            </view>
+        </view>
+        <view class="separator"></view>
+
+        <view class="btn-area">
+            <button form-type='submit'>
+                Add the event
+            </button>
+        </view>
+        <view class="separator"></view>
+
+        <wux-divider text="Back" bindtap="back" data-action="event2" />
+        <view class="separator"></view>
+
+    </form>
+</view>

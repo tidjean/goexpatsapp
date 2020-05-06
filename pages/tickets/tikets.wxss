@@ -5,113 +5,133 @@
     padding-right: 0px;
 }
 
-.art-item-full {
-    min-height: 200px;
-    width: calc(100% - 20px);
-    margin: 0px 10px 10px 10px;
-    background: white;
-    box-shadow: 3px 6px 10px gray;
-    padding: 0px;
-}
-
-.art-item-full.voucher {
-    background: #5dc6a7;
-}
-
-.art-item-full.fidelity {
-    background: #f5ae5b;
-}
-
-.art-item-full.discount {
-    background: #5fc2f6;
-}
-
-.art-item-full.ticket {
-    background: #ef6666;
-}
-
-.deco {
-    background-size: cover;
-    height: 150px;
-    border-top-left-radius: 15px;
-    border-top-right-radius: 15px;
-}
-
-.cont {
-    height: 50px;
-    padding: 10px;
-}
-
-.showcondition {
-    position: absolute;
-    right: 5px;
-    bottom: 125px;
-    width: 60px;
-    margin-right: 5px;
-}
-
-.goto {
-    position: absolute;
-    right: 5px;
-    bottom: 65px;
-    width: 60px;
-    margin-right: 5px;
-}
-
-.goQr {
-    position: absolute;
-    right: 5px;
-    bottom: 5px;
-    width: 60px;
-    margin-right: 5px;
-}
-
-.goQr button, .goto button, .showcondition button {
-    padding: 5px;
-    line-height: initial;
-    font-size: 12px;
-}
-
-.title {
-    padding: 10px 0px;
-}
-
-.title view, .goto, .cont, .goQr, .showcondition {
-    background: transparent;
-}
-
 .tabs {
     display: flex;
     flex-direction: row;
     width: 100%;
-    padding: 10px 0px;
-    margin-bottom: 10px;
 }
 
 .tabs .tab {
     width: 25%;
     text-align: center;
     font-size: 10px;
-}
-
-.tab.active {
-    color: #4878c0;
-    font-weight: bold;
-    font-size: 13px;
-}
-
-.tab.active image {
-    width: 60px;
-    height: 60px;
+    padding: 0px;
 }
 
 .tab image {
-    width: 50px;
-    height: 50px;
+    width: 80rpx;
+    height: 55rpx;
     margin: auto;
     display: block;
 }
 
 .tabs .tab:last-child {
     border-right: none;
+}
+
+.options {
+    font-size: 10px;
+    color: #ccc;
+}
+
+.header {
+    height: 470rpx;
+    overflow: hidden;
+}
+
+.fond1 {
+    width: 100%;
+    height: 50wdh;
+    position: absolute;
+}
+
+.gowallet {
+    width: 300rpx;
+    height: 43rpx;
+}
+
+.greenHeader {
+    padding: 30rpx 40rpx 10rpx 40rpx;
+    background-color: #6aa143;
+    color: white;
+    font-size: 50rpx;
+}
+
+.MuserImg {
+    position: relative;
+}
+
+.userImgFond {
+    position: absolute;
+    width: 124rpx;
+    height: 126rpx;
+    z-index: 1;
+}
+
+.userImg {
+    width: 120rpx;
+    height: 120rpx;
+    border-radius: 120rpx;
+    background-color: white;
+    position: relative;
+    right: -2rpx;
+    top: 2rpx;
+}
+
+.fond2 {
+    width: 80%;
+    height: 41wdh;
+    position: absolute;
+    left: 10%;
+}
+
+.subHeader {
+    width: 80%;
+    margin: auto;
+    position: relative;
+    color: white;
+    padding-top: 20rpx;
+}
+
+.containerTickets {
+    padding: 0rpx 20rpx;
+}
+
+.nbCard {
+    font-size: 50rpx;
+}
+
+.nameCard {
+    font-size: 30rpx;
+}
+
+.titeUnderline {
+    width: 60%;
+    height: 4rpx;
+    margin: auto;
+}
+
+.active .titeUnderline {
+    background-color: white;
+}
+
+.subButton {
+    position: absolute;
+    top: 270rpx;
+    right: 20rpx;
+    text-align: center;
+    height: 220rpx;
+}
+
+.iconButton {
+    margin-bottom: 20rpx;
+}
+
+image.subShadow {
+    position: absolute;
+    top: 490rpx;
+    right: 20rpx;
+    width: 60%;
+    margin: auto;
+    height: 50rpx;
 }

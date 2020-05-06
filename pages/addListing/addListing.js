@@ -159,38 +159,14 @@ Page({
             that.setData({
                 user: userData
             });
-            if (userData.nickName == 'nouser') {
-                wx.showModal({
-                    title: 'Not logged',
-                    content: 'Please click "Ok" and allow us to get your wechat nickname or you may want to stay anonymous.',
-                    confirmText: "Ok",
-                    cancelText: "No",
-                    success: function(res) {
-                        if (res.confirm) {
-                            wx.redirectTo({
-                                url: '../account/account'
-                            })
-                        }
-                    }
-                })
-            } else if (userData.account == 'noregistered') {
-                wx.showModal({
-                    title: 'Account does not exist',
-                    content: 'Please click on "Ok" to create an account ( and be able to manage your posts). You may also prefer to stay anonymous',
-                    confirmText: "Ok",
-                    cancelText: "No",
-                    success: function(res) {
-                        if (res.confirm) {
-                            wx.navigateTo({
-                                url: '../account/account'
-                            })
-                        }
-                    }
-                })
-            } else if (userData.account == 'registered') {
+            if (userData.account == 'registered') {
                 that.setData({
                     user: userData,
                 });
+            } else {
+                that.setData({
+                    login: true
+                })
             }
             wx.hideLoading();
             wx.hideNavigationBarLoading();

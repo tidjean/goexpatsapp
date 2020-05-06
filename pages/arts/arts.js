@@ -13,14 +13,6 @@ Page({
         typeArt: ['business', 'howto', 'community', 'lifestyle'],
         typeIndex: 0
     },
-    changeType: function(event) {
-        wx.navigateTo({
-            url: '../arts/arts?type=' + event.currentTarget.dataset.tab,
-            success: function(res) {},
-            fail: function(res) {},
-            complete: function(res) {},
-        })
-    },
     goToarts: function(event) {
         wx.navigateTo({
             url: '../page/article?id=' + event.currentTarget.dataset.id

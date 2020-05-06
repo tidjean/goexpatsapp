@@ -1,10 +1,12 @@
+<wux-notification id="wux-notification" />
 <view class="container">
-    <wux-accordion-group title="Moderation:" accordion >
+    <menu/>
+    <wux-accordion-group title="Moderation:" accordion>
         <wux-accordion title="Places ({{entries.places.length}})">
             <place wx:for="{{entries.places}}" wx:key="art.id" wx:for-item="art" art="{{art}}" data-id="{{art.id}}"></place>
         </wux-accordion>
         <wux-accordion title="Events ({{entries.events.length}})">
-            <event wx:for="{{entries.events}}" wx:key="art.id" wx:for-item="art" art="{{art}}"  data-id="{{art.id}}"></event>
+            <event wx:for="{{entries.events}}" wx:key="art.id" wx:for-item="art" art="{{art}}" data-id="{{art.id}}"></event>
         </wux-accordion>
         <wux-accordion title=" Articles ({{entries.articles.length}})">
             <art wx:for="{{entries.articles}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></art>
@@ -14,10 +16,16 @@
         </wux-accordion>
 
         <wux-accordion title=" Reviews ({{entries.reviews.length}})">
-        <view wx:for="{{entries.reviews}}" wx:key="art.id" wx:for-item="art" >
-            <review click wx:if="{{art.rating != '0.0'}}" art="{{art}}"></review>
-            <comment click wx:if="{{art.rating == '0.0'}}" art="{{art}}"></comment>
-        </view>
+            <view wx:for="{{entries.reviews}}" wx:key="art.id" wx:for-item="art">
+                <review click wx:if="{{art.rating != '0.0'}}" art="{{art}}"></review>
+                <comment click wx:if="{{art.rating == '0.0'}}" art="{{art}}"></comment>
+            </view>
+        </wux-accordion>
+
+        <wux-accordion title=" Tickets ({{entries.ticket.length}})">
+            <view wx:for="{{entries.ticket}}" wx:key="art.id" wx:for-item="art">
+                <ticket ticket="{{art}}" />
+            </view>
         </wux-accordion>
     </wux-accordion-group>
 </view>
