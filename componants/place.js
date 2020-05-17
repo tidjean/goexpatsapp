@@ -67,17 +67,27 @@ Component({
                         data: data,
                         method: 'POST',
                         success: function(res) {
-                            wx.showModal({
-                                title: 'Thank you',
-                                content: 'Thank you for your vote',
-                                confirmText: 'you\'re welcome',
-                                showCancel: false,
-                                complete: function(res) {
-                                    wx.navigateTo({
-                                        url: '../places/place?id=' + event.currentTarget.dataset.id
-                                    })
-                                },
-                            })
+                            console.log(res)
+                            if (res.data.success) {
+                                wx.showModal({
+                                    title: 'Thank you',
+                                    content: 'Thank you for your vote',
+                                    confirmText: 'you\'re welcome',
+                                    showCancel: false,
+                                    complete: function(res) {
+                                        wx.navigateTo({
+                                            url: '../places/place?id=' + event.currentTarget.dataset.id
+                                        })
+                                    },
+                                })
+                            } else {
+                                wx.showModal({
+                                    title: 'Error',
+                                    content: res.data.message,
+                                    showCancel: false,
+                                    confirmText: 'Ok'
+                                })
+                            }
                         },
                         fail: function(res) {},
                         complete: function(res) {
