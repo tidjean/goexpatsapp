@@ -182,20 +182,39 @@ Page({
         app.callApi({
             url: 'object=event&action=get&id=' + id,
             success: function(res) {
-                var markers = [];
-                markers.push({
-                    longitude: res.data.obj.location.jr_longitude,
-                    latitude: res.data.obj.location.jr_latitude,
-                    iconPath: '/pictures/infos_icons/here.png'
+                console.log(res.data)
+                if (res.data.success) {
+                    var markers = [];
+                    markers.push({
+                        longitude: res.data.obj.location.jr_longitude,
+                        latitude: res.data.obj.location.jr_latitude,
+                        iconPath: '/pictures/infos_icons/here.png'
 
-                });
-                that.setData({
-                    event: res.data.obj,
-                    markers: markers,
-                });
-                wx.hideLoading();
-                wx.hideNavigationBarLoading();
-                that.collapse()
+                    });
+                    that.setData({
+                        event: res.data.obj,
+                        markers: markers,
+                    });
+
+                    if (that.data.event.state == 0) {
+                        wx.hideShareMenu({})
+                    }
+
+                    app.loading(false)
+                    that.collapse()
+                } else {
+                    wx.showModal({
+                        title: 'Error',
+                        content: res.data.message,
+                        showCancel: false,
+                        confirmText: 'Ok',
+                        success: function(res) {
+                            wx.redirectTo({
+                                url: '../index/index',
+                            })
+                        },
+                    })
+                }
             }
         });
     },

@@ -19,9 +19,8 @@
             </button>
         </view>
         <view class="display-menu-item">
-            <button class='share' open-type="share" plain="0">
+            <button  wx:if="{{noShare != 0}}" class='share' open-type="share" plain="0">
                 <image src='../pictures/menu/share.svg'></image>
-                <!-- <text class="text_link">Share</text> -->
             </button>
         </view>
 

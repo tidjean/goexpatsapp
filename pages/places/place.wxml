@@ -24,7 +24,7 @@
     </wux-skeleton>
 </view>
 <view class="container" wx:if="{{place.id}}">
-    <menu></menu>
+    <menu noShare="{{place.state}}"></menu>
     <login display="{{login}}" content="Please login to manage your content." quit/>
 
     <view class='moderation1' bindtap='moderations' data-state="1" wx:if="{{user.is_admin && place.state == 0}}">
@@ -318,7 +318,7 @@
                 </view>
                 <view class='bulle'>
                     <view class="desc_summary {{collapse}}">
-                        <rich-text id="desc" nodes="{{place.introtext}} ">
+                        <rich-text id="desc" nodes="{{place.introtext}}" bindtap="tap">
                         </rich-text>
                     </view>
                     <view class="separator "></view>

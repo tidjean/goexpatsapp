@@ -93,12 +93,30 @@ Page({
         app.callApi({
             url: 'object=classified&action=get&id=' + id,
             success: function(res) {
-                res.data.obj.id = id;
-                that.setData({
-                    classified: res.data.obj,
-                });
-                app.loading(false)
-                that.collapse()
+                if (res.data.success) {
+                    res.data.obj.id = id;
+                    that.setData({
+                        classified: res.data.obj,
+                    });
+                    if (that.data.classified.state == 0) {
+                        wx.hideShareMenu({})
+                    }
+                    app.loading(false)
+                    that.collapse()
+                } else {
+                    app.loading(false)
+                    wx.showModal({
+                        title: 'Error',
+                        content: res.data.message,
+                        showCancel: false,
+                        confirmText: 'Ok',
+                        success: function(res) {
+                            wx.redirectTo({
+                                url: '../index/index',
+                            })
+                        },
+                    })
+                }
             }
         });
     },

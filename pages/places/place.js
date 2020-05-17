@@ -20,6 +20,9 @@ Page({
         load: true,
         collapse: ''
     },
+    tap(e) {
+        console.log('iiii', e)
+    },
     goGroup: function() {
         wx.navigateTo({
             url: '../page/artipagecle?id=3156'
@@ -165,30 +168,49 @@ Page({
         app.callApi({
             url: 'object=place&action=get&id=' + id,
             success: function(res) {
-                if (res.data.obj.title.length > 30) {
+                if (res.data.success) {
+                    if (res.data.obj.title.length > 30) {
+                        that.setData({
+                            longTitle: "long"
+                        });
+                    }
+                    res.data.obj.old_events3 = res.data.obj.old_events.slice(0, 3);
                     that.setData({
-                        longTitle: "long"
+                        place: res.data.obj,
+                        id: id
                     });
-                }
-                res.data.obj.old_events3 = res.data.obj.old_events.slice(0, 3);
-                that.setData({
-                    place: res.data.obj,
-                    id: id
-                });
-                that.data.markers.push({
-                    longitude: res.data.obj.jr_longitude,
-                    latitude: res.data.obj.jr_latitude,
-                    iconPath: '/pictures/infos_icons/here.png'
-                });
-                that.setData({
-                    markers: [{
+
+                    if (that.data.place.state == 0) {
+                        wx.hideShareMenu({})
+                    }
+
+                    that.data.markers.push({
                         longitude: res.data.obj.jr_longitude,
                         latitude: res.data.obj.jr_latitude,
                         iconPath: '/pictures/infos_icons/here.png'
-                    }],
-                });
-                app.loading(false)
-                that.collapse()
+                    });
+                    that.setData({
+                        markers: [{
+                            longitude: res.data.obj.jr_longitude,
+                            latitude: res.data.obj.jr_latitude,
+                            iconPath: '/pictures/infos_icons/here.png'
+                        }],
+                    });
+                    app.loading(false)
+                    that.collapse()
+                } else {
+                    wx.showModal({
+                        title: 'Error',
+                        content: res.data.message,
+                        showCancel: false,
+                        confirmText: 'Ok',
+                        success: function(res) {
+                            wx.redirectTo({
+                                url: '../index/index',
+                            })
+                        },
+                    })
+                }
             }
         });
     },
@@ -502,12 +524,23 @@ Page({
 
     onShareAppMessage: function() {
         var that = this;
-        return {
-            title: that.data.place.title,
-            path: '/pages/places/place?id=' + that.data.place.id,
-            imageUrl: that.data.place.pictures[0],
-            success: function(res) {},
-            fail: function(res) {}
+        if (that.data.state) {
+
+            return {
+                title: that.data.place.title,
+                path: '/pages/places/place?id=' + that.data.place.id,
+                imageUrl: that.data.place.pictures[0],
+                success: function(res) {},
+                fail: function(res) {}
+            }
+        } else {
+            wx.showModal({
+                title: 'Don\'t share',
+                content: 'You cannot share until it is valided by our admins',
+                showCancel: false,
+                confirmText: 'Ok',
+            })
+            return false
         }
     }
 })

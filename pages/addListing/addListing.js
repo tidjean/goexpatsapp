@@ -1,5 +1,5 @@
-var user = require('../../services/user.js');
-var app = getApp();
+var user = require('../../services/user.js')
+var app = getApp()
 
 Page({
 
@@ -104,8 +104,21 @@ Page({
             sizeType: ['original', 'compressed'],
             sourceType: ['album', 'camera'],
             success(res) {
+                for(var i = 0; i < res.tempFilePaths.length; i++) {
+                    var check = app.checkImageExtension(res.tempFilePaths[i])
+                    if (check) {
+                        that.data.images.push(res.tempFilePaths[i])
+                    } else {
+                        wx.showModal({
+                            title: 'Incorrect format',
+                            content: 'Please select an image (png, jpeg, jpg, gif or svg).',
+                            showCancel: false,
+                            confirmText: 'Ok',
+                        })
+                    }
+                }
                 that.setData({
-                    images: that.data.images.concat(res.tempFilePaths)
+                    images: that.data.images
                 })
                 wx.setStorageSync('images', that.data.images);
             }

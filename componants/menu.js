@@ -16,7 +16,11 @@ Component({
         accountImg: String,
         animationData: Object,
         isAdmin: Boolean,
-        connected: String
+        connected: String,
+        noShare: { // Property name
+            type: Number,
+            value: 1
+        },
     },
 
     /**
@@ -220,7 +224,6 @@ Component({
 
     ready: function() {
         var that = this;
-
         var url = '../pictures/menu/account.svg';
         that.setData({
             accountImg: url,
@@ -259,7 +262,7 @@ Component({
             },
         })
 
-
+console.log('menu', this.data)
         user.getUser(function(userData) {
             if (userData.account == 'registered') {
                 var version = Math.floor((Math.random() * 100) + 1);

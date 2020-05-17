@@ -23,7 +23,7 @@
     </wux-skeleton>
 </view>
 <view class="container" wx:if="{{event.title}}">
-    <menu></menu>
+    <menu noShare="{{event.state}}"></menu>
     <login display="{{login}}" content="Please login to manage your content." quit/>
 
     <view style="width:100%" wx:if="{{event.pictures.length}}" class="showPicture" bindtap="showPicture">

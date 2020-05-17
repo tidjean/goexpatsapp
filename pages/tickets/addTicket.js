@@ -5,6 +5,7 @@ import {
     $wuxForm
 } from '../../dist/index'
 var user = require('../../services/user.js');
+var app = getApp()
 
 Page({
 
@@ -34,7 +35,7 @@ Page({
         var that = this
         var ticket = that.data.ticket
         ticket.type = e.detail.value
-       
+
         that.setData({
             ticket,
             typeIndex: [e.detail.value]
@@ -121,16 +122,27 @@ Page({
     },
     addPicture() {
         var that = this;
+        console.log('asdfasfdas')
         wx.chooseImage({
             count: 1,
             sizeType: ['original', 'compressed'],
             sourceType: ['album', 'camera'],
             success(res) {
-                var ticket = that.data.ticket
-                ticket.image = res.tempFilePaths
-                that.setData({
-                    ticket
-                })
+                var check = app.checkImageExtension(res.tempFilePaths[0])
+                if (check) {
+                    var ticket = that.data.ticket
+                    ticket.image = res.tempFilePaths
+                    that.setData({
+                        ticket
+                    })
+                } else {
+                    wx.showModal({
+                        title: 'Incorrect format',
+                        content: 'Please select an image (png, jpeg, jpg, gif or svg).',
+                        showCancel: false,
+                        confirmText: 'Ok',
+                    })
+                }
             }
         })
     },

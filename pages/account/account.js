@@ -4,7 +4,7 @@ import {
     $wuxNotification
 } from '../../dist/index'
 
-var app = getApp();
+var app = getApp()
 
 Page({
 
