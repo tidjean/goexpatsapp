@@ -44,27 +44,13 @@ Component({
                 if (userData.account == 'registered') {
                     switch (that.data.ticket.claim) {
                         case "buy":
+                            var max = that.data.ticket.left
+                            if (that.data.ticket.left == 'Unlimited') {
+                                max = 9999
+                            }
                             if (that.data.ticket.left > 0 || that.data.ticket.left == 'Unlimited') {
-                                // wx.showModal({
-                                //     title: 'Buy ticket(s)',
-                                //     content: 'Do you want to buy one or more ticket?',
-                                //     showCancel: true,
-                                //     cancelText: 'One',
-                                //     confirmText: 'More',
-                                //     success: function(res) {
-                                //         if (res.confirm) {
-                                //             wx.navigateTo({
-                                //                 url: '../tickets/ticket?mid=' + that.data.ticket.id
-                                //             })
-                                //         } else {
-                                //             var ticket = require('../services/ticketService.js');
-                                //             ticket.buy(that.data.ticket.id, 1, function() {})
-                                //         }
-                                //     },
-                                //     fail: function(res) {},
-                                //     complete: function(res) {},
-                                // })
                                 that.setData({
+                                    max,
                                     nbTicket: 1,
                                     showBuyNumber: true
                                 })

@@ -61,8 +61,13 @@ Page({
     },
     buyTicket() {
         var that = this
+        var max = that.data.ticket.left
+        if (that.data.ticket.left == 'Unlimited') {
+            max = 9999
+        }
         that.data.ticket.nb = 1
         that.setData({
+            max,
             ticket: that.data.ticket,
             showBuyNumber: true
         })

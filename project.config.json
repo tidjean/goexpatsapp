@@ -187,6 +187,13 @@
 					"pathName": "pages/tickets/addTicket",
 					"query": "id=3249",
 					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "edit review",
+					"pathName": "pages/places/review_post",
+					"query": "review=0&rid=3254",
+					"scene": null
 				}
 			]
 		}

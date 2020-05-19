@@ -524,23 +524,12 @@ Page({
 
     onShareAppMessage: function() {
         var that = this;
-        if (that.data.state) {
-
-            return {
-                title: that.data.place.title,
-                path: '/pages/places/place?id=' + that.data.place.id,
-                imageUrl: that.data.place.pictures[0],
-                success: function(res) {},
-                fail: function(res) {}
-            }
-        } else {
-            wx.showModal({
-                title: 'Don\'t share',
-                content: 'You cannot share until it is valided by our admins',
-                showCancel: false,
-                confirmText: 'Ok',
-            })
-            return false
+        return {
+            title: that.data.place.title,
+            path: '/pages/places/place?id=' + that.data.place.id,
+            imageUrl: that.data.place.pictures[0],
+            success: function(res) {},
+            fail: function(res) {}
         }
     }
 })

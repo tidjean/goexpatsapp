@@ -98,7 +98,7 @@
         <wux-cell hover-class="none" title="{{ticket.title}} ({{ticket.left}} left) - ¥{{ticket.price * ticket.nb / 100}}"></wux-cell>
         <wux-cell hover-class="none" title="Quantity:">
             <wux-input-number controlled value="{{ticket.nb}}"
-             min="1" max="{{ ticket.left }}" slot="footer" bind:change="onChangeNbTicket" shape="circle" /></wux-cell>
+             min="1" max="{{ max }}" slot="footer" bind:change="onChangeNbTicket" shape="circle" /></wux-cell>
         <wux-cell hover-class="none">
             <button bindtap="buy" class="buy">Buy</button>
         </wux-cell>
