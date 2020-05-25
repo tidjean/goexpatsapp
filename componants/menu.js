@@ -44,117 +44,122 @@ Component({
      * 组件的方法列表
      */
     methods: { // Inside All the methods
-
-        goIndex: function(event) {
+        goGroup: function () {
+            var domaine = app.globalData.subDomain
+            wx.redirectTo({
+                url: '../page/iframe?url=https://' + domaine + '.goexpats.com/wechat-groups',
+            })
+        },
+        goIndex: function (event) {
             wx.reLaunch({
                 url: '../index/index',
             })
         },
-        goPlaces: function(event) {
+        goPlaces: function (event) {
             this.openClose()
             wx.redirectTo({
                 url: '../places/places'
             })
         },
-        goEvents: function(event) {
+        goEvents: function (event) {
             this.openClose()
             wx.redirectTo({
                 url: '../events/events'
             })
         },
-        goReviews: function(event) {
+        goReviews: function (event) {
             this.openClose()
             wx.redirectTo({
                 url: '../reviews/reviews'
             })
         },
-        goAddListing: function() {
+        goAddListing: function () {
             this.openClose()
             wx.redirectTo({
                 url: '../addListing/addListing'
             })
         },
-        goJobs: function(event) {
+        goJobs: function (event) {
             this.openClose()
             wx.redirectTo({
                 url: '../classifieds/classifieds?type=job-offer'
             })
         },
-        goPersonales: function(event) {
+        goPersonales: function (event) {
             this.openClose()
             wx.redirectTo({
                 url: '../classifieds/classifieds?type=friendship-language-sports-partner'
             })
         },
-        goEbay: function(event) {
+        goEbay: function (event) {
             this.openClose()
             wx.redirectTo({
                 url: '../classifieds/classifieds?type=second-hand-sales'
             })
         },
-        goRoomate: function(event) {
+        goRoomate: function (event) {
             this.openClose()
             wx.redirectTo({
                 url: '../classifieds/classifieds?type=roomate'
             })
         },
-        goJobSeeker: function(event) {
+        goJobSeeker: function (event) {
             this.openClose()
             wx.redirectTo({
                 url: '../classifieds/classifieds?type=looking-for-a-job'
             })
         },
-        goTickets: function(event) {
+        goTickets: function (event) {
             wx.redirectTo({
                 url: '../tickets/tikets'
             })
         },
-        goBusiness: function(event) {
+        goBusiness: function (event) {
             this.openClose()
             wx.redirectTo({
                 url: '../arts/arts?type=0'
             });
         },
-        goWhat: function(event) {
+        goWhat: function (event) {
             this.openClose()
             wx.redirectTo({
                 url: '../arts/arts?type=2'
             });
         },
-        goHowto: function(event) {
+        goHowto: function (event) {
             this.openClose()
             wx.redirectTo({
                 url: '../arts/arts?type=1'
             });
         },
-        goInquiries: function(event) {
+        goInquiries: function (event) {
             this.openClose()
             wx.redirectTo({
                 url: '../inquiries/inquiries'
             });
         },
-        goLifestyle: function(event) {
+        goLifestyle: function (event) {
             this.openClose()
             wx.redirectTo({
                 url: '../arts/arts?type=3'
             });
         },
-        goMyaccount: function() {
+        goMyaccount: function () {
             wx.reLaunch({
                 url: '../account/account'
             });
         },
-        report: function() {
+        report: function () {
             wx.redirectTo({
                 url: '/pages/report/report',
             })
         },
-        moderations: function() {
+        moderations: function () {
             wx.redirectTo({
                 url: '/pages/moderation/moderation',
             })
         },
-        search: function(event) {
+        search: function (event) {
             this.openClose()
             wx.redirectTo({
                 url: '../search/search?q=' + event.detail.value,
@@ -187,7 +192,7 @@ Component({
                 });
             }
         },
-        scrollToTop: function(h) {
+        scrollToTop: function (h) {
             var that = this;
             var a = wx.createAnimation({
                 duration: 400,
@@ -200,7 +205,7 @@ Component({
                 position: 'top'
             })
         },
-        scrollToBottom: function() {
+        scrollToBottom: function () {
             var that = this;
             var a = wx.createAnimation({
                 duration: 400,
@@ -222,7 +227,7 @@ Component({
         }
     },
 
-    ready: function() {
+    ready: function () {
         var that = this;
         var url = '../pictures/menu/account.svg';
         that.setData({
@@ -233,7 +238,7 @@ Component({
         })
 
         wx.getSystemInfo({
-            success: function(res) {
+            success: function (res) {
                 var q = wx.createSelectorQuery().in(that)
                 q.select('#fixBMenu').boundingClientRect();
                 q.exec((restRect) => {
@@ -262,8 +267,8 @@ Component({
             },
         })
 
-console.log('menu', this.data)
-        user.getUser(function(userData) {
+        console.log('menu', this.data)
+        user.getUser(function (userData) {
             if (userData.account == 'registered') {
                 var version = Math.floor((Math.random() * 100) + 1);
                 var url = app.globalData.urlApi + app.globalData.imagePath + 'profile/' + userData.uid + '.png?v=' + version;

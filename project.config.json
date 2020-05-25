@@ -19,10 +19,12 @@
 			"ignore": [],
 			"disablePlugins": [],
 			"outputPath": ""
-		}
+		},
+		"useCompilerModule": true,
+		"userConfirmedUseCompilerModuleSwitch": false
 	},
 	"compileType": "miniprogram",
-	"libVersion": "2.10.1",
+	"libVersion": "2.11.0",
 	"appid": "wx57d2f234802d3fda",
 	"projectname": "TianjinExpatsApp",
 	"isGameTourist": false,
@@ -56,14 +58,14 @@
 					"id": 0,
 					"name": "place",
 					"pathName": "pages/places/place",
-					"query": "id= 2554",
+					"query": "id=2931",
 					"scene": null
 				},
 				{
 					"id": 1,
 					"name": "event",
 					"pathName": "pages/events/event",
-					"query": "id=3249",
+					"query": "id=5977",
 					"scene": null
 				},
 				{

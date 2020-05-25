@@ -18,26 +18,6 @@
     margin-left: 0px;
 }
 
-.text_link {
-    font-size: 13px;
-    position: relative;
-    top: -3px;
-    display: block;
-    text-align: center;
-}
-
-.text_link.purple {
-    color: #9e1f63;
-}
-
-.text_link.yellow {
-    color: #dfa426;
-}
-
-.text_link.green {
-    color: #087d48;
-}
-
 .menu {
     width: 100%;
     background: #ededed;

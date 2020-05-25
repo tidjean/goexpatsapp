@@ -438,7 +438,7 @@ swiper .art-item {
 .bulle .info_contact {
     display: flex;
     text-align: right;
-    width: calc(100% - 9s5px);
+    width: calc(100% - 95px);
     margin-left: 5px;
 }
 

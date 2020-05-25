@@ -25,6 +25,15 @@
 
 .desc_summary {
     padding: 10px;
+    position: relative;
+}
+
+.overlay_desc {
+    position: absolute;
+    top: 0px;
+    bottom: 0px;
+    left: 0px;
+    right: 0px;
 }
 
 .fadingText {
@@ -187,7 +196,8 @@ map {
     vertical-align: inherit !important;
 }
 
-.bulle .contacts .label, .bulle .rating .label {
+.bulle .contacts .label,
+.bulle .rating .label {
     display: inline-block;
     vertical-align: top;
     color: gray;
@@ -240,14 +250,14 @@ map {
     height: 21px;
 }
 
-.attendingGrid  .wux-grid__thumb {
+.attendingGrid .wux-grid__thumb {
     width: 106rpx;
     height: 106rpx;
     border-radius: 106rpx;
     background-color: #ececec;
 }
 
-.attendingGrid  .wux-grid__label {
+.attendingGrid .wux-grid__label {
     font-size: 12px;
 }
 

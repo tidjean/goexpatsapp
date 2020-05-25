@@ -1,82 +1,97 @@
 <wux-notification id="wux-notification" />
 <view class="container cont_article" wx:if="{{article.title}}">
-    <menu></menu>
-    <login display="{{login}}" content="Please login to manage your content." quit/>
+	<menu></menu>
+	<login display="{{login}}" content="Please login to manage your content." quit />
 
-    <view class="separator"></view>
-    <view class="bulle bullenopadding">
-        <view style="width:100%" wx:if="{{article.pictures.length}}" class="showPicture" bindtap="showPicture">
-            <swiper autoplay circular interval="5000" duration="750">
-                <swiper-item wx:for="{{article.pictures}}" wx:for-item="picture" wx:key="$index">
-                    <view style="background: url({{picture}});background-size: cover;background-repeat: no-repeat;background-position: center; background-color: #f4f4f4;border-top-left-radius:15px;border-top-right-radius:15px;">
-                    </view>
-                </swiper-item>
-            </swiper>
-        </view>
-        <view class="titleBulle">
-            <view class="">{{article.title}}</view>
-            <view wx:if="{{article.owner}}" class="manage">
-                <button bindtap="manage">Manage</button>
-            </view>
-            <view class="date">{{article.date}}</view>
-            <view class="separator"></view>
-            <wux-divider show-text="{{ false }}" />
+	<view class="separator"></view>
+	<view class="bulle bullenopadding">
+		<view style="width:100%" wx:if="{{article.pictures.length}}" class="showPicture" bindtap="showPicture">
+			<swiper autoplay circular interval="5000" duration="750">
+				<swiper-item wx:for="{{article.pictures}}" wx:for-item="picture" wx:key="$index">
+					<view style="background: url({{picture}});background-size: cover;background-repeat: no-repeat;background-position: center; background-color: #f4f4f4;border-top-left-radius:15px;border-top-right-radius:15px;">
+					</view>
+				</swiper-item>
+			</swiper>
+		</view>
+		<view class="titleBulle">
+			<view class="">{{article.title}}</view>
+			<view wx:if="{{article.owner}}" class="manage">
+				<button bindtap="manage">Manage</button>
+			</view>
+			<view class="date">{{article.date}}</view>
+			<view class="separator"></view>
+			<wux-divider show-text="{{ false }}" />
 
-            <view class="tabs">
-                <view class="tab like">
-                    <view wx:if="{{!article.like}}" bindtap="like">
-                        <image class="favorite" src="../../pictures/buttons/fav.png"></image>
-                        <view>Add to favorites</view>
-                    </view>
-                    <view wx:if="{{article.like}}" bindtap="like">
-                        <image class="favorite" src="../../pictures/buttons/unfav.png"></image>
-                        <view>Remove from favorites
-                        </view>
-                    </view>
-                </view>
-                <view class="tab" wx:if="{{article.owner}}" bindtap="manage">
-                    <wux-icon color="#4878c0" type="md-settings" />
-                    <view>
-                        Manage
-                    </view>
-                </view>
-            </view>
-        </view>
-    </view>
-    <view class="separator"></view>
+			<view class="tabs">
+				<view class="tab like">
+					<view wx:if="{{!article.like}}" bindtap="like">
+						<image class="favorite" src="../../pictures/buttons/fav.png"></image>
+						<view>Add to favorites</view>
+					</view>
+					<view wx:if="{{article.like}}" bindtap="like">
+						<image class="favorite" src="../../pictures/buttons/unfav.png"></image>
+						<view>Remove from favorites
+						</view>
+					</view>
+				</view>
+				<view class="tab" wx:if="{{article.owner}}" bindtap="manage">
+					<wux-icon color="#4878c0" type="md-settings" />
+					<view>
+						Manage
+					</view>
+				</view>
+			</view>
+		</view>
+	</view>
+	<view class="separator"></view>
 
-    <review-inline lid="{{article.id}}" wx:if="{{!article.reviewed}}" />
+	<review-inline lid="{{article.id}}" wx:if="{{!article.reviewed}}" />
 
-    <view class="{{collapse}}">
-        <rich-text id="desc" nodes="{{article.introtext}}"></rich-text>
-    </view>
-    <view class="separator"></view>
-    <button bindtap='goWechatDesc' wx:if='{{article.readmoreWechat}}'>
-        <image src="/pictures/buttons/readmore.png"></image> Read more</button>
-    <button bindtap='uncollapse' wx:elif='{{collapse == "collapse"}}'>
-        <image src="/pictures/buttons/readmore.png"></image> Read more</button>
+	<view class="desc_summary {{collapse}}">
+		<view class="overlay_desc"></view>
+		<rich-text id="desc" nodes="{{article.introtext}}"></rich-text>
+	</view>
+	<view class="separator"></view>
+	<button bindtap='goWechatDesc' wx:if='{{article.readmoreWechat}}'>
+		<image src="/pictures/buttons/readmore.png"></image> Read more
+	</button>
+	<button bindtap='uncollapse' wx:elif='{{collapse == "collapse"}}'>
+		<image src="/pictures/buttons/readmore.png"></image> Read more
+	</button>
+	<!-- <view class="bulle desc_bulle" wx:if='{{article.introtext}}'>
+		<rich-text class="desc" nodes="{{article.introtext}}">
+		</rich-text>
+		<button class="{{buttonclass}}" wx:if='{{article.readmore}}' bindtap="openDesc">
+			<image src="/pictures/buttons/readmore.png"></image>
+			Read more
+		</button>
+		<button bindtap='goWechatDesc' wx:if='{{article.readmoreWechat}}'>
+			<image src="/pictures/buttons/readmore.png"></image> Read more
+		</button>
+	</view> -->
+	<view class="separator"></view>
 
-    <!-- </view> -->
-    <view class="separator"></view>
+	<!-- </view> -->
+	<view class="separator"></view>
 
-    <gallery></gallery>
-    <view class="separator"></view>
+	<gallery></gallery>
+	<view class="separator"></view>
 
-    <view>
-        <comment art="{{comment}}" wx:for="{{article.comments}}" wx:for-item="comment" wx:key="$index"></comment>
-    </view>
+	<view>
+		<comment art="{{comment}}" wx:for="{{article.comments}}" wx:for-item="comment" wx:key="$index"></comment>
+	</view>
 
-    <view class="separator"></view>
-    <view wx:if="{{article.relatedEntries.classifieds.length > 0 || article.relatedEntries.places.length > 0 || article.relatedEntries.events.length > 0 || article.relatedEntries.articles.length > 0 }}">
-        <view class="title1">
-            <text>Related entries</text>
-        </view>
-        <!-- <view class='bulle'> -->
-        <place wx:for="{{article.relatedEntries.places}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></place>
-        <event wx:for="{{article.relatedEntries.events}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></event>
-        <classified wx:for="{{article.relatedEntries.classifieds}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></classified>
-        <art wx:for="{{article.relatedEntries.articles}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></art>
-        <!-- </view> -->
-        <view class="separator"></view>
-    </view>
+	<view class="separator"></view>
+	<view wx:if="{{article.relatedEntries.classifieds.length > 0 || article.relatedEntries.places.length > 0 || article.relatedEntries.events.length > 0 || article.relatedEntries.articles.length > 0 }}">
+		<view class="title1">
+			<text>Related entries</text>
+		</view>
+		<!-- <view class='bulle'> -->
+		<place wx:for="{{article.relatedEntries.places}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></place>
+		<event wx:for="{{article.relatedEntries.events}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></event>
+		<classified wx:for="{{article.relatedEntries.classifieds}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></classified>
+		<art wx:for="{{article.relatedEntries.articles}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></art>
+		<!-- </view> -->
+		<view class="separator"></view>
+	</view>
 </view>

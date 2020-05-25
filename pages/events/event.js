@@ -96,6 +96,11 @@ Page({
             url: '../' + where + '/' + where
         });
     },
+    goDesc: function () {
+        wx.navigateTo({
+            url: '../page/description?id=' + this.data.place.contentid
+        })
+    },
     goWechatDesc: function() {
         var url = encodeURIComponent(this.data.event.readmoreWechat);
         wx.navigateTo({
