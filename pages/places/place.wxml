@@ -351,10 +351,10 @@
             </view> -->
 
 			<view class="map_cont " wx:if="{{place.jr_longitude != '' && place.jr_latitude != ''}}">
-				<view class="title1 " bindtap='showmap'>
+				<view class="title1" bindtap='showmap'>
 					Map
 				</view>
-				<view class="title2 " bindtap='showmap'>
+				<view class="title2">
 					click to open map
 				</view>
 				<view class="bulle ">

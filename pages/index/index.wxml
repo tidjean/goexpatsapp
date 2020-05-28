@@ -61,12 +61,12 @@
                 New places
                 <text class="more" bindtap='goPlaces'>More ></text>
             </view>
-            <swiper class="sponso_places" autoplay circular easing-function="easeInOutCubic" previous-margin="15px" next-margin="15px" duration="1000">
+            <swiper class="sponso_places" autoplay circular easing-function="easeInOutCubic" next-margin="15px" duration="1000">
                 <swiper-item wx:for='{{places}}' wx:key='id' wx:for-item="place" bindtap='goPlace' data-id='{{place.id}}'>
                     <view class="sponso_place">
-                        <view class="sponso_place_image" style="background:url('{{place.img}}');background-size:cover;">
-                            <!-- <image src='{{place.img}}'></image> -->
-                        </view>
+                        <!-- <view class="sponso_place_image" style="background:url('{{place.img}}');background-size:cover;"> -->
+                        <!-- </view> -->
+        <wux-image lazyLoad  src="{{place.img}}" width="100%" height="100px" wux-class="sponso_place_image" mode="scaleToFit"></wux-image>
                         <view class="sponso_place_title">
                             {{place.title}}
                         </view>

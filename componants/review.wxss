@@ -14,12 +14,11 @@
 
 .art-img {
     margin-top: 15px;
+    width: 100px;
     display: inline-block;
 }
 
 .art-img image {
-    width: 100px;
-    height: 75px;
     border-radius: 15px;
 }
 
@@ -46,7 +45,7 @@
     z-index: 2;
 }
 
-.art-item .user .photo image {
+.imageUser {
     width: 30px;
     height: 30px;
     border-radius: 30px;
@@ -64,7 +63,7 @@
     border-bottom-right-radius: 15px;
     padding: 0px 15px;
     position: relative;
-    top: -9px;
+    top: -15px;
     left: -15px;
     color: white;
     z-index: 1;

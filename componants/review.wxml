@@ -8,14 +8,14 @@
     </view>
 
     <view class="art-img flex-item">
-        <image src="{{art.imgReview}}"></image>
+        <wux-image lazyLoad  src="{{art.imgReview}}" width="100px" height="75px" wux-class="imageEvent" mode="scaleToFit"></wux-image>
     </view>
     <view class="art-text flex-item">
         <view>
             {{art.titleReview}}
         </view>
         <view wx:if="{{art.rating != 0.0}}">
-            <image class="image_rating" src="/pictures/stars/{{art.rating_png}}.png"></image> ({{art.rating}})
+            <image mode="scaleToFit" class="image_rating" src="/pictures/stars/{{art.rating_png}}.png"></image> ({{art.rating}})
         </view>
         <view>
             <text class="">{{art.titleListing}}</text>
@@ -27,7 +27,9 @@
     <view>
         <view class='user'>
             <view class='photo'>
-                <image src='{{art.userImg}}' />
+        <wux-image lazyLoad  src="{{art.userImg}}" width="30px" height="30px" wux-class="imageUser" mode="scaleToFit"></wux-image>
+
+                <!-- <image src='{{art.userImg}}' /> -->
             </view>
             <view class='name'>
                 {{art.name}}

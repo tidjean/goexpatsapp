@@ -1,6 +1,6 @@
 <view class="flex-wrp art-item" data-id="{{art.id}}" bindtap="gotoEvent">
     <view class="art-img flex-item">
-        <image src="{{art.img}}"></image>
+        <wux-image lazyLoad  src="{{art.img}}" width="100px" height="75px" wux-class="imageEvent" mode="scaleToFit"></wux-image>
     </view>
     <view class="art-text flex-item">
         <view>

@@ -10,6 +10,7 @@
 
 .art-img {
     margin-top: 15px;
+    width: 100px;
     display: inline-block;
 }
 
@@ -17,9 +18,9 @@
     color: #999;
 }
 
-.art-img image {
-    width: 100px;
-    height: 75px;
+.imageEvent {
+    /* width: 100px;
+    height: 75px; */
     border-radius: 15px;
 }
 

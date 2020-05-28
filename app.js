@@ -93,9 +93,9 @@ App({
     globalData: {
         session: '',
         askUser: false,
-        urlApi: "https://dev.goexpats.com/",
+        urlApi: "https://tianjin.goexpats.com/",
         imagePath: 'images/',
-        subDomain: 'dev',
+        subDomain: 'tianjin',
         title: "Tianjin",
         getNotification: false,
         subscription: {

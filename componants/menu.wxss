@@ -113,7 +113,7 @@ image.banner {
     height: 20vw;
 }
 
-.avatar image {
+.avatarImage {
     border-radius: 20vw;
 }
 

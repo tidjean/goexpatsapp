@@ -1,4 +1,5 @@
 var user = require('../../services/user.js');
+var placeService = require('../../services/placeService.js');
 var app = getApp();
 
 // article.js
@@ -170,54 +171,44 @@ Page({
     },
     getPlace: function (id) {
         var that = this;
-        app.callApi({
-            url: 'object=place&action=get&id=' + id,
-            success: function (res) {
-                if (res.data.success) {
-                    if (res.data.obj.title.length > 30) {
-                        that.setData({
-                            longTitle: "long"
-                        });
-                    }
-                    res.data.obj.old_events3 = res.data.obj.old_events.slice(0, 3);
-                    that.setData({
-                        place: res.data.obj,
-                        id: id
-                    });
-
-                    if (that.data.place.state == 0) {
-                        wx.hideShareMenu({})
-                    }
-
-                    that.data.markers.push({
-                        longitude: res.data.obj.jr_longitude,
-                        latitude: res.data.obj.jr_latitude,
-                        iconPath: '/pictures/infos_icons/here.png'
-                    });
-                    that.setData({
-                        markers: [{
-                            longitude: res.data.obj.jr_longitude,
-                            latitude: res.data.obj.jr_latitude,
-                            iconPath: '/pictures/infos_icons/here.png'
-                        }],
-                    });
-                    app.loading(false)
-                    that.collapse()
-                } else {
-                    wx.showModal({
-                        title: 'Error',
-                        content: res.data.message,
-                        showCancel: false,
-                        confirmText: 'Ok',
-                        success: function (res) {
-                            wx.redirectTo({
-                                url: '../index/index',
-                            })
-                        },
-                    })
-                }
+        placeService.getPlace(id, place => {
+            if (place.title.length > 30) {
+                that.setData({
+                    longTitle: "long"
+                });
             }
-        });
+            place.old_events3 = place.old_events.slice(0, 3);
+            that.setData({
+                place: place,
+                id: id
+            });
+
+            if (that.data.place.state == 0) {
+                wx.hideShareMenu({})
+            }
+
+            that.data.markers.push({
+                longitude: place.jr_longitude,
+                latitude: place.jr_latitude,
+                iconPath: '/pictures/infos_icons/here.png'
+            });
+            that.setData({
+                markers: [{
+                    longitude: place.jr_longitude,
+                    latitude: place.jr_latitude,
+                    iconPath: '/pictures/infos_icons/here.png'
+                }],
+            });
+            app.loading(false)
+
+            placeService.getReviews(id, r => {
+                that.data.place = {...that.data.place, ...r}
+                that.setData({
+                    place: that.data.place
+                })
+            })
+            that.collapse()
+        })
     },
     edit: function () {
         var that = this;

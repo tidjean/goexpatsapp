@@ -41,7 +41,9 @@
         <view bindtap="goMyaccount" class="display-menu-item avatar {{connected}}">
             <button class='share' plain="0">
                 <wux-badge count="{{nbNotic}}" wux-class="badgeS">
-                    <image src="{{accountImg}}"></image>
+        <wux-image lazyLoad  src="{{accountImg}}" width="100%" height="10vw" wux-class="avatarImage" mode="scaleToFit"></wux-image>
+
+                    <!-- <image src="{{accountImg}}"></image> -->
                 </wux-badge>
                 <!-- <text class="text_link">Account</text> -->
             </button>

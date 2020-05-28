@@ -7,8 +7,8 @@
 
         <view wx:if="{{action == 'Save'}}">
             <view class="avatar">
-                <image wx:if="{{user.imgUrl != ''}}" src='{{urlApi}}{{imagePath}}profile/{{user.uid}}.png?v={{version}}' bindtap='chooseAvatar' mode="aspectFit"></image>
-                <image wx:if="{{user.imgUrl == ''}}" src='{{user.avatarUrl}}' bindtap='chooseAvatar' mode="aspectFit"></image>
+                <image wx:if="{{user.imgUrl != ''}}" src='{{urlApi}}{{imagePath}}profile/{{user.uid}}.png?v={{version}}' bindtap='chooseAvatar' mode="scaleToFit"></image>
+                <image wx:if="{{user.imgUrl == ''}}" src='{{user.avatarUrl}}' bindtap='chooseAvatar' mode="scaleToFit"></image>
                 <view>Click to edit</view>
             </view>
             <view class="separator"></view>

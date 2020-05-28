@@ -95,6 +95,7 @@
         "wux-textarea": "/dist/textarea/index",
         "wux-popup": "/dist/popup/index",
         "wux-notification": "/dist/notification/index",
-        "wux-input-number": "/dist/input-number/index"
+        "wux-input-number": "/dist/input-number/index",
+        "wux-image": "/dist/image/index"
     }
 }
