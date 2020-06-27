@@ -1,0 +1,39 @@
+<view>
+	<cu-custom bgColor="bg-blue" isCustom>
+		<view slot="content">{{receiver}}</view>
+	</cu-custom>
+
+	<view class="cu-chat">
+		<view wx:for="{{messages}}" wx:key="id" wx:for-item="m">
+			<view class="cu-item self" wx:if="{{m.profile == 'sender'}}">
+				<view class="main">
+					<view class="content bg-green shadow">
+						<text>{{m.message}}</text>
+					</view>
+				</view>
+				<view class="cu-avatar radius" style="background-image:url({{m.user.userImg}});"></view>
+				<view class="date">{{m.date}}</view>
+			</view>
+			<view class="cu-item" wx:else>
+				<view class="cu-avatar radius" style="background-image:url({{m.user.userImg}});"></view>
+				<view class="main">
+					<view class="content shadow">
+						<text>{{m.message}}</text>
+					</view>
+				</view>
+				<view class="date ">{{m.date}}</view>
+			</view>
+		</view>
+		<view class="separator"></view>
+		<view class="separator"></view>
+	</view>
+	<view class="cu-bar foot input" :style="[{bottom:InputBottom+'px'}]">
+		<view class="action">
+			<text class="cuIcon-sound text-grey"></text>
+		</view>
+		<input class="solid-bottom" :adjust-position="false" :focus="false" maxlength="300" cursor-spacing="10" bindinput="changeMessage" value="{{message}}" confirm-type="send" bindconfirm="send"></input>
+
+		<button class="cu-btn bg-green shadow" bindtap="send">Send</button>
+	</view>
+
+</view>

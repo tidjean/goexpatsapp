@@ -1,48 +1,37 @@
-<view class="art-item" bindtap='click'>
-    <!-- CONTROL -->
-    <view class="control" wx:if="{{art.owner || art.is_admin}}">
-        <wux-icon type="md-thumbs-up" size="20" catchtap="validate" wx:if="{{art.is_admin &&  art.state == 0}}"/>
-        <wux-icon type="md-images" size="20" catchtap="gallery"/>
-        <wux-icon type="md-create" size="20" catchtap="edit"/>
-        <wux-icon type="md-trash"  size="20"  catchtap="delete"/>
-    </view>
-
-    <view class="art-img flex-item">
-        <wux-image lazyLoad  src="{{art.imgReview}}" width="100px" height="75px" wux-class="imageEvent" mode="scaleToFit"></wux-image>
-    </view>
-    <view class="art-text flex-item">
-        <view>
-            {{art.titleReview}}
-        </view>
-        <view wx:if="{{art.rating != 0.0}}">
-            <image mode="scaleToFit" class="image_rating" src="/pictures/stars/{{art.rating_png}}.png"></image> ({{art.rating}})
-        </view>
-        <view>
-            <text class="">{{art.titleListing}}</text>
-        </view>
-        <view>
-            <text>{{art.date}}</text>
-        </view>
-    </view>
-    <view>
-        <view class='user'>
-            <view class='photo'>
-        <wux-image lazyLoad  src="{{art.userImg}}" width="30px" height="30px" wux-class="imageUser" mode="scaleToFit"></wux-image>
-
-                <!-- <image src='{{art.userImg}}' /> -->
-            </view>
-            <view class='name'>
-                {{art.name}}
-            </view>
-        </view>
-    </view>
-    <view wx:if='{{comment}}'>
-        {{art.comment}}
-    </view>
-    <view class="pictures" wx:if='art.pictures.length' catchtap='showPicures' id='pictures'>
-        <view wx:for='{{art.pictures}}' wx:for-item="picture" wx:key='index' class="picture">
-            <view style="background: url('{{picture}}');background-size: cover;background-repeat: no-repeat;background-position: center; background-color: #f4f4f4;height:50px;">
-            </view>
-        </view>
-    </view>
+<view class="cu-card dynamic solids-top solids-bottom {{art.pictures.length > 0 ? 'roundcorner':''}}">
+	<view class="image solids-top" wx:if="{{art.pictures.length > 0}}" >
+		<swiper class="screen-swiper"indicator-dots="true" indicator-color="#8799a3" indicator-active-color="#0081ff">
+			<swiper-item wx:for="{{art.pictures}}" wx:for-item="picture" wx:key="$index">
+				<image class="imagesR" mode="aspectFill" src="{{picture}}"></image>
+			</swiper-item>
+		</swiper>
+	</view>
+	<view class="cu-list menu-avatar comment">
+		<view class="cu-item">
+			<view class="cu-avatar round" style="background-image:url({{art.userImg}});"></view>
+			<view class="content">
+				<view class="text-grey">{{art.name}}</view>
+				<view wx:if="{{art.rating != 0.0}}">
+					<wux-rater fontSize="15" slot="footer" default-value="{{art.rating_png}}" disabled />
+				</view>
+				<view class="text-gray text-content text-df">
+					{{art.titleReview}}
+				</view>
+				<view class="bg-grey padding-sm radius margin-top-sm  text-sm" wx:if="{{art.comment}}">
+					<view class="flex">
+						<view>{{art.comment}}</view>
+					</view>
+				</view>
+				<view class="margin-top-sm flex justify-between">
+					<view class="text-gray text-df">{{art.date}}</view>
+					<view class="control" wx:if="{{art.owner || art.is_admin}}">
+						<wux-icon class="actionC" type="md-thumbs-up" size="20" catchtap="validate" wx:if="{{art.is_admin &&  art.state == 0}}" />
+						<wux-icon class="actionC" type="md-images" size="20" catchtap="gallery" />
+						<wux-icon class="actionC" type="md-create" size="20" catchtap="edit" />
+						<wux-icon class="actionC" type="md-trash" size="20" catchtap="delete" />
+					</view>
+				</view>
+			</view>
+		</view>
+	</view>
 </view>

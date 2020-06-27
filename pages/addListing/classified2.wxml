@@ -1,37 +1,49 @@
 <!-- CLASSIFIED 2-->
 <wux-notification id="wux-notification" />
-<notification display="{{notification}}"/>
+<notification display="{{notification}}" />
+<cu-custom bgColor="bg-blue" isCustom></cu-custom>
+
+<view class="separator"></view>
+
+<wux-steps wx:if="{{s.type == 'sell'}}">
+	<wux-step status="finish" title="Main informations"></wux-step>
+	<wux-step status="process" title="Contact informations"></wux-step>
+	<wux-step status="wait" title="Completed"></wux-step>
+</wux-steps>
+<wux-divider show-text="{{ false }}" />
+
 <view class="container">
-    <view class="separator"></view>
-    <view class="title1">
-        Contact infos:
-    </view>
-    <view class="bulle">
-        <view class="inputContnaire first left">
-            <input placeholder='Contact name' name="name" bindblur="inputChange" data-name="name" value="{{items.name}}"></input>
-        </view>
-        <view class="inputContnaire left">
-            <input placeholder='Phone number ' name="phone" bindblur="inputChange" data-name="phone" value="{{items.phone}}"></input>
-        </view>
-        <view class="inputContnaire left">
-            <input placeholder='Email ' name="email" bindblur="inputChange" data-name="email" value="{{items.email}}"></input>
-        </view>
-        <view class="inputContnaire left">
-            <input placeholder='Wechat ID ' name="wechat" bindblur="inputChange" data-name="wechat" value="{{items.wechat}}"></input>
-        </view>
-        <view class="inputContnaire left">
-            <input placeholder='Website ' name="website" bindblur="inputChange" data-name="website" value="{{items.website}}"></input>
-        </view>
-    </view>
-    <view class="separator"></view>
+	<view class="separator"></view>
+	<view class="title1">
+		Contact infos:
+	</view>
+	<view class="bulle">
+		<view class="inputContnaire first left">
+			<input placeholder='Contact name' name="name" bindblur="inputChange" data-name="name" value="{{s.name}}"></input>
+		</view>
+		<view class="inputContnaire left">
+			<input placeholder='Phone number ' name="tel" bindblur="inputChange" data-name="tel" value="{{s.tel}}"></input>
+		</view>
+		<view class="inputContnaire left">
+			<input placeholder='Email ' name="email" bindblur="inputChange" data-name="email" value="{{s.email}}"></input>
+		</view>
+		<view class="inputContnaire left">
+			<input placeholder='Wechat ID ' name="wechat" bindblur="inputChange" data-name="wechat" value="{{s.wechat}}"></input>
+		</view>
+		<view class="inputContnaire left">
+			<input placeholder='Website ' name="web" bindblur="inputChange" data-name="web" value="{{s.web}}"></input>
+		</view>
+	</view>
+	<view class="separator"></view>
 
-    <view class="btn-area">
-        <button bindtap='submit'>
-            Add the classified
-        </button>
-    </view>
-    <view class="separator"></view>
+	<view class="btn-area">
+		<button bindtap='submit'>
+			<text  wx:if="{{s.id}}">Edit the classified</text>
+			<text  wx:else>Add the classified</text>
+		</button>
+	</view>
+	<view class="separator"></view>
 
-    <wux-divider text="Back" bindtap="back" data-action="classified1" />
-    <view class="separator"></view>
+	<wux-divider text="Back" bindtap="back" data-action="classified1" />
+	<view class="separator"></view>
 </view>

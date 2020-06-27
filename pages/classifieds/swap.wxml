@@ -1,0 +1,45 @@
+	<cu-custom bgColor="bg-blue" isCustom>
+		<view slot="content">{{receiver}}</view>
+	</cu-custom>
+	<view class="container">
+		<!-- LEFT MY ITEM -->
+		<view class="myItem" bindtap="openItemList" wx:if="myItem">
+			{{myItem.title}}
+		</view>
+		<view bindtap="openItemList" wx:else>
+			Select Item
+		</view>
+
+		<wux-popup closable visible="{{ displayItemsList }}" title="Choose your item" bind:close="onClose">
+			<swiper class="myItemsSwiper" circular previous-margin="10px" next-margin="10px" indicator-dots indicator-color="#fffff" indicator-active-color="#4878c0">
+				<swiper-item class="myItemsSwiperItem" wx:for="{{myItems}}" wx:key="$index" wx:for-item="item">
+					<view class="myItemsSwiperItemCont">
+						<image mode="aspectFill" class="imageMyItem" lazy-load src="{{item.img}}">
+						</image>
+						<view>{{item.title}}</view>
+						<button class="cu-btn round lines-blue" bindtap="selectItem" data-id="{{item.id}}">This one</button>
+					</view>
+				</swiper-item>
+			</swiper>
+		</wux-popup>
+
+		<view class="swapContainer" wx:if="{{items[indexItem]}}">
+			<image mode="aspectFill" class="imageSwap" lazy-load src="{{items[indexItem].img}}" />
+			<view class="wux-text--center">
+				{{items[indexItem].title}}
+			</view>
+			<view class="swapActions">
+				<wux-row>
+					<wux-col span="4" class="wux-text--center">
+						<button class="cu-btn round lines-red" bindtap="next" data-action="-1">I dont like</button>
+					</wux-col>
+					<wux-col span="4" class="wux-text--center">
+						<button class="cu-btn round lines-gray" bindtap="next" data-action="later">later</button>
+					</wux-col>
+					<wux-col span="4" class="wux-text--center">
+						<button class="cu-btn round lines-blue" bindtap="next" data-action="1">I like</button>
+					</wux-col>
+				</wux-row>
+			</view>
+		</view>
+	</view>

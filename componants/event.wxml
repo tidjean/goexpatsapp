@@ -1,19 +1,25 @@
-<view class="flex-wrp art-item" data-id="{{art.id}}" bindtap="gotoEvent">
-    <view class="art-img flex-item">
-        <wux-image lazyLoad  src="{{art.img}}" width="100px" height="75px" wux-class="imageEvent" mode="scaleToFit"></wux-image>
-    </view>
-    <view class="art-text flex-item">
-        <view>
-            <text class="">{{art.title}}</text>
-        </view>
-        <view class="dates">
-            <text>{{art.date}}</text>
-        </view>
-        <view class="dates">
-            <text>{{art.date2}}</text>
-        </view>
-        <view class="dates">
-            <text>{{art.date3}}</text>
-        </view>
-    </view>
+<view class="cu-card case no-card" data-id="{{art.id}}" bindtap="gotoEvent">
+	<view class="cu-item shadow">
+		<view class="image">
+			<image src="{{art.img}}" mode="widthFix"></image>
+		</view>
+		<view class="cu-list menu-avatar">
+			<view class="cu-item">
+				<view class="calendar">
+					<view class="dayMonth">
+						{{art.dateIcone.month}}
+					</view>
+					<view class="dayIcon">
+						{{art.dateIcone.day}}
+					</view>
+				</view>
+				<view class="content flex-sub">
+					<view class="text-grey"><text class="number" wx:if="{{number > 0}}">{{number}}</text>{{art.title}}</view>
+					<view class="text-gray text-sm flex justify-between">
+						<view>{{art.date}} {{art.date2}} {{art.date3}}</view>
+					</view>
+				</view>
+			</view>
+		</view>
+	</view>
 </view>

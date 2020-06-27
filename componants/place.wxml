@@ -1,23 +1,22 @@
-<view class="flex-wrp art-item" data-id="{{art.id}}" bindtap="goto">
-    <view class="art-img flex-item">
-        <image src="{{art.img}}"></image>
-    </view>
-    <view class="art-text flex-item">
-        <text class=""><text class="number" wx:if="{{number > 0}}">{{number}}</text> {{art.title}}</text>
-        <view class="">
-            <image class="image_rating" src="/pictures/stars/{{art.user_rating_png}}.png"></image> ({{art.user_rating}})
-        </view>
-    </view>
-    <view class="vote" wx:if="{{vote.id > 0}}">
-        <button catchtap='vote' wx:if="{{vote.myvote.listing_id == null}}" data-id='{{art.id}}'>
-            <image class="imageVote" src="/pictures/buttons/vote.png"></image> Vote</button>
-
-        <view wx:if="{{vote.myvote.listing_id == art.id}}" class="voted">
-            Already voted!</view>
-
-        <view wx:if="{{vote.myvote.listing_id != null && vote.myvote.listing_id != art.id}}" class="disable">
-            Already voted
-        </view>
-
-    </view>
+<view class="cu-card case" data-id="{{art.id}}" bindtap="goto">
+	<view class="cu-item shadow">
+		<view class="image">
+			<image src="{{art.img}}" mode="widthFix"></image>
+		</view>
+		<view class="cu-list menu-avatar">
+			<view class="cu-item">
+				<view class="content noPicture flex-sub">
+					<view class="text-grey"><text class="number" wx:if="{{number > 0}}">{{number}}</text>{{art.title}}</view>
+					<view class="text-gray text-sm flex justify-between">
+						<wux-rater slot="footer" fontSize="15" default-value="{{art.user_rating_png }}" disabled/>
+						<view class="text-gray text-sm">
+							<text class="cuIcon-attentionfill margin-lr-xs"></text> {{art.hits}}
+							<text class="cuIcon-appreciatefill margin-lr-xs"></text> {{art.likes}}
+							<text class="cuIcon-messagefill margin-lr-xs"></text> {{art.reviews}}
+						</view>
+					</view>
+				</view>
+			</view>
+		</view>
+	</view>
 </view>

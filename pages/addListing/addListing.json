@@ -6,12 +6,17 @@
         "classified": "../../componants/classified",
         "wux-cell-group": "../../dist/cell-group/index",
         "wux-cell": "../../dist/cell/index",
-        "wux-calendar": "../../dist/calendar/index",
         "wux-picker": "../../dist/picker/index",
         "wux-rater": "../../dist/rater/index",
         "wux-search-bar": "../../dist/search-bar/index",
         "wux-accordion-group": "../../dist/accordion-group/index",
         "wux-accordion": "../../dist/accordion/index",
-        "wux-divider": "../../dist/divider/index"
+        "wux-divider": "../../dist/divider/index",
+        "wux-switch": "../../dist/switch/index",
+        "wux-steps": "../../dist/steps/index",
+        "wux-step": "../../dist/step/index",
+        "wux-radio-group": "../../dist/radio-group/index",
+        "wux-radio": "../../dist/radio/index",
+        "wux-slider": "../../dist/slider/index"
     }
 }

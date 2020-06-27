@@ -1,28 +1,30 @@
 <wux-notification id="wux-notification" />
+<cu-custom bgColor="bg-blue" isCustom></cu-custom>
+
 <wux-calendar id="wux-calendar" options="{{items.options}}" />
 <view class="container">
-    <view class="separator"></view>
+	<view class="separator"></view>
 
 
-    <wux-cell-group title="Event date">
-        <wux-cell title="Date" extra="{{ items.date }}" bind:click="openCalendar" is-link></wux-cell>
+	<wux-cell-group title="Event date">
+		<wux-cell title="Date" extra="{{ items.date }}" bind:click="openCalendar" is-link></wux-cell>
 
-        <wux-picker toolbar="{{items.toolbar}}" options="{{ items.times }}" value="{{ items.valueTime }}" bind:confirm="validTime">
-            <wux-cell title="Time" is-link extra="{{ items.time }}"></wux-cell>
-        </wux-picker>
-    </wux-cell-group>
-    <view class="separator"></view>
+		<wux-picker toolbar="{{items.toolbar}}" options="{{ items.times }}" value="{{ items.valueTime }}" bind:confirm="validTime">
+			<wux-cell title="Time" is-link extra="{{ items.time }}"></wux-cell>
+		</wux-picker>
+	</wux-cell-group>
+	<view class="separator"></view>
 
-    <view wx:if="{{skip}}">
-        Please enter a date for your event.
-    </view>
-    <view class="btn-area" wx:if="{{!skip}}">
-        <button bindtap="validEvent1">
-            Next
-        </button>
-    </view>
-    <view class="separator"></view>
+	<view wx:if="{{skip}}">
+		Please enter a date for your event.
+	</view>
+	<view class="btn-area" wx:if="{{!skip}}">
+		<button bindtap="validEvent1">
+			Next
+		</button>
+	</view>
+	<view class="separator"></view>
 
-    <wux-divider text="Back" bindtap="back" data-action="main" />
-    <view class="separator"></view>
+	<wux-divider text="Back" bindtap="back" data-action="main" />
+	<view class="separator"></view>
 </view>

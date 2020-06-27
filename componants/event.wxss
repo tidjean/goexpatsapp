@@ -1,38 +1,27 @@
-.art-item {
-    padding: 5px 0px;
-    font-size: 13px;
-    text-align: left;
-    width: 100%;
-    background: #f7f7f7;
-    border-radius: 15px;
-    margin-bottom: 10px;
+@import "/main.wxss";
+
+.noPicture {
+    padding-left: 5px;
+    position: block !important;
+    left: 0px !important;
+    width: calc(100% - 20rpx) !important;
 }
 
-.art-img {
-    margin-top: 15px;
-    width: 100px;
-    display: inline-block;
+.calendar {
+    position: absolute;
+    left: 30rpx;
+    width: 101rpx;
+    height: 120rpx;
+    background: #4878c0;
+    text-align: center;
 }
 
-.art-desc {
-    color: #999;
+.dayMonth {
+    color: white;
+
 }
 
-.imageEvent {
-    /* width: 100px;
-    height: 75px; */
-    border-radius: 15px;
+.dayIcon {
+    color: white;
+    font-size: 24px;
 }
-
-.art-text {
-    padding-left: 10px;
-    padding-top: 15px;
-    display: inline-block;
-    width: calc(100% - 140px);
-    vertical-align: top;
-}
-
-.dates {
-    font-size: 9px;
-}
-

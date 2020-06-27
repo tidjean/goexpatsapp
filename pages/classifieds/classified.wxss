@@ -4,6 +4,34 @@
     width: 95%;
 }
 
+.popup .popup-index--wux-popup {
+    background: whitesmoke;
+    width: calc(100% - 5%) !important;
+    max-width: inherit;
+}
+
+.popup .wux-popup__bd {
+    padding: 0px !important;
+}
+
+.popup .wux-popup__content,
+.popup .wux-popup__ft {
+    background: whitesmoke;
+}
+
+.popupfooter {
+    width: 100%;
+    background: whitesmoke;
+}
+
+.iconsSwapAction {
+    font-size: 40px;
+}
+
+.imageTop {
+    height: 350px;
+}
+
 .desc {
     padding-left: 10px;
     padding-right: 10px;

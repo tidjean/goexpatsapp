@@ -3,6 +3,7 @@
 .container {
     padding-left: 0px;
     padding-right: 0px;
+    background: whitesmoke;
 }
 
 .tags_cont {
@@ -74,30 +75,4 @@ form input {
 .tags {
     margin-top: 3px;
     padding: 0px 10px;
-}
-
-.previous {
-    /* float: left; */
-    width: 150px;
-    display: inline-block;
-}
-
-.between {
-    background: #f4f4f4;
-    display: inline-block;
-    width: calc(100% - 300px);
-    height: 1px;
-}
-
-.one-between {
-    background: #f4f4f4;
-    display: inline-block;
-    width: calc(100% - 150px);
-    height: 1px;
-}
-
-.next {
-    /* float: rigth; */
-    width: 150px;
-    display: inline-block;
 }

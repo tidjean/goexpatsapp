@@ -1,6 +1,7 @@
-/**app.wxss**/
+
 @import '/dist/styles/index.wxss';
-/* @import url("/pictures/ticketfont.ttf"); */
+@import "/main.wxss";
+@import "/icon.wxss";
 
 page {
     font-family: "Helvetica Neue", sans-serif !important;
@@ -25,7 +26,7 @@ page {
     justify-content: space-between;
     box-sizing: border-box;
     overflow: hidden;
-    background: #fff;
+    background: whitesmoke;
     padding-bottom: 100px;
     padding-left: 20rpx;
     padding-right: 20rpx;
@@ -43,8 +44,6 @@ page {
 }
 
 view {
-    /* background: white;
-   *//* width: 100%; */
     display: block;
 }
 
@@ -179,13 +178,8 @@ view {
 }
 
 .separator {
-    /* height: 1px;
-  border-bottom: 1px solid gray;
-  width: 90%;
-  margin: auto; */
     height: 15px;
     width: 100%;
-    /* background: #f4f4f4; */
 }
 
 .image_rating {
@@ -259,7 +253,6 @@ input {
 .inputContnaire {
     border-bottom: 1px solid #f4f4f4;
     padding: 15px 0px;
-    /* background: #4878c0; */
 }
 
 .inputContnaire.first {
@@ -273,16 +266,11 @@ input {
     padding-left: 5px;
 }
 
-.inputContnaire input, .inputContnaire picker {
+.inputContnaire input,
+.inputContnaire picker {
     float: rigth;
     text-align: right;
     padding-right: 5px;
-}
-
-button {
-    background: #4878c0;
-    color: white;
-    border-radius: 15px;
 }
 
 button.disable {
@@ -303,68 +291,9 @@ button image {
     height: 20px;
 }
 
-.btn-area {
-    background: #f4f4f4;
-    margin: 0px 20px;
-}
-
 .form-group-title {
     padding: 10px 0px;
     text-align: center;
-}
-
-/* Listing and events information  */
-
-.infos {
-    width: 100%;
-    padding: 15px 5px;
-    font-size: 13px;
-    display: flex;
-    flex-direction: row;
-}
-
-.infos.label {
-    text-align: center;
-    text-decoration: underline;
-}
-
-.infos.first {
-    border-top: none;
-}
-
-.infos text {
-    /* line-height: 13px; */
-    position: relative;
-    top: -5px;
-}
-
-.infos image {
-    width: 25px;
-    height: 25px;
-}
-
-.infos image, .infos .text, .arrow {
-    padding: 15px 0px;
-}
-
-.infos .text {
-    width: calc(100% - 60px);
-}
-
-.arrow {
-    font-size: 20px;
-    padding-right: 5px;
-    /* display:inline-block; */
-    width: 30px;
-    display: none;
-}
-
-.infos image, .infos text, .arrow {
-    padding: 15px 0px;
-}
-
-.infos text {
-    width: calc(100% - 60px);
 }
 
 .showPicture view {
@@ -381,27 +310,23 @@ swiper .art-item {
 }
 
 .sub_contnaire {
-    background: white;
+    background: whitesmoke;
     position: relative;
     top: -25px;
     border-top-left-radius: 25px;
     border-top-right-radius: 25px;
-    background: white;
     padding: 20px 15px 0px 15px;
 }
 
 .bulle {
     padding: 10px 15px;
-    border-radius: 15px;
+    border-radius: 7px;
     box-shadow: 0px 0px 10px gainsboro;
+    background: white;
 }
 
 .bullenopadding {
     padding: 0px;
-}
-
-.titleBulle {
-    padding: 10px 15px;
 }
 
 .bulle2 {
@@ -430,7 +355,6 @@ swiper .art-item {
 }
 
 .bulle .titleAndReview button {
-    /* display: inline-block; */
     font-size: 12px;
     float: right;
 }
@@ -440,42 +364,6 @@ swiper .art-item {
     text-align: right;
     width: calc(100% - 95px);
     margin-left: 5px;
-}
-
-.bulle .infos {
-    text-align: left;
-    display: flex;
-    align-items: center;
-    /* line-height: 25px; *//* vertical-align: top; */
-    border-bottom: solid 1px gainsboro;
-}
-
-.bulle .infos:last-child {
-    border-bottom: none;
-}
-
-.bulle .infos text {
-    padding: 0px;
-    font-size: 15px;
-    display: inline-block;
-    width: calc(100% - 26px);
-    text-align: right;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.bulle .infos text.nopoint {
-    text-overflow: inherit;
-    white-space: inherit;
-    overflow: visible;
-}
-
-.bulle .infos image {
-    display: inline-block;
-    padding: 0px 5px 0px 0px;
-    width: 20px;
-    height: 20px;
 }
 
 .title2 {
@@ -492,12 +380,8 @@ swiper .art-item {
     display: inline-block;
     border-top-right-radius: 0px;
     border-bottom-right-radius: 0px;
-}
-
-.postItem button {
-    width: 300px;
-    margin: auto;
     color: white;
+    background: #4878c0;
 }
 
 .postItem button image {
@@ -582,4 +466,14 @@ button.didi {
 
 .accordionNoPadding .wux-accordion__bd {
     padding: 30px 0px;
+}
+
+.bg-blue {
+    background: #4878c0;
+    color: var(--white);
+}
+
+.bg-green {
+    background: #68A042;
+    color: var(--white);
 }

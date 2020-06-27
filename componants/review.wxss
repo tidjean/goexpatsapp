@@ -1,80 +1,6 @@
 /* componants/review.wxss */
-
-.art-item {
-    /* padding: 20px 0px; */
-    font-size: 13px;
-    text-align: left;
-    width: 100%;
-    background: #f7f7f7;
-    border-radius: 15px;
-    margin-bottom: 10px;
-    padding: 5px;
-    position: relative;
-}
-
-.art-img {
-    margin-top: 15px;
-    width: 100px;
-    display: inline-block;
-}
-
-.art-img image {
-    border-radius: 15px;
-}
-
-.art-text {
-    padding-left: 10px;
-    padding-top: 15px;
-    /* width: 100%; */
-    display: inline-block;
-    width: calc(100% - 140px);
-    position: absolute;
-}
-
-.art-item .user {
-    display: inline-block;
-}
-
-.art-item .user .photo {
-    display: inline-block;
-    width: 40px;
-    height: 40px;
-    background: #4878c0;
-    border-radius: 40px;
-    position: relative;
-    z-index: 2;
-}
-
-.imageUser {
-    width: 30px;
-    height: 30px;
-    border-radius: 30px;
-    margin-top: 5px;
-    margin-left: 5px;
-    background: #4878c0;
-}
-
-.art-item .user .name {
-    display: inline-block;
-    background: #4878c0;
-    height: 30px;
-    line-height: 30px;
-    border-top-right-radius: 15px;
-    border-bottom-right-radius: 15px;
-    padding: 0px 15px;
-    position: relative;
-    top: -15px;
-    left: -15px;
-    color: white;
-    z-index: 1;
-}
-
-.image_rating {
-    width: 60px;
-    height: 20px;
-    position: relative;
-    top: 5px;
-}
+@import "/main.wxss";
+@import "/icon.wxss";
 
 .picture {
     width: 20%;
@@ -95,4 +21,14 @@
 .control wux-icon {
     display: inline-block;
     padding-right: 15px;
+}
+
+.roundcorner {
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+
+}
+.imagesR {
+    width: 100%;
+    height: 100%;
 }

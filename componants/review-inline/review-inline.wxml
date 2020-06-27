@@ -1,5 +1,7 @@
 <form bindsubmit="send">
-    <input class="txtReviewCpn" placeholder="Write your comment here..." name="comment" />
-    <button form-type="submit" class="sendReviewCpn">Send</button>
+	<input class="txtReviewCpn" placeholder="Write your comment here..." name="comment" />
+	<view class="wux-text--center">
+		<button form-type="submit" class="cu-btn round lines-blue sendReviewCpn">Send</button>
+	</view>
 </form>
 <view class="separator"></view>

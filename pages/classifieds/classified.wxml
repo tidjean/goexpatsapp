@@ -1,148 +1,192 @@
 <wux-notification id="wux-notification" />
-<view class="container cont_classified" wx:if="{{classified.title}}">
-    <menu noShare="{{classified.state}}"></menu>
-    <login display="{{login}}" content="Please login to manage your content." quit/>
-    <view class='moderation1' bindtap='moderations' data-state="1" wx:if="{{user.is_admin && classified.state == 0}}">
-        <wux-icon type="md-thumbs-up" />
-    </view>
-    <view class='moderation2' bindtap='moderations' data-state="-2" wx:if="{{user.is_admin && classified.state == 0}}">
-        <wux-icon type="md-thumbs-down" />
-    </view>
-    <view class="separator"></view>
-    <view class="bulle bullenopadding">
-        <view style="width:100%" wx:if="{{classified.pictures.length}}" class="showPicture" bindtap="showPicture">
-            <swiper autoplay circular interval="5000" duration="750">
-                <swiper-item wx:for="{{classified.pictures}}" wx:for-item="picture">
-                    <view style="background: url({{picture}});background-size: cover;background-repeat: no-repeat;background-position: center; background-color: #f4f4f4;border-top-left-radius:15px;border-top-right-radius:15px;">
-                    </view>
-                </swiper-item>
-            </swiper>
-        </view>
-        <view class="titleBulle">
-            <view class="">{{classified.title}}</view>
-            <view class="date">{{classified.date}}</view>
-            <view class="separator"></view>
 
-            <wux-divider show-text="{{ false }}" />
+<wux-popup closable visible="{{ displayMatch }}" title="You have a match" bind:close="onClose" wux-class="popup">
+	<view>
+		<classified art="{{classified.swap.match}}"></classified>
+	</view>
+	<view slot="footer" class="popupfooter">
+		<view class="padding flex text-center text-grey bg-white">
+			<view class="flex flex-sub flex-direction solid-right" bindtap="swapAction" data-action="decline">
 
-            <view class="tabs">
-                <view class="tab like">
-                    <view wx:if="{{!classified.like}}" bindtap="like">
-                        <image class="favorite" src="../../pictures/buttons/fav.png"></image>
-                        <view>Add to favorites</view>
-                    </view>
-                    <view wx:if="{{classified.like}}" bindtap="like">
-                        <image class="favorite" src="../../pictures/buttons/unfav.png"></image>
-                        <view>Remove from favorites
-                        </view>
-                    </view>
-                </view>
-                <view class="tab" wx:if="{{classified.owner || user.is_admin}}" bindtap="manage">
-                    <wux-icon color="#4878c0" type="md-settings" />
-                    <view>
-                        Manage
-                    </view>
-                </view>
-            </view>
-        </view>
-    </view>
-    <view class="separator"></view>
+				<view class="margin-top-sm">
+					Decline</view>
+			</view>
+			<view class="flex flex-sub flex-direction solid-right" bindtap="swapAction" data-action="discuss">
+				<view class="margin-top-sm">
+					Discuss</view>
+			</view>
+			<view class="flex flex-sub flex-direction" bindtap="swapAction" data-action="confirm">
+				<view class="margin-top-sm">
+					Confirm
+				</view>
+			</view>
+		</view>
+	</view>
+</wux-popup>
 
-    <!-- SHARE MOMENT -->
-    <view class="shareMoment" bindtap="moment">
-        <image src="/pictures/menu/wechatmoment.png"></image>
-    </view>
+<view class="cont_classified" wx:if="{{classified.title}}">
+	<menu noShare="{{classified.state}}"></menu>
+	<login display="{{login}}" content="Please login to manage your content." quit />
+	<view class='moderation1' bindtap='moderations' data-state="1" wx:if="{{user.is_admin && classified.state == 0}}">
+		<wux-icon type="md-thumbs-up" />
+	</view>
+	<view class='moderation2' bindtap='moderations' data-state="-2" wx:if="{{user.is_admin && classified.state == 0}}">
+		<wux-icon type="md-thumbs-down" />
+	</view>
+	<view class="bulle bullenopadding">
+		<view style="width:100%" wx:if="{{classified.pictures.length}}" class="showPicture" bindtap="showPicture">
+			<swiper autoplay circular interval="5000" duration="750" class="imageTop">
+				<swiper-item wx:for="{{classified.pictures}}" wx:for-item="picture" wx:key="$index">
+					<image class="imageTop" src="{{picture}}" mode="aspectFill"></image>
+				</swiper-item>
+			</swiper>
+		</view>
+	</view>
+	<view class="sub_contnaire">
+		<view class="bulle">
+			<view class="">{{classified.title}}</view>
+			<view wx:if="{{classified.price}}">元{{classified.price}}</view>
+			<view class="date">{{classified.date}}</view>
+			<view wx:if="{{classified.sold == 1}}">SOLD</view>
 
-    <review-inline lid="{{classified.id}}" wx:if="{{!classified.reviewed}}" />
+			<view class="separator"></view>
+			<wux-divider show-text="{{ false }}" />
 
-    <view wx:if='{{classified.introtext}}'>
-        <view class="title1 ">
-            <text>Description</text>
-        </view>
-        <view class='bulle'>
-            <view class="desc_summary {{collapse}}">
-                <rich-text id="desc" nodes="{{classified.introtext}} ">
-                </rich-text>
-            </view>
-            <view class="separator "></view>
-            <button bindtap='goWechatDesc' wx:if='{{classified.readmoreWechat}}'>
-                <image src="/pictures/buttons/readmore.png"></image> Read more</button>
-            <button bindtap='uncollapse' wx:elif='{{collapse == "collapse"}}'>
-                <image src="/pictures/buttons/readmore.png"></image> Read more</button>
-        </view>
-    </view>
-    <view class="separator"></view>
+			<user user="{{classified.user}}"></user>
+			<view bindtap="talk" data-uid="{{classified.user.id}}">TALK</view>
 
-    <view wx:if="{{classified.name || classified.tel || classified.email || classified.wechat || classified.name}}">
-        <view class='title1'>Contact Infos</view>
-        <view class="title2">
-            click to copy
-        </view>
-        <view class="bulle">
-            <view class="infos" wx:if="{{classified.name}}">
-                <image class="icon" src="../../pictures/infos_icons/en.png"></image>
-                <text class="text">
-        {{classified.name}}
-      </text>
-            </view>
-            <view class="infos" wx:if="{{classified.tel}}" bindtap="makecall">
-                <image class="icon" src="../../pictures/infos_icons/phone.png"></image>
-                <text class="text">
-        {{classified.tel}}
-      </text>
-                <view class="arrow">
-                    >
-                </view>
-            </view>
-            <view class="infos" wx:if="{{classified.email}}" bindtap="copyMail">
-                <image class="icon" src="../../pictures/infos_icons/mail.png"></image>
-                <text class="text">
-        {{classified.email}}
-      </text>
-                <view class="arrow">
-                    >
-                </view>
-            </view>
-            <view class="infos" wx:if="{{classified.wechat}}" bindtap="copyWechat">
-                <image class="icon" src="../../pictures/infos_icons/wechat.png"></image>
-                <text class="text">
-        {{classified.wechat}}
-      </text>
-                <view class="arrow">
-                    >
-                </view>
-            </view>
-            <view class="infos" wx:if="{{classified.web}}" bindtap="openUrl">
-                <image class="icon" src="../../pictures/infos_icons/http.png"></image>
-                <text class="text">
-        {{classified.web}}
-      </text>
-                <view class="arrow">
-                    >
-                </view>
-            </view>
-        </view>
-        <view class="separator"></view>
-    </view>
+			<view class="separator"></view>
+			<wux-divider show-text="{{ false }}" />
 
-    <gallery></gallery>
+			<view class="tabs2">
+				<view class="padding flex text-center text-grey bg-white">
+					<view class="flex flex-sub flex-direction solid-right" bindtap="like">
+						<view class="text-xxl text-orange">
+							<image class="favorite" src="../../pictures/buttons/{{classified.like ? 'unfav' : 'fav' }}.png"></image>
+						</view>
+						<view class="margin-top-sm">
+							Add to favorites</view>
+					</view>
+					<!-- <view class="flex flex-sub flex-direction solid-right">
+						<view class="text-xxl text-orange">
+						<image class="favorite" src="../../pictures/buttons/fav.png"></image>
+						</view>
+						<view class="margin-top-sm">
+							Add to favorites</view>
+					</view> -->
+					<view class="flex flex-sub flex-direction" wx:if="{{classified.owner || user.is_admin}}" bindtap="manage">
+						<view class="text-xxl text-orange">
+							<wux-icon color="#4878c0" type="md-settings" />
+						</view>
+						<view class="margin-top-sm">
+							Manage
+						</view>
+					</view>
+				</view>
+			</view>
 
-    <view>
-        <comment art="{{comment}}" wx:for="{{classified.comments}}" wx:for-item="comment" wx:key="$index"></comment>
-    </view>
+			<wux-divider show-text="{{ false }}" />
 
-    <view class="separator"></view>
-    <view wx:if="{{classified.relatedEntries.classifieds.length > 0 || classified.relatedEntries.places.length > 0 || classified.relatedEntries.events.length > 0 || classified.relatedEntries.articles.length > 0}}">
-        <view class="title1">
-            <text>Related entries</text>
-        </view>
-        <!-- <view class='bulle'> -->
-        <place wx:for="{{classified.relatedEntries.places}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></place>
-        <event wx:for="{{classified.relatedEntries.events}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></event>
-        <classified wx:for="{{classified.relatedEntries.classifieds}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></classified>
-        <art wx:for="{{classified.relatedEntries.articles}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></art>
-        <!-- </view> -->
-        <view class="separator"></view>
-    </view>
+			<view wx:if="{{classified.isCharity}}">
+				You can buy this product online, {{classified.charity.percentage}}% will be given to the charity "{{classified.charity.cname}}".
+				<button bindtap="buy">Buy</button>
+				<view class="separator"></view>
+				<wux-divider show-text="{{ false }}" />
+			</view>
+		</view>
+		<view class="separator"></view>
+
+		<view wx:if="{{classified.swap.match}}">
+			<view class="title1 ">
+				<text>Your match</text>
+			</view>
+			<view class='bulle bullenopadding'>
+				<classified art="{{classified.swap.match}}"></classified>
+				<view class="padding flex text-center text-grey bg-white" wx:if="{{classified.swap.match.Mstatus == 1}}">
+					<view class="flex flex-sub flex-direction solid-right" bindtap="swapAction" data-action="decline">
+
+						<view class="margin-top-sm">
+							Decline</view>
+					</view>
+					<view class="flex flex-sub flex-direction solid-right" bindtap="swapAction" data-action="discuss">
+						<view class="margin-top-sm">
+							Discuss</view>
+					</view>
+					<view class="flex flex-sub flex-direction" bindtap="swapAction" data-action="confirm">
+						<view class="margin-top-sm">
+							Confirm
+						</view>
+					</view>
+				</view>
+			</view>
+			<view class="separator"></view>
+		</view>
+
+
+
+		<!-- SHARE MOMENT -->
+		<view class="shareMoment" bindtap="moment">
+			<image src="/pictures/menu/wechatmoment.png"></image>
+		</view>
+
+		<review-inline lid="{{classified.id}}" wx:if="{{!classified.reviewed}}" />
+
+		<view wx:if='{{classified.introtext}}'>
+			<view class="title1 ">
+				<text>Description</text>
+			</view>
+			<view class='bulle'>
+				<view class="desc_summary {{collapse}}">
+					<rich-text id="desc" nodes="{{classified.introtext}} ">
+					</rich-text>
+				</view>
+				<view class="separator "></view>
+				<button bindtap='goWechatDesc' wx:if='{{classified.readmoreWechat}}'>
+					<image src="/pictures/buttons/readmore.png"></image> Read more
+				</button>
+				<button bindtap='uncollapse' wx:elif='{{collapse == "collapse"}}'>
+					<image src="/pictures/buttons/readmore.png"></image> Read more
+				</button>
+			</view>
+		</view>
+		<view class="separator"></view>
+
+		<view wx:if="{{classified.name || classified.tel || classified.email || classified.wechat || classified.name}}">
+			<view class='title1'>Contact Infos</view>
+			<view class="title2">
+				click to copy
+			</view>
+			<view class="bulle">
+				<wux-cell-group>
+					<wux-cell wx:if="{{classified.name}}" thumb="../../pictures/infos_icons/en.png" title="{{classified.name}}"></wux-cell>
+					<wux-cell wx:if="{{classified.tel}}" thumb="../../pictures/infos_icons/phone.png" title="{{classified.tel}}" bindtap="makecall" isLink></wux-cell>
+					<wux-cell wx:if="{{classified.email}}" thumb="../../pictures/infos_icons/mail.png" title="{{classified.email}}" bindtap="copyMail" isLink></wux-cell>
+					<wux-cell wx:if="{{classified.wechat}}" thumb="../../pictures/infos_icons/wechat.png" title="{{classified.wechat}}" bindtap="copyWechat" isLink></wux-cell>
+					<wux-cell wx:if="{{classified.web}}" thumb="../../pictures/infos_icons/http.png" title="{{classified.web}}" bindtap="openUrl" isLink></wux-cell>
+				</wux-cell-group>
+			</view>
+			<view class="separator"></view>
+		</view>
+
+		<gallery></gallery>
+
+		<view>
+			<review art="{{comment}}" wx:for="{{classified.comments}}" wx:for-item="comment" wx:key="$index"></review>
+		</view>
+
+		<view class="separator"></view>
+		<view wx:if="{{classified.relatedEntries.classifieds.length > 0 || classified.relatedEntries.places.length > 0 || classified.relatedEntries.events.length > 0 || classified.relatedEntries.articles.length > 0}}">
+			<view class="title1">
+				<text>Related entries</text>
+			</view>
+			<!-- <view class='bulle'> -->
+			<place wx:for="{{classified.relatedEntries.places}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></place>
+			<event wx:for="{{classified.relatedEntries.events}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></event>
+			<classified wx:for="{{classified.relatedEntries.classifieds}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></classified>
+			<art wx:for="{{classified.relatedEntries.articles}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></art>
+			<!-- </view> -->
+			<view class="separator"></view>
+		</view>
+	</view>
 
 </view>

@@ -1,23 +1,39 @@
 <wux-notification id="wux-notification" />
+<cu-custom bgColor="bg-blue" isCustom></cu-custom>
+
 <view class="container">
-    <menu></menu>
-    <view class="separator"></view>
+	<menu></menu>
+	<view class="separator"></view>
 
-    <view class='postItem'>
-        <button bindtap='addClassified'>
-            <image src="/pictures/menu/post.png"></image>
-            <text>Add a classified</text>
-        </button>
-    </view>
-    <view class="separator"></view>
+	<view class='postItem  wux-text--center'>
+		<button class="cu-btn round lines-blue" bindtap='addClassified'>
+			<image src="/pictures/menu/post.png"></image>
+			<text wx:if="{{ebay}}">Add a sell</text>
+			<text wx:else>Add a classified</text>
+		</button>
+	</view>
+	<view class="separator"></view>
 
-    <view class="center">{{title}}</view>
-    <view class="art-list">
-        <classified wx:for="{{classifieds3}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></classified>
+	<view wx:if="{{ebay}}">
+		<view bindtap="charityOnlySwitch" wx:if="{{charityOnly}}">hide chartity</view>
+		<view bindtap="charityOnlySwitch" wx:else>Show chartity</view>
+		<view bindtap="swap">Swap</view>
+	</view>
 
-        <gallery></gallery>
+	<view class="center">{{title}}</view>
 
-        <classified wx:for="{{classifieds}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></classified>
-    </view>
-    <view class="separator"></view>
+	<!-- SECOND HAND -->
+	<view class="art-list" wx:if="{{ebay}}">
+		<list1 arts="{{classifieds3}}"></list1>
+		<gallery></gallery>
+		<listRdm arts="{{classifieds}}"></listRdm>
+	</view>
+
+	<!-- OTHER -->
+	<view class="art-list" wx:else>
+		<classified wx:for="{{classifieds3}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></classified>
+		<gallery></gallery>
+		<classified wx:for="{{classifieds}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></classified>
+	</view>
+	<view class="separator"></view>
 </view>

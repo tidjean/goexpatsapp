@@ -10,7 +10,7 @@
 		"newFeature": true,
 		"coverView": true,
 		"nodeModules": true,
-		"autoAudits": true,
+		"autoAudits": false,
 		"showShadowRootInWxmlPanel": true,
 		"scopeDataCheck": true,
 		"checkInvalidKey": true,
@@ -22,7 +22,7 @@
 			"outputPath": ""
 		},
 		"useCompilerModule": true,
-		"userConfirmedUseCompilerModuleSwitch": false
+		"userConfirmedUseCompilerModuleSwitch": true
 	},
 	"compileType": "miniprogram",
 	"libVersion": "2.11.0",
@@ -66,7 +66,7 @@
 					"id": 1,
 					"name": "event",
 					"pathName": "pages/events/event",
-					"query": "id=5977",
+					"query": "id=7949",
 					"scene": null
 				},
 				{
@@ -80,7 +80,8 @@
 					"id": 3,
 					"name": "classifieds",
 					"pathName": "pages/classifieds/classifieds",
-					"query": ""
+					"query": "type=0",
+					"scene": null
 				},
 				{
 					"id": 4,
@@ -99,7 +100,7 @@
 					"id": 6,
 					"name": "classified",
 					"pathName": "pages/classifieds/classified",
-					"query": "id=6483",
+					"query": "id=8001",
 					"scene": null
 				},
 				{
@@ -167,7 +168,7 @@
 					"id": 16,
 					"name": "pages/addListing/addListing",
 					"pathName": "pages/addListing/addListing",
-					"query": "",
+					"query": "type=sell",
 					"scene": null
 				},
 				{
@@ -196,6 +197,34 @@
 					"name": "edit review",
 					"pathName": "pages/places/review_post",
 					"query": "review=0&rid=3254",
+					"scene": null
+				},
+				{
+					"id": 21,
+					"name": "message",
+					"pathName": "pages/messages/message",
+					"query": "uid=554",
+					"scene": null
+				},
+				{
+					"id": 22,
+					"name": "messages",
+					"pathName": "pages/messages/messages",
+					"query": "",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "swap",
+					"pathName": "pages/classifieds/swap",
+					"query": "",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "events",
+					"pathName": "pages/events/events",
+					"query": "",
 					"scene": null
 				}
 			]

@@ -1,4 +1,5 @@
 <wux-notification id="wux-notification" />
+<cu-custom bgColor="bg-green" isCustom></cu-custom>
 <view class="container">
     <menu></menu>
 
@@ -29,8 +30,8 @@
                 <wux-col span="3">
                     <view class="MuserImg">
                         <image class="userImgFond" src="../../pictures/menu/walletphoto.svg" />
-                        <image class="userImg" wx:if="{{user.imgUrl != ''}}" src='{{urlApi}}{{imagePath}}profile/{{user.uid}}.png?v={{version}}' bindtap='goAccount' mode="aspectFit"></image>
-                        <image class="userImg" wx:if="{{user.imgUrl == ''}}" src='{{user.avatarUrl}}' bindtap='goAccount' mode="aspectFit"></image>
+                        <image class="userImg" wx:if="{{user.userImg != ''}}" src='{{urlApi}}{{imagePath}}profile/{{user.uid}}.png?v={{version}}' bindtap='goAccount' mode="aspectFit"></image>
+                        <image class="userImg" wx:if="{{user.userImg == ''}}" src='{{user.avatarUrl}}' bindtap='goAccount' mode="aspectFit"></image>
                     </view>
                 </wux-col>
             </wux-row>

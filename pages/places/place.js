@@ -19,7 +19,8 @@ Page({
         user: "",
         longTitle: 'short',
         load: true,
-        collapse: ''
+        collapse: '',
+        classColapseAttending: 'close',
     },
     tap(e) {
         console.log('iiii', e)
@@ -390,9 +391,15 @@ Page({
         })
     },
     uncollapseAttending: function () {
-        this.setData({
-            classColapseAttending: 'open'
-        });
+        if (this.data.classColapseAttending == 'close') {
+            this.setData({
+                classColapseAttending: 'open'
+            });
+        } else {
+            this.setData({
+                classColapseAttending: 'close'
+            });
+        }
     },
     like() {
         var that = this;

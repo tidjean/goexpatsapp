@@ -2,6 +2,8 @@
     "usingComponents": {
         "menu": "../../componants/menu",
         "classified": "../../componants/classified",
-        "gallery": "../../componants/gallery"
+        "gallery": "../../componants/gallery",
+        "list1": "../../componants/classifieds/classifiedsList",
+        "listRdm": "../../componants/classifieds/classifiedsListRandom"
     }
 }

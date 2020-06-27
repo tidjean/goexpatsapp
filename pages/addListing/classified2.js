@@ -6,9 +6,7 @@ Page({
     /**
      * Page initial data
      */
-    data: {
-        items: {}
-    },
+    data: {},
     inputChange(e) {
         var that = this
         var s = wx.getStorageSync('dataPost')
@@ -21,14 +19,8 @@ Page({
     onLoad: function(options) {
         var that = this
         var s = wx.getStorageSync('dataPost')
-        var list = ['name', 'phone', 'email', 'wechat', 'website']
-        for (var i = 0; i < list.length; i++) {
-            if (typeof s[list[i]] != 'undefined') {
-                that.data.items[list[i]] = s[list[i]];
-            }
-        }
         that.setData({
-            items: that.data.items
+            s
         })
     },
 
@@ -54,7 +46,9 @@ Page({
 
                         //upload the images if there is some
                         var images = wx.getStorageSync('images');
-                        if (images.length) {
+                        console.log('images', images)
+                        if (images.length > 0) {
+                            wx.removeStorageSync('images')
                             var type = '';
                             type = 'listing';
 
@@ -149,7 +143,7 @@ Page({
      * Lifecycle function--Called when page is initially rendered
      */
     onReady: function() {
-
+        
     },
 
     /**

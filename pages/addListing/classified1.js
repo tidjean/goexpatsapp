@@ -14,6 +14,9 @@ Page({
         var that = this;
         var s = wx.getStorageSync('dataPost')
         s.typeclass = e.detail.value;
+        if (s.typeclass == 'second-hand-sales') {
+            s.type = 'sell'
+        }
         wx.setStorageSync('dataPost', s)
         that.setData({
             skip: false,
@@ -22,7 +25,7 @@ Page({
     validClassified1() {
         // wx.setStorageSync('dataPost', s)
         wx.navigateTo({
-            url: 'classified2',
+            url: 'addListing',
         })
     },
 

@@ -38,7 +38,9 @@ Page({
                         var urlR = '/pages/events/event?id=' + returnData.return.id;
 
                         //upload the images if there is some
-                        var images = wx.getStorageSync('images');
+                        var images = wx.getStorageSync('images')
+                        removeStorageSync('images')
+
                         if (images.length) {
                             var type = '';
                             type = 'listing';

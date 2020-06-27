@@ -14,13 +14,13 @@
         session = app.globalData.session
 
         wx.login({
-            success: function(resL) {
+            success: function (resL) {
                 var code = resL.code;
                 wx.getLocation({
                     altitude: true,
-                    complete: function(resLocation) {
+                    complete: function (resLocation) {
                         wx.getUserInfo({
-                            success: function(usr) {
+                            success: function (usr) {
                                 var data = {
                                     code: code,
                                     location: resLocation,
@@ -33,7 +33,7 @@
                                     url: app.globalData.urlApi + 'index.php?option=com_goexpatsapi&object=user&action=get&session=' + session,
                                     method: 'POST',
                                     data: data,
-                                    success: function(res2) {
+                                    success: function (res2) {
                                         var tmp = [];
                                         if (res2.data.success === true) {
                                             tmp = Object.assign(res2.data.obj, usr.userInfo);
@@ -59,7 +59,7 @@
                                             fnExec(app.user);
                                         }
                                     },
-                                    fail: function() {
+                                    fail: function () {
                                         app.user = {
                                             account: 'noregistered',
                                             uid: 1,
@@ -74,7 +74,7 @@
                                     }
                                 })
                             },
-                            fail: function(r) {
+                            fail: function (r) {
 
                                 app.user = {
                                     nickName: 'nouser',
@@ -94,7 +94,7 @@
                     },
                 })
             },
-            fail: function(r) {
+            fail: function (r) {
                 app.user = {
                     wechatId: 'undefined',
                     nickName: 'nouser',
@@ -119,13 +119,13 @@
         return text;
     }
 
-    function getUser(fnExec = function() {}) {
+    function getUser(fnExec = function () {}) {
         var app = getApp();
         var user = app.user;
 
         if (user == null) {
             if (app.globalData.askUser) {
-                setTimeout(function() {
+                setTimeout(function () {
                     getUser(fnExec)
                 }, 200)
             } else {
@@ -145,7 +145,7 @@
 
     function createAccount() {
         var that = this;
-        getUser(function(userData) {
+        getUser(function (userData) {
             var data = {
                 code: userData.code,
                 alias: userData.nickName,
@@ -156,14 +156,14 @@
                 url: 'object=user&action=create',
                 method: 'POST',
                 data: data,
-                success: function(res) {
+                success: function (res) {
                     app.loading(false);
                     if (res.data.success == true) {
                         wx.showToast({
                             title: 'Success!',
                             icon: 'success',
                             duration: 2000,
-                            success: function() {
+                            success: function () {
                                 app.user = null
                                 var page = getCurrentPages()[getCurrentPages().length - 1]
                                 var url = '/' + page.route + '?'
@@ -185,7 +185,7 @@
                         });
                     }
                 },
-                fail: function() {
+                fail: function () {
                     app.loading(false);
                 }
             })
@@ -194,10 +194,10 @@
 
     function getUnreadNotification() {
         if (!app.globalData.getNotification) {
-            getUser(function(userData) {
+            getUser(function (userData) {
                 app.callApi({
                     url: 'object=user&action=getUnreadNotification',
-                    success: function(res2) {
+                    success: function (res2) {
                         if (res2.data.success) {
                             var closeNotification = $wuxNotification().show({
                                 title: 'Review completed : ' + res2.data.obj.title + ' - ' + res2.data.obj.date,
@@ -228,7 +228,56 @@
         }
     }
 
+    function getShop(uid, fnExec = function () {}) {
+        app.callApi({
+            url: 'object=classified&action=getShop&uid=' + uid,
+            success: function (res) {
+                if (res.data.success) {
+                    fnExec(res.data.obj)
+                } else {
+                    wx.showModal({
+                        title: 'Error',
+                        content: res.data.message,
+                        showCancel: false,
+                        confirmText: 'Ok',
+                        success: function (res) {
+                            wx.redirectTo({
+                                url: '../index/index',
+                            })
+                        },
+                    })
+                }
+            }
+        });
+    }
+
+    function userGetNbNotification(fnExec = function () {}) {
+        app.callApi({
+            url: 'object=user&action=getNotificationNB',
+            success: (res) => {
+                if (res.data.success) {
+                    fnExec(res.data.obj)
+                }
+            }
+        })
+    }
+
+    function getNotification(fnExec = function () {}) {
+        app.callApi({
+            url: 'object=user&action=getNotification',
+            success: function (res) {
+                fnExec(res.data.obj)
+                app.loading(false);
+                app.callApi({
+                    url: 'object=user&action=viewNotification',
+                })
+            }
+        })
+    }
     module.exports.getUser = getUser;
     module.exports.login = login;
     module.exports.createAccount = createAccount;
     module.exports.getUnreadNotification = getUnreadNotification;
+    module.exports.getShop = getShop;
+    module.exports.userGetNbNotification = userGetNbNotification;
+    module.exports.getNotification = getNotification;

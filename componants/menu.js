@@ -17,7 +17,7 @@ Component({
         animationData: Object,
         isAdmin: Boolean,
         connected: String,
-        noShare: { // Property name
+        noShare: {
             type: Number,
             value: 1
         },
@@ -34,7 +34,7 @@ Component({
         animeTop: false,
         position: 'down',
         submenuH: 0,
-        accountImg: '../pictures/menu/account.svg',
+        accountImg: '../../pictures/menu/account.svg',
         animationData: {},
         isAdmin: false,
         connected: ''
@@ -74,9 +74,26 @@ Component({
             })
         },
         goAddListing: function () {
-            this.openClose()
+            this.setData({
+                displayAdd: true
+            })
+        },
+        onClose() {
+            this.setData({
+                displayAdd: false
+            })
+        },
+        addListing(e) {
+            var s = {}
+            s.type = e.currentTarget.dataset.type
+            wx.setStorageSync('dataPost', s)
+            if (s.type == 'classified') {
+                wx.redirectTo({
+                    url: '../addListing/classified1'
+                })
+            }
             wx.redirectTo({
-                url: '../addListing/addListing'
+                url: '../addListing/addListing?type=' + s.type
             })
         },
         goJobs: function (event) {
@@ -151,7 +168,7 @@ Component({
         },
         report: function () {
             wx.redirectTo({
-                url: '/pages/report/report',
+                url: '/pages/page/go?id=' + app.globalData.support,
             })
         },
         moderations: function () {
@@ -229,7 +246,7 @@ Component({
 
     ready: function () {
         var that = this;
-        var url = '../pictures/menu/account.svg';
+        var url = '../../pictures/menu/account.svg';
         that.setData({
             accountImg: url,
             offset: -1000,
@@ -252,8 +269,8 @@ Component({
                     // })
 
                     var q = wx.createSelectorQuery().in(that)
-                    q.select('#mainmenu').boundingClientRect();
-                    q.select('#submenu').boundingClientRect();
+                    q.select('#mainmenu').boundingClientRect()
+                    q.select('#submenu').boundingClientRect()
                     q.exec((restRect) => {
                         var diff = restRect[0].height + h1;
                         that.setData({
@@ -267,10 +284,9 @@ Component({
             },
         })
 
-        console.log('menu', this.data)
         user.getUser(function (userData) {
             if (userData.account == 'registered') {
-                var version = Math.floor((Math.random() * 100) + 1);
+                var version = Math.floor((Math.random() * 10000) + 1);
                 var url = app.globalData.urlApi + app.globalData.imagePath + 'profile/' + userData.uid + '.png?v=' + version;
                 var connected = 'connected'
                 that.setData({
@@ -280,6 +296,11 @@ Component({
                     nbNotic: userData.notificationNb
                 })
             }
+            user.userGetNbNotification(function (nb)  {
+                that.setData({
+                    nbNotic: parseInt(nb.notification) +parseInt(nb.message)
+                })
+            })
         });
     }
 })

@@ -1,4 +1,5 @@
 <wux-notification id="wux-notification" />
+<cu-custom isCustom isFull></cu-custom>
 <!--event.wxml-->
 <view class="skeleton" wx:if="{{event==null }}">
 	<wux-skeleton active>
@@ -92,7 +93,7 @@
 			<wux-row>
 				<wux-col span="11">
 					<view class="title1" wx:if="{{event.userComming.length == 1}}">
-						1 member are attending
+						1 member is attending
 					</view>
 					<view class="title1" wx:if="{{event.userComming.length > 1}}">
 						{{event.userComming.length}} members are attending
@@ -100,22 +101,25 @@
 				</wux-col>
 				<wux-col span="1">
 					<view class="attentindArrow">
-						<wux-icon color="#CCC" type="ios-arrow-down" wx:if="{{classColapseAttending != 'open' && event.userComming.length > 4}}" />
-						<wux-icon color="#CCC" type="ios-arrow-up" wx:if="{{classColapseAttending == 'open' && event.userComming.length > 4}}" />
+						<wux-icon color="#CCC" type="ios-arrow-down" wx:if="{{classColapseAttending != 'open'}}" />
+						<wux-icon color="#CCC" type="ios-arrow-up" wx:if="{{classColapseAttending == 'open'}}" />
 					</view>
 				</wux-col>
 			</wux-row>
 
 			<view class="title2" wx:if="{{classColapseAttending != 'open' && event.userComming.length > 3}}">
-				click to show all
+				click to show names
 			</view>
 			<view class="title2" wx:if="{{classColapseAttending == 'open' && event.userComming.length > 3}}">
-				Show only the 3rd first
+				Show only the picture
 			</view>
 
 			<!-- CLEAR ATTENDING PEOPLE LIST -->
 			<view id="attending" class="bulle attending {{classColapseAttending}}">
-				<wux-grids col="3" bordered="{{false}}">
+				<view class="cu-avatar-group" wx:if="{{classColapseAttending == 'close'}}">
+					<view wx:for="{{event.userComming}}" wx:key="$index" wx:for-item="userc" class="cu-avatar round lg" style="background-image:url({{userc.userImg}});"></view>
+				</view>
+				<wux-grids col="3" bordered="{{false}}" wx:else>
 					<wux-grid wx:for="{{event.userComming}}" wx:key="$index" wx:for-item="userc" thumb="{{userc.userImg}}" label="{{userc.name}}" wux-class="attendingGrid" />
 				</wux-grids>
 			</view>
@@ -133,27 +137,17 @@
 		</wux-accordion-group>
 		<view class="separator"></view>
 
-		<view id="infos" wx:if="{{currentTab == 'infos'}}">
+		<view wx:if="{{currentTab == 'infos'}}">
 			<view class="title1">
 				<text>Event infos</text>
 			</view>
 			<view class='bulle'>
-				<view style="width:100%" class='infos infos_date'>
-					<image class="icon" src="../../pictures/infos_icons/time.png"></image>
-					<text class="text">{{event.date}}</text>
-				</view>
-				<view style="width:100%" class='infos infos_date' wx:if="{{event.date2}}">
-					<image class="icon" src="../../pictures/infos_icons/time.png"></image>
-					<text class="text">{{event.date2}}</text>
-				</view>
-				<view style="width:100%" wx:if="{{event.end}}" class='infos infos_date' wx:if="{{event.date3}}">
-					<image class="icon" src="../../pictures/infos_icons/time.png"></image>
-					<text class="text">{{event.date3}}</text>
-				</view>
-				<view class="infos" wx:if="{{event.price}}">
-					<image class="icon" src="../../pictures/infos_icons/price.png"></image>
-					<text class="text">Price : {{event.price}}</text>
-				</view>
+				<wux-cell-group>
+					<wux-cell wx:if="{{event.date}}" thumb="../../pictures/infos_icons/time.png" title="{{event.date}}"></wux-cell>
+					<wux-cell wx:if="{{event.date2}}" thumb="../../pictures/infos_icons/time.png" title="{{event.date2}}"></wux-cell>
+					<wux-cell wx:if="{{event.date3}}" thumb="../../pictures/infos_icons/time.png" title="{{event.date3}}"></wux-cell>
+					<wux-cell wx:if="{{event.price}}" thumb="../../pictures/infos_icons/price.png" title="{{event.price}}"></wux-cell>
+				</wux-cell-group>
 			</view>
 			<view class="separator"></view>
 
@@ -165,15 +159,11 @@
 					click to open the venue's page
 				</view>
 				<view class='bulle' data-tab="venue" bindtap="gotoPlace">
-					<view class="infos">
-						<text class="text">{{event.location.name}}</text>
-					</view>
-					<view class="infos" wx:if="{{event.location.didi}}">
-						<text class="text nopoint">{{event.location.didi}}</text>
-					</view>
-					<view class="infos" wx:if="{{event.location.address != '()'}}">
-						<text class="text nopoint">{{event.location.address}}</text>
-					</view>
+					<wux-cell-group>
+						<wux-cell wx:if="{{event.location.name}}" title="{{event.location.name}}" isLink></wux-cell>
+						<wux-cell wx:if="{{event.location.didi}}" title="{{event.location.didi}}" isLink></wux-cell>
+						<wux-cell wx:if="{{event.location.address}}" title="{{event.location.address}}" isLink></wux-cell>
+					</wux-cell-group>
 				</view>
 				<view class="separator"></view>
 			</view>
@@ -186,36 +176,14 @@
 					click to open map
 				</view>
 				<view class='bulle'>
-					<view class="infos" bindtap='gotoPlace'>
-						<image class="icon" src="../../pictures/infos_icons/place.png"></image>
-						<text class="text">{{event.location.name}}</text>
-						<view class="arrow">
-							>
-						</view>
-					</view>
-					<view class="infos" wx:if="{{event.contact_name}}">
-						<image class="icon" src="../../pictures/infos_icons/contact.png"></image>
-						<text class="text">{{event.contact_name}}</text>
-					</view>
-					<view class="infos" wx:if="{{event.contact_tel}}" bindtap="makecall">
-						<image class="icon" src="../../pictures/infos_icons/phone.png"></image>
-						<text class="text">{{event.contact_tel}}</text>
-						<view class="arrow">
-							>
-						</view>
-					</view>
-					<view class="infos" wx:if="{{event.contact_email}}" bindtap="copyMail">
-						<image class="icon" src="../../pictures/infos_icons/mail.png"></image>
-						<text class="text">{{event.contact_email}}</text>
-					</view>
-					<view class="infos" wx:if="{{event.contact_wechat}}" bindtap="copyWechat">
-						<image class="icon" src="../../pictures/infos_icons/wechat.png"></image>
-						<text class="text">{{event.contact_wechat}}</text>
-					</view>
-					<view class="infos" wx:if="{{event.contact_web}}" bindtap="openUrl">
-						<image class="icon" src="../../pictures/infos_icons/http.png"></image>
-						<text class="text">{{event.contact_web}}</text>
-					</view>
+					<wux-cell-group>
+						<wux-cell wx:if="{{event.location.name}}" bindtap="gotoPlace" thumb="../../pictures/infos_icons/place.png" title="{{event.location.name}}" isLink></wux-cell>
+						<wux-cell wx:if="{{event.contact_name}}" thumb="../../pictures/infos_icons/contact.png" title="{{event.contact_name}}"></wux-cell>
+						<wux-cell wx:if="{{event.contact_email}}" bindtap="copyMail" thumb="../../pictures/infos_icons/phone.png" title="{{event.contact_email}}" isLink></wux-cell>
+						<wux-cell wx:if="{{event.contact_tel}}" bindtap="makecall" thumb="../../pictures/infos_icons/phone.png" title="{{event.contact_tel}}" isLink></wux-cell>
+						<wux-cell wx:if="{{event.contact_wechat}}" bindtap="copyWechat" thumb="../../pictures/infos_icons/wechat.png" title="{{event.contact_wechat}}" isLink></wux-cell>
+						<wux-cell wx:if="{{event.contact_web}}" bindtap="openUrl" thumb="../../pictures/infos_icons/http.png" title="{{event.contact_web}}" isLink></wux-cell>
+					</wux-cell-group>
 				</view>
 				<view class="separator"></view>
 			</view>
@@ -231,31 +199,17 @@
 						</rich-text>
 					</view>
 					<view class="separator "></view>
-					<button bindtap='goWechatDesc' wx:if='{{event.readmoreWechat}}'>
-						<image src="/pictures/buttons/readmore.png"></image> Read more
-					</button>
-					<button bindtap='uncollapse' wx:elif='{{collapse == "collapse"}}'>
-						<image src="/pictures/buttons/readmore.png"></image> Read more
-					</button>
+					<view class="wux-text--center">
+						<button bindtap='goWechatDesc' wx:if='{{event.readmoreWechat}}' class="cu-btn round lines-blue">
+							<image src="/pictures/buttons/readmore.png"></image> Read more
+						</button>
+						<button bindtap='uncollapse' wx:elif='{{collapse == "collapse"}}' class="cu-btn round lines-blue">
+							<image src="/pictures/buttons/readmore.png"></image> Read more
+						</button>
+					</view>
 				</view>
 			</view>
-			<!-- <view wx:if='{{event.introtext}}'>
-                <view class="title1">
-                    <text>Description</text>
-                </view>
-                <view class='bulle'>
-                    <view class="desc_summary">
-                        <rich-text nodes="{{event.introtext}}" bindtap="goDesc">
-                        </rich-text>
-                        <button bindtap='goDesc' wx:if='{{event.readmore}}'>
-                            <image src="/pictures/buttons/readmore.png"></image> Read more</button>
-                        <button bindtap='goWechatDesc' wx:if='{{event.readmoreWechat}}'>
-                            <image src="/pictures/buttons/readmore.png"></image> Read more</button>
-                    </view>
-                </view>
-                <view class="separator"></view>
-            </view> -->
-
+		
 			<view class="separator"></view>
 			<view class="map" wx:if="{{event.location.jr_longitude && event.location.jr_latitude}}">
 				<view class="title1" bindtap='showmap'>
@@ -286,17 +240,15 @@
 				<view class="title1">
 					<text>Related entries</text>
 				</view>
-				<!-- <view class='bulle'> -->
 				<place wx:for="{{event.relatedEntries.places}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></place>
 				<event wx:for="{{event.relatedEntries.events}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></event>
 				<classified wx:for="{{event.relatedEntries.classifieds}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></classified>
 				<art wx:for="{{event.relatedEntries.articles}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></art>
-				<!-- </view> -->
 				<view class="separator"></view>
 			</view>
 
 			<view>
-				<comment art="{{comment}}" wx:for="{{event.comments}}" wx:for-item="comment" wx:key="$index"></comment>
+				<review art="{{comment}}" wx:for="{{event.comments}}" wx:for-item="comment" wx:key="$index"></review>
 			</view>
 			<view class="separator"></view>
 

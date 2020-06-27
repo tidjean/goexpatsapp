@@ -1,0 +1,25 @@
+
+.UCenter-bg {
+    background: #4878c0;
+    color:white;
+}
+.avatar {
+    text-align: center;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.avatar image {
+    width: 100px;
+    height: 100px;
+    border-radius: 100px;
+    margin: auto;
+}
+
+.inputContnaire {
+    background: white;
+}
+
+.btn-area {
+    margin: 0px 20px;
+}

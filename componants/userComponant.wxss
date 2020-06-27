@@ -1,0 +1,38 @@
+
+.user {
+    display: inline-block;
+}
+
+.user .photo {
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    /* background: #4878c0; */
+    border-radius: 30px;
+    position: relative;
+    z-index: 2;
+}
+
+.user .photo image {
+    width: 30px;
+    height: 30px;
+    border-radius: 30px;
+    margin-top: 5px;
+    margin-left: 5px;
+    /* background: #4878c0; */
+}
+
+.user .name {
+    display: inline-block;
+    /* background: #4878c0; */
+    height: 30px;
+    line-height: 30px;
+    border-top-right-radius: 15px;
+    border-bottom-right-radius: 15px;
+    padding: 0px 15px;
+    position: relative;
+    top: -20px;
+    left: -5px;
+    z-index: 1;
+    font-size: 8px;
+}

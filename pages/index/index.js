@@ -16,6 +16,11 @@ Page({
         articles: [],
         coupons: []
     },
+    cardSwiper(e) {
+        this.setData({
+          cardCur: e.detail.current
+        })
+      },
     search: function(event) {
         wx.navigateTo({
             url: '../search/search?q=' + event.detail.value,

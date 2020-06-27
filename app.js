@@ -1,15 +1,30 @@
 //app.js
 App({
-    onLaunch: function() {
+    onLaunch: function () {
         wx.loadFontFace({
             family: 'Varela Round',
-            source: 'url("https://tianjin.goexpats.com/components/com_goexpatsapi/ticketfont.ttf")',
-            complete: function(r) {
-                console.log('rrr', r)
+            source: 'url("https://tianjin.goexpats.com/components/com_goexpatsapi/ticketfont.ttf")'
+        })
+
+        wx.getSystemInfo({
+            success: e => {
+                this.globalData.StatusBar = e.statusBarHeight;
+                let capsule = wx.getMenuButtonBoundingClientRect();
+                console.log(capsule)
+                if (capsule) {
+                    this.globalData.Custom = capsule;
+                    this.globalData.CustomBar = capsule.bottom + capsule.top - e.statusBarHeight;
+                } else {
+                    this.globalData.CustomBar = e.statusBarHeight + 50;
+                }
             }
         })
     },
-    getUserInfo: function(cb) {
+    ln(key) {
+        var ln = require('../ln.json');
+        return ln.en[key]
+    },
+    getUserInfo: function (cb) {
         var that = this
         if (this.globalData.userInfo) {
             typeof cb == "function" && cb(this.globalData.userInfo)
@@ -17,7 +32,7 @@ App({
             //调用登录接口
             wx.getUserInfo({
                 withCredentials: false,
-                success: function(res) {
+                success: function (res) {
                     that.globalData.userInfo = res.userInfo
                     typeof cb == "function" && cb(that.globalData.userInfo)
                 }
@@ -30,7 +45,7 @@ App({
         var app = getApp()
         var user = require('/services/user.js')
 
-        user.getUser(function(userData) {
+        user.getUser(function (userData) {
             data.url = app.globalData.urlApi + 'index.php?option=com_goexpatsapi&' + data.url + '&code=' + userData.wechatId + '&session=' + app.globalData.session
             wx.request(data)
         })
@@ -49,7 +64,7 @@ App({
         }
     },
     //redirect after post
-    redirect: function(red = '') {
+    redirect: function (red = '') {
         if (red == '') {
             wx.redirectTo({
                 url: '/pages/index/index',
@@ -93,11 +108,12 @@ App({
     globalData: {
         session: '',
         askUser: false,
-        urlApi: "https://tianjin.goexpats.com/",
+        urlApi: "https://dev.goexpats.com/",
         imagePath: 'images/',
-        subDomain: 'tianjin',
+        subDomain: 'dev',
         title: "Tianjin",
         getNotification: false,
+        support: 8004,
         subscription: {
             accept: "fyzLcNHbdGKHFh-PA6p6RtXk4doDWGb3N4rSTswUx4U",
             reject: "mCahO1TH3s3GbCxJNH9hw3tEI6-AtgHpgVHcnqMB8MM",

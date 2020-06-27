@@ -12,8 +12,8 @@ Object.defineProperty(exports, "__esModule", {
         return _index2.default
     }
 }), exports.$stopWuxLoader = exports.$stopWuxRefresher = exports.$startWuxRefresher = exports.$wuxCalendar = exports.$wuxSelect = exports.$wuxKeyBoard = exports.$wuxNotification = exports.$wuxGallery = exports.$wuxToptips = exports.$wuxForm = exports.$wuxDialog = exports.$wuxLoading = exports.$wuxToast = exports.$wuxBackdrop = exports.$wuxActionSheet = void 0;
-var _index = _interopRequireDefault(require("./countdown/index")),
-    _index2 = _interopRequireDefault(require("./countup/index"));
+// var _index = _interopRequireDefault(require("./countdown/index")),
+//     _index2 = _interopRequireDefault(require("./countup/index"));
 
 function _interopRequireDefault(e) {
     return e && e.__esModule ? e : {

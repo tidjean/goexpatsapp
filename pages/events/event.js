@@ -187,7 +187,6 @@ Page({
         app.callApi({
             url: 'object=event&action=get&id=' + id,
             success: function(res) {
-                console.log(res.data)
                 if (res.data.success) {
                     var markers = [];
                     markers.push({
@@ -379,12 +378,13 @@ Page({
         var q = wx.createSelectorQuery()
         q.select('#desc').boundingClientRect()
         q.exec((restRect) => {
-            var h = restRect[0].height
-            console.log('---', h)
-            if (h > 200) {
-                that.setData({
-                    collapse: 'collapse'
-                })
+            if (restRect.length > 0) {
+                var h = restRect[0].height
+                if (h > 200) {
+                    that.setData({
+                        collapse: 'collapse'
+                    })
+                }
             }
         })
     },

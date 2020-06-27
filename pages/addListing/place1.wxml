@@ -1,26 +1,28 @@
 <wux-notification id="wux-notification" />
+<cu-custom bgColor="bg-blue" isCustom></cu-custom>
+
 <view class="container">
-    <view class="separator"></view>
-    <view class="title1">
-        Place type:
-    </view>
-    <view class="bulle">
-        <radio-group bindchange="checkboxChange">
-            <view wx:for="{{itemsPlace1}}" class="checkbox">
-                <label>
-                    <radio value="{{item.value}}" checked="{{item.checked}}" color="#4878c0" />{{item.text}}
-                </label>
-            </view>
-        </radio-group>
-    </view>
-    <view class="separator"></view>
+	<view class="separator"></view>
+	<view class="title1">
+		Place type:
+	</view>
+	<view class="bulle">
+		<radio-group bindchange="checkboxChange">
+			<view wx:for="{{itemsPlace1}}" class="checkbox">
+				<label>
+					<radio value="{{item.value}}" checked="{{item.checked}}" color="#4878c0" />{{item.text}}
+				</label>
+			</view>
+		</radio-group>
+	</view>
+	<view class="separator"></view>
 
-    <view class="btn-area" wx:if="{{!skip}}">
-        <button bindtap="validPlace1">
-            Next
-        </button>
-    </view>
-    <view class="separator"></view>
+	<view class="btn-area" wx:if="{{!skip}}">
+		<button bindtap="validPlace1">
+			Next
+		</button>
+	</view>
+	<view class="separator"></view>
 
-    <wux-divider text="Back" bindtap="back" data-action="main" />
+	<wux-divider text="Back" bindtap="back" data-action="main" />
 </view>

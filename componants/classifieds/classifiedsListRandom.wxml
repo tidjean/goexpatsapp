@@ -1,0 +1,6 @@
+<view class="colonne">
+	<ebay mode="scaleToFill"  wx:for="{{list1}}" wx:key="id" wx:for-item="art" art="{{art}}" sclass="{{art.sclass}}"></ebay>
+</view>
+<view class="colonne">
+	<ebay mode="scaleToFill"  wx:for="{{list2}}" wx:key="id" wx:for-item="art" art="{{art}}" sclass="{{art.sclass}}"></ebay>
+</view>

@@ -1,245 +1,136 @@
 <!--pages/account/account.wxml-->
 <wux-notification id="wux-notification" />
-<view class="container">
-    <menu></menu>
-    <view class="separator"></view>
-    <view wx:if="{{action != 'loading' && action != 'askPermission'}}">
+<menu></menu>
 
-        <view wx:if="{{action == 'Save'}}">
-            <view class="avatar">
-                <image wx:if="{{user.imgUrl != ''}}" src='{{urlApi}}{{imagePath}}profile/{{user.uid}}.png?v={{version}}' bindtap='chooseAvatar' mode="scaleToFit"></image>
-                <image wx:if="{{user.imgUrl == ''}}" src='{{user.avatarUrl}}' bindtap='chooseAvatar' mode="scaleToFit"></image>
-                <view>Click to edit</view>
-            </view>
-            <view class="separator"></view>
+<cu-custom bgColor="bg-blue" isCustom></cu-custom>
 
-            <wux-tabs defaultCurrent="{{actionTab}}" bindchange="onTabChange">
-                <wux-tab key="profile" title="My Profile">
-                </wux-tab>
-                <wux-tab key="content" title="My content">
-                </wux-tab>
-                <wux-tab key="favorites" title="My favorites">
-                    my favorites
-                </wux-tab>
-                <wux-tab key="notifications">
-                    <wux-badge count="{{user.notificationNb}}">
-                        Notifications
-                    </wux-badge>
-                </wux-tab>
-            </wux-tabs>
-            <view class="separator"></view>
+<scroll-view scroll-y class="scrollPage">
+	<view class="UCenter-bg">
+		<view class="avatar">
+			<image wx:if="{{user.userImg != ''}}" src='{{user.userImg}}?v={{version}}' mode="scaleToFit"></image>
+			<image wx:if="{{user.userImg == ''}}" src='{{user.avatarUrl}}' bindtap='chooseAvatar' mode="scaleToFit"></image>
+			<view>{{user.name}}</view>
+		</view>
+	</view>
+	<!-- <view class="padding flex text-center text-grey bg-white shadow-warp">
+		<view class="flex flex-sub flex-direction solid-right">
+			<view class="text-xxl text-orange">10</view>
+			<view class="margin-top-sm">
+				<text class="cuIcon-attentionfill"></text> View</view>
+		</view>
+		<view class="flex flex-sub flex-direction solid-right">
+			<view class="text-xxl text-blue">40</view>
+			<view class="margin-top-sm">
+				<text class="cuIcon-favorfill"></text> Star</view>
+		</view>
+		<view class="flex flex-sub flex-direction">
+			<view class="text-xxl text-green">50</view>
+			<view class="margin-top-sm">
+				<text class="cuIcon-fork"></text> Fork</view>
+		</view>
+	</view> -->
+	<view class="separator"></view>
 
-            <view wx:if="{{actionTab == 'profile'}}">
-                <form bindsubmit="formSubmit">
-                    <view class="infos label">
-                        <image class="icon"></image>
-                        <text>Edit my account</text>
-                    </view>
-                    <view class="inputContnaire first">
-                        <view class="label">Name:
-                            <text class="mandatory">*</text>
-                        </view>
-                        <input value="{{user.name}}" class="section" name="name" placeholder="Name" />
-                    </view>
-                    <view class="inputContnaire">
-                        <view class="label">Login:
-                        </view>
-                        <input wx:if="{{user.change}}" value="{{user.username}}" class="section" name="username" bindtap='showEditName' />
-                        <input disabled="true" wx:if="{{!user.change}}" value="{{user.username}}" class="section" name="username" bindtap='editName' />
-                    </view>
-                    <view class="inputContnaire">
-                        <view class="label">Email:
-                            <text class="mandatory">*</text>
-                        </view>
-                        <input value="{{user.email}}" class="section" name="email" placeholder="Email" />
-                    </view>
-                    <view class="inputContnaire">
-                        <view class="label">Password:
-                            <text class="mandatory">*</text>
-                        </view>
-                        <input class="section" password="true" name="password" placeholder="Password" />
-                    </view>
-                    <view class="separator"></view>
+	<view class="cu-list menu card-menu margin-top-xl margin-bottom-xl shadow-lg radius">
+		<view class="cu-item arrow">
+			<navigator class="content" url="/pages/account/editProfile" hover-class="none">
+				<text class="cuIcon-profilefill text-gray"></text>
+				<text class="text-grey">My profile</text>
+			</navigator>
+		</view>
+		<view class="cu-item arrow">
+			<navigator class="content" url="/pages/account/content?content=content" hover-class="none">
+				<text class="cuIcon-formfill text-green"></text>
+				<text class="text-grey">My content</text>
+			</navigator>
+		</view>
+		<view class="cu-item arrow">
+			<navigator class="content" url="/pages/account/content?content=favorite" hover-class="none">
+				<text class="cuIcon-favorfill text-yellow"></text>
+				<text class="text-grey">My favorites</text>
+			</navigator>
+		</view>
+		<view class="cu-item arrow">
+			<navigator class="content" url="/pages/account/notifications" hover-class="none">
+				<text class="cuIcon-notificationfill text-blue"></text>
+				<text class="text-grey">Notifications</text><view wx:if="{{notifications > 0}}" class="cu-tag round bg-red sm">{{notifications}}</view>
+			</navigator>
+		</view>
+		<view class="cu-item arrow">
+			<navigator class="content" url="/pages/messages/messages" hover-class="none">
+				<text class="cuIcon-messagefill text-green"></text>
+				<text class="text-grey">My messages</text><view wx:if="{{messages > 0}}" class="cu-tag round bg-red sm">{{messages}}</view>
+			</navigator>
+		</view>
+		<view class="cu-item arrow">
+			<view class="content">
+				<text class="cuIcon-shopfill text-red"></text>
+				<text class="text-grey">My shop</text>
+			</view>
+		</view>
+	</view>
+</scroll-view>
 
-                    <view class="btn-area">
-                        <button form-type='submit'>
-                            {{action}}
-                        </button>
-                    </view>
-                    <view class="separator"></view>
-                </form>
+<!-- <view class="container"> -->
+<view class="separator"></view>
+<view wx:if="{{action != 'loading' && action != 'askPermission'}}" id="scrollDown">
 
-                <view class="bulle">
-                    Name is your public name visible by the community
-                    <wux-divider showText="{{false}}" /> Set up a correct email in order to receive notifications
-                    <wux-divider showText="{{false}}" /> Use this login/password to login to tianjin.goexpats.com
-                </view>
-            </view>
-            <view class="separator"></view>
-        </view>
+	<view wx:if="{{actionTab == 'notifications'}}">
+		<view wx:for="{{notifications}}" wx:key="id" wx:for-item="art" bindtap="goNotificaion" data-id="{{art.lid}}" data-type="{{art.type}}">
+			<view>{{art.title}}</view>
+			<view> {{art.date}}</view>
+			<view>{{art.message}}</view>
+			<wux-divider showText="{{false}}"> </wux-divider>
+		</view>
+	</view>
 
-        <view wx:if="{{actionTab == 'content'}}">
-            <view>
-                <view bindtap='arc' data-arc="places" class="title-arc">
-                    Places ({{content.entries.places.length}})
-                </view>
-                <view wx:if='{{activeClass == "places"}}' class="arc-container">
-                    <place wx:for="{{content.entries.places}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></place>
-                </view>
-            </view>
+	<view wx:if="{{actionTab == 'messages'}}">
+		<view class="cu-list menu-avatar">
+			<view class="cu-item" wx:for="{{conversations}}" wx:key="id" wx:for-item="c" bindtap="goConversation" data-uid="{{c.uid}}">
+				<view class="cu-avatar round lg" style="background-image:url({{c.userImg}});"></view>
+				<view class="content">
+					<view class="text-cut">{{c.name}}</view>
+					<view class="text-gray text-sm flex">
+						<text class="text-cut">{{c.date}}</text>
+					</view>
+				</view>
+				<view class="action" wx:if="{{c.unread > 0}}">
+					<view class="cu-tag round bg-red sm">{{c.unread}}</view>
+				</view>
+			</view>
+		</view>
+	</view>
 
-            <view>
-                <view bindtap='arc' data-arc="events" class="title-arc">
-                    Events ({{content.entries.events.length}})
-                </view>
-                <view wx:if='{{activeClass == "events"}}' class="arc-container">
-                    <event wx:for="{{content.entries.events}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></event>
-                </view>
-            </view>
+	<view class="cu-tabbar-height"></view>
+	<view class="cu-tabbar-height"></view>
 
-            <view>
-                <view bindtap='arc' data-arc="classifieds" class="title-arc">
-                    Classifieds ({{content.entries.classifieds.length}})
-                </view>
-                <view wx:if='{{activeClass == "classifieds"}}' class="arc-container">
-                    <classified wx:for="{{content.entries.classifieds}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></classified>
-                </view>
-            </view>
-
-            <view>
-                <view bindtap='arc' data-arc="reviews" class="title-arc">
-                    My posted reviews/comments ({{content.entries.reviews.length}})
-                </view>
-                <view wx:if='{{activeClass == "reviews"}}' class="arc-container">
-                    <view wx:for="{{content.entries.reviews}}" wx:key="art.id" wx:for-item="art">
-                        <review click wx:if="{{art.rating != '0.0'}}" art="{{art}}"></review>
-                        <comment click wx:if="{{art.rating == '0.0'}}" art="{{art}}"></comment>
-                    </view>
-                </view>
-            </view>
-
-            <view>
-                <view bindtap='arc' data-arc="reviewsR" class="title-arc">
-                    My received reviews/comments ({{content.entries.reviewsR.length}})
-                </view>
-                <view wx:if='{{activeClass == "reviewsR"}}' class="arc-container">
-                    <view wx:for="{{content.entries.reviewsR}}" wx:key="art.id" wx:for-item="art">
-                        <review click wx:if="{{art.rating != '0.0'}}" art="{{art}}"></review>
-                        <comment click wx:if="{{art.rating == '0.0'}}" art="{{art}}"></comment>
-                    </view>
-                </view>
-            </view>
-
-            <view>
-                <view bindtap='arc' data-arc="articles" class="title-arc">
-                    Articles ({{content.entries.articles.length}})
-                </view>
-                <view wx:if='{{activeClass == "articles"}}' class="arc-container">
-                    <art wx:for="{{content.entries.articles}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></art>
-                </view>
-            </view>
-        </view>
-
-        <view wx:if="{{actionTab == 'favorites'}}">
-            <view>
-                <view bindtap='arc' data-arc="places" class="title-arc">
-                    Places ({{content.favorites.places.length}})
-                </view>
-                <view wx:if='{{activeClass == "places"}}' class="arc-container">
-                    <place wx:for="{{content.favorites.places}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></place>
-                </view>
-            </view>
-
-            <view>
-                <view bindtap='arc' data-arc="events" class="title-arc">
-                    Events ({{content.favorites.events.length}})
-                </view>
-                <view wx:if='{{activeClass == "events"}}' class="arc-container">
-                    <event wx:for="{{content.favorites.events}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></event>
-                </view>
-            </view>
-
-            <view>
-                <view bindtap='arc' data-arc="classifieds" class="title-arc">
-                    Classifieds ({{content.favorites.classifieds.length}})
-                </view>
-                <view wx:if='{{activeClass == "classifieds"}}' class="arc-container">
-                    <classified wx:for="{{content.favorites.classifieds}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></classified>
-                </view>
-            </view>
-
-            <view>
-                <view bindtap='arc' data-arc="articles" class="title-arc">
-                    Articles ({{content.favorites.articles.length}})
-                </view>
-                <view wx:if='{{activeClass == "articles"}}' class="arc-container">
-                    <art wx:for="{{content.favorites.articles}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></art>
-                </view>
-            </view>
-        </view>
-
-        <view wx:if="{{actionTab == 'notifications'}}">
-            <view wx:for="{{notifications}}" wx:key="art.id" wx:for-item="art" bindtap="goNotificaion" data-id="{{art.lid}}" data-type="{{art.type}}">
-                <view>{{art.title}}</view>
-                <view> {{art.date}}</view>
-                <view>{{art.message}}</view>
-                <wux-divider showText="{{false}}"> </wux-divider>
-            </view>
-        </view>
-    </view>
-    <view class="separator"></view>
-
-    <view wx:if="{{action == 'Create account'}}">
-        <view>
-            <view class="infos label">
-                <image class="icon"></image>
-                <text>Create a new account on tianjin.goexpats.com</text>
-            </view>
-            <view class="btn-area">
-                <button bindtap='createAccount'>
-                    Create account
-                </button>
-            </view>
-            <view class="separator"></view>
-            <!-- <view class="or">
-                OR
-            </view>
-            <view class="separator"></view>
-            <view class="infos label">
-                <image class="icon"></image>
-                <text>Sign in with you credentials from tianjin.goexpats.com</text>
-            </view>
-            <form bindsubmit="linkAccount">
-                <view class="inputContnaire  first">
-                    <view class="label">Login:
-                        <text class="mandatory">*</text>
-                    </view>
-                    <input class="section" name="name" placeholder="Login" />
-                </view>
-                <view class="inputContnaire">
-                    <view class="label">Password:
-                        <text class="mandatory">*</text>
-                    </view>
-                    <input class="section" password="true" name="password" placeholder="Password" />
-                </view>
-                <view class="btn-area">
-                    <button form-type='submit'>
-                        Sign in
-                    </button>
-                </view>
-            </form> -->
-        </view>
-        <view class="separator"></view>
-    </view>
-
-    <view wx:if="{{action == 'askPermission'}}">
-        <view class="bulle">
-            Please allow login via public info, in order to access your tailored part of the application
-        </view>
-        <view class="separator"></view>
-
-        <button class="authorize" open-type="getUserInfo" bindgetuserinfo="bindGetUserInfo">
-            <image src="/pictures/buttons/login.svg" />
-        </button>
-    </view>
 </view>
+<view class="separator"></view>
+
+<view wx:if="{{action == 'Create account'}}">
+	<view>
+		<view class="infos label">
+			<image class="icon"></image>
+			<text>Create a new account on tianjin.goexpats.com</text>
+		</view>
+		<view class="btn-area">
+			<button bindtap='createAccount'>
+				Create account
+			</button>
+		</view>
+		<view class="separator"></view>
+	</view>
+	<view class="separator"></view>
+</view>
+
+<view wx:if="{{action == 'askPermission'}}">
+	<view class="bulle">
+		Please allow login via public info, in order to access your tailored part of the application
+	</view>
+	<view class="separator"></view>
+
+	<button class="authorize" open-type="getUserInfo" bindgetuserinfo="bindGetUserInfo">
+		<image src="/pictures/buttons/login.svg" />
+	</button>
+</view>
+<!-- </view> -->

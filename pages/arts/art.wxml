@@ -13,7 +13,7 @@
 				</swiper-item>
 			</swiper>
 		</view>
-		<view class="titleBulle">
+		<view>
 			<view class="">{{article.title}}</view>
 			<view wx:if="{{article.owner}}" class="manage">
 				<button bindtap="manage">Manage</button>

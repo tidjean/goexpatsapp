@@ -1,5 +1,10 @@
 /* pages/account/account.wxss */
 
+.UCenter-bg {
+    background: #4878c0;
+    color: white;
+}
+
 .avatar {
     text-align: center;
     padding-top: 10px;
@@ -21,12 +26,6 @@
     margin: 5px;
 }
 
-.or {
-    margin: 5px;
-    margin-bottom: 10px;
-    text-align: center;
-}
-
 .link {
     padding: 5px;
     font-size: 12px;
@@ -35,10 +34,6 @@
 .code {
     text-align: center;
     padding: 20px 0px;
-}
-
-.inputContnaire {
-    background: white;
 }
 
 .authorize {

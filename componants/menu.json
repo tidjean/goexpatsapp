@@ -3,6 +3,7 @@
   "usingComponents": {
     "wux-icon": "../../dist/icon/index",
     "wux-search-bar": "../../dist/search-bar/index",
-    "wux-badge": "../../dist/badge/index"
+    "wux-badge": "../../dist/badge/index",
+    "cell": "plugin://contactPlugin/cell"
   }
 }

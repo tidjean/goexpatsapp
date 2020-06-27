@@ -1,0 +1,4 @@
+<wux-notification id="wux-notification" />
+<view class="container">
+    <listRdm arts="{{products}}"></listRdm>
+</view>

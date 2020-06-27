@@ -1,30 +1,30 @@
-<view class="flex-wrp art-item" data-id="{{art.id}}" data-type="{{art.catid}}" bindtap="goToClassified">
-      <view class="art-img flex-item">
-        <image src="{{art.img}}"></image>
-      </view>
-      <view class="art-text flex-item">
-        <view>
-          {{art.title}}
-        </view>
-        <view>
-          <text class="art-desc">{{art.introtext}}</text>
-        </view>
-      </view>
-      <view class="relative">
-        <view class='user'>
-          <view class='photo'>
-            <image src='{{art.userImg}}' />
-          </view>
-          <view class='name'>
-            {{art.name}}
-          </view>
-        </view>
-
-        <view class="art-date">
-          <text>{{art.date}}</text>
-        </view>
-      </view>
-      <view wx:if='{{comment}}'>
-        {{art.comments}}
-      </view>
-    </view>
+<view class="cu-card article {{isCard?'no-card':''}}" data-id="{{art.id}}" data-type="{{art.catid}}" bindtap="goToClassified">
+	<view class="cu-item shadow">
+		<view class="title">
+			<view class="text-cut">{{art.title}}</view>
+		</view>
+		<view class="content">
+			<image src="{{art.img}}" mode="aspectFill"></image>
+			<view class="desc">
+				<view class="text-content">{{art.introtext}}</view>
+			</view>
+		</view>
+		<wux-divider show-text="{{ false }}" />
+		<view class="cu-list menu-avatar">
+			<view class="cu-item">
+				<view class="cu-avatar round lg" style="background-image:url({{art.userImg}});"></view>
+				<view class="content subCard flex-sub">
+					<view class="text-grey">{{art.name}}</view>
+					<view class="text-gray text-sm flex justify-between">
+						<view class="text-grey">{{art.date}}</view>
+						<view class="text-gray text-sm">
+							<text class="cuIcon-attentionfill margin-lr-xs"></text> {{art.hits}}
+							<text class="cuIcon-appreciatefill margin-lr-xs"></text> {{art.likes}}
+							<text class="cuIcon-messagefill margin-lr-xs"></text> {{art.reviews}}
+						</view>
+					</view>
+				</view>
+			</view>
+		</view>
+	</view>
+</view>

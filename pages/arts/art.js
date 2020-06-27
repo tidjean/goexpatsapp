@@ -59,7 +59,7 @@ Page({
     getarticle: function (id, code) {
         var that = this;
         app.callApi({
-            url: 'object=article&action=get&id=' + id + '&code=' + code,
+            url: 'object=article&action=get&id=' + id,
             success: function (res) {
                 res.data.obj.id = id;
                 that.setData({

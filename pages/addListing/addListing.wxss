@@ -9,8 +9,32 @@
     display: inline-block;
 }
 
-.images  image {
+.images image {
     width: calc(100% - 10px);
     height: calc(100% - 10px);
     padding: 5px;
+}
+
+.popup__button {
+    margin: auto;
+
+}
+
+.percentageSlider .wux-slider__min {
+    margin-right: 0px;
+}
+
+.percentageSlider .wux-slider__max {
+    margin-left: 0px;
+}
+
+.percentageSlider .wux-slider__min,
+.percentageSlider .wux-slider__max {
+    width: 25px;
+    font-size: 10px;
+}
+
+.checkboxContainer, .checkbox-group-index--checkboxContainer {
+    max-height: 70vh;
+    overflow: auto;
 }

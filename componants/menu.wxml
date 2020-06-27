@@ -1,132 +1,151 @@
 <view class='report' bindtap='moderations' wx:if="{{isAdmin}}">
-    <wux-icon type="md-chatbubbles" />
-    <view>Moderation</view>
+	<wux-icon type="md-chatbubbles" />
+	<view>Moderation</view>
 </view>
 <view class='report' bindtap='report' wx:else>
-    <wux-icon type="md-chatbubbles" />
-    <view>Contact us</view>
+	<wux-icon type="md-chatbubbles" />
+	<view>Contact us</view>
+	    <!-- <cell bind:startmessage='startmessage' bind:completemessage="completemessage" plugid='ef8cb81d980c40c93b8214dcd8798206'  /> -->
 </view>
+
+<wux-popup closable visible="{{ displayAdd }}" title="Choose your content's type" bind:close="onClose">
+	<wux-cell-group>
+		<wux-cell bindtap="addListing" data-type="place">
+			<!-- <wux-icon type="md-add" size="24" color="red" />  -->
+			Add a place
+		</wux-cell>
+		<wux-cell bindtap="addListing" data-type="event">
+			<!-- <wux-icon type="md-add" size="24" color="red" />  -->
+			Add a event
+		</wux-cell>
+		<wux-cell bindtap="addListing" data-type="classified">
+			<!-- <wux-icon type="md-add" size="24" color="red" />  -->
+			Add a classified
+		</wux-cell>
+		<wux-cell bindtap="addListing" data-type="review">
+			<!-- <wux-icon type="md-add" size="24" color="red" />  -->
+			Add a review
+		</wux-cell>
+		<wux-cell bindtap="addListing" data-type="sell">
+			<!-- <wux-icon type="md-add" size="24" color="red" />  -->
+			Add a sell
+		</wux-cell>
+	</wux-cell-group>
+</wux-popup>
 
 <view class="outBox" wx:if="{{position == 'top'}}" bindtap="openClose">
 </view>
 
 <view id="fixBMenu" class="fixBMenu">
-    <view class="bar-menu">
-        <view bindtap="goIndex" class="display-menu-item">
-            <button class='share' plain="0">
-                <image src="../pictures/menu/home.svg"></image>
-                <!-- <text class="text_link">Home</text> -->
-            </button>
-        </view>
-        <view class="display-menu-item">
-            <button  wx:if="{{noShare != 0}}" class='share' open-type="share" plain="0">
-                <image src='../pictures/menu/share.svg'></image>
-            </button>
-        </view>
+	<view class="bar-menu">
+		<view bindtap="goIndex" class="display-menu-item">
+			<button class='share' plain="0">
+				<image src="../pictures/menu/home.svg"></image>
+			</button>
+		</view>
+		<view class="display-menu-item">
+			<button wx:if="{{noShare != 0}}" class='share' open-type="share" plain="0">
+				<image src='../pictures/menu/share.svg'></image>
+			</button>
+		</view>
 
-        <view class="display-menu-item" disable-scroll="{{true}}" bindtouchmove="slide" bindtap="openClose">
-            <button class='share' plain="0">
-                <image src='../pictures/menu/menu.svg'></image>
-                <!-- <text class="text_link" wx:if="{{position=='top'}}">Close menu</text> -->
-                <!-- <text class="text_link" wx:else>Open menu</text> -->
-            </button>
-        </view>
+		<view class="display-menu-item" disable-scroll="{{true}}" bindtouchmove="slide" bindtap="openClose">
+			<button class='share' plain="0">
+				<image src='../pictures/menu/menu.svg'></image>
+			</button>
+		</view>
 
-        <view bindtap="goTickets" class="display-menu-item">
-            <button class='share' plain="0">
-                <image src="../pictures/menu/wallet.svg"></image>
-                <!-- <text class="text_link">Wallet</text> -->
-            </button>
-        </view>
-        <view bindtap="goMyaccount" class="display-menu-item avatar {{connected}}">
-            <button class='share' plain="0">
-                <wux-badge count="{{nbNotic}}" wux-class="badgeS">
-        <wux-image lazyLoad  src="{{accountImg}}" width="100%" height="10vw" wux-class="avatarImage" mode="scaleToFit"></wux-image>
-
-                    <!-- <image src="{{accountImg}}"></image> -->
-                </wux-badge>
-                <!-- <text class="text_link">Account</text> -->
-            </button>
-        </view>
-        <view class="separator"></view>
-    </view>
-    <view class="separator"></view>
-    <view class="separator"></view>
+		<view bindtap="goTickets" class="display-menu-item">
+			<button class='share' plain="0">
+				<image src="../pictures/menu/wallet.svg"></image>
+			</button>
+		</view>
+		<view bindtap="goMyaccount" class="display-menu-item avatar {{connected}}">
+			<button class='share' plain="0">
+				<wux-badge count="{{nbNotic}}" wux-class="badgeS">
+					<wux-image lazyLoad src="{{accountImg}}" width="100%" height="10vw" wux-class="avatarImage" mode="scaleToFit"></wux-image>
+				</wux-badge>
+			</button>
+		</view>
+		<view class="separator"></view>
+	</view>
+	<view class="separator"></view>
+	<view class="separator"></view>
 </view>
 
 <view animation="{{animationData}}" class="menu_bottom" disable-scroll="{{true}}" bindtouchmove="slide" style="bottom:-220px">
 
-    <view id="mainmenu">
-        <image class="banner" src="/pictures/menu/bordure.svg" bindtap="openClose" />
-        <view class="emptyblue" animation="{{animationMh}}">
-        </view>
-    </view>
+	<view id="mainmenu">
+		<image class="banner" src="/pictures/menu/bordure.svg" bindtap="openClose" />
+		<view class="emptyblue" animation="{{animationMh}}">
+		</view>
+	</view>
 
-    <view id="submenu">
-        <view class="separator"></view>
+	<view id="submenu">
+		<view class="separator"></view>
 
-        <view class="addContent" bindtap="goAddListing">
-            <view class='share' plain="0">
-                <image src="../pictures/menu/add.svg"></image>
-                <view class="text_link">Add content (Place, event, classified or comment)</view>
-            </view>
-        </view>
-        <view class="separator"></view>
+		<view class="addContent" bindtap="goAddListing">
+			<view class='share' plain="0">
+				<image src="../pictures/menu/add.svg"></image>
+				<view class="text_link">Add content (Place, event, classified or comment)</view>
+			</view>
+		</view>
+		<view class="separator"></view>
 
 
-        <wux-search-bar clear placeholder="Search" cancelText="Cancel" class="search" bind:confirm="search" wux-class="search" />
-        <view class="separator"></view>
+		<wux-search-bar clear placeholder="Search" cancelText="Cancel" class="search" bind:confirm="search" wux-class="search" />
+		<view class="separator"></view>
 
-        <view class='menu'>
-            <view class='line'>
-                <view bindtap="goPlaces" class="menu-item">
-                    <image src="../pictures/menu/places.svg"></image>
-                </view>
-                <view bindtap="goEvents" class="menu-item">
-                    <image src="../pictures/menu/events.svg"></image>
-                </view>
-                <view bindtap="goReviews" class="menu-item">
-                    <image src="../pictures/menu/reviews.svg"></image>
-                </view>
-                <view  class="menu-item">
-                    <image ></image>
-                </view>
-                <view bindtap="goGroup" class="menu-item">
-                    <image src="../pictures/menu/groups.svg"></image>
-                </view>
-            </view>
-            <view class='line'>
-                <view bindtap="goJobs" class="menu-item">
-                    <image src="../pictures/menu/joboff.svg"></image>
-                </view>
-                <view bindtap="goPersonales" class="menu-item">
-                    <image src="../pictures/menu/personals.svg"></image>
-                </view>
-                <view bindtap="goEbay" class="menu-item">
-                    <image src="../pictures/menu/buysale.svg"></image>
-                </view>
-                <view bindtap="goRoomate" class="menu-item">
-                    <image src="../pictures/menu/roommate.svg"></image>
-                </view>
-                <view bindtap="goJobSeeker" class="menu-item">
-                    <image src="../pictures/menu/jobseek.svg"></image>
-                </view>
-            </view>
-            <view class='line'>
-                <view bindtap="goBusiness" class="menu-item">
-                    <image src="../pictures/menu/business.svg"></image>
-                </view>
-                <view bindtap="goHowto" class="menu-item">
-                    <image src="../pictures/menu/howto.svg"></image>
-                </view>
-                <view bindtap="goWhat" class="menu-item">
-                    <image src="../pictures/menu/whatsup.svg"></image>
-                </view>
-                <view bindtap="goLifestyle" class="menu-item">
-                    <image src="../pictures/menu/lifestyle.svg"></image>
-                </view>
-            </view>
-            <view class="separator"></view>
-        </view>
-    </view>
+		<view class='menu'>
+			<view class='line'>
+				<view bindtap="goPlaces" class="menu-item">
+					<image src="../pictures/menu/places.svg"></image>
+				</view>
+				<view bindtap="goEvents" class="menu-item">
+					<image src="../pictures/menu/events.svg"></image>
+				</view>
+				<view bindtap="goReviews" class="menu-item">
+					<image src="../pictures/menu/reviews.svg"></image>
+				</view>
+				<view class="menu-item">
+					<image></image>
+				</view>
+				<view bindtap="goGroup" class="menu-item">
+					<image src="../pictures/menu/groups.svg"></image>
+				</view>
+			</view>
+			<view class='line'>
+				<view bindtap="goJobs" class="menu-item">
+					<image src="../pictures/menu/joboff.svg"></image>
+				</view>
+				<view bindtap="goPersonales" class="menu-item">
+					<image src="../pictures/menu/personals.svg"></image>
+				</view>
+				<view bindtap="goEbay" class="menu-item">
+					<image src="../pictures/menu/buysale.svg"></image>
+				</view>
+				<view bindtap="goRoomate" class="menu-item">
+					<image src="../pictures/menu/roommate.svg"></image>
+				</view>
+				<view bindtap="goJobSeeker" class="menu-item">
+					<image src="../pictures/menu/jobseek.svg"></image>
+				</view>
+			</view>
+			<view class='line'>
+				<view bindtap="goBusiness" class="menu-item">
+					<image src="../pictures/menu/business.svg"></image>
+				</view>
+				<view bindtap="goHowto" class="menu-item">
+					<image src="../pictures/menu/howto.svg"></image>
+				</view>
+				<view bindtap="goWhat" class="menu-item">
+					<image src="../pictures/menu/whatsup.svg"></image>
+				</view>
+				<view bindtap="goLifestyle" class="menu-item">
+					<image src="../pictures/menu/lifestyle.svg"></image>
+				</view>
+			</view>
+			<view class="separator"></view>
+		</view>
+	</view>
 </view>

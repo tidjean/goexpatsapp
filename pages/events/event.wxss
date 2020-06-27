@@ -94,6 +94,11 @@
     display: inline-block;
 }
 
+.didi {
+    background: #ff7f41;
+    color: white;
+}
+
 .didi image {
     width: 15px;
     height: 15px;
