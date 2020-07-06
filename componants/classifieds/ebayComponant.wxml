@@ -1,29 +1,31 @@
 <view class="mainContainer" bindtap="goToClassified" data-id="{{art.id}}" data-type="{{art.catid}}">
-	<image mode="aspectFill" class="imageProduct {{sclass}}" lazy-load width="100%" height="150px" src="{{art.img}}">
-	</image>
+        <image mode="aspectFill" class="imageProduct {{sclass}}" lazy-load width="100%" height="150px" src="{{art.img}}">
+        </image>
 
+        <view class="bannerBlack">
 
-	<image wx:if="{{art.isCharity}}" src="../../pictures/buttons/charity_arrow.svg" class="charity" />
-	<image wx:if="{{art.isSwap}}" src="../../pictures/buttons/swap_arrow.svg" class="swap" />
+        </view>
+        <image wx:if="{{art.isCharity}}" src="../../pictures/buttons/icon-char.svg" class="charity" />
+        <image wx:if="{{art.isSwap}}" src="../../pictures/buttons/icon-swap.svg" class="swap" />
+        <view class="price">
+                <image src="../../pictures/buttons/pricimini.svg" class="priceImage" />
+                <view class="priceText" wx:if="{{art.price}}">
+                        ¥{{art.price}}
+                </view>
+                <text wx:else class="priceText">Negociate</text>
+        </view>
 
-	<view class="infoCont">
+        <view class="infoCont">
+                <view class="title text-grey">
+                        <view>
+                                {{art.title}}
+                                <text class="text-gray" wx:if="{{art.isCharity}}">(Charity sell)</text>
+                        </view>
+                </view>
 
+                <view wx:if="{{art.sold == 1}}">SOLD</view>
+                <user user="{{art.user}}"></user>
 
-		<view class="title">
-			<view>
-				{{art.title}}
-				<text wx:if="{{art.isCharity}}">(Charity sell)</text>
-			</view>
-
-		</view>
-		<view wx:if="{{art.price}}" class="price">
-			<image src="../../pictures/buttons/pricimini.svg" class="priceImage" />
-
-			<text class="priceText">
-			元{{art.price}}
-			</text>
-		</view>
-		<view wx:if="{{art.sold == 1}}">SOLD</view>
-		<user user="{{art.user}}"></user>
-	</view>
+        </view>
+                <view class="cuIcon-unfold more" catchtap="showDescription"></view>
 </view>

@@ -1,0 +1,27 @@
+<wux-notification id="wux-notification" />
+<cu-custom bgColor="bg-market" isCustom>
+        <view slot="content">
+<image class="fleeImageTop" src="/pictures/menu/fleamarket.svg"/>
+</view>
+</cu-custom>
+
+<view class="container">
+	<menuMarket></menuMarket>
+	<view class="separator"></view>
+
+	<view>
+		<view bindtap="charityOnlySwitch" wx:if="{{charityOnly}}">hide chartity</view>
+		<view bindtap="charityOnlySwitch" wx:else>Show chartity</view>
+		<view bindtap="swap">Swap</view>
+	</view>
+
+	<view class="center">Flee market</view>
+
+	<!-- SECOND HAND -->
+	<view class="art-list">
+		<list1 arts="{{classifieds3}}"></list1>
+		<gallery></gallery>
+		<listRdm arts="{{classifieds}}"></listRdm>
+	</view>
+	<view class="separator"></view>
+</view>

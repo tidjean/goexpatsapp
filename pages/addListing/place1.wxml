@@ -10,15 +10,15 @@
 		<radio-group bindchange="checkboxChange">
 			<view wx:for="{{itemsPlace1}}" class="checkbox">
 				<label>
-					<radio value="{{item.value}}" checked="{{item.checked}}" color="#4878c0" />{{item.text}}
+					<radio value="{{item.value}}" checked="{{item.checked}}" color="assertive" />{{item.text}}
 				</label>
 			</view>
 		</radio-group>
 	</view>
 	<view class="separator"></view>
 
-	<view class="btn-area" wx:if="{{!skip}}">
-		<button bindtap="validPlace1">
+	<view class="btn-area wux-text--center" wx:if="{{!skip}}">
+		<button bindtap="validPlace1" class="cu-btn round bg-blue">
 			Next
 		</button>
 	</view>

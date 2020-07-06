@@ -1,0 +1,52 @@
+<view class="actionRigth  menu">
+        <view class='margin-top-sm'>
+                <button class="cu-btn cuIcon-message bg-white shadow black" bindtap="goMessage">
+                        <view class="cu-tag badge badgeLeft" wx:if="{{nbMessage > 0}}">{{nbMessage}}</view>
+                </button>
+                <view class="text-gray text-xs">Messages</view>
+        </view>
+        <view class='margin-top-sm'>
+                <button class="cu-btn  cuIcon-share bg-white shadow black" open-type="share"></button>
+                <view class="text-gray text-xs">Share</view>
+        </view>
+        <view  class='margin-top-sm' bindtap='moderations' wx:if="{{isAdmin}}">
+                <button class="cu-btn cuIcon-service bg-white shadow black"></button>
+                <view class="text-gray text-xs">Moderation</view>
+        </view>
+        <view  class='margin-top-sm' bindtap='report' wx:else>
+                <button class="cu-btn cuIcon-servie bg-blue shadow"></button>
+                <view class="text-gray text-xs">Contact us</view>
+        </view>
+</view>
+
+
+<view id="fixBMenu" class="fixBMenu">
+        <view class="cu-bar tabbar  bg-white">
+                <view class="action text-gray" bindtap="goSwap">
+                        <view>
+                                <image mode="aspectFill" class="imgSwap" src="/pictures/menu/swap.png"></image>
+                        </view>
+                        swap
+                </view>
+                <view class="action text-gray" bindtap="goEbay">
+                        <view class="cuIcon-shop"></view>
+                        Flea Market
+                </view>
+                <view class="action text-gray add-action" bindtap="addSell">
+                        <button class="cu-btn cuIcon-add marketColor shadow"></button>
+                        Add
+                </view>
+                <view class="action text-gray" bindtap="goShop">
+                        <view class="cuIcon-goods">
+                                <view class="cu-tag badge">12</view>
+                        </view>
+                        My stuff
+                </view>
+                <view class="action text-gray" bindtap="goMyaccount">
+                        <view class="cu-avatar round" style="background-image:url({{accountImg}});">
+                                <view class="cu-tag badge" wx:if="{{nbNotic > 0}}">{{nbNotic}}</view>
+                        </view>
+                        Account
+                </view>
+        </view>
+</view>

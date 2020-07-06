@@ -1,7 +1,9 @@
-<form bindsubmit="send">
-	<input class="txtReviewCpn" placeholder="Write your comment here..." name="comment" />
-	<view class="wux-text--center">
-		<button form-type="submit" class="cu-btn round lines-blue sendReviewCpn">Send</button>
-	</view>
-</form>
+<view class="container">
+        <form bindsubmit="send">
+                <input class="txtReviewCpn" placeholder="Write your {{review? 'review' : 'comment' }} here..." name="comment" />
+                <view class="button">
+                        <button form-type="submit" class="cu-btn round lines-blue sendReviewCpn">Send</button>
+                </view>
+        </form>
+</view>
 <view class="separator"></view>

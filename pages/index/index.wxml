@@ -1,5 +1,6 @@
 <!--index.wxml-->
 <wux-notification id="wux-notification" />
+<cu-custom bgColor="bg-blue" isCustom></cu-custom>
 
 <swiper class="screen-swiper {{DotStyle?'square-dot':'round-dot'}}" indicator-dots="true" circular="true" autoplay="true" interval="5000" duration="500" bindchange="cardSwiper" indicator-color="#8799a3" indicator-active-color="#0081ff">
 	<swiper-item wx:for="{{reviews}}" wx:key>
@@ -32,7 +33,7 @@
 			<view class="separator"></view>
 		</view>
 
-		<view wx:if="{{reviews.length > 0}}">
+		<!-- <view wx:if="{{reviews.length > 0}}">
 			<view class="title">
 				Latest reviews
 				<text class="more" bindtap='goReviews'>More ></text>
@@ -45,7 +46,7 @@
 				</swiper-item>
 			</swiper>
 			<view class="separator"></view>
-		</view>
+		</view> -->
 
 		<view class="cont">
 			<view wx:if="{{events.length > 0}}">
@@ -62,7 +63,7 @@
 			</view>
 		</view>
 
-		<view wx:if="{{places.length > 0}}">
+		<!-- <view wx:if="{{places.length > 0}}">
 			<view class="title">
 				New places
 				<text class="more" bindtap='goPlaces'>More ></text>
@@ -78,7 +79,7 @@
 				</swiper-item>
 			</swiper>
 			<view class="separator"></view>
-		</view>
+		</view> -->
 
 		<view class="cont">
 			<gallery></gallery>

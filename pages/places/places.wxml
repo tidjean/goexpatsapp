@@ -1,74 +1,85 @@
 <wux-notification id="wux-notification" />
-<cu-custom bgColor="bg-blue" isCustom></cu-custom>
+<cu-custom bgColor="bg-blue" isCustom>
+		<view slot="content">City guide</view>
+</cu-custom>
+
 <view class="container">
-	<menu></menu>
-	<view style="width:100%">
-		<wux-search-bar clear placeholder="Search" cancelText="Cancel" class="search" bind:confirm="searchE" value="{{name}}" defaultValue="{{name}}" controlled bind:clear="clear" bind:cancel="clear" />
-	</view>
+        <menu></menu>
+        <view>
 
-	<view class="tags_cont">
-		<view class="tag" wx:for="{{mainTags}}" wx:key="art.id" wx:for-item="art">
-			<image wx:if="{{lastTag != art.id}}" src="../../pictures/places_tags/{{art.img}}.png" bindtap="selectTagIcone" data-id="{{art.id}}"></image>
-			<image wx:if="{{lastTag == art.id}}" src="../../pictures/places_tags/{{art.img}}-off.png" bindtap="selectTagIcone" data-id="{{art.id}}"></image>
-		</view>
-	</view>
-	<image class="banner" src="/pictures/menu/banner.png" />
-	<view class="separator"></view>
+                <view class="cu-bar bg-blue search">
+                        <view class="search-form radius">
+                                <text class="cuIcon-search"></text>
+                                <input type="text" placeholder="Search" cancelText="Cancel" class="search" bind:confirm="searchE" value="{{name}}" defaultValue="{{name}}" controlled bind:clear="clear" bind:cancel="clear" confirm-type="search"></input>
+                        </view>
+                        <view class="action " bindtap="showCatory">
+                                <view class="cuIcon-list"></view>Category
+                        </view>
+                </view>
 
-	<view class='postItem wux-text--center'>
-		<button class="cu-btn round lines-blue" bindtap='addPlace'>
-			<image src="/pictures/menu/post.png"></image>
-			<text>Add a place</text>
-		</button>
-	</view>
-	<view class="separator"></view>
+                <view class="cu-modal drawer-modal justify-start {{DrawerModalL?'show':''}}" bindtap="hideModal">
+                        <view class="cu-dialog categoryModal" catchtap style="top:{{CustomBar}}px;height:calc(100vh - {{CustomBar}}px)">
+                                <view class="cuIcon-roundclose lg close text-right" bindtap="hideModal"></view>
 
-	<view class="tags">
-		<button data-value="{{tag}}" wx:for="{{tags}}" wx:key="tag.value" wx:for-item="tag" bindtap='selectTag'>
-			{{tag.text}}
-		</button>
-	</view>
-	<view class="separator"></view>
-	<view class="center">List Places</view>
+                                <view class="flex">
+                                        <view class="flex-sub">
+                                                <view class="cu-list menu">
+                                                        <view class="cu-item arrow text-left {{(index == tagIndex)? '':''}}" wx:for="{{tags}}" wx:key wx:for-item="art" data-index="{{index}}" bindtap="selectMainTag">
+                                                                <view class="content">
+                                                                        <view>{{art.text}}</view>
+                                                                </view>
+                                                        </view>
+                                                </view>
 
-	<view class="padding">
-		<view wx:if="{{vote.id > 0 }}" class="bulle">
-			You can vote for your favorite place in the category: {{vote.title}}. All votes are final.
-		</view>
-		<view class="separator"></view>
-		<view class="art-list">
-			<place wx:for="{{placesFirst}}" wx:key="art.id" wx:for-item="art" art="{{art}}" number="{{index + 1 }}" vote="{{vote}}"></place>
-		</view>
-		<view class="separator"></view>
+                                        </view>
+                                        <view class="flex-sub">
+                                                <view>
+                                                        <wux-tag color="red"  bindtap="selectTagIcone" data-id="{{tags[tagIndex].value}}" data-text="{{tags[tagIndex].text}}">All</wux-tag>
+                                                </view>
+                                                <view class="separator"></view>
 
-		<gallery></gallery>
+                                                <view class=" text-left padding-sm">
+                                                        <wux-tag data-value="{{tag}}" wx:for="{{tags[tagIndex].subTags}}" wux-class="tag2" wx:key="value" wx:for-item="tag" color="#4878c0" bindtap='selectTag'>{{tag.text}}</wux-tag>
+                                                </view>
+                                        </view>
+                                </view>
+                        </view>
+                </view>
 
-		<view class="art-list">
-			<place wx:for="{{placesSecond}}" wx:key="art.id" wx:for-item="art" art="{{art}}" number="{{index + 4 }}" vote="{{vote}}"></place>
-		</view>
-		<view class="separator"></view>
-		<wux-row>
-			<wux-col class="wux-text--center" span="6">
-				<button class="cu-btn round lines-blue" bindtap='previousPage' wx:if="{{page != 0}}">Previous page</button>
-			</wux-col>
+        </view>
+        <view class="separator"></view>
 
-			<wux-col class="wux-text--center" span="6">
-				<button class="cu-btn round lines-blue" bindtap='nextPage' wx:if="{{next}}">Next page</button>
-			</wux-col>
-		</wux-row>
-	</view>
-	<view class="separator"></view>
+        <view class="title">{{lastTagText}}</view>
+        <view class="separator"></view>
+        <view>
+                <map id="map" controls="{{controls}}" bindcontroltap="controltap" markers="{{markers}}" bindmarkertap="markertap" show-location style="width: 100%; height: 200px;" include-points='{{points}}'></map>
+        </view>
+        <view class="separator"></view>
 
-	<view>
-		<map id="map" controls="{{controls}}" bindcontroltap="controltap" markers="{{markers}}" bindmarkertap="markertap" show-location style="width: 100%; height: 300px;" include-points='{{points}}'></map>
-	</view>
-	<view class="separator"></view>
+        <view>
+                <view wx:if="{{vote.id> 0 }}" class="bulle"> You can vote for your favorite place in the category: {{vote.title}}. All votes are final.
+                </view>
+                <view class="separator"></view>
+                <view class="art-list">
+                        <place wx:for="{{placesFirst}}" wx:key="art.id" wx:for-item="art" art="{{art}}" number="{{index + 1 }}" vote="{{vote}}"></place>
+                </view>
+                <view class="separator"></view>
 
-	<view class='postItem wux-text--center'>
-		<button class="cu-btn round lines-blue" bindtap='addPlace'>
-			<image src="/pictures/menu/post.png"></image>
-			<text>Add a place</text>
-		</button>
-	</view>
-	<view class="separator"></view>
+                <gallery></gallery>
+
+                <view class="art-list">
+                        <place wx:for="{{placesSecond}}" wx:key="art.id" wx:for-item="art" art="{{art}}" number="{{index + 4 }}" vote="{{vote}}"></place>
+                </view>
+                <view class="separator"></view>
+                <wux-row>
+                        <wux-col class="wux-text--center" span="6">
+                                <button class="cu-btn round lines-blue" bindtap='previousPage' wx:if="{{page != 0}}">Previous page</button>
+                        </wux-col>
+
+                        <wux-col class="wux-text--center" span="6">
+                                <button class="cu-btn round lines-blue" bindtap='nextPage' wx:if="{{next}}">Next page</button>
+                        </wux-col>
+                </wux-row>
+        </view>
+        <view class="separator"></view>
 </view>

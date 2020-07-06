@@ -18,9 +18,9 @@
 					<view class="text-gray text-sm flex justify-between">
 						<view class="text-grey">{{art.date}}</view>
 						<view class="text-gray text-sm">
-							<text class="cuIcon-attentionfill margin-lr-xs"></text> {{art.hits}}
-							<text class="cuIcon-appreciatefill margin-lr-xs"></text> {{art.likes}}
-							<text class="cuIcon-messagefill margin-lr-xs"></text> {{art.reviews}}
+							<text class="cuIcon-attentionfill margin-lr-xs text-red"></text> {{art.hits}}
+							<text class="cuIcon-appreciatefill margin-lr-xs text-blue"></text> {{art.likes}}
+							<text class="cuIcon-messagefill margin-lr-xs text-green"></text> {{art.reviews}}
 						</view>
 					</view>
 				</view>

@@ -1,8 +1,4 @@
 <view class='user' catchtap="goUser">
-	<view class='photo'>
-		<image src='{{user.userImg}}' />
-	</view>
-	<view class='name'>
-		{{user.name}}
-	</view>
+        <view class="cu-avatar sm round" style="background-image:url({{user.userImg}});"></view>
+        <text class="ownerName margin-left">{{user.name}}</text>
 </view>

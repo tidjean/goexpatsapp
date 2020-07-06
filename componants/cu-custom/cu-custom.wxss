@@ -1,5 +1,20 @@
 /* colorui/components/cu-custom.wxss */
+
 .cu-custom-full {
-    position: absolute !important;
-    color:white;
+        position: absolute !important;
+        color: white;
+}
+
+.cu-bar .content {
+        z-index: 99999;
+        pointer-events: inherit;
+}
+
+.transparent {
+        background: #00000080;
+}
+
+.bg-market {
+        background: #1A8098;
+        color:white;
 }

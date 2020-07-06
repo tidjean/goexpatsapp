@@ -1,0 +1,9 @@
+.container {
+        background: #ddddde;
+        padding: 10px 2px;
+}
+
+.fleeImageTop {
+        width: 100%;
+        height: auto;
+}

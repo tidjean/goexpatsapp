@@ -22,7 +22,7 @@ Component({
     methods: {
         update: function (arts = this.data.arts) {
             var that = this
-            var arts = that.data.arts
+            // var arts = that.data.arts
             var list1 = []
             var list2 = []
 

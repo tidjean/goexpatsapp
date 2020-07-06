@@ -1,44 +1,60 @@
 .container {
-    padding: 0px !important;
+        padding: 0px !important;
+        position: absolute;
+        top: 0px;
+        bottom: 0px;
+        left: 0px;
+        right: 0px;
 }
 
-.myItem {
-    position: absolute;
-    left: 10px;
-    top: 10px;
-    z-index: 9;
+.itemMenu {
+        position: absolute;
+        left: 10px;
+        z-index: 9;
+        background: blue;
 }
 
 .wux-popup {
-    width: 90%;
+        width: 90%;
 }
 
 .myItemsSwiper {
-    height: 280px;
+        height: 280px;
 }
 
 .myItemsSwiperItem {
-    padding: 0px 2px;
+        margin: 0px 2px;
 }
 
 .myItemsSwiperItemCont {
-    width: calc(100% - 4px);
+        width: calc(100% - 4px);
 }
 
 .imageMyItem {
-    height: 200px;
-    width: 100%;
+        height: 200px;
+        width: 100%;
 }
 
 .imageSwap {
-    height: calc(100vh - 40px);
+        height: calc(100vh - 40px);
+        width: 100%;
 }
 
 .swapActions {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    padding:5px 0px;
-    background: white;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 5px 0px;
+        background: white;
+}
+
+.mainswiper {
+        width: 100%;
+        height: 100%;
+}
+
+.skip {
+        width: 100%;
+        text-align: right;
 }

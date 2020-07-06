@@ -36,8 +36,8 @@
 	</view>
 	<view class="separator"></view>
 
-	<view class="btn-area">
-		<button bindtap='submit'>
+	<view class="btn-area wux-text--center">
+		<button bindtap="submit" class="cu-btn round bg-blue">
 			<text  wx:if="{{s.id}}">Edit the classified</text>
 			<text  wx:else>Add the classified</text>
 		</button>

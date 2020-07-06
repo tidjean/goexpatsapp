@@ -1,7 +1,7 @@
-<view class="cu-card dynamic solids-top solids-bottom {{art.pictures.length > 0 ? 'roundcorner':''}}">
-	<view class="image solids-top" wx:if="{{art.pictures.length > 0}}" >
-		<swiper class="screen-swiper"indicator-dots="true" indicator-color="#8799a3" indicator-active-color="#0081ff">
-			<swiper-item wx:for="{{art.pictures}}" wx:for-item="picture" wx:key="$index">
+<view class="cu-card dynamic marginT {{art.pictures.length > 0 ? 'roundcorner':''}}">
+	<view class="image" wx:if="{{art.pictures.length > 0}}" >
+		<swiper class="screen-swiper  square-dot" indicator-dots="true" indicator-color="#fff" indicator-active-color="#ccc">
+			<swiper-item wx:for="{{art.pictures}}" wx:for-item="picture" wx:key="$index" bindtap="showPicuresF" data-index="{{index}}">
 				<image class="imagesR" mode="aspectFill" src="{{picture}}"></image>
 			</swiper-item>
 		</swiper>

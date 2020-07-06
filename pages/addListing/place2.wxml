@@ -37,8 +37,8 @@
 		</view>
 		<view class="separator"></view>
 
-		<view class="btn-area">
-			<button form-type='submit'>
+		<view class="btn-area wux-text--center">
+			<button form-type="submit" class="cu-btn round bg-blue">
 				<text>Next</text>
 			</button>
 		</view>

@@ -73,7 +73,7 @@
 					"id": 2,
 					"name": "places",
 					"pathName": "pages/places/places",
-					"query": "tag=western",
+					"query": "",
 					"scene": null
 				},
 				{
@@ -225,6 +225,20 @@
 					"name": "events",
 					"pathName": "pages/events/events",
 					"query": "",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "pages/classifieds/sells",
+					"pathName": "pages/classifieds/sells",
+					"query": "type=sell",
+					"scene": null
+				},
+				{
+					"id": -1,
+					"name": "Sells",
+					"pathName": "pages/classifieds/sells",
+					"query": "type=sell",
 					"scene": null
 				}
 			]

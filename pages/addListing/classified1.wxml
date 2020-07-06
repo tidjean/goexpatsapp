@@ -19,8 +19,8 @@
 	</view>
 	<view class="separator"></view>
 
-	<view class="btn-area" wx:if="{{!skip}}">
-		<button bindtap="validClassified1">
+	<view class="btn-area wux-text--center" wx:if="{{!skip}}">
+		<button bindtap="validClassified1" class="cu-btn round bg-blue">
 			Next
 		</button>
 	</view>

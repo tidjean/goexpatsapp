@@ -1,7 +1,5 @@
 {
     "usingComponents": {
-        "menu": "../../componants/menu",
-        "place": "../../componants/place",
-        "gallery":"../../componants/gallery"
+        "wux-filterbar": "../../dist/filterbar/index"
     }
 }

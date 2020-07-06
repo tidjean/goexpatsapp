@@ -8,11 +8,11 @@
 				<view class="content noPicture flex-sub">
 					<view class="text-grey"><text class="number" wx:if="{{number > 0}}">{{number}}</text>{{art.title}}</view>
 					<view class="text-gray text-sm flex justify-between">
-						<wux-rater slot="footer" fontSize="15" default-value="{{art.user_rating_png }}" disabled/>
+						<wux-rater fontSize="15" value="{{art.user_rating}}" controlled disabled />
 						<view class="text-gray text-sm">
-							<text class="cuIcon-attentionfill margin-lr-xs"></text> {{art.hits}}
-							<text class="cuIcon-appreciatefill margin-lr-xs"></text> {{art.likes}}
-							<text class="cuIcon-messagefill margin-lr-xs"></text> {{art.reviews}}
+							<text class="text-red  cuIcon-attentionfill margin-lr-xs"></text> {{art.hits}}
+							<text class="text-blue cuIcon-appreciatefill margin-lr-xs"></text> {{art.likes}}
+							<text class="text-green cuIcon-messagefill margin-lr-xs"></text> {{art.reviews}}
 						</view>
 					</view>
 				</view>

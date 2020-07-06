@@ -33,15 +33,6 @@
     padding-left: 10px;
 }
 
-.title {
-    color: #6b7a8f;
-    font-size: 32px;
-    text-align: center;
-    padding: 0px;
-    margin-top: 15px;
-    margin-bottom: 15px;
-}
-
 .title.long {
     font-size: 16px;
 }
@@ -195,11 +186,12 @@
     overflow: hidden;
 }
 
-.title {
-    width: calc(100% - 20px);
-}
-
 .collapse {
     max-height: 150px;
     overflow: hidden;
+}
+
+.cover_picture_swiper.square-dot .wx-swiper-dot {
+        top: -20px;
+        position: relative;
 }

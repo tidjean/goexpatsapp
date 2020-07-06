@@ -1,6 +1,4 @@
 {
-    "component": true,
-    "usingComponents": {
-        "user": "../../componants/userComponant"        
-    }
+        "component": true,
+        "usingComponents": {}
 }
