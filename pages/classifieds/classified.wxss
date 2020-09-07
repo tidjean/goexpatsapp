@@ -1,7 +1,14 @@
+@import "/main.wxss";
+
 .infos_cont {
     padding-left: 10px;
     padding-right: 10px;
     width: 95%;
+}
+
+.cover_picture_swiper.square-dot .wx-swiper-dot {
+    top: -20px;
+    position: relative;
 }
 
 .popup .popup-index--wux-popup {
@@ -59,4 +66,11 @@
 .collapse {
     max-height: 300px;
     overflow: hidden;
+}
+.charityText {
+    background-color: var(--yellowLight);
+    border:1px solid var(--blue);
+    border-radius: 5px;
+    padding:5px;
+    color:var(--grey);
 }

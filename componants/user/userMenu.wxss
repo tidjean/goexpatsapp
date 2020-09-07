@@ -1,0 +1,5 @@
+@import "/main.wxss";
+
+.cu-list.menu>.cu-item{
+    padding:0px;
+}

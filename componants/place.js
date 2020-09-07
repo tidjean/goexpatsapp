@@ -10,7 +10,11 @@ Component({
         art: Object,
         number: Number,
         vote: Object,
-        noaction: Boolean
+        noaction: Boolean,
+        index: {
+			type: Boolean,
+			value: false
+		},
     },
 
     /**

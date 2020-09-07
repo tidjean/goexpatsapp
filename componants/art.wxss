@@ -6,3 +6,9 @@
   left: 0px !important;
   width: calc(100% - 20rpx) !important;
 }
+
+.cu-list.menu-avatar>.cu-item .content .cu-tag.sm {
+  font-weight: 900;
+  font-size: 20rpx;
+  height: 32rpx;
+}

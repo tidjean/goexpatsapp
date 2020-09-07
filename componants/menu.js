@@ -1,311 +1,389 @@
-var user = require('../services/user.js');
-var app = getApp();
+var user = require('../services/user.js')
+var app = getApp()
 
 Component({
-        /**
-         * 组件的属性列表
-         */
-        properties: {
-                display: Boolean,
-                lastTouch: Number,
-                offset: Number,
-                height: Number,
-                animeTop: Boolean,
-                position: String,
-                submenuH: Number,
-                accountImg: String,
-                animationData: Object,
-                isAdmin: Boolean,
-                connected: String,
-                noShare: {
-                        type: Number,
-                        value: 1
-                },
-        },
+	/**
+	 * 组件的属性列表
+	 */
+	properties: {
+		display: Boolean,
+		lastTouch: Number,
+		offset: Number,
+		height: Number,
+		animeTop: Boolean,
+		position: String,
+		submenuH: Number,
+		accountImg: String,
+		animationData: Object,
+		isAdmin: Boolean,
+		connected: String,
+		noShare: {
+			type: Number,
+			value: 1
+		},
+		market: {
+			type: Boolean,
+			value: false
+		},
+	},
 
-        /**
-         * 组件的初始数据
-         */
-        data: {
-                display: 0,
-                lastTouch: 0,
-                offset: -1000,
-                height: 0,
-                animeTop: false,
-                position: 'down',
-                submenuH: 0,
-                accountImg: '../../pictures/menu/account.svg',
-                animationData: {},
-                isAdmin: false,
-                connected: ''
-        },
+	/**
+	 * 组件的初始数据
+	 */
+	data: {
+		display: 0,
+		lastTouch: 0,
+		offset: -1000,
+		height: 0,
+		animeTop: false,
+		position: 'down',
+		submenuH: 0,
+		accountImg: '../../pictures/menu/account.svg',
+		animationData: {},
+		isAdmin: false,
+		connected: '',
+		showAccountPopup: false,
+		login: false,
+		login2: false,
+		support: app.globalData.support,
+		isListing: false,
+		uid: 0,
+		showShareMoment:false
+	},
 
-        /**
-         * 组件的方法列表
-         */
-        methods: { // Inside All the methods
-                goGroup: function() {
-                        var domaine = app.globalData.subDomain
-                        wx.redirectTo({
-                                url: '../page/iframe?url=https://' + domaine + '.goexpats.com/wechat-groups',
-                        })
-                },
-                goIndex: function(event) {
-                        wx.reLaunch({
-                                url: '../index/index',
-                        })
-                },
-                goPlaces: function(event) {
-                        this.openClose()
-                        wx.redirectTo({
-                                url: '../places/places'
-                        })
-                },
-                goEvents: function(event) {
-                        this.openClose()
-                        wx.redirectTo({
-                                url: '../events/events'
-                        })
-                },
-                goReviews: function(event) {
-                        this.openClose()
-                        wx.redirectTo({
-                                url: '../reviews/reviews'
-                        })
-                },
-                goAddListing: function() {
-                        this.setData({
-                                displayAdd: true
-                        })
-                },
-                onClose() {
-                        this.setData({
-                                displayAdd: false
-                        })
-                },
-                addListing(e) {
-                        var s = {}
-                        s.type = e.currentTarget.dataset.type
-                        wx.setStorageSync('dataPost', s)
-                        if (s.type == 'classified') {
-                                wx.redirectTo({
-                                        url: '../addListing/classified1'
-                                })
-                        }
-                        wx.redirectTo({
-                                url: '../addListing/addListing?type=' + s.type
-                        })
-                },
-                goJobs: function(event) {
-                        this.openClose()
-                        wx.redirectTo({
-                                url: '../classifieds/classifieds?type=job-offer'
-                        })
-                },
-                goPersonales: function(event) {
-                        this.openClose()
-                        wx.redirectTo({
-                                url: '../classifieds/classifieds?type=friendship-language-sports-partner'
-                        })
-                },
-                goEbay: function(event) {
-                        wx.redirectTo({
-                                url: '../classifieds/sells'
-                        })
-                },
-                goRoomate: function(event) {
-                        this.openClose()
-                        wx.redirectTo({
-                                url: '../classifieds/classifieds?type=roomate'
-                        })
-                },
-                goJobSeeker: function(event) {
-                        this.openClose()
-                        wx.redirectTo({
-                                url: '../classifieds/classifieds?type=looking-for-a-job'
-                        })
-                },
-                goTickets: function(event) {
-                        wx.redirectTo({
-                                url: '../tickets/tikets'
-                        })
-                },
-                goBusiness: function(event) {
-                        this.openClose()
-                        wx.redirectTo({
-                                url: '../arts/arts?type=0'
-                        });
-                },
-                goWhat: function(event) {
-                        this.openClose()
-                        wx.redirectTo({
-                                url: '../arts/arts?type=2'
-                        });
-                },
-                goHowto: function(event) {
-                        this.openClose()
-                        wx.redirectTo({
-                                url: '../arts/arts?type=1'
-                        });
-                },
-                goInquiries: function(event) {
-                        this.openClose()
-                        wx.redirectTo({
-                                url: '../inquiries/inquiries'
-                        });
-                },
-                goLifestyle: function(event) {
-                        this.openClose()
-                        wx.redirectTo({
-                                url: '../arts/arts?type=3'
-                        });
-                },
-                goMyaccount: function() {
-                        wx.reLaunch({
-                                url: '../account/account'
-                        });
-                },
-                report: function() {
-                        wx.redirectTo({
-                                url: '/pages/page/go?id=' + app.globalData.support,
-                        })
-                },
-                moderations: function() {
-                        wx.redirectTo({
-                                url: '/pages/moderation/moderation',
-                        })
-                },
-                search: function(event) {
-                        this.openClose()
-                        wx.redirectTo({
-                                url: '../search/search?q=' + event.detail.value,
-                        })
-                },
-                slide(e) {
-                        var that = this;
-                        if (!that.data.animeTop) {
-                                var y = e.touches[0].clientY;
-                                if (that.data.lastTouch == 0) {
-                                        that.setData({
-                                                lastTouch: e.touches[0].clientY
-                                        });
-                                } else {
-                                        var diffY = this.data.offset - (this.data.lastTouch - e.touches[0].clientY);
-                                        if (diffY <= that.data.height && diffY >= that.data.height - 155) {
+	/**
+	 * 组件的方法列表
+	 */
+	methods: { // Inside All the methods
+		goGroup: function () {
+			var domaine = app.globalData.subDomain
+			wx.redirectTo({
+				url: '../page/iframe?url=https://' + domaine + '.goexpats.com/wechat-groups',
+			})
+		},
+		goPlaces: function (event) {
+			this.openClose()
+			wx.redirectTo({
+				url: '../places/places'
+			})
+		},
+		goEvents: function (event) {
+			this.openClose()
+			wx.redirectTo({
+				url: '../events/events'
+			})
+		},
+		goReviews: function (event) {
+			this.openClose()
+			wx.redirectTo({
+				url: '../reviews/reviews'
+			})
+		},
+		goAddListing: function () {
+			this.setData({
+				displayAdd: true
+			})
+		},
+		onClose() {
+			this.setData({
+				displayAdd: false
+			})
+		},
+		addListing(e) {
+			var s = {}
+			s.type = e.currentTarget.dataset.type
+			wx.setStorageSync('dataPost', s)
+			wx.redirectTo({
+				url: '../addListing/addListing?type=' + s.type
+			})
+		},
+		goJobs: function (event) {
+			this.openClose()
+			wx.redirectTo({
+				url: '../classifieds/classifieds?type=job-offer'
+			})
+		},
+		goPersonales: function (event) {
+			this.openClose()
+			wx.redirectTo({
+				url: '../classifieds/classifieds?type=friendship-language-sports-partner'
+			})
+		},
+		goRoomate: function (event) {
+			this.openClose()
+			wx.redirectTo({
+				url: '../classifieds/classifieds?type=roomate'
+			})
+		},
+		goJobSeeker: function (event) {
+			this.openClose()
+			wx.redirectTo({
+				url: '../classifieds/classifieds?type=looking-for-a-job'
+			})
+		},
+		goBusiness: function (event) {
+			this.openClose()
+			wx.redirectTo({
+				url: '../arts/arts?type=0'
+			});
+		},
+		goWhat: function (event) {
+			this.openClose()
+			wx.redirectTo({
+				url: '../arts/arts?type=2'
+			});
+		},
+		goHowto: function (event) {
+			this.openClose()
+			wx.redirectTo({
+				url: '../arts/arts?type=1'
+			});
+		},
+		goInquiries: function () {
+			this.openClose()
+			wx.redirectTo({
+				url: '../inquiries/inquiries'
+			});
+		},
+		goLifestyle: function (event) {
+			this.openClose()
+			wx.redirectTo({
+				url: '../arts/arts?type=3'
+			});
+		},
+		goMyaccount: function () {
+			var that = this
+			if (that.data.uid > 0) {
+				this.setData({
+					showAccountPopup: !this.data.showAccountPopup
+				})
+			} else {
+				that.setData({
+					login: true
+				})
+			}
+		},
+		search: function (event) {
+			this.openClose()
+			wx.redirectTo({
+				url: '../search/search?q=' + event.detail.value,
+			})
+		},
+		slide(e) {
+			var that = this;
+			if (!that.data.animeTop) {
+				var y = e.touches[0].clientY;
+				if (that.data.lastTouch == 0) {
+					that.setData({
+						lastTouch: e.touches[0].clientY
+					});
+				} else {
+					var diffY = this.data.offset - (this.data.lastTouch - e.touches[0].clientY);
+					if (diffY <= that.data.height && diffY >= that.data.height - 155) {
 
-                                                this.setData({
-                                                        lastTouch: e.touches[0].clientY,
-                                                        offset: diffY
-                                                });
-                                        }
-                                }
-                        }
+						this.setData({
+							lastTouch: e.touches[0].clientY,
+							offset: diffY
+						});
+					}
+				}
+			}
 
-                        //first scroll
-                        if (that.data.defaultOffset == 0) {
-                                that.setData({
-                                        defaultOffset: e.touches[0].clientY
-                                });
-                        }
-                },
-                scrollToTop: function(h) {
-                        var that = this;
-                        var a = wx.createAnimation({
-                                duration: 400,
-                                timingFunction: 'ease-in-out',
-                                delay: 0,
-                        })
-                        a.top(that.data.height - that.data.submenuH).step()
-                        that.setData({
-                                animationData: a.export(),
-                                position: 'top'
-                        })
-                },
-                scrollToBottom: function() {
-                        var that = this;
-                        var a = wx.createAnimation({
-                                duration: 400,
-                                timingFunction: 'ease-in-out',
-                                delay: 0,
-                        })
-                        a.top(that.data.height).step()
-                        that.setData({
-                                animationData: a.export(),
-                                position: 'down'
-                        })
-                },
-                openClose() {
-                        if (this.data.position == 'top') {
-                                this.scrollToBottom();
-                        } else {
-                                this.scrollToTop();
-                        }
-                },
-                goMessage() {
-                        wx.redirectTo({
-                                url: '/pages/messages/messages',
-                        })
-                }
-        },
+			//first scroll
+			if (that.data.defaultOffset == 0) {
+				that.setData({
+					defaultOffset: e.touches[0].clientY
+				});
+			}
+		},
+		scrollToTop: function (h) {
+			var that = this;
+			var a = wx.createAnimation({
+				duration: 400,
+				timingFunction: 'ease-in-out',
+				delay: 0,
+			})
+			a.top(that.data.height - that.data.submenuH).step()
+			that.setData({
+				animationData: a.export(),
+				position: 'top'
+			})
+		},
+		scrollToBottom: function () {
+			var that = this;
+			var a = wx.createAnimation({
+				duration: 400,
+				timingFunction: 'ease-in-out',
+				delay: 0,
+			})
+			a.top(that.data.height).step()
+			that.setData({
+				animationData: a.export(),
+				position: 'down'
+			})
+		},
+		openClose() {
+			if (this.data.position == 'top') {
+				this.scrollToBottom();
+			} else {
+				this.scrollToTop();
+			}
+		},
+		closePop() {
+			this.setData({
+				showShareMenu: false,
+				showAccountPopup: false
+			})
+		},
+		share() {
+			if (this.data.noShare) {
+				this.setData({
+					showShareMenu: true
+				})
+			}
+		},
+		getQrcode() {
+			app.loading()
+			app.callApi({
+				url: 'object=poster&action=qrcodeLink&id=' + this.data.lid,
+				method: "POST",
+				data: {
+					path: this.data.path
+				},
+				success: function (res) {
+					app.loading(false)
+					wx.previewImage({
+						urls: [res.data.url],
+					})
+				},
+			})
+		},
+		getLink() {
+			wx.showModal({
+				cancelText: 'Close',
+				confirmText: 'Copy',
+				content: this.data.path + ' - appId:' + app.globalData.appId,
+				showCancel: true,
+				title: 'Link',
+			})
+		},
+		copyLink() {
+			wx.setClipboardData({
+				data: this.data.path + ' - appId:' + app.globalData.appId,
+			});
+			wx.showToast({
+				title: 'Copied.',
+				icon: 'success',
+				duration: 2000
+			})
+		},
+		showLogin() {
+			this.setData({
+				login2: true
+			})
+		},
+		showShareMoment() {
+			wx.showModal({
+				confirmColor: 'confirmColor',
+				confirmText: 'Got it!',
+				content: 'Click on the menu "..." on the top right, then click on "share on moment.',
+				showCancel: false,
+				title: 'Explain',
+				success: (result) => {},
+				fail: (res) => {},
+				complete: (res) => {},
+			})
+		}
+	},
 
-        ready: function() {
-                var that = this;
-                var url = '../../pictures/menu/account.svg';
-                that.setData({
-                        accountImg: url,
-                        offset: -1000,
-                        height: 0,
-                        submenuH: 0
-                })
+	ready: function () {
+		var that = this;
+		var url = '../../pictures/menu/account.svg';
+		that.setData({
+			accountImg: url,
+			offset: -1000,
+			height: 0,
+			submenuH: 0
+		})
 
-                wx.getSystemInfo({
-                        success: function(res) {
-                                var q = wx.createSelectorQuery().in(that)
-                                q.select('#fixBMenu').boundingClientRect();
-                                q.exec((restRect) => {
-                                        var a = wx.createAnimation({
-                                                duration: 0,
-                                        })
-                                        var h1 = restRect[0].height
-                                        // a.height(restRect[0].height)
-                                        // that.setData({
-                                        //     animationMh: a.export()
-                                        // })
+		wx.getSystemInfo({
+			success: function (res) {
+				if (res.platform != 'ios'){
+					that.setData({
+						showShareMoment:true
+					})
+				}
+				var q = wx.createSelectorQuery().in(that)
+				q.select('#fixBMenu').boundingClientRect();
+				q.exec((restRect) => {
+					var a = wx.createAnimation({
+						duration: 0,
+					})
+					var h1 = restRect[0].height
+					var q = wx.createSelectorQuery().in(that)
+					q.select('#mainmenu').boundingClientRect()
+					q.select('#submenu').boundingClientRect()
+					q.exec((restRect) => {
+						var diff = restRect[0].height + h1;
+						that.setData({
+							offset: res.windowHeight - diff,
+							height: res.windowHeight - diff,
+							submenuH: restRect[1].height
+						})
+						that.scrollToBottom()
+					});
+				});
+			},
+		})
 
-                                        var q = wx.createSelectorQuery().in(that)
-                                        q.select('#mainmenu').boundingClientRect()
-                                        q.select('#submenu').boundingClientRect()
-                                        q.exec((restRect) => {
-                                                var diff = restRect[0].height + h1;
-                                                that.setData({
-                                                        offset: res.windowHeight - diff,
-                                                        height: res.windowHeight - diff,
-                                                        submenuH: restRect[1].height
-                                                })
-                                                that.scrollToBottom()
-                                        });
-                                });
-                        },
-                })
+		user.getUser(userData => {
+			if (userData.account == 'registered') {
+				var version = Math.floor((Math.random() * 10000) + 1);
+				var url = app.globalData.urlApi + app.globalData.imagePath + 'profile/' + userData.uid + '.png?v=' + version;
+				var connected = 'connected'
+				that.setData({
+					isAdmin: userData.is_admin,
+					accountImg: url,
+					uid: userData.uid,
+					userName: userData.name,
+					connected,
+				})
+			}
+			user.userGetNbNotification(function (nb) {
+				that.setData({
+					nbNotic: parseInt(nb.notification) + parseInt(nb.message) + parseInt(nb.stuff),
+					nbMessage: parseInt(nb.message),
+					nbStuff: parseInt(nb.stuff),
+					nbNotification: parseInt(nb.notification)
+				})
+			})
 
-                user.getUser(function(userData) {
-                        if (userData.account == 'registered') {
-                                var version = Math.floor((Math.random() * 10000) + 1);
-                                var url = app.globalData.urlApi + app.globalData.imagePath + 'profile/' + userData.uid + '.png?v=' + version;
-                                var connected = 'connected'
-                                that.setData({
-                                        isAdmin: userData.is_admin,
-                                        accountImg: url,
-                                        connected,
-                                        nbNotic: userData.notificationNb
-                                })
-                        }
-                        user.userGetNbNotification(function(nb) {
-                                that.setData({
-                                        nbNotic: parseInt(nb.notification) + parseInt(nb.message),
-                                        nbMessage: parseInt(nb.message)
-                                })
-                        })
-                });
-        }
+			//test if we are in a listing page
+			var pages = getCurrentPages()
+			var route = pages[pages.length - 1].route
+			var options = pages[pages.length - 1].options
+			var opts = '';
+			for (const [key, value] of Object.entries(options)) {
+				opts += key + '=' + value;
+			}
+			// opts = opts.substring(0, opts.length - 1)
+			if (opts.length > 0) {
+				route += '?' + opts
+			}
+			that.setData({
+				path: route
+			})
+
+			if (typeof pages[pages.length - 1].options.id != 'undefined' &&
+				(route.includes('places/place') ||
+					route.includes('events/event') ||
+					route.includes('classifieds/classified') ||
+					route.includes('arts/art'))) {
+				that.setData({
+					isListing: true,
+					lid: pages[pages.length - 1].options.id
+				})
+			}
+		});
+	}
 })

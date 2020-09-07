@@ -9,76 +9,72 @@ import {
 var app = getApp()
 Page({
     data: {
+        appTitle: app.globalData.title,
         feed: {},
         reviews: [],
         places: [],
         events: [],
         articles: [],
-        coupons: []
+        coupons: [],
+        page: 0,
+        showAppsB: false,
+        apps: app.globalData.appGoexpats
+    },
+    showApps() {
+        this.setData({
+            showAppsB: true
+        })
+    },
+    gotoApp(e) {
+        var appId = e.currentTarget.dataset.appid
+        wx.navigateToMiniProgram({
+            appId,
+            path: '/pages/index/index',
+            envVersion: 'develop'
+        })
+        wx.getSetting({
+            withSubscriptions: true,
+            success: (result) => {},
+            fail: (res) => {},
+            complete: (res) => {},
+        })
+    },
+    onClose() {
+        this.setData({
+            showAppsB: false
+        })
     },
     cardSwiper(e) {
         this.setData({
-          cardCur: e.detail.current
-        })
-      },
-    search: function(event) {
-        wx.navigateTo({
-            url: '../search/search?q=' + event.detail.value,
+            cardCur: e.detail.current
         })
     },
-    goPlace: function(event) {
-        wx.navigateTo({
-            url: '../places/place?id=' + event.currentTarget.dataset.id
-        })
-    },
-    goPlaces: function() {
-        wx.navigateTo({
-            url: '../places/places'
-        })
-    },
-    goEvents: function() {
-        wx.navigateTo({
-            url: '../events/events'
-        })
-    },
-    goArticles: function() {
-        wx.navigateTo({
-            url: '../arts/arts?type=0'
-        });
-    },
-    goReviews: function(event) {
-        wx.navigateTo({
-            url: '../reviews/reviews'
-        })
-    },
-    goTickets: function(event) {
+
+    goTickets: function (event) {
         wx.navigateTo({
             url: '../tickets/tickets'
         })
     },
-    goTicket: function(event) {
-        wx.navigateTo({
-            url: '../tickets/ticket?id=' + event.currentTarget.dataset.id,
-        })
+    getFeed() {
+        var that = this
+        app.callApi({
+            url: 'object=feed&action=get&page=' + that.data.page,
+            success: function (res) {
+                that.data.feed = {...that.data.feed, ...res.data.obj}
+                that.setData({
+                    feed: that.data.feed
+                });
+                app.loading(false)
+            }
+        });
     },
-    goFeed: function(event) {
-        switch (event.currentTarget.dataset.type) {
-            case 'event':
-                wx.navigateTo({
-                    url: '../events/event?id=' + event.currentTarget.dataset.id
-                })
-                break;
-            case 'place':
-                wx.navigateTo({
-                    url: '../places/place?id=' + event.currentTarget.dataset.id
-                })
-                break;
-        }
-    },
-    onLoad: function(options) {
+    onLoad: function (options) {
+        app.loading()
+        var that = this;
 
-        var scene = decodeURIComponent(options.scene)
-        if (typeof scene != 'undefined') {
+        //if it's a scan
+        if (typeof options.scene != 'undefined') {
+            var scene = decodeURIComponent(options.scene)
             scene = scene.split('TT')
             if (scene[0] == 'scan') {
                 wx.redirectTo({
@@ -89,45 +85,56 @@ Page({
                     url: '../tickets/addUser?id=' + scene[1],
                 })
             }
-        }
-        var that = this;
-        wx.showNavigationBarLoading();
-        user.getUser(function(userData) {
-            app.callApi({
-                url: 'object=ticket&action=getFeedTicket&id=' + userData.uid,
-                success: function(res) {
-                    that.setData({
-                        coupons: res.data.obj
-                    });
-                }
-            });
+        } else {
 
-            app.callApi({
-                url: 'object=feed&action=get2',
-                success: function(res) {
-                    that.setData({
-                        reviews: res.data.obj.reviews,
-                        places: res.data.obj.places,
-                        events: res.data.obj.events,
-                        articles: res.data.obj.articles
-                    });
-                    wx.hideNavigationBarLoading();
-                }
+            user.getUser(function (userData) {
+                app.callApi({
+                    url: 'object=ticket&action=getFeedTicket&id=' + userData.uid,
+                    success: function (res) {
+                        that.setData({
+                            coupons: res.data.obj
+                        });
+                    }
+                });
+
+                that.getFeed()
+
+                app.callApi({
+                    url: 'object=feed&action=get2',
+                    success: function (res) {
+                        that.setData({
+                            events: res.data.obj
+                        });
+                        app.loading(false)
+                    }
+                });
             });
-        });
+        }
     },
-    onReady: function() {
+    onReady: function () {
         user.getUnreadNotification()
+    },
+    onReachBottom() {
+        console.log('reached')
+        this.setData({
+            page: this.data.page + 1
+        })
+        this.getFeed()
     },
     /**
      * 用户点击右上角分享
      */
-    onShareAppMessage: function() {
+    onShareAppMessage: function () {
         return {
             title: app.globalData.title + ' GoExpats',
             path: '/pages/index/index',
-            success: function(res) {},
-            fail: function(res) {}
+            success: function (res) {},
+            fail: function (res) {}
+        }
+    },
+    onShareTimeline() {
+        return {
+            title: app.globalData.title + ' GoExpats',
         }
     }
 })

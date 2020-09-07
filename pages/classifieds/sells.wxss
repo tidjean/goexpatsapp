@@ -1,9 +1,32 @@
 .container {
         background: #ddddde;
-        padding: 10px 2px;
+        padding: 10px 2px 100px;
+}
+
+.wux-search-bar {
+        background-color: var(--marketBlue) !important;
 }
 
 .fleeImageTop {
-        width: 100%;
-        height: auto;
+        width: 100rpx !important;
+        height: 45rpx !important;
+        /* position: absolute; */
+        /* display: inline-flex; */
+}
+
+.left {
+        display: inline-block;
+        width: 70%;
+        display: flex;
+}
+
+.right {
+        display: inline-block;
+        width: 30%;
+        text-align: right;
+        display: flex;
+}
+
+.categoryModal {
+        overflow: auto;
 }

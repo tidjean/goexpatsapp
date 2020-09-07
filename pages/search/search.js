@@ -124,5 +124,14 @@ Page({
             success: function(res) {},
             fail: function(res) {}
         }
+    },
+    onShareTimeline: function() {
+        var that = this;
+        return {
+            title: "Search : " + that.data.query,
+            path: '/pages/search/search?q=' + that.data.query,
+            success: function(res) {},
+            fail: function(res) {}
+        }
     }
 })

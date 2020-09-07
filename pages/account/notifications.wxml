@@ -17,8 +17,11 @@
 	<view class="separator"></view>
 	<view wx:for="{{notifications}}" wx:key="id" wx:for-item="art" bindtap="goNotificaion" data-id="{{art.lid}}" data-type="{{art.type}}">
 		<view>{{art.title}} <view wx:if="{{art.status < 2}}" class="cu-tag round bg-red sm">new</view></view>
-		<view> {{art.date}}</view>
+		<view class="text-sm text-gray"> {{art.date}}</view>
 		<view>{{art.message}}</view>
+		<navigator wx:if="{{art.support}}"  url="'/pages/messages/message?uid={{support}}">
+			<text class="cuIcon-messagefill text-green text-sm"></text>
+			Or click here to chat with our support directly</navigator>
 		<wux-divider showText="{{false}}"> </wux-divider>
 	</view>
 </view>

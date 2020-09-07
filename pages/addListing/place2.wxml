@@ -3,6 +3,13 @@
 
 <view class="container">
 	<view class="separator"></view>
+	<wux-steps>
+		<wux-step status="finish" content="Main informations"></wux-step>
+		<wux-step status="process" content="extra informations"></wux-step>
+		<wux-step status="wait" content="Completed"></wux-step>
+	</wux-steps>
+	<wux-divider show-text="{{ false }}" />
+
 	<view class="title1">
 		Location:
 	</view>
@@ -10,7 +17,7 @@
 		<checkbox-group bindchange="checkboxChangeAddressStatus">
 			<view wx:for="{{itemsPlace2.checkboxValues}}" class="checkbox">
 				<label>
-					<checkbox value="{{item.value}}" checked="{{item.checked}}" />{{item.text}}
+					<checkbox value="{{item.value}}" checked="{{item.checked}}" class="blue" />{{item.text}}
 				</label>
 			</view>
 		</checkbox-group>
@@ -19,7 +26,8 @@
 
 	<form bindsubmit="validPlace2">
 		<view wx:if="{{showMap}}">
-			<map id="map" latitude="{{itemsPlace2.map.lat}}" longitude="{{itemsPlace2.map.long}}" scale="{{itemsPlace2.map.scale}}" bindregionchange="mapChange">
+			<map id="map" latitude="{{itemsPlace2.map.lat}}" longitude="{{itemsPlace2.map.long}}"
+				scale="{{itemsPlace2.map.scale}}" bindregionchange="mapChange">
 				<cover-image class="mapCover" src="/pictures/infos_icons/pin.png">
 				</cover-image>
 			</map>
@@ -28,10 +36,12 @@
 
 			<view class="bulle">
 				<view class="inputContnaire first left">
-					<input placeholder='English/Pinyin Address' bindblur="inputChange" data-name="en_add" value="{{itemsPlace2.en_add}}"></input>
+					<input placeholder='English/Pinyin Address' bindblur="inputChange" data-name="en_add"
+						value="{{itemsPlace2.en_add}}"></input>
 				</view>
 				<view class="inputContnaire left">
-					<input placeholder='Chinese Address ' bindblur="inputChange" data-name="cn_add" value="{{itemsPlace2.cn_add}}"></input>
+					<input placeholder='Chinese Address ' bindblur="inputChange" data-name="cn_add"
+						value="{{itemsPlace2.cn_add}}"></input>
 				</view>
 			</view>
 		</view>
@@ -39,7 +49,7 @@
 
 		<view class="btn-area wux-text--center">
 			<button form-type="submit" class="cu-btn round bg-blue">
-				<text>Next</text>
+				<text>Next 1/2</text>
 			</button>
 		</view>
 		<view class="separator"></view>

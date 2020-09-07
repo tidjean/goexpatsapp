@@ -1,4 +1,4 @@
-var app = getApp();
+var app = getApp()
 
 Page({
 
@@ -6,6 +6,7 @@ Page({
      * 页面的初始数据
      */
     data: {
+        CustomBar: app.globalData.CustomBar,
         qrcode: '',
         picture1: '',
         showFull: false,
@@ -59,32 +60,32 @@ Page({
             colorData: e.detail.colorData
         })
     },
-    selectStyle: function(e) {
-        var that = this;
+    selectStyle: function (e) {
+        var that = this
         var style = e.currentTarget.dataset.style
         that.setData({
             miniature: style,
             style: e.currentTarget.dataset.style
-        });
+        })
         wx.showLoading({
             title: 'Loading',
             mask: true,
-        });
+        })
         if (e.currentTarget.dataset.form) {
             that.setData({
                 form: true
-            });
+            })
         }
-        wx.showNavigationBarLoading();
+        wx.showNavigationBarLoading()
         app.callApi({
             url: 'object=poster&action=poster1&style=' + that.data.style + '&id=' + that.data.id,
-            success: function(res) {
+            success: function (res) {
                 that.setData({
                     inputs: res.data.obj.inputs,
                     pictures: res.data.obj.pictures,
                     image: 0,
                     form: true
-                });
+                })
 
                 //scroll a litllte to the bottom
                 var q = wx.createSelectorQuery().in(that)
@@ -95,141 +96,146 @@ Page({
                         scrollTop: restRect[0].top + restRect[1].scrollTop,
                         duration: 500,
                     })
-                });
+                })
 
-                wx.hideLoading();
-                wx.hideNavigationBarLoading();
+                wx.hideLoading()
+                wx.hideNavigationBarLoading()
             },
-            fail: function(res) {
-                wx.hideLoading();
+            fail: function (res) {
+                wx.hideLoading()
             }
-        });
+        })
     },
-    selectPicture: function(e) {
+    selectPicture: function (e) {
         this.setData({
             image: e.currentTarget.dataset.index
         })
     },
-    reForm: function() {
+    reForm: function () {
         wx.pageScrollTo({
             scrollTop: 0,
             duration: 1000,
         })
     },
 
-    formSubmit: function(e) {
-        var that = this;
-        wx.showLoading({
-            title: 'Loading',
-            mask: true
-        });
-        wx.showNavigationBarLoading();
-        var data = {};
-        data.title = e.detail.value.input1;
-        data.place = e.detail.value.input4;
-        data.month = e.detail.value.input5;
-        data.day = e.detail.value.input6;
-        data.weekday = e.detail.value.input7;
-        data.price = e.detail.value.input3;
-        data.time = e.detail.value.input8;
-        data.qrcode = that.data.id;
-        data.image = that.data.pictures[that.data.image];
-        data.description = e.detail.value.input2;
-        data.selectedColor = that.data.colorData.pickerData.hex;
+    formSubmit: function (e) {
+        var that = this
+        app.loading()
+        var data = {}
+        data.title = e.detail.value.input1
+        data.place = e.detail.value.input4
+        data.month = e.detail.value.input5
+        data.day = e.detail.value.input6
+        data.weekday = e.detail.value.input7
+        data.price = e.detail.value.input3
+        data.time = e.detail.value.input8
+        data.qrcode = that.data.id
+        data.image = that.data.pictures[that.data.image]
+        data.description = e.detail.value.input2
+        data.selectedColor = that.data.colorData.pickerData.hex
 
         app.callApi({
             url: 'object=poster&action=poster2&style=' + that.data.style + '&id=' + that.data.id,
             method: 'POST',
             data: data,
-            success: function(res) {
-                setTimeout(function() {
-                    that.setData({
-                        showFull: true
-                    });
-                    wx.downloadFile({
-                        url: res.data.obj.url, //Example only, not real resource
-                        success(res) {
-                            if (res.statusCode === 200) {
-                                that.setData({
-                                    picture1: res.tempFilePath,
-                                });
-                            }
-                        },
-                        complete: function() {
-                            wx.hideLoading();
-                            wx.hideNavigationBarLoading();
-                        }
-                    })
-
-                    wx.pageScrollTo({
-                        scrollTop: 99999999999,
-                        duration: 1000,
-                    })
-                }, 5000)
-                // wx.previewImage({
-                //     current: '',
-                //     urls: [res.data.obj.url],
-                // })
-
-
+            success: function (res) {
+                // setTimeout(function() {
+                that.setData({
+                    showFull: true,
+                    picture1: res.data.obj.url //res.tempFilePath,
+                })
+                // wx.downloadFile({
+                //     url: res.data.obj.url, //Example only, not real resource
+                //     success(res) {
+                //         if (res.statusCode === 200) {
+                app.loading(false)
+                wx.pageScrollTo({
+                    scrollTop: 99999999999,
+                    duration: 1000,
+                })
+                // }
+                // },
+                // complete: function() {
+                // }
             }
+
+            // }, 5000)
+            // wx.previewImage({
+            //     current: '',
+            //     urls: [res.data.obj.url],
+            // })
         })
     },
-    closeFull: function() {
+    closeFull: function () {
         this.setData({
             showFull: false
         })
     },
-    openFinalDesign: function() {
+    openFinalDesign: function () {
         this.setData({
             showFull: true
         })
     },
-    savePicture: function() {
-        var that = this;
-
-        wx.showLoading({
-            title: 'Saving',
-            mask: true,
-        });
-        wx.showNavigationBarLoading();
-
-        wx.downloadFile({
-            url: that.data.picture1, //Example only, not real resource
-            success(res) {
-                if (res.statusCode === 200) {
-
-                }
-            },
-            complete: function() {
-                wx.hideLoading();
-                wx.hideNavigationBarLoading();
+    ShowPermission() {
+        var that = this
+        wx.openSetting({
+            complete(res) {
+                that.setData({
+                    askSavePerm: false
+                })
             }
         })
-        wx.saveImageToPhotosAlbum({
-            filePath: that.data.picture1,
-            complete: function() {
-                wx.hideLoading();
-                wx.hideNavigationBarLoading();
-            }
-        });
     },
-    openFinal: function(e) {
-        var that = this;
+    savePicture: function () {
+        app.loading()
+        var that = this
+
+        wx.downloadFile({
+            url: that.data.picture1,
+            success(res) {
+                if (res.statusCode === 200) {
+                    wx.saveImageToPhotosAlbum({
+                        filePath: res.tempFilePath,
+                        success(res) {
+                            wx.showToast({
+                                title: 'Saved to album',
+                                duration: 1000,
+                                icon: 'success'
+                            })
+                        },
+                        fail(res) {
+                            if (res.errMsg == "saveImageToPhotosAlbum:fail auth deny") {
+                                that.setData({
+                                    askSavePerm: true
+                                })
+                            }
+                        },
+                        complete: function (res) {
+                            app.loading(false)
+                        }
+                    })
+                } else {
+                    app.loading(false)
+                }
+            },
+        })
+    },
+    openFinal: function (e) {
+        var that = this
         var urls = [
             this.data.qrcode,
             this.data.picture1,
-        ];
+        ]
         wx.previewImage({
             current: urls[e.currentTarget.dataset.pos], // 当前显示图片的http链接
             urls: urls // 需要预览的图片http链接列表 
         })
     },
 
-    showPicture: function() {
+    showPicture: function () {
         var urls = [
             app.globalData.urlApi + "qrcode/poster/new/" + this.data.demoImage
-        ];
+        ]
         wx.previewImage({
             current: '', // 当前显示图片的http链接
             urls: urls // 需要预览的图片http链接列表 
@@ -252,8 +258,8 @@ Page({
     /**
      * 生命周期函数--监听页面加载
      */
-    onLoad: function(options) {
-        var that = this;
+    onLoad: function (options) {
+        var that = this
 
         //set the ratio for the color picker
         wx.getSystemInfo({
@@ -266,7 +272,7 @@ Page({
 
         app.callApi({
             url: 'object=poster&action=get_poster&id=' + options.id,
-            success: function(res) {
+            success: function (res) {
                 that.setData({
                     defaultPoster: res.data.obj.url
                 })
@@ -276,7 +282,7 @@ Page({
         that.setData({
             urlApi: app.globalData.urlApi,
             id: options.id
-        });
+        })
 
         //get the miniatures
         // app.callApi({
@@ -284,9 +290,9 @@ Page({
         //     success: function (r) {
         //         that.setData({
         //             miniatures: r.data.obj.urls
-        //         });
-        //         wx.hideLoading();
-        //         wx.hideNavigationBarLoading();
+        //         })
+        //         wx.hideLoading()
+        //         wx.hideNavigationBarLoading()
         //     }
         // })
 
@@ -299,49 +305,49 @@ Page({
     /**
      * 生命周期函数--监听页面初次渲染完成
      */
-    onReady: function() {
+    onReady: function () {
 
     },
 
     /**
      * 生命周期函数--监听页面显示
      */
-    onShow: function() {
+    onShow: function () {
 
     },
 
     /**
      * 生命周期函数--监听页面隐藏
      */
-    onHide: function() {
+    onHide: function () {
 
     },
 
     /**
      * 生命周期函数--监听页面卸载
      */
-    onUnload: function() {
+    onUnload: function () {
 
     },
 
     /**
      * 页面相关事件处理函数--监听用户下拉动作
      */
-    onPullDownRefresh: function() {
+    onPullDownRefresh: function () {
 
     },
 
     /**
      * 页面上拉触底事件的处理函数
      */
-    onReachBottom: function() {
+    onReachBottom: function () {
 
     },
 
     /**
      * 用户点击右上角分享
      */
-    onShareAppMessage: function() {
+    onShareAppMessage: function () {
 
     }
 })

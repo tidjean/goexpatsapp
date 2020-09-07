@@ -15,15 +15,15 @@ Page({
         review: false,
         edit: false,
         rating: {
-            environment: 5,
-            quality: 5,
-            service: 5,
-            price: 5,
-            expatready: 5,
+            environment: 0,
+            quality: 0,
+            service: 0,
+            price: 0,
+            expatready: 0,
         },
         anonymous: false
     },
-    formSubmit: function(e) {
+    formSubmit: function (e) {
         var that = this;
 
         if (e.detail.value.title == '') {
@@ -53,7 +53,7 @@ Page({
             dataPost.anonymous = that.data.anonymous
 
             //send the request
-            user.getUser(function(userData) {
+            user.getUser(function (userData) {
 
                 if (that.data.edit) {
                     var url = 'object=review&action=edit';
@@ -66,13 +66,16 @@ Page({
                     url: url,
                     data: dataPost,
                     method: 'POST',
-                    success: function(res) {
+                    success: function (res) {
                         if (res.data.success) {
                             //get the last page
                             var pages = getCurrentPages();
-                            var page = pages[pages.length - 2];
-                            var red = "/" + page.route + "?id=" + page.options.id;
-
+                            if (pages.length > 1) {
+                                var page = pages[pages.length - 2];
+                                var red = "/" + page.route + "?id=" + page.options.id;
+                            } else {
+                                var red = '/pages/page/go?id=' + that.data.listing_id
+                            }
                             //upload the images if there is some
                             if (that.data.images.length) {
                                 dataPost.reviewId = res.data.obj.id;
@@ -88,7 +91,7 @@ Page({
                                         url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=add&listing_id=' + dataPost.listing_id + '&review_id=' + res.data.obj.id + '&user_id=' + userData.uid + '&type=review&i=' + i,
                                         filePath: that.data.images[i],
                                         name: 'file',
-                                        success: function(res) {
+                                        success: function (res) {
                                             var data = JSON.parse(res.data)
                                             if (data.success == false) {
                                                 wx.showModal({
@@ -114,7 +117,7 @@ Page({
                                                         content: 'Thank for your comment, we will review it very soon.',
                                                         showCancel: false,
                                                         confirmText: 'Ok',
-                                                        success: function(res) {
+                                                        success: function (res) {
                                                             wx.redirectTo({
                                                                 url: '../index/index',
                                                             })
@@ -138,7 +141,7 @@ Page({
                                         content: 'Thank for your comment, we will review it very soon.',
                                         showCancel: false,
                                         confirmText: 'Ok',
-                                        success: function(res) {
+                                        success: function (res) {
                                             wx.redirectTo({
                                                 url: '../index/index',
                                             })
@@ -161,15 +164,15 @@ Page({
                             })
                         }
                     },
-                    fail: function(res) {},
-                    complete: function(res) {},
+                    fail: function (res) {},
+                    complete: function (res) {},
                 })
             });
         }
     },
-    redirect: function(red) {
+    redirect: function (red) {
         app.loading(false)
-        user.getUser(function(userData) {
+        user.getUser(function (userData) {
             if (userData.is_admin) {
                 wx.navigateTo({
                     url: red,
@@ -182,18 +185,18 @@ Page({
                     content: 'Your post will be moderate by our team before being published',
                     confirmText: 'Ok',
                     showCancel: false,
-                    success: function(res) {
+                    success: function (res) {
                         wx.navigateTo({
                             url: red,
                         });
                     },
-                    fail: function(res) {},
-                    complete: function(res) {},
+                    fail: function (res) {},
+                    complete: function (res) {},
                 })
             }
         });
     },
-    addPicture: function() {
+    addPicture: function () {
         var that = this;
         wx.chooseImage({
             count: 9 - that.data.images.length,
@@ -206,7 +209,7 @@ Page({
             }
         })
     },
-    imageClick: function(e) {
+    imageClick: function (e) {
         var that = this;
         wx.showModal({
             title: 'Image',
@@ -214,7 +217,7 @@ Page({
             showCancel: true,
             cancelText: 'Delete',
             confirmText: 'Show',
-            success: function(res) {
+            success: function (res) {
                 if (res.confirm) {
                     wx.previewImage({
                         current: that.data.images[e.currentTarget.dataset.i],
@@ -228,8 +231,8 @@ Page({
                     })
                 }
             },
-            fail: function(res) {},
-            complete: function(res) {},
+            fail: function (res) {},
+            complete: function (res) {},
         })
     },
     bindchangeStars(e) {
@@ -253,7 +256,7 @@ Page({
     /**
      * 生命周期函数--监听页面加载
      */
-    onLoad: function(options) {
+    onLoad: function (options) {
         var that = this;
 
         var title = review.getReview();
@@ -269,7 +272,7 @@ Page({
             review: options.review
         });
 
-        user.getUser(function(userData) {
+        user.getUser(function (userData) {
             wx.hideLoading();
             wx.hideNavigationBarLoading();
             user: userData
@@ -287,7 +290,7 @@ Page({
                     app.loading();
                     app.callApi({
                         url: 'object=review&action=get&id=' + options.rid,
-                        success: function(res) {
+                        success: function (res) {
                             that.setData({
                                 edit: true,
                                 rating: res.data.obj.rating,
@@ -298,8 +301,8 @@ Page({
                                 listing_id: res.data.obj.pid
                             })
                         },
-                        fail: function(res) {},
-                        complete: function(res) {
+                        fail: function (res) {},
+                        complete: function (res) {
                             app.loading(false);
                         },
                     })
@@ -311,49 +314,49 @@ Page({
     /**
      * 生命周期函数--监听页面初次渲染完成
      */
-    onReady: function() {
+    onReady: function () {
 
     },
 
     /**
      * 生命周期函数--监听页面显示
      */
-    onShow: function() {
+    onShow: function () {
 
     },
 
     /**
      * 生命周期函数--监听页面隐藏
      */
-    onHide: function() {
+    onHide: function () {
 
     },
 
     /**
      * 生命周期函数--监听页面卸载
      */
-    onUnload: function() {
+    onUnload: function () {
 
     },
 
     /**
      * 页面相关事件处理函数--监听用户下拉动作
      */
-    onPullDownRefresh: function() {
+    onPullDownRefresh: function () {
 
     },
 
     /**
      * 页面上拉触底事件的处理函数
      */
-    onReachBottom: function() {
+    onReachBottom: function () {
 
     },
 
     /**
      * 用户点击右上角分享
      */
-    onShareAppMessage: function() {
+    onShareAppMessage: function () {
 
     }
 })

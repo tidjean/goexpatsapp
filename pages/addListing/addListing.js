@@ -13,14 +13,51 @@ Page({
         dataPost: {},
         action: 'main',
         items: null,
+        displayCategoryType: false
     },
     formSubmit: function (e) {
         var that = this;
+        var s = wx.getStorageSync('dataPost')
 
         if (e.detail.value.title == '') {
             wx.showModal({
                 title: 'Error',
-                content: 'Please enter a caption.',
+                content: 'Please enter a title.',
+                showCancel: false,
+                confirmText: 'Ok',
+            })
+        } else if (s.type == 'classified' && (typeof s.typeclass == 'undefined' || s.typeclass == '')) {
+            wx.showModal({
+                title: 'Error',
+                content: 'Please define the classified\'s type',
+                showCancel: false,
+                confirmText: 'Ok',
+            })
+        } else if (s.type == 'sell' && e.detail.value.alias == '') {
+            wx.showModal({
+                title: 'Error',
+                content: 'Please enter your pseudo.',
+                showCancel: false,
+                confirmText: 'Ok',
+            })
+        } else if (s.type == 'sell' && (typeof s.jr_categorysell == 'undefined' || s.jr_categorysell == '')) {
+            wx.showModal({
+                title: 'Error',
+                content: 'Please select a category.',
+                showCancel: false,
+                confirmText: 'Ok',
+            })
+        } else if (s.type == 'sell' && typeof s.charity != 'undefined' && s.charity.activated && (typeof s.jr_classifiedprice == 'undefined' || s.jr_classifiedprice == '')) {
+            wx.showModal({
+                title: 'Error',
+                content: 'Please enter the price in RMB.',
+                showCancel: false,
+                confirmText: 'Ok',
+            })
+        } else if (s.type == 'sell' && that.data.images.length == 0 && !that.data.edit) {
+            wx.showModal({
+                title: 'Error',
+                content: 'Please upload at least one image.',
                 showCancel: false,
                 confirmText: 'Ok',
             })
@@ -106,7 +143,7 @@ Page({
                 break;
             case 'classified':
                 wx.navigateTo({
-                    url: 'classified1',
+                    url: 'classified2',
                 })
             case 'sell':
                 wx.navigateTo({
@@ -202,31 +239,52 @@ Page({
         this.setData({
             displayCategories: false,
             displayCharity: false,
-            displaySwap: false
+            displaySwap: false,
+            displayCategoryType: false
         })
     },
     inputChange(e) {
         var s = wx.getStorageSync('dataPost')
-        s.jr_classifiedprice = e.detail.value
+        var value = e.detail.value
+
+        s.jr_classifiedprice = value
         wx.setStorageSync('dataPost', s);
         this.setData({
             s,
+        })
+        return {
+            value: '¥' + value,
+            cursor: pos
+        }
+    },
+    getCategoryName(val) {
+        classifiedService.getCategories(categories => {
+
+            for (var i = 0; i < categories.length; i++) {
+                if (categories[i].value == val) {
+                    this.setData({
+                        catName: categories[i].text
+                    })
+                }
+            }
         })
     },
     selectCategory(e) {
         var s = wx.getStorageSync('dataPost')
         s.jr_categorysell = e.currentTarget.dataset.val
+        this.getCategoryName(e.currentTarget.dataset.val)
         wx.setStorageSync('dataPost', s);
         this.setData({
             s,
-            displayCategories: false
+            displayCategories: false,
         })
     },
     onCharity() {
         var s = wx.getStorageSync('dataPost')
-        if (s.charity.activated) {
+
+        if (typeof s.charity != 'undefined' && typeof s.charity.activated && 'undefined' && s.charity.activated) {
             classifiedService.getCharities(charities => {
-                if (typeof s.charity.csid == 'undefined') {
+                if (typeof s.charity == 'undefined' || typeof s.charity.cid == 'undefined') {
                     s.charity.cid = charities[0].id
                 }
                 wx.setStorageSync('dataPost', s);
@@ -239,7 +297,6 @@ Page({
         }
     },
     onChangeCharity(e) {
-        console.log(e, e.detail.value)
         var s = wx.getStorageSync('dataPost')
 
         if (typeof s.charity == 'undefined') {
@@ -252,7 +309,7 @@ Page({
         s.charity.activated = e.detail.value
         if (s.charity.activated) {
             classifiedService.getCharities(charities => {
-                if (typeof s.charity.csid == 'undefined') {
+                if (typeof s.charity == 'undefined' || typeof s.charity.cid == 'undefined' || s.charity.cid == 0) {
                     s.charity.cid = charities[0].id
                 }
                 wx.setStorageSync('dataPost', s);
@@ -286,7 +343,6 @@ Page({
         }
     },
     onChangeSwap(e) {
-        console.log(e, e.detail.value)
         var s = wx.getStorageSync('dataPost')
 
         if (typeof s.swap == 'undefined') {
@@ -315,13 +371,11 @@ Page({
         }
     },
     selectSwapCategory(e) {
-        console.log(e)
         var s = wx.getStorageSync('dataPost')
         var index = s.swap.cids.indexOf(e.detail.value)
         if (typeof s.swap.cids != 'object') {
             s.swap.cids = []
         }
-        console.log(s.swap.cids, typeof s.swap.cids)
         if (index == -1) {
             s.swap.cids.push(e.detail.value)
         } else {
@@ -348,11 +402,63 @@ Page({
             s
         })
     },
+    showClassifiedTypes() {
+        var that = this;
+        app.loading()
+        classifiedService.getClassifiedType(types => {
+            var s = wx.getStorageSync('dataPost')
+            var skip = true
+
+            if (typeof s.typeclass != 'undefined') {
+                skip = false
+                for (var i = 0; i < types.length; i++) {
+                    if (s.typeclass.includes(types[i].value)) {
+                        types[i].checked = true
+                    }
+                }
+            }
+
+            that.setData({
+                items: types,
+                skip: skip,
+                displayCategoryType: true
+            })
+        })
+    },
+    classifiedRadioChange: function (e) {
+        var that = this;
+        var s = wx.getStorageSync('dataPost')
+        s.typeclass = e.detail.value;
+        if (s.typeclass == 'second-hand-sales') {
+            s.type = 'sell'
+        }
+        wx.setStorageSync('dataPost', s)
+        that.setData({
+            s,
+            skip: false,
+        })
+    },
+    goTAndC() {
+        var domaine = app.globalData.subDomain
+        wx.navigateTo({
+            url: '/pages/page/iframe?url=https://' + domaine + '.goexpats.com/terms-and-conditions',
+        })
+    },
     /**
      * 生命周期函数--监听页面加载
      */
     onLoad: function (options) {
-        var that = this;
+        var that = this
+
+        var demo = wx.getStorageSync('Demo') || {}
+        if (demo.add != true) {
+            wx.previewImage({
+                urls: ['https://dev.goexpats.com/templates/rt_koleti/custom/images/website/5.jpg'],
+                complete: (res) => {},
+            })
+            demo.add = true
+            wx.setStorageSync('Demo', demo)
+        }
         app.loading()
 
         user.getUser(function (userData) {
@@ -370,22 +476,27 @@ Page({
                         success: function (res) {
                             var s = res.data.obj
                             wx.setStorageSync('dataPost', s);
+                            if (options.type == 'sell' || s.type == 'sell') {
+                                that.getCategoryName(s.jr_categorysell)
+                            }
                             that.setData({
-                                s
+                                s,
+                                edit: true
                             })
                             app.loading(false)
                         }
                     });
                 } else {
                     var s = wx.getStorageSync('dataPost')
-                    s.typeclass = 'second-hand-sales'
+                    // s.typeclass = 'second-hand-sales'
                     if (typeof options.type != 'undefined') {
                         s.type = options.type
                         wx.setStorageSync('dataPost', s);
                     }
 
                     that.setData({
-                        s
+                        s,
+                        edit: false
                     })
                     app.loading(false)
                 }
@@ -443,5 +554,6 @@ Page({
      */
     onShareAppMessage: function () {
 
-    }
+    },
+    onShareTimeline() {}
 })

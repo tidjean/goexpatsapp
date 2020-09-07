@@ -1,5 +1,6 @@
 var messageService = require('../../services/messageService.js')
 var user = require('../../services/user.js')
+var app = getApp()
 
 Page({
 
@@ -7,20 +8,51 @@ Page({
      * Page initial data
      */
     data: {
+        CustomBar: app.globalData.CustomBar,
         messages: [],
         message: "",
-        doInterval: true
+        doInterval: true,
+        focus: false,
+        showNoNotification: false
     },
     changeMessage(e) {
-        console.log(e)
         this.setData({
-            message: e.detail.value
+            message: e.detail.value,
+            focus: true
         })
     },
     send() {
         var that = this
         var message = this.data.message
         var uid = this.data.uid
+
+        
+        wx.requestSubscribeMessage({
+            tmplIds: [app.globalData.subscription['message']],
+            complete: function (res) {
+                console.log(res)
+            }
+        })
+
+        wx.getSetting({
+            withSubscriptions: true,
+            success(res) {
+                console.log(res)
+                if (res.subscriptionsSetting.mainSwitch == false || (typeof res.subscriptionsSetting[app.globalData.subscription['message']] != 'undefined' && res.subscriptionsSetting[app.globalData.subscription['message']] == 'reject')) {
+                    that.setData({
+                        showNoNotification: true
+                    })
+                } else {
+                    that.setData({
+                        showNoNotification: false
+                    })
+                }
+            }
+        })
+
+        that.setData({
+            focus: true
+        })
         user.getUser(userData => {
             this.data.messages.push({
                 message,
@@ -33,7 +65,8 @@ Page({
         })
         this.setData({
             message: '',
-            messages: this.data.messages
+            messages: this.data.messages,
+            focus: true
         })
         wx.pageScrollTo({
             scrollTop: 9999999,
@@ -41,9 +74,20 @@ Page({
         })
 
         messageService.sendMessage(uid, message, r => {
-            that.data.setData({
-                doInterval: true
+            that.setData({
+                doInterval: true,
+                focus: true
             })
+        })
+    },
+    unfocus() {
+        this.setData({
+            focus: false
+        })
+    },
+    infocus() {
+        this.setData({
+            focus: true
         })
     },
     /**
@@ -51,47 +95,56 @@ Page({
      */
     onLoad: function (options) {
         var that = this
-        messageService.getConversation(options.uid, messages => {
-            for (var i = 0; i < messages.length; i++) {
-                if (messages[i].profile == 'receiver') {
-                    var receiver = messages[i].user.name
-                    break
-                }
-            }
-            that.setData({
-                messages,
-                receiver,
-                uid: options.uid
-            })
 
-            wx.pageScrollTo({
-                scrollTop: 9999999,
-                duration: 300
-            })
-        })
-        setInterval(() => {
-            if (that.data.doInterval) {
+        wx.hideShareMenu({})
+
+        user.getUser(userData => {
+            if (userData.account != 'registered') {
+                that.setData({
+                    login: true
+                })
+            } else {
                 messageService.getConversation(options.uid, messages => {
-                    if (messages.length != that.data.messages.length && that.data.doInterval) {
-                        that.setData({
-                            messages
-                        })
-                        wx.pageScrollTo({
-                            scrollTop: 9999999,
-                            duration: 300
+                    for (var i = 0; i < messages.length; i++) {
+                        if (messages[i].profile == 'receiver') {
+                            var receiver = messages[i].user.name
+                            break
+                        }
+                    }
+                    that.setData({
+                        messages,
+                        receiver,
+                        uid: options.uid
+                    })
+
+                    wx.pageScrollTo({
+                        scrollTop: 9999999,
+                        duration: 300
+                    })
+                })
+                setInterval(() => {
+                    if (that.data.doInterval) {
+                        messageService.getConversation(options.uid, messages => {
+                            if (messages.length != that.data.messages.length && that.data.doInterval) {
+                                that.setData({
+                                    messages
+                                })
+                                wx.pageScrollTo({
+                                    scrollTop: 9999999,
+                                    duration: 300
+                                })
+                            }
                         })
                     }
-                })
+                }, 3000);
             }
-        }, 3000);
+        })
     },
 
     /**
      * Lifecycle function--Called when page is initially rendered
      */
-    onReady: function () {
-
-    },
+    onReady: function () {},
 
     /**
      * Lifecycle function--Called when page show

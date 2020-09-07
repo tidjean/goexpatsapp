@@ -1,7 +1,6 @@
 @import "/main.wxss";
 
 .number {
-    background: #4878c0;
     color: white;
     padding: 1px 5px;
     border-radius: 3px;
@@ -14,10 +13,6 @@
     position: absolute;
     bottom: 10px;
     right: 10px;
-}
-
-.vote button {
-    font-size: 12px;
 }
 
 .imageVote {
@@ -41,3 +36,9 @@
     left: 0px !important;
     width: calc(100% - 20rpx) !important;
 }
+
+.cu-list.menu-avatar>.cu-item .content .cu-tag.sm {
+    font-weight: 900;
+    font-size: 20rpx;
+    height: 32rpx;
+  }

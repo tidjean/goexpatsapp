@@ -5,7 +5,11 @@ Component({
      */
     properties: {
         art: Object,
-        noaction: Boolean
+        noaction: Boolean,
+        index: {
+			type: Boolean,
+			value: false
+		},
     },
 
     /**
@@ -13,19 +17,33 @@ Component({
      */
     data: {
         art: {},
-        noaction: false
+        noaction: false,
+        popVisible: false
     },
 
     /**
      * Component methods
      */
     methods: {
-        goToClassified: function(event) { // Article's details
+        goToClassified: function (event) { // Article's details
             if (!this.data.noaction) {
                 wx.navigateTo({
                     url: '../classifieds/classified?id=' + event.currentTarget.dataset.id
                 })
             }
         },
+        showPopup() {
+            if (this.data.art.userid > 0) {
+                this.setData({
+                    popVisible: true
+                })
+            }
+        },
+        c(e) {
+
+            this.setData({
+                popVisible: false
+            })
+        }
     }
 })

@@ -8,11 +8,11 @@ Page({
      */
     data: {
         items: {
-            environment: 5,
-            service: 5,
-            quality: 5,
-            price: 5,
-            expatready: 5
+            environment: 0,
+            service: 0,
+            quality: 0,
+            price: 0,
+            expatready: 0
         }
     },
 
@@ -47,7 +47,7 @@ Page({
 
                     //upload the images if there is some
                     var images = wx.getStorageSync('images')
-                    removeStorageSync('images')
+                    wx.removeStorageSync('images')
 
                     if (images.length) {
                         var type = '';

@@ -1,7 +1,10 @@
-<view class="cu-card article {{isCard?'no-card':''}}" data-id="{{art.id}}" data-type="{{art.catid}}" bindtap="goToClassified">
+<view class="cu-card article {{isCard?'no-card':''}}" data-id="{{art.id}}" data-type="{{art.catid}}"
+	bindtap="goToClassified">
 	<view class="cu-item shadow">
 		<view class="title">
-			<view class="text-cut">{{art.title}}</view>
+			<view class="text-cut"><text class='cuIcon-titles text-red'></text>{{art.title}} 
+				<navigator wx:if="{{art.jr_typeclas == 'second-hand-sales' && index}}" url="/pages/classifieds/sells" class="cu-tag round bg-red sm">Sells</navigator> 
+				<navigator wx:elif="{{index}}" url="/pages/classifieds/classifieds?type={{art.jr_typeclas}}" class="cu-tag round bg-red sm">{{art.typeName}}</navigator></view>
 		</view>
 		<view class="content">
 			<image src="{{art.img}}" mode="aspectFill"></image>
@@ -12,15 +15,19 @@
 		<wux-divider show-text="{{ false }}" />
 		<view class="cu-list menu-avatar">
 			<view class="cu-item">
-				<view class="cu-avatar round lg" style="background-image:url({{art.userImg}});"></view>
-				<view class="content subCard flex-sub">
-					<view class="text-grey">{{art.name}}</view>
+					<view class="cu-avatar round lg"
+						style="background-image:url({{art.user.userImg}});" catchtap="showPopup">
+					</view>
+				<view class="content subCard flex-sub text-left" catchtap>
+					<wux-popover visible="{{popVisible}}" bind:change="c" trigger="t" controlled placement="bottomLeft2" wux-class="modalUser" mask maskClosable catchtap>
+						<view class="{{art.user.id > 0?'text-blue':'text-grey'}}" catchtap="showPopup">{{art.user.name}}</view>
+						<userMenu slot="content" user="{{art.user}}"></userMenu>
+					</wux-popover>
 					<view class="text-gray text-sm flex justify-between">
 						<view class="text-grey">{{art.date}}</view>
 						<view class="text-gray text-sm">
 							<text class="cuIcon-attentionfill margin-lr-xs text-red"></text> {{art.hits}}
-							<text class="cuIcon-appreciatefill margin-lr-xs text-blue"></text> {{art.likes}}
-							<text class="cuIcon-messagefill margin-lr-xs text-green"></text> {{art.reviews}}
+							<!-- <text class="cuIcon-messagefill margin-lr-xs text-green"></text> {{art.reviews}} -->
 						</view>
 					</view>
 				</view>

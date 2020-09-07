@@ -1,6 +1,12 @@
 <wux-notification id="wux-notification" />
 <wux-dialog id="wux-dialog" />
 
+<cu-custom isCustom bgColor="bg-blue">
+    <view slot="content">
+        Gallery
+    </view>
+</cu-custom>
+
 <view class="container">
     <view class="separator"></view>
 

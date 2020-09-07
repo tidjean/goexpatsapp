@@ -1,6 +1,6 @@
 // tikets.js
-var user = require('../../services/user.js');
-var app = getApp();
+var user = require('../../services/user.js')
+var app = getApp()
 
 Page({
 
@@ -14,13 +14,14 @@ Page({
         buyTickets: [],
         discounts: [],
         currentTab: '',
+        amount: -1,
         load: true,
         login: false,
         urlApi: app.globalData.urlApi,
         imagePath: app.globalData.imagePath,
         displayMenu: false
     },
-    tab: function(event) {
+    tab: function (event) {
         this.setData({
             currentTab: event.currentTarget.dataset.tab,
             voucherClass: '',
@@ -55,7 +56,7 @@ Page({
     scan() {
         wx.scanCode({
             onlyFromCamera: true,
-            success: function(res) {
+            success: function (res) {
                 if (typeof res.path == 'undefined') {
                     wx.showModal({
                         title: 'Error',
@@ -66,13 +67,13 @@ Page({
                 } else {
                     wx.navigateTo({
                         url: '/' + res.path,
-                        success: function(res) {
+                        success: function (res) {
                             console.log(res)
                         },
-                        fail: function(res) {
+                        fail: function (res) {
                             console.log(res)
                         },
-                        complete: function(res) {},
+                        complete: function (res) {},
                     })
                 }
             }
@@ -88,7 +89,7 @@ Page({
         app.loading()
         app.callApi({
             url: 'object=ticket&action=getAll',
-            success: function(resT) {
+            success: function (resT) {
                 that.setData({
                     tickets: resT.data.obj['voucher'],
                     fidelities: resT.data.obj['addpoint'],
@@ -99,7 +100,7 @@ Page({
                 wx.hideLoading();
                 wx.hideNavigationBarLoading();
             },
-            fail: function(res) {
+            fail: function (res) {
                 wx.hideLoading();
                 wx.hideNavigationBarLoading();
             },
@@ -120,18 +121,20 @@ Page({
             displayMenu: false
         })
     },
+    withdraw() {
+        var that = this
+        user.withdraw(res => {
+            user.getAmountMoney(amount => {
+                that.setData({
+                    amount
+                })
+            })
+        })
+    },
     /**
      * 生命周期函数--监听页面加载
      */
-    onLoad: function(options) {
-        // wx.loadFontFace({
-        //     family: 'Varela Round',
-        //     source: 'url("https://dev.goexpats.com/components/com_goexpatsapi/123.woff")',
-        //     complete: function (r) {
-        //         console.log('rrr', r)
-        //     }
-        // })
-
+    onLoad: function (options) {
         var that = this;
         wx.showLoading({
             title: 'Loading',
@@ -144,7 +147,7 @@ Page({
             })
         }
 
-        user.getUser(function(userData) {
+        user.getUser(function (userData) {
             that.setData({
                 user: userData
             })
@@ -157,6 +160,11 @@ Page({
                 })
             } else {
                 that.loggin()
+                user.getAmountMoney(amount => {
+                    that.setData({
+                        amount
+                    })
+                })
             }
         });
     },
@@ -164,7 +172,7 @@ Page({
     /**
      * 生命周期函数--监听页面初次渲染完成
      */
-    onReady: function() {
+    onReady: function () {
         this.setData({
             load: false
         })
@@ -173,7 +181,7 @@ Page({
     /**
      * 生命周期函数--监听页面显示
      */
-    onShow: function() {
+    onShow: function () {
         if (!this.data.load) {
             this.onLoad({
                 currentTab: ""
@@ -184,35 +192,34 @@ Page({
     /**
      * 生命周期函数--监听页面隐藏
      */
-    onHide: function() {
+    onHide: function () {
 
     },
 
     /**
      * 生命周期函数--监听页面卸载
      */
-    onUnload: function() {
+    onUnload: function () {
 
     },
 
     /**
      * 页面相关事件处理函数--监听用户下拉动作
      */
-    onPullDownRefresh: function() {
+    onPullDownRefresh: function () {
 
     },
 
     /**
      * 页面上拉触底事件的处理函数
      */
-    onReachBottom: function() {
+    onReachBottom: function () {
 
     },
 
     /**
      * 用户点击右上角分享
      */
-    onShareAppMessage: function() {
-
-    }
+    onShareAppMessage() {},
+    onShareTimeline() {}
 })

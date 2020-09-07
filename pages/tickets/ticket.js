@@ -278,5 +278,14 @@ Page({
             success: function(res) {},
             fail: function(res) {}
         }
+    },
+    onShareTimeline: function() {
+        return {
+            title: 'Wallet',
+            imageUrl: '/pictures/menu/wallet.png',
+            path: '/pages/tickets/tikets',
+            success: function(res) {},
+            fail: function(res) {}
+        }
     }
 })

@@ -1,340 +1,432 @@
 // pages/classifieds/classified.js
-var user = require('../../services/user.js');
-var classifiedService = require('../../services/classifiedService.js');
-var app = getApp();
+var user = require('../../services/user.js')
+var classifiedService = require('../../services/classifiedService.js')
+var app = getApp()
 
 Page({
 
-        /**
-         * 页面的初始数据
-         */
-        data: {
-                classified: {},
-        },
-        postReview: function() {
-                wx.navigateTo({
-                        url: '../places/review_post?id=' + this.data.classified.id
-                });
-        },
-        copyMail: function() {
-                wx.setClipboardData({
-                        data: this.data.classified.email,
-                });
-                wx.showToast({
-                        title: 'Copy email into clipboard.',
-                        icon: 'success',
-                        duration: 2000
-                })
-        },
-        copyWechat: function() {
-                wx.setClipboardData({
-                        data: this.data.classified.wechat,
-                });
-                wx.showToast({
-                        title: 'Copy wechat into clipboard.',
-                        icon: 'success',
-                        duration: 2000
-                })
-        },
-        openUrl: function() {
-                wx.setClipboardData({
-                        data: this.data.classified.web,
-                });
-                wx.showToast({
-                        title: 'Copy URL into clipboard.',
-                        icon: 'success',
-                        duration: 2000
-                })
-        },
-        makecall: function() {
-                wx.makePhoneCall({
-                        phoneNumber: this.data.classified.tel
-                });
-        },
-        edit: function() {
-                wx.navigateTo({
-                        url: '../addListing/addListing?id=' + this.data.classified.id,
-                })
-        },
+	/**
+	 * 页面的初始数据
+	 */
+	data: {
+		classified: {},
+	},
+	checkNotification() {
+		var that = this
+		if (that.data.classified.owner) {
+			wx.getSetting({
+				withSubscriptions: true,
+				success(res) {
+					console.log(res)
+					if (res.subscriptionsSetting.mainSwitch == false || (typeof res.subscriptionsSetting[app.globalData.subscription['comment_received']] != 'undefined' && res.subscriptionsSetting[app.globalData.subscription['message']] == 'reject')) {
+						console.log('noPermission')
 
-        delete: function() {
-                var that = this;
-                wx.showModal({
-                        title: 'confirm',
-                        content: 'Are you sure you want to delete this content?',
-                        showCancel: true,
-                        cancelText: 'No',
-                        confirmText: 'Yes',
-                        success: function(res) {
-                                app.callApi({
-                                        url: 'object=content&action=remove&id=' + that.data.classified.id,
-                                        success: function(res) {
-                                                wx.showToast({
-                                                        title: 'Success',
-                                                        icon: 'success',
-                                                        image: '',
-                                                        duration: 2000,
-                                                        mask: true,
-                                                        success: function(res) {
-                                                                wx.reLaunch({
-                                                                        url: '/pages/index/index',
-                                                                })
-                                                        },
-                                                })
-                                        },
-                                })
-                        },
-                        fail: function(res) {},
-                        complete: function(res) {},
-                })
-        },
-        getClassified: function(id) {
-                var that = this;
-                classifiedService.getClassified(id, classified => {
-                        that.setData({
-                                classified
-                        });
-                        if (that.data.classified.state == 0) {
-                                wx.hideShareMenu({})
-                        }
-                        if (typeof that.data.classified.swap.match == 'object' && that.data.classified.swap.match.Mstatus == 1) {
-                                that.setData({
-                                        displayMatch: true
-                                })
-                        }
-                })
-        },
+						that.setData({
+							showNoNotification: true
+						})
+					} else {
+						that.setData({
+							showNoNotification: false
+						})
+					}
+					if (typeof res.subscriptionsSetting[app.globalData.subscription['comment_received']] == 'undefined') {
+						console.log('askPermission')
+						that.setData({
+							askNotification: true
+						})
+					} else {
+						that.setData({
+							askNotification: false
+						})
+					}
+				}
+			})
+		}
+	},
+	postReview: function () {
+		wx.navigateTo({
+			url: '../places/review_post?id=' + this.data.classified.id
+		});
+	},
+	copyMail: function () {
+		wx.setClipboardData({
+			data: this.data.classified.email,
+		});
+		wx.showToast({
+			title: 'Copy email into clipboard.',
+			icon: 'success',
+			duration: 2000
+		})
+	},
+	copyWechat: function () {
+		wx.setClipboardData({
+			data: this.data.classified.wechat,
+		});
+		wx.showToast({
+			title: 'Copy wechat into clipboard.',
+			icon: 'success',
+			duration: 2000
+		})
+	},
+	openUrl: function () {
+		wx.setClipboardData({
+			data: this.data.classified.web,
+		});
+		wx.showToast({
+			title: 'Copy URL into clipboard.',
+			icon: 'success',
+			duration: 2000
+		})
+	},
+	makecall: function () {
+		wx.makePhoneCall({
+			phoneNumber: this.data.classified.tel
+		});
+	},
+	edit: function () {
+		wx.navigateTo({
+			url: '../addListing/addListing?id=' + this.data.classified.id,
+		})
+	},
 
-        showPicture: function(e) {
-                var urls = [];
-                var index = e.currentTarget.dataset.index
+	delete: function () {
+		var that = this;
+		wx.showModal({
+			title: 'confirm',
+			content: 'Are you sure you want to delete this content?',
+			showCancel: true,
+			cancelText: 'No',
+			confirmText: 'Yes',
+			success: function (res) {
+				app.callApi({
+					url: 'object=content&action=remove&id=' + that.data.classified.id,
+					success: function (res) {
+						wx.showToast({
+							title: 'Success',
+							icon: 'success',
+							image: '',
+							duration: 2000,
+							mask: true,
+							success: function (res) {
+								wx.reLaunch({
+									url: '/pages/index/index',
+								})
+							},
+						})
+					},
+				})
+			},
+			fail: function (res) {},
+			complete: function (res) {},
+		})
+	},
+	getClassified: function (id) {
+		var that = this;
+		classifiedService.getClassified(id, classified => {
+			that.setData({
+				classified
+			});
+			if (that.data.classified.state == 0) {
+				wx.hideShareMenu({})
+			}
+			if (typeof that.data.classified.swap == 'object' && typeof that.data.classified.swap.match == 'object' && that.data.classified.swap.match.Mstatus == 1) {
+				that.setData({
+					displayMatch: true
+				})
+			}
 
-                this.data.classified.pictures.forEach(function(e, i) {
-                        urls.push(e);
-                });
-                wx.previewImage({
-                        current: urls[index], // 当前显示图片的http链接
-                        urls: urls // 需要预览的图片http链接列表 
-                })
-        },
-        moment: function() {
-                wx.navigateTo({
-                        url: '../moment/moment?id=' + this.data.classified.id
-                })
-        },
-        goWechatDesc: function() {
-                var url = encodeURIComponent(this.data.classified.readmoreWechat);
-                wx.navigateTo({
-                        url: '../page/iframe?url=' + url
-                })
-        },
-        manage() {
-                var that = this
-                var action = ['Manage Pictures', 'Edit', 'Remove']
-                if (!that.data.classified.isCharity) {
-                        action.push('Sold')
-                }
-                wx.showActionSheet({
-                        itemList: action,
-                        success: function(res) {
-                                switch (res.tapIndex) {
-                                        case 0:
-                                                wx.navigateTo({
-                                                        url: '/pages/gallery/gallery?id=' + that.data.classified.id,
-                                                });
-                                                break;
-                                        case 1:
-                                                that.edit();
-                                                break;
-                                        case 2:
-                                                that.delete();
-                                                break;
-                                        case 3:
-                                                that.sold();
-                                                break;
-                                }
-                        }
-                });
-        },
-        like() {
-                var that = this;
-                user.getUser(function(userData) {
-                        if (userData.uid < 2) {
-                                that.setData({
-                                        login: true
-                                })
-                        } else {
-                                app.loading();
-                                app.callApi({
-                                        url: 'object=classified&action=like&id=' + that.data.classified.id,
-                                        success: function(res) {
-                                                var tmp = that.data.classified;
-                                                tmp.like = !(tmp.like);
-                                                that.setData({
-                                                        classified: tmp
-                                                });
+			if (that.data.classified.sold == 1) {
+				wx.showModal({
+					confirmText: 'Ok',
+					content: 'This item is sold already.',
+					showCancel: false,
+					title: 'Sold!'
+				})
+			}
 
-                                                wx.showToast({
-                                                        title: 'Success',
-                                                        duration: 2000,
-                                                        mask: true,
-                                                })
-                                        },
-                                        complete: function(res) {
-                                                wx.hideLoading();
-                                                wx.hideNavigationBarLoading();
-                                        },
-                                })
-                        }
-                });
-        },
-        moderations(e) {
-                var that = this
-                app.loading()
-                app.callApi({
-                        url: 'object=listing&action=changeState&id=' + that.data.classified.id + '&state=' + e.currentTarget.dataset.state,
-                        success: function(res) {
-                                that.getClassified(that.data.classified.id)
-                                app.loading(false)
-                        }
-                })
-        },
-        collapse() {
-                var that = this
-                var q = wx.createSelectorQuery()
-                q.select('#desc').boundingClientRect()
-                q.exec((restRect) => {
-                        var h = restRect[0].height
-                        if (h > 400) {
-                                that.setData({
-                                        collapse: 'collapse'
-                                })
-                        }
-                })
-        },
-        uncollapse() {
-                var that = this
-                that.setData({
-                        collapse: ''
-                })
-        },
-        buy() {
-                classifiedService.buy(this.data.classified.id)
-        },
-        sold() {
-                classifiedService.sold(this.data.classified.contentid, c => {
-                        this.getClassified(this.data.classified.id)
-                })
-        },
-        talk(e) {
-                wx.navigateTo({
-                        url: '../messages/message?uid=' + e.currentTarget.dataset.uid,
-                })
-        },
-        onClose() {
-                this.setData({
-                        displayMatch: false
-                })
-        },
-        swapAction(e) {
-                switch (e.currentTarget.dataset.action) {
-                        case 'decline':
-                                classifiedService.changeSwapActionStatus(this.data.classified.swap.match.action_swap_id, '-2')
-                                this.data.classified.swap.match.Mstatus = -2
-                                this.setData({
-                                        classified: this.data.classified,
-                                        displayMatch: false
-                                })
-                                break;
-                        case 'confirm':
-                                classifiedService.changeSwapActionStatus(this.data.classified.swap.match.action_swap_id, '2')
-                                this.data.classified.swap.match.Mstatus = 2
-                                this.setData({
-                                        classified: this.data.classified,
-                                        displayMatch: false
-                                })
-                                break;
-                        case 'discuss':
-                                wx.navigateTo({
-                                        url: '../messages/message?uid=' + this.data.classified.swap.match.user.id,
-                                })
-                                break;
+			let i = 0
+			numDH()
 
-                        default:
-                                break;
-                }
-        },
-        /**
-         * 生命周期函数--监听页面加载
-         */
-        onLoad: function(options) {
-                console.log('id:::', options.id);
+			function numDH() {
+				if (i < 200) {
+					setTimeout(function () {
+						if (that.data.classified.hits >= i) {
+							that.setData({
+								visiteTotal: i,
+							})
+						}
+						if (that.data.classified.comments.length >= i) {
+							that.setData({
+								reviewsL: i
+							})
+						}
 
-                var that = this;
-                app.loading();
+						i++
+						numDH();
+					}, 10)
+				} else {
+					that.setData({
+						visiteTotal: that.data.classified.hits,
+						reviewsL: that.data.classified.comments.length
+					})
+				}
+			}
+		})
+	},
+	goreviews() {
+		var q = wx.createSelectorQuery()
+		q.select('#reviews').boundingClientRect()
+		q.exec((restRect) => {
 
-                that.setData({
-                        urlApi: app.globalData.urlApi
-                });
+			wx.pageScrollTo({
+				scrollTop: restRect[0].top,
+				duration: 0,
+			})
+		})
+	},
+	showPicture: function (e) {
+		var urls = [];
+		var index = e.currentTarget.dataset.index
 
-                user.getUser(function(userData) {
-                        that.setData({
-                                user: userData
-                        });
-                        that.getClassified(options.id);
-                });
-        },
-        /**
-         * 生命周期函数--监听页面初次渲染完成
-         */
-        onReady: function() {
+		this.data.classified.pictures.forEach(function (e, i) {
+			urls.push(e);
+		});
+		wx.previewImage({
+			current: urls[index], // 当前显示图片的http链接
+			urls: urls // 需要预览的图片http链接列表 
+		})
+	},
+	goWechatDesc: function () {
+		var url = encodeURIComponent(this.data.classified.readmoreWechat);
+		wx.navigateTo({
+			url: '../page/iframe?url=' + url
+		})
+	},
+	manage() {
+		var that = this
+		var action = ['Manage Pictures', 'Edit', 'Remove']
+		if (!that.data.classified.isCharity) {
+			action.push('Sold')
+		}
+		wx.showActionSheet({
+			itemList: action,
+			success: function (res) {
+				switch (res.tapIndex) {
+					case 0:
+						wx.navigateTo({
+							url: '/pages/gallery/gallery?id=' + that.data.classified.id,
+						});
+						break;
+					case 1:
+						that.edit();
+						break;
+					case 2:
+						that.delete();
+						break;
+					case 3:
+						that.sold();
+						break;
+				}
+			}
+		});
+	},
+	like() {
+		var that = this;
+		user.getUser(function (userData) {
+			if (userData.uid < 2) {
+				that.setData({
+					login: true
+				})
+			} else {
+				app.loading();
+				app.callApi({
+					url: 'object=classified&action=like&id=' + that.data.classified.id,
+					success: function (res) {
+						var tmp = that.data.classified;
+						tmp.like = !(tmp.like);
+						that.setData({
+							classified: tmp
+						});
 
-        },
+						wx.showToast({
+							title: 'Success',
+							duration: 2000,
+							mask: true,
+						})
+					},
+					complete: function (res) {
+						wx.hideLoading();
+						wx.hideNavigationBarLoading();
+					},
+				})
+			}
+		});
+	},
+	moderations(e) {
+		var that = this
+		app.loading()
+		app.callApi({
+			url: 'object=listing&action=changeState&id=' + that.data.classified.id + '&state=' + e.currentTarget.dataset.state,
+			success: function (res) {
+				that.getClassified(that.data.classified.id)
+				app.loading(false)
+			}
+		})
+	},
+	collapse() {
+		var that = this
+		var q = wx.createSelectorQuery()
+		q.select('#desc').boundingClientRect()
+		q.exec((restRect) => {
+			var h = restRect[0].height
+			if (h > 400) {
+				that.setData({
+					collapse: 'collapse'
+				})
+			}
+		})
+	},
+	uncollapse() {
+		var that = this
+		that.setData({
+			collapse: ''
+		})
+	},
+	buy() {
+		classifiedService.buy(this.data.classified.id)
+	},
+	sold() {
+		classifiedService.sold(this.data.classified.contentid, c => {
+			this.getClassified(this.data.classified.id)
+		})
+	},
+	talk(e) {
+		wx.navigateTo({
+			url: '../messages/message?uid=' + e.currentTarget.dataset.uid,
+		})
+	},
+	onClose() {
+		this.setData({
+			displayMatch: false
+		})
+	},
+	swapAction(e) {
+		switch (e.currentTarget.dataset.action) {
+			case 'decline':
+				classifiedService.changeSwapActionStatus(this.data.classified.swap.match.action_swap_id, '-2')
+				this.data.classified.swap.match.Mstatus = -2
+				this.setData({
+					classified: this.data.classified,
+					displayMatch: false
+				})
+				break;
+			case 'confirm':
+				classifiedService.changeSwapActionStatus(this.data.classified.swap.match.action_swap_id, '2')
+				this.data.classified.swap.match.Mstatus = 2
+				this.setData({
+					classified: this.data.classified,
+					displayMatch: false
+				})
+				break;
+			case 'discuss':
+				wx.navigateTo({
+					url: '../messages/message?uid=' + this.data.classified.swap.match.user.id,
+				})
+				break;
 
-        /**
-         * 生命周期函数--监听页面显示
-         */
-        onShow: function() {
+			default:
+				break;
+		}
+	},
+	/**
+	 * 生命周期函数--监听页面加载
+	 */
+	onLoad: function (options) {
+		console.log('id:::', options.id);
 
-        },
+		var that = this;
+		app.loading();
 
-        /**
-         * 生命周期函数--监听页面隐藏
-         */
-        onHide: function() {
+		that.setData({
+			urlApi: app.globalData.urlApi
+		});
 
-        },
+		user.getUser(function (userData) {
+			that.setData({
+				user: userData
+			});
+			that.getClassified(options.id);
+		});
+	},
+	/**
+	 * 生命周期函数--监听页面初次渲染完成
+	 */
+	onReady: function () {
 
-        /**
-         * 生命周期函数--监听页面卸载
-         */
-        onUnload: function() {
+	},
 
-        },
+	/**
+	 * 生命周期函数--监听页面显示
+	 */
+	onShow: function () {
 
-        /**
-         * 页面相关事件处理函数--监听用户下拉动作
-         */
-        onPullDownRefresh: function() {
+	},
 
-        },
+	/**
+	 * 生命周期函数--监听页面隐藏
+	 */
+	onHide: function () {
 
-        /**
-         * 页面上拉触底事件的处理函数
-         */
-        onReachBottom: function() {
+	},
 
-        },
+	/**
+	 * 生命周期函数--监听页面卸载
+	 */
+	onUnload: function () {
 
-        /**
-         * 用户点击右上角分享
-         */
-        onShareAppMessage: function() {
-                return {
-                        title: this.data.classified.title,
-                        imageUrl: this.data.classified.pictures[0],
-                        success: function(res) {},
-                        fail: function(res) {}
-                }
-        }
+	},
+
+	/**
+	 * 页面相关事件处理函数--监听用户下拉动作
+	 */
+	onPullDownRefresh: function () {
+
+	},
+
+	/**
+	 * 页面上拉触底事件的处理函数
+	 */
+	onReachBottom: function () {
+
+	},
+
+	/**
+	 * 用户点击右上角分享
+	 */
+	onShareAppMessage: function () {
+		var title = this.data.classified.title
+
+		if (this.data.classified.jr_typeclas == 'second-hand-sales') {
+			title = "Charity sale: \"" + title + "\""
+		}
+		return {
+			title,
+			imageUrl: this.data.classified.pictures[0],
+			success: function (res) {},
+			fail: function (res) {}
+		}
+	},
+	onShareTimeline: function () {
+		var title = this.data.classified.title
+
+		if (this.data.classified.jr_typeclas == 'second-hand-sales') {
+			title = "Charity sale: \"" + title + "\""
+		}
+		return {
+			title,
+			imageUrl: this.data.classified.pictures[0],
+			success: function (res) {},
+			fail: function (res) {}
+		}
+	}
 })

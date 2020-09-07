@@ -73,20 +73,7 @@ Page({
         var pos = e.detail.cursor
         var v = value
 
-        if (field == 'price') {
-            v = parseInt(value.replace('.', ''), 10) + ""
-            value = v
-            if (v.length == 1) {
-                v = '0.0' + v
-                pos = 4
-            } else if (v.length == 2) {
-                v = '0.' + v
-                pos = 4
-            } else {
-                v = v.substr(0, v.length - 2) + '.' + v.substr(v.length - 2, v.length)
-                pos = e.detail.cursor + 1
-            }
-        } else if (field == 'point_toget') {
+        if (field == 'point_toget') {
             if (value > 10) {
                 value = 10
                 v = 10
@@ -288,6 +275,13 @@ Page({
      * Called when user click on the top right corner to share
      */
     onShareAppMessage: function() {
-
+        return {
+            title: "Add a ticket"
+        }
+    },
+    onShareTimeline() {
+        return {
+            title: "Add a ticket"
+        }
     }
 })

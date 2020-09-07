@@ -3,11 +3,9 @@
         "menu": "../../componants/menu",
         "review": "../../componants/review",
         "art": "../../componants/art",
-        "event": "../../componants/event",
+        "classified": "../../componants/classified",
         "gallery": "../../componants/gallery",
-        "wux-skeleton": "../../dist/skeleton/index",
-        "wux-skeleton-paragraph": "../../dist/skeleton-paragraph/index",
-        "wux-search-bar": "../../dist/search-bar/index",
-        "ticket": "../../componants/ticketCom"
+        "ticket": "../../componants/ticketCom",
+        "wux-popover": "../../dist/popover/index"
     }
 }

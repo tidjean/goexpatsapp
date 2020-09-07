@@ -1,5 +1,5 @@
 <wux-notification id="wux-notification" />
-<cu-custom bgColor="bg-blue" isCustom>
+<cu-custom bgColor="bg-blue" isCustom wx:if="{{!showFull}}">
 		<view slot="content">Poster</view>
 </cu-custom>
 <view class="container">
@@ -24,6 +24,8 @@
     <view class="separator"></view>
     <view class="form-group-title">Or Design your own poster with our models</view>
     <view class="separator"></view>
+    <wux-divider showText="{{false}}" />
+
 
     <view class="form-group-title">Choose a style</view>
     <view class='bulle'>
@@ -79,8 +81,8 @@
                 </view>
                 <view class="separator"></view>
 
-                <view class="btn-area">
-                    <button form-type='submit'>
+                <view class="btn-area wux-text--center margin-top-sm">
+                    <button form-type='submit'  class="cu-btn round bg-blue">
                         DESIGN!
                     </button>
                 </view>
@@ -93,7 +95,7 @@
             <view class="bulle" bindtap="openFinalDesign" data-pos="1">
                 <image src="{{picture1}}" mode="aspectFit"></image>
             </view>
-            <view wx:if="{{showFull}}" class="fullImage" bindlongpress="savePicture">
+            <view wx:if="{{showFull}}" class="fullImage" bindlongpress="savePicture" style="top:{{CustomBar}}px;">
                 <view class="close" bindtap="closeFull">X</view>
                 <image src="{{picture1}}" mode="aspectFit"></image>
                 <view class="butttomBlock">
@@ -113,6 +115,13 @@
                 </view>
             </view>
         </view>
-        <view class="separator"></view>
     </view>
 </view>
+
+<wux-popup visible="{{ askSavePerm }}" title="Authorization">
+    <view class="wux-text--left">
+        You need to allow to save to photo album and try again.
+    </view>
+    <view slot="footer" class="popup__button" bindtap="ShowPermission">OK</view>
+
+</wux-popup>

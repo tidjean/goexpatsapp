@@ -1,47 +1,51 @@
-<view class="actionRigth menu">
-        <view class='margin-top-sm'>
-                <button class="cu-btn cuIcon-message bg-white shadow black" bindtap="goMessage">
-                        <view class="cu-tag badge" wx:if="{{nbMessage > 0}}">{{nbMessage}}</view>
-                </button>
-                <view class="text-gray text-xs">Messages</view>
-        </view>
-        <view class='margin-top-sm'>
-                <button class="cu-btn  cuIcon-share bg-white shadow black" open-type="share"></button>
-                <view class="text-gray text-xs">Share</view>
-        </view>
-        <view  class='margin-top-sm' bindtap='moderations' wx:if="{{isAdmin}}">
-                <button class="cu-btn cuIcon-service bg-white shadow black"></button>
-                <view class="text-gray text-xs">Moderation</view>
-        </view>
-        <view  class='margin-top-sm' bindtap='report' wx:else>
-                <button class="cu-btn cuIcon-servie bg-blue shadow"></button>
-                <view class="text-gray text-xs">Contact us</view>
-        </view>
+<view class="actionRigth menu" wx:if="{{!showAccountPopup && !showShareMenu && !displayAdd}}">
+    <navigator class='margin-top-sm' wx:if="{{nbMessage > 0}}" url="/pages/messages/messages">
+        <button class="cu-btn cuIcon-message bg-white shadow black">
+            <view class="cu-tag badge">{{nbMessage}}</view>
+        </button>
+        <view class="text-gray text-xs">Messages</view>
+    </navigator>
+    <view class='margin-top-sm' wx:if="{{noShare}}" bindtap="share">
+        <button class="cu-btn  cuIcon-share bg-white shadow black"></button>
+        <view class="text-gray text-xs">Share</view>
+    </view>
+    <navigator class='margin-top-sm' wx:if="{{isAdmin}}" url="/pages/moderation/moderation">
+        <button class="cu-btn cuIcon-service bg-white shadow black"></button>
+        <view class="text-gray text-xs">Moderation</view>
+    </navigator>
+    <view class='margin-top-sm' bindtap="showLogin" wx:elif="{{uid == 0 || uid == ''}}">
+        <button class="cu-btn cuIcon-service bg-white shadow"></button>
+        <view class="text-gray text-xs">Contact us</view>
+    </view>
+    <navigator class='margin-top-sm' wx:else url="/pages/messages/message?uid={{support}}" bindcomplete="test">
+        <button class="cu-btn cuIcon-service bg-white shadow"></button>
+        <view class="text-gray text-xs">Contact us</view>
+    </navigator>
 </view>
 
 <wux-popup closable visible="{{ displayAdd }}" title="Choose your content's type" bind:close="onClose">
-        <wux-cell-group>
-                <wux-cell bindtap="addListing" data-type="place">
-                        <!-- <wux-icon type="md-add" size="24" color="red" />  -->
-                        Add a place
-                </wux-cell>
-                <wux-cell bindtap="addListing" data-type="event">
-                        <!-- <wux-icon type="md-add" size="24" color="red" />  -->
-                        Add a event
-                </wux-cell>
-                <wux-cell bindtap="addListing" data-type="classified">
-                        <!-- <wux-icon type="md-add" size="24" color="red" />  -->
-                        Add a classified
-                </wux-cell>
-                <wux-cell bindtap="addListing" data-type="review">
-                        <!-- <wux-icon type="md-add" size="24" color="red" />  -->
-                        Add a review
-                </wux-cell>
-                <wux-cell bindtap="addListing" data-type="sell">
-                        <!-- <wux-icon type="md-add" size="24" color="red" />  -->
-                        Add a sell
-                </wux-cell>
-        </wux-cell-group>
+    <wux-cell-group>
+        <wux-cell bindtap="addListing" wux-class="addMenu" data-type="place">
+            <wux-icon type="md-home" size="24" color="#ef473a" />
+            Add a place
+        </wux-cell>
+        <wux-cell bindtap="addListing" wux-class="addMenu" data-type="event">
+            <wux-icon type="md-time" size="24" color="#387ef5" />
+            Add a event
+        </wux-cell>
+        <wux-cell bindtap="addListing" wux-class="addMenu" data-type="classified">
+            <wux-icon type="md-pricetags" size="24" color="green" />
+            Add a classified
+        </wux-cell>
+        <wux-cell bindtap="addListing" wux-class="addMenu" data-type="review">
+            <wux-icon type="md-chatbubbles" size="24" color="orange" />
+            Add a review
+        </wux-cell>
+        <wux-cell bindtap="addListing" wux-class="addMenu" data-type="sell">
+            <wux-icon type="md-cash" size="24" color="#886aea" />
+            Add a sell <view class="cu-tag badge sellNew">New</view>
+        </wux-cell>
+    </wux-cell-group>
 </wux-popup>
 
 <view class="outBox" wx:if="{{position == 'top'}}" bindtap="openClose">
@@ -49,95 +53,231 @@
 
 <view id="fixBMenu" class="fixBMenu">
 
-        <view class="cu-bar tabbar  bg-white">
-                <view class="action text-gray" bindtap="openClose">
-                        <view class="cuIcon-list"></view>
-                        Menu
-                </view>
-                <view class="action text-gray" bindtap="goEbay">
-                        <view class="cuIcon-shop">
-                                <view class="cu-tag badge">New</view>
-                        </view>
-                        Flea Market
-                </view>
-                <view class="action text-gray add-action" bindtap="goAddListing">
-                        <button class="cu-btn cuIcon-add bg-blue shadow"></button>
-                        Add
-                </view>
-                <view class="action text-gray" bindtap="goTickets">
-                        <view class="cuIcon-pay">
-                                <!-- <view class="cu-tag badge">99</view> -->
-                        </view>
-                        Wallet
-                </view>
-                <view class="action text-gray" bindtap="goMyaccount">
-                        <view class="cu-avatar round" style="background-image:url({{accountImg}});">
-                                <view class="cu-tag badge" wx:if="{{nbNotic > 0}}">{{nbNotic}}</view>
-                        </view>
-                        Account
-                </view>
+    <view class="cu-bar tabbar  bg-white">
+        <view class="action text-gray" bindtap="openClose">
+            <view class="cuIcon-list"></view>
+            Menu
         </view>
+        <navigator class="action text-gray" url="/pages/classifieds/sells">
+            <view class="cuIcon-shop">
+                <view class="cu-tag badge">New</view>
+            </view>
+            Flea Market
+        </navigator>
+        <view class="action text-gray add-action" bindtap="goAddListing">
+            <button class="cu-btn cuIcon-add {{market? 'marketColor':'bg-blue'}} shadow"></button>
+            Add
+        </view>
+        <navigator class="action text-gray" url="/pages/tickets/tikets" wx:if="{{!market}}">
+            <view class="cuIcon-pay">
+                <!-- <view class="cu-tag badge">99</view> -->
+            </view>
+            Wallet
+        </navigator>
+        <!-- <navigator class="action text-gray" url="/pages/classifieds/swap" wx:else>
+			<view>
+				<image mode="aspectFill" class="imgSwap" src="/pictures/menu/swap.png"> </image>
+			</view>
+			swap
+        </navigator> -->
+        <navigator class="action text-gray" url="/pages/account/shop?id={{uid}}" wx:else>
+            <view class="cuIcon-goods">
+                <view class="cu-tag badge">{{nbStuff}}</view>
+            </view>
+            My stuff
+        </navigator>
+        <view class="action text-gray" bindtap="goMyaccount" wx:if="{{uid > 0}}">
+            <view class="cu-avatar round" style="background-image:url({{accountImg}});">
+                <view class="cu-tag badge" wx:if="{{nbNotic > 0}}">{{nbNotic}}</view>
+            </view>
+            Account
+        </view>
+        <view class="action text-gray" bindtap="goMyaccount" wx:else>
+            <view>
+                <image mode="aspectFill" class="imgAccount" src="/pictures/menu/account.svg"> </image>
+            </view>
+            Account
+        </view>
+    </view>
 
 
 </view>
 
-<view animation="{{animationData}}" class="menu_bottom" disable-scroll="{{true}}" bindtouchmove="slide" style="bottom:-220px">
+<login display="{{login}}" content="Please login to manage your content." quit />
+<login display="{{login2}}" content="Please login to contact our support." quit />
 
-        <view id="mainmenu">l
-                <view class="emptyblue" animation="{{animationMh}}">
-                </view>
+<view animation="{{animationData}}" class="menu_bottom" disable-scroll="{{true}}" bindtouchmove="slide"
+    style="bottom:-220px">
+
+    <view id="mainmenu">
+        <view class="emptyblue" animation="{{animationMh}}">
+        </view>
+    </view>
+
+    <view id="submenu" class="submenu">
+        <view class="separator"></view>
+
+        <view class="text-center">
+            <button class="cuIcon-homefill text-blue homeBtn" bindtap="toHome"></button>
+            <wux-search-bar clear placeholder="Search" cancelText="Cancel"
+            class="search  {{market? 'marketColorSearch':''}}" bind:confirm="search" wux-class="search" />
+            <view class="separator"></view>
         </view>
 
-        <view id="submenu" class="submenu">
-                <view class="separator"></view>
-
-                <wux-search-bar clear placeholder="Search" cancelText="Cancel" class="search" bind:confirm="search" wux-class="search" />
-                <view class="separator"></view>
-
-                <view class='menu'>
-                        <view class='line'>
-                                <view bindtap="goPlaces" class="menu-item">
-                                        <image src="../pictures/menu/places.svg"></image>
-                                </view>
-                                <view bindtap="goEvents" class="menu-item">
-                                        <image src="../pictures/menu/events.svg"></image>
-                                </view>
-                                <view bindtap="goReviews" class="menu-item">
-                                        <image src="../pictures/menu/reviews.svg"></image>
-                                </view>
-                                <view bindtap="goGroup" class="menu-item">
-                                        <image src="../pictures/menu/groups.svg"></image>
-                                </view>
-                        </view>
-                        <view class='line'>
-                                <view bindtap="goJobs" class="menu-item">
-                                        <image src="../pictures/menu/joboff.svg"></image>
-                                </view>
-                                <view bindtap="goPersonales" class="menu-item">
-                                        <image src="../pictures/menu/personals.svg"></image>
-                                </view>
-                                <view bindtap="goRoomate" class="menu-item">
-                                        <image src="../pictures/menu/roommate.svg"></image>
-                                </view>
-                                <view bindtap="goJobSeeker" class="menu-item">
-                                        <image src="../pictures/menu/jobseek.svg"></image>
-                                </view>
-                        </view>
-                        <view class='line'>
-                                <view bindtap="goBusiness" class="menu-item">
-                                        <image src="../pictures/menu/business.svg"></image>
-                                </view>
-                                <view bindtap="goHowto" class="menu-item">
-                                        <image src="../pictures/menu/howto.svg"></image>
-                                </view>
-                                <view bindtap="goWhat" class="menu-item">
-                                        <image src="../pictures/menu/whatsup.svg"></image>
-                                </view>
-                                <view bindtap="goLifestyle" class="menu-item">
-                                        <image src="../pictures/menu/lifestyle.svg"></image>
-                                </view>
-                        </view>
-                        <view class="separator"></view>
+        <view class='menu text-gray'>
+            <view class='line'>
+                <view bindtap="goPlaces" class="menu-item">
+                    <image src="../pictures/menu/places.svg"></image>
+                    Places
                 </view>
+                <view bindtap="goEvents" class="menu-item">
+                    <image src="../pictures/menu/events.svg"></image>
+                    Events
+                </view>
+                <view bindtap="goReviews" class="menu-item">
+                    <image src="../pictures/menu/reviews.svg"></image>
+                    Reviews
+                </view>
+                <view bindtap="goGroup" class="menu-item">
+                    <image src="../pictures/menu/groups.svg"></image>
+                    Groups
+                </view>
+            </view>
+            <view class='line'>
+                <view bindtap="goJobs" class="menu-item">
+                    <image src="../pictures/menu/joboff.svg"></image>
+                    Jobs Offers
+                </view>
+                <view bindtap="goPersonales" class="menu-item">
+                    <image src="../pictures/menu/personals.svg"></image>
+                    Personals
+                </view>
+                <view bindtap="goRoomate" class="menu-item">
+                    <image src="../pictures/menu/roommate.svg"></image>
+                    Rommate
+                </view>
+                <view bindtap="goJobSeeker" class="menu-item">
+                    <image src="../pictures/menu/jobseek.svg"></image>
+                    Jobs seekers
+                </view>
+            </view>
+            <view class='line'>
+                <view bindtap="goBusiness" class="menu-item">
+                    <image src="../pictures/menu/business.svg"></image>
+                    Business
+                </view>
+                <view bindtap="goHowto" class="menu-item">
+                    <image src="../pictures/menu/howto.svg"></image>
+                    How To
+                </view>
+                <view bindtap="goWhat" class="menu-item">
+                    <image src="../pictures/menu/whatsup.svg"></image>
+                    What's Up
+                </view>
+                <view bindtap="goLifestyle" class="menu-item">
+                    <image src="../pictures/menu/lifestyle.svg"></image>
+                    Lifestyle
+                </view>
+            </view>
+            <view class="separator"></view>
         </view>
+    </view>
+</view>
+
+
+<!-- ACCOUNT MENU -->
+<view class="backgroundAccount {{showAccountPopup? 'popupActive':''}}" bindtap="closePop">
+</view>
+<view
+    class="cu-list menu card-menu margin-top-xl margin-bottom-xl shadow-lg radius accountMenu {{showAccountPopup? 'popupActive':''}}">
+    <view class="cu-item">
+        <view class="cu-avatar round" style="background-image:url({{accountImg}});">
+        </view>
+        <view class="content text-gray padding-left">
+            {{userName}}
+        </view>
+    </view>
+    <view class="cu-item arrow">
+        <navigator class="content" url="/pages/account/editProfile" hover-class="none">
+            <text class="cuIcon-profilefill text-gray"></text>
+            <text class="text-grey">Edit profile</text>
+        </navigator>
+    </view>
+    <view class="cu-item arrow">
+        <navigator class="content" url="/pages/account/content?content=content" hover-class="none">
+            <text class="cuIcon-formfill text-green"></text>
+            <text class="text-grey">My content</text>
+        </navigator>
+    </view>
+    <view class="cu-item arrow">
+        <navigator class="content" url="/pages/account/content?content=favorite" hover-class="none">
+            <text class="cuIcon-favorfill text-yellow"></text>
+            <text class="text-grey">My favorites</text>
+        </navigator>
+    </view>
+    <view class="cu-item arrow">
+        <navigator class="content" url="/pages/account/notifications" hover-class="none">
+            <text class="cuIcon-notificationfill text-blue"></text>
+            <text class="text-grey">Notifications</text>
+            <view wx:if="{{nbNotification > 0}}" class="cu-tag round bg-red sm">{{nbNotification}}
+            </view>
+        </navigator>
+    </view>
+    <view class="cu-item arrow">
+        <navigator class="content" url="/pages/messages/messages" hover-class="none">
+            <text class="cuIcon-messagefill text-green"></text>
+            <text class="text-grey">My messages</text>
+            <view wx:if="{{nbMessage > 0}}" class="cu-tag round bg-red sm">{{nbMessage}}</view>
+        </navigator>
+    </view>
+    <view class="cu-item arrow">
+        <navigator class="content" url="/pages/account/shop?id={{uid}}" hover-class="none">
+            <text class="cuIcon-goods text-red"></text>
+            <text class="text-grey">My stuff</text>
+            <view wx:if="{{nbStuff}}" class="cu-tag round bg-red sm">{{nbStuff}}</view>
+        </navigator>
+    </view>
+    <view class="cu-item arrow">
+        <navigator class="content" url="/pages/tickets/tikets">
+            <text class="cuIcon-pay text-green"></text>
+            <text class="text-grey">Wallet/Promotion</text>
+        </navigator>
+    </view>
+</view>
+
+<!-- share MENU -->
+<view class="backgroundAccount {{showShareMenu? 'popupActive':''}}" bindtap="closePop">
+</view>
+<view
+    class="cu-list menu card-menu margin-top-xl margin-bottom-xl shadow-lg radius accountMenu {{showShareMenu? 'popupActive':''}}">
+    <button class="cu-item arrow btnShare" open-type="share">
+        <view class="content">
+            <text class="cuIcon-share"></text>
+            <text class="text-grey">Share with your friends</text>
+        </view>
+    </button>
+    <view class="cu-item arrow" wx:if="{{showShareMoment}}">
+        <view class="content" bindtap="showShareMoment" hover-class="none">
+            <image src="/pictures/menu/wechatmoment.png"></image>
+            <text class="text-grey">Share on moment</text>
+        </view>
+    </view>
+    <view class="cu-item arrow" wx:if="{{isListing}}">
+        <navigator class="content" url="/pages/moment/moment?id={{lid}}" hover-class="none">
+            <text class="cuIcon-pic"></text>
+            <text class="text-grey">Create a poster</text>
+        </navigator>
+    </view>
+    <view class="cu-item arrow" bindtap="getQrcode">
+        <view class="content">
+            <text class="cuIcon-qrcode"></text>
+            <text class="text-grey">Get qrcode</text>
+        </view>
+    </view>
+    <view class="cu-item arrow" bindtap="getLink">
+        <view class="content">
+            <text class="cuIcon-link"></text>
+            <text class="text-grey">Get Link code</text>
+        </view>
+    </view>
 </view>

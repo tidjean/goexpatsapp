@@ -37,14 +37,13 @@
                 "pages/addListing/event3",
                 "pages/addListing/review1",
                 "pages/addListing/review2",
-                "pages/addListing/classified1",
                 "pages/addListing/classified2",
                 "pages/moderation/moderation",
                 "pages/tickets/scan",
                 "pages/tickets/addUser",
                 "pages/tickets/addTicket",
                 "pages/tickets/addTicket2",
-                "pages/account/profil",
+                "pages/account/shop",
                 "pages/messages/messages",
                 "pages/messages/message",
                 "pages/classifieds/swap",
@@ -60,11 +59,6 @@
                 "navigationBarTextStyle": "white",
                 "navigationStyle": "custom"
         },
-        "navigateToMiniProgramAppIdList": [
-                "wxaf35009675aa0b2a",
-                "wx4e3c6003bcc2dbe8",
-                "wx33390b5108810691"
-        ],
         "permission": {
                 "scope.userLocation": {
                         "desc": "Allow access to your location?"
@@ -86,11 +80,10 @@
                 "art": "/componants/art",
                 "event": "/componants/event",
                 "classified": "/componants/classified",
-                "gallery": "../../componants/gallery",
+                "gallery": "/componants/gallery",
                 "list": "/componants/listing",
-                "user": "../../componants/userComponant",
+                "user": "/componants/user/userComponant",
                 "menu": "/componants/menu",
-                "menuMarket": "/componants/menuMarket",
                 "review": "/componants/review",
                 "wux-cell-group": "/dist/cell-group/index",
                 "wux-cell": "/dist/cell/index",
@@ -117,6 +110,8 @@
                 "wux-input-number": "/dist/input-number/index",
                 "wux-image": "/dist/image/index",
                 "cu-custom": "/componants/cu-custom/cu-custom",
-                "wux-tag": "../../dist/tag/index"
+                "wux-tag": "/dist/tag/index",
+                "wux-steps": "/dist/steps/index",
+                "wux-step": "/dist/step/index"
         }
 }

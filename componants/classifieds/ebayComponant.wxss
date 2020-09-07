@@ -8,7 +8,7 @@
         margin: 4px 4px;
         position: relative;
         padding-bottom: 5px;
-        
+
         border-top-left-radius: 6px;
         border-top-right-radius: 6px;
 }
@@ -61,7 +61,14 @@
 
 .title {
         height: 30px;
-        font-size: 12px;
+        font-size: 14px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        overflow: hidden;
+}
+
+.cu-bar .content.fullwidth {
+        width: 100%;
 }
 
 .user {
@@ -108,6 +115,5 @@
         position: absolute;
         bottom: 5px;
         right: 11px;
-        z-index: 9;
         padding: 5px;
 }

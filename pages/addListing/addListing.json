@@ -13,8 +13,6 @@
         "wux-accordion": "../../dist/accordion/index",
         "wux-divider": "../../dist/divider/index",
         "wux-switch": "../../dist/switch/index",
-        "wux-steps": "../../dist/steps/index",
-        "wux-step": "../../dist/step/index",
         "wux-radio-group": "../../dist/radio-group/index",
         "wux-radio": "../../dist/radio/index",
         "wux-slider": "../../dist/slider/index"

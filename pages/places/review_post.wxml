@@ -1,7 +1,11 @@
 <wux-notification id="wux-notification" />
+<cu-custom bgColor="bg-blue" isCustom>
+    <view slot="content">Post review</view>
+</cu-custom>
 <view class="container">
-    <login display="{{login}}" content="Please login to manage your content." quit/>
+    <login display="{{login}}" content="Please login to manage your content."/>
     <notification display="{{notification}}" redirection="{{redirection}}" anonymous="{{anonymous}}"/>
+    <view class="separator"></view>
 
     <form bindsubmit="formSubmit">
         <view class="inputContnaire first left">
@@ -13,22 +17,23 @@
 
         <wux-cell-group wx:if="{{review == 1}}" title="Rating">
             <wux-cell>
-                Please rate the above criteria from 1 to 5. Choose zero for non relevant criteria by double tapping.
+                Please rate the above criteria from 1 to 5.
+                Choose zero for non relevant criteria by double tapping.
             </wux-cell>
             <wux-cell title="Environmement" hover-class="none">
-                <wux-rater controlled slot="footer" allow-touch-move allow-clear default-value="{{ rating.environment }}" value="{{ rating.environment }}" bind:change="bindchangeStars" id="environment" />
+                <wux-rater max="5" controlled slot="footer" allow-touch-move allow-clear value="{{ rating.environment }}" bind:change="bindchangeStars" id="environment" />
             </wux-cell>
             <wux-cell title="Quality" hover-class="none">
-                <wux-rater controlled slot="footer" allow-touch-move allow-clear default-value="{{ rating.quality }}" value="{{ rating.quality }}" bind:change="bindchangeStars" id="quality" />
+                <wux-rater max="5" controlled slot="footer" allow-touch-move allow-clear value="{{ rating.quality }}" bind:change="bindchangeStars" id="quality" />
             </wux-cell>
             <wux-cell title="Service" hover-class="none">
-                <wux-rater controlled slot="footer" allow-touch-move allow-clear default-value="{{ rating.service }}" value="{{ rating.service }}" bind:change="bindchangeStars" id="service" />
+                <wux-rater max="5" controlled slot="footer" allow-touch-move allow-clear value="{{ rating.service }}" bind:change="bindchangeStars" id="service" />
             </wux-cell>
             <wux-cell title="Price" hover-class="none">
-                <wux-rater controlled slot="footer" allow-touch-move allow-clear default-value="{{ rating.price }}" value="{{ rating.price }}" bind:change="bindchangeStars" id="price" />
+                <wux-rater max="5" controlled slot="footer" allow-touch-move allow-clear value="{{ rating.price }}" bind:change="bindchangeStars" id="price" />
             </wux-cell>
             <wux-cell title="Expatready" hover-class="none">
-                <wux-rater controlled slot="footer" allow-touch-move allow-clear default-value="{{ rating.expatready }}" value="{{ rating.expatready }}" bind:change="bindchangeStars" id="expatready" />
+                <wux-rater max="5" controlled slot="footer" allow-touch-move allow-clear value="{{ rating.expatready }}" bind:change="bindchangeStars" id="expatready" />
             </wux-cell>
         </wux-cell-group>
         <view class="separator" wx:if="{{review}}"></view>
@@ -60,8 +65,8 @@
         </view>
         <view class="separator"></view>
 
-        <view class="btn-area">
-            <button form-type='submit'>
+        <view class="btn-area  wux-text--center">
+            <button form-type='submit' class="cu-btn round bg-blue">
                 Submit my review
             </button>
         </view>

@@ -138,16 +138,6 @@
     display: inline;
 }
 
-.attending {
-    max-height: 100px;
-    overflow: hidden;
-}
-
-.attending.open {
-    height: auto;
-    max-height: 100%;
-}
-
 .collapseButton {
     width: 46px;
     transform: rotate(90deg);

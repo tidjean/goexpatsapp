@@ -7,9 +7,15 @@ Page({
      * Page initial data
      */
     data: {
-
+        support:app.globalData.support
     },
     goNotificaion(e) {
+        console.log(e.currentTarget.dataset)
+        if (e.currentTarget.dataset.type == 'message') {
+            wx.navigateTo({
+              url: '/pages/messages/message?uid=' + e.currentTarget.dataset.id,
+            })
+        }
         wx.navigateTo({
             url: '../page/go?id=' + e.currentTarget.dataset.id,
         })

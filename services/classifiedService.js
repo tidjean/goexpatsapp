@@ -101,7 +101,14 @@ function buy(id, fnRet = function () {}) {
                                     showCancel: false,
                                     confirmText: "Ok",
                                     success: function (res2) {
-                                        app.refresh()
+                                        wx.requestSubscribeMessage({
+                                            tmplIds: [
+                                                app.globalData.subscription['message'],
+                                            ],
+                                            complete: function () {
+                                                app.refresh()
+                                            }
+                                        })
                                     }
                                 });
                             },
@@ -193,7 +200,7 @@ function setSwapAction(id, toId, action, fnExec = function () {}) {
         success: function (res) {
             app.loading(false)
             if (res.data.success) {
-                fnExec(res.data.obj)
+                fnExec(res.data)
             } else {
                 wx.showModal({
                     title: 'Error',
@@ -206,14 +213,14 @@ function setSwapAction(id, toId, action, fnExec = function () {}) {
     });
 }
 
-function changeSwapActionStatus(id, status) {
+function changeSwapActionStatus(id, status, fnExec = function () {}) {
     // app.loading()
     app.callApi({
         url: 'object=classified&action=changeSwapActionStatus&id=' + id + '&status=' + status,
         success: function (res) {
             app.loading(false)
             if (res.data.success) {
-                // fnExec(res.data.obj)
+                fnExec(res.data)
             } else {
                 wx.showModal({
                     title: 'Error',
@@ -225,6 +232,44 @@ function changeSwapActionStatus(id, status) {
         }
     });
 }
+
+function getClassifiedType(fnExec = function () {}) {
+    var types = wx.getStorageSync('classifiedTypes') || []
+    if (types.length == 0) {
+        app.callApi({
+            url: 'object=classified&action=getMainTagsAPI',
+            success: function (res) {
+                wx.setStorageSync('classifiedTypes', res.data.obj)
+                app.loading(false)
+                fnExec(res.data.obj)
+            },
+        })
+    } else {
+        app.loading(false)
+        fnExec(types)
+    }
+}
+
+function validateCharity(id, fnExec = function () {}) {
+    app.callApi({
+        url: 'object=classified&action=validateCharitySell&id=' + id,
+        success: function (res) {
+            app.loading(false)
+            if (res.data.success){
+                fnExec(res.data)
+            } else {
+                wx.showModal({
+                    title: 'Error',
+                    content: res.data.message,
+                    showCancel: false,
+                    confirmText: 'Ok'
+                })
+            }
+        },
+    })
+}
+
+
 module.exports.getClassified = getClassified;
 module.exports.getCategories = getCategories;
 module.exports.getCharities = getCharities;
@@ -234,3 +279,5 @@ module.exports.getMyItemToSwap = getMyItemToSwap;
 module.exports.getItemToSwap = getItemToSwap;
 module.exports.setSwapAction = setSwapAction;
 module.exports.changeSwapActionStatus = changeSwapActionStatus;
+module.exports.getClassifiedType = getClassifiedType;
+module.exports.validateCharity = validateCharity;

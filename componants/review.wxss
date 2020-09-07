@@ -36,5 +36,26 @@
 }
 
 .marginT {
-        margin-bottom: 5px;
+        margin-bottom: 30rpx;
+}
+
+.content {
+        margin-left: 30rpx;
+}
+
+.cu-card,
+.cu-card>.cu-item,
+.cu-list.menu-avatar,
+.cu-item {
+        overflow: initial !important;
+}
+
+.cu-list.menu-avatar>.cu-item {
+        transform: initial;
+}
+
+.cu-list.menu-avatar>.cu-item .content .cu-tag.sm {
+        font-weight: 900;
+        font-size: 20rpx;
+        height: 32rpx;
 }

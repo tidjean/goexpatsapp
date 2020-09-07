@@ -3,23 +3,28 @@
 
 <view class="container">
 	<view class="separator"></view>
+	<wux-steps>
+		<wux-step status="process" content="Main informations"></wux-step>
+		<wux-step status="wait" content="extra informations"></wux-step>
+		<wux-step status="wait" content="Completed"></wux-step>
+	</wux-steps>
+	<wux-divider show-text="{{ false }}" />
+
 	<view class="title1">
 		Place type:
 	</view>
 	<view class="bulle">
 		<radio-group bindchange="checkboxChange">
-			<view wx:for="{{itemsPlace1}}" class="checkbox">
-				<label>
-					<radio value="{{item.value}}" checked="{{item.checked}}" color="assertive" />{{item.text}}
-				</label>
-			</view>
+			<label wx:for="{{itemsPlace1}}" class="radio">
+				<radio value="{{item.value}}" checked="{{item.checked}}" color="#4878c0" class="blue" />{{item.text}}
+			</label>
 		</radio-group>
 	</view>
 	<view class="separator"></view>
 
 	<view class="btn-area wux-text--center" wx:if="{{!skip}}">
 		<button bindtap="validPlace1" class="cu-btn round bg-blue">
-			Next
+			Next 2/2
 		</button>
 	</view>
 	<view class="separator"></view>

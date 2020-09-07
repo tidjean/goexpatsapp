@@ -1,0 +1,7 @@
+{
+    "component": true,
+    "usingComponents": {
+        "wux-popover": "../../dist/popover/index",
+        "userMenu": "../../componants/user/userMenu"
+    }
+}

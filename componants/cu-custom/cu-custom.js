@@ -1,4 +1,4 @@
-const app = getApp();
+const app = getApp()
 Component({
   /**
    * 组件的一些选项
@@ -14,7 +14,7 @@ Component({
     bgColor: {
       type: String,
       default: ''
-    }, 
+    },
     isCustom: {
       type: [Boolean, String],
       default: false
@@ -45,14 +45,30 @@ Component({
    */
   methods: {
     BackPage() {
-      wx.navigateBack({
-        delta: 1
-      });
+      var pages = getCurrentPages()
+      if (pages.length > 1) {
+        wx.navigateBack({
+          delta: 1
+        });
+      } else {
+        if (pages[0].route != "pages/index/index") {
+          wx.reLaunch({
+            url: '/pages/index/index',
+          })
+        }
+      }
     },
-    toHome(){
+    toHome() {
       wx.reLaunch({
         url: '/pages/index/index',
       })
     }
+  },
+  ready() {
+    this.setData({
+      StatusBar: app.globalData.StatusBar,
+      CustomBar: app.globalData.CustomBar,
+      Custom: app.globalData.Custom
+    })
   }
 })

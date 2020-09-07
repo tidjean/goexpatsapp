@@ -1,9 +1,18 @@
 <wux-notification id="wux-notification" />
-<notification display="{{notification}}" />
+<notification display="{{notification}}" review/>
 <cu-custom bgColor="bg-blue" isCustom></cu-custom>
 
 <view class="container no-padding">
-	<wux-search-bar clear placeholder="Search" bind:confirm="searchListing" cancelText="" />
+
+	<view class="separator"></view>
+	<wux-steps>
+		<wux-step status="process" content="Main informations"></wux-step>
+		<wux-step status="wait" content="extra informations"></wux-step>
+		<wux-step status="wait" content="Completed"></wux-step>
+	</wux-steps>
+	<wux-divider show-text="{{ false }}" />
+
+	<wux-search-bar wux-class="noblueSearchBar" focus clear placeholder="Tape a place to review" bind:confirm="searchListing" cancelText="" />
 
 	<!-- RESULTS -->
 	<wux-accordion-group title="Results:" accordion wx:if="{{items.places.length > 0 || items.events.length > 0 || items.articles.length > 0 || items.classifieds.length > 0}}">

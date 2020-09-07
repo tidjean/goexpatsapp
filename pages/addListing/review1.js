@@ -182,7 +182,7 @@ Page({
 
                         //upload the images if there is some
                         var images = wx.getStorageSync('images')
-                        removeStorageSync('images')
+                        wx.removeStorageSync('images')
 
                         if (images.length) {
                             var type = '';

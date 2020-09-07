@@ -88,5 +88,6 @@ Page({
      */
     onShareAppMessage: function() {
 
-    }
+    },
+    onShareTimeline(){}
 })

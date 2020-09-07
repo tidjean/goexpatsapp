@@ -193,39 +193,35 @@
     }
 
     function getUnreadNotification() {
-        if (!app.globalData.getNotification) {
-            getUser(function (userData) {
-                app.callApi({
-                    url: 'object=user&action=getUnreadNotification',
-                    success: function (res2) {
-                        if (res2.data.success) {
-                            var closeNotification = $wuxNotification().show({
-                                title: 'Review completed : ' + res2.data.obj.title + ' - ' + res2.data.obj.date,
-                                text: res2.data.obj.message,
-                                duration: 8000,
-                                data: res2.data.obj,
-                                onClick(data) {
-                                    wx.navigateTo({
-                                        url: '../page/go?id=' + data.lid,
-                                        complete: (r) => console.log(r)
-                                    })
-                                },
-                            })
-                            closeNotification.then(() => {
-                                getUnreadNotification()
-                                console.log('success')
-                            })
-                        } else {
-                            app.globalData.getNotification = false
-                        }
-                    }
-                })
-            })
-        }
-
-        function subscription() {
-            //fyzLcNHbdGKHFh-PA6p6RtXk4doDWGb3N4rSTswUx4U
-        }
+        // if (!app.globalData.getNotification) {
+        //     getUser(function (userData) {
+        //         app.callApi({
+        //             url: 'object=user&action=getUnreadNotification',
+        //             success: function (res2) {
+        //                 if (res2.data.success) {
+        //                     var closeNotification = $wuxNotification().show({
+        //                         title: 'Review completed : ' + res2.data.obj.title + ' - ' + res2.data.obj.date,
+        //                         text: res2.data.obj.message,
+        //                         duration: 8000,
+        //                         data: res2.data.obj,
+        //                         onClick(data) {
+        //                             wx.navigateTo({
+        //                                 url: '../page/go?id=' + data.lid,
+        //                                 complete: (r) => console.log(r)
+        //                             })
+        //                         },
+        //                     })
+        //                     closeNotification.then(() => {
+        //                         getUnreadNotification()
+        //                         console.log('success')
+        //                     })
+        //                 } else {
+        //                     app.globalData.getNotification = false
+        //                 }
+        //             }
+        //         })
+        //     })
+        // }
     }
 
     function getShop(uid, fnExec = function () {}) {
@@ -252,12 +248,23 @@
     }
 
     function userGetNbNotification(fnExec = function () {}) {
-        app.callApi({
-            url: 'object=user&action=getNotificationNB',
-            success: (res) => {
-                if (res.data.success) {
-                    fnExec(res.data.obj)
+        getUser(userData => {
+            if (userData.account == 'registered') {
+                app.callApi({
+                    url: 'object=user&action=getNotificationNB',
+                    success: (res) => {
+                        if (res.data.success) {
+                            fnExec(res.data.obj)
+                        }
+                    }
+                })
+            } else {
+                var ret = {
+                    notification: 0,
+                    message: 0,
+                    stuff: 0
                 }
+                fnExec(ret)
             }
         })
     }
@@ -274,6 +281,68 @@
             }
         })
     }
+
+    function getCOntactClassfied(fnExec = function () {}) {
+        app.callApi({
+            url: 'object=user&action=getCOntactClassfied',
+            success: function (res) {
+                fnExec(res.data.obj)
+                app.loading(false);
+            }
+        })
+    }
+
+    function getMyStuff(fnExec = function () {}) {
+        app.callApi({
+            url: 'object=classified&action=getMyStuff',
+            success: function (res) {
+                fnExec(res.data.obj)
+                app.loading(false);
+            }
+        })
+    }
+
+    function getAmountMoney(fnExec = function () {}) {
+        app.callApi({
+            url: 'object=wallet&action=getAmountAvailable',
+            success: function (res) {
+                fnExec(res.data.total)
+                app.loading(false);
+            }
+        })
+    }
+
+    function withdraw(fnExec = function () {}) {
+        app.loading()
+        app.callApi({
+            url: 'object=wallet&action=withdraw',
+            success: function (res) {
+                app.loading(false)
+                if (res.data.success) {
+                    wx.showModal({
+                        confirmText: 'Ok',
+                        content: 'You should received your money on your wechat wallet.',
+                        showCancel: false,
+                        title: 'Transaction complete',
+                        success: () => {
+                            fnExec()
+                        },
+                    })
+                } else {
+                    wx.showModal({
+                        confirmText: 'Ok',
+                        content: res.data.message,
+                        showCancel: false,
+                        title: 'Error',
+                        success: () => {
+                            fnExec()
+                        },
+                    })
+                }
+                fnExec(res.data.total)
+            }
+        })
+    }
     module.exports.getUser = getUser;
     module.exports.login = login;
     module.exports.createAccount = createAccount;
@@ -281,3 +350,7 @@
     module.exports.getShop = getShop;
     module.exports.userGetNbNotification = userGetNbNotification;
     module.exports.getNotification = getNotification;
+    module.exports.getCOntactClassfied = getCOntactClassfied;
+    module.exports.getMyStuff = getMyStuff;
+    module.exports.getAmountMoney = getAmountMoney;
+    module.exports.withdraw = withdraw;

@@ -21,3 +21,9 @@
     left: 0px;
     right: 0px;
 }
+.readmoreBtn {
+    width: 150px;
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+}

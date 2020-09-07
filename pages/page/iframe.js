@@ -73,5 +73,13 @@ Page({
             success: function (res) {},
             fail: function (res) {}
         }
+    },
+    onShareTimeline: function () {
+        return {
+            title: 'Article',
+            path: '/pages/page/iframe?url=' + encodeURIComponent(this.data.url) + "&title=" + this.data.title,
+            success: function (res) {},
+            fail: function (res) {}
+        }
     }
 })

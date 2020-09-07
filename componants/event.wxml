@@ -1,7 +1,7 @@
 <view class="cu-card case" data-id="{{art.id}}" bindtap="gotoEvent">
 	<view class="cu-item shadow">
-		<view class="image">
-			<image src="{{art.img}}" mode="widthFix"></image>
+		<view class="image1" wx:if="{{showImage}}">
+			<image class="imageEvent" src="{{art.img}}" mode="aspectFill"></image>
 		</view>
 		<view class="cu-list menu-avatar">
 			<view class="cu-item">

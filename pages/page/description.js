@@ -85,5 +85,12 @@ Page({
             success: function(res) {},
             fail: function(res) {}
         }
+    },
+    onShareTimeline: function() {
+        return {
+            title: this.data.title,
+            success: function(res) {},
+            fail: function(res) {}
+        }
     }
 })

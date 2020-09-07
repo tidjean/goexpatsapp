@@ -5,7 +5,11 @@ Component({
      */
     properties: {
         art: Object,
-        noaction: Boolean
+        noaction: Boolean,
+        showImage: {
+            type: Boolean,
+			value: true
+        }
     },
 
     /**

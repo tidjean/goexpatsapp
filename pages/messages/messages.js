@@ -1,4 +1,5 @@
 var messageService = require('../../services/messageService.js');
+var app =getApp()
 
 Page({
 

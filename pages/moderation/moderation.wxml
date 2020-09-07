@@ -1,30 +1,77 @@
 <wux-notification id="wux-notification" />
+<cu-custom bgColor="bg-blue" isCustom></cu-custom>
+
 <view class="container">
-        <menu/>
-        <wux-accordion-group title="Moderation:" accordion>
-                <wux-accordion title="Places ({{entries.places.length}})">
-                        <place wx:for="{{entries.places}}" wx:key="art.id" wx:for-item="art" art="{{art}}" data-id="{{art.id}}"></place>
-                </wux-accordion>
-                <wux-accordion title="Events ({{entries.events.length}})">
-                        <event wx:for="{{entries.events}}" wx:key="art.id" wx:for-item="art" art="{{art}}" data-id="{{art.id}}"></event>
-                </wux-accordion>
-                <wux-accordion title=" Articles ({{entries.articles.length}})">
-                        <art wx:for="{{entries.articles}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></art>
-                </wux-accordion>
-                <wux-accordion title=" Classifieds ({{entries.classifieds.length}})">
-                        <classified wx:for="{{entries.classifieds}}" wx:key="art.id" wx:for-item="art" art="{{art}}" data-id="{{art.id}}"></classified>
-                </wux-accordion>
+	<menu />
+	<wux-accordion-group title="Moderation:" accordion>
+		<wux-accordion title="Places ({{entries.places.length}})">
+			<place wx:for="{{entries.places}}" wx:key="art.id" wx:for-item="art" art="{{art}}" data-id="{{art.id}}">
+			</place>
+		</wux-accordion>
+		<wux-accordion title="Events ({{entries.events.length}})">
+			<event wx:for="{{entries.events}}" wx:key="art.id" wx:for-item="art" art="{{art}}" data-id="{{art.id}}">
+			</event>
+		</wux-accordion>
+		<wux-accordion title="Articles ({{entries.articles.length}})">
+			<art wx:for="{{entries.articles}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></art>
+		</wux-accordion>
+		<wux-accordion title="Classifieds ({{entries.classifieds.length}})">
+			<classified wx:for="{{entries.classifieds}}" wx:key="art.id" wx:for-item="art" art="{{art}}"
+				data-id="{{art.id}}"></classified>
+		</wux-accordion>
 
-                <wux-accordion title=" Reviews ({{entries.reviews.length}})">
-                        <view wx:for="{{entries.reviews}}" wx:key="art.id" wx:for-item="art">
-                                <review click art="{{art}}"></review>
-                        </view>
-                </wux-accordion>
+		<wux-accordion title="Reviews ({{entries.reviews.length}})">
+			<view wx:for="{{entries.reviews}}" wx:key="art.id" wx:for-item="art">
+				<review click art="{{art}}"></review>
+			</view>
+		</wux-accordion>
 
-                <wux-accordion title=" Tickets ({{entries.ticket.length}})">
-                        <view wx:for="{{entries.ticket}}" wx:key="art.id" wx:for-item="art">
-                                <ticket ticket="{{art}}" />
-                        </view>
-                </wux-accordion>
-        </wux-accordion-group>
+		<wux-accordion title="Tickets ({{entries.ticket.length}})">
+			<view wx:for="{{entries.ticket}}" wx:key="art.id" wx:for-item="art">
+				<ticket ticket="{{art}}" />
+			</view>
+		</wux-accordion>
+
+		<wux-accordion title="Charities ({{entries.charities.length}})">
+			<view wx:for="{{entries.charities}}" wx:key="art.id" wx:for-item="art">
+				<view class="cu-list menu margin-bottom">
+					<navigator class="cu-item arrow" url="/pages/classifieds/classified?id={{art.id}}">
+						<view class="content">
+							<text class="cuIcon-news text-grey"></text>
+							<text class="text-grey">{{art.title}}</text>
+						</view>
+					</navigator>
+					<navigator class="cu-item arrow" url="/pages/messages/message?uid={{art.buyer.uid}}">
+						<view class="content">
+							<text class="cuIcon-message text-grey"></text>
+							<text class="text-grey">Chat with buyer "{{art.buyer.name}}"</text>
+						</view>
+					</navigator>
+					<navigator class="cu-item arrow" url="/pages/messages/message?uid={{art.seller.uid}}">
+						<view class="content">
+							<text class="cuIcon-message text-grey"></text>
+							<text class="text-grey">Chat with the seller "{{art.seller.name}}"</text>
+						</view>
+					</navigator>
+					<view class="cu-item arrow" bindtap="copyClipboard" data-infos="{{art.transactionId}}">
+						<view class="content">
+							<text class="cuIcon-recharge text-grey"></text>
+							<text class="text-grey">{{art.transactionId}}</text>
+						</view>
+					</view>
+					<view class="cu-item arrow" bindtap="copyClipboard" data-infos="{{art.infos}}">
+						<view class="content">
+							<text class="cuIcon-copy text-grey"></text>
+							<text class="text-grey">{{art.infos}}</text>
+						</view>
+					</view>
+					<view class="cu-item arrow" bindtap="valideCharity" data-id="{{art.id}}">
+						<view class="content">
+							<button class="cu-btn round lines-blue">Done</button>
+						</view>
+					</view>
+				</view>
+			</view>
+		</wux-accordion>
+	</wux-accordion-group>
 </view>

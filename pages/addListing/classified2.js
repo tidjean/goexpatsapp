@@ -16,18 +16,31 @@ Page({
     /**
      * Lifecycle function--Called when page load
      */
-    onLoad: function(options) {
+    onLoad: function (options) {
         var that = this
         var s = wx.getStorageSync('dataPost')
-        that.setData({
-            s
-        })
+        app.loading()
+        if (typeof s.contactInfoDl == 'undefined') {
+            user.getCOntactClassfied(ret => {
+                s = Object.assign(s, ret)
+                s.contactInfoDl = true
+                that.setData({
+                    s
+                })
+                wx.setStorageSync('dataPost', s)
+            })
+        } else {
+            app.loading(false)
+            that.setData({
+                s
+            })
+        }
     },
 
-    submit: function(e) {
+    submit: function (e) {
         app.loading()
         var that = this;
-        user.getUser(function(userData) {
+        user.getUser(function (userData) {
             //send the request
             var url = 'object=classified&action=add';
             var s = wx.getStorageSync("dataPost")
@@ -36,7 +49,7 @@ Page({
                 url: url,
                 data: s,
                 method: 'POST',
-                success: function(res) {
+                success: function (res) {
                     var returnData = res.data.obj;
 
                     if (res.data.success) {
@@ -46,7 +59,7 @@ Page({
 
                         //upload the images if there is some
                         var images = wx.getStorageSync('images');
-                        console.log('images', images)
+
                         if (images.length > 0) {
                             wx.removeStorageSync('images')
                             var type = '';
@@ -62,7 +75,7 @@ Page({
                                     url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=add&listing_id=' + res.data.obj.id + '&user_id=' + userData.uid + '&type=' + type,
                                     filePath: images[i],
                                     name: 'file',
-                                    success: function(res) {
+                                    success: function (res) {
                                         var data = JSON.parse(res.data)
                                         if (data.success == false) {
                                             wx.showModal({
@@ -100,8 +113,8 @@ Page({
                         });
                     }
                 },
-                fail: function(res) {},
-                complete: function(res) {},
+                fail: function (res) {},
+                complete: function (res) {},
             })
         });
     },
@@ -112,8 +125,8 @@ Page({
     },
 
     //redirect after the content was added
-    redirect: function(red) {
-        user.getUser(function(userData) {
+    redirect: function (red) {
+        user.getUser(function (userData) {
             if (userData.is_admin) {
                 wx.redirectTo({
                     url: red,
@@ -126,13 +139,13 @@ Page({
                     content: 'Your post will be moderate by our team before being published',
                     confirmText: 'Ok',
                     showCancel: false,
-                    success: function(res) {
+                    success: function (res) {
                         wx.redirectTo({
                             url: '/pages/index/index',
                         });
                     },
-                    fail: function(res) {},
-                    complete: function(res) {},
+                    fail: function (res) {},
+                    complete: function (res) {},
                 })
             }
             wx.removeStorageSync('dataPost')
@@ -142,49 +155,49 @@ Page({
     /**
      * Lifecycle function--Called when page is initially rendered
      */
-    onReady: function() {
-        
+    onReady: function () {
+
     },
 
     /**
      * Lifecycle function--Called when page show
      */
-    onShow: function() {
+    onShow: function () {
 
     },
 
     /**
      * Lifecycle function--Called when page hide
      */
-    onHide: function() {
+    onHide: function () {
 
     },
 
     /**
      * Lifecycle function--Called when page unload
      */
-    onUnload: function() {
+    onUnload: function () {
 
     },
 
     /**
      * Page event handler function--Called when user drop down
      */
-    onPullDownRefresh: function() {
+    onPullDownRefresh: function () {
 
     },
 
     /**
      * Called when page reach bottom
      */
-    onReachBottom: function() {
+    onReachBottom: function () {
 
     },
 
     /**
      * Called when user click on the top right corner to share
      */
-    onShareAppMessage: function() {
+    onShareAppMessage: function () {
 
     }
 })

@@ -4,6 +4,13 @@
 
 <view class="container">
         <view class="separator"></view>
+        <wux-steps>
+		<wux-step status="finish" content="Main informations"></wux-step>
+		<wux-step status="process" content="extra informations"></wux-step>
+		<wux-step status="wait" content="Completed"></wux-step>
+        </wux-steps>
+	<wux-divider show-text="{{ false }}" />
+        
         <view class="title1">
                 Details:
         </view>

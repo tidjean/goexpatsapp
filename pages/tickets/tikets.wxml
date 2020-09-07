@@ -1,5 +1,9 @@
 <wux-notification id="wux-notification" />
-<cu-custom bgColor="bg-green" isCustom></cu-custom>
+<cu-custom bgColor="bg-green" isCustom>
+    <view slot="content">
+        <image  bindtap="showMenu" class="gowallet" src="../../pictures/menu/gowallet.svg" />
+    </view>
+</cu-custom>
 <view class="container">
     <menu></menu>
 
@@ -7,13 +11,13 @@
     <!-- Menu Header -->
     <wux-popup closable visible="{{ displayMenu }}" title="goWALLET menu" bind:close="onClose">
         <wux-cell-group>
-            <wux-cell bindtap="add">
+            <wux-cell bindtap="add" wux-class="wux-text--left">
                 <wux-icon type="md-add" size="24" color="red" /> Add a ticket
             </wux-cell>
-            <wux-cell data-tab="history" bindtap="tab">
+            <wux-cell data-tab="history" bindtap="tab" wux-class="wux-text--left">
                 <wux-icon type="md-time" size="24" color="blue" /> Show history
             </wux-cell>
-            <wux-cell bindtap="scan">
+            <wux-cell bindtap="scan" wux-class="wux-text--left">
                 <wux-icon type="md-qr-scanner" size="24" color="green" /> Scan QrCode
             </wux-cell>
         </wux-cell-group>
@@ -21,10 +25,9 @@
 
     <view class="header">
         <image class="fond1" mode="top" src="../../pictures/menu/fondwallet1.svg"></image>
-        <view class="greenHeader">
+        <!-- <view class="greenHeader">
             <wux-row>
                 <wux-col span="9" bindtap="showMenu">
-                    <!-- <wux-icon type="ios-list" /> goWALLET -->
                     <image class="gowallet" src="../../pictures/menu/gowallet.svg" />
                 </wux-col>
                 <wux-col span="3">
@@ -35,7 +38,7 @@
                     </view>
                 </wux-col>
             </wux-row>
-        </view>
+        </view> -->
         <image class="fond2" mode="top" src="../../pictures/menu/fondwallet2.svg"></image>
         <view class="subHeader">
 
@@ -89,13 +92,17 @@
                     <view class="titeUnderline"></view>
                 </view>
             </view>
+            <view class="text-white money" wx:if="{{amount >= 0}}" bindtap="withdraw">
+                <text class="cuIcon-recharge"></text>
+                <text>You have ¥{{amount}}</text>
+                <text class="text-sm text-gray"> - Click to withdraw</text>
+            </view>
         </view>
         <image class="subShadow" src="../../pictures/menu/ticketbuttom.svg" />
     </view>
     <view class="separator"></view>
 
     <view class="containerTickets">
-
         <view wx:if="{{currentTab == 'fidelity' || currentTab == ''}}">
             <view class="bulle" wx:if='{{fidelities.length == 0 && currentTab != ""}}'>
                 <text>No card available.</text>

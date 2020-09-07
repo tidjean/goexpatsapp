@@ -2,148 +2,169 @@
 <cu-custom bgColor="bg-blue" isCustom></cu-custom>
 
 <view class="container">
-        <login display="{{login}}" content="Please login to manage your content." quit />
-        <view class="separator"></view>
-        <wux-steps wx:if="{{s.type == 'sell'}}">
-                <wux-step status="process" content="Main informations"></wux-step>
-                <wux-step status="wait" content="Extra informations"></wux-step>
-                <wux-step status="wait" content="Completed"></wux-step>
-        </wux-steps>
+    <login display="{{login}}" content="Please login to manage your content." />
+    <view class="separator"></view>
+    <wux-steps>
+        <wux-step status="process" content="Main informations"></wux-step>
+        <wux-step status="wait" content="Extra informations"></wux-step>
+        <wux-step status="wait" content="Completed"></wux-step>
+    </wux-steps>
+    <wux-divider show-text="{{ false }}" />
 
-        <wux-steps wx:elif="{{s.type == 'place'}}">
-                <wux-step status="process" content="Main informations"></wux-step>
-                <wux-step status="wait" content="Category"></wux-step>
-                <wux-step status="wait" content="extra informations"></wux-step>
-                <wux-step status="wait" content="Completed"></wux-step>
-        </wux-steps>
-
-        <wux-steps wx:elif="{{s.type == 'event'}}">
-                <wux-step status="process" content="Main informations"></wux-step>
-                <wux-step status="wait" content="date & time"></wux-step>
-                <wux-step status="wait" content="extra informations"></wux-step>
-                <wux-step status="wait" content="Completed"></wux-step>
-        </wux-steps>
-
-        <wux-steps wx:elif="{{s.type == 'classified'}}">
-                <wux-step status="process" content="Main informations"></wux-step>
-                <wux-step status="wait" content="extra informations"></wux-step>
-                <wux-step status="wait" content="Completed"></wux-step>
-        </wux-steps>
-
-        <wux-divider show-text="{{ false }}" />
-
-        <form bindsubmit="formSubmit">
-                <view class="title1">
-                        Title & Description:
-                </view>
-                <view class="bulle images">
-                        <view class="inputContnaire first left">
-                                <input placeholder='Write a caption' name='title' value="{{s.title}}" bindinput="changeTitle"></input>
-                        </view>
-                        <textarea maxlength="400" placeholder="Share with us some details" name="introtext" value='{{s.introtext}}' bindinput="changeDesc">
+    <form bindsubmit="formSubmit">
+        <view class="title1">
+            Title & Description:
+        </view>
+        <view class="bulle images">
+            <view class="inputContnaire first left">
+                <input placeholder='Write a title' name='title' value="{{s.title}}" bindinput="changeTitle"></input>
+            </view>
+            <textarea maxlength="400" placeholder="Share with us some details" name="introtext" value='{{s.introtext}}'
+                bindinput="changeDesc">
                         </textarea>
-                </view>
+        </view>
 
+        <view class="separator"></view>
+
+        <view wx:if="{{!(s.contentid > 0)}}">
+            <view class="title1">
+                Pictures (9max):
+            </view>
+            <view class="bulle images">
+                <view wx:for="{{images}}" wx:for-item="image" wx:key="$index" class="imageCont">
+                    <image src="{{image}}" mode="aspectFill" bindtap="imageClick" data-i="{{index}}"></image>
+                </view>
+                <view class="imageCont" bindtap='addPicture' wx:if="{{images.length < 9}}">
+                    <image mode="scaleToFill" src="/pictures/buttons/apn.png"></image>
+                </view>
+                <view wx:if="{{images.length}}">Click on the picture to remove it or display it.</view>
+            </view>
+            <view class="separator"></view>
+
+            <view class="inputContnaire first left" wx:if="{{user.account != 'registered'}}">
+                <input class="section" name="alias" placeholder="Enter your pseudo" value="{{dataPost.title}}" />
+            </view>
+            <view class="separator"></view>
+        </view>
+
+        <!-- CLASSIFIED FIELD -->
+        <view wx:if="{{s.type == 'classified'}}">
+            <wux-popup closable visible="{{ displayCategoryType }}" title="Select your classified's type"
+                bind:close="onClose">
+                <radio-group class="radio-group" bindchange="classifiedRadioChange" class="wux-text--left">
+                    <view wx:for="{{items}}" class="checkbox">
+                        <label class="radio">
+                            <radio value="{{item.value}}" checked="{{item.checked}}" class="blue" />{{item.text}}
+                        </label>
+                    </view>
+                </radio-group>
+                <view wx:if="{{!skip}}" slot="footer" class="popup__button" bindtap="onClose">OK</view>
+            </wux-popup>
+
+            <view class="title1">
+                Classified type:
+            </view>
+            <view class="bulle images">
+                <wux-cell-group>
+                    <wux-cell isLink bindtap="showClassifiedTypes">
+                        <input disabled placeholder='Select a type' name="category" value="{{s.typeclass}}"></input>
+                    </wux-cell>
+                </wux-cell-group>
+            </view>
+            <view class="separator"></view>
+
+        </view>
+
+        <!-- SELL FIELD -->
+        <view wx:if="{{s.type == 'sell'}}">
+
+            <wux-popup closable visible="{{ displayCategories }}" title="Choose your categories" bind:close="onClose">
+                <wux-cell-group prefixCls="checkboxContainer" wux-class="wux-text--left">
+                    <wux-cell wx:for="{{categories}}" wx:key="$index" wx:for-item="category" bindtap="selectCategory"
+                        data-val="{{category.value}}" wux-class="wux-text--left">
+                        {{category.text}}
+                    </wux-cell>
+                </wux-cell-group>
+            </wux-popup>
+
+            <wux-popup closable visible="{{ displayCharity }}" title="Charity" bind:close="onClose">
+                <wux-divider show-text="{{ false }}" />
+
+                <view class="sub-title ">Define your percentage you are willing to give</view>
+                <wux-slider wux-class="percentageSlider" controlled showValue step="5" min="20" max="100"
+                    bind:change="charityPercentage" value="{{[s.charity.percentage]}}" />
+                <wux-divider show-text="{{ false }}" />
                 <view class="separator"></view>
 
-                <view wx:if="{{!(s.contentid > 0)}}">
-                        <view class="title1">
-                                Pictures (9max):
-                        </view>
-                        <view class="bulle images">
-                                <view wx:for="{{images}}" wx:for-item="image" wx:key="$index" class="imageCont">
-                                        <image src="{{image}}" mode="aspectFill" bindtap="imageClick" data-i="{{index}}"></image>
-                                </view>
-                                <view class="imageCont" bindtap='addPicture' wx:if="{{images.length < 9}}">
-                                        <image mode="scaleToFill" src="/pictures/buttons/apn.png"></image>
-                                </view>
-                                <view wx:if="{{images.length}}">Click on the picture to remove it or display it.</view>
-                        </view>
-                        <view class="separator"></view>
+                <wux-radio-group name="a" value="{{s.charity.cid}}" title="Select a charity"
+                    bind:change="selectCharity">
+                    <wux-radio wx:for="{{charities}}" wx:key="$index" wx:for-item="charity" title="{{charity.title}}"
+                        value="{{charity.id}}" color="#4878c0" />
+                </wux-radio-group>
+                <view slot="footer" class="popup__button" bindtap="onClose">OK</view>
+            </wux-popup>
 
-                        <view class="inputContnaire first left" wx:if="{{user.account != 'registered'}}">
-                                <input class="section" name="alias" placeholder="Enter your pseudo" value="{{dataPost.title}}" />
-                        </view>
-                        <view class="separator"></view>
-                </view>
+            <wux-popup closable visible="{{ displaySwap }}" title="Select categories you are willing to exange with"
+                bind:close="onClose">
+                <wux-checkbox-group name="a" value="{{ s.swap.cids }}" bind:change="selectSwapCategory"
+                    prefixCls="checkboxContainer">
+                    <wux-checkbox color="#4878c0" title="{{category.text}}" wx:for="{{categories}}" wx:key="$index"
+                        wx:for-item="category" value="{{category.value}}" />
+                </wux-checkbox-group>
+                <view slot="footer" class="popup__button" bindtap="onClose">OK</view>
+            </wux-popup>
 
-                <!-- SELL FIELD -->
-                <view wx:if="{{s.type == 'sell'}}">
+            <view class="title1">
+                Sells informations:
+            </view>
+            <view class="bulle images">
+                <wux-cell-group>
+                    <wux-cell isLink>
+                        <input type="number" placeholder='Price' name="jr_classifiedprice" bindinput="inputChange" data-name="price" value="{{s.jr_classifiedprice}}"></input>
+                    </wux-cell>
+                    <wux-cell isLink bindtap="showCategories">
+                        <input disabled placeholder='Select a category' name="category"
+                            value="{{catName}}"></input>
+                    </wux-cell>
+                </wux-cell-group>
+            </view>
+            <view class="separator"></view>
 
-                        <wux-popup closable visible="{{ displayCategories }}" title="Choose your categories" bind:close="onClose">
-                                <wux-cell-group prefixCls="checkboxContainer">
-                                        <wux-cell wx:for="{{categories}}" wx:key="$index" wx:for-item="category" bindtap="selectCategory" data-val="{{category.value}}">
-                                                {{category.text}}
-                                        </wux-cell>
-                                </wux-cell-group>
-                        </wux-popup>
+            <view class="title1">
+                Charity:
+            </view>
+            <view class="bulle images">
+                <wux-cell-group>
+                    <wux-cell title="Share the sell with a charity" bindtap="onCharity">
+                        <wux-switch name="light" slot="footer" color="#4878c0" value="{{ s.charity.activated }}"
+                            bind:change="onChangeCharity" />
+                    </wux-cell>
+                </wux-cell-group>
+            </view>
+            <view class="separator"></view>
 
-                        <wux-popup closable visible="{{ displayCharity }}" title="Charity" bind:close="onClose">
-                                <wux-divider show-text="{{ false }}" />
+            <!-- <view class="title1">
+                Swap:
+            </view>
+            <view class="bulle images">
+                <wux-cell-group>
+                    <wux-cell title="Do you want to exange your item?" bindtap="onSwap">
+                        <wux-switch name="light" slot="footer" color="#4878c0" value="{{ s.swap.activated }}"
+                            bind:change="onChangeSwap" />
+                    </wux-cell>
+                </wux-cell-group>
+            </view>
+            <view class="separator"></view> -->
+        </view>
 
-                                <view class="sub-title ">Define your percentage you are willing to give</view>
-                                <wux-slider wux-class="percentageSlider" controlled showValue step="5" min="20" max="100" bind:change="charityPercentage" value="{{[s.charity.percentage]}}" />
-                                <wux-divider show-text="{{ false }}" />
-                                <view class="separator"></view>
-
-                                <wux-radio-group name="a" value="{{ s.charity.cid }}" title="Select a charity" bind:change="selectCharity">
-                                        <wux-radio wx:for="{{charities}}" wx:key="$index" wx:for-item="charity" title="{{charity.title}}" value="{{charity.id}}" color="#4878c0" />
-                                </wux-radio-group>
-                                <view slot="footer" class="popup__button" bindtap="onClose">OK</view>
-                        </wux-popup>
-
-                        <wux-popup closable visible="{{ displaySwap }}" title="Select categories you are willing to exange with" bind:close="onClose">
-                                <wux-checkbox-group name="a" value="{{ s.swap.cids }}" bind:change="selectSwapCategory" prefixCls="checkboxContainer">
-                                        <wux-checkbox color="#4878c0" title="{{category.text}}" wx:for="{{categories}}" wx:key="$index" wx:for-item="category" value="{{category.value}}" />
-                                </wux-checkbox-group>
-                                <view slot="footer" class="popup__button" bindtap="onClose">OK</view>
-                        </wux-popup>
-
-                        <view class="title1">
-                                Sells informations:
-                        </view>
-                        <view class="bulle images">
-                                <wux-cell-group>
-                                        <wux-cell isLink>
-                                                <input placeholder='Price' name="jr_classifiedprice" bindinput="inputChange" data-name="price" value="{{s.jr_classifiedprice}}"></input>
-                                        </wux-cell>
-                                        <wux-cell isLink bindtap="showCategories">
-                                                <input disabled placeholder='Select a category' name="category" value="{{s.jr_categorysell}}"></input>
-                                        </wux-cell>
-                                </wux-cell-group>
-                        </view>
-                        <view class="separator"></view>
-
-                        <view class="title1">
-                                Charity:
-                        </view>
-                        <view class="bulle images">
-                                <wux-cell-group>
-                                        <wux-cell title="Share the sell with a charity" bindtap="onCharity">
-                                                <wux-switch name="light" slot="footer" color="light" value="{{ s.charity.activated }}" bind:change="onChangeCharity" />
-                                        </wux-cell>
-                                </wux-cell-group>
-                        </view>
-                        <view class="separator"></view>
-
-                        <view class="title1">
-                                Swap:
-                        </view>
-                        <view class="bulle images">
-                                <wux-cell-group>
-                                        <wux-cell title="Do you want to exange your item?" bindtap="onSwap">
-                                                <wux-switch name="light" slot="footer" color="light" value="{{ s.swap.activated }}" bind:change="onChangeSwap" />
-                                        </wux-cell>
-                                </wux-cell-group>
-                        </view>
-                        <view class="separator"></view>
-                </view>
-
-                <view class="btn-area wux-text--center">
-                        <button form-type='submit' class="cu-btn round bg-blue">
-                                Next
-                        </button>
-                </view>
-                <view class="separator"></view>
-        </form>
+        <view class="btn-area wux-text--center">
+            <button form-type='submit' class="cu-btn round bg-blue">
+                Next 1/2
+            </button>
+        </view>
+        <view class="termsConditions text-left text-sm padding-sm" wx:if="{{s.type == 'sell'}}">
+            By clicking "Next" you accept the <text bindtap="goTAndC" class="text-blue">terms and conditions</text>
+        </view>
+        <view class="separator"></view>
+    </form>
 </view>

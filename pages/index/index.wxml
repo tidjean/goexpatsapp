@@ -1,105 +1,51 @@
 <!--index.wxml-->
 <wux-notification id="wux-notification" />
-<cu-custom bgColor="bg-blue" isCustom></cu-custom>
+<cu-custom bgColor="bg-blue" isCustom>
+	<view slot="content" bindtap="showApps">
+		{{appTitle}} Goexpats <text class="cuIcon-unfold"></text>
+	</view>
+</cu-custom>
 
-<swiper class="screen-swiper {{DotStyle?'square-dot':'round-dot'}}" indicator-dots="true" circular="true" autoplay="true" interval="5000" duration="500" bindchange="cardSwiper" indicator-color="#8799a3" indicator-active-color="#0081ff">
-	<swiper-item wx:for="{{reviews}}" wx:key>
-		<!-- <view class="swiper-item"> -->
-		<image src="{{item.imgReview}}" mode="aspectFill"></image>
-		<!-- </view> -->
-	</swiper-item>
-</swiper>
+<wux-popup closable visible="{{ showAppsB }}" title="Visit others cities" bind:close="onClose">
+	<wux-cell-group>
+		<wux-cell wx:for="{{apps}}" wx:key="appId" bindtap="gotoApp" wux-class="addMenu" data-appId="{{item.appId}}">
+			<wux-icon type="md-location" size="24" color="#ef473a" />
+			{{item.name}}
+		</wux-cell>
+	</wux-cell-group>
+</wux-popup>
+
 <view class="container container-index">
 	<menu></menu>
 	<view class="separator"></view>
 
 	<view class="container_index">
-		<view wx:if="{{reviews.length < 1}}">
-			<wux-skeleton active>
-				<wux-skeleton-paragraph />
-			</wux-skeleton>
-			<view class="separator"></view>
-			<view class="separator"></view>
-			<view class="separator"></view>
-			<wux-skeleton active>
-				<wux-skeleton-paragraph rows="4" />
-			</wux-skeleton>
-			<view class="separator"></view>
-			<view class="separator"></view>
-			<view class="separator"></view>
-			<wux-skeleton active>
-				<wux-skeleton-paragraph rows="4" />
-			</wux-skeleton>
-			<view class="separator"></view>
-		</view>
-
-		<!-- <view wx:if="{{reviews.length > 0}}">
-			<view class="title">
-				Latest reviews
-				<text class="more" bindtap='goReviews'>More ></text>
-			</view>
-			<swiper class="reviews" circular interval="3500" autoplay easing-function="easeInOutCubic">
-				<swiper-item wx:for="{{reviews}}" wx:key="idReview" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item" data-id="{{art.idListing}}" bindtap="goPlace">
-					<view>
-						<review art="{{art}}"></review>
-					</view>
-				</swiper-item>
-			</swiper>
-			<view class="separator"></view>
-		</view> -->
 
 		<view class="cont">
 			<view wx:if="{{events.length > 0}}">
 				<view class="block_list">
-					<view class="title">
-						Upcoming events
-						<text class="more" bindtap='goEvents'>More ></text>
+					<view class="cu-bar bg-white solid-bottom">
+						<view class='action'>
+							<text class='cuIcon-titles text-yellow'></text> Upcoming events
+						</view>
+						<navigator class='action' url="/pages/events/events">
+							More >
+						</navigator>
 					</view>
 					<view class="art-list-index">
-						<event wx:for="{{events}}" wx:key="id" wx:for-item="art" art="{{art}}"></event>
+						<event wx:for="{{events}}" wx:key="id" wx:for-item="art" art="{{art}}"
+							showImage="{{index < 3}}"></event>
 					</view>
 				</view>
 				<view class="separator"></view>
 			</view>
 		</view>
-
-		<!-- <view wx:if="{{places.length > 0}}">
-			<view class="title">
-				New places
-				<text class="more" bindtap='goPlaces'>More ></text>
-			</view>
-			<swiper class="card-swiper places" bindchange="cardSwiper" autoplay indicator-dots circular easing-function="easeInOutCubic" next-margin="15px" duration="1000">
-				<swiper-item wx:for='{{places}}' wx:key='id' wx:for-item="place" bindtap='goPlace' data-id='{{place.id}}'>
-					<view class="sponso_place">
-						<wux-image lazyLoad src="{{place.img}}" width="100%" height="150px" wux-class="sponso_place_image" mode="scaleToFit"></wux-image>
-						<view class="sponso_place_text">
-							{{place.title}}
-						</view>
-					</view>
-				</swiper-item>
-			</swiper>
-			<view class="separator"></view>
-		</view> -->
 
 		<view class="cont">
 			<gallery></gallery>
 			<view class="separator"></view>
 
-			<view wx:if="{{articles.length > 0}}">
-				<view class="title">
-					Latest articles
-					<text class="more" bindtap='goArticles'>More ></text>
-				</view>
-				<swiper class="card-swiper" indicator-dots circular interval="3500" autoplay easing-function="easeInOutCubic">
-					<swiper-item wx:for="{{articles}}" wx:key="id" wx:for-item="art" style="flex-direction:row;" class="flex-wrp art-item {{cardCur==index?'cur':''}}" data-id="{{art.id}}">
-						<view class="articleSwipe">
-							<art art="{{art}}"></art>
-						</view>
-					</swiper-item>
-				</swiper>
-				<view class="separator"></view>
-			</view>
-
+			<!-- COUPON -->
 			<view wx:if='{{coupons.length > 0}}'>
 				<view class="title">
 					Coupons
@@ -110,6 +56,27 @@
 			</view>
 			<view class="separator"></view>
 
+			<!-- <gallery></gallery>
+			<view class="separator"></view> -->
+
+			<!-- FEED -->
+			<view class="cu-bar bg-white solid-bottom">
+				<view class='action'>
+					<text class='cuIcon-titles text-orange '></text> Feed
+				</view>
+				<!-- <navigator class='action' url="/pages/events/events">
+					More >
+				</navigator> -->
+			</view>
+			<view wx:for="{{feed}}" wx:key="$index" wx:for-item="f">
+				<place index wx:if="{{f.ctype == 'place'}}" art="{{f}}"></place>
+				<classified index wx:elif="{{f.ctype == 'classified'}}" art="{{f}}"></classified>
+				<art index wx:elif="{{f.ctype == 'article'}}" art="{{f}}"></art>
+				<review index click border wx:elif="{{f.ctype == 'review'}}" art="{{f}}"></review>
+			</view>
+			<view class="separator"></view>
+
+			<view class="cu-load bg-grey loading"></view>
 		</view>
 	</view>
 </view>

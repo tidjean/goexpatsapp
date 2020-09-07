@@ -4,10 +4,12 @@
 
 page {
         font-family: "Helvetica Neue", sans-serif !important;
+        --marketBlue: #1a8098;
+        word-break: keep-all;
 }
 
 .wux-search-bar {
-        background-color: #4878c0 !important;
+        background-color: var(--blue) !important;
 }
 
 .wux-search-bar:before {
@@ -29,6 +31,7 @@ page {
         padding-bottom: 100px;
         padding-left: 20rpx;
         padding-right: 20rpx;
+        overflow: auto;
 }
 
 .banner {
@@ -44,6 +47,7 @@ page {
 
 view {
         display: block;
+        word-break: keep-all;
 }
 
 /*List article  */
@@ -265,7 +269,8 @@ input {
         padding-left: 5px;
 }
 
-.inputContnaire input, .inputContnaire picker {
+.inputContnaire input,
+.inputContnaire picker {
         float: rigth;
         text-align: right;
         padding-right: 5px;
@@ -397,11 +402,11 @@ button.didi {
 }
 
 .shareMoment {
-        width: 35px;
+        width: 15px;
         height: 35px;
         position: fixed;
-        right: 15px;
-        bottom: 150px;
+        right: 0px;
+        bottom: 198px;
         z-index: 9;
 }
 
@@ -424,8 +429,8 @@ button.didi {
 }
 
 .shareMoment image {
-        width: 35px;
-        height: 35px;
+        width: 15px;
+        height: 15px;
 }
 
 .no-padding {
@@ -462,6 +467,10 @@ button.didi {
         padding: 30px 0px;
 }
 
+.wux-accordion__bd {
+        background: whitesmoke !important;
+}
+
 .bg-blue {
         background: #4878c0;
         color: var(--white);
@@ -479,4 +488,41 @@ button.didi {
 .wx-swiper-dot-active {
         opacity: 1;
         width: 30rpx;
+}
+
+.modalUser {
+        width: 100%;
+}
+
+.modalUser .cu-list.menu>.cu-item {
+        padding: 0px;
+}
+
+.wux-step__title {
+        font-size: 22rpx !important;
+}
+
+.wux-step__content {
+        font-size: 18rpx !important;
+}
+
+.wux-popup__bd {
+        word-wrap: inherit !important;
+        word-break: inherit !important;
+}
+
+.popup__button {
+        text-align: center;
+        width: 100%;
+}
+
+.notificationSettings {
+        font-size: 12px;
+        line-height: 1.5em;
+        z-index: 1000;
+        position: fixed;
+}
+
+.wux-search-bar__cancel {
+        display:none;
 }

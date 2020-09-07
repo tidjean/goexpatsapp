@@ -1,10 +1,11 @@
 <view class="mainContainer" bindtap="goToClassified" data-id="{{art.id}}" data-type="{{art.catid}}">
-        <image mode="aspectFill" class="imageProduct {{sclass}}" lazy-load width="100%" height="150px" src="{{art.img}}">
+        <login display="{{login}}" content="Please login to be able to chat." quit />
+        <image mode="aspectFill" class="imageProduct {{sclass}}" lazy-load width="100%" height="150px"
+                src="{{art.img}}">
         </image>
 
-        <view class="bannerBlack">
+        <view class="bannerBlack"></view>
 
-        </view>
         <image wx:if="{{art.isCharity}}" src="../../pictures/buttons/icon-char.svg" class="charity" />
         <image wx:if="{{art.isSwap}}" src="../../pictures/buttons/icon-swap.svg" class="swap" />
         <view class="price">
@@ -17,15 +18,62 @@
 
         <view class="infoCont">
                 <view class="title text-grey">
-                        <view>
-                                {{art.title}}
-                                <text class="text-gray" wx:if="{{art.isCharity}}">(Charity sell)</text>
-                        </view>
+                        {{art.title}}
+                        <view wx:if="{{art.sold == 1}}" class="cu-tag round bg-red sm">SOLD</view>
                 </view>
 
-                <view wx:if="{{art.sold == 1}}">SOLD</view>
                 <user user="{{art.user}}"></user>
-
         </view>
-                <view class="cuIcon-unfold more" catchtap="showDescription"></view>
+        <view wx:if="{{art.sold != 1}}" class="cuIcon-unfold more" catchtap="showDescription"></view>
+
+        <wux-popup closable visible="{{ modalDesc }}"
+                bind:close="hideModal" catchtap>
+                <view slot="header" class="">
+                        <view class="cu-bar bg-white justify-end">
+                                <view class="content fullwidth">
+                                        <view class="cu-avatar padding-right-xs"
+                                                style="background-image:url({{art.img}});">
+                                        </view>{{art.title}}
+                                </view>
+                        </view>
+                </view>
+                <!-- <view slot="content" class=""> -->
+                        <view class="padding-xl text-left" wx:if="{{art.introtext}}">
+                                {{art.introtext}}
+                        </view>
+                        <view class="padding-xl text-left" wx:else>
+                                No description
+                        </view>
+                <!-- </view> -->
+                <view slot="footer" class="cu-dialog">
+                        <view class="cu-bar bg-white">
+                                <view wx:if="{{art.isOwner}}" bindtap="sold" class="lines-blue action margin-0 flex-sub text-blue">
+                                        <text class="cuIcon-moneybag"></text>Sold
+                                </view>
+                                <navigator wx:elif="{{logged}}" class="action margin-0 flex-sub text-green "
+                                        url="/pages/messages/message?uid={{art.user.id}}">
+                                        <text class="cuIcon-message"></text>Chat
+                                </navigator>
+                                <view wx:else bindtap="noTalk" class="action margin-0 flex-sub text-green ">
+                                        <text class="cuIcon-message"></text>Chat
+                                </view>
+                                <navigator wx:if="{{art.isOwner}}" url="/pages/addListing/addListing?id={{art.id}}"
+                                        class="action margin-0 flex-sub text-blue">
+                                        <text class="cuIcon-edit"></text>Edit
+                                </navigator>
+                                <view class="action margin-0 flex-sub text-blue solid-left" wx:if="{{art.isCharity}}"
+                                        bindtap="buy"><text class="cuIcon-recharge"></text>Buy</view>
+                                <navigator class="action margin-0 flex-sub text-red solid-left"
+                                        url="/pages/classifieds/classified?id={{art.id}}"><text
+                                                class="cuIcon-info"></text>Details</navigator>
+                        </view>
+                </view>
+        </wux-popup>
+        <!-- <view class="cu-modal {{modalDesc?'show':''}}" bindtap="hideModal"> -->
+        <!-- <view class="cu-dialog" catchtap> -->
+
+        <!-- 
+                         -->
+        <!-- </view> -->
+        <!-- </view> -->
 </view>

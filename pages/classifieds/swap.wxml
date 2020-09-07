@@ -1,60 +1,130 @@
-<cu-custom isCustom isFull bgColor="transparent">
-        <view slot="content">
-                <view>
-                        <view class="myItem" bindtap="openItemList" wx:if="{{myItem}}">
-                                {{myItem.title}}
-                                <text class="cuIcon-unfold margin-lr-xs"></text>
-                        </view>
-                        <view bindtap="openItemList" wx:else>
-                                Select Item
-                                <text class="cuIcon-unfold margin-lr-xs"></text>
-                        </view>
+<cu-custom isFull isCustom bgColor="bg-market">
+    <view slot="content">
+        <view>
+            <view class="myItem" bindtap="openItemList" wx:if="{{myItem}}">
+                {{myItem.title}}
+                <text class="cuIcon-unfold margin-lr-xs"></text>
+            </view>
+            <view bindtap="openItemList" wx:else>
+                Select Item
+                <text class="cuIcon-unfold margin-lr-xs"></text>
+            </view>
 
-                </view>
         </view>
+    </view>
 </cu-custom>
-<menuMarket style="z-index:999" wx:if="{{displayItemsList}}"></menuMarket>
+<login display="{{login}}" content="Please login to be able to see your items list." quit />
+
 
 <view class="container">
-        <wux-popup closable="{{myItem.id > 0 ? true:false }}" visible="{{ displayItemsList }}" title="Choose your item" bind:close="onClose">
-                <swiper class="myItemsSwiper" circular previous-margin="10px" next-margin="10px" indicator-dots indicator-color="#fffff" indicator-active-color="#4878c0">
-                        <swiper-item class="myItemsSwiperItem" wx:for="{{myItems}}" wx:key="$index" wx:for-item="item">
-                                <view class="myItemsSwiperItemCont">
-                                        <image mode="aspectFill" class="imageMyItem" lazy-load src="{{item.img}}">
-                                        </image>
-                                        <view>{{item.title}}</view>
-                                        <button class="cu-btn round lines-blue" bindtap="selectItem" data-id="{{item.id}}">Swap it</button>
-                                </view>
-                        </swiper-item>
-                </swiper>
-                <view class="skip text-gray" bindtap="skip">
-                        skip>
+    <wux-popup closable="{{myItem.id > 0 ? true:false }}" visible="{{ displayItemsList }}" title="Choose your item"
+        bind:close="onClose">
+        <swiper class="myItemsSwiper" circular previous-margin="10px" next-margin="10px" indicator-dots
+            indicator-color="#fffff" indicator-active-color="#4878c0">
+            <swiper-item class="myItemsSwiperItem" wx:for="{{myItems}}" wx:key="$index" wx:for-item="item">
+                <view class="myItemsSwiperItemCont">
+                    <image mode="aspectFill" class="imageMyItem" lazy-load src="{{item.img}}">
+                    </image>
+                    <view>{{item.title}}</view>
+                    <button class="cu-btn round lines-blue" bindtap="selectItem" data-id="{{item.id}}">Swap it</button>
                 </view>
-        </wux-popup>
-
-        <swiper class="mainswiper" bindchange="changeSwipe" circular easing-function="easeInOutCubic">
-                <swiper-item wx:for="{{items}}">
-
-                        <view class="swapContainer">
-                                <image mode="aspectFill" class="imageSwap" lazy-load src="{{item.img}}" />
-                                <view class="wux-text--center">
-                                        {{item.title}}
-                                </view>
-                                <view class="swapActions" wx:if="{{myItem.id > 0}}">
-                                        <wux-row>
-                                                <wux-col span="4" class="wux-text--center">
-                                                        <button class="cu-btn round lines-red" bindtap="next" data-action="-1">I dont like</button>
-                                                </wux-col>
-                                                <wux-col span="4" class="wux-text--center">
-                                                        <button class="cu-btn round lines-gray" bindtap="next" data-action="later">later</button>
-                                                </wux-col>
-                                                <wux-col span="4" class="wux-text--center">
-                                                        <button class="cu-btn round lines-blue" bindtap="next" data-action="1">I like</button>
-                                                </wux-col>
-                                        </wux-row>
-                                </view>
-                        </view>
-                </swiper-item>
+            </swiper-item>
         </swiper>
+        <view class="skip text-gray" bindtap="skip">
+            skip>
+        </view>
+    </wux-popup>
 
+    <wux-popup closable visible="{{ displayMatch }}" title="You have a match" bind:close="onClose" wux-class="popup">
+        <view>
+            <classified art="{{match}}"></classified>
+        </view>
+        <view slot="footer" class="popupfooter">
+            <view class="padding flex text-center text-grey bg-white">
+                <view class="flex flex-sub flex-direction solid-right margin-sm">
+                    <navigator url="/pages/messages/message?uid={{match.user.id}}"
+                        class="cu-btn round light sm line-green cuIcon-message margin-right-xs">Discuss</navigator>
+                </view>
+                <view class="flex flex-sub flex-direction solid-right margin-sm" bindtap="swapAction" data-action="confirm">
+                    <button class="cu-btn round light sm line-blue cuIcon-check margin-right-xs">Done</button>
+                </view>
+                <view class="flex flex-sub flex-direction  margin-sm" bindtap="swapAction" data-action="decline">
+                    <button class="cu-btn round light sm line-red cuIcon-close">Decline</button>
+                </view>
+            </view>
+        </view>
+    </wux-popup>
+
+    <view class="swapContainer {{classMoving}}" bindtouchend="longtap" bindtouchmove="move" bindtouchstart="touchstart"
+        style="top:calc({{customBar}}px + 10px); left:{{moveX}}px;z-index:3;" wx:if="{{items[indexItem].id >0}}">
+
+        <view class="iconLike text-black" style="opacity: {{dlo}};" bindtouchend="longtap" bindtouchmove="move"
+            bindtouchstart="touchstart">
+            <text class="cuIcon-likefill reverse iconlikeSize"></text>
+            <view>Don't like it</view>
+
+        </view>
+        <view class="iconLike text-red" style="opacity: {{lo}};" bindtouchend="longtap" bindtouchmove="move"
+            bindtouchstart="touchstart">
+            <text class="cuIcon-appreciate  iconlikeSize"></text>
+            <view class="text-black">Like it</view>
+        </view>
+
+        <image mode="aspectFill" class="imageSwap" lazy-load src="{{items[indexItem].img}}" />
+        <view class="wux-text--center">
+            {{items[indexItem].title? items[indexItem].title:'No more item'}}
+        </view>
+        <view class="padding">
+            {{items[indexItem].introtext}}
+        </view>
+    </view>
+    <view class="swapActions" wx:if="{{myItem.id > 0 && items[indexItem].id > 0}}">
+        <wux-row>
+            <wux-col span="4" class="wux-text--center">
+                <button class="cu-btn round lines-red" bindtap="nope" data-action="-1">I dont
+                    like</button>
+            </wux-col>
+            <wux-col span="4" class="wux-text--center">
+                <button class="cu-btn round lines-gray" bindtap="next" data-action="0">later</button>
+            </wux-col>
+            <wux-col span="4" class="wux-text--center">
+                <button class="cu-btn round lines-blue" bindtap="like" data-action="1">I
+                    like</button>
+            </wux-col>
+        </wux-row>
+    </view>
+
+    <view class="swapContainer maincontainerRotate" style="top:calc({{customBar}}px + 10px);">
+        <image mode="aspectFill" class="imageSwap" lazy-load src="{{item2.img}}" />
+        <view class="wux-text--center">
+            {{item2.title?item2.title:'No more item'}}
+        </view>
+
+        <view class="padding">
+            {{item2.introtext}}
+        </view>
+    </view>
+    <!-- 
+        <view class="iconLike text-black" style="opacity: {{dlo}};" bindtouchend="longtap" bindtouchmove="move"
+                bindtouchstart="touchstart">
+                <text class="cuIcon-likefill reverse iconlikeSize"></text>
+                <view>Don't like it</view>
+
+        </view>
+        <view class="iconLike text-red" style="opacity: {{lo}};" bindtouchend="longtap" bindtouchmove="move"
+                bindtouchstart="touchstart">
+                <text class="cuIcon-appreciate  iconlikeSize"></text>
+                <view class="text-black">Like it</view>
+        </view>
+        <view class="iconLike text-black" style="opacity: {{dloF}};" bindtouchend="longtap" bindtouchmove="move"
+                bindtouchstart="touchstart">
+                <text class="cuIcon-likefill reverse iconlikeSize"></text>
+                <view>Didn't like it..</view>
+
+        </view>
+        <view class="iconLike text-red" style="opacity: {{loF}};" bindtouchend="longtap" bindtouchmove="move"
+                bindtouchstart="touchstart">
+                <text class="cuIcon-appreciate  iconlikeSize"></text>
+                <view class="text-black">Liked it!!!</view>
+        </view> -->
 </view>

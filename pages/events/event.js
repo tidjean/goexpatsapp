@@ -14,29 +14,61 @@ Page({
                 currentTab: 'infos',
                 longTitle: 'short',
                 user: {},
-                counterDone:true,
+                counterDone: true,
                 classColapseAttending: 'close',
                 load: true
         },
-        gotoPlace: function(event) {
+        checkNotification() {
+                var that = this
+                if (that.data.event.owner) {
+                        wx.getSetting({
+                                withSubscriptions: true,
+                                success(res) {
+                                        console.log(res)
+                                        if (res.subscriptionsSetting.mainSwitch == false || (typeof res.subscriptionsSetting[app.globalData.subscription['comment_received']] != 'undefined' && res.subscriptionsSetting[app.globalData.subscription['message']] == 'reject')) {
+                                                console.log('noPermission')
+
+                                                that.setData({
+                                                        showNoNotification: true
+                                                })
+                                        } else {
+                                                that.setData({
+                                                        showNoNotification: false
+                                                })
+                                        }
+                                        if (typeof res.subscriptionsSetting[app.globalData.subscription['comment_received']] == 'undefined') {
+                                                console.log('askPermission')
+                                                that.setData({
+                                                        askNotification: true
+                                                })
+                                        } else {
+                                                that.setData({
+                                                        askNotification: false
+                                                })
+                                        }
+                                }
+                        })
+                }
+        },
+        gotoPlace: function (event) {
                 wx.navigateTo({
                         url: '../places/place?id=' + this.data.event.location.id
                 })
         },
-        tab: function(event) {
+        tab: function (event) {
                 this.setData({
                         currentTab: event.currentTarget.dataset.tab
                 });
         },
-        postReview: function() {
+        postReview: function () {
                 wx.navigateTo({
                         url: '../places/review_post?id=' + this.data.event.id
                 });
         },
-        showPicture: function(e) {
+        showPicture: function (e) {
                 var urls = [];
                 var index = e.currentTarget.dataset.index
-                this.data.event.pictures.forEach(function(e, i) {
+                this.data.event.pictures.forEach(function (e, i) {
                         urls.push(e);
                 });
                 wx.previewImage({
@@ -44,12 +76,12 @@ Page({
                         urls: urls // 需要预览的图片http链接列表 
                 })
         },
-        makecall: function() {
+        makecall: function () {
                 wx.makePhoneCall({
                         phoneNumber: this.data.event.contact_tel
                 });
         },
-        copyMail: function() {
+        copyMail: function () {
                 wx.setClipboardData({
                         data: this.data.event.contact_email,
                 });
@@ -59,7 +91,7 @@ Page({
                         duration: 2000
                 })
         },
-        copyWechat: function() {
+        copyWechat: function () {
                 wx.setClipboardData({
                         data: this.data.event.contact_wechat,
                 });
@@ -69,7 +101,7 @@ Page({
                         duration: 2000
                 })
         },
-        openUrl: function() {
+        openUrl: function () {
                 wx.setClipboardData({
                         data: this.data.event.contact_web,
                 });
@@ -79,7 +111,7 @@ Page({
                         duration: 2000
                 })
         },
-        showmap: function() {
+        showmap: function () {
                 var that = this;
                 wx.openLocation({
                         latitude: parseFloat(that.data.event.location.jr_latitude),
@@ -89,7 +121,7 @@ Page({
                         address: that.data.event.location.address
                 });
         },
-        GotoAddress: function(event) {
+        GotoAddress: function (event) {
                 var where = event.currentTarget.dataset.where;
                 if (where == 'home') {
                         where = 'index';
@@ -98,18 +130,18 @@ Page({
                         url: '../' + where + '/' + where
                 });
         },
-        goDesc: function() {
+        goDesc: function () {
                 wx.navigateTo({
                         url: '../page/description?id=' + this.data.place.contentid
                 })
         },
-        goWechatDesc: function() {
+        goWechatDesc: function () {
                 var url = encodeURIComponent(this.data.event.readmoreWechat);
                 wx.navigateTo({
                         url: '../page/iframe?url=' + url
                 })
         },
-        showmap: function() {
+        showmap: function () {
                 var that = this;
                 wx.openLocation({
                         latitude: parseFloat(that.data.event.location.jr_latitude),
@@ -119,12 +151,7 @@ Page({
                         // address: that.data.event.location.address
                 });
         },
-        moment: function() {
-                wx.navigateTo({
-                        url: '../moment/moment?id=' + this.data.event.id
-                })
-        },
-        addTicket: function(e) {
+        addTicket: function (e) {
                 var that = this;
                 var index = e.currentTarget.dataset.ticket;
                 if (this.data.event.tickets[index].nb < this.data.event.tickets[index].left) {
@@ -134,7 +161,7 @@ Page({
                         })
                 }
         },
-        removeTicket: function(e) {
+        removeTicket: function (e) {
                 var that = this;
                 var index = e.currentTarget.dataset.ticket;
 
@@ -145,13 +172,13 @@ Page({
                         })
                 }
         },
-        edit: function() {
+        edit: function () {
                 var that = this;
                 wx.navigateTo({
                         url: '../page/edit?id=' + that.data.event.id
                 })
         },
-        delete: function() {
+        delete: function () {
                 var that = this;
                 wx.showModal({
                         title: 'confirm',
@@ -159,18 +186,18 @@ Page({
                         showCancel: true,
                         cancelText: 'No',
                         confirmText: 'Yes',
-                        success: function(res) {
+                        success: function (res) {
                                 if (res.confirm) {
                                         app.callApi({
                                                 url: 'object=content&action=remove&id=' + that.data.event.id,
-                                                success: function(res) {
+                                                success: function (res) {
                                                         wx.showToast({
                                                                 title: 'Success',
                                                                 icon: 'success',
                                                                 image: '',
                                                                 duration: 2000,
                                                                 mask: true,
-                                                                success: function(res) {
+                                                                success: function (res) {
                                                                         wx.reLaunch({
                                                                                 url: '/pages/index/index',
                                                                         })
@@ -180,15 +207,15 @@ Page({
                                         })
                                 }
                         },
-                        fail: function(res) {},
-                        complete: function(res) {},
+                        fail: function (res) {},
+                        complete: function (res) {},
                 })
         },
-        getEvent: function(id) {
+        getEvent: function (id) {
                 var that = this;
                 app.callApi({
                         url: 'object=event&action=get&id=' + id,
-                        success: function(res) {
+                        success: function (res) {
                                 if (res.data.success) {
                                         var markers = [];
                                         markers.push({
@@ -208,13 +235,13 @@ Page({
 
                                         app.loading(false)
 
-                                        
-                                                let i = 0
-                                                numDH()
+
+                                        let i = 0
+                                        numDH()
 
                                         function numDH() {
                                                 if (i < 200 && that.data.counterDone) {
-                                                        setTimeout(function() {
+                                                        setTimeout(function () {
                                                                 if (that.data.event.userComming.length >= i) {
                                                                         that.setData({
                                                                                 likeCount: i,
@@ -250,7 +277,7 @@ Page({
                                                 content: res.data.message,
                                                 showCancel: false,
                                                 confirmText: 'Ok',
-                                                success: function(res) {
+                                                success: function (res) {
                                                         wx.redirectTo({
                                                                 url: '../index/index',
                                                         })
@@ -260,29 +287,18 @@ Page({
                         }
                 });
         },
-        didi: function() {
-                wx.setClipboardData({
-                        data: this.data.event.location.didi,
-                });
-                wx.showModal({
-                        title: 'Open Didi',
-                        content: 'The address is into your clipboard, you can paste it in didi',
-                        showCancel: false,
-                        confirmText: 'Launch',
-                        success: function(res) {
-                                wx.navigateToMiniProgram({
-                                        appId: 'wxaf35009675aa0b2a',
-                                })
-                        },
-                        fail: function(res) {},
-                        complete: function(res) {},
+        didi: function () {
+                var that = this
+                wx.navigateToMiniProgram({
+                        appId: 'wxaf35009675aa0b2a',
+                        path: '/pages/index/index?tolat=' + that.data.event.location.jr_latitude + '&tolng=' + that.data.event.location.jr_longitude + '&channel=D7Wln'
                 })
         },
-        planningGo: function() {
+        planningGo: function () {
                 var that = this;
                 app.loading();
 
-                user.getUser(function(userData) {
+                user.getUser(function (userData) {
                         if (userData.uid < 2) {
                                 app.loading(false);
 
@@ -292,8 +308,8 @@ Page({
                         } else {
                                 app.callApi({
                                         url: 'object=event&action=planningGo&id=' + that.data.event.id,
-                                        success: function(res) {
-                                                var userData = user.getUser(function(userData) {
+                                        success: function (res) {
+                                                var userData = user.getUser(function (userData) {
                                                         that.getEvent(that.data.event.id);
                                                 });
                                         },
@@ -302,7 +318,7 @@ Page({
                 });
         },
 
-        clearListComming: function() {
+        clearListComming: function () {
                 var that = this;
                 wx.showLoading({
                         title: 'Loading ....',
@@ -312,14 +328,14 @@ Page({
 
                 app.callApi({
                         url: 'object=event&action=planningGoClean&id=' + this.data.event.id,
-                        success: function(res) {
-                                user.getUser(function(userData) {
+                        success: function (res) {
+                                user.getUser(function (userData) {
                                         that.getEvent(that.data.event.id, userData.wechatId);
                                 });
                         },
                 })
         },
-        uncollapseAttending: function() {
+        uncollapseAttending: function () {
                 if (this.data.classColapseAttending == 'close') {
                         this.setData({
                                 classColapseAttending: 'open'
@@ -335,7 +351,7 @@ Page({
                 var that = this;
                 wx.showActionSheet({
                         itemList: ['Manage Pictures', 'Edit', 'Remove', 'Clear attending list'],
-                        success: function(res) {
+                        success: function (res) {
                                 switch (res.tapIndex) {
                                         case 0:
                                                 wx.navigateTo({
@@ -358,7 +374,7 @@ Page({
 
         like() {
                 var that = this;
-                user.getUser(function(userData) {
+                user.getUser(function (userData) {
                         if (userData.uid < 2) {
                                 that.setData({
                                         login: true
@@ -371,7 +387,7 @@ Page({
                                 wx.showNavigationBarLoading();
                                 app.callApi({
                                         url: 'object=event&action=like&id=' + that.data.event.id,
-                                        success: function(res) {
+                                        success: function (res) {
                                                 var tmp = that.data.event;
                                                 tmp.like = !(tmp.like);
                                                 that.setData({
@@ -390,7 +406,7 @@ Page({
                                                         mask: true,
                                                 })
                                         },
-                                        complete: function(res) {
+                                        complete: function (res) {
                                                 wx.hideLoading();
                                                 wx.hideNavigationBarLoading();
                                         },
@@ -404,7 +420,7 @@ Page({
                 app.loading()
                 app.callApi({
                         url: 'object=listing&action=changeState&id=' + that.data.event.id + '&state=' + e.currentTarget.dataset.state,
-                        success: function(res) {
+                        success: function (res) {
                                 that.getEvent(that.data.event.id)
                                 app.loading(false)
                         }
@@ -437,7 +453,7 @@ Page({
                 var q = wx.createSelectorQuery()
                 q.select('#reviews').boundingClientRect()
                 q.exec((restRect) => {
-                       
+
                         wx.pageScrollTo({
                                 scrollTop: restRect[0].top,
                                 duration: 0,
@@ -447,7 +463,7 @@ Page({
         /**
          * 生命周期函数--监听页面加载
          */
-        onLoad: function(options) {
+        onLoad: function (options) {
                 console.log('id:::', options.id);
                 var that = this;
 
@@ -457,7 +473,7 @@ Page({
                         urlApi: app.globalData.urlApi
                 });
 
-                user.getUser(function(userData) {
+                user.getUser(function (userData) {
                         that.setData({
                                 user: userData
                         });
@@ -470,7 +486,7 @@ Page({
         /**
          * 生命周期函数--监听页面初次渲染完成
          */
-        onReady: function() {
+        onReady: function () {
                 this.setData({
                         load: false
                 })
@@ -479,7 +495,7 @@ Page({
         /**
          * 生命周期函数--监听页面显示
          */
-        onShow: function() {
+        onShow: function () {
                 if (!this.data.load) {
                         this.getEvent(this.data.event.id);
                 }
@@ -488,41 +504,50 @@ Page({
         /**
          * 生命周期函数--监听页面隐藏
          */
-        onHide: function() {
+        onHide: function () {
 
         },
 
         /**
          * 生命周期函数--监听页面卸载
          */
-        onUnload: function() {
+        onUnload: function () {
 
         },
 
         /**
          * 页面相关事件处理函数--监听用户下拉动作
          */
-        onPullDownRefresh: function() {
+        onPullDownRefresh: function () {
 
         },
 
         /**
          * 页面上拉触底事件的处理函数
          */
-        onReachBottom: function() {
+        onReachBottom: function () {
 
         },
 
         /**
          * 用户点击右上角分享
          */
-        onShareAppMessage: function() {
+        onShareAppMessage: function () {
                 return {
                         title: this.data.event.title,
                         path: '/pages/events/event?id=' + this.data.event.id,
                         imageUrl: this.data.event.pictures[0],
-                        success: function(res) {},
-                        fail: function(res) {}
+                        success: function (res) {},
+                        fail: function (res) {}
+                }
+        },
+        onShareTimeline: function () {
+                return {
+                        title: this.data.event.title,
+                        path: '/pages/events/event?id=' + this.data.event.id,
+                        imageUrl: this.data.event.pictures[0],
+                        success: function (res) {},
+                        fail: function (res) {}
                 }
         }
 })

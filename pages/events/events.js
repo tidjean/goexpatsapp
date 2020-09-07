@@ -109,5 +109,13 @@ Page({
             success: function(res) {},
             fail: function(res) {}
         }
+    }, 
+    onShareTimeline: function() {
+        return {
+            title: 'Events',
+            path: '/pages/events/events',
+            success: function(res) {},
+            fail: function(res) {}
+        }
     }
 })

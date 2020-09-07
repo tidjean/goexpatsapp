@@ -4,3 +4,19 @@
     display: block !important;
     padding: 0px !important;
 }
+
+.cu-card,
+.cu-card>.cu-item,
+.cu-list.menu-avatar,
+.cu-item {
+    overflow: initial !important;
+}
+
+.cu-list.menu-avatar>.cu-item {
+    transform: initial;
+}
+
+.cu-list.menu-avatar .cu-item .cu-avatar {
+    position: absolute;
+    left: 30rpx;
+}

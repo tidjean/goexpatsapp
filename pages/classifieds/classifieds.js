@@ -1,6 +1,4 @@
-// pages/classifieds/classifieds.js
-var user = require('../../services/user.js')
-var app = getApp();
+var app = getApp()
 
 Page({
 
@@ -164,6 +162,13 @@ Page({
      * 用户点击右上角分享
      */
     onShareAppMessage: function () {
+        return {
+            title: 'Classifieds - ' + this.data.title,
+            success: function (res) {},
+            fail: function (res) {}
+        }
+    },
+    onShareTimeline: function () {
         return {
             title: 'Classifieds - ' + this.data.title,
             success: function (res) {},

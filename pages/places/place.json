@@ -8,6 +8,7 @@
         "event": "../../componants/event",
         "gallery": "../../componants/gallery",
         "review-inline": "../../componants/review-inline/review-inline",
-        "ticket": "../../componants/ticketCom"
+        "ticket": "../../componants/ticketCom",
+        "reviewNotification": "../../componants/ownerReviewNotification"
     }
 }

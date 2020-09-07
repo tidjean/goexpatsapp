@@ -37,8 +37,8 @@ const getPlacements = ([a, s, b] = rects, placement = 'top') => {
                 }
             case 'bottomRight':
                 return {
-                    top: s.scrollTop + a.top + a.height + 4,
-                    left: s.scrollLeft + a.left + a.width - b.width,
+                    top: 52,
+                    left: 0,
                 }
             case 'bottom':
                 return {
@@ -47,8 +47,13 @@ const getPlacements = ([a, s, b] = rects, placement = 'top') => {
                 }
             case 'bottomLeft':
                 return {
-                    top: s.scrollTop + a.top + a.height + 4,
-                    left: s.scrollLeft + a.left,
+                    top: 52,
+                    left: 0,
+                }
+            case 'bottomLeft2':
+                return {
+                    top: 52,
+                    left: -59,
                 }
             case 'leftBottom':
                 return {

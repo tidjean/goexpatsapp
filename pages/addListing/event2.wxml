@@ -2,19 +2,32 @@
 <cu-custom bgColor="bg-blue" isCustom></cu-custom>
 
 <view class="container no-padding">
-	<wux-search-bar clear focus placeholder="Search" bind:confirm="searchListing" cancelText="" />
+	<view class="separator"></view>
+
+	<wux-steps>
+		<wux-step status="finish" content="Main informations"></wux-step>
+		<wux-step status="process" content="extra informations"></wux-step>
+		<wux-step status="wait" content="Completed"></wux-step>
+	</wux-steps>
+	<wux-divider show-text="{{ false }}" />
+	<wux-search-bar wux-class="noblueSearchBar" clear focus placeholder="Tape the location and search" bind:confirm="searchListing" cancelText="" />
 	<view class="separator"></view>
 
 	<!-- RESULTS -->
 	<view>
-		<view class="arc-container">
-			<place wx:for="{{items.places}}" wx:key="art.id" wx:for-item="art" art="{{art}}" noaction bindtap="selectPlaceForEvent" data-id="{{art.id}}"></place>
+		<view wx:if="{{items.places.length == 0}}">
+			Search a place for the event.
+			<view class="separator"></view>
+		</view>
+		<view wx:else class="arc-container">
+			<place wx:for="{{items.places}}" wx:key="art.id" wx:for-item="art" art="{{art}}" noaction
+				bindtap="selectPlaceForEvent" data-id="{{art.id}}"></place>
 		</view>
 	</view>
 	<view class="separator"></view>
-	<view class="btn-area">
-		<button bindtap="validEvent2">
-			Skip
+	<view class="btn-area wux-text--center">
+		<button bindtap="validEvent2" class="cu-btn round bg-blue">
+			Skip 1/2
 		</button>
 	</view>
 	<view class="separator"></view>

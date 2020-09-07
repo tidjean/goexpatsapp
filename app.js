@@ -6,16 +6,22 @@ App({
             source: 'url("https://tianjin.goexpats.com/components/com_goexpatsapi/ticketfont.ttf")'
         })
 
+        var jConf = require('/appConfigLocal.js')
+        this.globalData = {...this.globalData, ...jConf.conf}
+        
+        var demo = wx.getStorageSync('Demo') || {}
+        wx.clearStorageSync()
+        wx.setStorageSync('Demo', demo)
+
         wx.getSystemInfo({
             success: e => {
-                this.globalData.StatusBar = e.statusBarHeight;
-                let capsule = wx.getMenuButtonBoundingClientRect();
-                console.log(capsule)
+                this.globalData.StatusBar = e.statusBarHeight
+                let capsule = wx.getMenuButtonBoundingClientRect()
                 if (capsule) {
-                    this.globalData.Custom = capsule;
-                    this.globalData.CustomBar = capsule.bottom + capsule.top - e.statusBarHeight;
+                    this.globalData.Custom = capsule
+                    this.globalData.CustomBar = capsule.bottom + capsule.top - e.statusBarHeight
                 } else {
-                    this.globalData.CustomBar = e.statusBarHeight + 50;
+                    this.globalData.CustomBar = e.statusBarHeight + 50
                 }
             }
         })
@@ -88,7 +94,6 @@ App({
                 url = url + key + "=" + page.options[key] + "&"
             }
         }
-        console.log(url)
         wx.redirectTo({
             url
         })
@@ -106,17 +111,8 @@ App({
     },
 
     globalData: {
-        session: '',
+        session: "",
         askUser: false,
-        urlApi: "https://dev.goexpats.com/",
-        imagePath: 'images/',
-        subDomain: 'dev',
-        title: "Tianjin",
         getNotification: false,
-        support: 8004,
-        subscription: {
-            accept: "fyzLcNHbdGKHFh-PA6p6RtXk4doDWGb3N4rSTswUx4U",
-            reject: "mCahO1TH3s3GbCxJNH9hw3tEI6-AtgHpgVHcnqMB8MM",
-        }
     }
 });

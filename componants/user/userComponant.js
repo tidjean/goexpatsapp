@@ -4,24 +4,16 @@ Component({
      * Component properties
      */
     properties: {
-        user: Object
+        user: Object,
     },
 
     /**
      * Component initial data
      */
-    data: {
-
-    },
+    data: {},
 
     /**
      * Component methods
      */
-    methods: {
-        goUser() {
-            wx.navigateTo({
-                url: '/pages/account/profil?id=' + this.data.user.id
-            })
-        }
-    }
+    methods: {}
 })

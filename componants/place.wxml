@@ -6,7 +6,7 @@
 		<view class="cu-list menu-avatar">
 			<view class="cu-item">
 				<view class="content noPicture flex-sub">
-					<view class="text-grey"><text class="number" wx:if="{{number > 0}}">{{number}}</text>{{art.title}}</view>
+					<view class="text-grey"><text wx:if="{{index}}" class='cuIcon-titles text-yellow'></text><text class="number bg-blue" wx:if="{{number > 0}}">{{number}}</text>{{art.title}}<navigator wx:if="{{index}}" url="/pages/places/places" class="cu-tag round bg-yellow sm">Places</navigator></view>
 					<view class="text-gray text-sm flex justify-between">
 						<wux-rater fontSize="15" value="{{art.user_rating}}" controlled disabled />
 						<view class="text-gray text-sm">

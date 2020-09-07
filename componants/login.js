@@ -16,20 +16,19 @@ Component({
      */
     data: {
         display: true,
-        content: "Please loggin to mange your content",
-        quit: true
+        content: "Please loggin to mange your content"
     },
 
     /**
      * Component methods
      */
     methods: {
-        bindGetUserInfo: function(e) {
+        bindGetUserInfo: function (e) {
             var that = this
             app.loading()
             app.user = null
             if (e.detail.userInfo) {
-                user.getUser(function(userData) {
+                user.getUser(function (userData) {
                     if (userData.account == 'noregistered') {
                         user.createAccount()
                     } else {
@@ -48,9 +47,28 @@ Component({
                 app.loading(false)
             }
         },
-        onClose: function() {
-            wx.redirectTo({
-                url: '../index/index',
+        onClose: function () {
+            if (!this.data.quit) {
+                var pages = getCurrentPages()
+                if (pages.length > 1) {
+                    wx.navigateBack({
+                        delta: 1,
+                    })
+                } else {
+                    wx.reLaunch({
+                        url: '/pages/index/index',
+                    })
+                }
+            } else {
+                this.setData({
+                    display: false
+                })
+            }
+        },
+        goTAndC() {
+            var domaine = app.globalData.subDomain
+            wx.navigateTo({
+                url: '/pages/page/iframe?url=https://' + domaine + '.goexpats.com/terms-and-conditions',
             })
         }
     }

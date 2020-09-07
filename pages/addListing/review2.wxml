@@ -1,35 +1,42 @@
 <wux-notification id="wux-notification" />
-<notification display="{{notification}}" />
+<notification display="{{notification}}" review/>
 <cu-custom bgColor="bg-blue" isCustom></cu-custom>
 
 <!-- RATING -->
 <view class="container">
 	<view class="separator"></view>
+	<wux-steps>
+		<wux-step status="finish" content="Main informations"></wux-step>
+		<wux-step status="process" content="extra informations"></wux-step>
+		<wux-step status="wait" content="Completed"></wux-step>
+	</wux-steps>
+	<wux-divider show-text="{{ false }}" />
 
 	<wux-cell-group title="Rating">
 		<wux-cell>
-			Please rate the above criteria from 1 to 5. Choose zero for non relevant criteria
+			Please rate the above criteria from 1 to 5. 
+			Choose zero for non relevant criteria
 		</wux-cell>
 		<wux-cell title="Environmement" hover-class="none">
-			<wux-rater slot="footer" allow-touch-move allow-clear default-value="{{ items.environment }}" value="{{ items.environment }}" data-name="environment" bind:change="bindchangeStars" id="environment" controlled />
+			<wux-rater slot="footer" max="5" allow-touch-move allow-clear value="{{ items.environment }}" data-name="environment" bind:change="bindchangeStars" id="environment" controlled />
 		</wux-cell>
 		<wux-cell title="Quality" hover-class="none">
-			<wux-rater slot="footer" allow-touch-move allow-clear default-value="{{ items.quality }}" value="{{ items.quality }}" data-name="quality" bind:change="bindchangeStars" id="quality" controlled />
+			<wux-rater slot="footer" max="5" allow-touch-move allow-clear value="{{ items.quality }}" data-name="quality" bind:change="bindchangeStars" id="quality" controlled />
 		</wux-cell>
 		<wux-cell title="Service" hover-class="none">
-			<wux-rater slot="footer" allow-touch-move allow-clear default-value="{{ items.service }}" value="{{ items.service }}" data-name="service" bind:change="bindchangeStars" id="service" controlled />
+			<wux-rater slot="footer" max="5" allow-touch-move allow-clear value="{{ items.service }}" data-name="service" bind:change="bindchangeStars" id="service" controlled />
 		</wux-cell>
 		<wux-cell title="Price" hover-class="none">
-			<wux-rater slot="footer" allow-touch-move allow-clear default-value="{{ items.price }}" value="{{ items.price }}" data-name="price" bind:change="bindchangeStars" id="price" controlled />
+			<wux-rater slot="footer" max="5" allow-touch-move allow-clear value="{{ items.price }}" data-name="price" bind:change="bindchangeStars" id="price" controlled />
 		</wux-cell>
 		<wux-cell title="Expatready" hover-class="none">
-			<wux-rater slot="footer" allow-touch-move allow-clear default-value="{{ items.expatready }}" value="{{ items.expatready }}" data-name="expatready" bind:change="bindchangeStars" id="expatready" controlled />
+			<wux-rater slot="footer" max="5" allow-touch-move allow-clear value="{{ items.expatready }}" data-name="expatready" bind:change="bindchangeStars" id="expatready" controlled />
 		</wux-cell>
 	</wux-cell-group>
 	<view class="separator"></view>
 
-	<view class="btn-area">
-		<button bindtap='submit'>
+	<view class="btn-area wux-text--center">
+		<button bindtap='submit' class="cu-btn round bg-blue">
 			Add my review
 		</button>
 	</view>

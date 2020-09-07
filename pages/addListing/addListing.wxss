@@ -15,10 +15,6 @@
     padding: 5px;
 }
 
-.popup__button {
-    margin: auto;
-
-}
 
 .percentageSlider .wux-slider__min {
     margin-right: 0px;
@@ -34,7 +30,20 @@
     font-size: 10px;
 }
 
-.checkboxContainer, .checkbox-group-index--checkboxContainer {
+.checkboxContainer,
+.checkbox-group-index--checkboxContainer {
     max-height: 70vh;
     overflow: auto;
+}
+
+.checkbox {
+    margin-bottom: 4px;
+}
+
+.checkbox .blue {
+    margin-right: 5px;
+}
+
+.termsConditions {
+    text-align: center;
 }

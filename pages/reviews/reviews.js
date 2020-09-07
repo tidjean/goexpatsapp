@@ -92,5 +92,13 @@ Page({
             success: function(res) {},
             fail: function(res) {}
         }
+    },
+    onShareTimeline: function() {
+        return {
+            title: 'Reviews',
+            path: '/pages/reviews/reviews',
+            success: function(res) {},
+            fail: function(res) {}
+        }
     }
 })

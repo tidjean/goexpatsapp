@@ -1,11 +1,10 @@
 <!-- CLASSIFIED 2-->
 <wux-notification id="wux-notification" />
-<notification display="{{notification}}" />
+<notification display="{{notification}}" sell="{{s.type == 'sell'}}"/>
 <cu-custom bgColor="bg-blue" isCustom></cu-custom>
 
 <view class="separator"></view>
-
-<wux-steps wx:if="{{s.type == 'sell'}}">
+<wux-steps>
 	<wux-step status="finish" title="Main informations"></wux-step>
 	<wux-step status="process" title="Contact informations"></wux-step>
 	<wux-step status="wait" title="Completed"></wux-step>
@@ -22,16 +21,16 @@
 			<input placeholder='Contact name' name="name" bindblur="inputChange" data-name="name" value="{{s.name}}"></input>
 		</view>
 		<view class="inputContnaire left">
-			<input placeholder='Phone number ' name="tel" bindblur="inputChange" data-name="tel" value="{{s.tel}}"></input>
+			<input placeholder='Phone number ' name="tel" bindblur="inputChange" data-name="jr_telephoneinf" value="{{s.jr_telephoneinf}}"></input>
 		</view>
 		<view class="inputContnaire left">
-			<input placeholder='Email ' name="email" bindblur="inputChange" data-name="email" value="{{s.email}}"></input>
+			<input placeholder='Email ' name="email" bindblur="inputChange" data-name="jr_emailci" value="{{s.jr_emailci}}"></input>
 		</view>
 		<view class="inputContnaire left">
-			<input placeholder='Wechat ID ' name="wechat" bindblur="inputChange" data-name="wechat" value="{{s.wechat}}"></input>
+			<input placeholder='Wechat ID ' name="wechat" bindblur="inputChange" data-name="jr_wechatci" value="{{s.jr_wechatci}}"></input>
 		</view>
 		<view class="inputContnaire left">
-			<input placeholder='Website ' name="web" bindblur="inputChange" data-name="web" value="{{s.web}}"></input>
+			<input placeholder='Website ' name="web" bindblur="inputChange" data-name="jr_web" value="{{s.jr_web}}"></input>
 		</view>
 	</view>
 	<view class="separator"></view>
@@ -44,6 +43,6 @@
 	</view>
 	<view class="separator"></view>
 
-	<wux-divider text="Back" bindtap="back" data-action="classified1" />
+	<wux-divider text="Back" bindtap="back" data-action="main" />
 	<view class="separator"></view>
 </view>

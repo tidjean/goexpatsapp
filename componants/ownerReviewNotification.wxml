@@ -1,0 +1,17 @@
+<view>
+    <button wx:if="{{showNoNotification}}" class="cu-bar bg-white margin-top notificationSettings"
+        style="top:{{CustomBar}}px;" open-type="openSetting">
+        <view class="action">
+            <text class="cuIcon-title text-red"></text>
+            <text>You decline to receive notification, click here to open your settings.</text>
+        </view>
+    </button>
+
+    <button wx:if="{{askNotification}}" class="cu-bar bg-white margin-top notificationSettings"
+        style="top:{{CustomBar}}px;" bindtap="ask">
+        <view class="action">
+            <text class="cuIcon-title text-red"></text>
+            <text>You need to allow to reveice notification when you got a new review by clicking here.</text>
+        </view>
+    </button>
+</view>

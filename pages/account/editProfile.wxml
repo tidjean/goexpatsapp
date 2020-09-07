@@ -21,7 +21,7 @@
 				</wux-cell>
 				<wux-cell title="Login">
 					<input wx:if="{{user.change}}" value="{{user.username}}" name="username" bindtap='showEditName' />
-					<input wx:else value="{{user.name}}" name="username" />
+					<input wx:else value="{{user.username}}" name="username" />
 				</wux-cell>
 				<wux-cell title="Email">
 					<input value="{{user.email}}" name="email" />

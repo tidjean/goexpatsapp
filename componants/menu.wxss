@@ -1,28 +1,30 @@
 @import "/main.wxss";
 
 .line {
+        margin-bottom: 15px;
         width: 100%;
         clear: both;
+        font-size: 22rpx;
 }
 
 .menu-item {
         width: 20%;
         text-align: center;
         display: inline-block;
-        color: #4878c0;
         vertical-align: top;
-        /* background-image: url('https://dev.goexpats.com/ombre.svg'); */
 }
 
 .menu-item image {
-        width: 100%;
-        height: 20vw;
-        margin-left: 0px;
+        width: 25px;
+        height: 25px;
+        margin-bottom: 5px;
+        margin: auto;
+        display: block;
 }
 
 .menu {
         width: 100%;
-        z-index:9999999;
+        z-index: 1002;
 }
 
 .white {
@@ -34,9 +36,11 @@
         height: 45px;
         padding-top: 3px;
 }
+
 .submenu {
         background: #ededed;
 }
+
 .display-menu-item {
         display: inline-block;
         background: transparent;
@@ -75,7 +79,7 @@
         left: 0px;
         border: none;
         width: 100%;
-        z-index: 11;
+        z-index: 1000;
 }
 
 .fixBMenu {
@@ -83,19 +87,19 @@
         left: 0px;
         bottom: 0px;
         width: 100%;
-        z-index: 12;
+        z-index: 1001;
         background: #ededed;
 }
 
-image.banner {
-        width: 100%;
-        height: 25px;
-        display: block;
-        position: relative;
-        top: 6px;
+.homeBtn {
+        width: 50px;
+        vertical-align: middle;
+        display: inline-block;
 }
 
 .search {
+        display: inline-block;
+        vertical-align: middle;
         background-color: #ededed !important;
 }
 
@@ -183,7 +187,80 @@ image.banner {
 .actionRigth {
         position: fixed;
         right: 10px;
-        width:50px;
-        bottom: 100px;
+        width: 50px;
+        bottom: 70px;
         text-align: center;
+}
+
+.backgroundAccount {
+        position: fixed;
+        z-index: 1;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: #00000090;
+        opacity: 0;
+        transition: 0.1s;
+        transform: scale(0);
+}
+
+.backgroundAccount.popupActive {
+        transition: 0.1s;
+        opacity: 1;
+        transform: scale(1);
+}
+
+.accountMenu {
+        position: fixed;
+        width: 300px;
+        top: 50%;
+        left: 50%;
+        margin-left: 0px !important;
+        margin-right: 0px !important;
+        transition: 0.5s;
+        transform: scale(0, 0) translate(-50%, calc(-50% - 1rpx - env(safe-area-inset-bottom)));
+        z-index: 5;
+}
+
+.accountMenu.popupActive {
+        transform: scale(1, 1) translate(-50%, calc(-50% - 1rpx - env(safe-area-inset-bottom)));
+        transition: 0.5s;
+}
+
+.addMenu {
+        text-align: left;
+}
+
+.sellNew {
+        position: inherit !important;
+}
+
+.btnShare {
+        border-radius: 0px;
+        text-align: left;
+        font-size: inherit;
+}
+
+.marketColorSearch {
+        background-color: #ededed !important;
+}
+
+.imgSwap {
+        width: 2em;
+        height: 2em;
+}
+
+.marketColor {
+        background-color: #1a8098 !important;
+        color: white;
+}
+
+.imgAccount {
+        width: 20px;
+        height: 26px;
+}
+
+.wux-search-bar__cancel {
+        display:none;
 }
