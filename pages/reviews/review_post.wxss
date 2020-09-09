@@ -1,4 +1,4 @@
-/* pages/places/review_post.wxss */
+/* pages/reviews/review_post.wxss */
 
 .inputContnaire.left input {
     text-align: left;

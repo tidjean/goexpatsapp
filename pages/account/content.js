@@ -27,7 +27,7 @@ Page({
                 url: 'object=user&action=getContent',
                 success: function (res) {
                     var entries = {};
-                    if (options.content = 'content') {
+                    if (options.content == 'content') {
                         entries = res.data.obj.entries;
                     } else {
                         entries = res.data.obj.favorites;

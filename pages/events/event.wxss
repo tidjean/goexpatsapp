@@ -51,7 +51,7 @@
 
 .desc_summary {
     position: relative;
-    padding: 10px;
+    overflow: hidden;
 }
 
 .overlay_desc {

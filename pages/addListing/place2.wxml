@@ -24,10 +24,11 @@
 	</view>
 	<view class="separator"></view>
 
-	<form bindsubmit="validPlace2">
+	<form bindsubmit="validPlace2">		
 		<view wx:if="{{showMap}}">
+			<view class="separator"></view>
 			<map id="map" latitude="{{itemsPlace2.map.lat}}" longitude="{{itemsPlace2.map.long}}"
-				scale="{{itemsPlace2.map.scale}}" bindregionchange="mapChange">
+				scale="{{itemsPlace2.map.scale}}" bindregionchange="mapChange" style="width: 100%; height: 275px;">
 				<cover-image class="mapCover" src="/pictures/infos_icons/pin.png">
 				</cover-image>
 			</map>

@@ -14,7 +14,7 @@ Page({
 
         postReview: function () {
                 wx.navigateTo({
-                        url: '../places/review_post?id=' + this.data.article.id
+                        url: '../reviews/review_post?id=' + this.data.article.id
                 });
         },
         edit: function () {

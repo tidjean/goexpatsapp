@@ -62,7 +62,7 @@ Page({
         },
         postReview: function () {
                 wx.navigateTo({
-                        url: '../places/review_post?id=' + this.data.event.id
+                        url: '../reviews/review_post?id=' + this.data.event.id
                 });
         },
         showPicture: function (e) {

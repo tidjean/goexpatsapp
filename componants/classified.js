@@ -7,9 +7,9 @@ Component({
         art: Object,
         noaction: Boolean,
         index: {
-			type: Boolean,
-			value: false
-		},
+            type: Boolean,
+            value: false
+        },
     },
 
     /**
@@ -40,9 +40,13 @@ Component({
             }
         },
         c(e) {
-
             this.setData({
                 popVisible: false
+            })
+        },
+        showFullImage() {
+            wx.previewImage({
+                urls: [this.data.art.img] // 需要预览的图片http链接列表 
             })
         }
     }

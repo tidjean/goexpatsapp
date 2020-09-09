@@ -1,5 +1,5 @@
-var app = getApp();
-var user = require('../../services/user.js');
+var user = require('../../services/user.js')
+var reviewService = require('../../services/reviewService.js')
 
 Page({
 
@@ -28,88 +28,89 @@ Page({
         })
     },
     submit() {
-        var that = this
-        var url = 'object=content&action=add';
         var s = wx.getStorageSync('dataPost')
-        user.getUser(function (userData) {
-        app.callApi({
-            url: url,
-            data: s,
-            method: 'POST',
-            success: function(res) {
 
-                var returnData = res.data.obj;
+        reviewService.postReview(s)
 
-                if (res.data.success) {
+        // user.getUser(function (userData) {
+        //     app.callApi({
+        //         url: url,
+        //         data: s,
+        //         method: 'POST',
+        //         success: function (res) {
 
-                    //define retrunr URL
-                    var urlR = '/pages/index/index';
+        //             var returnData = res.data.obj;
 
-                    //upload the images if there is some
-                    var images = wx.getStorageSync('images')
-                    wx.removeStorageSync('images')
+        //             if (res.data.success) {
 
-                    if (images.length) {
-                        var type = '';
-                        type = 'listing';
+        //                 //define retrunr URL
+        //                 var urlR = '/pages/index/index';
 
-                        var uploadTask = [];
-                        var countUpFinished = 0
-                        var totalCount = images.length
-                        for (var i = 0; i < images.length; i++) {
+        //                 //upload the images if there is some
+        //                 var images = wx.getStorageSync('images')
+        //                 wx.removeStorageSync('images')
 
-                            //send to the server
-                            uploadTask[i] = wx.uploadFile({
-                                url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=add&listing_id=' + res.data.obj.id + '&user_id=' + userData.uid + '&type=' + type,
-                                filePath: images[i],
-                                name: 'file',
-                                success: function(res) {
-                                    var data = JSON.parse(res.data)
-                                    if (data.success == false) {
-                                        wx.showModal({
-                                            title: 'Error',
-                                            content: data.message,
-                                            confirmText: 'Ok',
-                                            showCancel: false
-                                        })
-                                    }
-                                    countUpFinished++
-                                    if (countUpFinished == totalCount) {
-                                        app.loading(false)
-                                        that.setData({
-                                            notification: true
-                                        })
-                                    }
-                                }
-                            })
-                        }
-                    } else {
-                        app.loading(false)
-                        that.setData({
-                            notification: true
-                        })
-                    }
-                } else {
-                    wx.hideLoading();
-                    wx.hideNavigationBarLoading();
+        //                 if (images.length) {
+        //                     var type = '';
+        //                     type = 'listing';
 
-                    wx.showModal({
-                        title: 'Error',
-                        content: res.data.message,
-                        confirmText: 'Ok',
-                        showCancel: false
-                    });
-                }
-            },
-            fail: function(res) {},
-            complete: function(res) {},
-            })
-        })
+        //                     var uploadTask = [];
+        //                     var countUpFinished = 0
+        //                     var totalCount = images.length
+        //                     for (var i = 0; i < images.length; i++) {
+
+        //                         //send to the server
+        //                         uploadTask[i] = wx.uploadFile({
+        //                             url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=add&listing_id=' + returnData.return.id + '&review_id=' + returnData.id + '&user_id=' + userData.uid + '&type=review&i=' + i,
+        //                             filePath: images[i],
+        //                             name: 'file',
+        //                             success: function (res) {
+        //                                 var data = JSON.parse(res.data)
+        //                                 if (data.success == false) {
+        //                                     wx.showModal({
+        //                                         title: 'Error',
+        //                                         content: data.message,
+        //                                         confirmText: 'Ok',
+        //                                         showCancel: false
+        //                                     })
+        //                                 }
+        //                                 countUpFinished++
+        //                                 if (countUpFinished == totalCount) {
+        //                                     app.loading(false)
+        //                                     that.setData({
+        //                                         notification: true
+        //                                     })
+        //                                 }
+        //                             }
+        //                         })
+        //                     }
+        //                 } else {
+        //                     app.loading(false)
+        //                     that.setData({
+        //                         notification: true
+        //                     })
+        //                 }
+        //             } else {
+        //                 wx.hideLoading();
+        //                 wx.hideNavigationBarLoading();
+
+        //                 wx.showModal({
+        //                     title: 'Error',
+        //                     content: res.data.message,
+        //                     confirmText: 'Ok',
+        //                     showCancel: false
+        //                 });
+        //             }
+        //         },
+        //         fail: function (res) {},
+        //         complete: function (res) {},
+        //     })
+        // })
     },
 
     //redirect after the content was added
-    redirect: function(red) {
-        user.getUser(function(userData) {
+    redirect: function (red) {
+        user.getUser(function (userData) {
             if (userData.is_admin) {
                 wx.redirectTo({
                     url: red,
@@ -122,13 +123,13 @@ Page({
                     content: 'Your post will be moderate by our team before being published',
                     confirmText: 'Ok',
                     showCancel: false,
-                    success: function(res) {
+                    success: function (res) {
                         wx.redirectTo({
                             url: '/pages/index/index',
                         });
                     },
-                    fail: function(res) {},
-                    complete: function(res) {},
+                    fail: function (res) {},
+                    complete: function (res) {},
                 })
             }
             wx.removeStorageSync('dataPost')
@@ -143,7 +144,7 @@ Page({
     /**
      * Lifecycle function--Called when page load
      */
-    onLoad: function(options) {
+    onLoad: function (options) {
         var that = this
         var s = wx.getStorageSync('dataPost')
         if (typeof s.rating == 'undefined') {
@@ -168,49 +169,49 @@ Page({
     /**
      * Lifecycle function--Called when page is initially rendered
      */
-    onReady: function() {
+    onReady: function () {
 
     },
 
     /**
      * Lifecycle function--Called when page show
      */
-    onShow: function() {
+    onShow: function () {
 
     },
 
     /**
      * Lifecycle function--Called when page hide
      */
-    onHide: function() {
+    onHide: function () {
 
     },
 
     /**
      * Lifecycle function--Called when page unload
      */
-    onUnload: function() {
+    onUnload: function () {
 
     },
 
     /**
      * Page event handler function--Called when user drop down
      */
-    onPullDownRefresh: function() {
+    onPullDownRefresh: function () {
 
     },
 
     /**
      * Called when page reach bottom
      */
-    onReachBottom: function() {
+    onReachBottom: function () {
 
     },
 
     /**
      * Called when user click on the top right corner to share
      */
-    onShareAppMessage: function() {
+    onShareAppMessage: function () {
 
     }
 })

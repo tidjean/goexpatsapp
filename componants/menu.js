@@ -166,7 +166,7 @@ Component({
 		search: function (event) {
 			this.openClose()
 			wx.redirectTo({
-				url: '../search/search?q=' + event.detail.value,
+				url: '/pages/search/search?q=' + event.detail.value,
 			})
 		},
 		slide(e) {

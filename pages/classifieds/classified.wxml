@@ -87,11 +87,11 @@
                     </view>
                 </view>
             </view>
-            <wux-divider show-text="{{ false }}" />
+            <!-- <wux-divider show-text="{{ false }}" /> -->
             <!-- <review-inline lid="{{classified.id}}" wx:if="{{!classified.reviewed}}" /> -->
-            <wux-divider show-text="{{ false }}" />
-
+            
             <view wx:if="{{classified.jr_typeclas == 'second-hand-sales'}}">
+                <wux-divider show-text="{{ false }}" />
                 <navigator wx:if="{{classified.price > 0}}"
                     url="/pages/messages/message?uid={{classified.userOwner.id}}">
                     Price: ¥{{classified.price}} - <button class="cu-btn cuIcon-message round lines-green">Chat</button>

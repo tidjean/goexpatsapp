@@ -453,8 +453,8 @@ Total : 515 files,  31331 codes, 3387 comments, 4421 blanks, all 39139 lines
 | [pages/places/place.json](/pages/places/place.json) | JSON | 13 | 0 | 0 | 13 |
 | [pages/places/places.js](/pages/places/places.js) | JavaScript | 324 | 3 | 12 | 339 |
 | [pages/places/places.json](/pages/places/places.json) | JSON | 7 | 0 | 0 | 7 |
-| [pages/places/review_post.js](/pages/places/review_post.js) | JavaScript | 294 | 34 | 31 | 359 |
-| [pages/places/review_post.json](/pages/places/review_post.json) | JSON | 6 | 0 | 0 | 6 |
+| [pages/reviews/review_post.js](/pages/reviews/review_post.js) | JavaScript | 294 | 34 | 31 | 359 |
+| [pages/reviews/review_post.json](/pages/reviews/review_post.json) | JSON | 6 | 0 | 0 | 6 |
 | [pages/report/report.js](/pages/report/report.js) | JavaScript | 71 | 35 | 20 | 126 |
 | [pages/report/report.json](/pages/report/report.json) | JSON | 3 | 0 | 0 | 3 |
 | [pages/reviews/reviews.js](/pages/reviews/reviews.js) | JavaScript | 52 | 28 | 16 | 96 |

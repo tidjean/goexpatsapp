@@ -60,7 +60,10 @@ Page({
         app.callApi({
             url: 'object=feed&action=get&page=' + that.data.page,
             success: function (res) {
-                that.data.feed = {...that.data.feed, ...res.data.obj}
+                that.data.feed = {
+                    ...that.data.feed,
+                    ...res.data.obj
+                }
                 that.setData({
                     feed: that.data.feed
                 });
@@ -69,7 +72,6 @@ Page({
         });
     },
     onLoad: function (options) {
-        app.loading()
         var that = this;
 
         //if it's a scan
@@ -112,10 +114,9 @@ Page({
         }
     },
     onReady: function () {
-        user.getUnreadNotification()
+        // user.getUnreadNotification()
     },
     onReachBottom() {
-        console.log('reached')
         this.setData({
             page: this.data.page + 1
         })

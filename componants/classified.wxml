@@ -7,7 +7,7 @@
 				<navigator wx:elif="{{index}}" url="/pages/classifieds/classifieds?type={{art.jr_typeclas}}" class="cu-tag round bg-red sm">{{art.typeName}}</navigator></view>
 		</view>
 		<view class="content">
-			<image src="{{art.img}}" mode="aspectFill"></image>
+			<image  catchtap="showFullImage" src="{{art.img}}" mode="aspectFill"></image>
 			<view class="desc">
 				<view class="text-content">{{art.introtext}}</view>
 			</view>

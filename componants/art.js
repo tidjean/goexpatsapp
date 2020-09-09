@@ -27,5 +27,10 @@ Component({
         url: '../arts/art?id=' + event.currentTarget.dataset.id
       })
     },
+    showFullImage() {
+        wx.previewImage({
+            urls: [this.data.art.img] // 需要预览的图片http链接列表 
+        })
+    }
   }
 })

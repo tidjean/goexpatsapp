@@ -1,7 +1,7 @@
 <view class="cu-card case" data-id="{{art.id}}" bindtap="goto">
 	<view class="cu-item shadow">
 		<view class="image">
-			<image src="{{art.img}}" mode="widthFix"></image>
+			<image  catchtap="showFullImage" src="{{art.img}}" mode="widthFix"></image>
 		</view>
 		<view class="cu-list menu-avatar">
 			<view class="cu-item">

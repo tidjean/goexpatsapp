@@ -26,7 +26,7 @@
 <wux-popup closable visible="{{ displayAdd }}" title="Choose your content's type" bind:close="onClose">
     <wux-cell-group>
         <wux-cell bindtap="addListing" wux-class="addMenu" data-type="place">
-            <wux-icon type="md-home" size="24" color="#ef473a" />
+            <wux-icon type="md-home" size="24" color="yellow" />
             Add a place
         </wux-cell>
         <wux-cell bindtap="addListing" wux-class="addMenu" data-type="event">
@@ -34,11 +34,11 @@
             Add a event
         </wux-cell>
         <wux-cell bindtap="addListing" wux-class="addMenu" data-type="classified">
-            <wux-icon type="md-pricetags" size="24" color="green" />
+            <wux-icon type="md-pricetags" size="24" color="red" />
             Add a classified
         </wux-cell>
         <wux-cell bindtap="addListing" wux-class="addMenu" data-type="review">
-            <wux-icon type="md-chatbubbles" size="24" color="orange" />
+            <wux-icon type="md-chatbubbles" size="24" color="green" />
             Add a review
         </wux-cell>
         <wux-cell bindtap="addListing" wux-class="addMenu" data-type="sell">
@@ -58,7 +58,7 @@
             <view class="cuIcon-list"></view>
             Menu
         </view>
-        <navigator class="action text-gray" url="/pages/classifieds/sells">
+        <navigator open-type="redirect" class="action text-gray" url="/pages/classifieds/sells">
             <view class="cuIcon-shop">
                 <view class="cu-tag badge">New</view>
             </view>
@@ -68,7 +68,7 @@
             <button class="cu-btn cuIcon-add {{market? 'marketColor':'bg-blue'}} shadow"></button>
             Add
         </view>
-        <navigator class="action text-gray" url="/pages/tickets/tikets" wx:if="{{!market}}">
+        <navigator open-type="redirect" class="action text-gray" url="/pages/tickets/tikets" wx:if="{{!market}}">
             <view class="cuIcon-pay">
                 <!-- <view class="cu-tag badge">99</view> -->
             </view>
@@ -80,12 +80,18 @@
 			</view>
 			swap
         </navigator> -->
-        <navigator class="action text-gray" url="/pages/account/shop?id={{uid}}" wx:else>
+        <navigator class="action text-gray" url="/pages/account/shop?id={{uid}}" wx:elif="{{uid > 0}}">
             <view class="cuIcon-goods">
-                <view class="cu-tag badge">{{nbStuff}}</view>
+                <view class="cu-tag badge" wx:if="{{nbStuff > 0}}">{{nbStuff}}</view>
             </view>
             My stuff
         </navigator>
+        <view class="action text-gray" bindtap="goMyaccount" wx:else>
+            <view class="cuIcon-goods">
+            </view>
+            My stuff
+        </view>
+
         <view class="action text-gray" bindtap="goMyaccount" wx:if="{{uid > 0}}">
             <view class="cu-avatar round" style="background-image:url({{accountImg}});">
                 <view class="cu-tag badge" wx:if="{{nbNotic > 0}}">{{nbNotic}}</view>
@@ -117,8 +123,9 @@
     <view id="submenu" class="submenu">
         <view class="separator"></view>
 
-        <view class="text-center">
-            <button class="cuIcon-homefill text-blue homeBtn" bindtap="toHome"></button>
+        <view class="line">
+            <navigator url="/pages/index/index" open-type="reLaunch" class="cu-btn cuIcon-home text-blue homeBtn" >
+            </navigator>
             <wux-search-bar clear placeholder="Search" cancelText="Cancel"
             class="search  {{market? 'marketColorSearch':''}}" bind:confirm="search" wux-class="search" />
             <view class="separator"></view>

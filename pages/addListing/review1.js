@@ -1,5 +1,7 @@
-var app = getApp();
-var user = require('../../services/user.js');
+var app = getApp()
+var user = require('../../services/user.js')
+var reviewService = require('../../services/reviewService.js')
+
 
 Page({
 
@@ -10,7 +12,7 @@ Page({
 
     },
     //actionner of the search
-    searchListing: function(event) {
+    searchListing: function (event) {
         var that = this;
         that.setData({
             query: event.detail.value
@@ -19,7 +21,7 @@ Page({
     },
 
     //search function for the review
-    searchF: function() {
+    searchF: function () {
         var that = this;
 
         wx.showLoading({
@@ -31,12 +33,12 @@ Page({
         app.callApi({
             url: 'object=content&action=search&q=' + that.data.query,
 
-            success: function(res) {
+            success: function (res) {
                 that.setData({
                     items: res.data.obj
                 })
             },
-            complete: function(res) {
+            complete: function (res) {
                 wx.hideLoading();
                 wx.hideNavigationBarLoading();
             },
@@ -44,7 +46,7 @@ Page({
     },
 
     //arcodeon function to collapse/uncollapse
-    arc: function(event) {
+    arc: function (event) {
         var that = this;
         if (that.data.activeClass == event.currentTarget.dataset.arc) {
             that.setData({
@@ -57,7 +59,7 @@ Page({
         }
     },
     //select a listing of a review
-    selectReview: function(e) {
+    selectReview: function (e) {
         var that = this;
         var s = wx.getStorageSync('dataPost')
 
@@ -116,7 +118,7 @@ Page({
         // });
     },
     //select a listing for the comment
-    selectComment: function(e) {
+    selectComment: function (e) {
         var that = this;
         var s = wx.getStorageSync('dataPost')
 
@@ -166,87 +168,89 @@ Page({
         //send the request
         var url = 'object=content&action=add';
         var s = wx.getStorageSync('dataPost')
-        user.getUser(function(userData) {
-            app.callApi({
-                url: url,
-                data: s,
-                method: 'POST',
-                success: function(res) {
+        reviewService.postReview(s)
 
-                    var returnData = res.data.obj;
+        // user.getUser(function(userData) {
+        //     app.callApi({
+        //         url: url,
+        //         data: s,
+        //         method: 'POST',
+        //         success: function(res) {
 
-                    if (res.data.success) {
+        //             var returnData = res.data.obj;
 
-                        //define retrunr URL
-                        var urlR = '/pages/index/index';
+        //             if (res.data.success) {
 
-                        //upload the images if there is some
-                        var images = wx.getStorageSync('images')
-                        wx.removeStorageSync('images')
+        //                 //define retrunr URL
+        //                 var urlR = '/pages/index/index';
 
-                        if (images.length) {
-                            var type = '';
-                            type = 'listing';
+        //                 //upload the images if there is some
+        //                 var images = wx.getStorageSync('images')
+        //                 wx.removeStorageSync('images')
 
-                            var uploadTask = [];
-                            var countUpFinished = 0
-                            var totalCount = images.length
-                            for (var i = 0; i < images.length; i++) {
+        //                 if (images.length) {
+        //                     var type = '';
+        //                     type = 'listing';
 
-                                //send to the server
-                                uploadTask[i] = wx.uploadFile({
-                                    url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=add&listing_id=' + res.data.obj.id + '&user_id=' + userData.uid + '&type=' + type,
-                                    filePath: images[i],
-                                    name: 'file',
-                                    success: function(res) {
-                                        var data = JSON.parse(res.data)
-                                        if (data.success == false) {
-                                            wx.showModal({
-                                                title: 'Error',
-                                                content: data.message,
-                                                confirmText: 'Ok',
-                                                showCancel: false
-                                            })
-                                        }
-                                        countUpFinished++
-                                        if (countUpFinished == totalCount) {
-                                            app.loading(false)
-                                            that.setData({
-                                                notification: true
-                                            })
-                                        }
-                                    }
-                                })
-                            }
-                        } else {
-                            app.loading(false)
-                            that.setData({
-                                notification: true
-                            })
-                        }
-                    } else {
-                        wx.hideLoading();
-                        wx.hideNavigationBarLoading();
+        //                     var uploadTask = [];
+        //                     var countUpFinished = 0
+        //                     var totalCount = images.length
+        //                     for (var i = 0; i < images.length; i++) {
 
-                        wx.showModal({
-                            title: 'Error',
-                            content: res.data.message,
-                            confirmText: 'Ok',
-                            complete: function() {
-                                wx.hideLoading();
-                                wx: wx.hideNavigationBarLoading();
-                            }
-                        });
-                    }
-                },
-                fail: function(res) {},
-                complete: function(res) {},
-            })
-        })
+        //                         //send to the server
+        //                         uploadTask[i] = wx.uploadFile({
+        //                             url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=add&listing_id=' + res.data.obj.id + '&user_id=' + userData.uid + '&type=' + type,
+        //                             filePath: images[i],
+        //                             name: 'file',
+        //                             success: function(res) {
+        //                                 var data = JSON.parse(res.data)
+        //                                 if (data.success == false) {
+        //                                     wx.showModal({
+        //                                         title: 'Error',
+        //                                         content: data.message,
+        //                                         confirmText: 'Ok',
+        //                                         showCancel: false
+        //                                     })
+        //                                 }
+        //                                 countUpFinished++
+        //                                 if (countUpFinished == totalCount) {
+        //                                     app.loading(false)
+        //                                     that.setData({
+        //                                         notification: true
+        //                                     })
+        //                                 }
+        //                             }
+        //                         })
+        //                     }
+        //                 } else {
+        //                     app.loading(false)
+        //                     that.setData({
+        //                         notification: true
+        //                     })
+        //                 }
+        //             } else {
+        //                 wx.hideLoading();
+        //                 wx.hideNavigationBarLoading();
+
+        //                 wx.showModal({
+        //                     title: 'Error',
+        //                     content: res.data.message,
+        //                     confirmText: 'Ok',
+        //                     complete: function() {
+        //                         wx.hideLoading();
+        //                         wx: wx.hideNavigationBarLoading();
+        //                     }
+        //                 });
+        //             }
+        //         },
+        //         fail: function(res) {},
+        //         complete: function(res) {},
+        //     })
+        // })
     },
     //redirect after the content was added
-    redirect: function(red) {
-        user.getUser(function(userData) {
+    redirect: function (red) {
+        user.getUser(function (userData) {
             if (userData.is_admin) {
                 wx.redirectTo({
                     url: red,
@@ -259,13 +263,13 @@ Page({
                     content: 'Your post will be moderate by our team before being published',
                     confirmText: 'Ok',
                     showCancel: false,
-                    success: function(res) {
+                    success: function (res) {
                         wx.redirectTo({
                             url: '/pages/index/index',
                         });
                     },
-                    fail: function(res) {},
-                    complete: function(res) {},
+                    fail: function (res) {},
+                    complete: function (res) {},
                 })
             }
             wx.removeStorageSync('dataPost')
@@ -280,56 +284,56 @@ Page({
     /**
      * Lifecycle function--Called when page load
      */
-    onLoad: function(options) {
+    onLoad: function (options) {
 
     },
 
     /**
      * Lifecycle function--Called when page is initially rendered
      */
-    onReady: function() {
+    onReady: function () {
 
     },
 
     /**
      * Lifecycle function--Called when page show
      */
-    onShow: function() {
+    onShow: function () {
 
     },
 
     /**
      * Lifecycle function--Called when page hide
      */
-    onHide: function() {
+    onHide: function () {
 
     },
 
     /**
      * Lifecycle function--Called when page unload
      */
-    onUnload: function() {
+    onUnload: function () {
 
     },
 
     /**
      * Page event handler function--Called when user drop down
      */
-    onPullDownRefresh: function() {
+    onPullDownRefresh: function () {
 
     },
 
     /**
      * Called when page reach bottom
      */
-    onReachBottom: function() {
+    onReachBottom: function () {
 
     },
 
     /**
      * Called when user click on the top right corner to share
      */
-    onShareAppMessage: function() {
+    onShareAppMessage: function () {
 
     }
 })

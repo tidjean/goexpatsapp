@@ -96,13 +96,11 @@ Page({
                     expired: resT.data.obj['expired'],
                     discounts: resT.data.obj['discount'],
                     buyTickets: resT.data.obj['sell']
-                });
-                wx.hideLoading();
-                wx.hideNavigationBarLoading();
+                })
+                app.loading(false)
             },
             fail: function (res) {
-                wx.hideLoading();
-                wx.hideNavigationBarLoading();
+                app.loading(false)
             },
         })
     },
@@ -135,12 +133,8 @@ Page({
      * 生命周期函数--监听页面加载
      */
     onLoad: function (options) {
-        var that = this;
-        wx.showLoading({
-            title: 'Loading',
-            mask: true
-        });
-        wx.showNavigationBarLoading();
+        var that = this
+       app.loading()
         if (typeof options.currentTab != 'undefined' && options.currentTab != '') {
             that.setData({
                 currentTab: options.currentTab
@@ -152,8 +146,7 @@ Page({
                 user: userData
             })
             if (userData.account != 'registered') {
-                wx.hideLoading();
-                wx.hideNavigationBarLoading();
+                app.loading(false)
 
                 that.setData({
                     login: true

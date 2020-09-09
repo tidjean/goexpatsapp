@@ -76,7 +76,7 @@ Component({
         edit() {
             var that = this;
             wx.navigateTo({
-                url: '/pages/places/review_post?review='+ that.data.art.isReview + '&rid=' + that.data.art.id,
+                url: '/pages/reviews/review_post?review='+ that.data.art.isReview + '&rid=' + that.data.art.id,
             })
         },
 

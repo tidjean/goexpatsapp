@@ -35,7 +35,7 @@
 }
 
 .header {
-    height: 340rpx;
+    height: 360rpx;
     overflow: hidden;
 }
 
@@ -84,7 +84,7 @@
     height: 41wdh;
     position: absolute;
     left: 10%;
-    top: 108px;
+    top: 118px;
 }
 
 .subHeader {
@@ -92,7 +92,7 @@
     margin: auto;
     position: relative;
     color: white;
-    padding-top: 20rpx;
+    padding-top: 22px;
 }
 
 .containerTickets {
@@ -139,6 +139,7 @@ image.subShadow {
 }
 
 .money {
-    margin-top: 20px;
     text-align: center;
+    position: relative;
+    z-index: 1;
 }

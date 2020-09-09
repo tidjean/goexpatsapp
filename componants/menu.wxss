@@ -92,9 +92,12 @@
 }
 
 .homeBtn {
-        width: 50px;
+        /* width: 50px; */
         vertical-align: middle;
-        display: inline-block;
+        width:20vw;
+        font-size: 25px !important;
+        background-color: transparent !important;
+        /* display: inline-block; */
 }
 
 .search {

@@ -169,6 +169,23 @@ Page({
             s,
         })
     },
+    changeAnonymous(e) {
+        var s = wx.getStorageSync('dataPost')
+        s.alias = e.detail.value
+        wx.setStorageSync('dataPost', s);
+        this.setData({
+            s,
+        })
+    },
+    isAnonymous(e) {
+        console.log(e)
+        var s = wx.getStorageSync('dataPost')
+        s.anonymous = e.detail.value
+        wx.setStorageSync('dataPost', s);
+        this.setData({
+            s,
+        })
+    },
 
     //add picture to the librairie
     addPicture: function () {

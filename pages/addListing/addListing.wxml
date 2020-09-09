@@ -120,11 +120,11 @@
             <view class="bulle images">
                 <wux-cell-group>
                     <wux-cell isLink>
-                        <input type="number" placeholder='Price' name="jr_classifiedprice" bindinput="inputChange" data-name="price" value="{{s.jr_classifiedprice}}"></input>
+                        <input type="number" placeholder='Price' name="jr_classifiedprice" bindinput="inputChange"
+                            data-name="price" value="{{s.jr_classifiedprice}}"></input>
                     </wux-cell>
                     <wux-cell isLink bindtap="showCategories">
-                        <input disabled placeholder='Select a category' name="category"
-                            value="{{catName}}"></input>
+                        <input disabled placeholder='Select a category' name="category" value="{{catName}}"></input>
                     </wux-cell>
                 </wux-cell-group>
             </view>
@@ -156,6 +156,18 @@
             </view>
             <view class="separator"></view> -->
         </view>
+
+        <view wx:if="{{s.type == 'review'}}">
+            <view class="separator"></view>
+            <wux-cell title="Post as anonymous">
+                <wux-switch name="light" slot="footer" color="#4878c0" value="{{ s.anonymous}}" bind:change="isAnonymous" />
+            </wux-cell>
+            <view class="inputContnaire first left" wx:if="{{s.anonymous}}">
+                <input class="section" name="alias" placeholder="Enter your speudo" bindinput="changeAnonymous"/>
+            </view>
+            <view class="separator"></view>
+        </view>
+
 
         <view class="btn-area wux-text--center">
             <button form-type='submit' class="cu-btn round bg-blue">

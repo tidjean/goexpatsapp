@@ -273,9 +273,6 @@ Page({
         });
 
         user.getUser(function (userData) {
-            wx.hideLoading();
-            wx.hideNavigationBarLoading();
-            user: userData
             if (userData.account != 'registered') {
                 that.setData({
                     login: true
@@ -287,7 +284,7 @@ Page({
                 });
 
                 if (options.rid > 0) {
-                    app.loading();
+                    app.loading()
                     app.callApi({
                         url: 'object=review&action=get&id=' + options.rid,
                         success: function (res) {

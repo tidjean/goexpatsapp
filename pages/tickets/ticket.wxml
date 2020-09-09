@@ -1,4 +1,6 @@
 <wux-notification id="wux-notification" />
+<cu-custom isCustom bgColor="bg-blue" ></cu-custom>
+
 <view class="container">
     <menu></menu>
     <login display="{{login}}" content="Please login to access your wallet." />
@@ -11,9 +13,11 @@
     </view>
     <view wx:if='{{ticket.id > 0}}'>
 
-        <view class="bulle2">
-            <image wx:if="{{ticket.listing.type == 'place'}}" bindtap='goPlace' data-id='{{ticket.listing.id}}' class="deco" src='{{ticket.image}}' mode="aspectFit"></image>
-            <image wx:if="{{ticket.listing.type == 'event'}}" bindtap='goEvent' data-id='{{ticket.listing.id}}' class="deco" src='{{ticket.image}}' mode="aspectFit"></image>
+        <view class="bulle2 bg-white">
+            <image wx:if="{{ticket.listing.type == 'place'}}" bindtap='goPlace' data-id='{{ticket.listing.id}}'
+                class="deco" src='{{ticket.image}}' mode="aspectFit"></image>
+            <image wx:if="{{ticket.listing.type == 'event'}}" bindtap='goEvent' data-id='{{ticket.listing.id}}'
+                class="deco" src='{{ticket.image}}' mode="aspectFit"></image>
             <view class="points" wx:if="{{ticket.type == 'addpoint'}}">
                 <view wx:for="{{ticket.point_reddemedArray}}" class="point_reddemed">
                     <image mode="aspectFill" src="../../pictures/infos_icons/coche.svg"> </image>
@@ -42,7 +46,7 @@
                         <view class="nbTicket" wx:if="{{ticket.left != 0}}" data-ticket="{{index}}" catchtap='removeTicket'>-</view>{{ticket.nb}}
                         <view class="nbTicket" catchtap='addTicket' data-ticket="{{index}}" wx:if="ticket.left !=  0}}">+</view> ticket ({{ticket.left}} Left) : ¥{{ticket.price * ticket.nb / 100}}
                     </view> -->
-                    <button class="buy" wx:if="{{ticket.left != 0}}" bindtap="buyTicket">Buy</button>
+                    <button class="cu-btn round bg-blue" wx:if="{{ticket.left != 0}}" bindtap="buyTicket">Buy</button>
 
                     <view wx:elif="{{ticket.left == 0}}">
                         Tickets sold out
@@ -67,17 +71,24 @@
     <view class="separator"></view>
 
     <view class="goto">
-        <button wx:if="{{ticket.listing.type == 'place'}}" bindtap='goPlace' data-id='{{ticket.listing.id}}'>
-            Go to place
-        </button>
-        <button wx:if="{{ticket.listing.type == 'event'}}" bindtap='goEvent' data-id='{{ticket.listing.id}}'>
-            Go to event
-        </button>
+        <view class="separator"></view>
+
+        <view class="wux-text--center">
+            <button class="cu-btn round bg-blue margin-top" wx:if="{{ticket.listing.type == 'place'}}" bindtap='goPlace'
+                data-id='{{ticket.listing.id}}'>
+                Go to place
+            </button>
+            <button class="cu-btn round bg-blue" wx:if="{{ticket.listing.type == 'event'}}" bindtap='goEvent'
+                data-id='{{ticket.listing.id}}'>
+                Go to event
+            </button>
+        </view>
         <view wx:if="{{ticket.mainOwner || isAdmin}}">
             <wux-divider text="Add staff to scan/添加人员进行扫描" bindtap="addUser" />
             <view class="bulle" wx:if="{{ticket.listUser.length}}">
                 <wux-grids col="3" bordered="{{false}}">
-                    <wux-grid wx:for="{{ticket.listUser}}" wx:key="$index" wx:for-item="userc" thumb="{{userc.userImg}}" label="{{userc.name}}" wux-class="listUser" bindtap="removeUser" data-id="{{userc.id}}" />
+                    <wux-grid wx:for="{{ticket.listUser}}" wx:key="$index" wx:for-item="userc" thumb="{{userc.userImg}}"
+                        label="{{userc.name}}" wux-class="listUser" bindtap="removeUser" data-id="{{userc.id}}" />
                 </wux-grids>
                 <view class="wux-text--center">(click on a staff to remove him/点击用户将其删除)</view>
             </view>
@@ -95,10 +106,12 @@
 
 <wux-popup closable position="bottom" visible="{{ showBuyNumber }}" bind:close="onClosePopupTicket" zIndex="99999">
     <wux-cell-group title="Buy your ticket(s)">
-        <wux-cell hover-class="none" title="{{ticket.title}} ({{ticket.left}} left) - ¥{{ticket.price * ticket.nb / 100}}"></wux-cell>
+        <wux-cell hover-class="none"
+            title="{{ticket.title}} ({{ticket.left}} left) - ¥{{ticket.price * ticket.nb / 100}}"></wux-cell>
         <wux-cell hover-class="none" title="Quantity:">
-            <wux-input-number controlled value="{{ticket.nb}}"
-             min="1" max="{{ max }}" slot="footer" bind:change="onChangeNbTicket" shape="circle" /></wux-cell>
+            <wux-input-number controlled value="{{ticket.nb}}" min="1" max="{{ max }}" slot="footer"
+                bind:change="onChangeNbTicket" shape="circle" />
+        </wux-cell>
         <wux-cell hover-class="none">
             <button bindtap="buy" class="buy">Buy</button>
         </wux-cell>

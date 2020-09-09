@@ -104,8 +104,8 @@
                     </view>
                 </view>
             </view>
-            <wux-divider show-text="{{ false }}" />
-            <review-inline lid="{{event.id}}" wx:if="{{!place.reviewed}}" />
+            <wux-divider show-text="{{ false }}"  wx:if="{{!event.reviewed}}" />
+            <review-inline lid="{{event.id}}" wx:if="{{!event.reviewed}}" />
 
             <wux-divider show-text="{{ false }}" />
             <view class="padding flex text-center text-grey bg-white" wx:if="{{event.owner || user.is_admin}}">
@@ -285,7 +285,7 @@
             </view>
 
             <!-- REVIEW -->
-            <review-inline lid="{{event.id}}" wx:if="{{!event.reviewed}}" />
+            <review-inline lid="{{event.id}}" wx:if="{{!event.reviewed}}" ></review-inline>
             <view class="separator"></view>
 
             <view id="reviews">

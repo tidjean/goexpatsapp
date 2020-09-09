@@ -1,6 +1,7 @@
 <view class="container">
-        <form bindsubmit="send">
-                <input class="txtReviewCpn" placeholder="Write your {{review? 'review' : 'comment' }}'s title here..." name="comment"  maxlength="25"/>
+        <form bindtap="send">
+                <!-- <form bindsubmit="send"> -->
+                <input class="txtReviewCpn" placeholder="Write your {{review? 'review' : 'comment' }}'s title here..." name="comment"  maxlength="25" bindblur="test"/>
                 <view class="button">
                         <button form-type="submit" class="cu-btn round lines-green">Submit</button>
                 </view>

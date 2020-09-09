@@ -1,5 +1,5 @@
 <view class="mainContainer" bindtap="goToClassified" data-id="{{art.id}}" data-type="{{art.catid}}">
-        <login display="{{login}}" content="Please login to be able to chat." quit />
+        <login catchtap display="{{login}}" content="Please login to be able to chat." quit />
         <image mode="aspectFill" class="imageProduct {{sclass}}" lazy-load width="100%" height="150px"
                 src="{{art.img}}">
         </image>
@@ -45,7 +45,7 @@
                                 No description
                         </view>
                 <!-- </view> -->
-                <view slot="footer" class="cu-dialog">
+                <view slot="footer" class="cu-dialog" >
                         <view class="cu-bar bg-white">
                                 <view wx:if="{{art.isOwner}}" bindtap="sold" class="lines-blue action margin-0 flex-sub text-blue">
                                         <text class="cuIcon-moneybag"></text>Sold
@@ -54,7 +54,7 @@
                                         url="/pages/messages/message?uid={{art.user.id}}">
                                         <text class="cuIcon-message"></text>Chat
                                 </navigator>
-                                <view wx:else bindtap="noTalk" class="action margin-0 flex-sub text-green ">
+                                <view wx:else catchtap="noTalk" class="action margin-0 flex-sub text-green ">
                                         <text class="cuIcon-message"></text>Chat
                                 </view>
                                 <navigator wx:if="{{art.isOwner}}" url="/pages/addListing/addListing?id={{art.id}}"

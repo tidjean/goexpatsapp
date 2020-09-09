@@ -1,5 +1,7 @@
 <wux-notification id="wux-notification" />
 <wux-calendar id="wux-calendar" />
+<cu-custom isCustom bgColor="bg-blue" ></cu-custom>
+
 <view class="container">
     <menu></menu>
     <login display="{{login}}" content="Please login to manage your content." quit/>
@@ -73,8 +75,8 @@
             <ticket ticket="{{ticket}}"></ticket>
         </wux-cell-group>
 
-        <view class="btn-area">
-            <button formType="submit">Choose place or event for the ticket</button>
+        <view class="btn-area text-center">
+            <button formType="submit" class="cu-btn round bg-blue">Choose place or event for the ticket</button>
         </view>
     </form>
 </view>

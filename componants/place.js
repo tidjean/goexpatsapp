@@ -38,6 +38,11 @@ Component({
                 })
             }
         },
+        showFullImage() {
+            wx.previewImage({
+                urls: [this.data.art.img] // 需要预览的图片http链接列表 
+            })
+        },
         vote: function(event) {
             var data = {
                 listing_id: event.currentTarget.dataset.id,
