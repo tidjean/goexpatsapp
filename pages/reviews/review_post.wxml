@@ -3,15 +3,16 @@
     <view slot="content">Post review</view>
 </cu-custom>
 <view class="container">
-    <login display="{{login}}" content="Please login to manage your content."/>
-    <notification display="{{notification}}" redirection="{{redirection}}" anonymous="{{anonymous}}"/>
+    <login display="{{login}}" content="Please login to manage your content." />
+    <notification display="{{notification}}" redirection="{{redirection}}" anonymous="{{anonymous}}" />
     <view class="separator"></view>
 
     <form bindsubmit="formSubmit">
         <view class="inputContnaire first left">
             <input placeholder='Write a title' name='title' value="{{title}}"></input>
         </view>
-        <textarea maxlength="400" placeholder="Share with us some details" name="comment" value='{{comment}}' bindinput="textarea">
+        <textarea maxlength="400" placeholder="Share with us some details" name="comment" value='{{comment}}'
+            bindinput="textarea">
         </textarea>
         <view class="separator"></view>
 
@@ -21,19 +22,24 @@
                 Choose zero for non relevant criteria by double tapping.
             </wux-cell>
             <wux-cell title="Environmement" hover-class="none">
-                <wux-rater max="5" controlled slot="footer" allow-touch-move allow-clear value="{{ rating.environment }}" bind:change="bindchangeStars" id="environment" />
+                <wux-rater max="5" controlled slot="footer" allow-touch-move allow-clear
+                    value="{{ rating.environment }}" bind:change="bindchangeStars" id="environment" />
             </wux-cell>
             <wux-cell title="Quality" hover-class="none">
-                <wux-rater max="5" controlled slot="footer" allow-touch-move allow-clear value="{{ rating.quality }}" bind:change="bindchangeStars" id="quality" />
+                <wux-rater max="5" controlled slot="footer" allow-touch-move allow-clear value="{{ rating.quality }}"
+                    bind:change="bindchangeStars" id="quality" />
             </wux-cell>
             <wux-cell title="Service" hover-class="none">
-                <wux-rater max="5" controlled slot="footer" allow-touch-move allow-clear value="{{ rating.service }}" bind:change="bindchangeStars" id="service" />
+                <wux-rater max="5" controlled slot="footer" allow-touch-move allow-clear value="{{ rating.service }}"
+                    bind:change="bindchangeStars" id="service" />
             </wux-cell>
             <wux-cell title="Price" hover-class="none">
-                <wux-rater max="5" controlled slot="footer" allow-touch-move allow-clear value="{{ rating.price }}" bind:change="bindchangeStars" id="price" />
+                <wux-rater max="5" controlled slot="footer" allow-touch-move allow-clear value="{{ rating.price }}"
+                    bind:change="bindchangeStars" id="price" />
             </wux-cell>
             <wux-cell title="Expatready" hover-class="none">
-                <wux-rater max="5" controlled slot="footer" allow-touch-move allow-clear value="{{ rating.expatready }}" bind:change="bindchangeStars" id="expatready" />
+                <wux-rater max="5" controlled slot="footer" allow-touch-move allow-clear value="{{ rating.expatready }}"
+                    bind:change="bindchangeStars" id="expatready" />
             </wux-cell>
         </wux-cell-group>
         <view class="separator" wx:if="{{review}}"></view>
@@ -57,9 +63,10 @@
             </view>
         </view>
         <view class="separator"></view>
-        <wux-cell title="Post as anonymous" wx:if="{{user.account == 'registered' && edit == false}}">
-            <wux-switch name="light" slot="footer" color="#4878c0" value="{{ anonymous}}" bind:change="anonymous" />
-        </wux-cell>
+            <view class="cu-form-group margin-top">
+                <view class="title">Post as anonymous</view>
+                <switch class="blue" value="{{ s.anonymous}}" bindchange="isAnonymous"></switch>
+            </view>
         <view class="inputContnaire first left" wx:if="{{user.account != 'registered' || anonymous}}">
             <input class="section" name="alias" placeholder="Enter your speudo" />
         </view>

@@ -1,6 +1,7 @@
 import {
     $wuxCalendar
 } from '../../dist/index';
+var app = getApp()
 
 Page({
 
@@ -11,11 +12,11 @@ Page({
 
     },
     validTime: function (e) {
-        var that = this;
+        var that = this
 
         var items = that.data.items;
         items.valueTime = e.detail.value;
-        items.time = e.detail.label.replace(',', ':');
+        items.time = e.detail.label.replace(',', ':')
         var s = wx.getStorageSync('dataPost')
         s.time = items.time
         wx.setStorageSync('dataPost', s)
@@ -25,7 +26,7 @@ Page({
         })
     },
     openCalendar: function () {
-        var that = this;
+        var that = this
 
         $wuxCalendar().open({
             monthNames: that.data.items.options.monthNames,
@@ -46,7 +47,7 @@ Page({
         })
     },
     validEvent1() {
-        wx.navigateTo({
+        app.navigate2({
             url: 'event2',
         })
     },
@@ -78,7 +79,7 @@ Page({
                 confirmText: "Valid"
             },
             skip: true
-        };
+        }
 
         that.setData({
             items: items
@@ -104,7 +105,7 @@ Page({
                 skip: true
             })
             setTimeout(() => {
-                that.openCalendar();
+                that.openCalendar()
             }, 500)
         }
     },

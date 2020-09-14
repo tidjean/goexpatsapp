@@ -1,4 +1,4 @@
-var app = getApp();
+var app = getApp()
 
 Page({
 
@@ -13,13 +13,13 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad: function(options) {
-        var that = this;
+        var that = this
 
         wx.showLoading({
             title: 'Loading',
             mask: true,
-        });
-        wx.showNavigationBarLoading();
+        })
+        wx.showNavigationBarLoading()
 
         console.log(options)
         if (options.id == -1) {
@@ -37,23 +37,23 @@ Page({
                     var returnData = res.data.obj;
                     var urlR = '';
                     if (typeof options.wv != 'undefined' && options.wv == 1 && returnData.readmoreWechat != '') {
-                        var url = encodeURIComponent(returnData.readmoreWechat);
-                        wx.navigateTo({
+                        var url = encodeURIComponent(returnData.readmoreWechat)
+                        app.navigate2({
                             url: '../page/iframe?url=' + url + '&title=' + returnData.title
                         })
                     }
                     switch (returnData.type) {
                         case 'directory':
-                            urlR = '/pages/places/place?id=' + returnData.id;
+                            urlR = '/pages/places/place?id=' + returnData.id
                             break;
                         case 'events':
-                            urlR = '/pages/events/event?id=' + returnData.id;
+                            urlR = '/pages/events/event?id=' + returnData.id
                             break;
                         case 'classifieds':
-                            urlR = '/pages/classifieds/classified?id=' + returnData.id;
+                            urlR = '/pages/classifieds/classified?id=' + returnData.id
                             break;
                         case 'article':
-                            urlR = '/pages/arts/art?id=' + returnData.id;
+                            urlR = '/pages/arts/art?id=' + returnData.id
                             break;
                         default:
                             urlR = '/pages/index/index';

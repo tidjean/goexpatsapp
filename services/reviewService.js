@@ -17,6 +17,7 @@ function postReview(data) {
             data,
             method: 'POST',
             success: function (res) {
+                var urls = [app.globalData.urlApi + 'components/com_goexpatsapi/howto/aides_notification-after-post.jpg']
                 var page = getCurrentPages()[getCurrentPages().length - 1]
                 var returnData = res.data.obj;
 
@@ -53,8 +54,10 @@ function postReview(data) {
                                     countUpFinished++
                                     if (countUpFinished == totalCount) {
                                         app.loading(false)
-                                        page.setData({
-                                            notification: true
+                                        app.demo(urls, 'permission', function () {
+                                            page.setData({
+                                                notification: true
+                                            })
                                         })
                                     }
                                 }
@@ -62,20 +65,22 @@ function postReview(data) {
                         }
                     } else {
                         app.loading(false)
-                        page.setData({
-                            notification: true
+                        app.demo(urls, 'permission', function () {
+                            page.setData({
+                                notification: true
+                            })
                         })
                     }
                 } else {
-                    wx.hideLoading();
-                    wx.hideNavigationBarLoading();
+                    wx.hideLoading()
+                    wx.hideNavigationBarLoading()
 
                     wx.showModal({
                         title: 'Error',
                         content: res.data.message,
                         confirmText: 'Ok',
                         showCancel: false
-                    });
+                    })
                 }
             },
             fail: function (res) {},

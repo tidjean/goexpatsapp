@@ -1,13 +1,13 @@
 <wux-popover wx:if="{{user.id != '' && user.id > 0}}" placement="bottomLeft" wux-class="modalUser" mask maskClosable catchtap>
 	<view class='user'>
-		<view class="cu-avatar sm round" style="background-image:url({{user.userImg}});"></view>
+		<view class="cu-avatar sm round" style="background-image:url({{user.userImg}}?v={{version}});"></view>
 		<text class="ownerName text-blue margin-left-xs text-sm">{{user.name}}</text>
 	</view>
 	<userMenu slot="content" user="{{user}}"></userMenu>
 </wux-popover>
 <view wx:else>
 	<view class='user'>
-		<view class="cu-avatar sm round" style="background-image:url({{user.userImg}});"></view>
+		<view class="cu-avatar sm round" style="background-image:url({{user.userImg}}?v={{version}});"></view>
 		<text class="ownerName text-gray margin-left-xs text-sm">{{user.name}}</text>
 	</view>
 </view>

@@ -1,5 +1,5 @@
 var app = getApp()
-var user = require('../../services/user.js');
+var user = require('../../services/user.js')
 
 Page({
 
@@ -12,12 +12,12 @@ Page({
 
     //checkbox of the place address status
     checkboxChangeAddressStatus: function(e) {
-        var that = this;
+        var that = this
 
         var s = wx.getStorageSync('dataPost')
         s.addressStatus = e.detail.value
         wx.setStorageSync('dataPost', s)
-        var showMap = e.detail.value.includes('physical-store');
+        var showMap = e.detail.value.includes('physical-store')
 
         for (var i = 0; i < that.data.itemsPlace2.checkboxValues.length; i++) {
             if (e.detail.value.includes(that.data.itemsPlace2.checkboxValues[i].value)) {
@@ -41,7 +41,7 @@ Page({
         })
     },
     validPlace2() {
-        wx.navigateTo({
+        app.navigate2({
             url: 'place3',
         })
     },
@@ -54,7 +54,7 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad: function(options) {
-        var that = this;
+        var that = this
 
         var s = wx.getStorageSync('dataPost')
 
@@ -115,13 +115,13 @@ Page({
             that.setData({
                 itemsPlace2: items,
                 skip: false,
-            });
-        });
+            })
+        })
     },
     mapChange(e) {
-        var that = this;
+        var that = this
         var s = wx.getStorageSync('dataPost')
-        var ctx = wx.createMapContext('map');
+        var ctx = wx.createMapContext('map')
         if (e.type == 'end' && that.data.showMap) {
             ctx.getCenterLocation({
                 success: function(loc) {
@@ -129,9 +129,9 @@ Page({
                         latitude: loc.latitude,
                         longitude: loc.longitude,
                     }
-                    wx.setStorageSync('dataPost', s);
+                    wx.setStorageSync('dataPost', s)
                 },
-            });
+            })
         }
     },
 

@@ -18,7 +18,7 @@ Page({
 
     //when click on rater start
     bindchangeStars(e) {
-        var that = this;
+        var that = this
         var s = wx.getStorageSync('dataPost')
         s.rating[e.currentTarget.id] = e.detail.value;
         wx.setStorageSync('dataPost', s)
@@ -91,15 +91,15 @@ Page({
         //                     })
         //                 }
         //             } else {
-        //                 wx.hideLoading();
-        //                 wx.hideNavigationBarLoading();
+        //                 wx.hideLoading()
+        //                 wx.hideNavigationBarLoading()
 
         //                 wx.showModal({
         //                     title: 'Error',
         //                     content: res.data.message,
         //                     confirmText: 'Ok',
         //                     showCancel: false
-        //                 });
+        //                 })
         //             }
         //         },
         //         fail: function (res) {},
@@ -114,10 +114,10 @@ Page({
             if (userData.is_admin) {
                 wx.redirectTo({
                     url: red,
-                });
+                })
             } else {
-                wx.hideLoading();
-                wx.hideNavigationBarLoading();
+                wx.hideLoading()
+                wx.hideNavigationBarLoading()
                 wx.showModal({
                     title: 'Moderation',
                     content: 'Your post will be moderate by our team before being published',
@@ -126,7 +126,7 @@ Page({
                     success: function (res) {
                         wx.redirectTo({
                             url: '/pages/index/index',
-                        });
+                        })
                     },
                     fail: function (res) {},
                     complete: function (res) {},
@@ -134,7 +134,7 @@ Page({
             }
             wx.removeStorageSync('dataPost')
             wx.removeStorageSync('images')
-        });
+        })
     },
     back() {
         wx.navigateBack({

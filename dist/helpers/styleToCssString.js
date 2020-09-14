@@ -27,7 +27,7 @@ var isUnitlessNumber = {
     strokeDashoffset: true,
     strokeOpacity: true,
     strokeWidth: true
-};
+}
 
 /**
  * @param {string} prefix vendor-specific prefix, eg: Webkit
@@ -36,7 +36,7 @@ var isUnitlessNumber = {
  * WebkitTransitionDuration
  */
 function prefixKey(prefix, key) {
-    return prefix + key.charAt(0).toUpperCase() + key.substring(1);
+    return prefix + key.charAt(0).toUpperCase() + key.substring(1)
 }
 
 /**
@@ -50,8 +50,8 @@ var prefixes = ['Webkit', 'ms', 'Moz', 'O'];
 Object.keys(isUnitlessNumber).forEach(function(prop) {
     prefixes.forEach(function(prefix) {
         isUnitlessNumber[prefixKey(prefix, prop)] = isUnitlessNumber[prop];
-    });
-});
+    })
+})
 
 var msPattern = /^ms-/;
 
@@ -70,7 +70,7 @@ var _uppercasePattern = /([A-Z])/g;
  * @return {string}
  */
 function hyphenate(string) {
-    return string.replace(_uppercasePattern, '-$1').toLowerCase();
+    return string.replace(_uppercasePattern, '-$1').toLowerCase()
 }
 
 /**
@@ -90,7 +90,7 @@ function hyphenate(string) {
  * @return {string}
  */
 function hyphenateStyleName(string) {
-    return hyphenate(string).replace(msPattern, '-ms-');
+    return hyphenate(string).replace(msPattern, '-ms-')
 }
 
 var isArray = Array.isArray;
@@ -119,17 +119,17 @@ function styleToCssString(rules) {
     if (!rules || keys(rules).length === 0) {
         return result;
     }
-    var styleKeys = keys(rules);
+    var styleKeys = keys(rules)
     for (var j = 0, l = styleKeys.length; j < l; j++) {
         var styleKey = styleKeys[j];
         var value = rules[styleKey];
 
         if (isArray(value)) {
             for (var i = 0, len = value.length; i < len; i++) {
-                result += buildRule(styleKey, value[i]);
+                result += buildRule(styleKey, value[i])
             }
         } else {
-            result += buildRule(styleKey, value);
+            result += buildRule(styleKey, value)
         }
     }
     return result;

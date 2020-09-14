@@ -11,7 +11,7 @@
         style="top:{{CustomBar}}px;" bindtap="ask">
         <view class="action">
             <text class="cuIcon-title text-red"></text>
-            <text>You need to allow to reveice notification when you got a new review by clicking here.</text>
+            <text>To never miss an important notification about your content. Please allow and choose « don't ask again » and we won't bother you anymore</text>
         </view>
     </button>
 </view>

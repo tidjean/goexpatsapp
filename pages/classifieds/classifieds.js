@@ -18,11 +18,11 @@ Page({
             var s = {}
             s.type = 'sell'
             wx.setStorageSync('dataPost', s)
-            wx.navigateTo({
+            app.navigate2({
                 url: '/pages/addListing/addListing?type=sell'
             })
         } else {
-            wx.navigateTo({
+            app.navigate2({
                 url: '/pages/addListing/addListing?type=classified'
             })
         }
@@ -37,7 +37,7 @@ Page({
         var that = this
         app.loading()
         app.callApi({
-            url: 'object=classified&action=getAll&page=0&type=' + that.data.typeC + "&chartityOnly=" + that.data.charityOnly,
+            url: 'object=classified&action=getAll&page=0&type=' + that.data.typeC + "&charityOnly=" + that.data.charityOnly,
             success: function (res) {
                 var c3 = [];
                 var call = [];
@@ -57,7 +57,7 @@ Page({
         })
     },
     swap() {
-        wx.navigateTo({
+        app.navigate2({
             url: './swap'
         })
     },
@@ -135,27 +135,27 @@ Page({
      * Pagination
      */
     onReachBottom: function () {
-        var that = this;
+        var that = this
         wx.showLoading({
             title: 'Loading ....',
             mask: true
-        });
-        wx.showNavigationBarLoading();
+        })
+        wx.showNavigationBarLoading()
         app.callApi({
             url: 'object=classified&action=getAll&page=' +
-                that.data.page + '&type=' + that.data.typeC + "&chartityOnly=" + that.data.charityOnly,
+                that.data.page + '&type=' + that.data.typeC + "&charityOnly=" + that.data.charityOnly,
             success: function (res) {
                 that.setData({
                     page: that.data.page + 1,
-                });
+                })
                 if (typeof res.data.obj != null && res.data.obj != null) {
                     that.setData({
                         classifieds: that.data.classifieds.concat(res.data.obj),
-                    });
+                    })
                 }
-                wx.hideLoading();
+                wx.hideLoading()
             }
-        });
+        })
     },
 
     /**

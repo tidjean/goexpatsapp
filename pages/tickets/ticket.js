@@ -1,6 +1,6 @@
 // pages/tickets/ticket.js
-var user = require('../../services/user.js');
-var app = getApp();
+var user = require('../../services/user.js')
+var app = getApp()
 
 Page({
 
@@ -20,19 +20,19 @@ Page({
         matrix: false
     },
     showQr: function() {
-        var that = this;
+        var that = this
         wx.previewImage({
             current: '', // 当前显示图片的http链接
             urls: [that.data.ticket.qrImage]
         })
     },
     goPlace: function(event) {
-        wx.navigateTo({
+        app.navigate2({
             url: '../places/place?id=' + event.currentTarget.dataset.id
         })
     },
     goEvent: function(event) {
-        wx.navigateTo({
+        app.navigate2({
             url: '../events/event?id=' + event.currentTarget.dataset.id
         })
     },
@@ -52,7 +52,7 @@ Page({
                 })
                 app.loading(false)
             }
-        });
+        })
     },
     claim() {
         var that = this
@@ -74,9 +74,9 @@ Page({
     },
     buy() {
         var that = this
-        var ticket = require('../../services/ticketService.js');
+        var ticket = require('../../services/ticketService.js')
         ticket.buy(that.data.ticket.id, that.data.ticket.nb, function() {
-            wx.navigateTo({
+            app.navigate2({
                 url: '../tickets/ticket?id=' + that.data.ticket.id
             })
         })
@@ -95,7 +95,7 @@ Page({
         })
     },
     addTicket: function(e) {
-        var that = this;
+        var that = this
         if (that.data.ticket.left == 'Unlimited' || that.data.ticket.nb < that.data.ticket.left) {
             that.data.ticket.nb += 1;
             this.setData({
@@ -104,7 +104,7 @@ Page({
         }
     },
     removeTicket: function(e) {
-        var that = this;
+        var that = this
         if (that.data.ticket.nb > 1) {
             that.data.ticket.nb -= 1;
             this.setData({
@@ -128,12 +128,12 @@ Page({
                         url: 'object=ticket&action=removeUser&id=' + that.data.ticket.id + '&uid=' + id,
                         success: function(res) {
                             app.loading(false)
-                            var pages = getCurrentPages();
-                            wx.navigateTo({
+                            var pages = getCurrentPages()
+                            app.navigate2({
                                 url: '/' + pages[pages.length - 1].route + "?id=" + that.data.ticket.id
                             })
                         }
-                    });
+                    })
                 }
             },
             fail: function(res) {},
@@ -162,21 +162,21 @@ Page({
                 res.data.obj.nb = 1
                 that.setData({
                     ticket: res.data.obj,
-                });
+                })
                 app.loading(false)
             }
-        });
+        })
     },
     /**
      * 生命周期函数--监听页面加载
      */
     onLoad: function(options) {
-        var that = this;
+        var that = this
         wx.showLoading({
             title: 'Loading',
             mask: true
-        });
-        wx.showNavigationBarLoading();
+        })
+        wx.showNavigationBarLoading()
 
         user.getUser(function(userData) {
             that.setData({
@@ -184,15 +184,15 @@ Page({
             })
             if (userData) {
                 if (userData.account != 'registered') {
-                    wx.hideLoading();
-                    wx.hideNavigationBarLoading();
+                    wx.hideLoading()
+                    wx.hideNavigationBarLoading()
                     that.setData({
                         login: true
                     })
                 } else {
                     that.setData({
                         user: userData
-                    });
+                    })
                     app.loading()
                     var url = 'object=ticket&action=get&id=' + options.id
                     if (typeof options.mid != 'undefined') {
@@ -207,17 +207,17 @@ Page({
                             res.data.obj.nb = 1
                             that.setData({
                                 ticket: res.data.obj,
-                            });
+                            })
                             app.loading(false)
                         }
-                    });
+                    })
                 }
             }
 
             that.setData({
                 isAdmin: userData.is_admin
             })
-        });
+        })
     },
 
     /**

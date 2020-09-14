@@ -1,6 +1,6 @@
 // pages/page/article.js
-var user = require('../../services/user.js');
-var app = getApp();
+var user = require('../../services/user.js')
+var app = getApp()
 
 Page({
 
@@ -17,18 +17,18 @@ Page({
      * 生命周期函数--监听页面加载
      */
     onLoad: function(options) {
-        var app = getApp();
-        var that = this;
+        var app = getApp()
+        var that = this
         that.setData({
             id: options.id,
             urlApi: app.globalData.urlApi
         })
 
-        var userData = user.getUser('/pages/page/article?id=' + options.id);
+        var userData = user.getUser('/pages/page/article?id=' + options.id)
         if (userData) {
             if (userData.account != 'registered') {
-                wx.hideLoading();
-                wx.hideNavigationBarLoading();
+                wx.hideLoading()
+                wx.hideNavigationBarLoading()
                 that.setData({
                     login: true
                 })
@@ -36,7 +36,7 @@ Page({
                 that.setData({
                     uid: userData.uid,
                     user: userData
-                });
+                })
             }
         }
     },

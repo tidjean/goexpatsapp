@@ -1,5 +1,5 @@
 // pages/search/search.js
-var app = getApp();
+var app = getApp()
 
 Page({
 
@@ -13,13 +13,13 @@ Page({
 
     },
     searchF: function() {
-        var that = this;
+        var that = this
         wx.showLoading({
             title: 'Loading ....',
             mask: true
-        });
-        // user.tracking(user.getUser(), '/search?q=' + that.data.query);
-        wx.showNavigationBarLoading();
+        })
+        // user.tracking(user.getUser(), '/search?q=' + that.data.query)
+        wx.showNavigationBarLoading()
         app.callApi({
             url: 'object=content&action=search&q=' + that.data.query,
 
@@ -29,8 +29,8 @@ Page({
                 })
             },
             complete: function(res) {
-                wx.hideLoading();
-                wx.hideNavigationBarLoading();
+                wx.hideLoading()
+                wx.hideNavigationBarLoading()
             },
         })
 
@@ -38,13 +38,13 @@ Page({
     searchE: function(event) {
         this.setData({
             query: event.detail.value
-        });
-        this.searchF();
+        })
+        this.searchF()
     },
 
     //arcodeon function to collapse/uncollapse
     arc: function(event) {
-        var that = this;
+        var that = this
         if (that.data.activeClass == event.currentTarget.dataset.arc) {
             that.setData({
                 activeClass: '',
@@ -56,7 +56,7 @@ Page({
         }
     },
     clear() {
-        var that = this;
+        var that = this
         that.setData({
             query: ''
         })
@@ -67,8 +67,8 @@ Page({
     onLoad: function(options) {
         this.setData({
             query: options.q
-        });
-        this.searchF();
+        })
+        this.searchF()
     },
 
     /**
@@ -117,7 +117,7 @@ Page({
      * Called when user click on the top right corner to share
      */
     onShareAppMessage: function() {
-        var that = this;
+        var that = this
         return {
             title: "Search : " + that.data.query,
             path: '/pages/search/search?q=' + that.data.query,
@@ -126,7 +126,7 @@ Page({
         }
     },
     onShareTimeline: function() {
-        var that = this;
+        var that = this
         return {
             title: "Search : " + that.data.query,
             path: '/pages/search/search?q=' + that.data.query,

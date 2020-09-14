@@ -4,8 +4,14 @@ wux-image view {
     margin: auto;
 }
 
-view, wux-image {
+view {
     text-align: center;
+}
+
+.image {
+    width: 75px;
+    height: 75px;
+    border-radius: 5px;
 }
 
 .fifty {

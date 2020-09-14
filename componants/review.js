@@ -1,6 +1,6 @@
 // componants/review.js
-var user = require('../services/user.js');
-var app = getApp();
+var user = require('../services/user.js')
+var app = getApp()
 
 Component({
     /**
@@ -33,13 +33,13 @@ Component({
      * Component methods
      */
     methods: {
-        showPicuresF: function (e) {
+        showPicuresFshowPicuresF: function (e) {
             var index = e.currentTarget.dataset.index
             var urls = []
             this.data.art.pictures.forEach(function (e, i) {
                 // http simple, not https
                 urls.push(e)
-            });
+            })
             wx.previewImage({
                 current: urls[index], // 当前显示图片的http链接
                 urls: urls // 需要预览的图片http链接列表 
@@ -62,20 +62,20 @@ Component({
                         url = '/pages/page/go?id=' + this.data.art.idListing
                         break;
                 }
-                wx.navigateTo({
+                app.navigate2({
                     url: url,
                 })
             }
         },
         gallery() {
-            var that = this;
-            wx.navigateTo({
+            var that = this
+            app.navigate2({
                 url: '/pages/gallery/gallery?id=' + this.data.art.idListing + '&rid=' + that.data.art.id,
             })
         },
         edit() {
-            var that = this;
-            wx.navigateTo({
+            var that = this
+            app.navigate2({
                 url: '/pages/reviews/review_post?review='+ that.data.art.isReview + '&rid=' + that.data.art.id,
             })
         },
@@ -91,14 +91,14 @@ Component({
                 confirmColor: '',
                 success: function (res) {
                     if (res.confirm) {
-                        app.loading();
+                        app.loading()
 
                         app.callApi({
                             url: 'object=review&action=delete&id=' + that.data.art.id,
                             success: function (res) {
-                                var pages = getCurrentPages();
+                                var pages = getCurrentPages()
                                 var page = pages[pages.length - 1];
-                                var red = "/" + page.route + "?id=" + page.options.id;
+                                var red = "/" + page.route + "?id=" + page.options.id
 
                                 wx.redirectTo({
                                     url: red,
@@ -109,7 +109,7 @@ Component({
                 },
                 fail: function (res) {},
                 complete: function (res) {
-                    app.loading(false);
+                    app.loading(false)
                 },
             })
         },
@@ -119,9 +119,9 @@ Component({
             app.callApi({
                 url: 'object=review&action=validate&id=' + that.data.art.id,
                 success: function (res) {
-                    var pages = getCurrentPages();
+                    var pages = getCurrentPages()
                     var page = pages[pages.length - 1];
-                    var red = "/" + page.route + "?id=" + page.options.id;
+                    var red = "/" + page.route + "?id=" + page.options.id
 
                     wx.redirectTo({
                         url: red,

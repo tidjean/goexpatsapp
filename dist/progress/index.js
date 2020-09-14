@@ -89,7 +89,7 @@ baseComponent({
             const width = percent < 0 ? 0 : percent > 100 ? 100 : percent
             const height = strokeWidth > 0 ? strokeWidth : 10
             const backgroundColor = activeColor ? activeColor : (defaultColors[status] || defaultColors['normal'])
-            const style = `background-color: ${backgroundColor}; width: ${width}%; height: ${height}px;`
+            const style = `background-color: ${backgroundColor} width: ${width}%; height: ${height}px;`
 
             this.setData({
                 width,

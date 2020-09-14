@@ -10,10 +10,12 @@ Component({
     /**
      * Component initial data
      */
-    data: {},
+    data: {
+        version: Math.floor((Math.random() * 100) + 1)
+    },
 
     /**
      * Component methods
      */
-    methods: {}
+    methods: {},
 })

@@ -1,7 +1,7 @@
 import baseComponent from '../helpers/baseComponent'
 import classNames from '../helpers/classNames'
 
-const defaultStyle = 'transition: transform .4s; transform: translate3d(0px, 0px, 0px) scale(1);'
+const defaultStyle = 'transition: transform .4s; transform: translate3d(0px, 0px, 0px) scale(1)'
 
 baseComponent({
     properties: {
@@ -143,7 +143,7 @@ baseComponent({
          */
         refreshing() {
             this.setData({
-                style: 'transition: transform .4s; transform: translate3d(0, 50px, 0) scale(1);',
+                style: 'transition: transform .4s; transform: translate3d(0, 50px, 0) scale(1)',
                 visible: true,
                 active: true,
                 refreshing: true,
@@ -180,7 +180,7 @@ baseComponent({
          * @param {Number} diffY 距离
          */
         translate(diffY) {
-            const style = `transition-duration: 0s; transform: translate3d(0, ${diffY}px, 0) scale(1);`
+            const style = `transition-duration: 0s; transform: translate3d(0, ${diffY}px, 0) scale(1)`
             const className = diffY < this.data.distance ? 'visible' : 'active'
 
             this.setData({

@@ -1,5 +1,5 @@
 // componants/ticketCom.js
-var user = require('../services/user.js');
+var user = require('../services/user.js')
 
 Component({
     /**
@@ -28,18 +28,18 @@ Component({
             var that = this
             if (that.data.ticket.id > 0) {
                 if (that.data.ticket.claim == false) {
-                    wx.navigateTo({
+                    app.navigate2({
                         url: '../tickets/ticket?id=' + that.data.ticket.id,
                     })
                 } else {
-                    wx.navigateTo({
+                    app.navigate2({
                         url: '../tickets/ticket?mid=' + that.data.ticket.id,
                     })
                 }
             }
         },
         showQr: function() {
-            var that = this;
+            var that = this
             user.getUser(function(userData) {
                 if (userData.account == 'registered') {
                     switch (that.data.ticket.claim) {
@@ -87,7 +87,7 @@ Component({
             })
         },
         buy: function() {
-            var ticket = require('../services/ticketService.js');
+            var ticket = require('../services/ticketService.js')
             var that = this
             if (typeof that.data.nbTicket == 'undefined') {
                 that.setData({

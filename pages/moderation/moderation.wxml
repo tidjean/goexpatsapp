@@ -65,9 +65,10 @@
 							<text class="text-grey">{{art.infos}}</text>
 						</view>
 					</view>
-					<view class="cu-item arrow" bindtap="valideCharity" data-id="{{art.id}}">
+					<view class="cu-item arrow">
 						<view class="content">
-							<button class="cu-btn round lines-blue">Done</button>
+							<button class="cu-btn round lines-blue" bindtap="valideCharity" data-id="{{art.id}}">Done</button>
+							<button class="cu-btn round lines-blue" bindtap="cancelCharity" data-id="{{art.id}}">Cancel</button>
 						</view>
 					</view>
 				</view>

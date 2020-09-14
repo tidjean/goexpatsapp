@@ -1,5 +1,5 @@
 var app = getApp()
-var user = require('../../services/user.js');
+var user = require('../../services/user.js')
 
 Page({
 
@@ -7,7 +7,7 @@ Page({
      * Page initial data
      */
     data: {
-        list: ['py_name', 'cn_name', 'phone', 'email', 'wechat', 'website'],//'en_name',
+        list: ['py_name', 'cn_name', 'phone', 'email', 'wechat', 'website'], //'en_name',
         items: {}
     },
 
@@ -17,10 +17,12 @@ Page({
         s[e.currentTarget.dataset.name] = e.detail.value
         wx.setStorageSync('dataPost', s)
     },
-    validPlace3: function(e) {
+    validPlace3: function (e) {
         app.loading()
-        var that = this;
-        user.getUser(function(userData) {
+        var that = this
+        var urls = [app.globalData.urlApi + 'components/com_goexpatsapi/howto/aides_notification-after-post.jpg']
+
+        user.getUser(function (userData) {
             //send the request
             var url = 'object=place&action=add';
             var s = wx.getStorageSync("dataPost")
@@ -29,14 +31,14 @@ Page({
                 url: url,
                 data: s,
                 method: 'POST',
-                success: function(res) {
+                success: function (res) {
 
                     var returnData = res.data.obj;
 
                     if (res.data.success) {
 
                         //define retrunr URL
-                        var urlR = '/pages/places/place?id=' + returnData.return.id;
+                        var urlR = '/pages/places/place?id=' + returnData.return.id
 
                         //upload the images if there is some
                         var images = wx.getStorageSync('images')
@@ -69,8 +71,11 @@ Page({
                                         countUpFinished++
                                         if (countUpFinished == totalCount) {
                                             app.loading(false)
-                                            that.setData({
-                                                notification: true
+
+                                            app.demo(urls, 'permission', function () {
+                                                that.setData({
+                                                    notification: true
+                                                })
                                             })
                                         }
                                     }
@@ -78,26 +83,28 @@ Page({
                             }
                         } else {
                             app.loading(false)
-                            that.setData({
-                                notification: true
+                            app.demo(urls, 'permission', function () {
+                                that.setData({
+                                    notification: true
+                                })
                             })
                         }
                     } else {
-                        wx.hideLoading();
-                        wx.hideNavigationBarLoading();
+                        wx.hideLoading()
+                        wx.hideNavigationBarLoading()
 
                         wx.showModal({
                             title: 'Error',
                             content: res.data.message,
                             confirmText: 'Ok',
                             showCancel: false
-                        });
+                        })
                     }
                 },
-                fail: function(res) {},
-                complete: function(res) {},
+                fail: function (res) {},
+                complete: function (res) {},
             })
-        });
+        })
     },
     back() {
         wx.navigateBack({
@@ -108,7 +115,7 @@ Page({
     /**
      * Lifecycle function--Called when page load
      */
-    onLoad: function(options) {
+    onLoad: function (options) {
         var that = this
         var s = wx.getStorageSync('dataPost')
 
@@ -125,49 +132,49 @@ Page({
     /**
      * Lifecycle function--Called when page is initially rendered
      */
-    onReady: function() {
+    onReady: function () {
 
     },
 
     /**
      * Lifecycle function--Called when page show
      */
-    onShow: function() {
+    onShow: function () {
 
     },
 
     /**
      * Lifecycle function--Called when page hide
      */
-    onHide: function() {
+    onHide: function () {
 
     },
 
     /**
      * Lifecycle function--Called when page unload
      */
-    onUnload: function() {
+    onUnload: function () {
 
     },
 
     /**
      * Page event handler function--Called when user drop down
      */
-    onPullDownRefresh: function() {
+    onPullDownRefresh: function () {
 
     },
 
     /**
      * Called when page reach bottom
      */
-    onReachBottom: function() {
+    onReachBottom: function () {
 
     },
 
     /**
      * Called when user click on the top right corner to share
      */
-    onShareAppMessage: function() {
+    onShareAppMessage: function () {
 
     }
 })

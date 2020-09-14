@@ -1,5 +1,5 @@
 var app = getApp()
-var user = require('../../services/user.js');
+var user = require('../../services/user.js')
 
 Page({
 
@@ -18,7 +18,9 @@ Page({
     },
     validEvent3: function(e) {
         app.loading()
-        var that = this;
+        var that = this
+        var urls = [app.globalData.urlApi + 'components/com_goexpatsapi/howto/aides_notification-after-post.jpg']
+
         user.getUser(function(userData) {
             //send the request
             var url = 'object=event&action=add';
@@ -35,7 +37,7 @@ Page({
                     if (res.data.success) {
 
                         //define retrunr URL
-                        var urlR = '/pages/events/event?id=' + returnData.return.id;
+                        var urlR = '/pages/events/event?id=' + returnData.return.id
 
                         //upload the images if there is some
                         var images = wx.getStorageSync('images')
@@ -68,8 +70,10 @@ Page({
                                         countUpFinished++
                                         if (countUpFinished == totalCount) {
                                             app.loading(false)
-                                            that.setData({
-                                                notification: true
+                                            app.demo(urls, 'permission', function () {
+                                                that.setData({
+                                                    notification: true
+                                                })
                                             })
                                         }
                                     }
@@ -77,26 +81,27 @@ Page({
                             }
                         } else {
                             app.loading(false)
-                            that.setData({
-                                notification: true
+                            app.demo(urls, 'permission', function () {
+                                that.setData({
+                                    notification: true
+                                })
                             })
                         }
                     } else {
-                        wx.hideLoading();
-                        wx.hideNavigationBarLoading();
+                        app.loading(false)
 
                         wx.showModal({
                             title: 'Error',
                             content: res.data.message,
                             confirmText: 'Ok',
                             showCancel: false
-                        });
+                        })
                     }
                 },
                 fail: function(res) {},
                 complete: function(res) {},
             })
-        });
+        })
     },
     back() {
         wx.navigateBack({
@@ -109,10 +114,10 @@ Page({
             if (userData.is_admin) {
                 wx.redirectTo({
                     url: red,
-                });
+                })
             } else {
-                wx.hideLoading();
-                wx.hideNavigationBarLoading();
+                wx.hideLoading()
+                wx.hideNavigationBarLoading()
                 wx.showModal({
                     title: 'Moderation',
                     content: 'Your post will be moderate by our team before being published',
@@ -121,7 +126,7 @@ Page({
                     success: function(res) {
                         wx.redirectTo({
                             url: '/pages/index/index',
-                        });
+                        })
                     },
                     fail: function(res) {},
                     complete: function(res) {},
@@ -129,7 +134,7 @@ Page({
             }
             wx.removeStorageSync('dataPost')
             wx.removeStorageSync('images')
-        });
+        })
     },
     /**
      * Lifecycle function--Called when page load

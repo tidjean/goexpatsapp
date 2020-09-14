@@ -1,9 +1,4 @@
 /* event.wxss */
-
-.skeleton {
-    padding: 15px;
-}
-
 .container {
     padding-left: 0px;
     padding-right: 0px;

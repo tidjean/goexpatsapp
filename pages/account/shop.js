@@ -58,7 +58,7 @@ Page({
         var support = app.globalData.support
         var message = "I want to report the item: " + tmpItem.title + "(id:" + tmpItem.id + ") from the user: " + tmpItem.userid
         messageService.sendMessage(support, message, r => {
-            wx.navigateTo({
+            app.navigate2({
                 url: '/pages/messages/message?uid=' + support,
             })
         })
@@ -75,10 +75,27 @@ Page({
                 products,
                 id
             })
+            if (products.length == 0) {
+                wx.showModal({
+                    cancelText: 'No',
+                    confirmText: 'Ok',
+                    content: 'You have nothing in your shop now, why don’t you sell something now',
+                    showCancel: true,
+                    title: 'Empty shop',
+                    success: (result) => {
+                        if (result.confirm) {
+                            wx.redirectTo({
+                                url: '../addListing/addListing?type=sell'
+                            })
+                        }
+                    },
+                    fail: (res) => {},
+                    complete: (res) => {},
+                })
+            }
         })
 
         user.getUser(userData => {
-            console.log(userData.uid, id)
             if (userData.uid == id) {
                 user.getMyStuff(ret => {
                     that.setData({
@@ -141,18 +158,46 @@ Page({
      * Called when user click on the top right corner to share
      */
     onShareAppMessage: function () {
-        var that = this;
+        var that = this
         var app = getApp()
+        var nb = 0
+        that.data.products.forEach(p => {
+            if (p.sold == 0) {
+                nb++
+            }
+        })
+        var title = ''
+        if (nb == 0) {
+            title = that.data.products[0].user.name + '\'s shop'
+        } else if (nb == 1) {
+            title = that.data.products[0].user.name + '\'s shop. (' + nb + ' product)'
+        } else {
+            title = that.data.products[0].user.name + '\'s shop. (' + nb + ' products)'
+        }
         return {
-            title: that.data.products[0].user.name + '\'s shop. (' + that.data.products.length + ' Products)',
+            title,
             imageUrl: app.globalData.urlApi + 'media/marketpic/' + that.data.id + '/thumb.jpg',
         }
     },
     onShareTimeline() {
-        var that = this;
+        var that = this
         var app = getApp()
+        var nb = 0
+        that.data.products.forEach(p => {
+            if (p.sold == 0) {
+                nb++
+            }
+        })
+        var title = ''
+        if (nb == 0) {
+            title = that.data.products[0].user.name + '\'s shop'
+        } else if (nb == 1) {
+            title = that.data.products[0].user.name + '\'s shop. (' + nb + ' product)'
+        } else {
+            title = that.data.products[0].user.name + '\'s shop. (' + nb + ' products)'
+        }
         return {
-            title: that.data.products[0].user.name + '\'s shop. (' + that.data.products.length + ' Products)',
+            title,
             imageUrl: app.globalData.urlApi + 'media/marketpic/' + that.data.id + '/thumb.jpg',
         }
     }

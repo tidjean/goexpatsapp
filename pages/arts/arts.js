@@ -1,5 +1,5 @@
 // pages/arts/arts.js
-var app = getApp();
+var app = getApp()
 
 Page({
 
@@ -14,7 +14,7 @@ Page({
         typeIndex: 0
     },
     goToarts: function(event) {
-        wx.navigateTo({
+        app.navigate2({
             url: '../page/article?id=' + event.currentTarget.dataset.id
         })
     },
@@ -22,17 +22,17 @@ Page({
      * 生命周期函数--监听页面加载
      */
     onLoad: function(options) {
-        var that = this;
+        var that = this
 
         wx.showLoading({
             title: 'Loading ....',
             mask: true
-        });
+        })
         this.setData({
             typeIndex: options.type
-        });
+        })
 
-        wx.showNavigationBarLoading();
+        wx.showNavigationBarLoading()
         app.callApi({
             url: 'object=content&action=' + that.data.typeArt[that.data.typeIndex] + '&page=0',
             success: function(res) {
@@ -40,19 +40,19 @@ Page({
                 var arts = [];
                 for (var i = 0; i < res.data.obj.length; i++) {
                     if (i < 3) {
-                        arts3.push(res.data.obj[i]);
+                        arts3.push(res.data.obj[i])
                     } else {
-                        arts.push(res.data.obj[i]);
+                        arts.push(res.data.obj[i])
                     }
                 }
                 that.setData({
                     arts3: arts3,
                     arts: arts
-                });
-                wx.hideLoading();
-                wx.hideNavigationBarLoading();
+                })
+                wx.hideLoading()
+                wx.hideNavigationBarLoading()
             }
-        });
+        })
     },
 
     /**
@@ -94,26 +94,26 @@ Page({
      * 页面上拉触底事件的处理函数
      */
     onReachBottom: function(event) {
-        var that = this;
+        var that = this
         wx.showLoading({
             title: 'Loading ....',
             mask: true
-        });
+        })
         app.callApi({
             url: 'object=content&action=' + that.data.typeArt[that.data.typeIndex] + '&page=' +
                 that.data.page,
             success: function(res) {
                 that.setData({
                     page: that.data.page + 1,
-                });
+                })
                 if (typeof res.data.obj != null && res.data.obj != null) {
                     that.setData({
                         arts: that.data.arts.concat(res.data.obj),
-                    });
+                    })
                 }
-                wx.hideLoading();
+                wx.hideLoading()
             }
-        });
+        })
 
     },
 

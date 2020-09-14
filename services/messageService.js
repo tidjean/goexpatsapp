@@ -1,5 +1,5 @@
-var app = getApp();
-var user = require('user.js');
+var app = getApp()
+var user = require('user.js')
 
 function getConversations(fnExec = function () {}) {
     user.getUser(function (userData) {
@@ -18,9 +18,9 @@ function getConversations(fnExec = function () {}) {
                     app.loading(false)
                     fnExec(res.data.obj)
                 }
-            });
+            })
         }
-    });
+    })
 }
 
 function getConversation(uid, fnExec = function () {}) {
@@ -40,9 +40,9 @@ function getConversation(uid, fnExec = function () {}) {
                     app.loading(false)
                     fnExec(res.data.obj)
                 }
-            });
+            })
         }
-    });
+    })
 }
 
 function sendMessage(uid, message, fnExec = function () {}) {
@@ -65,9 +65,9 @@ function sendMessage(uid, message, fnExec = function () {}) {
                 success: function (res) {
                     fnExec(res.data.obj)
                 }
-            });
+            })
         }
-    });
+    })
 }
 module.exports.getConversations = getConversations;
 module.exports.getConversation = getConversation;

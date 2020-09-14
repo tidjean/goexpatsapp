@@ -261,6 +261,12 @@ Page({
     onLoad: function (options) {
         var that = this
 
+        var urls = [
+            app.globalData.urlApi + 'components/com_goexpatsapi/howto/aides_Poster-1.jpg',
+            app.globalData.urlApi + 'components/com_goexpatsapi/howto/aides_Poster-2.jpg'
+        ]
+        app.demo(urls, 'poster')
+
         //set the ratio for the color picker
         wx.getSystemInfo({
             success(res) {

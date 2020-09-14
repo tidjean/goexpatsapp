@@ -1,4 +1,4 @@
-var app = getApp();
+var app = getApp()
 Page({
 
     /**
@@ -10,7 +10,7 @@ Page({
 
     //checkbox of the place type
     checkboxChange: function(e) {
-        var that = this;
+        var that = this
         
         for (var i = 0; i < that.data.itemsPlace1.length; i++) {
             if (e.detail.value.includes(that.data.itemsPlace1[i].value)) {
@@ -23,9 +23,9 @@ Page({
             itemsPlace1: that.data.itemsPlace1
         })
 
-        var s = wx.getStorageSync('dataPost');
+        var s = wx.getStorageSync('dataPost')
         s.categoryType = e.detail.value;
-        wx.setStorageSync('dataPost', s);
+        wx.setStorageSync('dataPost', s)
 
         if (s.categoryType.length > 0) {
             that.setData({
@@ -34,11 +34,11 @@ Page({
         } else {
             that.setData({
                 skip: true
-            });
+            })
         }
     },
     validPlace1() {
-        wx.navigateTo({
+        app.navigate2({
             url: 'place2',
         })
     },
@@ -51,14 +51,14 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad: function(options) {
-        var that = this;
+        var that = this
 
-        var s = wx.getStorageSync('dataPost');
+        var s = wx.getStorageSync('dataPost')
         that.setData({
             checkboxValues: s.categoryType,
             skip:true
         })
-        app.loading();
+        app.loading()
         app.callApi({
             url: 'object=place&action=getMainTagsAPI',
             success: function(res) {
@@ -75,7 +75,7 @@ Page({
                 })
             },
             complete: function(res) {
-                app.loading(false);
+                app.loading(false)
             },
         })
     },

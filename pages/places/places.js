@@ -1,6 +1,6 @@
-var user = require('../../services/user.js');
-var placeService = require('../../services/placeService.js');
-var app = getApp();
+var user = require('../../services/user.js')
+var placeService = require('../../services/placeService.js')
+var app = getApp()
 
 Page({
         data: {
@@ -25,11 +25,6 @@ Page({
                 next: true,
                 user: {},
         },
-        goGroup: function () {
-                wx.navigateTo({
-                        url: '../page/artipagecle?id=3156'
-                })
-        },
         setPlaces: function (places) {
                 var first = [];
                 var second = [];
@@ -38,19 +33,19 @@ Page({
                         end = places.length;
                 }
                 for (var i = 0; i < end; i++) {
-                        first.push(places[i]);
+                        first.push(places[i])
                 }
-                places = places.slice(0, 10);
+                places = places.slice(0, 10)
                 for (var j = 3; j < places.length; j++) {
-                        second.push(places[j]);
+                        second.push(places[j])
                 }
                 this.setData({
                         placesFirst: first,
                         placesSecond: second
-                });
+                })
         },
         clear() {
-                var that = this;
+                var that = this
                 that.setData({
                         query: ''
                 })
@@ -63,7 +58,7 @@ Page({
                 that.search(e.detail.value)
         },
         search: function (name) {
-                var that = this;
+                var that = this
                 var url = 'object=place&action=getAll';
 
                 if (name != '' && name != undefined) {
@@ -80,22 +75,22 @@ Page({
                                 var place_img = 0
                                 that.setData({
                                         vote: res.data.options.votes
-                                });
-                                that.setPlaces(res.data.obj);
+                                })
+                                that.setPlaces(res.data.obj)
                                 that.setData({
                                         markers: [],
                                         points: []
                                 })
                                 res.data.obj.forEach(function (entry) { // Add marker for each 20 places
                                         place_img = place_img + 1;
-                                        that.setMarker(entry.jr_longitude, entry.jr_latitude, place_img, entry.id, entry.title);
-                                });
+                                        that.setMarker(entry.jr_longitude, entry.jr_latitude, place_img, entry.id, entry.title)
+                                })
 
                                 //set the scrolling off if result less than 20
                                 if (res.data.obj.length < 10) {
                                         that.setData({
                                                 next: false
-                                        });
+                                        })
                                 } else if (res.data.obj.length == 0 && name != '') {
                                         that.setData({
                                                 page
@@ -113,37 +108,37 @@ Page({
                                 })
                                 app.loading(false)
                         }
-                });
+                })
         },
         nextPage: function () {
                 this.setData({
                         page: this.data.page + 1
                 })
-                this.search('');
+                this.search('')
         },
         previousPage: function () {
                 this.setData({
                         page: this.data.page - 1
                 })
-                this.search('');
+                this.search('')
         },
         searchName: function (event) {
-                var that = this;
+                var that = this
                 wx.showLoading({
                         title: 'Loading ....',
                         mask: true
-                });
-                wx.showNavigationBarLoading();
+                })
+                wx.showNavigationBarLoading()
                 that.setData({
                         page: 0,
                         next: true,
                         markers: [],
                         points: []
                 })
-                that.search(event.detail.value);
+                that.search(event.detail.value)
         },
         selectTag: function (event) {
-                var that = this;
+                var that = this
                 this.setData({
                         DrawerModalL: false,
                         tag: event.currentTarget.dataset.value,
@@ -153,19 +148,19 @@ Page({
                         next: true,
                         markers: [],
                         points: []
-                });
+                })
                 var that = this
 
                 if (that.data.lastTag == 0) {
                         this.setData({
                                 lastTag: 49,
                                 lastTagText: that.data.tags[that.data.indexTag].text,
-                        });
+                        })
                 }
-                that.search('');
+                that.search('')
         },
         selectTagIcone: function (event) {
-                var that = this;
+                var that = this
                 this.setData({
                         DrawerModalL: false,
                         lastTag: event.currentTarget.dataset.id,
@@ -175,9 +170,9 @@ Page({
                         next: true,
                         markers: [],
                         points: []
-                });
-                var that = this;
-                that.search('');
+                })
+                var that = this
+                that.search('')
         },
         selectMainTag(e) {
                 this.setData({
@@ -197,15 +192,19 @@ Page({
         },
         onLoad: function (options) {
 
-                var that = this;
+                var that = this
+
+                var urls = [app.globalData.urlApi + 'components/com_goexpatsapi/howto/aides_Places.jpg']
+            app.demo(urls, 'add')
+
                 that.getCenterLocation() // Good position of map view
                 app.loading()
 
                 user.getUser(function (userData) {
                         that.setData({
                                 user: userData
-                        });
-                });
+                        })
+                })
 
                 //get tags
                 placeService.getTags(tags => {
@@ -225,15 +224,15 @@ Page({
                                 })
                         }
                         if (options.search != '') {
-                                that.search(options.search);
+                                that.search(options.search)
                         } else {
-                                that.search('');
+                                that.search('')
                         }
                 })
 
         },
         getCenterLocation: function () {
-                var that = this;
+                var that = this
                 wx.getLocation({
                         type: 'wgs84',
                         success: function (res) {
@@ -241,7 +240,7 @@ Page({
                                         latitude: res.latitude,
                                         longitude: res.longitude
 
-                                });
+                                })
                                 that.setData({
                                         latitude: 39.13181514,
                                         longitude: 117.21137531,
@@ -254,10 +253,10 @@ Page({
                                 })
                         },
 
-                });
+                })
         },
         setMarker: function (longitude, latitude, img, id, title) {
-                var that = this;
+                var that = this
                 if (latitude != 0 && longitude != 0) {
                         that.data.markers.push({
                                 id: id,
@@ -272,12 +271,12 @@ Page({
                         that.data.points.push({
                                 latitude: latitude,
                                 longitude: longitude
-                        });
+                        })
                 }
         },
         markertap(e) {
                 if (!this.data.DrawerModalL) {
-                        wx.navigateTo({
+                        app.navigate2({
                                 url: '../places/place?id=' + e.markerId,
                         })
                 }
@@ -290,7 +289,7 @@ Page({
                                 if (e.id == c) {
                                         name = e.name;
                                 }
-                        });
+                        })
                 }
                 return {
                         title: 'Places (' + this.data.lastTagText + ')',
@@ -307,7 +306,7 @@ Page({
                                 if (e.id == c) {
                                         name = e.name;
                                 }
-                        });
+                        })
                 }
                 return {
                         title: 'Places (' + this.data.lastTagText + ')',

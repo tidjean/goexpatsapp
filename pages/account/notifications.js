@@ -12,11 +12,11 @@ Page({
     goNotificaion(e) {
         console.log(e.currentTarget.dataset)
         if (e.currentTarget.dataset.type == 'message') {
-            wx.navigateTo({
+            app.navigate2({
               url: '/pages/messages/message?uid=' + e.currentTarget.dataset.id,
             })
         }
-        wx.navigateTo({
+        app.navigate2({
             url: '../page/go?id=' + e.currentTarget.dataset.id,
         })
     },
@@ -26,7 +26,7 @@ Page({
     onLoad: function () {
         var that = this
         var version = Math.floor((Math.random() * 10000) + 1)
-        app.loading();
+        app.loading()
 
         user.getUser((userData) => {
             that.setData({
@@ -36,7 +36,7 @@ Page({
             user.getNotification((notifications) => {
                 that.setData({
                     notifications
-                });
+                })
             })
         })
     },

@@ -1,5 +1,5 @@
 // pages/page/description.js
-var app = getApp();
+var app = getApp()
 
 Page({
 
@@ -17,21 +17,21 @@ Page({
     onLoad: function(options) {
         this.setData({
             id: options.id,
-        });
-        var that = this;
+        })
+        var that = this
 
         that.setData({
             urlApi: app.globalData.urlApi
-        });
+        })
         
         app.callApi({
             url: 'object=content&action=getTitle&id=' + options.id,
             success: function(res) {
                 that.setData({
                     title: res.data.title,
-                });
+                })
             }
-        });
+        })
     },
 
     /**

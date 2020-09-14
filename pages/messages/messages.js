@@ -1,4 +1,4 @@
-var messageService = require('../../services/messageService.js');
+var messageService = require('../../services/messageService.js')
 var app =getApp()
 
 Page({
@@ -11,7 +11,7 @@ Page({
     },
     goConversation(e) {
         // e.currentTarget.dataset.uid
-        wx.navigateTo({
+        app.navigate2({
             url: './message?uid=' + e.currentTarget.dataset.uid,
         })
     },

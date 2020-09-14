@@ -1,5 +1,5 @@
-var user = require('../../services/user.js');
-var app = getApp();
+var user = require('../../services/user.js')
+var app = getApp()
 
 import {
     $wuxDialog
@@ -15,9 +15,9 @@ Page({
         lid: 0
     },
     order(e) {
-        var that = this;
+        var that = this
         var order = e.currentTarget.dataset.order;
-        var id = e.currentTarget.dataset.id;
+        var id = e.currentTarget.dataset.id
 
         $wuxDialog().prompt({
             resetOnClose: true,
@@ -45,16 +45,16 @@ Page({
                         picture2 = that.data.pictures[i];
                     }
                 }
-                wx.showNavigationBarLoading();
+                wx.showNavigationBarLoading()
                 wx.showLoading({
                     title: 'Loading',
                     mask: true,
-                });
+                })
 
                 //set the pictures list empty
                 that.setData({
                     pictures: {}
-                });
+                })
 
                 //send the request to switch the order
                 app.callApi({
@@ -64,19 +64,19 @@ Page({
                     },
                     method: 'POST',
                     success: function(res) {
-                        that.getPictures();
+                        that.getPictures()
                     },
                     fail: function(res) {},
                     complete: function(res) {
-                        wx.hideLoading();
-                        wx.hideNavigationBarLoading();
+                        wx.hideLoading()
+                        wx.hideNavigationBarLoading()
                     },
                 })
             },
         })
     },
     getPictures() {
-        var that = this;
+        var that = this
 
         app.loading()
 
@@ -93,10 +93,10 @@ Page({
         })
     },
     preview(e) {
-        var that = this;
+        var that = this
         var urls = [];
         for (var i = 0; i < that.data.pictures.length; i++) {
-            urls.push(that.data.pictures[i].url);
+            urls.push(that.data.pictures[i].url)
         }
         wx.previewImage({
             current: urls[e.currentTarget.dataset.index],
@@ -104,30 +104,30 @@ Page({
         })
     },
     deletePicture(e) {
-        var that = this;
-        var id = e.currentTarget.dataset.id;
+        var that = this
+        var id = e.currentTarget.dataset.id
 
-        wx.showNavigationBarLoading();
+        wx.showNavigationBarLoading()
         wx.showLoading({
             title: 'Loading',
             mask: true,
-        });
+        })
 
         //set the pictures list empty
         that.setData({
             pictures: {}
-        });
+        })
 
         app.callApi({
             url: 'object=media&action=delete&id=' + id,
             method: 'GET',
             success: function(res) {
-                that.getPictures();
+                that.getPictures()
             },
             fail: function(res) {},
             complete: function(res) {
-                wx.hideLoading();
-                wx.hideNavigationBarLoading();
+                wx.hideLoading()
+                wx.hideNavigationBarLoading()
             },
         })
     },
@@ -137,25 +137,25 @@ Page({
         })
     },
     uploadPictures() {
-        var that = this;
+        var that = this
         var uploadTask = [];
 
 
         //set the pictures list empty
         that.setData({
             pictures: {}
-        });
+        })
 
         wx.chooseImage({
             count: 9,
             sizeType: ['original', 'compressed'],
             sourceType: ['album', 'camera'],
             success(res) {
-                wx.showNavigationBarLoading();
+                wx.showNavigationBarLoading()
                 wx.showLoading({
                     title: 'Uploading...',
                     mask: true,
-                });
+                })
                 user.getUser(function(userData) {
                     var countUpFinished = 0
                     var totalCount = res.tempFilePaths.length
@@ -177,12 +177,12 @@ Page({
                                 }
                                 countUpFinished++
                                 if (countUpFinished == totalCount) {
-                                    that.getPictures();
+                                    that.getPictures()
                                 }
                             }
                         })
                     }
-                });
+                })
             }
         })
     },
@@ -193,8 +193,8 @@ Page({
         this.setData({
             lid: options.id,
             rid: options.rid
-        });
-        this.getPictures();
+        })
+        this.getPictures()
     },
 
     /**

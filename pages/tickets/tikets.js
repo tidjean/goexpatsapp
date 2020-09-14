@@ -29,27 +29,27 @@ Page({
             discountClass: '',
             ticketClass: '',
             displayMenu: false
-        });
+        })
         switch (event.currentTarget.dataset.tab) {
             case 'voucher':
                 this.setData({
                     voucherClass: 'active'
-                });
+                })
                 break;
             case 'fidelity':
                 this.setData({
                     fidelityClass: 'active'
-                });
+                })
                 break;
             case 'discount':
                 this.setData({
                     discountClass: 'active'
-                });
+                })
                 break;
             case 'ticket':
                 this.setData({
                     ticketClass: 'active'
-                });
+                })
                 break;
         }
     },
@@ -65,7 +65,7 @@ Page({
                         confirmText: 'Ok',
                     })
                 } else {
-                    wx.navigateTo({
+                    app.navigate2({
                         url: '/' + res.path,
                         success: function (res) {
                             console.log(res)
@@ -80,7 +80,7 @@ Page({
         })
     },
     add() {
-        wx.navigateTo({
+        app.navigate2({
             url: 'addTicket',
         })
     },
@@ -105,7 +105,7 @@ Page({
         })
     },
     goAccount() {
-        wx.navigateTo({
+        app.navigate2({
             url: '../account/account',
         })
     },
@@ -159,7 +159,7 @@ Page({
                     })
                 })
             }
-        });
+        })
     },
 
     /**
@@ -178,7 +178,7 @@ Page({
         if (!this.data.load) {
             this.onLoad({
                 currentTab: ""
-            });
+            })
         }
     },
 

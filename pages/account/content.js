@@ -16,7 +16,7 @@ Page({
     onLoad: function (options) {
         var that = this
         var version = Math.floor((Math.random() * 10000) + 1)
-        app.loading();
+        app.loading()
 
         user.getUser((userData) => {
             that.setData({
@@ -26,7 +26,7 @@ Page({
             app.callApi({
                 url: 'object=user&action=getContent',
                 success: function (res) {
-                    var entries = {};
+                    var entries = {}
                     if (options.content == 'content') {
                         entries = res.data.obj.entries;
                     } else {
@@ -34,8 +34,8 @@ Page({
                     }
                     that.setData({
                         entries
-                    });
-                    app.loading(false);
+                    })
+                    app.loading(false)
                 }
             })
         })

@@ -1,6 +1,6 @@
 // pages/articles/article.js
-var user = require('../../services/user.js');
-var app = getApp();
+var user = require('../../services/user.js')
+var app = getApp()
 
 Page({
 
@@ -13,18 +13,18 @@ Page({
         },
 
         postReview: function () {
-                wx.navigateTo({
+                app.navigate2({
                         url: '../reviews/review_post?id=' + this.data.article.id
-                });
+                })
         },
         edit: function () {
-                var that = this;
-                wx.navigateTo({
+                var that = this
+                app.navigate2({
                         url: '../page/edit?id=' + that.data.article.id
                 })
         },
         delete: function () {
-                var that = this;
+                var that = this
                 wx.showModal({
                         title: 'confirm',
                         content: 'Are you sure you want to delete this content?',
@@ -57,14 +57,14 @@ Page({
                 })
         },
         getarticle: function (id, code) {
-                var that = this;
+                var that = this
                 app.callApi({
                         url: 'object=article&action=get&id=' + id,
                         success: function (res) {
-                                res.data.obj.id = id;
+                                res.data.obj.id = id
                                 that.setData({
                                         article: res.data.obj,
-                                });
+                                })
                                 that.collapse()
                                 app.loading(false)
 
@@ -86,7 +86,7 @@ Page({
                                                         }
 
                                                         i++
-                                                        numDH();
+                                                        numDH()
                                                 }, 10)
                                         } else {
                                                 that.setData({
@@ -96,50 +96,50 @@ Page({
                                         }
                                 }
                         }
-                });
+                })
         },
         showPicture: function (e) {
                 var index = e.currentTarget.dataset.index
                 var urls = [];
                 this.data.article.pictures.forEach(function (e, i) {
-                        urls.push(e);
-                });
+                        urls.push(e)
+                })
                 wx.previewImage({
                         current: urls[index], // 当前显示图片的http链接
                         urls: urls // 需要预览的图片http链接列表 
                 })
         },
         goDesc: function () {
-                wx.navigateTo({
+                app.navigate2({
                         url: '../page/description?id=' + this.data.place.contentid
                 })
         },
         goWechatDesc: function () {
-                var url = encodeURIComponent(this.data.article.readmoreWechat);
-                wx.navigateTo({
+                var url = encodeURIComponent(this.data.article.readmoreWechat)
+                app.navigate2({
                         url: '../page/iframe?url=' + url + '&title=' + this.data.article.title
                 })
         },
         manage() {
-                var that = this;
+                var that = this
                 wx.showActionSheet({
                         itemList: ['Manage Pictures', 'Edit', 'Remove'],
                         success: function (res) {
                                 switch (res.tapIndex) {
                                         case 0:
-                                                wx.navigateTo({
+                                                app.navigate2({
                                                         url: '/pages/gallery/gallery?id=' + that.data.article.id,
-                                                });
+                                                })
                                                 break;
                                         case 1:
-                                                that.edit();
+                                                that.edit()
                                                 break;
                                         case 2:
-                                                that.delete();
+                                                that.delete()
                                                 break;
                                 }
                         }
-                });
+                })
         },
         goreviews() {
                 var q = wx.createSelectorQuery()
@@ -153,22 +153,22 @@ Page({
                 })
             },
         like() {
-                var that = this;
+                var that = this
                 user.getUser(function (userData) {
                         if (userData.uid < 2) {
                                 that.setData({
                                         login: true
                                 })
                         } else {
-                                app.loading();
+                                app.loading()
                                 app.callApi({
                                         url: 'object=article&action=like&id=' + that.data.article.id,
                                         success: function (res) {
                                                 var tmp = that.data.article;
-                                                tmp.like = !(tmp.like);
+                                                tmp.like = !(tmp.like)
                                                 that.setData({
                                                         article: tmp
-                                                });
+                                                })
 
                                                 wx.showToast({
                                                         title: 'Success',
@@ -177,11 +177,11 @@ Page({
                                                 })
                                         },
                                         complete: function (res) {
-                                                app.loading(false);
+                                                app.loading(false)
                                         },
                                 })
                         }
-                });
+                })
 
         },
 
@@ -209,16 +209,16 @@ Page({
          * 生命周期函数--监听页面加载
          */
         onLoad: function (options) {
-                var that = this;
+                var that = this
                 app.loading
-                console.log('id:::', options.id);
+                console.log('id:::', options.id)
 
                 user.getUser(function (userData) {
                         that.setData({
                                 user: userData
-                        });
-                        that.getarticle(options.id);
-                });
+                        })
+                        that.getarticle(options.id)
+                })
         },
         /**
          * 生命周期函数--监听页面初次渲染完成

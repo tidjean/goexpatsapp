@@ -18,22 +18,22 @@ function classNames() {
         var argType = typeof arg;
 
         if (argType === 'string' || argType === 'number') {
-            classes.push(arg);
+            classes.push(arg)
         } else if (Array.isArray(arg) && arg.length) {
-            var inner = classNames.apply(null, arg);
+            var inner = classNames.apply(null, arg)
             if (inner) {
-                classes.push(inner);
+                classes.push(inner)
             }
         } else if (argType === 'object') {
             for (var key in arg) {
                 if (hasOwn.call(arg, key) && arg[key]) {
-                    classes.push(key);
+                    classes.push(key)
                 }
             }
         }
     }
 
-    return classes.join(' ');
+    return classes.join(' ')
 }
 
 export default classNames

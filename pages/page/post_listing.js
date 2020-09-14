@@ -1,5 +1,5 @@
 // pages/page/post.js
-var app = getApp();
+var app = getApp()
 
 Page({
 
@@ -21,7 +21,7 @@ Page({
             uid: encodeURI(options.uid),
             openid: options.openid,
             dest: options.dest
-        });
+        })
     },
 
     /**

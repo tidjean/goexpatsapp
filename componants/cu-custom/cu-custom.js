@@ -49,7 +49,7 @@ Component({
       if (pages.length > 1) {
         wx.navigateBack({
           delta: 1
-        });
+        })
       } else {
         if (pages[0].route != "pages/index/index") {
           wx.reLaunch({

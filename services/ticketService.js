@@ -1,13 +1,13 @@
-var app = getApp();
-var user = require('user.js');
+var app = getApp()
+var user = require('user.js')
 
 function buy(mid, nb, fnRet) {
     app.loading()
 
     user.getUser(function(userData) {
         if (userData.account != 'registered') {
-            wx.hideLoading();
-            wx.hideNavigationBarLoading();
+            wx.hideLoading()
+            wx.hideNavigationBarLoading()
 
             var page = getCurrentPages()[getCurrentPages().length - 1]
             page.setData({
@@ -18,7 +18,7 @@ function buy(mid, nb, fnRet) {
                 var text = "";
                 var possible = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
                 for (var i = 0; i < 32; i++)
-                    text += possible.charAt(Math.floor(Math.random() * possible.length));
+                    text += possible.charAt(Math.floor(Math.random() * possible.length))
                 return text;
             }
 
@@ -27,7 +27,7 @@ function buy(mid, nb, fnRet) {
             var data = {
                 mid: mid,
                 nb: nb
-            };
+            }
 
             app.callApi({
                 url: 'object=ticket&action=prepaid',
@@ -37,9 +37,9 @@ function buy(mid, nb, fnRet) {
                 success: function(resPrepaid) {
                     if (resPrepaid.data.success) {
 
-                        var nonceStr = makeid();
-                        wx.hideLoading();
-                        wx.hideNavigationBarLoading();
+                        var nonceStr = makeid()
+                        wx.hideLoading()
+                        wx.hideNavigationBarLoading()
                         wx.requestPayment({
                             timeStamp: resPrepaid.data.obj.timeStamp,
                             nonceStr: resPrepaid.data.obj.nonceStr,
@@ -56,7 +56,7 @@ function buy(mid, nb, fnRet) {
                                     success: function(res2) {
                                         app.refresh()
                                     }
-                                });
+                                })
                             },
                             fail: function(res) {},
                         })
@@ -71,12 +71,12 @@ function buy(mid, nb, fnRet) {
                     }
                 },
                 fail: function(res) {
-                    wx.hideLoading();
-                    wx.hideNavigationBarLoading();
+                    wx.hideLoading()
+                    wx.hideNavigationBarLoading()
                 },
-            });
+            })
         }
-    });
+    })
 }
 
 function claim(mid, claimLeft) {
@@ -84,8 +84,8 @@ function claim(mid, claimLeft) {
         console.log(userData)
         if (userData.account != 'registered') {
             console.log('1231')
-            wx.hideLoading();
-            wx.hideNavigationBarLoading();
+            wx.hideLoading()
+            wx.hideNavigationBarLoading()
             var page = getCurrentPages()[getCurrentPages().length - 1]
             page.setData({
                 login: true
@@ -140,7 +140,7 @@ function claim(mid, claimLeft) {
 
                                                     if (res.confirm) {
 
-                                                        wx.navigateTo({
+                                                        app.navigate2({
 
                                                             url: '../account/account'
 
@@ -166,7 +166,7 @@ function claim(mid, claimLeft) {
 
                                                     if (res.data.success) {
 
-                                                        wx.navigateTo({
+                                                        app.navigate2({
 
                                                             url: '/pages/tickets/ticket?id=' + res.data.obj.id,
 
@@ -186,7 +186,7 @@ function claim(mid, claimLeft) {
 
                                                             success: function(res) {
 
-                                                                wx.navigateTo({
+                                                                app.navigate2({
 
                                                                     url: '/pages/tickets/tikets',
 
@@ -218,7 +218,7 @@ function claim(mid, claimLeft) {
                         })
                     }
                 }
-            });
+            })
         }
     })
 }

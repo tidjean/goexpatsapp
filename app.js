@@ -7,8 +7,11 @@ App({
         })
 
         var jConf = require('/appConfigLocal.js')
-        this.globalData = {...this.globalData, ...jConf.conf}
-        
+        this.globalData = {
+            ...this.globalData,
+            ...jConf.conf
+        }
+
         var demo = wx.getStorageSync('Demo') || {}
         wx.clearStorageSync()
         wx.setStorageSync('Demo', demo)
@@ -26,8 +29,23 @@ App({
             }
         })
     },
+    demo(urls, key, fnExec = function () {}) {
+        var demo = wx.getStorageSync('Demo') || {}
+        if (typeof demo[key] == 'undefined' || demo[key] != true) {
+            wx.previewImage({
+                urls,
+                complete: (res) => {
+                    fnExec()
+                },
+            })
+            demo[key] = true
+            wx.setStorageSync('Demo', demo)
+        } else {
+            fnExec()
+        }
+    },
     ln(key) {
-        var ln = require('../ln.json');
+        var ln = require('../ln.json')
         return ln.en[key]
     },
     getUserInfo: function (cb) {
@@ -62,11 +80,11 @@ App({
             wx.showLoading({
                 title: 'Loading',
                 mask: true,
-            });
+            })
             wx.showNavigationBarLoading()
         } else {
-            wx.hideLoading();
-            wx.hideNavigationBarLoading();
+            wx.hideLoading()
+            wx.hideNavigationBarLoading()
         }
     },
     //redirect after post
@@ -74,14 +92,23 @@ App({
         if (red == '') {
             wx.redirectTo({
                 url: '/pages/index/index',
-            });
+            })
         } else {
             wx.reLaunch({
                 url: red,
-            });
+            })
         }
         wx.removeStorageSync('dataPost')
         wx.removeStorageSync('images')
+    },
+    navigate2(fx) {
+        var pages = getCurrentPages()
+        console.log('length', pages.length)
+        if (pages.length == 5) {
+            wx.redirectTo(fx)
+        } else {
+            wx.navigateTo(fx)
+        }
     },
 
     refresh() {
@@ -115,4 +142,4 @@ App({
         askUser: false,
         getNotification: false,
     }
-});
+})

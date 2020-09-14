@@ -29,7 +29,7 @@ Page({
     },
     gotoApp(e) {
         var appId = e.currentTarget.dataset.appid
-        wx.navigateToMiniProgram({
+        app.navigate2MiniProgram({
             appId,
             path: '/pages/classifieds/sells',
             envVersion: 'develop'
@@ -93,7 +93,7 @@ Page({
         var that = this
         app.loading()
         app.callApi({
-            url: "object=classified&action=getAll&page=" + that.data.page + "&type=second-hand-sales&chartityOnly=" + that.data.charityOnly + '&sort=' + that.data.sort + '&category=' + that.data.category,
+            url: "object=classified&action=getAll&page=" + that.data.page + "&type=second-hand-sales&charityOnly=" + that.data.charityOnly + '&sort=' + that.data.sort + '&category=' + that.data.category,
             success: function (res) {
                 var c3 = [];
                 var call = [];
@@ -112,7 +112,7 @@ Page({
                 } else if (typeof res.data.obj != null && res.data.obj != null) {
                     that.setData({
                         classifieds: that.data.classifieds.concat(res.data.obj),
-                    });
+                    })
                 }
                 if (res.data.obj.length == 0 || res.data.obj.length < 30) {
                     that.setData({
@@ -132,6 +132,9 @@ Page({
     onLoad: function (options) {
         var that = this
         app.loading()
+
+        var urls = [app.globalData.urlApi + 'components/com_goexpatsapi/howto/aides_Market-1.jpg']
+        app.demo(urls, 'market')
 
         that.getClassified()
         classifiedService.getCategories(categories => {
@@ -180,28 +183,6 @@ Page({
     onReachBottom: function () {
         var that = this
         if (that.data.moreProduct) {
-            // app.loading()
-            // console.log('page', that.data.page)
-            // app.callApi({
-            //     url: 'object=classified&action=getAll&page=' +
-            //         that.data.page + '&type=second-hand-sales&chartityOnly=' + that.data.charityOnly,
-            //     success: function (res) {
-            //         that.setData({
-            //             page: that.data.page + 1,
-            //         })
-            //         if (typeof res.data.obj != null && res.data.obj != null) {
-            //             that.setData({
-            //                 classifieds: that.data.classifieds.concat(res.data.obj),
-            //             });
-            //         }
-            //         if (res.data.obj.length == 0 || res.data.obj.length < 30) {
-            //             that.setData({
-            //                 moreProduct: false
-            //             })
-            //         }
-            //         app.loading(false)
-            //     }
-            // });
             that.getClassified()
         }
     },

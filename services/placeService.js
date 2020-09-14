@@ -1,5 +1,5 @@
-var app = getApp();
-// var user = require('user.js');
+var app = getApp()
+// var user = require('user.js')
 
 function getPlace(id, fnExec = function() {}) {
         app.callApi({
@@ -21,7 +21,7 @@ function getPlace(id, fnExec = function() {}) {
                                 })
                         }
                 }
-        });
+        })
 }
 
 function getReviews(id, fnExec = function() {}) {
@@ -44,7 +44,7 @@ function getReviews(id, fnExec = function() {}) {
                                 })
                         }
                 }
-        });
+        })
 }
 
 function getTags(fnExec = function() {}) {
@@ -53,7 +53,7 @@ function getTags(fnExec = function() {}) {
                 success: function(res) {
                         fnExec(res.data.obj)
                 }
-        });
+        })
 }
 
 module.exports.getPlace = getPlace;

@@ -23,7 +23,7 @@ Component({
    */
   methods: {
     goToArt: function (event) {
-      wx.navigateTo({
+      app.navigate2({
         url: '../arts/art?id=' + event.currentTarget.dataset.id
       })
     },

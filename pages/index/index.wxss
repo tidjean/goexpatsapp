@@ -38,6 +38,6 @@
     background: white;
 }
 
-.cu-load.loading::after {
+.cu-load.loadingFeed::after {
     content: "Loading ...";
 }

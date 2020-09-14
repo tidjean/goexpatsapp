@@ -289,7 +289,7 @@ Page({
                 })
                 break;
             case 'discuss':
-                wx.navigateTo({
+                app.navigate2({
                     url: '../messages/message?uid=' + this.data.match.user.id,
                 })
                 break;

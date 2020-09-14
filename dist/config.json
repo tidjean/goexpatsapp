@@ -1,7 +1,6 @@
 {
     "components": [
         "accordion",
-        "actionsheet",
         "alert",
         "animation-group",
         "avatar",
@@ -50,7 +49,6 @@
         "popup-select",
         "progress",
         "prompt",
-        "qrcode",
         "radio",
         "rater",
         "refresher",
@@ -59,13 +57,11 @@
         "segmented-control",
         "select",
         "selectable",
-        "skeleton",
         "slider",
         "spin",
         "steps",
         "sticky",
         "swipe-action",
-        "switch",
         "tabs",
         "tabbar",
         "tag",
@@ -75,8 +71,6 @@
         "toast",
         "toptips",
         "upload",
-        "vcode",
-        "virtual-list",
         "white-space",
         "wing-blank"
     ]

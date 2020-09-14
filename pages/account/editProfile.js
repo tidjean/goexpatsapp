@@ -59,13 +59,13 @@ Page({
             content: "You cannot change login from the app, please contact the support if needed.",
             confirmText: "Ok",
             showCancel: false
-        });
+        })
     },
     formSubmit: function (e) {
-        var that = this;
+        var that = this
         app.loading()
 
-        var that = this;
+        var that = this
 
         var data = {
             id: that.data.user.uid,
@@ -75,7 +75,7 @@ Page({
             username: e.detail.value.username,
             code: that.data.user.wechatId,
             img: that.data.img
-        };
+        }
 
         app.callApi({
             url: 'object=user&action=save',
@@ -94,20 +94,20 @@ Page({
                         wx.redirectTo({
                             url: '/pages/account/account'
                         })
-                    });
+                    })
                 } else {
                     wx.showModal({
                         title: "Error",
                         content: res.data.message,
                         confirmText: "Ok",
                         showCancel: false
-                    });
+                    })
                 }
             },
             fail: function () {
-                wx.hideLoading();
+                wx.hideLoading()
             }
-        });
+        })
     },
     /**
      * Lifecycle function--Called when page load
@@ -119,7 +119,7 @@ Page({
             that.setData({
                 user: userData,
                 version
-            });
+            })
         })
     },
 

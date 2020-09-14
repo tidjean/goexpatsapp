@@ -4,7 +4,7 @@
 
 'use strict';
 
-Object.defineProperty(exports, '__esModule', { value: true });
+Object.defineProperty(exports, '__esModule', { value: true })
 
 /**
  * @desc 解决浮动运算问题，避免小数点后产生多位数和计算精度损失。
@@ -16,7 +16,7 @@ Object.defineProperty(exports, '__esModule', { value: true });
  */
 function strip(num, precision) {
     if (precision === void 0) { precision = 12; }
-    return +parseFloat(num.toPrecision(precision));
+    return +parseFloat(num.toPrecision(precision))
 }
 /**
  * Return digits length of a number
@@ -24,8 +24,8 @@ function strip(num, precision) {
  */
 function digitLength(num) {
     // Get digit length of e
-    var eSplit = num.toString().split(/[eE]/);
-    var len = (eSplit[0].split('.')[1] || '').length - (+(eSplit[1] || 0));
+    var eSplit = num.toString().split(/[eE]/)
+    var len = (eSplit[0].split('.')[1] || '').length - (+(eSplit[1] || 0))
     return len > 0 ? len : 0;
 }
 /**
@@ -34,9 +34,9 @@ function digitLength(num) {
  */
 function float2Fixed(num) {
     if (num.toString().indexOf('e') === -1) {
-        return Number(num.toString().replace('.', ''));
+        return Number(num.toString().replace('.', ''))
     }
-    var dLen = digitLength(num);
+    var dLen = digitLength(num)
     return dLen > 0 ? strip(num * Math.pow(10, dLen)) : num;
 }
 /**
@@ -46,7 +46,7 @@ function float2Fixed(num) {
 function checkBoundary(num) {
     if (_boundaryCheckingState) {
         if (num > Number.MAX_SAFE_INTEGER || num < Number.MIN_SAFE_INTEGER) {
-            console.warn(num + " is beyond boundary when transfer to integer, the results may not be accurate");
+            console.warn(num + " is beyond boundary when transfer to integer, the results may not be accurate")
         }
     }
 }
@@ -59,14 +59,14 @@ function times(num1, num2) {
         others[_i - 2] = arguments[_i];
     }
     if (others.length > 0) {
-        return times.apply(void 0, [times(num1, num2), others[0]].concat(others.slice(1)));
+        return times.apply(void 0, [times(num1, num2), others[0]].concat(others.slice(1)))
     }
-    var num1Changed = float2Fixed(num1);
-    var num2Changed = float2Fixed(num2);
-    var baseNum = digitLength(num1) + digitLength(num2);
+    var num1Changed = float2Fixed(num1)
+    var num2Changed = float2Fixed(num2)
+    var baseNum = digitLength(num1) + digitLength(num2)
     var leftValue = num1Changed * num2Changed;
-    checkBoundary(leftValue);
-    return leftValue / Math.pow(10, baseNum);
+    checkBoundary(leftValue)
+    return leftValue / Math.pow(10, baseNum)
 }
 /**
  * 精确加法
@@ -77,9 +77,9 @@ function plus(num1, num2) {
         others[_i - 2] = arguments[_i];
     }
     if (others.length > 0) {
-        return plus.apply(void 0, [plus(num1, num2), others[0]].concat(others.slice(1)));
+        return plus.apply(void 0, [plus(num1, num2), others[0]].concat(others.slice(1)))
     }
-    var baseNum = Math.pow(10, Math.max(digitLength(num1), digitLength(num2)));
+    var baseNum = Math.pow(10, Math.max(digitLength(num1), digitLength(num2)))
     return (times(num1, baseNum) + times(num2, baseNum)) / baseNum;
 }
 /**
@@ -91,9 +91,9 @@ function minus(num1, num2) {
         others[_i - 2] = arguments[_i];
     }
     if (others.length > 0) {
-        return minus.apply(void 0, [minus(num1, num2), others[0]].concat(others.slice(1)));
+        return minus.apply(void 0, [minus(num1, num2), others[0]].concat(others.slice(1)))
     }
-    var baseNum = Math.pow(10, Math.max(digitLength(num1), digitLength(num2)));
+    var baseNum = Math.pow(10, Math.max(digitLength(num1), digitLength(num2)))
     return (times(num1, baseNum) - times(num2, baseNum)) / baseNum;
 }
 /**
@@ -105,20 +105,20 @@ function divide(num1, num2) {
         others[_i - 2] = arguments[_i];
     }
     if (others.length > 0) {
-        return divide.apply(void 0, [divide(num1, num2), others[0]].concat(others.slice(1)));
+        return divide.apply(void 0, [divide(num1, num2), others[0]].concat(others.slice(1)))
     }
-    var num1Changed = float2Fixed(num1);
-    var num2Changed = float2Fixed(num2);
-    checkBoundary(num1Changed);
-    checkBoundary(num2Changed);
-    return times((num1Changed / num2Changed), Math.pow(10, digitLength(num2) - digitLength(num1)));
+    var num1Changed = float2Fixed(num1)
+    var num2Changed = float2Fixed(num2)
+    checkBoundary(num1Changed)
+    checkBoundary(num2Changed)
+    return times((num1Changed / num2Changed), Math.pow(10, digitLength(num2) - digitLength(num1)))
 }
 /**
  * 四舍五入
  */
 function round(num, ratio) {
-    var base = Math.pow(10, ratio);
-    return divide(Math.round(times(num, base)), base);
+    var base = Math.pow(10, ratio)
+    return divide(Math.round(times(num, base)), base)
 }
 var _boundaryCheckingState = true;
 /**
@@ -130,6 +130,6 @@ function enableBoundaryChecking(flag) {
     _boundaryCheckingState = flag;
 }
 
-var index = { strip: strip, plus: plus, minus: minus, times: times, divide: divide, round: round, digitLength: digitLength, float2Fixed: float2Fixed, enableBoundaryChecking: enableBoundaryChecking };
+var index = { strip: strip, plus: plus, minus: minus, times: times, divide: divide, round: round, digitLength: digitLength, float2Fixed: float2Fixed, enableBoundaryChecking: enableBoundaryChecking }
 
 export default index;

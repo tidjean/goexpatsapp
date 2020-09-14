@@ -38,7 +38,7 @@ Component({
 		animeTop: false,
 		position: 'down',
 		submenuH: 0,
-		accountImg: '../../pictures/menu/account.svg',
+		accountImg: '',
 		animationData: {},
 		isAdmin: false,
 		connected: '',
@@ -89,14 +89,6 @@ Component({
 				displayAdd: false
 			})
 		},
-		addListing(e) {
-			var s = {}
-			s.type = e.currentTarget.dataset.type
-			wx.setStorageSync('dataPost', s)
-			wx.redirectTo({
-				url: '../addListing/addListing?type=' + s.type
-			})
-		},
 		goJobs: function (event) {
 			this.openClose()
 			wx.redirectTo({
@@ -125,31 +117,31 @@ Component({
 			this.openClose()
 			wx.redirectTo({
 				url: '../arts/arts?type=0'
-			});
+			})
 		},
 		goWhat: function (event) {
 			this.openClose()
 			wx.redirectTo({
 				url: '../arts/arts?type=2'
-			});
+			})
 		},
 		goHowto: function (event) {
 			this.openClose()
 			wx.redirectTo({
 				url: '../arts/arts?type=1'
-			});
+			})
 		},
 		goInquiries: function () {
 			this.openClose()
 			wx.redirectTo({
 				url: '../inquiries/inquiries'
-			});
+			})
 		},
 		goLifestyle: function (event) {
 			this.openClose()
 			wx.redirectTo({
 				url: '../arts/arts?type=3'
-			});
+			})
 		},
 		goMyaccount: function () {
 			var that = this
@@ -170,21 +162,21 @@ Component({
 			})
 		},
 		slide(e) {
-			var that = this;
+			var that = this
 			if (!that.data.animeTop) {
 				var y = e.touches[0].clientY;
 				if (that.data.lastTouch == 0) {
 					that.setData({
 						lastTouch: e.touches[0].clientY
-					});
+					})
 				} else {
-					var diffY = this.data.offset - (this.data.lastTouch - e.touches[0].clientY);
+					var diffY = this.data.offset - (this.data.lastTouch - e.touches[0].clientY)
 					if (diffY <= that.data.height && diffY >= that.data.height - 155) {
 
 						this.setData({
 							lastTouch: e.touches[0].clientY,
 							offset: diffY
-						});
+						})
 					}
 				}
 			}
@@ -193,11 +185,11 @@ Component({
 			if (that.data.defaultOffset == 0) {
 				that.setData({
 					defaultOffset: e.touches[0].clientY
-				});
+				})
 			}
 		},
 		scrollToTop: function (h) {
-			var that = this;
+			var that = this
 			var a = wx.createAnimation({
 				duration: 400,
 				timingFunction: 'ease-in-out',
@@ -210,7 +202,7 @@ Component({
 			})
 		},
 		scrollToBottom: function () {
-			var that = this;
+			var that = this
 			var a = wx.createAnimation({
 				duration: 400,
 				timingFunction: 'ease-in-out',
@@ -224,9 +216,9 @@ Component({
 		},
 		openClose() {
 			if (this.data.position == 'top') {
-				this.scrollToBottom();
+				this.scrollToBottom()
 			} else {
-				this.scrollToTop();
+				this.scrollToTop()
 			}
 		},
 		closePop() {
@@ -270,7 +262,7 @@ Component({
 		copyLink() {
 			wx.setClipboardData({
 				data: this.data.path + ' - appId:' + app.globalData.appId,
-			});
+			})
 			wx.showToast({
 				title: 'Copied.',
 				icon: 'success',
@@ -297,8 +289,8 @@ Component({
 	},
 
 	ready: function () {
-		var that = this;
-		var url = '../../pictures/menu/account.svg';
+		var that = this
+		var url = app.globalData.urlApi + app.globalData.imagePath + 'profile/anonymous.png';
 		that.setData({
 			accountImg: url,
 			offset: -1000,
@@ -314,7 +306,7 @@ Component({
 					})
 				}
 				var q = wx.createSelectorQuery().in(that)
-				q.select('#fixBMenu').boundingClientRect();
+				q.select('#fixBMenu').boundingClientRect()
 				q.exec((restRect) => {
 					var a = wx.createAnimation({
 						duration: 0,
@@ -331,14 +323,14 @@ Component({
 							submenuH: restRect[1].height
 						})
 						that.scrollToBottom()
-					});
-				});
+					})
+				})
 			},
 		})
 
 		user.getUser(userData => {
 			if (userData.account == 'registered') {
-				var version = Math.floor((Math.random() * 10000) + 1);
+				var version = Math.floor((Math.random() * 10000) + 1)
 				var url = app.globalData.urlApi + app.globalData.imagePath + 'profile/' + userData.uid + '.png?v=' + version;
 				var connected = 'connected'
 				that.setData({
@@ -384,6 +376,6 @@ Component({
 					lid: pages[pages.length - 1].options.id
 				})
 			}
-		});
+		})
 	}
 })

@@ -1,7 +1,7 @@
 <wux-notification id="wux-notification" />
 <cu-custom bgColor="bg-market" isCustom>
 	<view slot="content" bindtap="showApps">
-		{{appTitle}} <image class="fleeImageTop" src="/pictures/menu/fleamarket.svg" /><text class="cuIcon-unfold"></text>
+		{{appTitle}} Market <text class="cuIcon-unfold"></text>
 	</view>
 </cu-custom>
 
@@ -9,7 +9,7 @@
 	<wux-cell-group>
 		<wux-cell wx:for="{{apps}}" wx:key="appId" bindtap="gotoApp" wux-class="addMenu" data-appId="{{item.appId}}">
 			<wux-icon type="md-location" size="24" color="#ef473a" />
-			{{item.name}}
+			{{item.name}} Market
 		</wux-cell>
 	</wux-cell-group>
 </wux-popup>
@@ -29,7 +29,7 @@
 
 			</view>
 			<view class="action filter margin-left {{charityOnly ? 'text-red':''}}" bindtap="charityOnlySwitch">
-				Chartity<text class="cuIcon-triangledownfill more"></text>
+				Charity<text class="cuIcon-triangledownfill more"></text>
 			</view>
 			<view class="action filter {{category != ''? 'text-red':''}}" bindtap="showcategories">
 				Categories<text class="cuIcon-triangledownfill more"></text>
@@ -53,7 +53,6 @@
 			</view>
 		</view>
 	</view>
-
 
 	<view class="separator"></view>
 

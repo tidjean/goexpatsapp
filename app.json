@@ -50,8 +50,7 @@
         "pages/account/editProfile",
         "pages/account/content",
         "pages/account/notifications",
-        "pages/classifieds/sells",
-        "pages/account/favorites"
+        "pages/classifieds/sells"
     ],
     "window": {
         "backgroundTextStyle": "light",
@@ -101,8 +100,6 @@
         "wux-grids": "/dist/grids/index",
         "wux-grid": "/dist/grid/index",
         "wux-icon": "/dist/icon/index",
-        "wux-skeleton": "/dist/skeleton/index",
-        "wux-skeleton-paragraph": "/dist/skeleton-paragraph/index",
         "wux-checkbox-group": "/dist/checkbox-group/index",
         "wux-checkbox": "/dist/checkbox/index",
         "wux-textarea": "/dist/textarea/index",

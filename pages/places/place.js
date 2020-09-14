@@ -41,7 +41,6 @@ Page({
                         })
                     }
                     if (typeof res.subscriptionsSetting[app.globalData.subscription['comment_received']] == 'undefined') {
-                        console.log('askPermission')
                         that.setData({
                             askNotification: true
                         })
@@ -58,39 +57,39 @@ Page({
         console.log('iiii', e)
     },
     goGroup: function () {
-        wx.navigateTo({
+        app.navigate2({
             url: '../page/artipagecle?id=3156'
         })
     },
     showmap: function () {
-        var that = this;
+        var that = this
         wx.openLocation({
             latitude: parseFloat(that.data.place.jr_latitude),
             longitude: parseFloat(that.data.place.jr_longitude),
             scale: 28,
             name: that.data.place.jr_englishname,
             address: that.data.place.jr_localaddress
-        });
+        })
     },
     makecall: function () {
         wx.makePhoneCall({
             phoneNumber: this.data.place.jr_telephone
-        });
+        })
     },
     copylocalname: function () {
         wx.setClipboardData({
             data: this.data.place.jr_localname,
-        });
+        })
         wx.showToast({
             title: 'Copied.',
             icon: 'success',
             duration: 2000
-        });
+        })
     },
     copypinyinname: function () {
         wx.setClipboardData({
             data: this.data.place.jr_pinyinname,
-        });
+        })
         wx.showToast({
             title: 'Copied.',
             icon: 'success',
@@ -100,7 +99,7 @@ Page({
     copyenglishname: function () {
         wx.setClipboardData({
             data: this.data.place.jr_englishname,
-        });
+        })
         wx.showToast({
             title: 'Copied.',
             icon: 'success',
@@ -110,7 +109,7 @@ Page({
     copyMail: function () {
         wx.setClipboardData({
             data: this.data.place.jr_email,
-        });
+        })
         wx.showToast({
             title: 'Copied.',
             icon: 'success',
@@ -120,7 +119,7 @@ Page({
     copyWechat: function () {
         wx.setClipboardData({
             data: this.data.place.jr_wechat,
-        });
+        })
         wx.showToast({
             title: 'Copied',
             icon: 'success',
@@ -130,7 +129,7 @@ Page({
     copyPinyinAddress: function () {
         wx.setClipboardData({
             data: this.data.place.jr_englishaddress,
-        });
+        })
         wx.showToast({
             title: 'Copied.',
             icon: 'success',
@@ -140,7 +139,7 @@ Page({
     copyChineseAddress: function () {
         wx.setClipboardData({
             data: this.data.place.jr_localaddress,
-        });
+        })
         wx.showToast({
             title: 'Copied.',
             icon: 'success',
@@ -150,7 +149,7 @@ Page({
     openUrl: function () {
         wx.setClipboardData({
             data: this.data.place.jr_websiteurl,
-        });
+        })
         wx.showToast({
             title: 'Copied',
             icon: 'success',
@@ -161,8 +160,8 @@ Page({
         var index = e.currentTarget.dataset.index
         var urls = [];
         this.data.place.pictures.forEach(function (e, i) {
-            urls.push(e);
-        });
+            urls.push(e)
+        })
         wx.previewImage({
             current: urls[index], // 当前显示图片的http链接
             urls: urls // 需要预览的图片http链接列表 
@@ -171,68 +170,68 @@ Page({
     tab: function (event) {
         this.setData({
             currentTab: event.currentTarget.dataset.tab
-        });
+        })
     },
     GotoAddress: function (event) {
         var where = event.currentTarget.dataset.where;
         if (where == 'home') {
             where = 'index';
         }
-        wx.navigateTo({
+        app.navigate2({
             url: '../' + where + '/' + where
-        });
+        })
     },
     postReview: function () {
-        wx.navigateTo({
+        app.navigate2({
             url: '../reviews/review_post?id=' + this.data.place.id + '&review=1'
-        });
+        })
     },
     searchTag: function (event) {
-        wx.navigateTo({
+        app.navigate2({
             url: '../places/places?tag=' + event.currentTarget.dataset.value
         })
     },
     goDesc: function () {
-        wx.navigateTo({
+        app.navigate2({
             url: '../page/description?id=' + this.data.place.contentid
         })
     },
     goWechatDesc: function () {
-        var url = encodeURIComponent(this.data.place.readmoreWechat);
-        wx.navigateTo({
+        var url = encodeURIComponent(this.data.place.readmoreWechat)
+        app.navigate2({
             url: '../page/iframe?url=' + url
         })
     },
     getPlace: function (id) {
-        var that = this;
+        var that = this
         placeService.getPlace(id, place => {
             if (place.title.length > 30) {
                 that.setData({
                     longTitle: "long"
-                });
+                })
             }
-            place.old_events3 = place.old_events.slice(0, 1);
+            place.old_events3 = place.old_events.slice(0, 1)
             that.setData({
                 place: place,
                 id: id
-            });
+            })
 
             if (that.data.place.state == 0) {
-                wx.hideShareMenu({})
+                wx.hideShareMenu()
             }
 
             that.data.markers.push({
                 longitude: place.jr_longitude,
                 latitude: place.jr_latitude,
                 iconPath: '/pictures/infos_icons/here.png'
-            });
+            })
             that.setData({
                 markers: [{
                     longitude: place.jr_longitude,
                     latitude: place.jr_latitude,
                     iconPath: '/pictures/infos_icons/here.png'
                 }],
-            });
+            })
             app.loading(false)
 
             let i = 0
@@ -258,7 +257,7 @@ Page({
                         }
 
                         i++
-                        numDH();
+                        numDH()
                     }, 10)
                 } else {
                     that.setData({
@@ -291,20 +290,20 @@ Page({
         return e
     },
     edit: function () {
-        var that = this;
-        wx.navigateTo({
+        var that = this
+        app.navigate2({
             url: '../page/edit?id=' + that.data.place.contentid
         })
     },
     didi: function () {
         var that = this
-        wx.navigateToMiniProgram({
+        app.navigate2MiniProgram({
             appId: 'wxaf35009675aa0b2a',
             path: '/pages/index/index?tolat=' + that.data.place.jr_latitude + '&tolng=' + that.data.place.jr_longitude + '&channel=1100000543'
         })
     },
     delete: function () {
-        var that = this;
+        var that = this
         wx.showModal({
             title: 'confirm',
             content: 'Are you sure you want to delete this content?',
@@ -351,7 +350,7 @@ Page({
                     login: true
                 })
             } else {
-                wx.showNavigationBarLoading();
+                wx.showNavigationBarLoading()
                 app.callApi({
                     url: 'object=place&action=vote',
                     data: data,
@@ -368,53 +367,53 @@ Page({
                     },
                 })
             }
-        });
+        })
 
     },
     showOldEvent: function () {
-        var that = this;
+        var that = this
         that.data.place.old_events3 = that.data.place.old_events;
         that.setData({
             place: that.data.place
         })
     },
     moment: function () {
-        wx.navigateTo({
+        app.navigate2({
             url: '../moment/moment?id=' + this.data.place.id
         })
     },
     manage() {
-        var that = this;
+        var that = this
         wx.showActionSheet({
             itemList: ['Manage Pictures', 'Edit', 'Remove', 'Clear fan list'],
             success: function (res) {
                 switch (res.tapIndex) {
                     case 0:
-                        wx.navigateTo({
+                        app.navigate2({
                             url: '/pages/gallery/gallery?id=' + that.data.place.id,
-                        });
+                        })
                         break;
                     case 1:
-                        that.edit();
+                        that.edit()
                         break;
                     case 2:
-                        that.delete();
+                        that.delete()
                         break;
                     case 3:
-                        that.clearListComming();
+                        that.clearListComming()
                         break;
                 }
             }
-        });
+        })
     },
 
     planningGo: function () {
-        var that = this;
-        app.loading();
+        var that = this
+        app.loading()
 
         user.getUser(function (userData) {
             if (userData.account != 'registered') {
-                app.loading(false);
+                app.loading(false)
                 that.setData({
                     login: true
                 })
@@ -438,23 +437,23 @@ Page({
                     },
                 })
             }
-        });
+        })
 
     },
     clearListComming: function () {
-        var that = this;
+        var that = this
         wx.showLoading({
             title: 'Loading ....',
             mask: true
-        });
-        wx.showNavigationBarLoading();
+        })
+        wx.showNavigationBarLoading()
 
         app.callApi({
             url: 'object=place&action=planningGoClean&id=' + that.data.place.id,
             success: function (res) {
                 user.getUser(function (userData) {
-                    that.getPlace(that.data.place.id, userData.wechatId);
-                });
+                    that.getPlace(that.data.place.id, userData.wechatId)
+                })
             },
         })
     },
@@ -462,15 +461,15 @@ Page({
         if (this.data.classColapseAttending == 'close') {
             this.setData({
                 classColapseAttending: 'open'
-            });
+            })
         } else {
             this.setData({
                 classColapseAttending: 'close'
-            });
+            })
         }
     },
     like() {
-        var that = this;
+        var that = this
         user.getUser(function (userData) {
             if (userData.uid < 2) {
                 that.setData({
@@ -482,10 +481,10 @@ Page({
                     url: 'object=place&action=like&id=' + that.data.place.id,
                     success: function (res) {
                         var tmp = that.data.place;
-                        tmp.like = !(tmp.like);
+                        tmp.like = !(tmp.like)
                         that.setData({
                             place: tmp
-                        });
+                        })
 
                         wx.showToast({
                             title: 'Success',
@@ -499,7 +498,7 @@ Page({
                 })
             }
 
-        });
+        })
 
     },
     moderations(e) {
@@ -518,15 +517,16 @@ Page({
         var q = wx.createSelectorQuery()
         q.select('#desc').boundingClientRect()
         q.exec((restRect) => {
-            var h = restRect[0].height
-            if (h > 200) {
-                that.setData({
-                    collapse: 'collapse'
-                })
+            if (restRect.length > 0) {
+                var h = restRect[0].height
+                if (h > 200) {
+                    that.setData({
+                        collapse: 'collapse'
+                    })
+                }
             }
         })
     },
-
     uncollapse() {
         var that = this
         that.setData({
@@ -534,7 +534,7 @@ Page({
         })
     },
     talk() {
-        wx.navigateTo({
+        app.navigate2({
             url: '../messages/message?uid=' + this.data.place.created_by,
         })
     },
@@ -555,12 +555,18 @@ Page({
         console.log('id:::', options.id)
         var that = this
 
+        var urls = [
+            app.globalData.urlApi + 'components/com_goexpatsapi/howto/aides_content-1.jpg',
+            app.globalData.urlApi + 'components/com_goexpatsapi/howto/aides_content2.jpg'
+        ]
+        app.demo(urls, 'content')
+
         user.getUser(function (userData) {
             that.setData({
                 user: userData
-            });
-            that.getPlace(options.id);
-        });
+            })
+            that.getPlace(options.id)
+        })
     },
 
     /**
@@ -576,7 +582,7 @@ Page({
      */
     onShow: function () {
         if (!this.data.load) {
-            this.getPlace(this.data.place.id);
+            this.getPlace(this.data.place.id)
         }
     },
 
@@ -606,7 +612,7 @@ Page({
      */
     onReachBottom: function () {},
     onShareAppMessage: function () {
-        var that = this;
+        var that = this
         return {
             title: that.data.place.title,
             path: '/pages/places/place?id=' + that.data.place.id,
@@ -616,7 +622,7 @@ Page({
         }
     },
     onShareTimeline: function () {
-        var that = this;
+        var that = this
         return {
             title: that.data.place.title,
             path: '/pages/places/place?id=' + that.data.place.id,

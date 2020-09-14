@@ -1,6 +1,6 @@
 // componants/place.js
-var user = require('../services/user.js');
-var app = getApp();
+var user = require('../services/user.js')
+var app = getApp()
 
 Component({
     /**
@@ -12,9 +12,9 @@ Component({
         vote: Object,
         noaction: Boolean,
         index: {
-			type: Boolean,
-			value: false
-		},
+            type: Boolean,
+            value: false
+        },
     },
 
     /**
@@ -31,24 +31,31 @@ Component({
      * Component methods
      */
     methods: {
-        goto: function(event) {
+        goto: function (event) {
             if (!this.data.noaction) {
-                wx.navigateTo({
+                app.navigate2({
                     url: '../places/place?id=' + event.currentTarget.dataset.id
                 })
             }
         },
-        showFullImage() {
+        showPicuresF: function (e) {
+            var index = e.currentTarget.dataset.index
+            var urls = []
+            this.data.art.pictures.forEach(function (e, i) {
+                // http simple, not https
+                urls.push(e)
+            })
             wx.previewImage({
-                urls: [this.data.art.img] // 需要预览的图片http链接列表 
+                current: urls[index], // 当前显示图片的http链接
+                urls: urls // 需要预览的图片http链接列表 
             })
         },
-        vote: function(event) {
+        vote: function (event) {
             var data = {
                 listing_id: event.currentTarget.dataset.id,
                 master_id: this.data.vote.id
             }
-            user.getUser(function(userData) {
+            user.getUser(function (userData) {
 
                 if (userData.account == 'noregistered' || userData.account == 'noPermission') {
                     wx.showModal({
@@ -57,9 +64,9 @@ Component({
                         showCancel: true,
                         cancelText: 'No',
                         confirmText: 'Ok',
-                        success: function(res) {
+                        success: function (res) {
                             if (res.confirm) {
-                                wx.navigateTo({
+                                app.navigate2({
                                     url: '/pages/account/account',
                                 })
                             }
@@ -69,13 +76,13 @@ Component({
                     wx.showLoading({
                         title: 'Loading ....',
                         mask: true
-                    });
-                    wx.showNavigationBarLoading();
+                    })
+                    wx.showNavigationBarLoading()
                     app.callApi({
                         url: 'object=place&action=vote&code=' + userData.wechatId,
                         data: data,
                         method: 'POST',
-                        success: function(res) {
+                        success: function (res) {
                             console.log(res)
                             if (res.data.success) {
                                 wx.showModal({
@@ -83,8 +90,8 @@ Component({
                                     content: 'Thank you for your vote',
                                     confirmText: 'you\'re welcome',
                                     showCancel: false,
-                                    complete: function(res) {
-                                        wx.navigateTo({
+                                    complete: function (res) {
+                                        app.navigate2({
                                             url: '../places/place?id=' + event.currentTarget.dataset.id
                                         })
                                     },
@@ -98,14 +105,14 @@ Component({
                                 })
                             }
                         },
-                        fail: function(res) {},
-                        complete: function(res) {
-                            wx.hideLoading();
-                            wx.hideNavigationBarLoading();
+                        fail: function (res) {},
+                        complete: function (res) {
+                            wx.hideLoading()
+                            wx.hideNavigationBarLoading()
                         },
                     })
                 }
-            });
+            })
         }
     }
 })

@@ -1,7 +1,6 @@
-var user = require('../../services/user.js');
-var review = require('../../services/review.js');
-
-var app = getApp();
+var user = require('../../services/user.js')
+var reviewService = require('../../services/reviewService.js')
+var app = getApp()
 
 Page({
 
@@ -24,7 +23,7 @@ Page({
         anonymous: false
     },
     formSubmit: function (e) {
-        var that = this;
+        var that = this
 
         if (e.detail.value.title == '') {
             wx.showModal({
@@ -43,7 +42,7 @@ Page({
         } else {
 
             //loading
-            app.loading();
+            app.loading()
 
             //prepare the data to send
             var dataPost = e.detail.value;
@@ -57,11 +56,11 @@ Page({
 
                 if (that.data.edit) {
                     var url = 'object=review&action=edit';
-                    dataPost.id = that.data.rid;
+                    dataPost.id = that.data.rid
                 } else {
                     var url = 'object=review&action=add';
                 }
-                review.setReview('');
+                reviewService.setReview('')
                 app.callApi({
                     url: url,
                     data: dataPost,
@@ -69,16 +68,16 @@ Page({
                     success: function (res) {
                         if (res.data.success) {
                             //get the last page
-                            var pages = getCurrentPages();
+                            var pages = getCurrentPages()
                             if (pages.length > 1) {
                                 var page = pages[pages.length - 2];
-                                var red = "/" + page.route + "?id=" + page.options.id;
+                                var red = "/" + page.route + "?id=" + page.options.id
                             } else {
                                 var red = '/pages/page/go?id=' + that.data.listing_id
                             }
                             //upload the images if there is some
                             if (that.data.images.length) {
-                                dataPost.reviewId = res.data.obj.id;
+                                dataPost.reviewId = res.data.obj.id
 
                                 var uploadTask = [];
                                 var countUpFinished = 0
@@ -102,7 +101,7 @@ Page({
                                                 })
                                                 //remove the image from the list
                                                 var tmp = that.data.images;
-                                                tmp.splice(data.i, 1);
+                                                tmp.splice(data.i, 1)
                                                 that.setData({
                                                     images: tmp
                                                 })
@@ -167,37 +166,37 @@ Page({
                     fail: function (res) {},
                     complete: function (res) {},
                 })
-            });
+            })
         }
     },
     redirect: function (red) {
         app.loading(false)
         user.getUser(function (userData) {
             if (userData.is_admin) {
-                wx.navigateTo({
+                app.navigate2({
                     url: red,
-                });
+                })
             } else {
-                wx.hideLoading();
-                wx.hideNavigationBarLoading();
+                wx.hideLoading()
+                wx.hideNavigationBarLoading()
                 wx.showModal({
                     title: 'Moderation',
                     content: 'Your post will be moderate by our team before being published',
                     confirmText: 'Ok',
                     showCancel: false,
                     success: function (res) {
-                        wx.navigateTo({
+                        app.navigate2({
                             url: red,
-                        });
+                        })
                     },
                     fail: function (res) {},
                     complete: function (res) {},
                 })
             }
-        });
+        })
     },
     addPicture: function () {
-        var that = this;
+        var that = this
         wx.chooseImage({
             count: 9 - that.data.images.length,
             sizeType: ['original', 'compressed'],
@@ -210,7 +209,7 @@ Page({
         })
     },
     imageClick: function (e) {
-        var that = this;
+        var that = this
         wx.showModal({
             title: 'Image',
             content: 'Do you want to delete or display as full screen the picture',
@@ -225,7 +224,7 @@ Page({
                     })
                 } else {
                     var tmp = that.data.images;
-                    tmp.splice(e.currentTarget.dataset.i, 1);
+                    tmp.splice(e.currentTarget.dataset.i, 1)
                     that.setData({
                         images: tmp
                     })
@@ -243,34 +242,34 @@ Page({
         })
     },
     gallery() {
-        var that = this;
-        wx.navigateTo({
+        var that = this
+        app.navigate2({
             url: '/pages/gallery/gallery?id=' + that.data.listing_id + '&rid=' + that.data.rid,
         })
     },
-    anonymous(e) {
+    isAnonymous(e) {
         this.setData({
-            anonymous: e.detail.value
+            anonymous: !this.data.anonymous
         })
     },
     /**
      * 生命周期函数--监听页面加载
      */
     onLoad: function (options) {
-        var that = this;
+        var that = this
 
-        var title = review.getReview();
+        var title = reviewService.getReview()
         if (title) {
             that.setData({
                 title: title,
-            });
+            })
         }
 
         that.setData({
             listing_id: options.id,
             urlApi: app.globalData.urlApi,
             review: options.review
-        });
+        })
 
         user.getUser(function (userData) {
             if (userData.account != 'registered') {
@@ -281,7 +280,7 @@ Page({
                 that.setData({
                     uid: userData.uid,
                     user: userData
-                });
+                })
 
                 if (options.rid > 0) {
                     app.loading()
@@ -300,12 +299,12 @@ Page({
                         },
                         fail: function (res) {},
                         complete: function (res) {
-                            app.loading(false);
+                            app.loading(false)
                         },
                     })
                 }
             }
-        });
+        })
     },
 
     /**

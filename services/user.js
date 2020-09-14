@@ -1,4 +1,4 @@
-    var app = getApp();
+    var app = getApp()
     import {
         $wuxNotification
     } from '../dist/index'
@@ -9,7 +9,7 @@
         app.globalData.askUser = true
         var session = '';
         if (app.globalData.session == '') {
-            app.globalData.session = makeSession();
+            app.globalData.session = makeSession()
         }
         session = app.globalData.session
 
@@ -27,7 +27,7 @@
                                     alias: usr.userInfo.nickName,
                                     img: usr.userInfo.avatarUrl,
                                     is_admin: false
-                                };
+                                }
                                 //get info from api
                                 wx.request({
                                     url: app.globalData.urlApi + 'index.php?option=com_goexpatsapi&object=user&action=get&session=' + session,
@@ -36,7 +36,7 @@
                                     success: function (res2) {
                                         var tmp = [];
                                         if (res2.data.success === true) {
-                                            tmp = Object.assign(res2.data.obj, usr.userInfo);
+                                            tmp = Object.assign(res2.data.obj, usr.userInfo)
 
                                             tmp.location = resLocation
                                             tmp.account = 'registered'
@@ -56,7 +56,7 @@
                                         app.user = tmp;
                                         app.globalData.askUser = false
                                         if (typeof fnExec == 'function') {
-                                            fnExec(app.user);
+                                            fnExec(app.user)
                                         }
                                     },
                                     fail: function () {
@@ -68,9 +68,9 @@
                                             location: resLocation,
                                             nickName: usr.userInfo.nickName,
                                             is_admin: false
-                                        };
+                                        }
                                         app.globalData.askUser = false
-                                        fnExec(app.user);
+                                        fnExec(app.user)
                                     }
                                 })
                             },
@@ -84,13 +84,13 @@
                                     uid: 1,
                                     location: resLocation,
                                     is_admin: false
-                                };
+                                }
                                 app.globalData.askUser = false
                                 if (typeof fnExec == 'function') {
-                                    fnExec(app.user);
+                                    fnExec(app.user)
                                 }
                             }
-                        });
+                        })
                     },
                 })
             },
@@ -102,9 +102,9 @@
                     session: session,
                     uid: 1,
                     is_admin: false
-                };
+                }
                 app.globalData.askUser = false
-                fnExec(app.user);
+                fnExec(app.user)
             }
         })
     }
@@ -114,13 +114,13 @@
         var possible = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
 
         for (var i = 0; i < length; i++)
-            text += possible.charAt(Math.floor(Math.random() * possible.length));
+            text += possible.charAt(Math.floor(Math.random() * possible.length))
 
         return text;
     }
 
     function getUser(fnExec = function () {}) {
-        var app = getApp();
+        var app = getApp()
         var user = app.user;
 
         if (user == null) {
@@ -129,14 +129,14 @@
                     getUser(fnExec)
                 }, 200)
             } else {
-                login(fnExec);
+                login(fnExec)
             }
             return user;
         } else {
             // if (user.account == 'registered') {
-            //     getHongbao(user.uid, user.wechatId);
+            //     getHongbao(user.uid, user.wechatId)
             // }
-            fnExec(app.user);
+            fnExec(app.user)
             return user;
         }
     }
@@ -144,7 +144,7 @@
     function getHongbao(uid, openId) {}
 
     function createAccount() {
-        var that = this;
+        var that = this
         getUser(function (userData) {
             var data = {
                 code: userData.code,
@@ -157,7 +157,7 @@
                 method: 'POST',
                 data: data,
                 success: function (res) {
-                    app.loading(false);
+                    app.loading(false)
                     if (res.data.success == true) {
                         wx.showToast({
                             title: 'Success!',
@@ -175,18 +175,18 @@
                                     url,
                                 })
                             }
-                        });
+                        })
                     } else {
                         wx.showModal({
                             title: "Error",
                             content: res.data.message,
                             confirmText: "Ok",
                             showCancel: false
-                        });
+                        })
                     }
                 },
                 fail: function () {
-                    app.loading(false);
+                    app.loading(false)
                 }
             })
         })
@@ -205,7 +205,7 @@
         //                         duration: 8000,
         //                         data: res2.data.obj,
         //                         onClick(data) {
-        //                             wx.navigateTo({
+        //                             app.navigate2({
         //                                 url: '../page/go?id=' + data.lid,
         //                                 complete: (r) => console.log(r)
         //                             })
@@ -244,7 +244,7 @@
                     })
                 }
             }
-        });
+        })
     }
 
     function userGetNbNotification(fnExec = function () {}) {
@@ -274,7 +274,7 @@
             url: 'object=user&action=getNotification',
             success: function (res) {
                 fnExec(res.data.obj)
-                app.loading(false);
+                app.loading(false)
                 app.callApi({
                     url: 'object=user&action=viewNotification',
                 })
@@ -287,7 +287,7 @@
             url: 'object=user&action=getCOntactClassfied',
             success: function (res) {
                 fnExec(res.data.obj)
-                app.loading(false);
+                app.loading(false)
             }
         })
     }
@@ -297,7 +297,7 @@
             url: 'object=classified&action=getMyStuff',
             success: function (res) {
                 fnExec(res.data.obj)
-                app.loading(false);
+                app.loading(false)
             }
         })
     }
@@ -307,7 +307,7 @@
             url: 'object=wallet&action=getAmountAvailable',
             success: function (res) {
                 fnExec(res.data.total)
-                app.loading(false);
+                app.loading(false)
             }
         })
     }

@@ -12,9 +12,9 @@ Page({
    * Lifecycle function--Called when page load
    */
   onLoad: function (options) {
-    wx.navigateTo({
+    app.navigate2({
       url: '../arts/arts?type=0'
-    });
+    })
   },
 
   /**

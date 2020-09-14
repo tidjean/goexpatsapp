@@ -35,48 +35,43 @@ Component({
             app.loading(false)
 
             var that = this
-            // if (!that.data.anonymous) {
-            wx.getSetting({
-                withSubscriptions: true,
-                success(res) {
-                    var tmplIds = []
-                    if (that.data.review) {
-                        tmplIds = [
-                            app.globalData.subscription['accept_comment'],
-                            app.globalData.subscription['reject_comment'],
-                            app.globalData.subscription['message']
-                        ]
-                    } else {
-                        tmplIds = [
-                            app.globalData.subscription['accept'],
-                            app.globalData.subscription['reject'],
-                            app.globalData.subscription['message']
-                        ]
-                    }
-                    if (that.data.sell) {
-                        tmplIds= [app.globalData.subscription['charity_sold']]
-                    }
-                    wx.requestSubscribeMessage({
-                        tmplIds,
-                        complete: function () {
-                            app.loading(false)
-                            wx.reLaunch({
-                                url: that.data.redirection,
-                                fail: function () {
-                                    if (that.data.sell) {
-                                        wx.redirectTo({
-                                            url: '../classifieds/sells',
-                                        })
-                                    } else {
-                                        wx.redirectTo({
-                                            url: '../index/index',
-                                        })
-                                    }
-                                },
-                                complete: function (res) {
-                                    console.log(res)
-                                }
-                            })
+
+            var tmplIds = []
+            if (that.data.review) {
+                tmplIds = [
+                    app.globalData.subscription['accept_comment'],
+                    app.globalData.subscription['reject_comment'],
+                    app.globalData.subscription['message']
+                ]
+            } else {
+                tmplIds = [
+                    app.globalData.subscription['accept'],
+                    app.globalData.subscription['reject'],
+                    app.globalData.subscription['message']
+                ]
+            }
+            if (that.data.sell) {
+                tmplIds = [app.globalData.subscription['charity_sold']]
+            }
+            wx.requestSubscribeMessage({
+                tmplIds,
+                complete: function () {
+                    app.loading(false)
+                    wx.reLaunch({
+                        url: that.data.redirection,
+                        fail: function () {
+                            if (that.data.sell) {
+                                wx.redirectTo({
+                                    url: '../classifieds/sells',
+                                })
+                            } else {
+                                wx.redirectTo({
+                                    url: '../index/index',
+                                })
+                            }
+                        },
+                        complete: function (res) {
+                            console.log(res)
                         }
                     })
                 }
@@ -92,20 +87,6 @@ Component({
                     url: '../index/index',
                 })
             }
-        }
-    },
-    ready: function () {
-        var that = this
-        if (that.data.anonymous) {
-            wx.showModal({
-                title: 'Complete',
-                content: 'Thank for your comment, we will review it very soon.',
-                showCancel: false,
-                confirmText: 'Ok',
-                success: function (res) {},
-                fail: function (res) {},
-                complete: function (res) {},
-            })
         }
     }
 })

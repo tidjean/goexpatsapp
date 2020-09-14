@@ -30,7 +30,6 @@ Page({
 						})
 					}
 					if (typeof res.subscriptionsSetting[app.globalData.subscription['comment_received']] == 'undefined') {
-						console.log('askPermission')
 						that.setData({
 							askNotification: true
 						})
@@ -44,14 +43,14 @@ Page({
 		}
 	},
 	postReview: function () {
-		wx.navigateTo({
+		app.navigate2({
 			url: '../reviews/review_post?id=' + this.data.classified.id
-		});
+		})
 	},
 	copyMail: function () {
 		wx.setClipboardData({
 			data: this.data.classified.email,
-		});
+		})
 		wx.showToast({
 			title: 'Copy email into clipboard.',
 			icon: 'success',
@@ -61,7 +60,7 @@ Page({
 	copyWechat: function () {
 		wx.setClipboardData({
 			data: this.data.classified.wechat,
-		});
+		})
 		wx.showToast({
 			title: 'Copy wechat into clipboard.',
 			icon: 'success',
@@ -71,7 +70,7 @@ Page({
 	openUrl: function () {
 		wx.setClipboardData({
 			data: this.data.classified.web,
-		});
+		})
 		wx.showToast({
 			title: 'Copy URL into clipboard.',
 			icon: 'success',
@@ -81,16 +80,16 @@ Page({
 	makecall: function () {
 		wx.makePhoneCall({
 			phoneNumber: this.data.classified.tel
-		});
+		})
 	},
 	edit: function () {
-		wx.navigateTo({
+		app.navigate2({
 			url: '../addListing/addListing?id=' + this.data.classified.id,
 		})
 	},
 
 	delete: function () {
-		var that = this;
+		var that = this
 		wx.showModal({
 			title: 'confirm',
 			content: 'Are you sure you want to delete this content?',
@@ -121,11 +120,11 @@ Page({
 		})
 	},
 	getClassified: function (id) {
-		var that = this;
+		var that = this
 		classifiedService.getClassified(id, classified => {
 			that.setData({
 				classified
-			});
+			})
 			if (that.data.classified.state == 0) {
 				wx.hideShareMenu({})
 			}
@@ -162,7 +161,7 @@ Page({
 						}
 
 						i++
-						numDH();
+						numDH()
 					}, 10)
 				} else {
 					that.setData({
@@ -189,16 +188,16 @@ Page({
 		var index = e.currentTarget.dataset.index
 
 		this.data.classified.pictures.forEach(function (e, i) {
-			urls.push(e);
-		});
+			urls.push(e)
+		})
 		wx.previewImage({
 			current: urls[index], // 当前显示图片的http链接
 			urls: urls // 需要预览的图片http链接列表 
 		})
 	},
 	goWechatDesc: function () {
-		var url = encodeURIComponent(this.data.classified.readmoreWechat);
-		wx.navigateTo({
+		var url = encodeURIComponent(this.data.classified.readmoreWechat)
+		app.navigate2({
 			url: '../page/iframe?url=' + url
 		})
 	},
@@ -213,40 +212,40 @@ Page({
 			success: function (res) {
 				switch (res.tapIndex) {
 					case 0:
-						wx.navigateTo({
+						app.navigate2({
 							url: '/pages/gallery/gallery?id=' + that.data.classified.id,
-						});
+						})
 						break;
 					case 1:
-						that.edit();
+						that.edit()
 						break;
 					case 2:
-						that.delete();
+						that.delete()
 						break;
 					case 3:
-						that.sold();
+						that.sold()
 						break;
 				}
 			}
-		});
+		})
 	},
 	like() {
-		var that = this;
+		var that = this
 		user.getUser(function (userData) {
 			if (userData.uid < 2) {
 				that.setData({
 					login: true
 				})
 			} else {
-				app.loading();
+				app.loading()
 				app.callApi({
 					url: 'object=classified&action=like&id=' + that.data.classified.id,
 					success: function (res) {
 						var tmp = that.data.classified;
-						tmp.like = !(tmp.like);
+						tmp.like = !(tmp.like)
 						that.setData({
 							classified: tmp
-						});
+						})
 
 						wx.showToast({
 							title: 'Success',
@@ -255,12 +254,12 @@ Page({
 						})
 					},
 					complete: function (res) {
-						wx.hideLoading();
-						wx.hideNavigationBarLoading();
+						wx.hideLoading()
+						wx.hideNavigationBarLoading()
 					},
 				})
 			}
-		});
+		})
 	},
 	moderations(e) {
 		var that = this
@@ -301,7 +300,7 @@ Page({
 		})
 	},
 	talk(e) {
-		wx.navigateTo({
+		app.navigate2({
 			url: '../messages/message?uid=' + e.currentTarget.dataset.uid,
 		})
 	},
@@ -329,7 +328,7 @@ Page({
 				})
 				break;
 			case 'discuss':
-				wx.navigateTo({
+				app.navigate2({
 					url: '../messages/message?uid=' + this.data.classified.swap.match.user.id,
 				})
 				break;
@@ -342,21 +341,21 @@ Page({
 	 * 生命周期函数--监听页面加载
 	 */
 	onLoad: function (options) {
-		console.log('id:::', options.id);
+		console.log('id:::', options.id)
 
-		var that = this;
-		app.loading();
+		var that = this
+		app.loading()
 
 		that.setData({
 			urlApi: app.globalData.urlApi
-		});
+		})
 
 		user.getUser(function (userData) {
 			that.setData({
 				user: userData
-			});
-			that.getClassified(options.id);
-		});
+			})
+			that.getClassified(options.id)
+		})
 	},
 	/**
 	 * 生命周期函数--监听页面初次渲染完成
@@ -407,7 +406,11 @@ Page({
 		var title = this.data.classified.title
 
 		if (this.data.classified.jr_typeclas == 'second-hand-sales') {
-			title = "Charity sale: \"" + title + "\""
+			if (this.data.classified.isCharity){
+				title = "Charity sale: \"" + title + "\""
+			} else {
+				title = "Sale: \"" + title + "\""
+			}
 		}
 		return {
 			title,

@@ -2,31 +2,13 @@
 <cu-custom isCustom isFull></cu-custom>
 
 <!--place.wxml-->
-<view class="skeleton" wx:if="{{place==null }}">
+<view class="loading" wx:if="{{ place == null }}">
     <view class="separator"></view>
-    <wux-skeleton active>
-        <wux-row>
-            <wux-col span="2">
-                <wux-skeleton-avatar />
-            </wux-col>
-            <wux-col span="10">
-                <wux-skeleton-paragraph rounded />
-            </wux-col>
-        </wux-row>
-    </wux-skeleton>
-    <view class="separator"></view>
-    <wux-skeleton active>
-        <wux-row>
-            <wux-col span="2">
-            </wux-col>
-            <wux-col span="10">
-                <wux-skeleton-paragraph rounded rows="10" />
-            </wux-col>
-        </wux-row>
-    </wux-skeleton>
+    <image src="/pictures/loading.svg"></image>
 </view>
 
-<reviewNotification showNoNotification="{{showNoNotification}}" askNotification="{{askNotification}}"></reviewNotification>
+<reviewNotification showNoNotification="{{showNoNotification}}" askNotification="{{askNotification}}">
+</reviewNotification>
 
 <view class="container" wx:if="{{place.id}}" bindtouchstart="checkNotification">
     <menu noShare="{{place.state}}"></menu>
@@ -57,8 +39,10 @@
         <view class="separator"></view>
 
         <view class="tags">
-            <wux-tag data-value="{{tag.value}}" wx:for="{{place.tags}}" wx:key="value" wx:for-item="tag" color="#4878c0"
-                bindtap='searchTag'>{{tag.text}}</wux-tag>
+            <view data-value="{{tag.value}}" wx:for="{{place.tags}}" wx:key="value" wx:for-item="tag"
+                class="cu-tag bg-blue round" bindtap='searchTag'>
+                {{tag.text}}
+            </view>
         </view>
         <view class='bulle'>
             <view class="padding flex text-center text-grey bg-white">

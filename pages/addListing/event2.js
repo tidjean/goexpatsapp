@@ -1,4 +1,4 @@
-var app = getApp();
+var app = getApp()
 
 Page({
 
@@ -11,33 +11,33 @@ Page({
 
     //actionner of the search
     searchListing: function(event) {
-        var that = this;
+        var that = this
         that.setData({
             query: event.detail.value
-        });
-        this.searchF();
+        })
+        this.searchF()
     },
 
     //select a place for an event
     selectPlaceForEvent: function(e) {
-        var that = this;
+        var that = this
         var s = wx.getStorageSync('dataPost')
         s.place_id = e.currentTarget.dataset.id
         wx.setStorageSync('dataPost', s)
-        wx.navigateTo({
+        app.navigate2({
             url: 'event3',
         })
     },
 
     //search function for the review
     searchF: function() {
-        var that = this;
+        var that = this
 
         wx.showLoading({
             title: 'Loading ....',
             mask: true
-        });
-        wx.showNavigationBarLoading();
+        })
+        wx.showNavigationBarLoading()
 
         app.callApi({
             url: 'object=content&action=search&q=' + that.data.query,
@@ -48,15 +48,15 @@ Page({
                 })
             },
             complete: function(res) {
-                wx.hideLoading();
-                wx.hideNavigationBarLoading();
+                wx.hideLoading()
+                wx.hideNavigationBarLoading()
             },
         })
     },
 
     //arcodeon function to collapse/uncollapse
     arc: function(event) {
-        var that = this;
+        var that = this
         if (that.data.activeClass == event.currentTarget.dataset.arc) {
             that.setData({
                 activeClass: '',
@@ -68,7 +68,7 @@ Page({
         }
     },
     validEvent2(){
-        wx.navigateTo({
+        app.navigate2({
             url: 'event3',
         })
     },

@@ -1,6 +1,6 @@
 // events.js
-var user = require('../../services/user.js');
-var app = getApp();
+var user = require('../../services/user.js')
+var app = getApp()
 
 Page({
     data: {
@@ -9,7 +9,7 @@ Page({
         gal: {}
     },
     goto: function(event) {
-        wx.navigateTo({
+        app.navigate2({
             url: '../events/event?id=' + event.currentTarget.dataset.id
         })
     },
@@ -21,18 +21,18 @@ Page({
             end = events.length;
         }
         for (var i = 0; i < end; i++) {
-            first.push(events[i]);
+            first.push(events[i])
         }
         for (var j = 3; j < events.length; j++) {
-            second.push(events[j]);
+            second.push(events[j])
         }
         this.setData({
             eventsFirst: first,
             eventsSecond: second
-        });
+        })
     },
     addEvent: function() {
-        wx.navigateTo({
+        app.navigate2({
             url: '/pages/addListing/addListing?type=event'
         })
     },
@@ -40,21 +40,21 @@ Page({
      * 生命周期函数--监听页面加载
      */
     onLoad: function(options) {
-        var that = this;
+        var that = this
         wx.showLoading({
             title: 'Loading ....',
             mask: true
-        });
-        wx.showNavigationBarLoading();
+        })
+        wx.showNavigationBarLoading()
 
         app.callApi({
             url: 'object=event&action=getAll',
             success: function(res) {
-                that.setEvents(res.data.obj);
-                wx.hideLoading();
-                wx.hideNavigationBarLoading();
+                that.setEvents(res.data.obj)
+                wx.hideLoading()
+                wx.hideNavigationBarLoading()
             }
-        });
+        })
     },
 
     /**

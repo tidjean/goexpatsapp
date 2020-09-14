@@ -1,5 +1,5 @@
-var user = require('../../services/user.js');
-var app = getApp();
+var user = require('../../services/user.js')
+var app = getApp()
 
 Page({
 
@@ -14,27 +14,27 @@ Page({
      * 生命周期函数--监听页面加载
      */
     onLoad: function(options) {
-        var that = this;
+        var that = this
         wx.showLoading({
             title: 'Loading',
             mask: true
-        });
+        })
 
         that.setData({
             urlApi: app.globalData.urlApi
-        });
+        })
 
         that.setData({
             place_id: options.id,
-        });
+        })
 
         user.getUser(function (userData){
             if (userData) {
-                wx.hideLoading();
-                wx.hideNavigationBarLoading();
+                wx.hideLoading()
+                wx.hideNavigationBarLoading()
                 if (userData.account != 'registered') {
-                    wx.hideLoading();
-                    wx.hideNavigationBarLoading();
+                    wx.hideLoading()
+                    wx.hideNavigationBarLoading()
                     wx.showModal({
                         title: 'Account does not exist',
                         content: 'Please click on "Ok" to create an account ( and be able to manage your posts). You may also prefer to stay anonymous',
@@ -42,7 +42,7 @@ Page({
                         cancelText: "No",
                         success: function (res) {
                             if (res.confirm) {
-                                wx.navigateTo({
+                                app.navigate2({
                                     url: '../account/account'
                                 })
                             }
@@ -51,10 +51,10 @@ Page({
                 } else {
                     that.setData({
                         user: userData
-                    });
+                    })
                 }
             }
-        });
+        })
         
     },
 

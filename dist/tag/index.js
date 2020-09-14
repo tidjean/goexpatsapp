@@ -85,7 +85,7 @@ baseComponent({
             const { prefixCls } = this.data
             const isPreset = isPresetColor(color)
             const className = isPreset ? `${prefixCls}--${color}` : ''
-            const tagStyle = !isPreset ? `background-color: ${color}; color: #fff` : ''
+            const tagStyle = !isPreset ? `background-color: ${color} color: #fff` : ''
 
             this.setData({
                 className,

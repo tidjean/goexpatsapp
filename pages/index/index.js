@@ -1,5 +1,5 @@
-var user = require('../../services/user.js');
-var app = getApp();
+var user = require('../../services/user.js')
+var app = getApp()
 import {
     $wuxNotification
 } from '../../dist/index'
@@ -16,6 +16,7 @@ Page({
         events: [],
         articles: [],
         coupons: [],
+        loading: true,
         page: 0,
         showAppsB: false,
         apps: app.globalData.appGoexpats
@@ -27,7 +28,7 @@ Page({
     },
     gotoApp(e) {
         var appId = e.currentTarget.dataset.appid
-        wx.navigateToMiniProgram({
+        app.navigate2MiniProgram({
             appId,
             path: '/pages/index/index',
             envVersion: 'develop'
@@ -44,17 +45,6 @@ Page({
             showAppsB: false
         })
     },
-    cardSwiper(e) {
-        this.setData({
-            cardCur: e.detail.current
-        })
-    },
-
-    goTickets: function (event) {
-        wx.navigateTo({
-            url: '../tickets/tickets'
-        })
-    },
     getFeed() {
         var that = this
         app.callApi({
@@ -65,14 +55,23 @@ Page({
                     ...res.data.obj
                 }
                 that.setData({
-                    feed: that.data.feed
-                });
+                    feed: that.data.feed,
+                    loading: false
+                })
                 app.loading(false)
             }
-        });
+        })
     },
     onLoad: function (options) {
-        var that = this;
+        var that = this
+
+        var urls = [
+            app.globalData.urlApi + 'components/com_goexpatsapi/howto/aides_Home-page-1.jpg',
+            app.globalData.urlApi + 'components/com_goexpatsapi/howto/aides_Home-page-2.jpg',
+            app.globalData.urlApi + 'components/com_goexpatsapi/howto/aides_Home-page3.jpg'
+        ]
+        app.demo(urls, 'home')
+        
 
         //if it's a scan
         if (typeof options.scene != 'undefined') {
@@ -88,16 +87,15 @@ Page({
                 })
             }
         } else {
-
             user.getUser(function (userData) {
                 app.callApi({
                     url: 'object=ticket&action=getFeedTicket&id=' + userData.uid,
                     success: function (res) {
                         that.setData({
                             coupons: res.data.obj
-                        });
+                        })
                     }
-                });
+                })
 
                 that.getFeed()
 
@@ -106,11 +104,11 @@ Page({
                     success: function (res) {
                         that.setData({
                             events: res.data.obj
-                        });
+                        })
                         app.loading(false)
                     }
-                });
-            });
+                })
+            })
         }
     },
     onReady: function () {

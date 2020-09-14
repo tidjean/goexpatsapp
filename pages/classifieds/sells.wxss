@@ -7,13 +7,6 @@
         background-color: var(--marketBlue) !important;
 }
 
-.fleeImageTop {
-        width: 100rpx !important;
-        height: 45rpx !important;
-        /* position: absolute; */
-        /* display: inline-flex; */
-}
-
 .left {
         display: inline-block;
         width: 70%;

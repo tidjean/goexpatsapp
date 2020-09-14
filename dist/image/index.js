@@ -105,7 +105,7 @@ baseComponent({
          * 更新组件样式
          */
         updateStyle(width, height) {
-            const style = `width: ${calcStyle(width)}; height: ${calcStyle(height)}`
+            const style = `width: ${calcStyle(width)} height: ${calcStyle(height)}`
 
             this.setData({
                 style,

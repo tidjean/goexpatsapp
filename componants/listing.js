@@ -19,7 +19,7 @@ Component({
          */
         methods: {
                 goTo() {
-                        wx.navigateTo({
+                        app.navigate2({
                                 url: '/pages/page/go?id=' + this.data.art.id,
                         })
                 }

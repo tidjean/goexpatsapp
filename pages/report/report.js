@@ -1,6 +1,6 @@
 // pages/report/report.js
-var user = require('../../services/user.js');
-var app = getApp();
+var user = require('../../services/user.js')
+var app = getApp()
 
 Page({
 
@@ -18,19 +18,19 @@ Page({
                 content: 'Please fill the description of your repport.',
             })
         }
-        wx.showNavigationBarLoading();
+        wx.showNavigationBarLoading()
         wx.showLoading({
             title: 'Loading ....',
             mask: true
-        });
-        // var pages = getCurrentPages();
+        })
+        // var pages = getCurrentPages()
         // var pageTmp = pages[pages.length - 2];
         // var page = {
         //     route: pageTmp.route,
         //     params: pageTmp.options
         // }
 
-        var userData = user.getUser();
+        var userData = user.getUser()
         var data = {
             report: e.detail.value.report,
             // page: page,
@@ -47,13 +47,13 @@ Page({
                 wx.navigateBack({
                     delta: 1,
                 })
-                wx.hideLoading();
-                wx.hideNavigationBarLoading();
+                wx.hideLoading()
+                wx.hideNavigationBarLoading()
                 wx.showToast({
                     title: 'Report sent.',
                     icon: 'success',
                     duration: 2000,
-                });
+                })
             },
             fail: function(res) {},
             complete: function(res) {},
@@ -64,8 +64,8 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad: function(options) {
-        var userData = user.getUser();
-        var date = Date.now();
+        var userData = user.getUser()
+        var date = Date.now()
         var data = {
             userId: userData.uid,
             url: '/page/report',

@@ -1,6 +1,6 @@
 // reviews.js
-var app = getApp();
-var user = require('../../services/user.js');
+var app = getApp()
+var user = require('../../services/user.js')
 
 Page({
 
@@ -12,12 +12,12 @@ Page({
         gal: {}
     },
     goto: function(event) {
-        wx.navigateTo({
+        app.navigate2({
             url: '../places/place?id=' + event.currentTarget.dataset.id
         })
     },
     addReview: function() {
-        wx.navigateTo({
+        app.navigate2({
             url: '/pages/addListing/addListing?type=review'
         })
     },
@@ -25,7 +25,7 @@ Page({
      * 生命周期函数--监听页面加载
      */
     onLoad: function(options) {
-        var that = this;
+        var that = this
         app.loading()
 
         app.callApi({
@@ -33,11 +33,11 @@ Page({
             success: function(res) {
                 that.setData({
                     reviews: res.data.obj,
-                });
-                wx.hideLoading();
-                wx.hideNavigationBarLoading();
+                })
+                wx.hideLoading()
+                wx.hideNavigationBarLoading()
             }
-        });
+        })
     },
 
     /**

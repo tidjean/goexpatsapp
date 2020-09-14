@@ -1,5 +1,5 @@
 // pages/classifieds/post.js
-var app = getApp();
+var app = getApp()
 
 Page({
 
@@ -16,11 +16,11 @@ Page({
     },
 
     formSubmit: function(e) {
-        var that = this;
+        var that = this
         wx.showLoading({
             title: 'Loading',
             mask: true
-        });
+        })
 
         //first verify all mandatory field are fild.
         var fields = "";
@@ -40,18 +40,18 @@ Page({
             fields += "-Alias ";
         }
         if (fields !== '') {
-            wx.hideLoading();
+            wx.hideLoading()
             wx.showModal({
                 title: "Fields missing",
                 content: fields,
                 confirmText: "Ok",
                 showCancel: false
-            });
+            })
         } else {
             wx.login({
                 success: function(resU) {
                     //send the request
-                    var data = {};
+                    var data = {}
                     data.name = e.detail.value.name;
                     data.wechat = e.detail.value.wechat;
                     data.telephone = e.detail.value.telephone;
@@ -73,7 +73,7 @@ Page({
                             method: 'POST',
                             data: dataPost,
                             success: function(res) {
-                                wx.hideLoading();
+                                wx.hideLoading()
                                 wx.showModal({
                                     title: 'Thank you',
                                     content: 'Your post was successfully submitted and wil be approuved by our admins.',
@@ -88,27 +88,27 @@ Page({
                                                 content: res.data.message,
                                                 confirmText: "Ok",
                                                 showCancel: false
-                                            });
+                                            })
                                         }
                                     },
                                     showCancel: false,
                                     confirmText: 'Ok'
-                                });
+                                })
                             }
-                        });
+                        })
                     }
                     wx.getUserInfo({
                         success: function() {
                             data.code = resU.code;
-                            send(data);
+                            send(data)
                         },
                         fail: function() {
                             data.code = '';
-                            send(data);
+                            send(data)
                         }
-                    });
+                    })
                 }
-            });
+            })
         }
     },
 
@@ -116,7 +116,7 @@ Page({
      * 生命周期函数--监听页面加载
      */
     onLoad: function(options) {
-        var that = this;
+        var that = this
         wx.showLoading({
             title: 'Loading',
             mask: true
@@ -129,13 +129,13 @@ Page({
                     typeclass: that.data.typeclass.concat(res.data.typeclass),
                 })
             }
-        });
+        })
 
-        var userData = user.getUser('/pages/page/article?id=' + options.id);
+        var userData = user.getUser('/pages/page/article?id=' + options.id)
         if (userData) {
             if (userData.account != 'registered') {
-                wx.hideLoading();
-                wx.hideNavigationBarLoading();
+                wx.hideLoading()
+                wx.hideNavigationBarLoading()
                 wx.showModal({
                     title: 'Account does not exist',
                     content: 'Please click on "Ok" to create an account ( and be able to manage your posts). You may also prefer to stay anonymous',
@@ -143,13 +143,13 @@ Page({
                     cancelText: "No",
                     success: function(res) {
                         if (res.confirm) {
-                            wx.navigateTo({
+                            app.navigate2({
                                 url: '../account/account'
                             })
                         } else {
                             that.setData({
                                 user: userData
-                            });
+                            })
                         }
                     }
                 })
@@ -157,7 +157,7 @@ Page({
                 that.setData({
                     uid: userData.uid,
                     user: userData
-                });
+                })
             }
         }
 
@@ -167,12 +167,12 @@ Page({
         //       success: function(res) {
         //         that.setData({
         //           code: resL.code
-        //         });
+        //         })
 
         //         //check if the user exist in joomla
         //         var data = {
         //           code: resL.code,
-        //         };
+        //         }
         //         app.callApi({
         //           url: 'object=user&action=get',
         //           method: 'POST',
@@ -182,12 +182,12 @@ Page({
         //             if (res2.data.success === true) {
         //               that.setData({
         //                 nickName: res2.data.obj.name,
-        //               });
+        //               })
         //             } else {
         //               //user doesnt not exist
         //               that.setData({
         //                 nickName: '',
-        //               });
+        //               })
         //               wx.showModal({
         //                 title: 'Account does not exist',
         //                 content: 'Please click on "Ok" to create an account ( and be able to manage your posts). You may also prefer to stay anonymous',
@@ -195,7 +195,7 @@ Page({
         //                 cancelText: "No",
         //                 success: function(res) {
         //                   if (res.confirm) {
-        //                     wx.navigateTo({
+        //                     app.navigate2({
         //                       url: '../account/account'
         //                     })
         //                   }
@@ -204,19 +204,19 @@ Page({
         //             }
         //             that.setData({
         //               user: tmp
-        //             });
-        //             wx.hideLoading();
+        //             })
+        //             wx.hideLoading()
         //           },
         //           fail: function() {
-        //             wx.hideLoading();
+        //             wx.hideLoading()
         //           }
         //         })
         //       },
         //       fail: function(res) {
-        //         wx.hideLoading();
+        //         wx.hideLoading()
         //         that.setData({
         //           nickName: ''
-        //         });
+        //         })
         //         wx.showModal({
         //           title: 'Not logged',
         //           content: 'Please click "Ok" and allow us to get your wechat nickname or you may want to stay anonymous.',
@@ -231,9 +231,9 @@ Page({
         //           }
         //         })
         //       }
-        //     });
+        //     })
         //   }
-        // });
+        // })
     },
     /**
      * 生命周期函数--监听页面初次渲染完成
@@ -288,12 +288,12 @@ Page({
         // Set indexDistrict
         this.setData({
             indexDistrict: e.detail.value
-        });
+        })
     },
     selectType: function(e) {
         // Set indexType
         this.setData({
             indexTypeclass: e.detail.value
-        });
+        })
     },
 })

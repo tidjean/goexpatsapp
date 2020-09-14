@@ -1,5 +1,5 @@
 // article.js
-var app = getApp();
+var app = getApp()
 
 Page({
 
@@ -11,7 +11,7 @@ Page({
     gal: {}
   },
   goTo: function(event) {
-    wx.navigateTo({
+    app.navigate2({
       url: '../' + event.currentTarget.dataset.url
     })
   },
@@ -19,27 +19,27 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad: function(options) {
-    console.log('id:::', options.id);
-    var that = this;
+    console.log('id:::', options.id)
+    var that = this
     wx.showLoading({
       title: 'Loading ....',
       mask: true
-    });
+    })
     app.callApi({
       url: 'object=content&action=getArticle&id=' + options.id,
       success: function(res) {
         that.setData({
           article: res.data.obj,
-        });
-        wx.hideLoading();
+        })
+        wx.hideLoading()
       }
-    });
+    })
     app.callApi({
       url: 'object=gallery&action=get',
       success: function(res) {
         that.setData({
           gal: res.data.obj
-        });
+        })
       }
     })
   },
@@ -48,9 +48,9 @@ Page({
     if (where == 'home') {
       where = 'index';
     }
-    wx.navigateTo({
+    app.navigate2({
       url: '../' + where + '/' + where
-    });
+    })
   },
 
   /**
@@ -106,4 +106,4 @@ Page({
       fail: function(res) {}
     }
   }
-});
+})

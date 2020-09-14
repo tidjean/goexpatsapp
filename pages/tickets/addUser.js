@@ -1,5 +1,5 @@
-var user = require('../../services/user.js');
-var app = getApp();
+var user = require('../../services/user.js')
+var app = getApp()
 
 Page({
 
@@ -17,8 +17,8 @@ Page({
         console.log('-----', options)
         user.getUser(function(user) {
             if (user.account != 'registered') {
-                wx.hideLoading();
-                wx.hideNavigationBarLoading();
+                wx.hideLoading()
+                wx.hideNavigationBarLoading()
                 wx.showModal({
                     title: 'Account does not exist/帐号不存在',
                     content: 'Please create an account/创建一个帐户',
@@ -44,7 +44,7 @@ Page({
                                 showCancel: false,
                                 confirmText: 'Ok',
                                 success: function(res) {
-                                    wx.navigateTo({
+                                    app.navigate2({
                                         url: '/pages/tickets/tikets'
                                     })
                                 }
@@ -57,7 +57,7 @@ Page({
                                 confirmText: 'Ok',
                                 success: function(res) {
                                     console.log('asdfa')
-                                    wx.navigateTo({
+                                    app.navigate2({
                                         url: '/pages/tickets/tikets',
                                         fail: function(res) {
                                             console.log(res)

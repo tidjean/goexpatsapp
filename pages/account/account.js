@@ -24,7 +24,7 @@ Page({
     },
 
     createAccount: function () {
-        var that = this;
+        var that = this
         user.createAccount(function (userData) {
             wx.redirectTo({
                 url: '/pages/account/account'
@@ -43,7 +43,7 @@ Page({
     //             } else {
     //                 that.setData({
     //                     user: userData
-    //                 });
+    //                 })
     //             }
     //         })
     //     } else {
@@ -55,29 +55,29 @@ Page({
      * 生命周期函数--监听页面加载
      */
     onLoad: function (options) {
-        var that = this;
-        var version = Math.floor((Math.random() * 100) + 1);
+        var that = this
+        var version = Math.floor((Math.random() * 100) + 1)
         that.setData({
             version: version
-        });
+        })
 
         user.getUser(function (userData) {
             that.setData({
                 user: userData
-            });
+            })
             if (userData.nickName == 'nouser') {
                 that.setData({
                     action: 'askPermission'
-                });
+                })
             } else if (userData.account == 'noregistered') {
                 that.setData({
                     code: userData.code,
                     action: 'Create account'
-                });
+                })
             } else if (userData.account == 'registered') {
                 that.setData({
                     action: 'Save'
-                });
+                })
 
                 user.userGetNbNotification(function (nb)  {
                     that.setData({
@@ -86,7 +86,7 @@ Page({
                     })
                 })
             }
-        });
+        })
     },
 
     /**

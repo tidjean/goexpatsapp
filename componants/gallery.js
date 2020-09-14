@@ -1,4 +1,4 @@
-var app = getApp();
+var app = getApp()
 
 Component({
     /**
@@ -20,28 +20,28 @@ Component({
      */
     methods: {
         goTo: function(event) {
-            var that = this;
+            var that = this
             if (this.data.gal.appid) {
-                wx.navigateToMiniProgram({
+                app.navigate2MiniProgram({
                     appId: this.data.gal.appid,
                     path: this.data.gal.url,
                 })
             } else {
-                wx.navigateTo({
+                app.navigate2({
                     url: '../' + event.currentTarget.dataset.url
                 })
             }
         }
     },
     ready: function() {
-        var app = getApp();
-        var that = this;
+        var app = getApp()
+        var that = this
         app.callApi({
             url: 'object=gallery&action=get',
             success: function(res) {
                 that.setData({
                     gal: res.data.obj
-                });
+                })
             }
         })
     }

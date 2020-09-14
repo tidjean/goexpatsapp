@@ -1,5 +1,5 @@
-var user = require('../../services/user.js');
-var app = getApp();
+var user = require('../../services/user.js')
+var app = getApp()
 
 Page({
 
@@ -38,8 +38,8 @@ Page({
 
         user.getUser(function(user) {
             if (user.account != 'registered') {
-                wx.hideLoading();
-                wx.hideNavigationBarLoading();
+                wx.hideLoading()
+                wx.hideNavigationBarLoading()
                 wx.showModal({
                     title: 'No account/帐号不存在',
                     content: 'Please create an account/创建一个帐户',

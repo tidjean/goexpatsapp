@@ -260,8 +260,8 @@
 }
 
 .imgAccount {
-        width: 20px;
-        height: 26px;
+        width: 25px;
+        height: 25px;
 }
 
 .wux-search-bar__cancel {

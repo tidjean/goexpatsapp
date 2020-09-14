@@ -4,7 +4,7 @@ import {
 import {
     $wuxForm
 } from '../../dist/index'
-var user = require('../../services/user.js');
+var user = require('../../services/user.js')
 var app = getApp()
 
 Page({
@@ -43,7 +43,7 @@ Page({
     },
     openCalendar() {
         var that = this
-        var date = new Date();
+        var date = new Date()
         var items = {
 
             monthNames: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
@@ -108,7 +108,7 @@ Page({
         }
     },
     addPicture() {
-        var that = this;
+        var that = this
         console.log('asdfasfdas')
         wx.chooseImage({
             count: 1,
@@ -192,7 +192,7 @@ Page({
                 })
             } else {
                 wx.setStorageSync('ticket', ticket)
-                wx.navigateTo({
+                app.navigate2({
                     url: 'addTicket2',
                 })
             }
@@ -220,8 +220,8 @@ Page({
         })
         user.getUser(function(user) {
             if (user.account != 'registered') {
-                wx.hideLoading();
-                wx.hideNavigationBarLoading();
+                wx.hideLoading()
+                wx.hideNavigationBarLoading()
                 that.setData({
                     login: true
                 })

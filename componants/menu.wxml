@@ -1,5 +1,5 @@
 <view class="actionRigth menu" wx:if="{{!showAccountPopup && !showShareMenu && !displayAdd}}">
-    <navigator class='margin-top-sm' wx:if="{{nbMessage > 0}}" url="/pages/messages/messages">
+    <navigator open-type="redirect" class='margin-top-sm' wx:if="{{nbMessage > 0}}" url="/pages/messages/messages">
         <button class="cu-btn cuIcon-message bg-white shadow black">
             <view class="cu-tag badge">{{nbMessage}}</view>
         </button>
@@ -9,7 +9,7 @@
         <button class="cu-btn  cuIcon-share bg-white shadow black"></button>
         <view class="text-gray text-xs">Share</view>
     </view>
-    <navigator class='margin-top-sm' wx:if="{{isAdmin}}" url="/pages/moderation/moderation">
+    <navigator open-type="redirect" class='margin-top-sm' wx:if="{{isAdmin}}" url="/pages/moderation/moderation">
         <button class="cu-btn cuIcon-service bg-white shadow black"></button>
         <view class="text-gray text-xs">Moderation</view>
     </navigator>
@@ -23,7 +23,55 @@
     </navigator>
 </view>
 
-<wux-popup closable visible="{{ displayAdd }}" title="Choose your content's type" bind:close="onClose">
+<view class="backgroundAccount {{displayAdd? 'popupActive':''}}" bindtap="onClose">
+</view>
+<view
+    class="cu-list menu card-menu margin-top-xl margin-bottom-xl shadow-lg radius accountMenu {{showAccountPopup? 'popupActive':''}}">
+    <view class="cu-item">
+        <view class="cu-avatar round" style="background-image:url({{accountImg}});">
+        </view>
+        <view class="content text-gray padding-left">
+            {{userName}}
+        </view>
+    </view>
+</view>
+
+<view class="backgroundAccount {{displayAdd? 'popupActive':''}}" bindtap="onClose">
+</view>
+<view
+    class="cu-list menu card-menu margin-top-xl margin-bottom-xl shadow-lg radius accountMenu {{displayAdd? 'popupActive':''}}">
+    <view class="cu-item arrow">
+        <navigator class="content" url="/pages/addListing/addListing?type=place">
+            <text class="cuIcon-homefill text-yellow"></text>
+            <text class="text-gray">Add a place</text>
+        </navigator>
+    </view>
+    <view class="cu-item arrow">
+        <navigator class="content" url="/pages/addListing/addListing?type=event">
+            <text class="cuIcon-time text-blue"></text>
+            <text class="text-gray">Add an event</text>
+        </navigator>
+    </view>
+    <view class="cu-item arrow">
+        <navigator class="content" url="/pages/addListing/addListing?type=classified">
+            <text class="cuIcon-tagfill text-red"></text>
+            <text class="text-gray">Add a classified</text>
+        </navigator>
+    </view>
+    <view class="cu-item arrow">
+        <navigator class="content" url="/pages/addListing/addListing?type=review">
+            <text class="cuIcon-commentfill text-green"></text>
+            <text class="text-gray">Add a review</text>
+        </navigator>
+    </view>
+    <view class="cu-item arrow">
+        <navigator class="content" url="/pages/addListing/addListing?type=sell">
+            <text class="cuIcon-goodsnewfill text-red"></text>
+            <text class="text-gray">Add a sell <text class="cu-tag badge sellNew">New !</text></text>
+        </navigator>
+    </view>
+</view>
+<!-- <wux-popup closable visible="{{ displayAdd }}" title="Choose your content's type" bind:close="onClose">
     <wux-cell-group>
         <wux-cell bindtap="addListing" wux-class="addMenu" data-type="place">
             <wux-icon type="md-home" size="24" color="yellow" />
@@ -46,7 +94,7 @@
             Add a sell <view class="cu-tag badge sellNew">New</view>
         </wux-cell>
     </wux-cell-group>
-</wux-popup>
+</wux-popup> -->
 
 <view class="outBox" wx:if="{{position == 'top'}}" bindtap="openClose">
 </view>
@@ -58,9 +106,9 @@
             <view class="cuIcon-list"></view>
             Menu
         </view>
-        <navigator open-type="redirect" class="action text-gray" url="/pages/classifieds/sells">
+        <navigator open-type="reLaunch" class="action text-gray" url="/pages/classifieds/sells">
             <view class="cuIcon-shop">
-                <view class="cu-tag badge">New</view>
+                <view class="cu-tag badge">New !</view>
             </view>
             Flea Market
         </navigator>
@@ -80,7 +128,8 @@
 			</view>
 			swap
         </navigator> -->
-        <navigator class="action text-gray" url="/pages/account/shop?id={{uid}}" wx:elif="{{uid > 0}}">
+        <navigator open-type="redirect" class="action text-gray" url="/pages/account/shop?id={{uid}}"
+            wx:elif="{{uid > 0}}">
             <view class="cuIcon-goods">
                 <view class="cu-tag badge" wx:if="{{nbStuff > 0}}">{{nbStuff}}</view>
             </view>
@@ -100,7 +149,7 @@
         </view>
         <view class="action text-gray" bindtap="goMyaccount" wx:else>
             <view>
-                <image mode="aspectFill" class="imgAccount" src="/pictures/menu/account.svg"> </image>
+                <image mode="aspectFill" class="imgAccount" src="{{accountImg}}"> </image>
             </view>
             Account
         </view>
@@ -124,10 +173,10 @@
         <view class="separator"></view>
 
         <view class="line">
-            <navigator url="/pages/index/index" open-type="reLaunch" class="cu-btn cuIcon-home text-blue homeBtn" >
+            <navigator url="/pages/index/index" open-type="reLaunch" class="cu-btn cuIcon-home text-blue homeBtn">
             </navigator>
             <wux-search-bar clear placeholder="Search" cancelText="Cancel"
-            class="search  {{market? 'marketColorSearch':''}}" bind:confirm="search" wux-class="search" />
+                class="search  {{market? 'marketColorSearch':''}}" bind:confirm="search" wux-class="search" />
             <view class="separator"></view>
         </view>
 
@@ -205,25 +254,26 @@
         </view>
     </view>
     <view class="cu-item arrow">
-        <navigator class="content" url="/pages/account/editProfile" hover-class="none">
+        <navigator open-type="redirect" class="content" url="/pages/account/editProfile" hover-class="none">
             <text class="cuIcon-profilefill text-gray"></text>
             <text class="text-grey">Edit profile</text>
         </navigator>
     </view>
     <view class="cu-item arrow">
-        <navigator class="content" url="/pages/account/content?content=content" hover-class="none">
+        <navigator open-type="redirect" class="content" url="/pages/account/content?content=content" hover-class="none">
             <text class="cuIcon-formfill text-green"></text>
             <text class="text-grey">My content</text>
         </navigator>
     </view>
     <view class="cu-item arrow">
-        <navigator class="content" url="/pages/account/content?content=favorite" hover-class="none">
+        <navigator open-type="redirect" class="content" url="/pages/account/content?content=favorite"
+            hover-class="none">
             <text class="cuIcon-favorfill text-yellow"></text>
             <text class="text-grey">My favorites</text>
         </navigator>
     </view>
     <view class="cu-item arrow">
-        <navigator class="content" url="/pages/account/notifications" hover-class="none">
+        <navigator open-type="redirect" class="content" url="/pages/account/notifications" hover-class="none">
             <text class="cuIcon-notificationfill text-blue"></text>
             <text class="text-grey">Notifications</text>
             <view wx:if="{{nbNotification > 0}}" class="cu-tag round bg-red sm">{{nbNotification}}
@@ -231,21 +281,21 @@
         </navigator>
     </view>
     <view class="cu-item arrow">
-        <navigator class="content" url="/pages/messages/messages" hover-class="none">
+        <navigator open-type="redirect" class="content" url="/pages/messages/messages" hover-class="none">
             <text class="cuIcon-messagefill text-green"></text>
             <text class="text-grey">My messages</text>
             <view wx:if="{{nbMessage > 0}}" class="cu-tag round bg-red sm">{{nbMessage}}</view>
         </navigator>
     </view>
     <view class="cu-item arrow">
-        <navigator class="content" url="/pages/account/shop?id={{uid}}" hover-class="none">
+        <navigator open-type="reLaunch" class="content" url="/pages/account/shop?id={{uid}}" hover-class="none">
             <text class="cuIcon-goods text-red"></text>
             <text class="text-grey">My stuff</text>
             <view wx:if="{{nbStuff}}" class="cu-tag round bg-red sm">{{nbStuff}}</view>
         </navigator>
     </view>
     <view class="cu-item arrow">
-        <navigator class="content" url="/pages/tickets/tikets">
+        <navigator open-type="redirect" class="content" url="/pages/tickets/tikets">
             <text class="cuIcon-pay text-green"></text>
             <text class="text-grey">Wallet/Promotion</text>
         </navigator>

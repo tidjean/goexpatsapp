@@ -67,7 +67,7 @@ Component({
         },
         goTAndC() {
             var domaine = app.globalData.subDomain
-            wx.navigateTo({
+            app.navigate2({
                 url: '/pages/page/iframe?url=https://' + domaine + '.goexpats.com/terms-and-conditions',
             })
         }

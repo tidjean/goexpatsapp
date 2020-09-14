@@ -27,7 +27,7 @@ Component({
     methods: {
         goToClassified: function (event) { // Article's details
             if (!this.data.noaction) {
-                wx.navigateTo({
+                app.navigate2({
                     url: '../classifieds/classified?id=' + event.currentTarget.dataset.id
                 })
             }

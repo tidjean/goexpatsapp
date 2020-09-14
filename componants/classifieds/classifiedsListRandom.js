@@ -34,7 +34,7 @@ Component({
 
             for (var i = 0; i < arts.length; i++) {
                 if (typeof arts[i].sclass == 'undefined') {
-                    var rdm = Math.floor(Math.random() * 3);
+                    var rdm = Math.floor(Math.random() * 3)
                     arts[i].sclass = sclasses[rdm]
                 }
                 if (i % 2 == 0) {
@@ -48,7 +48,6 @@ Component({
                 list1,
                 list2
             })
-            console.log(that.data)
         }
     }
 })

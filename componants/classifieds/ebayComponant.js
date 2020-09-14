@@ -1,4 +1,4 @@
-var classifiedService = require('../../services/classifiedService.js');
+var classifiedService = require('../../services/classifiedService.js')
 var user = require('../../services/user.js')
 var app = getApp()
 
@@ -30,7 +30,7 @@ Component({
     methods: {
         goToClassified: function (event) { // Article's details
             if (!this.data.noaction) {
-                wx.navigateTo({
+                app.navigate2({
                     url: '../classifieds/classified?id=' + event.currentTarget.dataset.id
                 })
             }

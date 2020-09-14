@@ -13,7 +13,7 @@ Page({
         console.log(e)
         wx.setClipboardData({
             data: e.currentTarget.dataset.infos,
-        });
+        })
         wx.showToast({
             title: 'Copied.',
             icon: 'success',
@@ -25,14 +25,32 @@ Page({
         var id = e.currentTarget.dataset.id
         classifiedService.validateCharity(id, res => {
             if (res.success) {
-                app.loading(true);
+                app.loading(true)
                 app.callApi({
                     url: 'object=listing&action=getModeration',
                     success: function (res) {
                         that.setData({
                             entries: res.data.obj
-                        });
-                        app.loading(false);
+                        })
+                        app.loading(false)
+                    }
+                })
+            }
+        })
+    },
+    cancelCharity(e) {
+        var that = this
+        var id = e.currentTarget.dataset.id
+        classifiedService.cancelCharity(id, res => {
+            if (res.success) {
+                app.loading(true)
+                app.callApi({
+                    url: 'object=listing&action=getModeration',
+                    success: function (res) {
+                        that.setData({
+                            entries: res.data.obj
+                        })
+                        app.loading(false)
                     }
                 })
             }
@@ -43,14 +61,14 @@ Page({
      */
     onLoad: function (options) {
         var that = this
-        app.loading(true);
+        app.loading(true)
         app.callApi({
             url: 'object=listing&action=getModeration',
             success: function (res) {
                 that.setData({
                     entries: res.data.obj
-                });
-                app.loading(false);
+                })
+                app.loading(false)
             }
         })
     },

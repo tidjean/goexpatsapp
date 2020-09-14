@@ -8,7 +8,7 @@ const setTransform = (translate = 0, scale = 1, delay = 300, isH = true) => {
     const duration = `transition-duration: ${delay}ms`
     const transform = `transform: scale(${scale}) translate3d(${isH ? translate : 0}px, ${isH ? 0 : translate}px, 0)`
 
-    return `opacity: 1; ${duration}; ${transform}`
+    return `opacity: 1; ${duration} ${transform}`
 }
 
 baseComponent({

@@ -1,5 +1,5 @@
 <wux-notification id="wux-notification" />
-<cu-custom bgColor="bg-blue" isCustom></cu-custom>
+<cu-custom isCustom isFull></cu-custom>
 
 <view class="container cont_article" wx:if="{{article.title}}">
 	<menu></menu>

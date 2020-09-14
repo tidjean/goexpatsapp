@@ -1,27 +1,8 @@
 <wux-notification id="wux-notification" />
 <cu-custom isCustom isFull></cu-custom>
 <!--event.wxml-->
-<view class="skeleton" wx:if="{{event==null }}">
-    <wux-skeleton active>
-        <wux-row>
-            <wux-col span="2">
-                <wux-skeleton-avatar />
-            </wux-col>
-            <wux-col span="10">
-                <wux-skeleton-paragraph rounded />
-            </wux-col>
-        </wux-row>
-    </wux-skeleton>
-    <view class="separator"></view>
-    <wux-skeleton active>
-        <wux-row>
-            <wux-col span="2">
-            </wux-col>
-            <wux-col span="10">
-                <wux-skeleton-paragraph rounded rows="10" />
-            </wux-col>
-        </wux-row>
-    </wux-skeleton>
+<view class="loading" wx:if="{{event==null }}">
+    <image src="/pictures/loading.svg"></image>
 </view>
 
 <reviewNotification showNoNotification="{{showNoNotification}}" askNotification="{{askNotification}}"></reviewNotification>

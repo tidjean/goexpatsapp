@@ -94,13 +94,15 @@
                 <wux-slider wux-class="percentageSlider" controlled showValue step="5" min="20" max="100"
                     bind:change="charityPercentage" value="{{[s.charity.percentage]}}" />
                 <wux-divider show-text="{{ false }}" />
-                <view class="separator"></view>
 
-                <wux-radio-group name="a" value="{{s.charity.cid}}" title="Select a charity"
-                    bind:change="selectCharity">
-                    <wux-radio wx:for="{{charities}}" wx:key="$index" wx:for-item="charity" title="{{charity.title}}"
-                        value="{{charity.id}}" color="#4878c0" />
-                </wux-radio-group>
+                <radio-group class="block" bindchange="selectCharity">
+                    <view class="cu-form-group" wx:for="{{charities}}" wx:key="$index" wx:for-item="charity">
+                        <view class="title">{{charity.title}} <view class="cu-tag radius sm bg-red"
+                                catchtap="readmoreCharity" data-url="{{charity.url}}">Read more</view>
+                        </view>
+                        <radio class="blue" value="{{charity.id}}" checked></radio>
+                    </view>
+                </radio-group>
                 <view slot="footer" class="popup__button" bindtap="onClose">OK</view>
             </wux-popup>
 
@@ -134,12 +136,10 @@
                 Charity:
             </view>
             <view class="bulle images">
-                <wux-cell-group>
-                    <wux-cell title="Share the sell with a charity" bindtap="onCharity">
-                        <wux-switch name="light" slot="footer" color="#4878c0" value="{{ s.charity.activated }}"
-                            bind:change="onChangeCharity" />
-                    </wux-cell>
-                </wux-cell-group>
+                <view class="cu-form-group" bindtap="onCharity">
+                    <view class="title">Share the sell with a charity</view>
+                    <switch class="blue" value="{{ s.charity.activated}}" bindchange="onChangeCharity"></switch>
+                </view>
             </view>
             <view class="separator"></view>
 
@@ -159,11 +159,12 @@
 
         <view wx:if="{{s.type == 'review'}}">
             <view class="separator"></view>
-            <wux-cell title="Post as anonymous">
-                <wux-switch name="light" slot="footer" color="#4878c0" value="{{ s.anonymous}}" bind:change="isAnonymous" />
-            </wux-cell>
+            <view class="cu-form-group margin-top">
+                <view class="title">Post as anonymous</view>
+                <switch class="blue" value="{{ s.anonymous}}" bindchange="isAnonymous"></switch>
+            </view>
             <view class="inputContnaire first left" wx:if="{{s.anonymous}}">
-                <input class="section" name="alias" placeholder="Enter your speudo" bindinput="changeAnonymous"/>
+                <input class="section" name="alias" placeholder="Enter your speudo" bindinput="changeAnonymous" />
             </view>
             <view class="separator"></view>
         </view>

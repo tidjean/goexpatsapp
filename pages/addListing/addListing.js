@@ -16,7 +16,7 @@ Page({
         displayCategoryType: false
     },
     formSubmit: function (e) {
-        var that = this;
+        var that = this
         var s = wx.getStorageSync('dataPost')
 
         if (e.detail.value.title == '') {
@@ -84,41 +84,41 @@ Page({
                         switch (res.tapIndex) {
                             case 0:
                                 s['type'] = 'place';
-                                wx.navigateTo({
+                                app.navigate2({
                                     url: 'place1',
                                 })
                                 break;
                             case 1:
                                 s['type'] = 'event';
-                                wx.navigateTo({
+                                app.navigate2({
                                     url: 'event1',
                                 })
                                 break;
                             case 2:
                                 s['type'] = 'review';
-                                wx.navigateTo({
+                                app.navigate2({
                                     url: 'review1',
                                 })
                                 break;
                             case 3:
                                 s['type'] = 'classified';
-                                wx.navigateTo({
+                                app.navigate2({
                                     url: 'classified2',
                                 })
                                 break;
                             case 4:
                                 s['type'] = 'classified';
-                                wx.navigateTo({
+                                app.navigate2({
                                     url: 'sell1',
                                 })
                                 break;
                         }
-                        // that.afterFirstStep(s.type);
+                        // that.afterFirstStep(s.type)
                         wx.setStorageSync('dataPost', s)
                     }
-                });
+                })
             } else {
-                that.afterFirstStep(s.type);
+                that.afterFirstStep(s.type)
                 wx.setStorageSync('dataPost', s)
             }
         }
@@ -127,26 +127,26 @@ Page({
     afterFirstStep: function (val) {
         switch (val) {
             case 'place':
-                wx.navigateTo({
+                app.navigate2({
                     url: 'place1',
                 })
                 break;
             case 'event':
-                wx.navigateTo({
+                app.navigate2({
                     url: 'event1',
                 })
                 break;
             case 'review': //review
-                wx.navigateTo({
+                app.navigate2({
                     url: 'review1',
                 })
                 break;
             case 'classified':
-                wx.navigateTo({
+                app.navigate2({
                     url: 'classified2',
                 })
             case 'sell':
-                wx.navigateTo({
+                app.navigate2({
                     url: 'classified2',
                 })
                 break;
@@ -156,7 +156,7 @@ Page({
     changeTitle(e) {
         var s = wx.getStorageSync('dataPost')
         s.title = e.detail.value
-        wx.setStorageSync('dataPost', s);
+        wx.setStorageSync('dataPost', s)
         this.setData({
             s,
         })
@@ -164,7 +164,7 @@ Page({
     changeDesc(e) {
         var s = wx.getStorageSync('dataPost')
         s.introtext = e.detail.value
-        wx.setStorageSync('dataPost', s);
+        wx.setStorageSync('dataPost', s)
         this.setData({
             s,
         })
@@ -172,7 +172,7 @@ Page({
     changeAnonymous(e) {
         var s = wx.getStorageSync('dataPost')
         s.alias = e.detail.value
-        wx.setStorageSync('dataPost', s);
+        wx.setStorageSync('dataPost', s)
         this.setData({
             s,
         })
@@ -181,7 +181,7 @@ Page({
         console.log(e)
         var s = wx.getStorageSync('dataPost')
         s.anonymous = e.detail.value
-        wx.setStorageSync('dataPost', s);
+        wx.setStorageSync('dataPost', s)
         this.setData({
             s,
         })
@@ -189,7 +189,7 @@ Page({
 
     //add picture to the librairie
     addPicture: function () {
-        var that = this;
+        var that = this
         wx.chooseImage({
             count: 9 - that.data.images.length,
             sizeType: ['original', 'compressed'],
@@ -211,14 +211,14 @@ Page({
                 that.setData({
                     images: that.data.images
                 })
-                wx.setStorageSync('images', that.data.images);
+                wx.setStorageSync('images', that.data.images)
             }
         })
     },
 
     //display or delete the picture
     imageClick: function (e) {
-        var that = this;
+        var that = this
         wx.showModal({
             title: 'Image',
             content: 'Do you want to delete or display as full screen the picture',
@@ -233,11 +233,11 @@ Page({
                     })
                 } else {
                     var tmp = that.data.images;
-                    tmp.splice(e.currentTarget.dataset.i, 1);
+                    tmp.splice(e.currentTarget.dataset.i, 1)
                     that.setData({
                         images: tmp
                     })
-                    wx.setStorageSync('images', that.data.images);
+                    wx.setStorageSync('images', that.data.images)
                 }
             },
             fail: function (res) {},
@@ -265,7 +265,7 @@ Page({
         var value = e.detail.value
 
         s.jr_classifiedprice = value
-        wx.setStorageSync('dataPost', s);
+        wx.setStorageSync('dataPost', s)
         this.setData({
             s,
         })
@@ -290,7 +290,7 @@ Page({
         var s = wx.getStorageSync('dataPost')
         s.jr_categorysell = e.currentTarget.dataset.val
         this.getCategoryName(e.currentTarget.dataset.val)
-        wx.setStorageSync('dataPost', s);
+        wx.setStorageSync('dataPost', s)
         this.setData({
             s,
             displayCategories: false,
@@ -304,7 +304,7 @@ Page({
                 if (typeof s.charity == 'undefined' || typeof s.charity.cid == 'undefined') {
                     s.charity.cid = charities[0].id
                 }
-                wx.setStorageSync('dataPost', s);
+                wx.setStorageSync('dataPost', s)
                 this.setData({
                     s,
                     charities,
@@ -329,7 +329,7 @@ Page({
                 if (typeof s.charity == 'undefined' || typeof s.charity.cid == 'undefined' || s.charity.cid == 0) {
                     s.charity.cid = charities[0].id
                 }
-                wx.setStorageSync('dataPost', s);
+                wx.setStorageSync('dataPost', s)
                 this.setData({
                     s,
                     charities,
@@ -337,7 +337,7 @@ Page({
                 })
             })
         } else {
-            wx.setStorageSync('dataPost', s);
+            wx.setStorageSync('dataPost', s)
             this.setData({
                 s,
                 displayCharity: s.charity.activated
@@ -350,7 +350,7 @@ Page({
         if (s.swap.activated) {
             classifiedService.getCategories(categories => {
 
-                wx.setStorageSync('dataPost', s);
+                wx.setStorageSync('dataPost', s)
                 this.setData({
                     s,
                     categories,
@@ -372,7 +372,7 @@ Page({
         if (s.swap.activated) {
             classifiedService.getCategories(categories => {
 
-                wx.setStorageSync('dataPost', s);
+                wx.setStorageSync('dataPost', s)
                 this.setData({
                     s,
                     categories,
@@ -380,7 +380,7 @@ Page({
                 })
             })
         } else {
-            wx.setStorageSync('dataPost', s);
+            wx.setStorageSync('dataPost', s)
             this.setData({
                 s,
                 displaySwap: s.swap.activated
@@ -398,7 +398,7 @@ Page({
         } else {
             s.swap.cids.splice(index, 1)
         }
-        wx.setStorageSync('dataPost', s);
+        wx.setStorageSync('dataPost', s)
         this.setData({
             s
         })
@@ -406,7 +406,7 @@ Page({
     selectCharity(e) {
         var s = wx.getStorageSync('dataPost')
         s.charity.cid = e.detail.value
-        wx.setStorageSync('dataPost', s);
+        wx.setStorageSync('dataPost', s)
         this.setData({
             s
         })
@@ -414,13 +414,13 @@ Page({
     charityPercentage(e) {
         var s = wx.getStorageSync('dataPost')
         s.charity.percentage = e.detail.value[0]
-        wx.setStorageSync('dataPost', s);
+        wx.setStorageSync('dataPost', s)
         this.setData({
             s
         })
     },
     showClassifiedTypes() {
-        var that = this;
+        var that = this
         app.loading()
         classifiedService.getClassifiedType(types => {
             var s = wx.getStorageSync('dataPost')
@@ -443,7 +443,7 @@ Page({
         })
     },
     classifiedRadioChange: function (e) {
-        var that = this;
+        var that = this
         var s = wx.getStorageSync('dataPost')
         s.typeclass = e.detail.value;
         if (s.typeclass == 'second-hand-sales') {
@@ -457,8 +457,15 @@ Page({
     },
     goTAndC() {
         var domaine = app.globalData.subDomain
-        wx.navigateTo({
+        app.navigate2({
             url: '/pages/page/iframe?url=https://' + domaine + '.goexpats.com/terms-and-conditions',
+        })
+    },
+    readmoreCharity(e){
+        var url = e.currentTarget.dataset.url
+        var domaine = app.globalData.subDomain
+        app.navigate2({
+            url: '/pages/page/iframe?url=https://' + domaine + '.goexpats.com/'+ url,
         })
     },
     /**
@@ -467,32 +474,25 @@ Page({
     onLoad: function (options) {
         var that = this
 
-        var demo = wx.getStorageSync('Demo') || {}
-        if (demo.add != true) {
-            wx.previewImage({
-                urls: ['https://dev.goexpats.com/templates/rt_koleti/custom/images/website/5.jpg'],
-                complete: (res) => {},
-            })
-            demo.add = true
-            wx.setStorageSync('Demo', demo)
+        if (options.type == 'sell') {
+            var urls = [app.globalData.urlApi + 'components/com_goexpatsapi/howto/aides_Sell-1.jpg']
+            app.demo(urls, 'add')
         }
+
         app.loading()
 
         user.getUser(function (userData) {
             that.setData({
                 user: userData
-            });
+            })
             if (userData.account == 'registered') {
-                that.setData({
-                    user: userData,
-                });
-
+    
                 if (typeof options.id != 'undefined') {
                     app.callApi({
                         url: 'object=content&action=getEdit&id=' + options.id,
                         success: function (res) {
                             var s = res.data.obj
-                            wx.setStorageSync('dataPost', s);
+                            wx.setStorageSync('dataPost', s)
                             if (options.type == 'sell' || s.type == 'sell') {
                                 that.getCategoryName(s.jr_categorysell)
                             }
@@ -502,13 +502,14 @@ Page({
                             })
                             app.loading(false)
                         }
-                    });
+                    })
                 } else {
-                    var s = wx.getStorageSync('dataPost')
-                    // s.typeclass = 'second-hand-sales'
+                    var s = wx.getStorageSync('dataPost') || {}
+                    s.title = ''
+                    
                     if (typeof options.type != 'undefined') {
                         s.type = options.type
-                        wx.setStorageSync('dataPost', s);
+                        wx.setStorageSync('dataPost', s)
                     }
 
                     that.setData({
@@ -523,7 +524,7 @@ Page({
                 })
                 app.loading(false)
             }
-        });
+        })
     },
 
     /**
@@ -549,7 +550,7 @@ Page({
      * 生命周期函数--监听页面卸载
      */
     onUnload: function () {
-        user.login();
+        user.login()
     },
 
     /**

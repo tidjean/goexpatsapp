@@ -1,4 +1,5 @@
-// componants/event.js
+var app = getApp()
+
 Component({
     /**
      * Component properties
@@ -26,14 +27,21 @@ Component({
     methods: {
         gotoEvent: function(event) {
             if (!this.data.noaction) {
-                wx.navigateTo({
+                app.navigate2({
                     url: '../events/event?id=' + event.currentTarget.dataset.id
                 })
             }
         },
-        showFullImage() {
+        showPicuresF: function (e) {
+            var index = e.currentTarget.dataset.index
+            var urls = []
+            this.data.art.pictures.forEach(function (e, i) {
+                // http simple, not https
+                urls.push(e)
+            })
             wx.previewImage({
-                urls: [this.data.art.img] // 需要预览的图片http链接列表 
+                current: urls[index], // 当前显示图片的http链接
+                urls: urls // 需要预览的图片http链接列表 
             })
         }
     }

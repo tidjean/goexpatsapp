@@ -1,5 +1,5 @@
-var user = require('../../services/user.js');
-var app = getApp();
+var user = require('../../services/user.js')
+var app = getApp()
 
 Page({
 
@@ -39,10 +39,11 @@ Page({
 
     submit: function (e) {
         app.loading()
-        var that = this;
+        var that = this
         user.getUser(function (userData) {
             //send the request
-            var url = 'object=classified&action=add';
+            var url = 'object=classified&action=add'
+            var urls = [app.globalData.urlApi + 'components/com_goexpatsapi/howto/aides_notification-after-post.jpg']
             var s = wx.getStorageSync("dataPost")
 
             app.callApi({
@@ -50,15 +51,12 @@ Page({
                 data: s,
                 method: 'POST',
                 success: function (res) {
-                    var returnData = res.data.obj;
+                    var returnData = res.data.obj
 
                     if (res.data.success) {
 
-                        //define retrunr URL
-                        var urlR = '/pages/classifieds/classified?id=' + returnData.return.id;
-
                         //upload the images if there is some
-                        var images = wx.getStorageSync('images');
+                        var images = wx.getStorageSync('images')
 
                         if (images.length > 0) {
                             wx.removeStorageSync('images')
@@ -88,8 +86,10 @@ Page({
                                         countUpFinished++
                                         if (countUpFinished == totalCount) {
                                             app.loading(false)
-                                            that.setData({
-                                                notification: true
+                                            app.demo(urls, 'permission', function () {
+                                                that.setData({
+                                                    notification: true
+                                                })
                                             })
                                         }
                                     }
@@ -97,26 +97,27 @@ Page({
                             }
                         } else {
                             app.loading(false)
-                            that.setData({
-                                notification: true
+                            app.demo(urls, 'permission', function () {
+                                that.setData({
+                                    notification: true
+                                })
                             })
                         }
                     } else {
-                        wx.hideLoading();
-                        wx.hideNavigationBarLoading();
+                        app.loading(false)
 
                         wx.showModal({
                             title: 'Error',
                             content: res.data.message,
                             confirmText: 'Ok',
                             showCancel: false
-                        });
+                        })
                     }
                 },
                 fail: function (res) {},
                 complete: function (res) {},
             })
-        });
+        })
     },
     back() {
         wx.navigateBack({
@@ -130,10 +131,10 @@ Page({
             if (userData.is_admin) {
                 wx.redirectTo({
                     url: red,
-                });
+                })
             } else {
-                wx.hideLoading();
-                wx.hideNavigationBarLoading();
+                wx.hideLoading()
+                wx.hideNavigationBarLoading()
                 wx.showModal({
                     title: 'Moderation',
                     content: 'Your post will be moderate by our team before being published',
@@ -142,7 +143,7 @@ Page({
                     success: function (res) {
                         wx.redirectTo({
                             url: '/pages/index/index',
-                        });
+                        })
                     },
                     fail: function (res) {},
                     complete: function (res) {},
@@ -150,7 +151,7 @@ Page({
             }
             wx.removeStorageSync('dataPost')
             wx.removeStorageSync('images')
-        });
+        })
     },
     /**
      * Lifecycle function--Called when page is initially rendered

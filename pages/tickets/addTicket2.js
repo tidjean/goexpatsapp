@@ -1,4 +1,4 @@
-var app = getApp();
+var app = getApp()
 
 Page({
 
@@ -11,16 +11,16 @@ Page({
 
     //actionner of the search
     searchListing: function(event) {
-        var that = this;
+        var that = this
         that.setData({
             query: event.detail.value
-        });
-        this.searchF();
+        })
+        this.searchF()
     },
 
     //select a place for an event
     selectListing: function(e) {
-        var that = this;
+        var that = this
         var ticket = wx.getStorageSync('ticket')
         ticket.related_entry = e.currentTarget.dataset.id
         wx.setStorageSync('ticket', ticket)
@@ -63,13 +63,13 @@ Page({
 
     //search function for the review
     searchF: function() {
-        var that = this;
+        var that = this
 
         wx.showLoading({
             title: 'Loading ....',
             mask: true
-        });
-        wx.showNavigationBarLoading();
+        })
+        wx.showNavigationBarLoading()
 
         app.callApi({
             url: 'object=content&action=search&q=' + that.data.query,
@@ -80,15 +80,15 @@ Page({
                 })
             },
             complete: function(res) {
-                wx.hideLoading();
-                wx.hideNavigationBarLoading();
+                wx.hideLoading()
+                wx.hideNavigationBarLoading()
             },
         })
     },
 
     //arcodeon function to collapse/uncollapse
     arc: function(event) {
-        var that = this;
+        var that = this
         if (that.data.activeClass == event.currentTarget.dataset.arc) {
             that.setData({
                 activeClass: '',
