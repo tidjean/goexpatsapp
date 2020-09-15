@@ -7,7 +7,8 @@ Page({
      * Page initial data
      */
     data: {
-        conversations: []
+        conversations: [],
+        version: Math.floor((Math.random() * 100) + 1)
     },
     goConversation(e) {
         // e.currentTarget.dataset.uid

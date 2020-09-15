@@ -1,12 +1,19 @@
 <view class="cu-card case" data-id="{{art.id}}" bindtap="goToArt">
 	<view class="cu-item shadow">
-		<view class="image">
-			<image  catchtap="showFullImage" src="{{art.img}}" mode="widthFix"></image>
-		</view>
+		<swiper class="screen-swiper  square-dot" indicator-dots="true" indicator-color="#fff"
+			indicator-active-color="#ccc">
+			<swiper-item wx:for="{{art.pictures}}" wx:for-item="picture" wx:key="$index" catchtap="showPicuresF"
+				data-index="{{index}}">
+				<image class="imagesR" mode="aspectFill" src="{{picture}}"></image>
+			</swiper-item>
+		</swiper>
 		<view class="cu-list menu-avatar">
 			<view class="cu-item">
 				<view class="content noPicture flex-sub">
-					<view class="text-grey"><text class='cuIcon-titles text-purple '></text>{{art.title}} <navigator wx:if="{{index}}" url="/pages/arts/arts?type={{art.categoryId}}" class="cu-tag round bg-purple sm">{{art.categoryName}}</navigator></view>
+					<view class="text-grey"><text class='cuIcon-titles text-purple '></text>{{art.title}} <navigator
+							wx:if="{{index}}" url="/pages/arts/arts?type={{art.categoryId}}"
+							class="cu-tag round bg-purple sm">{{art.categoryName}}</navigator>
+					</view>
 					<view class="text-gray text-sm flex justify-between">
 						<view class="text-gray text-sm"></view>
 						<view class="text-gray text-sm">

@@ -5,7 +5,7 @@
 
 		<view class="cu-list menu-avatar">
 			<view class="cu-item" wx:for="{{conversations}}" wx:key="id" wx:for-item="c" bindtap="goConversation" data-uid="{{c.uid}}">
-				<view class="cu-avatar round lg" style="background-image:url({{c.userImg}});"></view>
+				<view class="cu-avatar round lg" style="background-image:url({{c.userImg}}userImg);"></view>
 				<view class="content">
 					<view class="text-cut">{{c.name}}</view>
 					<view class="text-gray text-sm flex">

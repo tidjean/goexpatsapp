@@ -11,7 +11,7 @@
 	</view>
 	<view class="cu-list menu-avatar comment">
 		<view class="cu-item">
-			<view class="cu-avatar round lg" style="background-image:url({{art.userImg}});" catchtap="showPopup"></view>
+			<view class="cu-avatar round lg" style="background-image:url({{art.userImg}}?v={{version}});" catchtap="showPopup"></view>
 			<view class="content">
 				<wux-popover visible="{{popVisible}}" bind:change="c" trigger="t" controlled placement="bottomLeft2"
 					wux-class="modalUser" mask maskClosable catchtap>

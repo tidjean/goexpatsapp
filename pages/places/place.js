@@ -21,6 +21,7 @@ Page({
         load: true,
         collapse: '',
         classColapseAttending: 'close',
+        version: Math.floor((Math.random() * 100) + 1)
     },
     checkNotification() {
         var that = this

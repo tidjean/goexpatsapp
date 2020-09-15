@@ -67,7 +67,7 @@
             <view class="bulle images">
                 <wux-cell-group>
                     <wux-cell isLink bindtap="showClassifiedTypes">
-                        <input disabled placeholder='Select a type' name="category" value="{{s.typeclass}}"></input>
+                        <input disabled placeholder='Select a type' name="category" value="{{typeclassName}}"></input>
                     </wux-cell>
                 </wux-cell-group>
             </view>

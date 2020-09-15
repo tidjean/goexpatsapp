@@ -1,4 +1,5 @@
-// componants/classified.js
+var app = getApp()
+
 Component({
     /**
      * Component properties
@@ -18,7 +19,8 @@ Component({
     data: {
         art: {},
         noaction: false,
-        popVisible: false
+        popVisible: false,
+        version: Math.floor((Math.random() * 100) + 1)
     },
 
     /**

@@ -27,6 +27,7 @@ Component({
      */
     data: {
         art: {},
+        version: Math.floor((Math.random() * 100) + 1)
     },
 
     /**

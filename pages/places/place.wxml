@@ -186,11 +186,11 @@
                 <view id="attending" class="bulle attending {{classColapseAttending}}">
                     <view class="cu-avatar-group" wx:if="{{classColapseAttending == 'close'}}">
                         <view wx:for="{{place.userComming}}" wx:key="$index" wx:for-item="userc"
-                            class="cu-avatar round lg" style="background-image:url({{userc.userImg}});"></view>
+                            class="cu-avatar round lg" style="background-image:url({{userc.userImg}}?v={{version}});"></view>
                     </view>
                     <wux-grids col="3" bordered="{{false}}" wx:else>
                         <wux-grid wx:for="{{place.userComming}}" wx:key="$index" wx:for-item="userc"
-                            thumb="{{userc.userImg}}" label="{{userc.name}}" wux-class="attendingGrid" />
+                            thumb="{{userc.userImg}}?v={{version}}" label="{{userc.name}}" wux-class="attendingGrid" />
                     </wux-grids>
                 </view>
                 <view class="separator"></view>

@@ -83,7 +83,7 @@
 			<wux-divider showText="{{false}}"> </wux-divider>
 		</view>
 	</view>
-
+<!-- 
 	<view wx:if="{{actionTab == 'messages'}}">
 		<view class="cu-list menu-avatar">
 			<view class="cu-item" wx:for="{{conversations}}" wx:key="id" wx:for-item="c" bindtap="goConversation" data-uid="{{c.uid}}">
@@ -99,7 +99,7 @@
 				</view>
 			</view>
 		</view>
-	</view>
+	</view> -->
 
 	<view class="cu-tabbar-height"></view>
 	<view class="cu-tabbar-height"></view>

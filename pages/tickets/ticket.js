@@ -14,7 +14,8 @@ Page({
             status: 'Expired',
             nb_use: '1',
             isAdmin: false,
-            user: {}
+            user: {},
+            version: Math.floor((Math.random() * 100) + 1)
         },
         load: true,
         matrix: false

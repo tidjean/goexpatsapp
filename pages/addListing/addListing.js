@@ -276,7 +276,6 @@ Page({
     },
     getCategoryName(val) {
         classifiedService.getCategories(categories => {
-
             for (var i = 0; i < categories.length; i++) {
                 if (categories[i].value == val) {
                     this.setData({
@@ -450,9 +449,20 @@ Page({
             s.type = 'sell'
         }
         wx.setStorageSync('dataPost', s)
+        
+        var typeclassName = ''
+        classifiedService.getClassifiedType(types => {
+            types.forEach(e => {
+                if (e.value == s.typeclass) {
+                    typeclassName = e.text
+                }
+            });
+        })
+
         that.setData({
             s,
             skip: false,
+            typeclassName
         })
     },
     goTAndC() {
@@ -504,8 +514,7 @@ Page({
                         }
                     })
                 } else {
-                    var s = wx.getStorageSync('dataPost') || {}
-                    s.title = ''
+                    var s = {}
                     
                     if (typeof options.type != 'undefined') {
                         s.type = options.type

@@ -21,11 +21,11 @@
                             <text>{{m.message}}</text>
                         </view>
                     </view>
-                    <view class="cu-avatar radius" style="background-image:url({{m.user.userImg}});"></view>
+                    <view class="cu-avatar radius" style="background-image:url({{m.user.userImg}}?v={{version}});"></view>
                     <view class="date">{{m.date}}</view>
                 </view>
                 <view class="cu-item" wx:else>
-                    <view class="cu-avatar radius" style="background-image:url({{m.user.userImg}});"></view>
+                    <view class="cu-avatar radius" style="background-image:url({{m.user.userImg}}?v={{version}});"></view>
                     <view class="main">
                         <view class="content shadow">
                             <text>{{m.message}}</text>

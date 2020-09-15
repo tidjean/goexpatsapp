@@ -13,7 +13,8 @@ Page({
         message: "",
         doInterval: true,
         focus: false,
-        showNoNotification: false
+        showNoNotification: false,
+        version: Math.floor((Math.random() * 100) + 1)
     },
     changeMessage(e) {
         this.setData({
