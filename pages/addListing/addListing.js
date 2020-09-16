@@ -269,10 +269,6 @@ Page({
         this.setData({
             s,
         })
-        return {
-            value: '¥' + value,
-            cursor: pos
-        }
     },
     getCategoryName(val) {
         classifiedService.getCategories(categories => {

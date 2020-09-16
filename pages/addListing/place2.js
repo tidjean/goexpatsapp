@@ -11,7 +11,7 @@ Page({
     },
 
     //checkbox of the place address status
-    checkboxChangeAddressStatus: function(e) {
+    checkboxChangeAddressStatus: function (e) {
         var that = this
 
         var s = wx.getStorageSync('dataPost')
@@ -53,23 +53,23 @@ Page({
     /**
      * Lifecycle function--Called when page load
      */
-    onLoad: function(options) {
+    onLoad: function (options) {
         var that = this
 
         var s = wx.getStorageSync('dataPost')
 
-        user.getUser(function(userData) {
-            var lat = 0;
-            var long = 0;
-            if (typeof userData.location == 'undefined') {
-                lat = 39.09556953617752;
-                long = 117.1843139049;
+        user.getUser(function (userData) {
+            var lat = 0
+            var long = 0
+            if (typeof userData.location == 'undefined' || typeof userData.location.errMsg != 'undefined') {
+                lat = app.globalData.center.lat
+                long = app.globalData.center.long
             } else if (typeof s.location != 'undefined') {
-                lat = s.location.latitude;
-                long = s.location.longitude;
+                lat = s.location.latitude
+                long = s.location.longitude
             } else {
-                lat = userData.location.latitude;
-                long = userData.location.longitude;
+                lat = userData.location.latitude
+                long = userData.location.longitude
             }
 
             var items = {
@@ -87,7 +87,7 @@ Page({
                 map: {
                     lat: lat,
                     long: long,
-                    scale:11,
+                    scale: 11,
                 },
                 en_add: '',
                 cn_add: ''
@@ -124,7 +124,7 @@ Page({
         var ctx = wx.createMapContext('map')
         if (e.type == 'end' && that.data.showMap) {
             ctx.getCenterLocation({
-                success: function(loc) {
+                success: function (loc) {
                     s.location = {
                         latitude: loc.latitude,
                         longitude: loc.longitude,
@@ -138,49 +138,49 @@ Page({
     /**
      * Lifecycle function--Called when page is initially rendered
      */
-    onReady: function() {
+    onReady: function () {
 
     },
 
     /**
      * Lifecycle function--Called when page show
      */
-    onShow: function() {
+    onShow: function () {
 
     },
 
     /**
      * Lifecycle function--Called when page hide
      */
-    onHide: function() {
+    onHide: function () {
 
     },
 
     /**
      * Lifecycle function--Called when page unload
      */
-    onUnload: function() {
+    onUnload: function () {
 
     },
 
     /**
      * Page event handler function--Called when user drop down
      */
-    onPullDownRefresh: function() {
+    onPullDownRefresh: function () {
 
     },
 
     /**
      * Called when page reach bottom
      */
-    onReachBottom: function() {
+    onReachBottom: function () {
 
     },
 
     /**
      * Called when user click on the top right corner to share
      */
-    onShareAppMessage: function() {
+    onShareAppMessage: function () {
 
     }
 })

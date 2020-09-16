@@ -111,7 +111,7 @@
                 </view>
                 <view class="separator"></view>
                 <view class="charityText">
-                    This is a sale for charity, it's open to direct secured payment and you are covered by our buyer protection program.
+                    This is a sale for charity, it's open to direct secured payment and you are covered by our buyer protection program. Click to read more
                 </view>
                 <wux-divider show-text="{{ false }}" />
             </view>

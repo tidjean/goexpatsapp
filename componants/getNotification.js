@@ -43,16 +43,19 @@ Component({
                     app.globalData.subscription['reject_comment'],
                     app.globalData.subscription['message']
                 ]
+            } else if (that.data.sell) {
+                tmplIds = [app.globalData.subscription['accept'],
+                    app.globalData.subscription['message'],
+                    app.globalData.subscription['charity_sold']
+                ]
             } else {
                 tmplIds = [
                     app.globalData.subscription['accept'],
-                    app.globalData.subscription['reject'],
+                    app.globalData.subscription['comment_received'],
                     app.globalData.subscription['message']
                 ]
             }
-            if (that.data.sell) {
-                tmplIds = [app.globalData.subscription['charity_sold']]
-            }
+
             wx.requestSubscribeMessage({
                 tmplIds,
                 complete: function () {

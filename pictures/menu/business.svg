@@ -1,1 +1,10 @@
-<svg id="Calque_1" data-name="Calque 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 61.23 52.07"><defs><style>.cls-1{fill:none;stroke:#df4236;stroke-miterlimit:10;stroke-width:3px;}</style></defs><title>Business</title><polyline class="cls-1" points="30.69 35.6 30.69 50.57 39.37 50.57 39.37 30.94"/><polyline class="cls-1" points="1.55 42.75 1.55 50.57 1.81 50.57 10.22 50.57 10.22 42.12 10.22 35.32"/><polyline class="cls-1" points="16.12 30.27 16.12 36.23 16.12 50.57 24.8 50.57 24.8 30.39 23.29 29.06"/><polyline class="cls-1" points="45.26 25.67 45.26 50.57 53.94 50.57 53.94 17.91"/><polygon class="cls-1" points="59.31 1.6 50.85 1.5 43.01 1.5 46.89 5.46 48.48 7.09 50.07 8.71 32.43 24.48 30.01 22.34 26.12 18.89 20.46 13.89 1.5 30.13 1.5 37.15 19.46 21.76 20.46 20.9 20.93 21.32 26.29 26.06 32.43 31.5 53.74 12.45 59.65 18.49 59.31 1.6 59.31 1.6"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 61.23 52.07">
+  <title>business</title>
+  <g>
+    <polyline points="30.69 35.6 30.69 50.57 39.37 50.57 39.37 30.94" fill="none" stroke="#5a4394" stroke-miterlimit="10" stroke-width="3"/>
+    <polyline points="1.55 42.75 1.55 50.57 1.81 50.57 10.22 50.57 10.22 42.12 10.22 35.32" fill="none" stroke="#5a4394" stroke-miterlimit="10" stroke-width="3"/>
+    <polyline points="16.12 30.27 16.12 36.23 16.12 50.57 24.8 50.57 24.8 30.39 23.29 29.06" fill="none" stroke="#5a4394" stroke-miterlimit="10" stroke-width="3"/>
+    <polyline points="45.26 25.67 45.26 50.57 53.94 50.57 53.94 17.91" fill="none" stroke="#5a4394" stroke-miterlimit="10" stroke-width="3"/>
+    <polygon points="59.31 1.6 50.85 1.5 43.01 1.5 46.89 5.46 48.48 7.09 50.07 8.71 32.43 24.48 30.01 22.34 26.12 18.89 20.46 13.89 1.5 30.13 1.5 37.15 19.46 21.76 20.46 20.9 20.93 21.32 26.29 26.06 32.43 31.5 53.74 12.45 59.65 18.49 59.31 1.6 59.31 1.6" fill="none" stroke="#5a4394" stroke-miterlimit="10" stroke-width="3"/>
+  </g>
+</svg>

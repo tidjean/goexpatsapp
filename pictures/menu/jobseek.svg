@@ -1,1 +1,8 @@
-<svg id="Calque_1" data-name="Calque 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50.77 47.8"><defs><style>.cls-1{fill:none;stroke:#4779b8;stroke-miterlimit:10;stroke-width:3px;}</style></defs><title>Job Seekers</title><path class="cls-1" d="M564.23,876.06a6.74,6.74,0,1,0-6.74-6.74A6.74,6.74,0,0,0,564.23,876.06Z" transform="translate(-533.43 -849.86)"/><path class="cls-1" d="M564.23,878.1a9.54,9.54,0,0,0-9.54,9.54v8.19h19.08v-8.19A9.54,9.54,0,0,0,564.23,878.1Z" transform="translate(-533.43 -849.86)"/><path class="cls-1" d="M556.05,878.25a15.68,15.68,0,1,0-1.45-1.62L550.79,880l-1.45-1.63-13.79,12.26,4.34,4.89,13.79-12.27" transform="translate(-533.43 -849.86)"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50.77 47.8">
+  <title>jobseek</title>
+  <g>
+    <path d="M762.78,1827.06a6.74,6.74,0,1,0-6.74-6.74A6.74,6.74,0,0,0,762.78,1827.06Z" transform="translate(-731.99 -1800.86)" fill="none" stroke="#e64d42" stroke-miterlimit="10" stroke-width="3"/>
+    <path d="M762.78,1829.1a9.54,9.54,0,0,0-9.54,9.54v8.19h19.08v-8.19A9.54,9.54,0,0,0,762.78,1829.1Z" transform="translate(-731.99 -1800.86)" fill="none" stroke="#e64d42" stroke-miterlimit="10" stroke-width="3"/>
+    <path d="M754.61,1829.25a15.68,15.68,0,1,0-1.45-1.62l-3.82,3.39-1.45-1.63-13.79,12.26,4.34,4.89,13.79-12.27" transform="translate(-731.99 -1800.86)" fill="none" stroke="#e64d42" stroke-miterlimit="10" stroke-width="3"/>
+  </g>
+</svg>

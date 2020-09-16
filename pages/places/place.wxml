@@ -40,7 +40,7 @@
 
         <view class="tags">
             <view data-value="{{tag.value}}" wx:for="{{place.tags}}" wx:key="value" wx:for-item="tag"
-                class="cu-tag bg-blue round" bindtap='searchTag'>
+                class="cu-tag bg-blue round margin-bottom-xs" bindtap='searchTag'>
                 {{tag.text}}
             </view>
         </view>
