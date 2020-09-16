@@ -103,6 +103,8 @@
                         <radio class="blue" value="{{charity.id}}" checked></radio>
                     </view>
                 </radio-group>
+                <wux-divider show-text="{{ false }}" />
+                <view class="text-sm text-blue" bindtap="recommandCharity">Recommend a Charity</view>
                 <view slot="footer" class="popup__button" bindtap="onClose">OK</view>
             </wux-popup>
 

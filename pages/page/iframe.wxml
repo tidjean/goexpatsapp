@@ -1,1 +1,2 @@
+<cu-custom bgColor="bg-blue" isCustom></cu-custom>
 <web-view wx:if="{{url != ''}}" src="{{url}}"></web-view>

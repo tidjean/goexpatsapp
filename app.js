@@ -1,6 +1,30 @@
 //app.js
 App({
     onLaunch: function () {
+        if (wx.canIUse('getUpdateManager')) {
+            const updateManager = wx.getUpdateManager()
+            updateManager.onCheckForUpdate(function (res) {
+                if (res.hasUpdate) {
+                    updateManager.onUpdateReady(function () {
+                        wx.showModal({
+                            title: 'New version',
+                            content: 'Update the app to get the last functionalities',
+                            showCancel: false,
+                            confirmText: 'Ok',
+                            success: function (res) {
+                                if (res.confirm) {
+                                    updateManager.applyUpdate()
+                                }
+                            }
+                        })
+                    })
+                    updateManager.onUpdateFailed(function () {
+                        
+                    })
+                }
+            })
+        }
+
         wx.loadFontFace({
             family: 'Varela Round',
             source: 'url("https://tianjin.goexpats.com/components/com_goexpatsapi/ticketfont.ttf")'

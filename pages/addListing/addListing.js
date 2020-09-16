@@ -474,6 +474,12 @@ Page({
             url: '/pages/page/iframe?url=https://' + domaine + '.goexpats.com/'+ url,
         })
     },
+    recommandCharity(){
+        var domaine = app.globalData.subDomain
+        app.navigate2({
+            url: '/pages/page/iframe?url=https://' + domaine + '.goexpats.com/introduce-charity',
+        })
+    },
     /**
      * 生命周期函数--监听页面加载
      */
