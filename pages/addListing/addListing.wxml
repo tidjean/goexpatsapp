@@ -77,15 +77,18 @@
 
         <!-- SELL FIELD -->
         <view wx:if="{{s.type == 'sell'}}">
-
-            <wux-popup closable visible="{{ displayCategories }}" title="Choose your categories" bind:close="onClose">
-                <wux-cell-group prefixCls="checkboxContainer" wux-class="wux-text--left">
-                    <wux-cell wx:for="{{categories}}" wx:key="$index" wx:for-item="category" bindtap="selectCategory"
-                        data-val="{{category.value}}" wux-class="wux-text--left">
-                        {{category.text}}
-                    </wux-cell>
-                </wux-cell-group>
-            </wux-popup>
+            <view class="cu-modal {{displayCategories?'show':''}}" bindtap="onClose">
+                <view class="cu-dialog categorySellsModal  margin-bottom" catchtap>
+                    <view class="cu-list menu text-left">
+                        <view class="cu-item" wx:for="{{categories}}" wx:key="$index" bindtap="selectCategory"
+                            data-val="{{item.value}}">
+                            <view class="content">
+                                <text class="text-gray">{{item.text}}</text>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+            </view>
 
             <wux-popup closable visible="{{ displayCharity }}" title="Charity" bind:close="onClose">
                 <wux-divider show-text="{{ false }}" />

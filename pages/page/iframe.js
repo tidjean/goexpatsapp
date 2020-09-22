@@ -15,6 +15,7 @@ Page({
      */
     onLoad: function (options) {
         var url = decodeURIComponent(options.url)
+        console.log(url)
         this.setData({
             url,
             title: options.title

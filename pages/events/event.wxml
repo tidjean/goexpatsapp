@@ -5,7 +5,8 @@
     <image src="/pictures/loading.svg"></image>
 </view>
 
-<reviewNotification showNoNotification="{{showNoNotification}}" askNotification="{{askNotification}}"></reviewNotification>
+<reviewNotification showNoNotification="{{showNoNotification}}" askNotification="{{askNotification}}">
+</reviewNotification>
 
 <view class="container" wx:if="{{event.title}}" bindtouchstart="checkNotification">
     <menu noShare="{{event.state}}"></menu>
@@ -24,10 +25,14 @@
     </view>
     <view class='sub_contnaire'>
         <view class='moderation1' bindtap='moderations' data-state="1" wx:if="{{user.is_admin && event.state == 0}}">
-            <wux-icon type="md-thumbs-up" />
+            <view class="cu-btn round">
+                <text class="cuIcon-roundcheck text-green"></text>
+            </view>
         </view>
         <view class='moderation2' bindtap='moderations' data-state="-2" wx:if="{{user.is_admin && event.state == 0}}">
-            <wux-icon type="md-thumbs-down" />
+            <view class="cu-btn round">
+                <text class="cuIcon-roundclose text-red"></text>
+            </view>
         </view>
 
         <view class="title short">
@@ -85,18 +90,14 @@
                     </view>
                 </view>
             </view>
-            <wux-divider show-text="{{ false }}"  wx:if="{{!event.reviewed}}" />
-            <review-inline lid="{{event.id}}" wx:if="{{!event.reviewed}}" />
+            <wux-divider show-text="{{ false }}" wx:if="{{!event.reviewed}}" />
 
+            <review-inline lid="{{event.id}}" wx:if="{{!event.reviewed}}" />
             <wux-divider show-text="{{ false }}" />
-            <view class="padding flex text-center text-grey bg-white" wx:if="{{event.owner || user.is_admin}}">
-                <view class="flex flex-sub flex-direction" bindtap="manage">
-                    <view class="text-xxl text-gray">
-                        <wux-icon color="#4878c0" type="md-settings" />
-                    </view>
-                    <view class="margin-top-sm">
-                        Manage
-                    </view>
+
+            <view class="text-center " wx:if="{{event.owner || user.is_admin}}">
+                <view class="cu-btn round lines-blue" bindtap="manage">
+                    <text class="cuIcon-settingsfill"></text><text class="text-sm">Manage</text>
                 </view>
             </view>
         </view>
@@ -121,11 +122,11 @@
             <view id="attending" class="bulle attending {{classColapseAttending}}">
                 <view class="cu-avatar-group" wx:if="{{classColapseAttending == 'close'}}">
                     <view wx:for="{{event.userComming}}" wx:key="$index" wx:for-item="userc" class="cu-avatar round lg"
-                        style="background-image:url({{userc.userImg}}?v={{version}});"></view>
+                        style="background-image:url({{userc.userImg}});"></view>
                 </view>
                 <wux-grids col="3" bordered="{{false}}" wx:else>
                     <wux-grid wx:for="{{event.userComming}}" wx:key="$index" wx:for-item="userc"
-                        thumb="{{userc.userImg}}?v={{version}}" label="{{userc.name}}" wux-class="attendingGrid" />
+                        thumb="{{userc.userImg}}" label="{{userc.name}}" wux-class="attendingGrid" />
                 </wux-grids>
             </view>
         </view>
@@ -144,16 +145,28 @@
                 <text>Event infos</text>
             </view>
             <view class='bulle'>
-                <wux-cell-group>
-                    <wux-cell wx:if="{{event.date}}" thumb="../../pictures/infos_icons/time.png" title="{{event.date}}">
-                    </wux-cell>
-                    <wux-cell wx:if="{{event.date2}}" thumb="../../pictures/infos_icons/time.png"
-                        title="{{event.date2}}"></wux-cell>
-                    <wux-cell wx:if="{{event.date3}}" thumb="../../pictures/infos_icons/time.png"
-                        title="{{event.date3}}"></wux-cell>
-                    <wux-cell wx:if="{{event.price}}" thumb="../../pictures/infos_icons/price.png"
-                        title="{{event.price}}"></wux-cell>
-                </wux-cell-group>
+                <view class="cu-list menu text-gray">
+                    <view wx:if="{{event.date}}" class="cu-item">
+                        <view class="content">
+                            <text class="cuIcon-time text-yellow"></text> {{event.date}}
+                        </view>
+                    </view>
+                    <view wx:if="{{event.date2}}" class="cu-item">
+                        <view class="content">
+                            <text class="cuIcon-time text-yellow"></text> {{event.date2}}
+                        </view>
+                    </view>
+                    <view wx:if="{{event.date3}}" class="cu-item">
+                        <view class="content">
+                            <text class="cuIcon-time text-yellow"></text> {{event.date3}}
+                        </view>
+                    </view>
+                    <view wx:if="{{event.price}}" class="cu-item">
+                        <view class="content">
+                            <text class="cuIcon-recharge text-yellow"></text> {{event.price}}
+                        </view>
+                    </view>
+                </view>
             </view>
             <view class="separator"></view>
 
@@ -165,12 +178,32 @@
                     click to open the venue's page
                 </view>
                 <view class='bulle' data-tab="venue" bindtap="gotoPlace">
-                    <wux-cell-group>
-                        <wux-cell wx:if="{{event.location.name}}" title="{{event.location.name}}" isLink></wux-cell>
-                        <wux-cell wx:if="{{event.location.didi}}" title="{{event.location.didi}}" isLink></wux-cell>
-                        <wux-cell wx:if="{{event.location.address}}" title="{{event.location.address}}" isLink>
-                        </wux-cell>
-                    </wux-cell-group>
+                    <view class="cu-list menu text-gray">
+                        <view wx:if="{{event.location.name}}" class="cu-item arrow">
+                            <view class="content">
+                                <text class="cuIcon-shop text-blue"></text>{{event.location.name}}
+                            </view>
+                        </view>
+                        <view wx:if="{{event.location.didi}}" class="cu-item arrow">
+                            <view class="content">
+                                <text class="cuIcon-location text-blue"></text>{{event.location.didi}}
+                            </view>
+                        </view>
+                        <view wx:if="{{event.location.address}}" class="cu-item arrow">
+                            <view class="content">
+                                <text class="cuIcon-location text-blue"></text>
+                                {{event.location.address}}
+                            </view>
+                        </view>
+                        <view wx:if="{{event.location.jr_longitude && event.location.jr_latitude}}" class="cu-item">
+                            <view class="content text-center" catchtap="didi">
+                                <button class='didi infodidi margin-top-sm'>
+                                    <image src='/pictures/buttons/didi.png'></image>
+                                    Call a didi
+                                </button>
+                            </view>
+                        </view>
+                    </view>
                 </view>
                 <view class="separator"></view>
             </view>
@@ -184,24 +217,38 @@
                     click to open map
                 </view>
                 <view class='bulle'>
-                    <wux-cell-group>
-                        <wux-cell wx:if="{{event.location.name}}" bindtap="gotoPlace"
-                            thumb="../../pictures/infos_icons/place.png" title="{{event.location.name}}" isLink>
-                        </wux-cell>
-                        <wux-cell wx:if="{{event.contact_name}}" thumb="../../pictures/infos_icons/contact.png"
-                            title="{{event.contact_name}}"></wux-cell>
-                        <wux-cell wx:if="{{event.contact_email}}" bindtap="copyMail"
-                            thumb="../../pictures/infos_icons/phone.png" title="{{event.contact_email}}" isLink>
-                        </wux-cell>
-                        <wux-cell wx:if="{{event.contact_tel}}" bindtap="makecall"
-                            thumb="../../pictures/infos_icons/phone.png" title="{{event.contact_tel}}" isLink>
-                        </wux-cell>
-                        <wux-cell wx:if="{{event.contact_wechat}}" bindtap="copyWechat"
-                            thumb="../../pictures/infos_icons/wechat.png" title="{{event.contact_wechat}}" isLink>
-                        </wux-cell>
-                        <wux-cell wx:if="{{event.contact_web}}" bindtap="openUrl"
-                            thumb="../../pictures/infos_icons/http.png" title="{{event.contact_web}}" isLink></wux-cell>
-                    </wux-cell-group>
+                    <view class="cu-list menu text-gray">
+                        <view wx:if="{{event.location.name}}" class="cu-item arrow" bindtap="gotoPlace">
+                            <view class="content">
+                                <text class="cuIcon-location text-green"></text> {{event.location.name}}
+                            </view>
+                        </view>
+                        <view wx:if="{{event.contact_name}}" class="cu-item arrow">
+                            <view class="content">
+                                <text class="cuIcon-profile text-green"></text> {{event.contact_name}}
+                            </view>
+                        </view>
+                        <view wx:if="{{event.contact_email}}" class="cu-item arrow" bindtap="copyMail">
+                            <view class="content">
+                                <text class="cuIcon-mail text-green"></text> {{event.contact_email}}
+                            </view>
+                        </view>
+                        <view wx:if="{{event.contact_tel}}" class="cu-item arrow" bindtap="makecall">
+                            <view class="content">
+                                <text class="cuIcon-mobile text-green"></text> {{event.contact_tel}}
+                            </view>
+                        </view>
+                        <view wx:if="{{event.contact_wechat}}" class="cu-item arrow" bindtap="copyWechat">
+                            <view class="content">
+                                <text class="cuIcon-weixin text-green"></text> {{event.contact_wechat}}
+                            </view>
+                        </view>
+                        <view wx:if="{{event.contact_web}}" class="cu-item arrow" bindtap="openUrl">
+                            <view class="content">
+                                <text class="cuIcon-link text-green"></text> {{event.contact_web}}
+                            </view>
+                        </view>
+                    </view>
                 </view>
                 <view class="separator"></view>
             </view>
@@ -266,7 +313,7 @@
             </view>
 
             <!-- REVIEW -->
-            <review-inline lid="{{event.id}}" wx:if="{{!event.reviewed}}" ></review-inline>
+            <review-inline lid="{{event.id}}" wx:if="{{!event.reviewed}}"></review-inline>
             <view class="separator"></view>
 
             <view id="reviews">

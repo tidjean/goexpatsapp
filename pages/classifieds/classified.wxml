@@ -1,7 +1,8 @@
 <wux-notification id="wux-notification" />
 <cu-custom isCustom isFull></cu-custom>
 
-<reviewNotification showNoNotification="{{showNoNotification}}" askNotification="{{askNotification}}"></reviewNotification>
+<reviewNotification showNoNotification="{{showNoNotification}}" askNotification="{{askNotification}}">
+</reviewNotification>
 
 <wux-popup closable visible="{{ displayMatch }}" title="You have a match" bind:close="onClose" wux-class="popup">
     <view>
@@ -10,15 +11,15 @@
     <view slot="footer" class="popupfooter">
         <view class="padding flex text-center text-grey bg-white">
             <view class="flex flex-sub flex-direction solid-right margin-sm">
-                    <navigator url="/pages/messages/message?uid={{classified.swap.match.user.id}}"
-                        class="cu-btn round light sm line-green cuIcon-message margin-right-xs">Discuss</navigator>
-                </view>
-                <view class="flex flex-sub flex-direction solid-right margin-sm" bindtap="swapAction" data-action="confirm">
-                    <button class="cu-btn round light sm line-blue cuIcon-check margin-right-xs">Done</button>
-                </view>
-                <view class="flex flex-sub flex-direction  margin-sm" bindtap="swapAction" data-action="decline">
-                    <button class="cu-btn round light sm line-red cuIcon-close">Decline</button>
-                </view>
+                <navigator url="/pages/messages/message?uid={{classified.swap.match.user.id}}"
+                    class="cu-btn round light sm line-green cuIcon-message margin-right-xs">Discuss</navigator>
+            </view>
+            <view class="flex flex-sub flex-direction solid-right margin-sm" bindtap="swapAction" data-action="confirm">
+                <button class="cu-btn round light sm line-blue cuIcon-check margin-right-xs">Done</button>
+            </view>
+            <view class="flex flex-sub flex-direction  margin-sm" bindtap="swapAction" data-action="decline">
+                <button class="cu-btn round light sm line-red cuIcon-close">Decline</button>
+            </view>
         </view>
     </view>
 </wux-popup>
@@ -27,10 +28,14 @@
     <menu noShare="{{classified.state}}" market="{{classified.jr_typeclas == 'second-hand-sales'}}"></menu>
     <login display="{{login}}" content="Please login to be abble to make purchases." quit />
     <view class='moderation1' bindtap='moderations' data-state="1" wx:if="{{user.is_admin && classified.state == 0}}">
-        <wux-icon type="md-thumbs-up" />
+        <view class="cu-btn round">
+            <text class="cuIcon-roundcheck text-green"></text>
+        </view>
     </view>
     <view class='moderation2' bindtap='moderations' data-state="-2" wx:if="{{user.is_admin && classified.state == 0}}">
-        <wux-icon type="md-thumbs-down" />
+        <view class="cu-btn round">
+            <text class="cuIcon-roundclose text-red"></text>
+        </view>
     </view>
     <view style="width:100%" wx:if="{{classified.pictures.length}}" class="showPicture">
         <swiper autoplay class="cover_picture_swiper  screen-swiper square-dot" autoplay circular interval="8000"
@@ -63,17 +68,6 @@
                         views
                     </view>
                 </view>
-                <!-- <view class="flex flex-sub flex-direction solid-right" bindtap="goreviews">
-                    <view class="text-xxl text-green">
-                        <text class="cuIcon-messagefill margin-lr-xs"></text>
-                    </view>
-                    <view>
-                        {{reviewsL}}
-                    </view>
-                    <view>
-                        comments
-                    </view>
-                </view> -->
 
                 <view class="flex flex-sub flex-direction" bindtap="like">
                     <view class="text-xxl text-yellow">
@@ -89,7 +83,7 @@
             </view>
             <!-- <wux-divider show-text="{{ false }}" /> -->
             <!-- <review-inline lid="{{classified.id}}" wx:if="{{!classified.reviewed}}" /> -->
-            
+
             <view wx:if="{{classified.jr_typeclas == 'second-hand-sales'}}">
                 <wux-divider show-text="{{ false }}" />
                 <navigator wx:if="{{classified.price > 0}}"
@@ -99,30 +93,34 @@
                 <navigator wx:else url="/pages/messages/message?uid={{classified.userOwner.id}}">
                     Price to negociate : <button class="cu-btn cuIcon-message round lines-green">Chat</button>
                 </navigator>
+                <view wx:if="{{classified.charity.status == 2 && user.uid == classified.charity.userid}}">
+                    <wux-divider show-text="{{ false }}" />
+                    Confirm you got your item.
+                    <button class="cu-btn round light sm line-blue cuIcon-check"
+                        catchtap="valideCharity">Confirm</button>
+                </view>
                 <wux-divider show-text="{{ false }}" />
             </view>
 
             <view wx:if="{{classified.isCharity && classified.sold != 1}}">
-                You can buy this product online, {{classified.charity.percentage}}% will be given to the
-                charity "{{classified.charity.cname}}".
+                <text>
+                    You can buy this product online, {{classified.charity.percentage}}% will be given to the
+                    charity "{{classified.charity.title}}".
+                </text>
                 <view class="separator"></view>
                 <view class="text-center">
                     <button bindtap="buy" class="cu-btn cuIcon-recharge round lines-blue">Buy now</button>
                 </view>
                 <view class="separator"></view>
-                <view class="charityText">
-                    This is a sale for charity, it's open to direct secured payment and you are covered by our buyer protection program. Click to read more
+                <view class="charityText" bindtap="goCondition">
+                    This is a sale for charity, it's open to direct secured payment and you are covered by our buyer
+                    protection program. Click to read more
                 </view>
                 <wux-divider show-text="{{ false }}" />
             </view>
-            <view class="padding flex text-center text-grey bg-white" wx:if="{{(classified.owner || user.is_admin) && classified.sold != 1}}">
-                <view class="flex flex-sub flex-direction" bindtap="manage">
-                    <view class="text-xxl text-gray">
-                        <wux-icon color="#4878c0" type="md-settings" />
-                    </view>
-                    <view class="margin-top-sm">
-                        Manage
-                    </view>
+            <view class="text-center " wx:if="{{(classified.owner || user.is_admin) && classified.sold != 1}}">
+                <view class="cu-btn round lines-blue" bindtap="manage">
+                    <text class="cuIcon-settingsfill"></text><text class="text-sm">Manage</text>
                 </view>
             </view>
         </view>
@@ -181,19 +179,35 @@
             <view class="title2">
                 click to copy
             </view>
+
             <view class="bulle">
-                <wux-cell-group>
-                    <wux-cell wx:if="{{classified.jr_name}}" thumb="../../pictures/infos_icons/en.png"
-                        title="{{classified.jr_name}}"></wux-cell>
-                    <wux-cell wx:if="{{classified.jr_telephoneinf}}" thumb="../../pictures/infos_icons/phone.png"
-                        title="{{classified.jr_telephoneinf}}" bindtap="makecall" isLink></wux-cell>
-                    <wux-cell wx:if="{{classified.jr_emailci}}" thumb="../../pictures/infos_icons/mail.png"
-                        title="{{classified.jr_emailci}}" bindtap="copyMail" isLink></wux-cell>
-                    <wux-cell wx:if="{{classified.jr_wechatci}}" thumb="../../pictures/infos_icons/wechat.png"
-                        title="{{classified.jr_wechatci}}" bindtap="copyWechat" isLink></wux-cell>
-                    <wux-cell wx:if="{{classified.jr_web}}" thumb="../../pictures/infos_icons/http.png"
-                        title="{{classified.jr_web}}" bindtap="openUrl" isLink></wux-cell>
-                </wux-cell-group>
+                <view class="cu-list menu text-gray">
+                    <view wx:if="{{classified.jr_name}}" class="cu-item">
+                        <view class="content">
+                            <text class="cuIcon-location text-green"></text> {{classified.jr_name}}
+                        </view>
+                    </view>
+                    <view wx:if="{{classified.jr_telephoneinf}}" class="cu-item arrow" bindtap="makecall">
+                        <view class="content">
+                            <text class="cuIcon-mobile text-green"></text> {{classified.jr_telephoneinf}}
+                        </view>
+                    </view>
+                    <view wx:if="{{classified.jr_emailci}}" class="cu-item arrow" bindtap="copyMail">
+                        <view class="content">
+                            <text class="cuIcon-mail text-green"></text> {{classified.jr_emailci}}
+                        </view>
+                    </view>
+                    <view wx:if="{{classified.jr_wechatci}}" class="cu-item arrow" bindtap="copyWechat">
+                        <view class="content">
+                            <text class="cuIcon-weixin text-green"></text> {{classified.jr_wechatci}}
+                        </view>
+                    </view>
+                    <view wx:if="{{classified.jr_web}}" class="cu-item arrow" bindtap="openUrl">
+                        <view class="content">
+                            <text class="cuIcon-location text-green"></text> {{classified.jr_web}}
+                        </view>
+                    </view>
+                </view>
             </view>
             <view class="separator"></view>
         </view>

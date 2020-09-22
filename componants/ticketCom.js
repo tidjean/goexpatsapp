@@ -1,5 +1,6 @@
 // componants/ticketCom.js
 var user = require('../services/user.js')
+var app = getApp()
 
 Component({
     /**

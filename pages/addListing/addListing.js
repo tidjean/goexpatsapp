@@ -469,6 +469,7 @@ Page({
     },
     readmoreCharity(e){
         var url = e.currentTarget.dataset.url
+        console.log(url)
         var domaine = app.globalData.subDomain
         app.navigate2({
             url: '/pages/page/iframe?url=https://' + domaine + '.goexpats.com/'+ url,

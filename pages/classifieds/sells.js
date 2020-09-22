@@ -29,10 +29,9 @@ Page({
     },
     gotoApp(e) {
         var appId = e.currentTarget.dataset.appid
-        app.navigate2MiniProgram({
+        wx.navigateToMiniProgram({
             appId,
             path: '/pages/classifieds/sells',
-            envVersion: 'develop'
         })
     },
     onClose() {
@@ -59,7 +58,7 @@ Page({
         }
         that.setData({
             sort: filter,
-            page:0
+            page: 0
         })
         that.getClassified()
     },
@@ -67,7 +66,7 @@ Page({
         this.setData({
             category: '',
             charityOnly: !this.data.charityOnly,
-            page:0
+            page: 0
         })
         this.getClassified()
     },
@@ -80,7 +79,7 @@ Page({
         this.setData({
             category: e.currentTarget.dataset.category,
             DrawerModalR: false,
-            page:0
+            page: 0
         })
         this.getClassified()
     },
@@ -114,7 +113,7 @@ Page({
                         classifieds: that.data.classifieds.concat(res.data.obj),
                     })
                 }
-                if (res.data.obj.length == 0 || res.data.obj.length < 30) {
+                if (res.data.obj.length == 0 || res.data.obj.length < 20) {
                     that.setData({
                         moreProduct: false
                     })

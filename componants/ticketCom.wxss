@@ -1,3 +1,5 @@
+@import "/main.wxss";
+
 .ticket {
     margin-bottom: 30rpx;
     width: 100%;

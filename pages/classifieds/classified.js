@@ -201,6 +201,11 @@ Page({
 			url: '../page/iframe?url=' + url
 		})
 	},
+	goCondition() {
+		app.navigate2({
+			url: '../page/iframe?url=' + app.globalData.urlApi + 'charity-policies'
+		})
+	},
 	manage() {
 		var that = this
 		var action = ['Manage Pictures', 'Edit', 'Remove']
@@ -337,6 +342,15 @@ Page({
 				break;
 		}
 	},
+	valideCharity(e) {
+        var that = this
+        var id = that.data.classified.id
+        classifiedService.validateCharity(id, res => {
+            if (res.success) {
+                that.getClassified(id)
+            }
+        })
+    },
 	/**
 	 * 生命周期函数--监听页面加载
 	 */

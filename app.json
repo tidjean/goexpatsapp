@@ -99,7 +99,6 @@
         "wux-col": "/dist/col/index",
         "wux-grids": "/dist/grids/index",
         "wux-grid": "/dist/grid/index",
-        "wux-icon": "/dist/icon/index",
         "wux-checkbox-group": "/dist/checkbox-group/index",
         "wux-checkbox": "/dist/checkbox/index",
         "wux-textarea": "/dist/textarea/index",
@@ -107,9 +106,9 @@
         "wux-notification": "/dist/notification/index",
         "wux-input-number": "/dist/input-number/index",
         "wux-image": "/dist/image/index",
-        "cu-custom": "/componants/cu-custom/cu-custom",
         "wux-tag": "/dist/tag/index",
         "wux-steps": "/dist/steps/index",
-        "wux-step": "/dist/step/index"
+        "wux-step": "/dist/step/index",
+        "cu-custom": "/componants/cu-custom/cu-custom"
     }
 }

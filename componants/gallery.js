@@ -22,7 +22,7 @@ Component({
         goTo: function(event) {
             var that = this
             if (this.data.gal.appid) {
-                app.navigate2MiniProgram({
+                wx.navigateToMiniProgram({
                     appId: this.data.gal.appid,
                     path: this.data.gal.url,
                 })

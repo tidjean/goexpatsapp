@@ -71,31 +71,6 @@
         </navigator>
     </view>
 </view>
-<!-- <wux-popup closable visible="{{ displayAdd }}" title="Choose your content's type" bind:close="onClose">
-    <wux-cell-group>
-        <wux-cell bindtap="addListing" wux-class="addMenu" data-type="place">
-            <wux-icon type="md-home" size="24" color="yellow" />
-            Add a place
-        </wux-cell>
-        <wux-cell bindtap="addListing" wux-class="addMenu" data-type="event">
-            <wux-icon type="md-time" size="24" color="#387ef5" />
-            Add a event
-        </wux-cell>
-        <wux-cell bindtap="addListing" wux-class="addMenu" data-type="classified">
-            <wux-icon type="md-pricetags" size="24" color="red" />
-            Add a classified
-        </wux-cell>
-        <wux-cell bindtap="addListing" wux-class="addMenu" data-type="review">
-            <wux-icon type="md-chatbubbles" size="24" color="green" />
-            Add a review
-        </wux-cell>
-        <wux-cell bindtap="addListing" wux-class="addMenu" data-type="sell">
-            <wux-icon type="md-cash" size="24" color="#886aea" />
-            Add a sell <view class="cu-tag badge sellNew">New</view>
-        </wux-cell>
-    </wux-cell-group>
-</wux-popup> -->
-
 <view class="outBox" wx:if="{{position == 'top'}}" bindtap="openClose">
 </view>
 
@@ -309,7 +284,7 @@
     class="cu-list menu card-menu margin-top-xl margin-bottom-xl shadow-lg radius accountMenu {{showShareMenu? 'popupActive':''}}">
     <button class="cu-item arrow btnShare" open-type="share">
         <view class="content">
-            <text class="cuIcon-share"></text>
+            <text class="cuIcon-share text-green"></text>
             <text class="text-grey">Share with your friends</text>
         </view>
     </button>
@@ -319,21 +294,21 @@
             <text class="text-grey">Share on moment</text>
         </view>
     </view>
-    <view class="cu-item arrow" wx:if="{{isListing}}">
-        <navigator class="content" url="/pages/moment/moment?id={{lid}}" hover-class="none">
-            <text class="cuIcon-pic"></text>
-            <text class="text-grey">Create a poster</text>
-        </navigator>
-    </view>
     <view class="cu-item arrow" bindtap="getQrcode">
         <view class="content">
             <text class="cuIcon-qrcode"></text>
             <text class="text-grey">Get qrcode</text>
         </view>
     </view>
+    <view class="cu-item arrow" wx:if="{{isListing}}">
+        <navigator class="content" url="/pages/moment/moment?id={{lid}}" hover-class="none">
+            <text class="cuIcon-pic text-red"></text>
+            <text class="text-grey">Create a poster</text>
+        </navigator>
+    </view>
     <view class="cu-item arrow" bindtap="getLink">
         <view class="content">
-            <text class="cuIcon-link"></text>
+            <text class="cuIcon-link text-blue"></text>
             <text class="text-grey">Get Link code</text>
         </view>
     </view>

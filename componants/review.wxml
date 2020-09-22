@@ -11,7 +11,7 @@
 	</view>
 	<view class="cu-list menu-avatar comment">
 		<view class="cu-item">
-			<view class="cu-avatar round lg" style="background-image:url({{art.userImg}}?v={{version}});" catchtap="showPopup"></view>
+			<view class="cu-avatar round lg" style="background-image:url({{art.userImg}});" catchtap="showPopup"></view>
 			<view class="content">
 				<wux-popover visible="{{popVisible}}" bind:change="c" trigger="t" controlled placement="bottomLeft2"
 					wux-class="modalUser" mask maskClosable catchtap>
@@ -35,11 +35,10 @@
 				<view class="margin-top-sm flex justify-between">
 					<view class="text-gray text-df">{{art.date}}</view>
 					<view class="control" wx:if="{{art.owner || art.is_admin}}">
-						<wux-icon class="actionC" type="md-thumbs-up" size="20" catchtap="validate"
-							wx:if="{{art.is_admin &&  art.state == 0}}" />
-						<wux-icon class="actionC" type="md-images" size="20" catchtap="gallery" />
-						<wux-icon class="actionC" type="md-create" size="20" catchtap="edit" />
-						<wux-icon class="actionC" type="md-trash" size="20" catchtap="delete" />
+						<text class="cuIcon-appreciate margin-right-sm" wx:if="{{art.is_admin &&  art.state == 0}}"  catchtap="validate"></text>
+						<text class="cuIcon-pic margin-right-sm" catchtap="gallery"></text>
+						<text class="cuIcon-edit margin-right-sm" catchtap="edit"></text>
+						<text class="cuIcon-delete" catchtap="delete"></text>
 					</view>
 				</view>
 			</view>

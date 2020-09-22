@@ -28,7 +28,7 @@
             <wux-row>
                 <wux-col span="6">
                     <!-- <wux-image width="75px" height="75px" wux-class="image" shape="rounded" src="{{picture.url}}" data-index="{{index}}" bind:click="preview" loading="loading" /> -->
-                    <image class="image" src="{{picture.url}}"/>
+                    <image class="image" src="{{picture.url}}" />
                 </wux-col>
                 <wux-col span="3" bindtap="order" data-id="{{picture.id}}" data-order="{{picture.order}}">
                     <view class="fifty">
@@ -38,7 +38,7 @@
                 <wux-col span="3">
                     <view class="fifty">
                         <view class="around" bindtap="deletePicture" data-id="{{picture.id}}">
-                            <wux-icon type="md-trash" />
+                            <text class="cuIcon-delete"></text>
                         </view>
                     </view>
                 </wux-col>
@@ -51,7 +51,8 @@
     <!-- add images -->
     <wux-row bindtap="uploadPictures">
         <wux-col span="6">
-            <wux-image width="50px" height="50" height="50px" wux-class="image" shape="rounded" src="/pictures/buttons/apn.png" loading="loading" />
+            <wux-image width="50px" height="50" height="50px" wux-class="image" shape="rounded"
+                src="/pictures/buttons/apn.png" loading="loading" />
         </wux-col>
         <wux-col span="3">
             <view class="fifty">
@@ -60,8 +61,8 @@
         </wux-col>
         <wux-col span="3">
             <view class="fifty">
-                <view class="around">
-                    <wux-icon type="md-add" />
+                <view class="around text-xl">
+                    <text class="cuIcon-add"></text>
                 </view>
             </view>
         </wux-col>

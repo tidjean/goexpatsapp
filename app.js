@@ -3,7 +3,9 @@ App({
     onLaunch: function () {
         if (wx.canIUse('getUpdateManager')) {
             const updateManager = wx.getUpdateManager()
+            console.log(updateManager)
             updateManager.onCheckForUpdate(function (res) {
+                console.log(res)
                 if (res.hasUpdate) {
                     updateManager.onUpdateReady(function () {
                         wx.showModal({
@@ -19,7 +21,7 @@ App({
                         })
                     })
                     updateManager.onUpdateFailed(function () {
-                        
+
                     })
                 }
             })
@@ -127,8 +129,7 @@ App({
     },
     navigate2(fx) {
         var pages = getCurrentPages()
-        console.log('length', pages.length)
-        if (pages.length == 5) {
+        if (pages.length == 10) {
             wx.redirectTo(fx)
         } else {
             wx.navigateTo(fx)

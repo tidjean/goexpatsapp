@@ -1,20 +1,22 @@
-<wux-notification id="wux-notification" />
-<cu-custom bgColor="bg-blue" isCustom wx:if="{{!showFull}}">
-		<view slot="content">Poster</view>
+<!-- <wux-notification id="wux-notification" /> -->
+<cu-custom bgColor="bg-blue" isCustom="{{!showFull}}">
+    <view slot="content">Poster</view>
 </cu-custom>
-<view class="container">
-    <menu></menu>
+<menu></menu>
+<view class="container2">
     <view class="separator"></view>
 
     <view class="bulle" bindtap="openDefaultPoster" wx:if="{{defaultPoster}}">
-        <image src="{{defaultPoster}}" mode="aspectFit" />
+        <image src="{{defaultPoster}}" show-menu-by-longpress mode="aspectFit" />
     </view>
     <view class="separator"></view>
 
     <view class="bulle" bindtap="openQrcode">
         Save the unique QR code and use it for your own design.
         <view class="separator"></view>
-        <view style="background: url({{qrcode}});background-size: contain;background-repeat: no-repeat;background-position: center; background-color:white;height:200px;"></view>
+        <view
+            style="background: url({{qrcode}});background-size: contain;background-repeat: no-repeat;background-position: center; background-color:white;height:200px;">
+        </view>
     </view>
     <view class="separator"></view>
     <view class="separator"></view>
@@ -32,12 +34,14 @@
         <view class="inputContnaire">
             <view wx:for="{{miniatures}}" wx:key="index" wx:for-item="picture" class="imagePreview miniature">
                 <view wx:if="{{miniature == index}}" class="selected contnaire">
-                    <view style="background: url({{picture.url}});background-size: contain;background-repeat: no-repeat;background-position: center; background-color: #b5b5b5;">
+                    <view
+                        style="background: url({{picture.url}});background-size: contain;background-repeat: no-repeat;background-position: center; background-color: #b5b5b5;">
                     </view>
                     <view class="miniatureText">{{picture.name}}</view>
                 </view>
                 <view wx:if="{{miniature != index}}" class="contnaire" bindtap='selectStyle' data-style='{{index}}'>
-                    <view style="background: url({{picture.url}});background-size: contain;background-repeat: no-repeat;background-position: center; background-color: #b5b5b5;">
+                    <view
+                        style="background: url({{picture.url}});background-size: contain;background-repeat: no-repeat;background-position: center; background-color: #b5b5b5;">
                     </view>
                     <view class="miniatureText">{{picture.name}}</view>
                 </view>
@@ -48,32 +52,36 @@
 
     <view class="form-style">
         <view wx:if="{{form}}" id="formMoment">
-            <!-- <formMain > -->
             <form bindsubmit="formSubmit">
                 <view class="separator"></view>
 
                 <view class="form-group-title">Pick a main color</view>
                 <view class='bulle'>
-                    <color-picker class="color-picker" colorData="{{colorData}}" rpxRatio="{{rpxRatio}}" bindchangecolor="onChangeColor"></color-picker>
+                    <color-picker class="color-picker" colorData="{{colorData}}" rpxRatio="{{rpxRatio}}"
+                        bindchangecolor="onChangeColor"></color-picker>
                 </view>
                 <view class="separator"></view>
 
                 <view class="form-group-title">Tune your content</view>
                 <view class="bulle">
-                    <formComponant name="{{input.name}}" wx:for="{{inputs}}" wx:key="$index" wx:for-item="input" input="{{input}}" value="{{input.value}}" bindinput="{{input.value}}"></formComponant>
+                    <formComponant name="{{input.name}}" wx:for="{{inputs}}" wx:key="$index" wx:for-item="input"
+                        input="{{input}}" value="{{input.value}}" bindinput="{{input.value}}"></formComponant>
                 </view>
                 <view class="separator"></view>
 
                 <view class="form-group-title">Select your image</view>
                 <view class='bulle'>
                     <view class="inputContnaire">
-                        <view wx:for="{{pictures}}" wx:key="index" wx:for-item="picture" class="imagePreview" bindtap='selectPicture' data-index='{{index}}'>
+                        <view wx:for="{{pictures}}" wx:key="index" wx:for-item="picture" class="imagePreview"
+                            bindtap='selectPicture' data-index='{{index}}'>
                             <view wx:if="{{image == index}}" class="selected contnaire">
-                                <view style="background: url({{picture}});background-size: contain;background-repeat: no-repeat;background-position: center; background-color: #b5b5b5;">
+                                <view
+                                    style="background: url({{picture}});background-size: contain;background-repeat: no-repeat;background-position: center; background-color: #b5b5b5;">
                                 </view>
                             </view>
                             <view wx:if="{{image != index}}" class="contnaire">
-                                <view style="background: url({{picture}});background-size: contain;background-repeat: no-repeat;background-position: center; background-color: #b5b5b5;">
+                                <view
+                                    style="background: url({{picture}});background-size: contain;background-repeat: no-repeat;background-position: center; background-color: #b5b5b5;">
                                 </view>
                             </view>
                         </view>
@@ -82,7 +90,7 @@
                 <view class="separator"></view>
 
                 <view class="btn-area wux-text--center margin-top-sm">
-                    <button form-type='submit'  class="cu-btn round bg-blue">
+                    <button form-type='submit' class="cu-btn round bg-blue">
                         DESIGN!
                     </button>
                 </view>
@@ -123,5 +131,4 @@
         You need to allow to save to photo album and try again.
     </view>
     <view slot="footer" class="popup__button" bindtap="ShowPermission">OK</view>
-
 </wux-popup>

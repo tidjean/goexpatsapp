@@ -286,7 +286,7 @@ Page({
     },
     didi: function () {
         var that = this
-        app.navigate2MiniProgram({
+        wx.navigateToMiniProgram({
             appId: 'wxaf35009675aa0b2a',
             path: '/pages/index/index?tolat=' + that.data.event.location.jr_latitude + '&tolng=' + that.data.event.location.jr_longitude + '&channel=D7Wln'
         })
@@ -305,9 +305,19 @@ Page({
             } else {
                 app.callApi({
                     url: 'object=event&action=planningGo&id=' + that.data.event.id,
-                    success: function (res) {
-                        var userData = user.getUser(function (userData) {
-                            that.getEvent(that.data.event.id)
+                    success: function () {
+                        app.callApi({
+                            url: 'object=event&action=getPlanningGoApi&id=' + that.data.event.id,
+                            success: function (r) {
+                                var event = that.data.event
+                                event.userComming = r.data.obj.userComming;
+                                event.IUserComming = r.data.obj.IUserComming;
+                                that.setData({
+                                    event,
+                                    likeCount: event.userComming.length
+                                })
+                                app.loading(false)
+                            },
                         })
                     },
                 })
@@ -377,11 +387,7 @@ Page({
                     login: true
                 })
             } else {
-                wx.showLoading({
-                    title: 'Loading ....',
-                    mask: true
-                })
-                wx.showNavigationBarLoading()
+                app.loading()
                 app.callApi({
                     url: 'object=event&action=like&id=' + that.data.event.id,
                     success: function (res) {
@@ -403,14 +409,12 @@ Page({
                             mask: true,
                         })
                     },
-                    complete: function (res) {
-                        wx.hideLoading()
-                        wx.hideNavigationBarLoading()
+                    complete: function () {
+                        app.loading(false)
                     },
                 })
             }
         })
-
     },
     moderations(e) {
         var that = this

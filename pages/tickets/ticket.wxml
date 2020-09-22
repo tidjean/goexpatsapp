@@ -1,17 +1,22 @@
 <wux-notification id="wux-notification" />
-<cu-custom isCustom bgColor="bg-blue" ></cu-custom>
+<cu-custom isCustom bgColor="bg-blue"></cu-custom>
+<menu></menu>
+<login display="{{login}}" content="Please login to access your wallet." />
 
 <view class="container">
-    <menu></menu>
-    <login display="{{login}}" content="Please login to access your wallet." />
 
     <view class='moderation1' bindtap='moderations' data-state="1" wx:if="{{user.is_admin && ticket.publish == 0}}">
-        <wux-icon type="md-thumbs-up" />
+        <view class="cu-btn round">
+            <text class="cuIcon-roundcheck text-green"></text>
+        </view>
     </view>
     <view class='moderation2' bindtap='moderations' data-state="-1" wx:if="{{user.is_admin && ticket.publish == 0}}">
-        <wux-icon type="md-thumbs-down" />
+        <view class="cu-btn round">
+            <text class="cuIcon-roundclose text-red"></text>
+        </view>
     </view>
     <view wx:if='{{ticket.id > 0}}'>
+        <view class="separator"></view>
 
         <view class="bulle2 bg-white">
             <image wx:if="{{ticket.listing.type == 'place'}}" bindtap='goPlace' data-id='{{ticket.listing.id}}'
@@ -87,7 +92,7 @@
             <wux-divider text="Add staff to scan/添加人员进行扫描" bindtap="addUser" />
             <view class="bulle" wx:if="{{ticket.listUser.length}}">
                 <wux-grids col="3" bordered="{{false}}">
-                    <wux-grid wx:for="{{ticket.listUser}}" wx:key="$index" wx:for-item="userc" thumb="{{userc.userImg}}?v={{version}}"
+                    <wux-grid wx:for="{{ticket.listUser}}" wx:key="$index" wx:for-item="userc" thumb="{{userc.userImg}}"
                         label="{{userc.name}}" wux-class="listUser" bindtap="removeUser" data-id="{{userc.id}}" />
                 </wux-grids>
                 <view class="wux-text--center">(click on a staff to remove him/点击用户将其删除)</view>
@@ -113,7 +118,7 @@
                 bind:change="onChangeNbTicket" shape="circle" />
         </wux-cell>
         <wux-cell hover-class="none">
-            <button bindtap="buy" class="buy">Buy</button>
+            <button bindtap="buy" class="buy round cu-btn bg-blue">Buy</button>
         </wux-cell>
     </wux-cell-group>
 </wux-popup>

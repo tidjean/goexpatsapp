@@ -1,27 +1,39 @@
 <wux-notification id="wux-notification" />
 <cu-custom bgColor="bg-green" isCustom>
     <view slot="content">
-        <image  bindtap="showMenu" class="gowallet" src="../../pictures/menu/gowallet.svg" />
+        <image bindtap="showMenu" class="gowallet" src="../../pictures/menu/gowallet.svg" />
     </view>
 </cu-custom>
-<view class="container">
-    <menu></menu>
+<menu></menu>
+<login display="{{login}}" content="Please login to access your wallet." />
 
-    <login display="{{login}}" content="Please login to access your wallet." />
+<view class="container">
+
     <!-- Menu Header -->
-    <wux-popup closable visible="{{ displayMenu }}" title="goWALLET menu" bind:close="onClose">
-        <wux-cell-group>
-            <wux-cell bindtap="add" wux-class="wux-text--left">
-                <wux-icon type="md-add" size="24" color="red" /> Add a ticket
-            </wux-cell>
-            <wux-cell data-tab="history" bindtap="tab" wux-class="wux-text--left">
-                <wux-icon type="md-time" size="24" color="blue" /> Show history
-            </wux-cell>
-            <wux-cell bindtap="scan" wux-class="wux-text--left">
-                <wux-icon type="md-qr-scanner" size="24" color="green" /> Scan QrCode
-            </wux-cell>
-        </wux-cell-group>
-    </wux-popup>
+    <view class="cu-modal {{displayMenu?'show':''}}" bindtap="onClose">
+        <view class="cu-dialog" catchtap>
+            <view class="cu-list menu text-left">
+                <view class="cu-item arrow" bindtap="add">
+                    <view class="content">
+                        <text class="cuIcon-add text-red"></text>
+                        <text class="text-gray">Add a ticket</text>
+                    </view>
+                </view>
+                <view class="cu-item arrow" data-tab="history" bindtap="tab">
+                    <view class="content">
+                        <text class="cuIcon-time text-blue"></text>
+                        <text class="text-gray">Show history</text>
+                    </view>
+                </view>
+                <view class="cu-item arrow" bindtap="scan">
+                    <view class="content">
+                        <text class="cuIcon-qrcode text-green"></text>
+                        <text class="text-gray">Scan QrCode</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
 
     <view class="header">
         <image class="fond1" mode="top" src="../../pictures/menu/fondwallet1.svg"></image>
@@ -29,20 +41,6 @@
             <text class="text-xl text-yellow">¥{{amount}}</text>
             <text class="text-sm text-gray"> - Click to withdraw</text>
         </view>
-        <!-- <view class="greenHeader">
-            <wux-row>
-                <wux-col span="9" bindtap="showMenu">
-                    <image class="gowallet" src="../../pictures/menu/gowallet.svg" />
-                </wux-col>
-                <wux-col span="3">
-                    <view class="MuserImg">
-                        <image class="userImgFond" src="../../pictures/menu/walletphoto.svg" />
-                        <image class="userImg" wx:if="{{user.userImg != ''}}" src='{{urlApi}}{{imagePath}}profile/{{user.uid}}.png?v={{version}}' bindtap='goAccount' mode="aspectFit"></image>
-                        <image class="userImg" wx:if="{{user.userImg == ''}}" src='{{user.avatarUrl}}' bindtap='goAccount' mode="aspectFit"></image>
-                    </view>
-                </wux-col>
-            </wux-row>
-        </view> -->
         <image class="fond2" mode="top" src="../../pictures/menu/fondwallet2.svg"></image>
         <view class="subHeader">
             <view class="tabs flex-wrp">

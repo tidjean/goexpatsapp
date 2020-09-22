@@ -47,3 +47,8 @@
 .termsConditions {
     text-align: center;
 }
+
+.categorySellsModal {
+     max-height: 70%;
+     overflow: auto;
+}

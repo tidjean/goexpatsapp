@@ -34,7 +34,7 @@ Component({
      * Component methods
      */
     methods: {
-        showPicuresFshowPicuresF: function (e) {
+        showPicuresF: function (e) {
             var index = e.currentTarget.dataset.index
             var urls = []
             this.data.art.pictures.forEach(function (e, i) {

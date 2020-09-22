@@ -5,85 +5,83 @@
 		{{appTitle}} Goexpats <text class="cuIcon-unfold"></text>
 	</view>
 </cu-custom>
+<menu></menu>
 
+<view class="cu-modal {{showAppsB?'show':''}}" bindtap="onClose">
+	<view class="cu-dialog" catchtap>
+		<view class="cu-list menu text-left">
+			<view class="cu-item arrow" wx:for="{{apps}}" wx:key="appId" bindtap="gotoApp"
+				data-appId="{{item.appId}}">
+				<view class="content">
+					<text class="cuIcon-apps text-blue"></text>
+					<text class="text-gray">{{item.name}} GoExpats</text>
+				</view>
+			</view>
+		</view>
+	</view>
+</view>
 <view wx:if="{{loading}}" class="loading">
 	<image src="/pictures/loading.svg"></image>
 </view>
 <view wx:else>
-
-	<wux-popup closable visible="{{ showAppsB }}" title="Visit others cities" bind:close="onClose">
-		<wux-cell-group>
-			<wux-cell wx:for="{{apps}}" wx:key="appId" bindtap="gotoApp" wux-class="addMenu"
-				data-appId="{{item.appId}}">
-				<wux-icon type="md-location" size="24" color="#ef473a" />
-				{{item.name}} GoExpats
-			</wux-cell>
-		</wux-cell-group>
-	</wux-popup>
-
+	
 	<view class="container container-index">
-		<menu></menu>
-		<view class="separator"></view>
-
-		<view class="container_index">
-
-			<view class="cont">
-				<view wx:if="{{events.length > 0}}">
-					<view class="block_list">
-						<view class="cu-bar bg-white solid-bottom">
-							<view class='action'>
-								<text class='cuIcon-titles text-yellow'></text> Upcoming events
-							</view>
-							<navigator class='action' url="/pages/events/events">
-								More >
-							</navigator>
+		<view class="cont">
+			<view wx:if="{{events.length > 0}}">
+				<view class="block_list">
+					<view class="cu-bar bg-white solid-bottom">
+						<view class='action'>
+							<text class='cuIcon-titles text-yellow'></text> Upcoming events
 						</view>
-						<view class="art-list-index">
-							<event wx:for="{{events}}" wx:key="id" wx:for-item="art" art="{{art}}"
-								showImage="{{index < 3}}"></event>
-						</view>
+						<navigator class='action' url="/pages/events/events">
+							More >
+						</navigator>
 					</view>
-					<view class="separator"></view>
+					<view class="art-list-index">
+						<event wx:for="{{events}}" wx:key="id" wx:for-item="art" art="{{art}}"
+							showImage="{{index < 3}}"></event>
+					</view>
 				</view>
+				<view class="separator"></view>
 			</view>
+		</view>
 
-			<view class="cont">
-				<gallery></gallery>
-				<view class="separator"></view>
+		<view class="cont">
+			<gallery></gallery>
+			<view class="separator"></view>
 
-				<!-- COUPON -->
-				<view wx:if='{{coupons.length > 0}}'>
-					<view class="title">
-						Coupons
-						<text class="more" bindtap='goTickets'>More ></text>
-					</view>
-					<ticket wx:for="{{coupons}}" wx:key="id" wx:for-item="ticket" ticket='{{ticket}}'>
-					</ticket>
+			<!-- COUPON -->
+			<view wx:if='{{coupons.length > 0}}'>
+				<view class="title">
+					Coupons
+					<text class="more" bindtap='goTickets'>More ></text>
 				</view>
-				<view class="separator"></view>
+				<ticket wx:for="{{coupons}}" wx:key="id" wx:for-item="ticket" ticket='{{ticket}}'>
+				</ticket>
+			</view>
+			<view class="separator"></view>
 
-				<!-- <gallery></gallery>
+			<!-- <gallery></gallery>
 			<view class="separator"></view> -->
 
-				<!-- FEED -->
-				<view class="cu-bar bg-white solid-bottom">
-					<view class='action'>
-						<text class='cuIcon-titles text-orange '></text> Feed
-					</view>
-					<!-- <navigator class='action' url="/pages/events/events">
+			<!-- FEED -->
+			<view class="cu-bar bg-white solid-bottom">
+				<view class='action'>
+					<text class='cuIcon-titles text-orange '></text> Feed
+				</view>
+				<!-- <navigator class='action' url="/pages/events/events">
 					More >
 				</navigator> -->
-				</view>
-				<view wx:for="{{feed}}" wx:key="$index" wx:for-item="f">
-					<place index wx:if="{{f.ctype == 'place'}}" art="{{f}}"></place>
-					<classified index wx:elif="{{f.ctype == 'classified'}}" art="{{f}}"></classified>
-					<art index wx:elif="{{f.ctype == 'article'}}" art="{{f}}"></art>
-					<review index click border wx:elif="{{f.ctype == 'review'}}" art="{{f}}"></review>
-				</view>
-				<view class="separator"></view>
-
-				<view class="cu-load bg-grey loadingFeed"></view>
 			</view>
+			<view wx:for="{{feed}}" wx:key="$index" wx:for-item="f">
+				<place index wx:if="{{f.ctype == 'place'}}" art="{{f}}"></place>
+				<classified index wx:elif="{{f.ctype == 'classified'}}" art="{{f}}"></classified>
+				<art index wx:elif="{{f.ctype == 'article'}}" art="{{f}}"></art>
+				<review index click border wx:elif="{{f.ctype == 'review'}}" art="{{f}}"></review>
+			</view>
+			<view class="separator"></view>
+
+			<view class="cu-load bg-grey loadingFeed"></view>
 		</view>
 	</view>
 </view>

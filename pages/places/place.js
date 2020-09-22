@@ -298,7 +298,7 @@ Page({
     },
     didi: function () {
         var that = this
-        app.navigate2MiniProgram({
+        wx.navigateToMiniProgram({
             appId: 'wxaf35009675aa0b2a',
             path: '/pages/index/index?tolat=' + that.data.place.jr_latitude + '&tolng=' + that.data.place.jr_longitude + '&channel=1100000543'
         })
@@ -493,7 +493,7 @@ Page({
                             mask: true,
                         })
                     },
-                    complete: function (res) {
+                    complete: function () {
                         app.loading(false)
                     },
                 })

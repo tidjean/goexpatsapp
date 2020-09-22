@@ -6,17 +6,17 @@
 <scroll-view scroll-y class="">
 	<view class="UCenter-bg">
 		<view class="avatar">
-			<image wx:if="{{user.userImg != ''}}" src='{{user.userImg}}?v={{version}}' bindtap='chooseAvatar' mode="scaleToFit"></image>
+			<image wx:if="{{user.userImg != ''}}" src='{{user.userImg}}' bindtap='chooseAvatar' mode="scaleToFit"></image>
 			<image wx:if="{{user.userImg == ''}}" src='{{user.avatarUrl}}' bindtap='chooseAvatar' mode="scaleToFit"></image>
-			<view>Click to edit</view>
+			<view>Click to change your picture</view>
 		</view>
 	</view>
 	<view class="separator"></view>
 
 	<form bindsubmit="formSubmit" class="container">
 		<view class="bulle">
-			<wux-cell-group title="Name">
-				<wux-cell>
+			<wux-cell-group>
+				<wux-cell title="Name">
 					<input value="{{user.name}}" name="name" />
 				</wux-cell>
 				<wux-cell title="Login">

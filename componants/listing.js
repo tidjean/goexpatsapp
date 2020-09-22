@@ -1,4 +1,6 @@
 // componants/listing.js
+var app = getApp()
+
 Component({
         /**
          * Component properties

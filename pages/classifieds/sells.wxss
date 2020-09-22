@@ -1,6 +1,6 @@
 .container {
         background: #ddddde;
-        padding: 10px 2px 100px;
+        padding: 0px 0px 100px;
 }
 
 .wux-search-bar {
@@ -22,4 +22,9 @@
 
 .categoryModal {
         overflow: auto;
+}
+
+.art-list {
+        padding-left: 4px;
+        padding-right: 4px;
 }

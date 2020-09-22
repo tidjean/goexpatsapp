@@ -73,7 +73,7 @@
         <wux-cell hover-class="none" title="Quantity:">
             <wux-input-number default-value="1" min="1" max="{{ max }}" slot="footer" bind:change="onChangeNbTicket" shape="circle" /></wux-cell>
         <wux-cell hover-class="none">
-            <button bindtap="buy" class="buy">Buy</button>
+            <button bindtap="buy" class="buy round cu-btn bg-blue">Buy</button>
         </wux-cell>
     </wux-cell-group>
 </wux-popup>

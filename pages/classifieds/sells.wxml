@@ -5,40 +5,44 @@
 	</view>
 </cu-custom>
 
-<wux-popup closable visible="{{ showAppsB }}" title="Visit others cities" bind:close="onClose">
-	<wux-cell-group>
-		<wux-cell wx:for="{{apps}}" wx:key="appId" bindtap="gotoApp" wux-class="addMenu" data-appId="{{item.appId}}">
-			<wux-icon type="md-location" size="24" color="#ef473a" />
-			{{item.name}} Market
-		</wux-cell>
-	</wux-cell-group>
-</wux-popup>
+<view class="cu-modal {{showAppsB?'show':''}}" bindtap="onClose">
+	<view class="cu-dialog" catchtap>
+		<view class="cu-list menu text-left">
+			<view class="cu-item arrow" wx:for="{{apps}}" wx:key="appId" bindtap="gotoApp" data-appId="{{item.appId}}">
+				<view class="content">
+					<text class="cuIcon-apps text-blue"></text>
+					<text class="text-gray">{{item.name}} Market</text>
+				</view>
+			</view>
+		</view>
+	</view>
+</view>
 
 <menu market></menu>
 <login display="{{login}}" content="Please login to be able to buy." quit />
 
 <view class="container">
-
 	<view class="cu-bar search bg-white headerFilter">
-			<view class="action filter {{(sort == 'priceAsc' || sort == 'priceDes') ? 'text-red':''}}"
-				bindtap="sort" data-sort="price">
-				Price<text class="cuIcon-{{sort == 'priceAsc' ? 'triangleupfill':'triangledownfill'}} more"></text>
-			</view>
-			<view class="action filter margin-left {{sort == 'date' ? 'text-red':''}}" bindtap="sort" data-sort="date">
-				Date<text class="cuIcon-triangledownfill more"></text>
+		<view class="action filter {{(sort == 'priceAsc' || sort == 'priceDes') ? 'text-red':''}}" bindtap="sort"
+			data-sort="price">
+			Price<text class="cuIcon-{{sort == 'priceAsc' ? 'triangleupfill':'triangledownfill'}} more"></text>
+		</view>
+		<view class="action filter margin-left {{sort == 'date' ? 'text-red':''}}" bindtap="sort" data-sort="date">
+			Date<text class="cuIcon-triangledownfill more"></text>
 
-			</view>
-			<view class="action filter margin-left {{charityOnly ? 'text-red':''}}" bindtap="charityOnlySwitch">
-				Charity<text class="cuIcon-triangledownfill more"></text>
-			</view>
-			<view class="action filter {{category != ''? 'text-red':''}}" bindtap="showcategories">
-				Categories<text class="cuIcon-triangledownfill more"></text>
-			</view>
+		</view>
+		<view class="action filter margin-left {{charityOnly ? 'text-red':''}}" bindtap="charityOnlySwitch">
+			Charity<text class="cuIcon-triangledownfill more"></text>
+		</view>
+		<view class="action filter {{category != ''? 'text-red':''}}" bindtap="showcategories">
+			Categories<text class="cuIcon-triangledownfill more"></text>
+		</view>
 	</view>
 
 	<!-- MODAL CATEGORIES -->
 	<view class="cu-modal drawer-modal justify-end {{DrawerModalR ? 'show':''}}" bindtap="hideModal">
-		<view class="cu-dialog basis-lg categoryModal" catchtap style="top:{{CustomBar}}px;height:calc(100vh - {{CustomBar}}px)">
+		<view class="cu-dialog basis-lg categoryModal" catchtap
+			style="top:{{CustomBar}}px;height:calc(100vh - {{CustomBar}}px)">
 			<view class="cu-list menu text-left">
 				<view class="cu-item arrow">
 					<view class="content">
@@ -47,7 +51,8 @@
 				</view>
 				<view class="cu-item arrow" wx:for="{{categories}}" wx:key>
 					<view class="content">
-						<view bindtap="selectCategory" data-category="{{item.value}}">{{item.text}} ({{item.count}})</view>
+						<view bindtap="selectCategory" data-category="{{item.value}}">{{item.text}} ({{item.count}})
+						</view>
 					</view>
 				</view>
 			</view>

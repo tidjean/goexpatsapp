@@ -7,7 +7,7 @@
 <scroll-view scroll-y class="scrollPage">
 	<view class="UCenter-bg">
 		<view class="avatar">
-			<image wx:if="{{user.userImg != ''}}" src='{{user.userImg}}?v={{version}}' mode="scaleToFit"></image>
+			<image wx:if="{{user.userImg != ''}}" src='{{user.userImg}}' mode="scaleToFit"></image>
 			<image wx:if="{{user.userImg == ''}}" src='{{user.avatarUrl}}' bindtap='chooseAvatar' mode="scaleToFit"></image>
 			<view>{{user.name}}</view>
 		</view>

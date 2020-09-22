@@ -1,6 +1,5 @@
 /* componants/review.wxss */
 @import "/main.wxss";
-@import "/icon.wxss";
 
 .picture {
         width: 20%;
@@ -16,11 +15,6 @@
         top: 5px;
         right: 5px;
         z-index: 2;
-}
-
-.control wux-icon {
-        display: inline-block;
-        padding-right: 15px;
 }
 
 .roundcorner {

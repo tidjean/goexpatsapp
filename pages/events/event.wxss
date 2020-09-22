@@ -66,19 +66,6 @@
     display: inline-block;
 }
 
-.buytickets {
-    width: 100%;
-}
-
-.buyTicket {
-    background: #4878c0;
-    color: white;
-    border-radius: 15px;
-    width: calc(100% - 20px);
-    padding: 10px;
-    font-size: 15px;
-    display: inline-block;
-}
 
 .didi {
     background: #ff7f41;
@@ -88,49 +75,6 @@
 .didi image {
     width: 15px;
     height: 15px;
-}
-
-.user {
-    display: inline-block;
-}
-
-.user .photo {
-    display: inline-block;
-    width: 40px;
-    height: 40px;
-    background: #4878c0;
-    border-radius: 40px;
-    position: relative;
-    z-index: 2;
-}
-
-.user .photo image {
-    width: 30px;
-    height: 30px;
-    border-radius: 30px;
-    margin-top: 5px;
-    margin-left: 5px;
-    background: #4878c0;
-}
-
-.user .name {
-    display: inline-block;
-    background: #4878c0;
-    height: 30px;
-    line-height: 30px;
-    border-top-right-radius: 15px;
-    border-bottom-right-radius: 15px;
-    padding: 0px 15px;
-    position: relative;
-    top: -9px;
-    left: -15px;
-    color: white;
-    z-index: 1;
-    font-size: 10px;
-}
-
-.listAttending {
-    display: inline;
 }
 
 .collapseButton {

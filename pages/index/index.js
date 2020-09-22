@@ -28,16 +28,9 @@ Page({
     },
     gotoApp(e) {
         var appId = e.currentTarget.dataset.appid
-        app.navigate2MiniProgram({
+        wx.navigateToMiniProgram({
             appId,
-            path: '/pages/index/index',
-            envVersion: 'develop'
-        })
-        wx.getSetting({
-            withSubscriptions: true,
-            success: (result) => {},
-            fail: (res) => {},
-            complete: (res) => {},
+            path: '/pages/index/index'
         })
     },
     onClose() {
@@ -72,7 +65,6 @@ Page({
         ]
         app.demo(urls, 'home')
         
-
         //if it's a scan
         if (typeof options.scene != 'undefined') {
             var scene = decodeURIComponent(options.scene)

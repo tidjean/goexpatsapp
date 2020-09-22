@@ -63,6 +63,22 @@ Page({
             })
         })
     },
+    valideCharity(e) {
+        var that = this
+        var id = e.currentTarget.dataset.id
+        classifiedService.validateCharity(id, res => {
+            if (res.success) {
+                user.getMyStuff(ret => {
+                    that.setData({
+                        myShop: true,
+                        matches: ret.matches,
+                        purchases: ret.purchases,
+                        sales: ret.sales
+                    })
+                })
+            }
+        })
+    },
     /**
      * Lifecycle function--Called when page load
      */

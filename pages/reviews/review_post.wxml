@@ -63,14 +63,17 @@
             </view>
         </view>
         <view class="separator"></view>
+
+        <view wx:if="{{!edit}}">
             <view class="cu-form-group margin-top">
                 <view class="title">Post as anonymous</view>
                 <switch class="blue" value="{{ s.anonymous}}" bindchange="isAnonymous"></switch>
             </view>
-        <view class="inputContnaire first left" wx:if="{{user.account != 'registered' || anonymous}}">
-            <input class="section" name="alias" placeholder="Enter your speudo" />
+            <view class="inputContnaire first left" wx:if="{{user.account != 'registered' || anonymous}}">
+                <input class="section" name="alias" placeholder="Enter your speudo" />
+            </view>
+            <view class="separator"></view>
         </view>
-        <view class="separator"></view>
 
         <view class="btn-area  wux-text--center">
             <button form-type='submit' class="cu-btn round bg-blue">

@@ -6,7 +6,6 @@
 <menu market></menu>
 
 <view class="container">
-
     <view class="separator"></view>
     <view wx:if="{{myShop}}">
         <view wx:if="{{matches.length}}">
@@ -58,8 +57,9 @@
                                     <view>
                                         <navigator catchtap url="/pages/messages/message?uid={{item.user.id}}"
                                             class="cu-btn round light sm line-green cuIcon-message margin-right-xs">
-                                            Discuss</navigator>
-                                        <button class="cu-btn round light sm line-red cuIcon-close" catchtap="report" data-index="{{index}}">Report</button>
+                                            Chat</navigator>
+                                        <button class="cu-btn round light sm line-red cuIcon-close margin-right-xs" catchtap="report" data-index="{{index}}">Report</button>
+                                        <button class="cu-btn round light sm line-blue cuIcon-check" catchtap="valideCharity" data-id="{{item.id}}" wx:if="{{item.charity.status != 3}}">Confirm</button>
                                     </view>
                                 </view>
                             </view>
@@ -73,7 +73,7 @@
                 bindtap="extendPurchase">Hide all ({{purchases.length}})<text class="cuIcon-fold"></text></view>
         </view>
 
-        <view wx:if="{{purchases.length}}">
+        <view wx:if="{{sales.length}}">
             <wux-divider>Manage your charity sales</wux-divider>
             <view class="minSellCard {{salesExtend? 'maxSellCard':''}}">
                 <navigator url="/pages/classifieds/classified?id={{item.id}}"  class="cu-card article" bindtap="goTo" wx:for="{{sales}}" wx:for-key="{{$index}}">
@@ -88,7 +88,7 @@
                                     <view>
                                         <navigator url="/pages/messages/message?uid={{item.user.id}}"
                                             class="cu-btn round light sm line-green cuIcon-message margin-right-xs">
-                                            Discuss</navigator>
+                                            Chat</navigator>
                                     </view>
                                 </view>
                             </view>

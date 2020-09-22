@@ -330,8 +330,7 @@ Component({
 
 		user.getUser(userData => {
 			if (userData.account == 'registered') {
-				var version = Math.floor((Math.random() * 10000) + 1)
-				var url = app.globalData.urlApi + app.globalData.imagePath + 'profile/' + userData.uid + '.png?v=' + version;
+				var url = userData.userImg;
 				var connected = 'connected'
 				that.setData({
 					isAdmin: userData.is_admin,

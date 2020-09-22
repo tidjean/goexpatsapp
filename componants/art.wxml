@@ -4,7 +4,7 @@
 			indicator-active-color="#ccc">
 			<swiper-item wx:for="{{art.pictures}}" wx:for-item="picture" wx:key="$index" catchtap="showPicuresF"
 				data-index="{{index}}">
-				<image class="imagesR" mode="aspectFill" src="{{picture}}"></image>
+				<image lazy-load class="imagesR" mode="aspectFill" src="{{picture}}"></image>
 			</swiper-item>
 		</swiper>
 		<view class="cu-list menu-avatar">

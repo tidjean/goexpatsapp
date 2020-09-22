@@ -2,7 +2,6 @@
     "usingComponents": {
         "wux-row": "../../dist/row/index",
         "wux-col": "../../dist/col/index",
-        "wux-icon": "../../dist/icon/index",
         "wux-dialog": "../../dist/dialog/index",
         "wux-divider": "../../dist/divider/index"
     }

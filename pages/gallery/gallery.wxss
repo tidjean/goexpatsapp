@@ -27,8 +27,3 @@ view {
     height: 50px;
     margin: auto;
 }
-
-.around wux-icon {
-    position: relative;
-    top: 8px;
-}
