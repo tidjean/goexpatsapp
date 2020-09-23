@@ -20,9 +20,7 @@ App({
                             }
                         })
                     })
-                    updateManager.onUpdateFailed(function () {
-
-                    })
+                    updateManager.onUpdateFailed(function () {})
                 }
             })
         }
@@ -37,6 +35,10 @@ App({
             ...this.globalData,
             ...jConf.conf
         }
+
+        wx.setNavigationBarTitle({
+            title: this.globalData.title + 'GoExpats',
+        })
 
         var demo = wx.getStorageSync('Demo') || {}
         wx.clearStorageSync()
