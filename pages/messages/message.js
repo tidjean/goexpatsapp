@@ -27,7 +27,14 @@ Page({
         var message = this.data.message
         var uid = this.data.uid
 
+        wx.showNavigationBarLoading({})
         
+        this.setData({
+            message: '',
+            messages: this.data.messages,
+            focus: true
+        })
+
         wx.requestSubscribeMessage({
             tmplIds: [app.globalData.subscription['message']],
             complete: function (res) {
@@ -54,6 +61,7 @@ Page({
         that.setData({
             focus: true
         })
+        
         user.getUser(userData => {
             this.data.messages.push({
                 message,
@@ -64,11 +72,9 @@ Page({
                 }
             })
         })
-        this.setData({
-            message: '',
-            messages: this.data.messages,
-            focus: true
-        })
+
+        wx.hideNavigationBarLoading({})
+
         wx.pageScrollTo({
             scrollTop: 9999999,
             duration: 300

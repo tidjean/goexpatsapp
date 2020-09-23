@@ -86,7 +86,7 @@
                                     <view class="text-content">{{item.charity.percentage}}% given to the charity:
                                         "{{item.charity.title}}"</view>
                                     <view>
-                                        <navigator url="/pages/messages/message?uid={{item.user.id}}"
+                                        <navigator url="/pages/messages/message?uid={{item.charity.userid}}"
                                             class="cu-btn round light sm line-green cuIcon-message margin-right-xs">
                                             Chat</navigator>
                                     </view>
