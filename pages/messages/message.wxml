@@ -44,8 +44,6 @@
         </view>
         <input class="solid-bottom" :adjust-position="false" maxlength="300" cursor-spacing="10"
             bindinput="changeMessage" value="{{message}}" confirm-type="send" bindconfirm="send" auto-focus></input>
-
         <button class="cu-btn bg-green shadow" bindtap="send">Send</button>
     </view>
-
 </view>
