@@ -1,2 +1,4 @@
-<cu-custom bgColor="bg-blue" isCustom></cu-custom>
+<cu-custom bgColor="bg-blue" isCustom>
+    <view slot="content">{{title}}</view>
+</cu-custom>
 <web-view wx:if="{{url != ''}}" src="{{url}}"></web-view>
