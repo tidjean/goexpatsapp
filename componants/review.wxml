@@ -24,6 +24,9 @@
 				<view wx:if="{{art.rating != 0.0}}">
 					<wux-rater fontSize="15" slot="footer" default-value="{{art.rating_png}}" disabled />
 				</view>
+				<view class="text-grey text-content text-xs margin-bottom-sm">
+					{{art.titleListing}}
+				</view>
 				<view class="text-gray text-content text-df">
 					{{art.titleReview}}
 				</view>

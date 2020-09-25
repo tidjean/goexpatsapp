@@ -3,7 +3,6 @@ App({
     onLaunch: function () {
         if (wx.canIUse('getUpdateManager')) {
             const updateManager = wx.getUpdateManager()
-            console.log(updateManager)
             updateManager.onCheckForUpdate(function (res) {
                 console.log(res)
                 if (res.hasUpdate) {

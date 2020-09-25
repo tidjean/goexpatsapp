@@ -17,9 +17,9 @@ Component({
             value: false
         },
         index: {
-			type: Boolean,
-			value: false
-		},
+            type: Boolean,
+            value: false
+        },
     },
 
     /**
@@ -48,23 +48,8 @@ Component({
         },
         click: function () {
             if (this.data.click) {
-                var url = '';
-                switch (this.data.art.typeListing) {
-                    case 'place':
-                        url = '/pages/places/place?id=' + this.data.art.idListing
-                        break;
-                    case 'event':
-                        url = '/pages/events/event?id=' + this.data.art.idListing
-                        break;
-                    case 'classified':
-                        url = '/pages/classifieds/classified?id=' + this.data.art.idListing
-                        break;
-                    default:
-                        url = '/pages/page/go?id=' + this.data.art.idListing
-                        break;
-                }
                 app.navigate2({
-                    url: url,
+                    url: '/pages/page/go?id=' + this.data.art.idListing,
                 })
             }
         },
@@ -77,7 +62,7 @@ Component({
         edit() {
             var that = this
             app.navigate2({
-                url: '/pages/reviews/review_post?review='+ that.data.art.isReview + '&rid=' + that.data.art.id,
+                url: '/pages/reviews/review_post?review=' + that.data.art.isReview + '&rid=' + that.data.art.id,
             })
         },
 

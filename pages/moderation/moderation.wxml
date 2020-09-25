@@ -1,8 +1,9 @@
 <wux-notification id="wux-notification" />
 <cu-custom bgColor="bg-blue" isCustom></cu-custom>
+<menu/>
 
 <view class="container">
-	<menu />
+	
 	<wux-accordion-group title="Moderation:" accordion>
 		<wux-accordion title="Places ({{entries.places.length}})">
 			<place wx:for="{{entries.places}}" wx:key="art.id" wx:for-item="art" art="{{art}}" data-id="{{art.id}}">
@@ -75,4 +76,6 @@
 			</view>
 		</wux-accordion>
 	</wux-accordion-group>
+	<view class="text-center text-gray text-xs margin-top-sm">4.0.4</view>
+
 </view>
