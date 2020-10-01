@@ -28,8 +28,10 @@ Page({
                         code: that.data.user.wechatId,
                     },
                     complete: function (res) {
-                        wx.redirectTo({
-                            url: '/pages/account/editProfile',
+                        user.login(function () {
+                            wx.redirectTo({
+                                url: '/pages/account/editProfile',
+                            })
                         })
                     }
                 })
