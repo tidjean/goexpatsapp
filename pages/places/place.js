@@ -549,6 +549,11 @@ Page({
             })
         })
     },
+    addTicket() {
+        app.navigate2({
+            url: '/pages/tickets/addTicket?lid=' + this.data.place.id
+        })
+    },
     /**
      * 生命周期函数--监听页面加载
      */
