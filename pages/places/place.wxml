@@ -100,19 +100,11 @@
             <wux-divider show-text="{{ false }}" />
 
             <view class="text-center">
-            <!-- <wux-row wx:if="{{place.user_rating != '0.0'}}"> -->
-                <!-- <wux-col span="3">
-                    <view class='label'>Rating</view>
-                </wux-col>
-                <wux-col span="9">
-                    <view class="infos"> -->
-                        <wux-rater wx-class="startCont" default-value="{{place.user_rating}}" disabled />
-                      <view>
-                        {{place.user_rating}}/5
-                      </view>
-                    </view>
-                <!-- </wux-col>
-            </wux-row> -->
+                <wux-rater wx-class="startCont" default-value="{{place.user_rating}}" disabled />
+                <view>
+                    {{place.user_rating}}/5
+                </view>
+            </view>
             <wux-divider show-text="{{ false }}" />
 
             <view class="infosBulle">
@@ -152,6 +144,12 @@
             <review-inline lid="{{place.id}}" review wx:if="{{!place.reviewed}}" />
             <wux-divider show-text="{{ false }}" />
 
+            <view class="text-center " wx:if="{{!place.owner}}">
+                <view class="cu-btn round lines-blue sm" bindtap="claim">
+                    <text class="cuIcon-shopfill"></text><text class="text-xxs">Claim</text>
+                </view>
+                <wux-divider show-text="{{ false }}" />
+            </view>
             <view class="text-center " wx:if="{{place.owner || user.is_admin}}">
                 <view class="cu-btn round lines-blue margin-right-sm" bindtap="manage">
                     <text class="cuIcon-settingsfill"></text><text class="text-sm">Manage</text>

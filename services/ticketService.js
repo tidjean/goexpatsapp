@@ -22,8 +22,6 @@ function buy(mid, nb, fnRet) {
                 return text;
             }
 
-            var key = 'tianjintidjeanpeterqwe123ASDcool';
-
             var data = {
                 mid: mid,
                 nb: nb
@@ -81,18 +79,13 @@ function buy(mid, nb, fnRet) {
 
 function claim(mid, claimLeft) {
     user.getUser((userData) => {
-        console.log(userData)
         if (userData.account != 'registered') {
-            console.log('1231')
-            wx.hideLoading()
-            wx.hideNavigationBarLoading()
+            app.loading(false)
             var page = getCurrentPages()[getCurrentPages().length - 1]
             page.setData({
                 login: true
             })
         } else {
-            console.log('12356465')
-
             app.callApi({
                 url: 'object=ticket&action=getClaim',
                 success: function(resClaim) {

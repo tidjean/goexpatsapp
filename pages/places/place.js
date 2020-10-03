@@ -1,5 +1,6 @@
 var user = require('../../services/user.js')
 var placeService = require('../../services/placeService.js')
+var listingService = require('../../services/listingService.js')
 var app = getApp()
 
 // article.js
@@ -206,11 +207,6 @@ Page({
     getPlace: function (id) {
         var that = this
         placeService.getPlace(id, place => {
-            if (place.title.length > 30) {
-                that.setData({
-                    longTitle: "long"
-                })
-            }
             place.old_events3 = place.old_events.slice(0, 1)
             that.setData({
                 place: place,
@@ -553,6 +549,9 @@ Page({
         app.navigate2({
             url: '/pages/tickets/addTicket?lid=' + this.data.place.id
         })
+    },
+    claim() {
+        listingService.claim(this.data.place.id)
     },
     /**
      * 生命周期函数--监听页面加载

@@ -1,5 +1,6 @@
 var app = getApp()
 var classifiedService = require('../../services/classifiedService.js')
+var listingService = require('../../services/listingService.js')
 
 Page({
 
@@ -54,6 +55,31 @@ Page({
                     }
                 })
             }
+        })
+    },
+    cancelClaim(e) {
+        var that = this
+        var id = e.currentTarget.dataset.id
+        listingService.moderateClaim(id, 0, res => {
+            listingService.getModeration(m => {
+                console.log('mmmmm', m)
+                that.setData({
+                    entries: m
+                })
+            })
+        })
+
+    },
+    confirmClaim(e) {
+        var that = this
+
+        var id = e.currentTarget.dataset.id
+        listingService.moderateClaim(id, 1, res => {
+            listingService.getModeration(m => {
+                that.setData({
+                    entries: m
+                })
+            })
         })
     },
     /**

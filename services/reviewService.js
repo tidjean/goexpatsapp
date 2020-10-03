@@ -72,9 +72,7 @@ function postReview(data) {
                         })
                     }
                 } else {
-                    wx.hideLoading()
-                    wx.hideNavigationBarLoading()
-
+                    app.loading(false)
                     wx.showModal({
                         title: 'Error',
                         content: res.data.message,
@@ -90,6 +88,6 @@ function postReview(data) {
 }
 
 
-module.exports.setReview = setReview;
-module.exports.getReview = getReview;
-module.exports.postReview = postReview;
+module.exports.setReview = setReview
+module.exports.getReview = getReview
+module.exports.postReview = postReview
