@@ -1,0 +1,60 @@
+var app = getApp()
+
+function getModeration(fnExec = function () {}) {
+    app.callApi({
+        url: 'object=listing&action=getModeration',
+        success: function (res) {
+            app.loading(false)
+            fnExec(res.data.obj)
+        }
+    })
+}
+
+function claim(lid) {
+    app.loading()
+    app.callApi({
+        url: 'object=content&action=claim&id=' + lid,
+        success: function (res) {
+            app.loading(false)
+            if (res.data.success) {
+                wx.showModal({
+                    title: 'Success',
+                    content: "Your claim was submitted, thank you.",
+                    showCancel: false,
+                    confirmText: 'Ok'
+                })
+            } else {
+                wx.showModal({
+                    title: 'Error',
+                    content: res.data.message,
+                    showCancel: false,
+                    confirmText: 'Ok'
+                })
+            }
+        }
+    })
+}
+
+function moderateClaim(claimId, status, fnExec = function () {}) {
+    app.loading()
+    app.callApi({
+        url: 'object=content&action=moderateClaim&id=' + claimId + "&status=" + status,
+        success: function (res) {
+            app.loading(false)
+            if (res.data.success) {
+                fnExec()
+            } else {
+                wx.showModal({
+                    title: 'Error',
+                    content: res.data.message,
+                    showCancel: false,
+                    confirmText: 'Ok'
+                })
+            }
+        }
+    })
+}
+
+module.exports.getModeration = getModeration
+module.exports.claim = claim
+module.exports.moderateClaim = moderateClaim

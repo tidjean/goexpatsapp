@@ -1,10 +1,8 @@
 import {
     $wuxCalendar
 } from '../../dist/index'
-import {
-    $wuxForm
-} from '../../dist/index'
 var user = require('../../services/user.js')
+var ticketService = require('../../services/ticketService.js')
 var app = getApp()
 
 Page({
@@ -191,17 +189,21 @@ Page({
                     showCancel: false
                 })
             } else {
-                wx.setStorageSync('ticket', ticket)
-                app.navigate2({
-                    url: 'addTicket2',
-                })
+                if (typeof ticket.related_entry != 'undefined') {
+                    ticketService.create(ticket)
+                } else {
+                    wx.setStorageSync('ticket', ticket)
+                    app.navigate2({
+                        url: 'addTicket2',
+                    })
+                }
             }
         }
     },
     /**
      * Lifecycle function--Called when page load
      */
-    onLoad: function(options) {
+    onLoad: function (options) {
         var that = this
         var date = new Date()
         var month = (date.getMonth() + 1) + ""
@@ -218,7 +220,7 @@ Page({
         that.setData({
             ticket
         })
-        user.getUser(function(user) {
+        user.getUser(function (user) {
             if (user.account != 'registered') {
                 wx.hideLoading()
                 wx.hideNavigationBarLoading()
@@ -227,54 +229,63 @@ Page({
                 })
             }
         })
+
+        console.log(options, typeof options.lid)
+        if (typeof options.lid != 'undefined') {
+            var ticket = that.data.ticket
+            ticket.related_entry = options.lid
+            that.setData({
+                ticket
+            })
+        }
     },
 
     /**
      * Lifecycle function--Called when page is initially rendered
      */
-    onReady: function() {
+    onReady: function () {
 
     },
 
     /**
      * Lifecycle function--Called when page show
      */
-    onShow: function() {
+    onShow: function () {
 
     },
 
     /**
      * Lifecycle function--Called when page hide
      */
-    onHide: function() {
+    onHide: function () {
 
     },
 
     /**
      * Lifecycle function--Called when page unload
      */
-    onUnload: function() {
+    onUnload: function () {
 
     },
 
     /**
      * Page event handler function--Called when user drop down
      */
-    onPullDownRefresh: function() {
+    onPullDownRefresh: function () {
 
     },
 
     /**
      * Called when page reach bottom
      */
-    onReachBottom: function() {
+    onReachBottom: function () {
 
     },
 
     /**
      * Called when user click on the top right corner to share
      */
-    onShareAppMessage: function() {
+    onShareAppMessage: function () {
         return {
             title: "Add a ticket"
         }

@@ -154,9 +154,9 @@
                 <view class="cu-btn round lines-blue margin-right-sm" bindtap="manage">
                     <text class="cuIcon-settingsfill"></text><text class="text-sm">Manage</text>
                 </view>
-                <!-- <view class="cu-btn round lines-blue" bindtap="addTicket">
+                <view class="cu-btn round lines-blue" bindtap="addTicket">
                     <text class="cuIcon-ticket"></text><text class="text-sm">Add promo or fidelity card</text>
-                </view> -->
+                </view>
             </view>
         </view>
         <view class="separator"></view>

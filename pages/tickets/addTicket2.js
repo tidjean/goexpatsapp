@@ -1,4 +1,5 @@
 var app = getApp()
+var ticketService = require('../../services/ticketService.js')
 
 Page({
 
@@ -10,7 +11,7 @@ Page({
     },
 
     //actionner of the search
-    searchListing: function(event) {
+    searchListing: function (event) {
         var that = this
         that.setData({
             query: event.detail.value
@@ -19,50 +20,16 @@ Page({
     },
 
     //select a place for an event
-    selectListing: function(e) {
-        var that = this
+    selectListing: function (e) {
         var ticket = wx.getStorageSync('ticket')
         ticket.related_entry = e.currentTarget.dataset.id
         wx.setStorageSync('ticket', ticket)
-        app.loading()
-        if (ticket.type == 'addpoint') {
-            ticket.quantity = -1
-        }
-        app.callApi({
-            url: 'object=ticket&action=add',
-            data: {
-                ticket
-            },
-            method: 'POST',
-            success(res) {
-                const uploadTask1 = wx.uploadFile({
-                    url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=ticket&action=addPicture&mid=' + res.data.obj.id,
-                    filePath: ticket.image[0],
-                    name: 'file',
-                    success: function (res) {
-                        app.loading(false)
-                        var data = JSON.parse(res.data)
-                        if (data.success == false) {
-                            wx.showModal({
-                                title: 'Error',
-                                content: data.message,
-                                confirmText: 'Ok',
-                                showCancel: false,
-                            })
-                        } else {
-                            that.setData({
-                                notification:true,
-                                redirection:'/pages/tickets/tikets'
-                            })
-                        }
-                    }, 
-                })
-            }
-        })
+        ticketService.create()
     },
 
+
     //search function for the review
-    searchF: function() {
+    searchF: function () {
         var that = this
 
         wx.showLoading({
@@ -74,12 +41,12 @@ Page({
         app.callApi({
             url: 'object=content&action=search&q=' + that.data.query,
 
-            success: function(res) {
+            success: function (res) {
                 that.setData({
                     items: res.data.obj
                 })
             },
-            complete: function(res) {
+            complete: function (res) {
                 wx.hideLoading()
                 wx.hideNavigationBarLoading()
             },
@@ -87,7 +54,7 @@ Page({
     },
 
     //arcodeon function to collapse/uncollapse
-    arc: function(event) {
+    arc: function (event) {
         var that = this
         if (that.data.activeClass == event.currentTarget.dataset.arc) {
             that.setData({
@@ -102,56 +69,54 @@ Page({
     /**
      * Lifecycle function--Called when page load
      */
-    onLoad: function(options) {
-
-    },
+    onLoad: function () {},
 
     /**
      * Lifecycle function--Called when page is initially rendered
      */
-    onReady: function() {
+    onReady: function () {
 
     },
 
     /**
      * Lifecycle function--Called when page show
      */
-    onShow: function() {
+    onShow: function () {
 
     },
 
     /**
      * Lifecycle function--Called when page hide
      */
-    onHide: function() {
+    onHide: function () {
 
     },
 
     /**
      * Lifecycle function--Called when page unload
      */
-    onUnload: function() {
+    onUnload: function () {
 
     },
 
     /**
      * Page event handler function--Called when user drop down
      */
-    onPullDownRefresh: function() {
+    onPullDownRefresh: function () {
 
     },
 
     /**
      * Called when page reach bottom
      */
-    onReachBottom: function() {
+    onReachBottom: function () {
 
     },
 
     /**
      * Called when user click on the top right corner to share
      */
-    onShareAppMessage: function() {
+    onShareAppMessage: function () {
 
     }
 })
