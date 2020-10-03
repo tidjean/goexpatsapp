@@ -34,6 +34,7 @@
             <view class="title">
                 {{ticket.listing.title}} - {{ticket.title}}
             </view>
+            <user user="{{ticket.contact.owner}}"></user>
             <view class="cond">
                 Conditions : {{ticket.condition}}
             </view>
@@ -106,6 +107,7 @@
         <view>Wechat id : {{ticket.contact.wechatid}}</view>
         <view>Email : {{ticket.contact.email}}</view>
         <view>Name : {{ticket.contact.name}}</view>
+        
     </view>
 </view>
 

@@ -1,10 +1,11 @@
 <wux-notification id="wux-notification" />
 <wux-calendar id="wux-calendar" />
-<cu-custom isCustom bgColor="bg-blue" ></cu-custom>
+<cu-custom isCustom bgColor="bg-blue"></cu-custom>
+<notification display="{{notification}}" redirection="{{redirection}}"/>
 
 <view class="container">
     <menu></menu>
-    <login display="{{login}}" content="Please login to manage your content." quit/>
+    <login display="{{login}}" content="Please login to manage your content." quit />
 
     <form bindsubmit="formSubmit">
         <wux-checkbox-group name="type" value="{{typeIndex}}" title="Type" bind:change="onChangeType">
@@ -32,19 +33,22 @@
             <wux-cell>
                 <wux-field name="ticket_qttperuser">
                     <!-- <wux-input label="Qty/user" type="number" data-field="ticket_qttperuser" bind:change="onChange" /> -->
-                    <input placeholder="Qty/user (Leave empty for unlimited)" type="number" data-field="ticket_qttperuser" bindinput="onChange"></input>
+                    <input placeholder="Qty/user (Leave empty for unlimited)" type="number"
+                        data-field="ticket_qttperuser" bindinput="onChange"></input>
                 </wux-field>
             </wux-cell>
             <wux-cell wx:if="{{ticket.type != 'addpoint'}}">
                 <wux-field name="qty">
                     <!-- <wux-input label="Qty total" type="number" data-field="quantity" bind:change="onChange" /> -->
-                    <input placeholder="Qty total (Leave empty for unlimited)" type="number" data-field="quantity" bindinput="onChange" value="{{ticket.quantity}}"></input>
+                    <input placeholder="Qty total (Leave empty for unlimited)" type="number" data-field="quantity"
+                        bindinput="onChange" value="{{ticket.quantity}}"></input>
                 </wux-field>
             </wux-cell>
             <wux-cell wx:if="{{ticket.type == 'addpoint'}}">
                 <wux-field name="point">
                     <!-- <wux-input label="Point to get" type="number" data-field="point_toget" bind:change="onChange" /> -->
-                    <input placeholder="Point to get" type="number" data-field="point_toget" bindinput="onChange"></input>
+                    <input placeholder="Point to get" type="number" data-field="point_toget"
+                        bindinput="onChange"></input>
                 </wux-field>
             </wux-cell>
             <wux-cell wx:if="{{ticket.type == 'sell'}}">
@@ -55,8 +59,9 @@
             </wux-cell>
             <wux-cell title="Conditions">
                 <wux-field name="conditions">
-                    <textarea rows="3" placeholder="Write here" data-field="conditions" bindinput="onChange" wx:if="{{!calendar}}" />
-                </wux-field>
+                    <textarea rows="3" placeholder="Write here" data-field="conditions" bindinput="onChange"
+                        wx:if="{{!calendar}}" />
+                    </wux-field>
             </wux-cell>
         </wux-cell-group>
         <wux-cell-group title="Picture">
@@ -76,7 +81,12 @@
         </wux-cell-group>
 
         <view class="btn-area text-center">
-            <button formType="submit" class="cu-btn round bg-blue">Choose place or event for the ticket</button>
+            <button wx:if="{{ticket.related_entry > 0}}" formType="submit" class="cu-btn round bg-blue">
+               Create ticket
+            </button>
+            <button wx:else formType="submit" class="cu-btn round bg-blue">
+                    Choose place or event for the ticket
+            </button>
         </view>
     </form>
 </view>

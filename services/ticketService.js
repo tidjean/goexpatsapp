@@ -4,7 +4,7 @@ var user = require('user.js')
 function buy(mid, nb, fnRet) {
     app.loading()
 
-    user.getUser(function(userData) {
+    user.getUser(function (userData) {
         if (userData.account != 'registered') {
             wx.hideLoading()
             wx.hideNavigationBarLoading()
@@ -34,7 +34,7 @@ function buy(mid, nb, fnRet) {
                 data: data,
                 header: {},
                 method: 'POST',
-                success: function(resPrepaid) {
+                success: function (resPrepaid) {
                     if (resPrepaid.data.success) {
 
                         var nonceStr = makeid()
@@ -46,19 +46,19 @@ function buy(mid, nb, fnRet) {
                             package: resPrepaid.data.obj.package,
                             signType: 'MD5',
                             paySign: resPrepaid.data.obj.paySign,
-                            success: function(resPayed) {
+                            success: function (resPayed) {
 
                                 wx.showModal({
                                     title: 'Transaction succeed',
                                     content: 'Thank you for your purchase you will find your ticket in the Wallet.',
                                     showCancel: false,
                                     confirmText: "Ok",
-                                    success: function(res2) {
+                                    success: function (res2) {
                                         app.refresh()
                                     }
                                 })
                             },
-                            fail: function(res) {},
+                            fail: function (res) {},
                         })
                     } else {
                         app.loading(false)
@@ -70,7 +70,7 @@ function buy(mid, nb, fnRet) {
                         })
                     }
                 },
-                fail: function(res) {
+                fail: function (res) {
                     wx.hideLoading()
                     wx.hideNavigationBarLoading()
                 },
@@ -95,7 +95,7 @@ function claim(mid, claimLeft) {
 
             app.callApi({
                 url: 'object=ticket&action=getClaim',
-                success: function(resClaim) {
+                success: function (resClaim) {
                     var claims = resClaim.data.obj.nb
                     if (claims <= 0) {
                         wx.showModal({
@@ -114,13 +114,13 @@ function claim(mid, claimLeft) {
 
                             confirmText: 'Ok',
 
-                            success: function(res) {
+                            success: function (res) {
 
                                 if (res.confirm) {
 
                                     app.loading()
 
-                                    user.getUser(function(userData) {
+                                    user.getUser(function (userData) {
 
                                         if (userData.account != 'registered') {
 
@@ -136,7 +136,7 @@ function claim(mid, claimLeft) {
 
                                                 showCancel: false,
 
-                                                success: function(res) {
+                                                success: function (res) {
 
                                                     if (res.confirm) {
 
@@ -158,7 +158,7 @@ function claim(mid, claimLeft) {
 
                                                 url: 'object=ticket&action=claim&id=' + mid,
 
-                                                success: function(res) {
+                                                success: function (res) {
 
                                                     app.loading(false)
 
@@ -184,7 +184,7 @@ function claim(mid, claimLeft) {
 
                                                             confirmText: 'Ok',
 
-                                                            success: function(res) {
+                                                            success: function (res) {
 
                                                                 app.navigate2({
 
@@ -194,9 +194,9 @@ function claim(mid, claimLeft) {
 
                                                             },
 
-                                                            fail: function(res) {},
+                                                            fail: function (res) {},
 
-                                                            complete: function(res) {},
+                                                            complete: function (res) {},
 
                                                         })
 
@@ -213,8 +213,8 @@ function claim(mid, claimLeft) {
                                 }
 
                             },
-                            fail: function(res) {},
-                            complete: function(res) {},
+                            fail: function (res) {},
+                            complete: function (res) {},
                         })
                     }
                 }
@@ -223,5 +223,44 @@ function claim(mid, claimLeft) {
     })
 }
 
-module.exports.buy = buy;
-module.exports.claim = claim;
+function create(ticket, fnExec) {
+    app.loading()
+    if (ticket.type == 'addpoint') {
+        ticket.quantity = -1
+    }
+    app.callApi({
+        url: 'object=ticket&action=add',
+        data: {
+            ticket
+        },
+        method: 'POST',
+        success(res) {
+            const uploadTask1 = wx.uploadFile({
+                url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=ticket&action=addPicture&mid=' + res.data.obj.id,
+                filePath: ticket.image[0],
+                name: 'file',
+                success: function (res) {
+                    app.loading(false)
+                    var data = JSON.parse(res.data)
+                    if (data.success == false) {
+                        wx.showModal({
+                            title: 'Error',
+                            content: data.message,
+                            confirmText: 'Ok',
+                            showCancel: false,
+                        })
+                    } else {
+                        var page = getCurrentPages()[getCurrentPages().length - 1]
+                        page.setData({
+                            notification: true,
+                            redirection: '/pages/tickets/tikets'
+                        })
+                    }
+                },
+            })
+        }
+    })
+}
+module.exports.buy = buy
+module.exports.claim = claim
+module.exports.create = create
