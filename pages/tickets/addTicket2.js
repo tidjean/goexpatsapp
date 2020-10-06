@@ -24,7 +24,7 @@ Page({
         var ticket = wx.getStorageSync('ticket')
         ticket.related_entry = e.currentTarget.dataset.id
         wx.setStorageSync('ticket', ticket)
-        ticketService.create()
+        ticketService.create(ticket)
     },
 
 

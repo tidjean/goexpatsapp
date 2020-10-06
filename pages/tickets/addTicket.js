@@ -230,7 +230,6 @@ Page({
             }
         })
 
-        console.log(options, typeof options.lid)
         if (typeof options.lid != 'undefined') {
             var ticket = that.data.ticket
             ticket.related_entry = options.lid
