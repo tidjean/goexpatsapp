@@ -28,7 +28,7 @@ Page({
         var uid = this.data.uid
 
         wx.showNavigationBarLoading({})
-        
+
         this.setData({
             message: '',
             messages: this.data.messages,
@@ -57,7 +57,7 @@ Page({
         that.setData({
             focus: true
         })
-        
+
         user.getUser(userData => {
             this.data.messages.push({
                 message,
@@ -66,6 +66,9 @@ Page({
                 user: {
                     userImg: userData.userImg
                 }
+            })
+            that.setData({
+                messages: that.data.messages
             })
         })
 
