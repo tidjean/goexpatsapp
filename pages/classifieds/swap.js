@@ -185,7 +185,6 @@ Page({
         var that = this
         var item2 = {}
 
-        console.log(this.data.indexItem)
         if (this.data.items.length > this.data.indexItem + 1) {
             item2 = this.data.items[this.data.indexItem + 1]
         } else {

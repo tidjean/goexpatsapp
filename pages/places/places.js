@@ -262,7 +262,6 @@ Page({
 			return n.indexOf('.') != -1
 		}
 
-		console.log(latitude, isFloat(latitude), longitude, isFloat(longitude))
 		if (latitude != 0 && longitude != 0 && isFloat(latitude) && isFloat(longitude)) {
 			that.data.markers.push({
 				id: id,

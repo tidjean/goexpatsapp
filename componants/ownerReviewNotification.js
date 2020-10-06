@@ -29,10 +29,7 @@ Component({
     methods: {
         ask(){
             wx.requestSubscribeMessage({
-                tmplIds: [app.globalData.subscription['comment_received']],
-                complete: function (res) {
-                    console.log(res)
-                }
+                tmplIds: [app.globalData.subscription['comment_received']]
             })
         }
     }

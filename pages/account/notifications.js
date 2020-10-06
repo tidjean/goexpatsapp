@@ -10,7 +10,6 @@ Page({
         support:app.globalData.support
     },
     goNotificaion(e) {
-        console.log(e.currentTarget.dataset)
         if (e.currentTarget.dataset.type == 'message') {
             app.navigate2({
               url: '/pages/messages/message?uid=' + e.currentTarget.dataset.id,

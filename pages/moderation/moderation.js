@@ -11,7 +11,6 @@ Page({
 
     },
     copyClipboard(e) {
-        console.log(e)
         wx.setClipboardData({
             data: e.currentTarget.dataset.infos,
         })
@@ -62,7 +61,6 @@ Page({
         var id = e.currentTarget.dataset.id
         listingService.moderateClaim(id, 0, res => {
             listingService.getModeration(m => {
-                console.log('mmmmm', m)
                 that.setData({
                     entries: m
                 })

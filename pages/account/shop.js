@@ -35,7 +35,6 @@ Page({
         })
     },
     changeSwap(e) {
-        console.log(e)
         var that = this
         app.loading()
         var status = e.currentTarget.dataset.status

@@ -178,7 +178,6 @@ Page({
         })
     },
     isAnonymous(e) {
-        console.log(e)
         var s = wx.getStorageSync('dataPost')
         s.anonymous = e.detail.value
         wx.setStorageSync('dataPost', s)
@@ -469,7 +468,6 @@ Page({
     },
     readmoreCharity(e){
         var url = e.currentTarget.dataset.url
-        console.log(url)
         var domaine = app.globalData.subDomain
         app.navigate2({
             url: '/pages/page/iframe?url=https://' + domaine + '.goexpats.com/'+ url,

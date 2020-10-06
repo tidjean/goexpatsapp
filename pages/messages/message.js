@@ -36,16 +36,12 @@ Page({
         })
 
         wx.requestSubscribeMessage({
-            tmplIds: [app.globalData.subscription['message']],
-            complete: function (res) {
-                console.log(res)
-            }
+            tmplIds: [app.globalData.subscription['message']]
         })
 
         wx.getSetting({
             withSubscriptions: true,
             success(res) {
-                console.log(res)
                 if (res.subscriptionsSetting.mainSwitch == false || (typeof res.subscriptionsSetting[app.globalData.subscription['message']] != 'undefined' && res.subscriptionsSetting[app.globalData.subscription['message']] == 'reject')) {
                     that.setData({
                         showNoNotification: true

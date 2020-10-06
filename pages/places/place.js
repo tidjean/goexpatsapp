@@ -30,10 +30,7 @@ Page({
             wx.getSetting({
                 withSubscriptions: true,
                 success(res) {
-                    console.log(res)
                     if (res.subscriptionsSetting.mainSwitch == false || (typeof res.subscriptionsSetting[app.globalData.subscription['comment_received']] != 'undefined' && res.subscriptionsSetting[app.globalData.subscription['message']] == 'reject')) {
-                        console.log('noPermission')
-
                         that.setData({
                             showNoNotification: true
                         })
@@ -54,9 +51,6 @@ Page({
                 }
             })
         }
-    },
-    tap(e) {
-        console.log('iiii', e)
     },
     goGroup: function () {
         app.navigate2({

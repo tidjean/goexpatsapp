@@ -83,7 +83,6 @@ Component({
                         data: data,
                         method: 'POST',
                         success: function (res) {
-                            console.log(res)
                             if (res.data.success) {
                                 wx.showModal({
                                     title: 'Thank you',

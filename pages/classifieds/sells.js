@@ -43,7 +43,6 @@ Page({
         var that = this
         var filter = e.currentTarget.dataset.sort
         if (filter == 'price') {
-            console.log(that, that.data, that.data.sort)
             switch (that.data.sort) {
                 case 'priceAsc':
                     filter = 'priceDes'

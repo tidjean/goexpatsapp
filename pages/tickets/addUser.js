@@ -14,7 +14,6 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad: function(options) {
-        console.log('-----', options)
         user.getUser(function(user) {
             if (user.account != 'registered') {
                 wx.hideLoading()
@@ -36,7 +35,6 @@ Page({
                 app.callApi({
                     url: 'object=ticket&action=addUser&id=' + options.id,
                     success: function(res) {
-                        console.log(res)
                         if (res.data.success) {
                             wx.showModal({
                                 title: 'Success/成功',
@@ -55,13 +53,9 @@ Page({
                                 content: res.data.message,
                                 showCancel: false,
                                 confirmText: 'Ok',
-                                success: function(res) {
-                                    console.log('asdfa')
+                                success: function() {
                                     app.navigate2({
-                                        url: '/pages/tickets/tikets',
-                                        fail: function(res) {
-                                            console.log(res)
-                                        }
+                                        url: '/pages/tickets/tikets'
                                     })
                                 },
                             })

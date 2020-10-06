@@ -335,7 +335,7 @@
                 <view class='bulle'>
                     <view class="desc_summary {{collapse}}">
                         <view class="overlay_desc"></view>
-                        <rich-text id="desc" nodes="{{place.introtext}}" bindtap="tap">
+                        <rich-text id="desc" nodes="{{place.introtext}}">
                         </rich-text>
                     </view>
                     <view class="separator "></view>

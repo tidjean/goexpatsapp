@@ -93,6 +93,9 @@ Page({
             ticket
         })
 
+        if (field == 'price') {
+            ticket.price = v * 100
+        }
         if (field == 'price' || field == 'point_toget') {
             return {
                 value: v,
@@ -107,7 +110,6 @@ Page({
     },
     addPicture() {
         var that = this
-        console.log('asdfasfdas')
         wx.chooseImage({
             count: 1,
             sizeType: ['original', 'compressed'],
@@ -189,6 +191,9 @@ Page({
                     showCancel: false
                 })
             } else {
+                if (ticket.price > 0 ){
+                    ticket.price = ticket.price / 100
+                }
                 if (typeof ticket.related_entry != 'undefined') {
                     ticketService.create(ticket)
                 } else {

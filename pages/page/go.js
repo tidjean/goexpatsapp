@@ -13,15 +13,8 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad: function(options) {
-        var that = this
+        app.loading()
 
-        wx.showLoading({
-            title: 'Loading',
-            mask: true,
-        })
-        wx.showNavigationBarLoading()
-
-        console.log(options)
         if (options.id == -1) {
             wx.redirectTo({
                 url: '../account/account',

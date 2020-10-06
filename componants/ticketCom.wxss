@@ -30,7 +30,7 @@
 }
 
 .title {
-    width: 90%;
+    width: 100%;
     position: absolute;
     top: 4vw;
     padding: 10rpx 20rpx;
@@ -39,7 +39,7 @@
 }
 
 .title2 {
-    width: 90%;
+    width: 100%;
     position: absolute;
     top: 13vw;
     padding: 10rpx 20rpx;

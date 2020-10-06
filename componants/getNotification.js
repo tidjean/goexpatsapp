@@ -72,9 +72,6 @@ Component({
                                     url: '../index/index',
                                 })
                             }
-                        },
-                        complete: function (res) {
-                            console.log(res)
                         }
                     })
                 }

@@ -31,25 +31,6 @@ Page({
             })
         })
     },
-    // bindGetUserInfo: function (e) {
-    //     var that = this
-    //     app.loading()
-    //     app.user = null
-    //     console.log(e)
-    //     if (e.detail.userInfo) {
-    //         user.getUser(function (userData) {
-    //             if (userData.account == 'noregistered') {
-    //                 that.createAccount()
-    //             } else {
-    //                 that.setData({
-    //                     user: userData
-    //                 })
-    //             }
-    //         })
-    //     } else {
-    //         app.loading(false)
-    //     }
-    // },
 
     /**
      * 生命周期函数--监听页面加载

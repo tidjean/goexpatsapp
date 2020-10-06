@@ -66,14 +66,7 @@ Page({
                     })
                 } else {
                     app.navigate2({
-                        url: '/' + res.path,
-                        success: function (res) {
-                            console.log(res)
-                        },
-                        fail: function (res) {
-                            console.log(res)
-                        },
-                        complete: function (res) {},
+                        url: '/' + res.path
                     })
                 }
             }
