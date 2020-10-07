@@ -163,12 +163,8 @@
                     </rich-text>
                 </view>
                 <view class="separator "></view>
-                <button bindtap='goWechatDesc' wx:if='{{classified.readmoreWechat}}'>
-                    <image src="/pictures/buttons/readmore.png"></image> Read more
-                </button>
-                <button bindtap='uncollapse' wx:elif='{{collapse == "collapse"}}'>
-                    <image src="/pictures/buttons/readmore.png"></image> Read more
-                </button>
+                <button bindtap='goWechatDesc' wx:if='{{classified.readmoreWechat}}'>Read more</button>
+                <button bindtap='uncollapse' wx:elif='{{collapse == "collapse"}}'>Read more</button>
             </view>
         </view>
         <view class="separator"></view>

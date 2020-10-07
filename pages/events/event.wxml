@@ -96,9 +96,12 @@
             <wux-divider show-text="{{ false }}" />
 
             <view class="text-center " wx:if="{{event.owner || user.is_admin}}">
-                <view class="cu-btn round lines-blue" bindtap="manage">
+                <button class="cu-btn round lines-blue sm margin-right-sm" bindtap="manage">
                     <text class="cuIcon-settingsfill"></text><text class="text-sm">Manage</text>
-                </view>
+                </button>
+                <button class="cu-btn round lines-blue sm" bindtap="addTicket">
+                    <text class="cuIcon-ticket"></text><text class="text-sm">Add promo or fidelity card</text>
+                </button>
             </view>
         </view>
         <wux-divider show-text="{{ false }}" />
@@ -266,11 +269,11 @@
                     <view class="separator "></view>
                     <view class="wux-text--center">
                         <button bindtap='goWechatDesc' wx:if='{{event.readmoreWechat}}' class="cu-btn round lines-blue">
-                            <image src="/pictures/buttons/readmore.png"></image> Read more
+                            Read more
                         </button>
                         <button bindtap='uncollapse' wx:elif='{{collapse == "collapse"}}'
                             class="cu-btn round lines-blue">
-                            <image src="/pictures/buttons/readmore.png"></image> Read more
+                            Read more
                         </button>
                     </view>
                 </view>

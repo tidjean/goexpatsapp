@@ -345,7 +345,8 @@ Component({
 					nbNotic: parseInt(nb.notification) + parseInt(nb.message) + parseInt(nb.stuff),
 					nbMessage: parseInt(nb.message),
 					nbStuff: parseInt(nb.stuff),
-					nbNotification: parseInt(nb.notification)
+					nbNotification: parseInt(nb.notification),
+					nbModeration: parseInt(nb.moderation)
 				})
 			})
 
