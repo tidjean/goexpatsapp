@@ -1,17 +1,15 @@
 <wux-notification id="wux-notification" />
 <cu-custom isCustom isFull></cu-custom>
-
-<!--place.wxml-->
-<view class="loading" wx:if="{{ place == null }}">
-    <view class="separator"></view>
-    <image src="/pictures/loading.svg"></image>
-</view>
+<menu noShare="{{place.state}}"></menu>
 
 <reviewNotification showNoNotification="{{showNoNotification}}" askNotification="{{askNotification}}">
 </reviewNotification>
 
+<view class="loading" wx:if="{{ place == null }}">
+    <view class="separator"></view>
+    <image src="/pictures/loading.svg"></image>
+</view>
 <view class="container" wx:if="{{place.id}}" bindtouchstart="checkNotification">
-    <menu noShare="{{place.state}}"></menu>
     <login display="{{login}}" content="Please login to manage your content." quit />
 
     <view class='moderation1' bindtap='moderations' data-state="1" wx:if="{{user.is_admin && place.state == 0}}">

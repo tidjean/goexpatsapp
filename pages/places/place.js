@@ -545,7 +545,16 @@ Page({
         })
     },
     claim() {
-        listingService.claim(this.data.place.id)
+        var that = this
+        user.getUser(function (userData) {
+            if (userData.uid < 2) {
+                that.setData({
+                    login: true
+                })
+            } else {
+                listingService.claim(this.data.place.id)
+            }
+        })
     },
     /**
      * 生命周期函数--监听页面加载

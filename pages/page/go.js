@@ -12,12 +12,12 @@ Page({
     /**
      * Lifecycle function--Called when page load
      */
-    onLoad: function(options) {
+    onLoad: function (options) {
         app.loading()
 
         if (options.id == -1) {
             wx.redirectTo({
-                url: '../account/account',
+                url: 'pages/index/index',
             })
         } else if (typeof options.type != 'undefined' && options.type == 'ticket') {
             wx.redirectTo({
@@ -26,7 +26,7 @@ Page({
         } else {
             app.callApi({
                 url: 'object=content&action=getRedirect&id=' + options.id,
-                success: function(res) {
+                success: function (res) {
                     var returnData = res.data.obj;
                     var urlR = '';
                     if (typeof options.wv != 'undefined' && options.wv == 1 && returnData.readmoreWechat != '') {
@@ -56,12 +56,12 @@ Page({
                         url: urlR
                     })
                 },
-                fail: function(res) {
+                fail: function (res) {
                     wx.redirectTo({
                         url: '../account/account'
                     })
                 },
-                complete: function(res) {},
+                complete: function (res) {},
             })
         }
     },
@@ -69,49 +69,49 @@ Page({
     /**
      * Lifecycle function--Called when page is initially rendered
      */
-    onReady: function() {
+    onReady: function () {
 
     },
 
     /**
      * Lifecycle function--Called when page show
      */
-    onShow: function() {
+    onShow: function () {
 
     },
 
     /**
      * Lifecycle function--Called when page hide
      */
-    onHide: function() {
+    onHide: function () {
 
     },
 
     /**
      * Lifecycle function--Called when page unload
      */
-    onUnload: function() {
+    onUnload: function () {
 
     },
 
     /**
      * Page event handler function--Called when user drop down
      */
-    onPullDownRefresh: function() {
+    onPullDownRefresh: function () {
 
     },
 
     /**
      * Called when page reach bottom
      */
-    onReachBottom: function() {
+    onReachBottom: function () {
 
     },
 
     /**
      * Called when user click on the top right corner to share
      */
-    onShareAppMessage: function() {
+    onShareAppMessage: function () {
 
     }
 })

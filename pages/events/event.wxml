@@ -1,15 +1,15 @@
 <wux-notification id="wux-notification" />
 <cu-custom isCustom isFull></cu-custom>
-<!--event.wxml-->
-<view class="loading" wx:if="{{event==null }}">
-    <image src="/pictures/loading.svg"></image>
-</view>
+<menu noShare="{{event.state}}"></menu>
 
 <reviewNotification showNoNotification="{{showNoNotification}}" askNotification="{{askNotification}}">
 </reviewNotification>
 
-<view class="container" wx:if="{{event.title}}" bindtouchstart="checkNotification">
-    <menu noShare="{{event.state}}"></menu>
+<view class="loading" wx:if="{{event==null}}">
+    <view class="separator"></view>
+    <image src="/pictures/loading.svg"></image>
+</view>
+<view class="container" wx:else bindtouchstart="checkNotification">
     <login display="{{login}}" content="Please login to manage your content." quit />
 
     <view style="width:100%" wx:if="{{event.pictures.length}}" class="showPicture">
@@ -95,6 +95,12 @@
             <review-inline lid="{{event.id}}" wx:if="{{!event.reviewed}}" />
             <wux-divider show-text="{{ false }}" />
 
+            <view class="text-center " wx:if="{{!place.owner}}">
+                <button class="cu-btn round lines-blue sm" bindtap="claim">
+                    <text class="cuIcon-shopfill"></text><text class="text-xxs">Claim</text>
+                </button>
+                <wux-divider show-text="{{ false }}" />
+            </view>
             <view class="text-center " wx:if="{{event.owner || user.is_admin}}">
                 <button class="cu-btn round lines-blue sm margin-right-sm" bindtap="manage">
                     <text class="cuIcon-settingsfill"></text><text class="text-sm">Manage</text>

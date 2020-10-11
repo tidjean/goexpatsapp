@@ -1,5 +1,6 @@
 <wux-notification id="wux-notification" />
 <cu-custom isCustom isFull></cu-custom>
+<menu noShare="{{classified.state}}" market="{{classified.jr_typeclas == 'second-hand-sales'}}"></menu>
 
 <reviewNotification showNoNotification="{{showNoNotification}}" askNotification="{{askNotification}}">
 </reviewNotification>
@@ -24,8 +25,11 @@
     </view>
 </wux-popup>
 
-<view class="cont_classified" wx:if="{{classified.title}}" bindtouchstart="checkNotification">
-    <menu noShare="{{classified.state}}" market="{{classified.jr_typeclas == 'second-hand-sales'}}"></menu>
+<view class="loading" wx:if="{{ classified == null }}">
+    <view class="separator"></view>
+    <image src="/pictures/loading.svg"></image>
+</view>
+<view class="cont_classified" wx:else bindtouchstart="checkNotification">
     <login display="{{login}}" content="Please login to be abble to make purchases." quit />
     <view class='moderation1' bindtap='moderations' data-state="1" wx:if="{{user.is_admin && classified.state == 0}}">
         <view class="cu-btn round">

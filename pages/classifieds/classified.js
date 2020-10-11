@@ -9,7 +9,7 @@ Page({
 	 * 页面的初始数据
 	 */
 	data: {
-		classified: {},
+		classified: null,
 	},
 	checkNotification() {
 		var that = this
@@ -355,8 +355,6 @@ Page({
 		console.log('id:::', options.id)
 
 		var that = this
-		app.loading()
-
 		that.setData({
 			urlApi: app.globalData.urlApi
 		})

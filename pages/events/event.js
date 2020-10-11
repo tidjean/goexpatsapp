@@ -14,6 +14,7 @@ Page({
         currentTab: 'infos',
         longTitle: 'short',
         user: {},
+        event: null,
         counterDone: true,
         classColapseAttending: 'close',
         load: true,
@@ -464,6 +465,18 @@ Page({
     addTicket() {
         app.navigate2({
             url: '/pages/tickets/addTicket?lid=' + this.data.event.id
+        })
+    },
+    claim() {
+        var that = this
+        user.getUser(function (userData) {
+            if (userData.uid < 2) {
+                that.setData({
+                    login: true
+                })
+            } else {
+                listingService.claim(this.data.event.id)
+            }
         })
     },
     /**
