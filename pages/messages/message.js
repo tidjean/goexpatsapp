@@ -12,11 +12,12 @@ Page({
         messages: [],
         message: "",
         doInterval: true,
-        focus: false,
+        focus: true,
         showNoNotification: false,
         version: Math.floor((Math.random() * 100) + 1)
     },
     changeMessage(e) {
+        console.log(e)
         this.setData({
             message: e.detail.value,
             focus: true
