@@ -87,7 +87,7 @@ Page({
 
                                     //send to the server
                                     uploadTask[i] = wx.uploadFile({
-                                        url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=add&listing_id=' + dataPost.listing_id + '&review_id=' + res.data.obj.id + '&user_id=' + userData.uid + '&type=review&i=' + i,
+                                        url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=add&listing_id=' + dataPost.listing_id + '&review_id=' + res.data.obj.id + '&user_id=' + userData.uid + '&type=review&i=' + i + '&code=' + userData.wechatId,
                                         filePath: that.data.images[i],
                                         name: 'file',
                                         success: function (res) {
