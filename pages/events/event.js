@@ -1,4 +1,5 @@
 var user = require('../../services/user.js')
+var listingService = require('../../services/listingService.js')
 var app = getApp()
 
 Page({
@@ -469,7 +470,7 @@ Page({
     },
     claim() {
         var that = this
-        user.getUser(function (userData) {
+    user.getUser(userData => {
             if (userData.uid < 2) {
                 that.setData({
                     login: true

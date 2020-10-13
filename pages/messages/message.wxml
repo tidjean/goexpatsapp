@@ -43,7 +43,7 @@
             <text class="cuIcon-keyboard text-grey"></text>
         </view>
         <input class="solid-bottom" :adjust-position="false" maxlength="300" cursor-spacing="10"
-            bindinput="changeMessage" value="{{message}}" confirm-type="send" bindconfirm="send" auto-focus  confirm-hold></input>
+            bindinput="changeMessage" value="{{message}}" confirm-type="send" bindconfirm="send" confirm-hold></input>
         <!-- <button class="cu-btn bg-green shadow" bindtap="send">Send</button> -->
     </view>
 </view>
