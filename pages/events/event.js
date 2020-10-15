@@ -470,13 +470,13 @@ Page({
     },
     claim() {
         var that = this
-    user.getUser(userData => {
+        user.getUser(userData => {
             if (userData.uid < 2) {
                 that.setData({
                     login: true
                 })
             } else {
-                listingService.claim(this.data.event.id)
+                listingService.claim(that.data.event.id)
             }
         })
     },

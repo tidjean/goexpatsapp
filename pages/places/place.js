@@ -552,7 +552,7 @@ Page({
                     login: true
                 })
             } else {
-                listingService.claim(this.data.place.id)
+                listingService.claim(that.data.place.id)
             }
         })
     },
