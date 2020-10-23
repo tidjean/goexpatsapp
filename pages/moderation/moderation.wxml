@@ -87,6 +87,9 @@
 					<navigator url="/pages/messages/message?uid={{art.user_id}}" class="cu-item arrow">
 						{{art.user.name}}
 					</navigator>
+					<view class="cu-item">
+						{{art.claim_text}}
+					</view>
 					<view class="cu-item text-center">
 						<button class="cu-btn round cuIcon-roundcheck lines-red" bindtap="cancelClaim" data-id="{{art.claim_id}}">Cancel</button>
 						<button class="cu-btn round cuIcon-roundclose lines-green" bindtap="confirmClaim" data-id="{{art.claim_id}}">Ok</button>

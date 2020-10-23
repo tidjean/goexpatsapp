@@ -1,0 +1,25 @@
+<button class="cu-btn round lines-blue sm" bindtap="showClaim">
+    <text class="cuIcon-shopfill"></text><text class="text-xxs">Claim</text>
+</button>
+
+<login display="{{login}}" content="Please login to claim." quit />
+
+<view class="cu-modal {{showModal==true?'show':''}}">
+    <view class="cu-dialog">
+        <view class="cu-bar bg-white justify-end">
+            <view class="content">Claim</view>
+            <view class="action" bindtap="hideModal">
+                <text class="cuIcon-close text-red"></text>
+            </view>
+        </view>
+        <view class="padding-xl">
+            <textarea wx:if="{{showModal==true}}" class="text-left padding-sm" autofocus placeholder="Write your contact and the raison why you claim." bindinput="tapText"></textarea>
+        </view>
+        <view class="cu-bar bg-white justify-end">
+            <view class="action">
+                <button class="cu-btn line-green text-green" bindtap="hideModal">Cancel</button>
+                <button class="cu-btn bg-green margin-left" bindtap="claim">Ok</button>
+            </view>
+        </view>
+    </view>
+</view>

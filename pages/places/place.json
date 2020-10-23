@@ -1,14 +1,8 @@
 {
     "usingComponents": {
-        "menu": "../../componants/menu",
-        "review": "../../componants/review",
-        "place": "../../componants/place",
-        "art": "../../componants/art",
-        "classified": "../../componants/classified",
-        "event": "../../componants/event",
-        "gallery": "../../componants/gallery",
         "review-inline": "../../componants/review-inline/review-inline",
         "ticket": "../../componants/ticketCom",
-        "reviewNotification": "../../componants/ownerReviewNotification"
+        "reviewNotification": "../../componants/ownerReviewNotification",
+        "claim": "../../componants/claim/claim"
     }
 }

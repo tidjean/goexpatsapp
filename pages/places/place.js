@@ -1,6 +1,5 @@
 var user = require('../../services/user.js')
 var placeService = require('../../services/placeService.js')
-var listingService = require('../../services/listingService.js')
 var app = getApp()
 
 // article.js
@@ -542,18 +541,6 @@ Page({
     addTicket() {
         app.navigate2({
             url: '/pages/tickets/addTicket?lid=' + this.data.place.id
-        })
-    },
-    claim() {
-        var that = this
-        user.getUser(function (userData) {
-            if (userData.uid < 2) {
-                that.setData({
-                    login: true
-                })
-            } else {
-                listingService.claim(that.data.place.id)
-            }
         })
     },
     /**

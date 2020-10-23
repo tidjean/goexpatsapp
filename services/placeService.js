@@ -1,10 +1,9 @@
 var app = getApp()
-// var user = require('user.js')
 
-function getPlace(id, fnExec = function() {}) {
+function getPlace(id, fnExec = function () {}) {
         app.callApi({
                 url: 'object=place&action=get&id=' + id,
-                success: function(res) {
+                success: function (res) {
                         if (res.data.success) {
                                 fnExec(res.data.obj)
                         } else {
@@ -13,7 +12,7 @@ function getPlace(id, fnExec = function() {}) {
                                         content: res.data.message,
                                         showCancel: false,
                                         confirmText: 'Ok',
-                                        success: function(res) {
+                                        success: function (res) {
                                                 wx.redirectTo({
                                                         url: '../index/index',
                                                 })
@@ -24,10 +23,10 @@ function getPlace(id, fnExec = function() {}) {
         })
 }
 
-function getReviews(id, fnExec = function() {}) {
+function getReviews(id, fnExec = function () {}) {
         app.callApi({
                 url: 'object=place&action=getReviews&id=' + id,
-                success: function(res) {
+                success: function (res) {
                         if (res.data.success) {
                                 fnExec(res.data.obj)
                         } else {
@@ -36,7 +35,7 @@ function getReviews(id, fnExec = function() {}) {
                                         content: res.data.message,
                                         showCancel: false,
                                         confirmText: 'Ok',
-                                        success: function(res) {
+                                        success: function (res) {
                                                 wx.redirectTo({
                                                         url: '../index/index',
                                                 })
@@ -47,15 +46,15 @@ function getReviews(id, fnExec = function() {}) {
         })
 }
 
-function getTags(fnExec = function() {}) {
+function getTags(fnExec = function () {}) {
         app.callApi({
                 url: 'object=place&action=getAllTags',
-                success: function(res) {
+                success: function (res) {
                         fnExec(res.data.obj)
                 }
         })
 }
 
-module.exports.getPlace = getPlace;
-module.exports.getReviews = getReviews;
-module.exports.getTags = getTags;
+module.exports.getPlace = getPlace
+module.exports.getReviews = getReviews
+module.exports.getTags = getTags

@@ -1,5 +1,5 @@
 var user = require('../../services/user.js')
-var listingService = require('../../services/listingService.js')
+var eventService = require('../../services/eventService.js')
 var app = getApp()
 
 Page({
@@ -466,18 +466,6 @@ Page({
     addTicket() {
         app.navigate2({
             url: '/pages/tickets/addTicket?lid=' + this.data.event.id
-        })
-    },
-    claim() {
-        var that = this
-        user.getUser(userData => {
-            if (userData.uid < 2) {
-                that.setData({
-                    login: true
-                })
-            } else {
-                listingService.claim(that.data.event.id)
-            }
         })
     },
     /**

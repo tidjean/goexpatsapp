@@ -10,10 +10,12 @@ function getModeration(fnExec = function () {}) {
     })
 }
 
-function claim(lid) {
+function claim(lid, text) {
     app.loading()
     app.callApi({
         url: 'object=content&action=claim&id=' + lid,
+        method: 'POST',
+        data: {text:text},
         success: function (res) {
             app.loading(false)
             if (res.data.success) {
