@@ -1,5 +1,6 @@
 // pages/tickets/ticket.js
 var user = require('../../services/user.js')
+var ticketService = require('../../services/ticketService.js')
 var app = getApp()
 
 Page({
@@ -8,31 +9,23 @@ Page({
      * 页面的初始数据
      */
     data: {
-        ticket: {
-            id: 11,
-            name: 'ticket1',
-            status: 'Expired',
-            nb_use: '1',
-            isAdmin: false,
-            user: {},
-            version: Math.floor((Math.random() * 100) + 1)
-        },
+        ticket: null,
         load: true,
         matrix: false
     },
-    showQr: function() {
+    showQr: function () {
         var that = this
         wx.previewImage({
             current: '', // 当前显示图片的http链接
             urls: [that.data.ticket.qrImage]
         })
     },
-    goPlace: function(event) {
+    goPlace: function (event) {
         app.navigate2({
             url: '../places/place?id=' + event.currentTarget.dataset.id
         })
     },
-    goEvent: function(event) {
+    goEvent: function (event) {
         app.navigate2({
             url: '../events/event?id=' + event.currentTarget.dataset.id
         })
@@ -46,7 +39,7 @@ Page({
         }
         app.callApi({
             url,
-            success: function(res) {
+            success: function (res) {
                 wx.previewImage({
                     current: '', // 当前显示图片的http链接
                     urls: [res.data.url]
@@ -76,7 +69,7 @@ Page({
     buy() {
         var that = this
         var ticket = require('../../services/ticketService.js')
-        ticket.buy(that.data.ticket.id, that.data.ticket.nb, function() {
+        ticket.buy(that.data.ticket.id, that.data.ticket.nb, function () {
             app.navigate2({
                 url: '../tickets/ticket?id=' + that.data.ticket.id
             })
@@ -87,7 +80,7 @@ Page({
         var that = this
         that.data.ticket.nb = e.detail.value
         this.setData({
-            ticket: that.data.ticket 
+            ticket: that.data.ticket
         })
     },
     onClosePopupTicket: function () {
@@ -95,7 +88,7 @@ Page({
             showBuyNumber: false
         })
     },
-    addTicket: function(e) {
+    addTicket: function (e) {
         var that = this
         if (that.data.ticket.left == 'Unlimited' || that.data.ticket.nb < that.data.ticket.left) {
             that.data.ticket.nb += 1;
@@ -104,7 +97,7 @@ Page({
             })
         }
     },
-    removeTicket: function(e) {
+    removeTicket: function (e) {
         var that = this
         if (that.data.ticket.nb > 1) {
             that.data.ticket.nb -= 1;
@@ -122,12 +115,12 @@ Page({
             showCancel: true,
             cancelText: 'No/不',
             confirmText: 'Yes/对',
-            success: function(res) {
+            success: function (res) {
                 if (res.confirm) {
                     app.loading()
                     app.callApi({
                         url: 'object=ticket&action=removeUser&id=' + that.data.ticket.id + '&uid=' + id,
-                        success: function(res) {
+                        success: function (res) {
                             app.loading(false)
                             var pages = getCurrentPages()
                             app.navigate2({
@@ -137,8 +130,8 @@ Page({
                     })
                 }
             },
-            fail: function(res) {},
-            complete: function(res) {},
+            fail: function (res) {},
+            complete: function (res) {},
         })
     },
     moderations(e) {
@@ -152,41 +145,54 @@ Page({
     },
     getTicket() {
         var that = this
-        app.loading()
         var url = 'object=ticket&action=get&id=' + this.data.ticket.id
         if (that.data.matrix) {
             url += 'object=ticket&action=get&id=' + this.data.ticket.id + '&matrix=1'
         }
         app.callApi({
             url: url,
-            success: function(res) {
+            success: function (res) {
                 res.data.obj.nb = 1
                 that.setData({
                     ticket: res.data.obj,
                 })
-                app.loading(false)
             }
+        })
+    },
+    chat(e) {
+        app.navigate2({
+            url: '/pages/messages/message?uid=' + e.currentTarget.dataset.uid
+        })
+    },
+    refund(e) {
+        wx.showModal({
+            cancelText: 'Cancel',
+            confirmText: 'Ok',
+            content: 'Are you sure?',
+            showCancel: true,
+            title: 'Confirm',
+            success: (result) => {
+                if (result.confirm) {
+                    var that = this
+                    ticketService.refound(e.currentTarget.dataset.tid, function () {
+                        that.getTicket()
+                    })
+                }
+            },
         })
     },
     /**
      * 生命周期函数--监听页面加载
      */
-    onLoad: function(options) {
+    onLoad: function (options) {
         var that = this
-        wx.showLoading({
-            title: 'Loading',
-            mask: true
-        })
-        wx.showNavigationBarLoading()
 
-        user.getUser(function(userData) {
+        user.getUser(function (userData) {
             that.setData({
                 user: userData
             })
             if (userData) {
                 if (userData.account != 'registered') {
-                    wx.hideLoading()
-                    wx.hideNavigationBarLoading()
                     that.setData({
                         login: true
                     })
@@ -194,7 +200,6 @@ Page({
                     that.setData({
                         user: userData
                     })
-                    app.loading()
                     var url = 'object=ticket&action=get&id=' + options.id
                     if (typeof options.mid != 'undefined') {
                         url += 'object=ticket&action=get&id=' + options.mid + '&matrix=1'
@@ -204,12 +209,11 @@ Page({
                     }
                     app.callApi({
                         url: url,
-                        success: function(res) {
+                        success: function (res) {
                             res.data.obj.nb = 1
                             that.setData({
                                 ticket: res.data.obj,
                             })
-                            app.loading(false)
                         }
                     })
                 }
@@ -224,7 +228,7 @@ Page({
     /**
      * 生命周期函数--监听页面初次渲染完成
      */
-    onReady: function() {
+    onReady: function () {
         this.setData({
             load: false
         })
@@ -233,7 +237,7 @@ Page({
     /**
      * 生命周期函数--监听页面显示
      */
-    onShow: function() {
+    onShow: function () {
         var that = this
         if (!this.data.load) {
             that.getTicket()
@@ -243,50 +247,50 @@ Page({
     /**
      * 生命周期函数--监听页面隐藏
      */
-    onHide: function() {
+    onHide: function () {
 
     },
 
     /**
      * 生命周期函数--监听页面卸载
      */
-    onUnload: function() {
+    onUnload: function () {
 
     },
 
     /**
      * 页面相关事件处理函数--监听用户下拉动作
      */
-    onPullDownRefresh: function() {
+    onPullDownRefresh: function () {
 
     },
 
     /**
      * 页面上拉触底事件的处理函数
      */
-    onReachBottom: function() {
+    onReachBottom: function () {
 
     },
 
     /**
      * 用户点击右上角分享
      */
-    onShareAppMessage: function() {
+    onShareAppMessage: function () {
         return {
             title: 'Wallet',
             imageUrl: '/pictures/menu/wallet.png',
             path: '/pages/tickets/tikets',
-            success: function(res) {},
-            fail: function(res) {}
+            success: function (res) {},
+            fail: function (res) {}
         }
     },
-    onShareTimeline: function() {
+    onShareTimeline: function () {
         return {
             title: 'Wallet',
             imageUrl: '/pictures/menu/wallet.png',
             path: '/pages/tickets/tikets',
-            success: function(res) {},
-            fail: function(res) {}
+            success: function (res) {},
+            fail: function (res) {}
         }
     }
 })

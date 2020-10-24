@@ -102,109 +102,56 @@ function claim(mid, claimLeft) {
                             title: claims + 'claim(s) left',
                             content: 'After claiming this voucher you will have ' + (claims - 1) + ' left to claim.',
                             showCancel: true,
-
                             cancelText: 'No',
-
                             confirmText: 'Ok',
-
                             success: function (res) {
-
                                 if (res.confirm) {
-
                                     app.loading()
-
                                     user.getUser(function (userData) {
-
                                         if (userData.account != 'registered') {
-
                                             app.loading(false)
-
                                             wx.showModal({
-
                                                 title: 'Account does not exist',
-
                                                 content: 'Please create an account before make your purchase.',
-
                                                 confirmText: "Ok",
-
                                                 showCancel: false,
-
                                                 success: function (res) {
-
                                                     if (res.confirm) {
-
                                                         app.navigate2({
-
                                                             url: '../account/account'
-
                                                         })
-
                                                     }
-
                                                 }
-
                                             })
-
                                         } else {
-
                                             app.callApi({
-
                                                 url: 'object=ticket&action=claim&id=' + mid,
-
                                                 success: function (res) {
-
                                                     app.loading(false)
-
-
-
                                                     if (res.data.success) {
-
                                                         app.navigate2({
-
                                                             url: '/pages/tickets/ticket?id=' + res.data.obj.id,
-
                                                         })
-
                                                     } else {
-
                                                         wx.showModal({
-
                                                             title: 'Error',
-
                                                             content: res.data.message,
-
                                                             showCancel: false,
-
                                                             confirmText: 'Ok',
-
                                                             success: function (res) {
-
                                                                 app.navigate2({
-
                                                                     url: '/pages/tickets/tikets',
-
                                                                 })
-
                                                             },
-
                                                             fail: function (res) {},
-
                                                             complete: function (res) {},
-
                                                         })
-
                                                     }
-
                                                 }
-
                                             })
-
                                         }
-
                                     })
-
                                 }
-
                             },
                             fail: function (res) {},
                             complete: function (res) {},
@@ -228,7 +175,7 @@ function create(ticket, fnExec) {
         },
         method: 'POST',
         success(res) {
-            const uploadTask1 = wx.uploadFile({
+            wx.uploadFile({
                 url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=ticket&action=addPicture&mid=' + res.data.obj.id,
                 filePath: ticket.image[0],
                 name: 'file',
@@ -254,6 +201,36 @@ function create(ticket, fnExec) {
         }
     })
 }
+
+function refound(tid, funExec = function () {}) {
+    app.loading()
+    app.callApi({
+        url: 'object=ticket&action=refound&tid=' + tid,
+        success: function (res) {
+            app.loading(false)
+            if (res.data.success) {
+                app.navigate2({
+                    url: '/pages/tickets/tikets',
+                })
+            } else {
+                wx.showModal({
+                    title: 'Error',
+                    content: res.data.message,
+                    showCancel: false,
+                    confirmText: 'Ok',
+                    success: function (res) {
+                        app.navigate2({
+                            url: '/pages/tickets/tikets',
+                        })
+                    },
+                    fail: function (res) {},
+                    complete: function (res) {},
+                })
+            }
+        }
+    })
+}
 module.exports.buy = buy
 module.exports.claim = claim
 module.exports.create = create
+module.exports.refound = refound

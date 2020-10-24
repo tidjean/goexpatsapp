@@ -3,7 +3,12 @@
 <menu></menu>
 <login display="{{login}}" content="Please login to access your wallet." />
 
-<view class="container">
+<view class="loading" wx:if="{{ticket.id == null}}">
+    <view class="separator"></view>
+    <image src="/pictures/loading.svg"></image>
+</view>
+
+<view class="container" wx:else>
 
     <view class='moderation1' bindtap='moderations' data-state="1" wx:if="{{user.is_admin && ticket.publish == 0}}">
         <view class="cu-btn round">
@@ -34,7 +39,10 @@
             <view class="title">
                 {{ticket.listing.title}} - {{ticket.title}}
             </view>
-            <user user="{{ticket.contact.owner}}"></user>
+
+            <view class="padding-sm">
+                <user user="{{ticket.contact.owner}}"></user>
+            </view>
             <view class="cond">
                 Conditions : {{ticket.condition}}
             </view>
@@ -104,10 +112,29 @@
     <view class="separator"></view>
 
     <view wx:if="{{isAdmin}}">
-        <view>Wechat id : {{ticket.contact.wechatid}}</view>
-        <view>Email : {{ticket.contact.email}}</view>
-        <view>Name : {{ticket.contact.name}}</view>
-        
+        <view class="bulle">
+            <view>Wechat id : {{ticket.contact.wechatid}}</view>
+            <view>Email : {{ticket.contact.email}}</view>
+            <view>Name : {{ticket.contact.name}}</view>
+        </view>
+        <view class="separator"></view>
+
+        <view class="cu-card article no-card" wx:for="{{ticket.listTicket}}" wx:key="$index">
+            <view class="cu-item shadow">
+                <view class="title">
+                    <view class="text-cut">{{item.user.name}} ({{item.quantity}}) <text wx:if="{{item.status == -3}}" class="cu-tag round bg-red">Refounded</text></view>
+                </view>
+                <view class="content">
+                    <view class="desc">
+                        <view class="padding-bottom-sm"> {{item.transaction_id}}</view>
+                        <view>
+                            <button class="cu-btn round lines-green cuIcon-talk margin-right" bindtap="chat" data-uid="{{item.user.id}}">Chat</button>
+                            <button wx:if="{{item.status != -3}}" class="cu-btn round lines-red cuIcon-price" bindtap="refund" data-tid="{{item.transaction_id}}">Refound</button>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
     </view>
 </view>
 
