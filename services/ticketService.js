@@ -230,7 +230,60 @@ function refound(tid, funExec = function () {}) {
         }
     })
 }
+
+function payOnwer(id, funExec = function () {}) {
+    app.loading()
+    app.callApi({
+        url: 'object=ticket&action=prePayOwner&id=' + id,
+        success: function (res) {
+            app.loading(false)
+            if (res.data.success) {
+                wx.showModal({
+                    cancelText: 'Cancel',
+                    confirmText: 'Ok',
+                    content: 'You will pay ¥'+ res.data.price,
+                    showCancel: true,
+                    title: 'Pay the owner',
+                    success: () => {
+                        app.callApi({
+                            url: 'object=ticket&action=PayOwner&id=' + id,
+                            success: function (res) {
+                                app.loading(false)
+                                if (res.data.success) {
+                                    fnExec()
+                                } else {
+                                    wx.showModal({
+                                        title: 'Error',
+                                        content: res.data.message,
+                                        showCancel: false,
+                                        confirmText: 'Ok',
+                                        success: function () {
+                                            fnExec()
+                                        },
+                                    })
+                                }
+                            }
+                        })
+                    }
+                })
+            } else {
+                wx.showModal({
+                    title: 'Error',
+                    content: res.data.message,
+                    showCancel: false,
+                    confirmText: 'Ok',
+                    success: function () {
+                        app.navigate2({
+                            url: '/pages/tickets/tikets',
+                        })
+                    },
+                })
+            }
+        }
+    })
+}
 module.exports.buy = buy
 module.exports.claim = claim
 module.exports.create = create
 module.exports.refound = refound
+module.exports.payOnwer = payOnwer

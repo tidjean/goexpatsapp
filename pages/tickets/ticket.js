@@ -181,6 +181,12 @@ Page({
             },
         })
     },
+    payOwner() {
+        var that = this
+        ticketService.payOnwer(that.data.ticket.id, function() {
+            that.getTicket()
+        })
+    },
     /**
      * 生命周期函数--监听页面加载
      */
