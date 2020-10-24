@@ -231,7 +231,7 @@ function refound(tid, funExec = function () {}) {
     })
 }
 
-function payOnwer(id, funExec = function () {}) {
+function payOnwer(id, fnExec = function () {}) {
     app.loading()
     app.callApi({
         url: 'object=ticket&action=prePayOwner&id=' + id,
@@ -241,29 +241,31 @@ function payOnwer(id, funExec = function () {}) {
                 wx.showModal({
                     cancelText: 'Cancel',
                     confirmText: 'Ok',
-                    content: 'You will pay ¥'+ res.data.price,
+                    content: 'You will pay ¥' + res.data.price,
                     showCancel: true,
                     title: 'Pay the owner',
-                    success: () => {
-                        app.callApi({
-                            url: 'object=ticket&action=PayOwner&id=' + id,
-                            success: function (res) {
-                                app.loading(false)
-                                if (res.data.success) {
-                                    fnExec()
-                                } else {
-                                    wx.showModal({
-                                        title: 'Error',
-                                        content: res.data.message,
-                                        showCancel: false,
-                                        confirmText: 'Ok',
-                                        success: function () {
-                                            fnExec()
-                                        },
-                                    })
+                    success: (r) => {
+                        if (r.confirm) {
+                            app.callApi({
+                                url: 'object=ticket&action=PayOwner&id=' + id,
+                                success: function (res) {
+                                    app.loading(false)
+                                    if (res.data.success) {
+                                        fnExec()
+                                    } else {
+                                        wx.showModal({
+                                            title: 'Error',
+                                            content: res.data.message,
+                                            showCancel: false,
+                                            confirmText: 'Ok',
+                                            success: function () {
+                                                fnExec()
+                                            },
+                                        })
+                                    }
                                 }
-                            }
-                        })
+                            })
+                        } 
                     }
                 })
             } else {
