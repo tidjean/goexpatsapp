@@ -1,4 +1,5 @@
 var user = require('../../services/user.js')
+var mediaService = require('../../services/mediaService.js')
 var app = getApp()
 
 import {
@@ -101,28 +102,13 @@ Page({
         var that = this
         var id = e.currentTarget.dataset.id
 
-        wx.showNavigationBarLoading()
-        wx.showLoading({
-            title: 'Loading',
-            mask: true,
-        })
-
         //set the pictures list empty
         that.setData({
             pictures: {}
         })
-
-        app.callApi({
-            url: 'object=media&action=delete&id=' + id,
-            method: 'GET',
-            success: function (res) {
-                that.getPictures()
-            },
-            fail: function (res) {},
-            complete: function (res) {
-                wx.hideLoading()
-                wx.hideNavigationBarLoading()
-            },
+        
+        mediaService.deletedMedia(id, function() {
+            that.getPictures()
         })
     },
     back() {
@@ -145,18 +131,13 @@ Page({
             sizeType: ['original', 'compressed'],
             sourceType: ['album', 'camera'],
             success(res) {
-                // wx.showNavigationBarLoading()
-                // wx.showLoading({
-                //     title: 'Uploading...',
-                //     mask: true,
-                // })
                 user.getUser(function (userData) {
                     var countUpFinished = 0
                     var totalCount = res.tempFilePaths.length
                     //send to the server
                     for (var i = 0; i < totalCount; i++) {
                         uploadTask[i] = wx.uploadFile({
-                            url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=add&listing_id=' + that.data.lid + '&user_id=' + userData.uid + '&type=listing&review_id=' + that.data.rid + '&code=' + userData.wechatId,
+                            url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=add&moderation=1&listing_id=' + that.data.lid + '&user_id=' + userData.uid + '&type=listing&review_id=' + that.data.rid + '&code=' + userData.wechatId,
                             filePath: res.tempFilePaths[i],
                             name: 'file',
                             success: function (res) {

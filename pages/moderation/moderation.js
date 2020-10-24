@@ -1,6 +1,7 @@
 var app = getApp()
 var classifiedService = require('../../services/classifiedService.js')
 var listingService = require('../../services/listingService.js')
+var mediaService = require('../../services/mediaService.js')
 
 Page({
 
@@ -26,15 +27,7 @@ Page({
         classifiedService.validateCharity(id, res => {
             if (res.success) {
                 app.loading(true)
-                app.callApi({
-                    url: 'object=listing&action=getModeration',
-                    success: function (res) {
-                        that.setData({
-                            entries: res.data.obj
-                        })
-                        app.loading(false)
-                    }
-                })
+                that.getModeration()
             }
         })
     },
@@ -44,15 +37,7 @@ Page({
         classifiedService.cancelCharity(id, res => {
             if (res.success) {
                 app.loading(true)
-                app.callApi({
-                    url: 'object=listing&action=getModeration',
-                    success: function (res) {
-                        that.setData({
-                            entries: res.data.obj
-                        })
-                        app.loading(false)
-                    }
-                })
+                that.getModeration()
             }
         })
     },
@@ -60,23 +45,36 @@ Page({
         var that = this
         var id = e.currentTarget.dataset.id
         listingService.moderateClaim(id, 0, res => {
-            listingService.getModeration(m => {
-                that.setData({
-                    entries: m
-                })
-            })
+            that.getModeration()
         })
 
     },
     confirmClaim(e) {
         var that = this
-
         var id = e.currentTarget.dataset.id
         listingService.moderateClaim(id, 1, res => {
-            listingService.getModeration(m => {
-                that.setData({
-                    entries: m
-                })
+            that.getModeration()
+        })
+    },
+    deletedMedia(e) {
+        var that = this
+        var id = e.currentTarget.dataset.mid
+        mediaService.deletedMedia(id, function () {
+            that.getModeration()
+        })
+    },
+    approvedMedia(e) {
+        var that = this
+        var id = e.currentTarget.dataset.mid
+        mediaService.approvedMedia(id, function () {
+            that.getModeration()
+        })
+    },
+    getModeration() {
+        var that = this
+        listingService.getModeration(m => {
+            that.setData({
+                entries: m
             })
         })
     },

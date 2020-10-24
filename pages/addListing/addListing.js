@@ -444,7 +444,7 @@ Page({
             s.type = 'sell'
         }
         wx.setStorageSync('dataPost', s)
-        
+
         var typeclassName = ''
         classifiedService.getClassifiedType(types => {
             types.forEach(e => {
@@ -466,14 +466,14 @@ Page({
             url: '/pages/page/iframe?url=https://' + domaine + '.goexpats.com/terms-and-conditions',
         })
     },
-    readmoreCharity(e){
+    readmoreCharity(e) {
         var url = e.currentTarget.dataset.url
         var domaine = app.globalData.subDomain
         app.navigate2({
-            url: '/pages/page/iframe?url=https://' + domaine + '.goexpats.com/'+ url,
+            url: '/pages/page/iframe?url=https://' + domaine + '.goexpats.com/' + url,
         })
     },
-    recommandCharity(){
+    recommandCharity() {
         var domaine = app.globalData.subDomain
         app.navigate2({
             url: '/pages/page/iframe?url=https://' + domaine + '.goexpats.com/introduce-charity',
@@ -499,7 +499,7 @@ Page({
                 user: userData
             })
             if (userData.account == 'registered') {
-    
+
                 if (typeof options.id != 'undefined') {
                     app.callApi({
                         url: 'object=content&action=getEdit&id=' + options.id,
@@ -518,8 +518,7 @@ Page({
                     })
                 } else {
                     var s = {}
-                    
-                    console.log('asssdss:', options)
+
                     if (typeof options.type != 'undefined') {
                         s.type = options.type
                         wx.setStorageSync('dataPost', s)
