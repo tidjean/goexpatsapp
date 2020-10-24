@@ -484,6 +484,7 @@ Page({
      */
     onLoad: function (options) {
         var that = this
+        console.log('asssdss:', options)
 
         if (options.type == 'sell') {
             var urls = [app.globalData.urlApi + 'components/com_goexpatsapi/howto/aides_Sell-1.jpg']
@@ -493,6 +494,7 @@ Page({
         app.loading()
 
         user.getUser(function (userData) {
+
             that.setData({
                 user: userData
             })
@@ -517,6 +519,7 @@ Page({
                 } else {
                     var s = {}
                     
+                    console.log('asssdss:', options)
                     if (typeof options.type != 'undefined') {
                         s.type = options.type
                         wx.setStorageSync('dataPost', s)
@@ -526,6 +529,7 @@ Page({
                         s,
                         edit: false
                     })
+                    wx.setStorageSync('dataPost', s)
                     app.loading(false)
                 }
             } else {

@@ -37,7 +37,7 @@
 				</view>
 				<view class="margin-top-sm flex justify-between">
 					<view class="text-gray text-df">{{art.date}}</view>
-					<view class="control" wx:if="{{(art.owner || art.is_admin) && userid > 0}}">
+					<view class="control" wx:if="{{art.owner || art.is_admin}}">
 						<text class="cuIcon-appreciate margin-right-sm" wx:if="{{art.is_admin &&  art.state == 0}}"  catchtap="validate"></text>
 						<text class="cuIcon-pic margin-right-sm" catchtap="gallery"></text>
 						<text class="cuIcon-edit margin-right-sm" catchtap="edit"></text>
