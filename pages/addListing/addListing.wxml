@@ -137,7 +137,7 @@
             </view>
             <view class="separator"></view>
 
-            <view class="title1">
+            <!-- <view class="title1">
                 Charity:
             </view>
             <view class="bulle images">
@@ -146,7 +146,7 @@
                     <switch class="blue" value="{{ s.charity.activated}}" bindchange="onChangeCharity"></switch>
                 </view>
             </view>
-            <view class="separator"></view>
+            <view class="separator"></view> -->
 
             <!-- <view class="title1">
                 Swap:

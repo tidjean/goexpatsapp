@@ -31,9 +31,9 @@
 			Date<text class="cuIcon-triangledownfill more"></text>
 
 		</view>
-		<view class="action filter margin-left {{charityOnly ? 'text-red':''}}" bindtap="charityOnlySwitch">
+		<!-- <view class="action filter margin-left {{charityOnly ? 'text-red':''}}" bindtap="charityOnlySwitch">
 			Charity<text class="cuIcon-triangledownfill more"></text>
-		</view>
+		</view> -->
 		<view class="action filter {{category != ''? 'text-red':''}}" bindtap="showcategories">
 			Categories<text class="cuIcon-triangledownfill more"></text>
 		</view>
