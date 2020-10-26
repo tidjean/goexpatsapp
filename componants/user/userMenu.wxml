@@ -1,6 +1,6 @@
 <login display="{{login}}" content="Please login to be able to chat." quit />
 
-<view class="cu-list menu card-menu">
+<view class="cu-list menu card-menu text-left">
     <view class="cu-item text-sm">
         <navigator wx:if="{{canTalk}}"  class="content" url="/pages/messages/message?uid={{user.id}}" hover-class="none">
             <text class="cuIcon-messagefill text-green text-sm"></text>
@@ -12,7 +12,7 @@
             <text class="text-gray text-sm">Chat whit him/her</text>
             </view> 
     </view>
-    <view class="cu-item">
+    <view class="cu-item text-left">
         <navigator class="content" url="/pages/account/shop?id={{user.id}}" hover-class="none"
             wx:if="{{user.hasShop}}">
             <text class="cuIcon-goods text-red text-sm"></text>

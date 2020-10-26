@@ -53,3 +53,10 @@
         font-size: 20rpx;
         height: 32rpx;
 }
+.cu-list.menu-avatar.comment>.cu-item {
+        padding: 30rpx;
+}
+
+.content {
+        margin-left: 0rpx;
+}

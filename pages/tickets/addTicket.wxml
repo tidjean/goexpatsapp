@@ -16,6 +16,11 @@
         </wux-checkbox-group>
         <view class="separator"></view>
 
+        <view class="termsConditions text-left text-sm padding-sm" wx:if="{{typeIndex[0] == 'sell'}}">
+            By submitting your ticket you accept the <text bindtap="goTAndC" class="text-blue">terms and conditions</text>
+        </view>
+        <view class="separator"></view>
+
         <wux-cell-group title="Informations">
             <wux-cell>
                 <wux-field name="title">

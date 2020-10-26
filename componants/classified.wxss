@@ -20,3 +20,8 @@
     position: absolute;
     left: 30rpx;
 }
+
+.cu-list.menu-avatar>.cu-item .content.flex-sub {
+    width: calc(100% - 56rpx);
+    left: 30rpx;
+}

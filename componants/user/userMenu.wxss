@@ -3,3 +3,8 @@
 .cu-list.menu>.cu-item{
     padding:0px;
 }
+
+.cu-list.card-menu {
+    padding-top:2px;
+    margin: 0 !important;
+}

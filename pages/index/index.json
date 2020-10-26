@@ -5,7 +5,6 @@
         "art": "../../componants/art",
         "classified": "../../componants/classified",
         "gallery": "../../componants/gallery",
-        "ticket": "../../componants/ticketCom",
-        "wux-popover": "../../dist/popover/index"
+        "ticket": "../../componants/ticketCom"
     }
 }

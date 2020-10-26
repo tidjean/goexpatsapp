@@ -1,13 +1,21 @@
-<wux-popover wx:if="{{user.id != '' && user.id > 0}}" placement="bottomLeft" wux-class="modalUser" mask maskClosable catchtap>
-	<view class='user'>
-		<view class="cu-avatar sm round" style="background-image:url({{user.userImg}});"></view>
-		<text class="ownerName text-blue margin-left-xs text-sm">{{user.name}}</text>
-	</view>
-	<userMenu slot="content" user="{{user}}"></userMenu>
-</wux-popover>
-<view wx:else>
-	<view class='user'>
-		<view class="cu-avatar sm round" style="background-image:url({{user.userImg}});"></view>
-		<text class="ownerName text-gray margin-left-xs text-sm">{{user.name}}</text>
+<view class='user' bindtap="showModal">
+	<view class="cu-avatar sm round" style="background-image:url({{user.userImg}});"></view>
+	<text class="ownerName {{(user.id != '' && user.id > 0)?'text-blue':'text-gray'}} margin-left-xs text-sm">{{user.name}}</text>
+</view>
+<view class="cu-modal {{modalUser?'show':''}}">
+	<view class="cu-dialog">
+		<view class="cu-bar bg-white justify-end">
+			<view class="content">
+				<view class="cu-avatar sm round" style="background-image:url({{user.userImg}});"></view>
+				<text class="ownerName text-blue margin-left-xs text-sm">{{user.name}}</text>
+			</view>
+			<view class="action" bindtap="hideModal">
+				<text class="cuIcon-close text-red"></text>
+			</view>
+		</view>
+		<view>
+			<userMenu slot="content" user="{{user}}"></userMenu>
+		</view>
 	</view>
 </view>
+<!-- </view> -->

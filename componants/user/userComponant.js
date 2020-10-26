@@ -11,11 +11,22 @@ Component({
      * Component initial data
      */
     data: {
-        version: Math.floor((Math.random() * 100) + 1)
+        modalUser: false
     },
 
     /**
      * Component methods
      */
-    methods: {},
+    methods: {
+        showModal() {
+            this.setData({
+                modalUser: true
+            })
+        },
+        hideModal() {
+            this.setData({
+                modalUser: false
+            })
+        }
+    },
 })

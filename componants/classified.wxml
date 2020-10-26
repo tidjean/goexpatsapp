@@ -15,14 +15,9 @@
 		<wux-divider show-text="{{ false }}" />
 		<view class="cu-list menu-avatar">
 			<view class="cu-item">
-					<view class="cu-avatar round lg"
-						style="background-image:url({{art.user.userImg}});" catchtap="showPopup">
-					</view>
 				<view class="content subCard flex-sub text-left" catchtap>
-					<wux-popover visible="{{popVisible}}" bind:change="c" trigger="t" controlled placement="bottomLeft2" wux-class="modalUser" mask maskClosable catchtap>
-						<view class="{{art.user.id > 0?'text-blue':'text-grey'}}" catchtap="showPopup">{{art.user.name}}</view>
-						<userMenu slot="content" user="{{art.user}}"></userMenu>
-					</wux-popover>
+					
+					<user user="{{art.user}}"></user>
 					<view class="text-gray text-sm flex justify-between">
 						<view class="text-grey">{{art.date}}</view>
 						<view class="text-gray text-sm">

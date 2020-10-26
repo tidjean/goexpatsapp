@@ -47,15 +47,13 @@ Component({
             this.setData({
                 text: e.detail.value
             })
-            console.log(this.data.text)
         },
         claim() {
             var that = this
-
-            if (that.data.text = '') {
+            if (that.data.text == '') {
                 wx.showModal({
                     confirmText: 'Ok',
-                    content: 'Please write your contact and the raisons why do you claim.',
+                    content: 'Please write your contact\'s information and the raisons why do you claim.',
                     showCancel: true,
                     title: 'Error'
                 })

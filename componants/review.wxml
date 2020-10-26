@@ -11,16 +11,10 @@
 	</view>
 	<view class="cu-list menu-avatar comment">
 		<view class="cu-item">
-			<view class="cu-avatar round lg" style="background-image:url({{art.userImg}});" catchtap="showPopup"></view>
 			<view class="content">
-				<wux-popover visible="{{popVisible}}" bind:change="c" trigger="t" controlled placement="bottomLeft2"
-					wux-class="modalUser" mask maskClosable catchtap>
-					<view class="{{art.user.id > 0?'text-blue':'text-gray'}}" catchtap="showPopup">{{art.name}}
-						<navigator wx:if="{{index}}" url="/pages/reviews/reviews" class="cu-tag round bg-green sm">
-							Review</navigator>
-					</view>
-					<userMenu slot="content" user="{{art.user}}"></userMenu>
-				</wux-popover>
+				
+				<user catchtap user="{{art.user}}"></user>
+
 				<view wx:if="{{art.rating != 0.0}}">
 					<wux-rater fontSize="15" slot="footer" default-value="{{art.rating_png}}" disabled />
 				</view>

@@ -205,6 +205,12 @@ Page({
             }
         }
     },
+    goTAndC() {
+        var domaine = app.globalData.subDomain
+        app.navigate2({
+            url: '/pages/page/iframe?url=https://' + domaine + '.goexpats.com/tickets-terms',
+        })
+    },
     /**
      * Lifecycle function--Called when page load
      */
