@@ -202,32 +202,30 @@ function create(ticket, fnExec) {
     })
 }
 
-function refound(tid, funExec = function () {}) {
+function refound(tid, fnExec = function () {}) {
     app.loading()
     app.callApi({
         url: 'object=ticket&action=refound&tid=' + tid,
         success: function (res) {
-            app.loading(false)
             if (res.data.success) {
-                app.navigate2({
-                    url: '/pages/tickets/tikets',
-                })
+                fnExec()
             } else {
                 wx.showModal({
                     title: 'Error',
                     content: res.data.message,
                     showCancel: false,
                     confirmText: 'Ok',
-                    success: function (res) {
+                    success: function () {
                         app.navigate2({
                             url: '/pages/tickets/tikets',
                         })
-                    },
-                    fail: function (res) {},
-                    complete: function (res) {},
+                    }
                 })
             }
-        }
+        },
+        complete: function () {
+            app.loading(false)
+        },
     })
 }
 
@@ -265,7 +263,7 @@ function payOnwer(id, fnExec = function () {}) {
                                     }
                                 }
                             })
-                        } 
+                        }
                     }
                 })
             } else {

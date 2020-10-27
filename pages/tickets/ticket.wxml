@@ -121,7 +121,9 @@
             </view>
         </view>
         <view class="separator"></view>
-
+        
+    </view>
+    <view wx:if="{{ticket.mainOwner}}">
         <view class="cu-card article no-card solids-bottom" wx:for="{{ticket.listTicket}}" wx:key="$index">
             <view class="cu-item shadow">
                 <view class="title">
@@ -135,7 +137,7 @@
                         <view class="padding-bottom-sm"> {{item.transaction_id}}</view>
                         <view>
                             <button class="cu-btn round lines-green cuIcon-talk margin-right" bindtap="chat" data-uid="{{item.user.id}}">Chat</button>
-                            <button wx:if="{{item.status != -3}}" class="cu-btn round lines-red cuIcon-price" bindtap="refund" data-tid="{{item.transaction_id}}">Refound</button>
+                            <button class="cu-btn round lines-red cuIcon-price" bindtap="refund" data-tid="{{item.transaction_id}}" wx:if="{{isAdmin && item.status != -3 && item.paid != 1}}">Refound</button>
                         </view>
                     </view>
                 </view>

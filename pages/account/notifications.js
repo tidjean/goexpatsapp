@@ -7,16 +7,23 @@ Page({
      * Page initial data
      */
     data: {
-        support:app.globalData.support
+        support: app.globalData.support
     },
     goNotificaion(e) {
-        if (e.currentTarget.dataset.type == 'message') {
-            app.navigate2({
-              url: '/pages/messages/message?uid=' + e.currentTarget.dataset.id,
-            })
+        var url = '';
+        switch (e.currentTarget.dataset.type) {
+            case 'message':
+                url = '/pages/messages/message?uid=' + e.currentTarget.dataset.id
+                break;
+            case 'ticket':
+                url = '/pages/tickets/ticket?mid=' + e.currentTarget.dataset.id
+                break;
+            default:
+                url = '../page/go?id=' + e.currentTarget.dataset.id
+                break;
         }
         app.navigate2({
-            url: '../page/go?id=' + e.currentTarget.dataset.id,
+            url
         })
     },
     /**
