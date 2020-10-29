@@ -21,49 +21,49 @@ Page({
 
         if (e.detail.value.title == '') {
             wx.showModal({
-                title: 'Error',
+                title: 'Oops...',
                 content: 'Please enter a title.',
                 showCancel: false,
                 confirmText: 'Ok',
             })
         } else if (s.type == 'classified' && (typeof s.typeclass == 'undefined' || s.typeclass == '')) {
             wx.showModal({
-                title: 'Error',
+                title: 'Oops...',
                 content: 'Please define the classified\'s type',
                 showCancel: false,
                 confirmText: 'Ok',
             })
         } else if (s.type == 'sell' && e.detail.value.alias == '') {
             wx.showModal({
-                title: 'Error',
+                title: 'Oops...',
                 content: 'Please enter your pseudo.',
                 showCancel: false,
                 confirmText: 'Ok',
             })
         } else if (s.type == 'sell' && (typeof s.jr_categorysell == 'undefined' || s.jr_categorysell == '')) {
             wx.showModal({
-                title: 'Error',
+                title: 'Oops...',
                 content: 'Please select a category.',
                 showCancel: false,
                 confirmText: 'Ok',
             })
         } else if (s.type == 'sell' && typeof s.charity != 'undefined' && s.charity.activated && (typeof s.jr_classifiedprice == 'undefined' || s.jr_classifiedprice == '')) {
             wx.showModal({
-                title: 'Error',
+                title: 'Oops...',
                 content: 'Please enter the price in RMB.',
                 showCancel: false,
                 confirmText: 'Ok',
             })
         } else if (s.type == 'sell' && that.data.images.length == 0 && !that.data.edit) {
             wx.showModal({
-                title: 'Error',
+                title: 'Oops...',
                 content: 'Please upload at least one image.',
                 showCancel: false,
                 confirmText: 'Ok',
             })
         } else if (that.data.user.account != 'registered' && e.detail.value.alias == '') {
             wx.showModal({
-                title: 'Error',
+                title: 'Oops...',
                 content: 'Please enter your pseudo.',
                 showCancel: false,
                 confirmText: 'Ok',

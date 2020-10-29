@@ -19,9 +19,11 @@ Component({
      */
     methods: {
         showModal() {
-            this.setData({
-                modalUser: true
-            })
+            if (this.data.user.id > 0) {
+                this.setData({
+                    modalUser: true
+                })
+            }
         },
         hideModal() {
             this.setData({

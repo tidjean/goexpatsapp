@@ -63,7 +63,7 @@
                         {{likeCount}}
                     </view>
                     <view>
-                        likes
+                        Going
                     </view>
                 </view>
                 <view class="flex flex-sub flex-direction solid-right" bindtap="goreviews">

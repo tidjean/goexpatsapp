@@ -141,7 +141,7 @@ Page({
         })
         if (ticket.type == '') {
             wx.showModal({
-                title: 'Error',
+                title: 'Oops...',
                 content: 'You need to specify the type.',
                 showCancel: false,
                 confirmText: 'Ok',
@@ -178,14 +178,14 @@ Page({
             }
             if (fields.length > 0) {
                 wx.showModal({
-                    title: 'Error',
+                    title: 'Oops...',
                     content: 'Please input this field(s) : ' + fields.join(', '),
                     confirmText: 'Ok',
                     showCancel: false
                 })
             } else if (ticket.quantity != '' && ticket.quantity != -1 && parseInt(ticket.ticket_qttperuser) > parseInt(ticket.quantity)) {
                 wx.showModal({
-                    title: 'Error',
+                    title: 'Oops...',
                     content: 'Quantity per user cannot be superior than the total quantity.',
                     confirmText: 'Ok',
                     showCancel: false

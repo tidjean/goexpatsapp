@@ -4,7 +4,6 @@ App({
         if (wx.canIUse('getUpdateManager')) {
             const updateManager = wx.getUpdateManager()
             updateManager.onCheckForUpdate(function (res) {
-                console.log(res)
                 if (res.hasUpdate) {
                     updateManager.onUpdateReady(function () {
                         wx.showModal({
@@ -95,9 +94,13 @@ App({
     callApi(data) {
         var app = getApp()
         var user = require('/services/user.js')
-
+        var jConf = require('/appConfigLocal.js')
+        var base = app.globalData.urlApi
+        if (typeof app.globalData.urlApi == 'undefined') {
+            base = jConf.conf.urlApi
+        }
         user.getUser(function (userData) {
-            data.url = app.globalData.urlApi + 'index.php?option=com_goexpatsapi&' + data.url + '&code=' + userData.wechatId + '&session=' + app.globalData.session
+            data.url = base + 'index.php?option=com_goexpatsapi&' + data.url + '&code=' + userData.wechatId + '&session=' + app.globalData.session
             wx.request(data)
         })
     },

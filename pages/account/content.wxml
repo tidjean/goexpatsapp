@@ -34,11 +34,10 @@
 				<review click art="{{art}}"></review>
 			</view>
 		</wux-accordion>
-
-		<!-- <wux-accordion title=" Tickets ({{entries.ticket.length}})">
-			<view wx:for="{{entries.ticket}}" wx:key="id" wx:for-item="art">
+		<wux-accordion title=" Tickets ({{entries.tickets.length}})">
+			<view wx:for="{{entries.tickets}}" wx:key="id" wx:for-item="art">
 				<ticket ticket="{{art}}" />
 			</view>
-		</wux-accordion> -->
+		</wux-accordion>
 	</wux-accordion-group>
 </view>

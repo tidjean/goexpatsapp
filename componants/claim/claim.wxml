@@ -7,7 +7,7 @@
 <view class="cu-modal {{showModal==true?'show':''}}">
     <view class="cu-dialog">
         <view class="cu-bar bg-white justify-end">
-            <view class="content">Claim</view>
+            <view class="content">Claim ownership</view>
             <view class="action" bindtap="hideModal">
                 <text class="cuIcon-close text-red"></text>
             </view>

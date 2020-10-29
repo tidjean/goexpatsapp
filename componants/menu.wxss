@@ -214,7 +214,7 @@
         transform: scale(1);
 }
 
-.accountMenu {
+/* .accountMenu {
         position: fixed;
         width: 300px;
         top: 50%;
@@ -229,7 +229,12 @@
 .accountMenu.popupActive {
         transform: scale(1, 1) translate(-50%, calc(-50% - 1rpx - env(safe-area-inset-bottom)));
         transition: 0.5s;
+} */
+.cu-modal .cu-list {
+        margin: 0px !important;
+        text-align: left;
 }
+
 
 .addMenu {
         text-align: left;

@@ -206,7 +206,7 @@ Page({
 	manage() {
 		var that = this
 		var action = ['Manage Pictures', 'Edit', 'Remove']
-		if (!that.data.classified.isCharity) {
+		if (!that.data.classified.isCharity && that.data.classified.jr_typeclas == 'second-hand-sales') {
 			action.push('Sold')
 		}
 		wx.showActionSheet({

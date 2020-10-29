@@ -59,7 +59,7 @@ Page({
             success: function (res) {
                 if (typeof res.path == 'undefined') {
                     wx.showModal({
-                        title: 'Error',
+                        title: 'Oops...',
                         content: 'You need to scan a GoExpats QRcode',
                         showCancel: false,
                         confirmText: 'Ok',

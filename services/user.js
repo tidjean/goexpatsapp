@@ -1,13 +1,8 @@
     var app = getApp()
-    import {
-        $wuxNotification
-    } from '../dist/index'
-
 
     function login(fnExec) {
-        var that = this
         app.globalData.askUser = true
-        var session = '';
+        var session = ''
         if (app.globalData.session == '') {
             app.globalData.session = makeSession()
         }
@@ -15,7 +10,7 @@
 
         wx.login({
             success: function (resL) {
-                var code = resL.code;
+                var code = resL.code
                 wx.getLocation({
                     altitude: true,
                     complete: function (resLocation) {
@@ -34,26 +29,25 @@
                                     method: 'POST',
                                     data: data,
                                     success: function (res2) {
-                                        var tmp = [];
+                                        var tmp = []
                                         if (res2.data.success === true) {
                                             tmp = Object.assign(res2.data.obj, usr.userInfo)
-
                                             tmp.location = resLocation
                                             tmp.account = 'registered'
 
 
                                         } else {
-                                            tmp = usr.userInfo;
-                                            tmp.code = res2.data.code;
-                                            tmp.uid = 1;
-                                            tmp.location = resLocation,
-                                                tmp.wechatId = res2.data.code;
-                                            tmp.account = 'noregistered';
-                                            tmp.is_admin = false;
+                                            tmp = usr.userInfo
+                                            tmp.code = res2.data.code
+                                            tmp.uid = 1
+                                            tmp.location = resLocation
+                                            tmp.wechatId = res2.data.code
+                                            tmp.account = 'noregistered'
+                                            tmp.is_admin = false
                                         }
 
-                                        tmp.session = session;
-                                        app.user = tmp;
+                                        tmp.session = session
+                                        app.user = tmp
                                         app.globalData.askUser = false
                                         if (typeof fnExec == 'function') {
                                             fnExec(app.user)
@@ -63,7 +57,7 @@
                                         app.user = {
                                             account: 'noregistered',
                                             uid: 1,
-                                            wechatId: res2.data.code,
+                                            wechatId: '',
                                             session: session,
                                             location: resLocation,
                                             nickName: usr.userInfo.nickName,
@@ -75,7 +69,6 @@
                                 })
                             },
                             fail: function (r) {
-
                                 app.user = {
                                     nickName: 'nouser',
                                     wechatId: 'undefined',
@@ -94,34 +87,39 @@
                     },
                 })
             },
-            fail: function (r) {
+            fail: function () {
                 app.user = {
-                    wechatId: 'undefined',
                     nickName: 'nouser',
-                    account: 'noPermission',
-                    session: session,
+                    wechatId: 'undefined',
+                    account: 'noPermission1',
+                    session: '',
                     uid: 1,
+                    location: {},
                     is_admin: false
                 }
                 app.globalData.askUser = false
                 fnExec(app.user)
+
+                wx.showToast({
+                  title: 'finished',
+                })
             }
         })
     }
 
     function makeSession(length = 16) {
-        var text = "";
-        var possible = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+        var text = ""
+        var possible = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
 
         for (var i = 0; i < length; i++)
             text += possible.charAt(Math.floor(Math.random() * possible.length))
 
-        return text;
+        return text
     }
 
     function getUser(fnExec = function () {}) {
         var app = getApp()
-        var user = app.user;
+        var user = app.user
 
         if (user == null) {
             if (app.globalData.askUser) {
@@ -131,20 +129,19 @@
             } else {
                 login(fnExec)
             }
-            return user;
+            return user
         } else {
             // if (user.account == 'registered') {
             //     getHongbao(user.uid, user.wechatId)
             // }
             fnExec(app.user)
-            return user;
+            return user
         }
     }
 
     function getHongbao(uid, openId) {}
 
     function createAccount() {
-        var that = this
         getUser(function (userData) {
             var data = {
                 code: userData.code,
@@ -343,14 +340,14 @@
             }
         })
     }
-    module.exports.getUser = getUser;
-    module.exports.login = login;
-    module.exports.createAccount = createAccount;
-    module.exports.getUnreadNotification = getUnreadNotification;
-    module.exports.getShop = getShop;
-    module.exports.userGetNbNotification = userGetNbNotification;
-    module.exports.getNotification = getNotification;
-    module.exports.getCOntactClassfied = getCOntactClassfied;
-    module.exports.getMyStuff = getMyStuff;
-    module.exports.getAmountMoney = getAmountMoney;
-    module.exports.withdraw = withdraw;
+    module.exports.getUser = getUser
+    module.exports.login = login
+    module.exports.createAccount = createAccount
+    module.exports.getUnreadNotification = getUnreadNotification
+    module.exports.getShop = getShop
+    module.exports.userGetNbNotification = userGetNbNotification
+    module.exports.getNotification = getNotification
+    module.exports.getCOntactClassfied = getCOntactClassfied
+    module.exports.getMyStuff = getMyStuff
+    module.exports.getAmountMoney = getAmountMoney
+    module.exports.withdraw = withdraw

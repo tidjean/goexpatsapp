@@ -14,7 +14,7 @@ Page({
     submit: function(e) {
         if (e.detail.value.report == '') {
             wx.showModal({
-                title: 'Error',
+                title: 'Oops...',
                 content: 'Please fill the description of your repport.',
             })
         }

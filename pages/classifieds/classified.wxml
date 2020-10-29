@@ -174,7 +174,7 @@
         <view class="separator"></view>
 
         <view
-            wx:if="{{classified.jr_name || classified.jr_telephoneinf || classified.jr_emailci || classified.jr_wechatci || classified.jr_web}}">
+            wx:if="{{classified.name || classified.jr_telephoneinf || classified.jr_emailci || classified.jr_wechatci || classified.jr_web}}">
             <view class='title1'>Contact Infos</view>
             <view class="title2">
                 click to copy
@@ -182,9 +182,9 @@
 
             <view class="bulle">
                 <view class="cu-list menu text-gray">
-                    <view wx:if="{{classified.jr_name}}" class="cu-item">
+                    <view wx:if="{{classified.name}}" class="cu-item">
                         <view class="content">
-                            <text class="cuIcon-location text-green"></text> {{classified.jr_name}}
+                            <text class="cuIcon-profile text-green"></text> {{classified.name}}
                         </view>
                     </view>
                     <view wx:if="{{classified.jr_telephoneinf}}" class="cu-item arrow" bindtap="makecall">

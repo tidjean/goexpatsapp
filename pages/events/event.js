@@ -272,7 +272,7 @@ Page({
                     that.collapse()
                 } else {
                     wx.showModal({
-                        title: 'Error',
+                        title: 'Oops...',
                         content: res.data.message,
                         showCancel: false,
                         confirmText: 'Ok',

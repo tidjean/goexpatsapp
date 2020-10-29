@@ -62,7 +62,7 @@ Page({
                                         var data = JSON.parse(res.data)
                                         if (data.success == false) {
                                             wx.showModal({
-                                                title: 'Error',
+                                                title: 'Oops...',
                                                 content: data.message,
                                                 confirmText: 'Ok',
                                                 showCancel: false
@@ -94,7 +94,7 @@ Page({
                         wx.hideNavigationBarLoading()
 
                         wx.showModal({
-                            title: 'Error',
+                            title: 'Oops...',
                             content: res.data.message,
                             confirmText: 'Ok',
                             showCancel: false

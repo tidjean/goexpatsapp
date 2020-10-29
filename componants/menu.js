@@ -48,7 +48,7 @@ Component({
 		support: app.globalData.support,
 		isListing: false,
 		uid: 0,
-		showShareMoment:false
+		showShareMoment: false
 	},
 
 	/**
@@ -82,11 +82,6 @@ Component({
 		goAddListing: function () {
 			this.setData({
 				displayAdd: true
-			})
-		},
-		onClose() {
-			this.setData({
-				displayAdd: false
 			})
 		},
 		goJobs: function (event) {
@@ -224,6 +219,7 @@ Component({
 		closePop() {
 			this.setData({
 				showShareMenu: false,
+				displayAdd: false,
 				showAccountPopup: false
 			})
 		},
@@ -290,7 +286,16 @@ Component({
 
 	ready: function () {
 		var that = this
-		var url = app.globalData.urlApi + app.globalData.imagePath + 'profile/anonymous.png';
+		var jConf = require('../appConfigLocal.js')
+		var base = app.globalData.urlApi
+		var imagePath = app.globalData.imagePath
+		if (typeof app.globalData.urlApi == 'undefined') {
+			base = jConf.conf.urlApi
+		}
+		if (typeof app.globalData.imagePath == 'undefined') {
+			imagePath = jConf.conf.imagePath
+		}
+		var url = base + imagePath + 'profile/anonymous.png';
 		that.setData({
 			accountImg: url,
 			offset: -1000,
@@ -300,9 +305,9 @@ Component({
 
 		wx.getSystemInfo({
 			success: function (res) {
-				if (res.platform != 'ios'){
+				if (res.platform != 'ios') {
 					that.setData({
-						showShareMoment:true
+						showShareMoment: true
 					})
 				}
 				var q = wx.createSelectorQuery().in(that)

@@ -25,7 +25,7 @@
     </navigator>
 </view>
 
-<view class="backgroundAccount {{displayAdd? 'popupActive':''}}" bindtap="onClose">
+<!-- <view class="backgroundAccount {{displayAdd? 'popupActive':''}}" bindtap="onClose">
 </view>
 <view
     class="cu-list menu card-menu margin-top-xl margin-bottom-xl shadow-lg radius accountMenu {{showAccountPopup? 'popupActive':''}}">
@@ -36,44 +36,56 @@
             {{userName}}
         </view>
     </view>
+</view> -->
+<view class="cu-modal {{showAccountPopup?'show':''}}" bindtap="closePop">
+    <view class="cu-dialog" catchtap>
+        <view class="cu-list menu card-menu margin-top-xl margin-bottom-xl shadow-lg radius">
+            <view class="cu-item">
+                <view class="cu-avatar round" style="background-image:url({{accountImg}});">
+                </view>
+                <view class="content text-gray padding-left">
+                    {{userName}}
+                </view>
+            </view>
+        </view>
+    </view>
 </view>
 
-<view class="backgroundAccount {{displayAdd? 'popupActive':''}}" bindtap="onClose">
-</view>
-<view
-    class="cu-list menu card-menu margin-top-xl margin-bottom-xl shadow-lg radius accountMenu {{displayAdd? 'popupActive':''}}">
-    <view class="cu-item arrow">
-        <navigator class="content" url="/pages/addListing/addListing?type=place">
-            <text class="cuIcon-homefill text-yellow"></text>
-            <text class="text-gray">Add a place</text>
-        </navigator>
+<view class="cu-modal {{displayAdd?'show':''}}" bindtap="closePop">
+    <view class="cu-dialog" catchtap>
+        <view class="cu-list menu card-menu margin-top-xl margin-bottom-xl shadow-lg radius">
+            <view class="cu-item arrow">
+                <navigator class="content" url="/pages/addListing/addListing?type=place">
+                    <text class="cuIcon-homefill text-yellow"></text>
+                    <text class="text-gray">Add a place</text>
+                </navigator>
+            </view>
+            <view class="cu-item arrow">
+                <navigator class="content" url="/pages/addListing/addListing?type=event">
+                    <text class="cuIcon-time text-blue"></text>
+                    <text class="text-gray">Add an event</text>
+                </navigator>
+            </view>
+            <view class="cu-item arrow">
+                <navigator class="content" url="/pages/addListing/addListing?type=classified">
+                    <text class="cuIcon-tagfill text-red"></text>
+                    <text class="text-gray">Add a classified</text>
+                </navigator>
+            </view>
+            <view class="cu-item arrow">
+                <navigator class="content" url="/pages/addListing/addListing?type=review">
+                    <text class="cuIcon-commentfill text-green"></text>
+                    <text class="text-gray">Add a review</text>
+                </navigator>
+            </view>
+            <view class="cu-item arrow">
+                <navigator class="content" url="/pages/addListing/addListing?type=sell">
+                    <text class="cuIcon-goodsnewfill text-red"></text>
+                    <text class="text-gray">Add a sell <text class="cu-tag badge sellNew">New !</text></text>
+                </navigator>
+            </view>
+        </view>
     </view>
-    <view class="cu-item arrow">
-        <navigator class="content" url="/pages/addListing/addListing?type=event">
-            <text class="cuIcon-time text-blue"></text>
-            <text class="text-gray">Add an event</text>
-        </navigator>
-    </view>
-    <view class="cu-item arrow">
-        <navigator class="content" url="/pages/addListing/addListing?type=classified">
-            <text class="cuIcon-tagfill text-red"></text>
-            <text class="text-gray">Add a classified</text>
-        </navigator>
-    </view>
-    <view class="cu-item arrow">
-        <navigator class="content" url="/pages/addListing/addListing?type=review">
-            <text class="cuIcon-commentfill text-green"></text>
-            <text class="text-gray">Add a review</text>
-        </navigator>
-    </view>
-    <view class="cu-item arrow">
-        <navigator class="content" url="/pages/addListing/addListing?type=sell">
-            <text class="cuIcon-goodsnewfill text-red"></text>
-            <text class="text-gray">Add a sell <text class="cu-tag badge sellNew">New !</text></text>
-        </navigator>
-    </view>
-</view>
-<view class="outBox" wx:if="{{position == 'top'}}" bindtap="openClose">
 </view>
 
 <view id="fixBMenu" class="fixBMenu">
@@ -217,101 +229,101 @@
     </view>
 </view>
 
-
-<!-- ACCOUNT MENU -->
-<view class="backgroundAccount {{showAccountPopup? 'popupActive':''}}" bindtap="closePop">
-</view>
-<view
-    class="cu-list menu card-menu margin-top-xl margin-bottom-xl shadow-lg radius accountMenu {{showAccountPopup? 'popupActive':''}}">
-    <view class="cu-item">
-        <view class="cu-avatar round" style="background-image:url({{accountImg}});">
-        </view>
-        <view class="content text-gray padding-left">
-            {{userName}}
-        </view>
-    </view>
-    <view class="cu-item arrow">
-        <navigator open-type="redirect" class="content" url="/pages/account/editProfile" hover-class="none">
-            <text class="cuIcon-profilefill text-gray"></text>
-            <text class="text-grey">Edit profile</text>
-        </navigator>
-    </view>
-    <view class="cu-item arrow">
-        <navigator open-type="redirect" class="content" url="/pages/account/content?content=content" hover-class="none">
-            <text class="cuIcon-formfill text-green"></text>
-            <text class="text-grey">My content</text>
-        </navigator>
-    </view>
-    <view class="cu-item arrow">
-        <navigator open-type="redirect" class="content" url="/pages/account/content?content=favorite"
-            hover-class="none">
-            <text class="cuIcon-favorfill text-yellow"></text>
-            <text class="text-grey">My favorites</text>
-        </navigator>
-    </view>
-    <view class="cu-item arrow">
-        <navigator open-type="redirect" class="content" url="/pages/account/notifications" hover-class="none">
-            <text class="cuIcon-notificationfill text-blue"></text>
-            <text class="text-grey">Notifications</text>
-            <view wx:if="{{nbNotification > 0}}" class="cu-tag round bg-red sm">{{nbNotification}}
+<view class="cu-modal {{showAccountPopup?'show':''}}" bindtap="closePop">
+    <view class="cu-dialog" catchtap>
+        <view class="cu-list menu card-menu margin-top-xl margin-bottom-xl shadow-lg radius ">
+            <view class="cu-item">
+                <view class="cu-avatar round" style="background-image:url({{accountImg}});">
+                </view>
+                <view class="content text-gray padding-left">
+                    {{userName}}
+                </view>
             </view>
-        </navigator>
-    </view>
-    <view class="cu-item arrow">
-        <navigator open-type="redirect" class="content" url="/pages/messages/messages" hover-class="none">
-            <text class="cuIcon-messagefill text-green"></text>
-            <text class="text-grey">My messages</text>
-            <view wx:if="{{nbMessage > 0}}" class="cu-tag round bg-red sm">{{nbMessage}}</view>
-        </navigator>
-    </view>
-    <view class="cu-item arrow">
-        <navigator open-type="reLaunch" class="content" url="/pages/account/shop?id={{uid}}" hover-class="none">
-            <text class="cuIcon-goods text-red"></text>
-            <text class="text-grey">My stuff</text>
-            <view wx:if="{{nbStuff}}" class="cu-tag round bg-red sm">{{nbStuff}}</view>
-        </navigator>
-    </view>
-    <view class="cu-item arrow">
-        <navigator open-type="redirect" class="content" url="/pages/tickets/tikets">
-            <text class="cuIcon-pay text-green"></text>
-            <text class="text-grey">Wallet/Promotion</text>
-        </navigator>
+            <view class="cu-item arrow">
+                <navigator open-type="redirect" class="content" url="/pages/account/editProfile" hover-class="none">
+                    <text class="cuIcon-profilefill text-gray"></text>
+                    <text class="text-grey">Edit profile</text>
+                </navigator>
+            </view>
+            <view class="cu-item arrow">
+                <navigator open-type="redirect" class="content" url="/pages/account/content?content=content"
+                    hover-class="none">
+                    <text class="cuIcon-formfill text-green"></text>
+                    <text class="text-grey">My content</text>
+                </navigator>
+            </view>
+            <view class="cu-item arrow">
+                <navigator open-type="redirect" class="content" url="/pages/account/content?content=favorite"
+                    hover-class="none">
+                    <text class="cuIcon-favorfill text-yellow"></text>
+                    <text class="text-grey">My favorites</text>
+                </navigator>
+            </view>
+            <view class="cu-item arrow">
+                <navigator open-type="redirect" class="content" url="/pages/account/notifications" hover-class="none">
+                    <text class="cuIcon-notificationfill text-blue"></text>
+                    <text class="text-grey">Notifications</text>
+                    <view wx:if="{{nbNotification > 0}}" class="cu-tag round bg-red sm">{{nbNotification}}
+                    </view>
+                </navigator>
+            </view>
+            <view class="cu-item arrow">
+                <navigator open-type="redirect" class="content" url="/pages/messages/messages" hover-class="none">
+                    <text class="cuIcon-messagefill text-green"></text>
+                    <text class="text-grey">My messages</text>
+                    <view wx:if="{{nbMessage > 0}}" class="cu-tag round bg-red sm">{{nbMessage}}</view>
+                </navigator>
+            </view>
+            <view class="cu-item arrow">
+                <navigator open-type="reLaunch" class="content" url="/pages/account/shop?id={{uid}}" hover-class="none">
+                    <text class="cuIcon-goods text-red"></text>
+                    <text class="text-grey">My stuff</text>
+                    <view wx:if="{{nbStuff}}" class="cu-tag round bg-red sm">{{nbStuff}}</view>
+                </navigator>
+            </view>
+            <view class="cu-item arrow">
+                <navigator open-type="redirect" class="content" url="/pages/tickets/tikets">
+                    <text class="cuIcon-pay text-green"></text>
+                    <text class="text-grey">Wallet/Promotion</text>
+                </navigator>
+            </view>
+        </view>
     </view>
 </view>
 
-<!-- share MENU -->
-<view class="backgroundAccount {{showShareMenu? 'popupActive':''}}" bindtap="closePop">
-</view>
-<view
-    class="cu-list menu card-menu margin-top-xl margin-bottom-xl shadow-lg radius accountMenu {{showShareMenu? 'popupActive':''}}">
-    <button class="cu-item arrow btnShare" open-type="share">
-        <view class="content">
-            <text class="cuIcon-share text-green"></text>
-            <text class="text-grey">Share with your friends</text>
-        </view>
-    </button>
-    <view class="cu-item arrow" wx:if="{{showShareMoment}}">
-        <view class="content" bindtap="showShareMoment" hover-class="none">
-            <image src="/pictures/menu/wechatmoment.png"></image>
-            <text class="text-grey">Share on moment</text>
-        </view>
-    </view>
-    <view class="cu-item arrow" bindtap="getQrcode">
-        <view class="content">
-            <text class="cuIcon-qrcode"></text>
-            <text class="text-grey">Get qrcode</text>
-        </view>
-    </view>
-    <view class="cu-item arrow" wx:if="{{isListing}}">
-        <navigator class="content" url="/pages/moment/moment?id={{lid}}" hover-class="none">
-            <text class="cuIcon-pic text-red"></text>
-            <text class="text-grey">Create a poster</text>
-        </navigator>
-    </view>
-    <view class="cu-item arrow" bindtap="getLink">
-        <view class="content">
-            <text class="cuIcon-link text-blue"></text>
-            <text class="text-grey">Get Link code</text>
+<view class="cu-modal {{showShareMenu?'show':''}}" bindtap="closePop">
+    <view class="cu-dialog" catchtap>
+        <view class="cu-list menu card-menu margin-top-xl margin-bottom-xl shadow-lg radius">
+            <button class="cu-item arrow btnShare" open-type="share">
+                <view class="content">
+                    <text class="cuIcon-share text-green"></text>
+                    <text class="text-grey">Share with your friends</text>
+                </view>
+            </button>
+            <view class="cu-item arrow" wx:if="{{showShareMoment}}">
+                <view class="content" bindtap="showShareMoment" hover-class="none">
+                    <image src="/pictures/menu/wechatmoment.png"></image>
+                    <text class="text-grey">Share on moment</text>
+                </view>
+            </view>
+            <view class="cu-item arrow" bindtap="getQrcode">
+                <view class="content">
+                    <text class="cuIcon-qrcode"></text>
+                    <text class="text-grey">Get qrcode</text>
+                </view>
+            </view>
+            <view class="cu-item arrow" wx:if="{{isListing}}">
+                <navigator class="content" url="/pages/moment/moment?id={{lid}}" hover-class="none">
+                    <text class="cuIcon-pic text-red"></text>
+                    <text class="text-grey">Create a poster</text>
+                </navigator>
+            </view>
+            <view class="cu-item arrow" bindtap="getLink">
+                <view class="content">
+                    <text class="cuIcon-link text-blue"></text>
+                    <text class="text-grey">Get Link code</text>
+                </view>
+            </view>
         </view>
     </view>
 </view>

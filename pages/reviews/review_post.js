@@ -27,14 +27,14 @@ Page({
 
         if (e.detail.value.title == '') {
             wx.showModal({
-                title: 'Error',
+                title: 'Oops...',
                 content: 'Please input a title.',
                 showCancel: false,
                 confirmText: 'Ok',
             })
         } else if ((that.data.user.account != 'registered' || that.data.anonymous) && e.detail.value.alias == '') {
             wx.showModal({
-                title: 'Error',
+                title: 'Oops...',
                 content: 'Please enter your speudo.',
                 showCancel: false,
                 confirmText: 'Ok',
@@ -94,7 +94,7 @@ Page({
                                             var data = JSON.parse(res.data)
                                             if (data.success == false) {
                                                 wx.showModal({
-                                                    title: 'Error',
+                                                    title: 'Oops...',
                                                     content: data.message,
                                                     confirmText: 'Ok',
                                                     showCancel: false
@@ -156,7 +156,7 @@ Page({
                         } else {
                             app.loading(false)
                             wx.showModal({
-                                title: 'Error',
+                                title: 'Oops...',
                                 content: res.data.message,
                                 confirmText: 'Ok',
                                 showCancel: false

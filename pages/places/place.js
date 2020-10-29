@@ -304,7 +304,7 @@ Page({
                 if (res.confirm) {
                     app.callApi({
                         url: 'object=content&action=remove&id=' + that.data.place.contentid,
-                        success: function (res) {
+                        success: function () {
                             wx.showToast({
                                 title: 'Success',
                                 icon: 'success',
