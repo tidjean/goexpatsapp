@@ -509,9 +509,19 @@ Page({
                             if (options.type == 'sell' || s.type == 'sell') {
                                 that.getCategoryName(s.jr_categorysell)
                             }
+                            var typeclassName = ''
+                            classifiedService.getClassifiedType(types => {
+                                types.forEach(e => {
+                                    if (e.value == s.jr_typeclas) {
+                                        typeclassName = e.text
+                                    }
+                                });
+                            })
+
                             that.setData({
                                 s,
-                                edit: true
+                                edit: true,
+                                typeclassName
                             })
                             app.loading(false)
                         }

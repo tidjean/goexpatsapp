@@ -66,7 +66,11 @@
 			<view class="padding-sm">
 				<review-inline lid="{{article.id}}" wx:if="{{!article.reviewed}}" />
 			</view>
-
+			<view class="text-center " wx:if="{{(classified.owner || user.is_admin) && classified.sold != 1}}">
+                <view class="cu-btn round lines-blue" bindtap="manage">
+                    <text class="cuIcon-settingsfill"></text><text class="text-sm">Manage</text>
+                </view>
+            </view>
 			<view class="separator"></view>
 
 		</view>

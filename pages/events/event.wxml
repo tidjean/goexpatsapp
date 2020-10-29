@@ -95,7 +95,7 @@
             <review-inline lid="{{event.id}}" wx:if="{{!event.reviewed}}" />
             <wux-divider show-text="{{ false }}" />
 
-            <view class="text-center " wx:if="{{!place.owner}}">
+            <view class="text-center " wx:if="{{!event.owner}}">
                 <claim lid="{{event.id}}"></claim>
                 <wux-divider show-text="{{ false }}" />
             </view>

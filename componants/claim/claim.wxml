@@ -1,5 +1,5 @@
 <button class="cu-btn round lines-blue sm" bindtap="showClaim">
-    <text class="cuIcon-shopfill"></text><text class="text-xxs">Claim</text>
+    <text class="cuIcon-shopfill"></text><text class="text-xxs">Claim ownership</text>
 </button>
 
 <login display="{{login}}" content="Please login to claim." quit />
