@@ -21,28 +21,32 @@
             <view wx:if="{{art.sold == 1}}" class="cu-tag round bg-red sm">SOLD</view>
         </view>
 
-        <user user="{{art.user}}"></user>
+        <user catchtap user="{{art.user}}"></user>
     </view>
     <view wx:if="{{art.sold != 1}}" class="cuIcon-unfold more" catchtap="showDescription"></view>
 
-    <wux-popup closable visible="{{ modalDesc }}" bind:close="hideModal" catchtap>
-        <view slot="header" class="">
+    <view class="cu-modal {{modalDesc?'show':''}}" catchtap="hideModal">
+
+        <view class="cu-dialog">
             <view class="cu-bar bg-white justify-end">
-                <view class="content fullwidth">
-                    <view class="cu-avatar padding-right-xs" style="background-image:url({{art.img}});">
-                    </view>{{art.title}}
+                <view class="content">
+                    <view class="content fullwidth">
+                        <view class="cu-avatar round margin-right-xs" style="background-image:url({{art.img}});">
+                        </view>{{art.title}}
+                    </view>
+                </view>
+                <view class="action" bindtap="hideModal">
+                    <text class="cuIcon-close text-red"></text>
                 </view>
             </view>
-        </view>
-        <!-- <view slot="content" class=""> -->
-        <view class="padding-xl text-left" wx:if="{{art.introtext}}">
-            {{art.introtext}}
-        </view>
-        <view class="padding-xl text-left" wx:else>
-            No description
-        </view>
-        <!-- </view> -->
-        <view slot="footer" class="cu-dialog">
+            <view>
+                <view class="padding-xl text-left" wx:if="{{art.introtext}}">
+                    {{art.introtext}}
+                </view>
+                <view class="padding-xl text-left" wx:else>
+                    No description
+                </view>
+            </view>
             <view class="cu-bar bg-white">
                 <view wx:if="{{art.isOwner}}" bindtap="sold" class="lines-blue action margin-0 flex-sub text-blue">
                     <text class="cuIcon-moneybag"></text>Sold
@@ -65,5 +69,5 @@
                 </navigator>
             </view>
         </view>
-    </wux-popup>
+    </view>
 </view>

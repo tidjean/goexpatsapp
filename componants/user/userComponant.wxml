@@ -2,7 +2,7 @@
 	<view class="cu-avatar sm round" style="background-image:url({{user.userImg}});"></view>
 	<text class="ownerName {{(user.id != '' && user.id > 0)?'text-blue':'text-gray'}} margin-left-xs text-sm">{{user.name}}</text>
 </view>
-<view class="cu-modal {{modalUser?'show':''}}">
+<view class="cu-modal {{modalUser?'show':''}}" catchtap="hideModal">
 	<view class="cu-dialog">
 		<view class="cu-bar bg-white justify-end">
 			<view class="content">
@@ -18,4 +18,3 @@
 		</view>
 	</view>
 </view>
-<!-- </view> -->

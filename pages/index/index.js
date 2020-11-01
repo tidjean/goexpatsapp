@@ -63,8 +63,15 @@ Page({
             app.globalData.urlApi + 'components/com_goexpatsapi/howto/aides_Home-page-2.jpg',
             app.globalData.urlApi + 'components/com_goexpatsapi/howto/aides_Home-page3.jpg'
         ]
-        app.demo(urls, 'home')
-
+        // app.demo(urls, 'home')
+wx.showToast({
+  title: 'title',
+  duration: 0,
+  mask: true,
+  success: (res) => {},
+  fail: (res) => {},
+  complete: (res) => {},
+})
         //if it's a scan
         if (typeof options.scene != 'undefined') {
             var scene = decodeURIComponent(options.scene)

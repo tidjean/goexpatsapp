@@ -2455,10 +2455,10 @@ button.icon.lg {
 
 .cu-modal {
 	position: fixed;
-	top: 0;
+	/* top: 0;
 	right: 0;
 	bottom: 0;
-	left: 0;
+	left: 0; */
 	z-index: 1110;
 	opacity: 0;
 	outline: 0;
@@ -2480,6 +2480,10 @@ button.icon.lg {
 }
 
 .cu-modal.show {
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
 	opacity: 1;
 	transition-duration: 0.3s;
 	-ms-transform: scale(1);
