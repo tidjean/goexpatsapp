@@ -38,9 +38,9 @@ App({
             title: this.globalData.title + 'GoExpats',
         })
 
-        // var demo = wx.getStorageSync('Demo') || {}
+        var demo = wx.getStorageSync('Demo') || {}
         wx.clearStorageSync()
-        // wx.setStorageSync('Demo', demo)
+        wx.setStorageSync('Demo', demo)
 
         wx.getSystemInfo({
             success: e => {
@@ -56,20 +56,20 @@ App({
         })
     },
     demo(urls, key, fnExec = function () {}) {
-        // var demo = wx.getStorageSync('Demo') || {}
-        // if (typeof demo[key] == 'undefined' || demo[key] != true) {
-        //     // wx.previewImage({
-        //     //     urls,
-        //     //     complete: (res) => {
-        //     //         fnExec()
-        //     //     },
-        //     // })
-        //     demo[key] = true
-        //     wx.setStorageSync('Demo', demo)
-        //     fnExec()
-        // } else {
+        var demo = wx.getStorageSync('Demo') || {}
+        if (typeof demo[key] == 'undefined' || demo[key] != true) {
+            wx.previewImage({
+                urls,
+                complete: (res) => {
+                    fnExec()
+                },
+            })
+            demo[key] = true
+            wx.setStorageSync('Demo', demo)
             fnExec()
-        // }
+        } else {
+            fnExec()
+        }
     },
     ln(key) {
         var ln = require('../ln.json')

@@ -310,26 +310,6 @@ Component({
 						showShareMoment: true
 					})
 				}
-				var q = wx.createSelectorQuery().in(that)
-				q.select('#fixBMenu').boundingClientRect()
-				q.exec((restRect) => {
-					var a = wx.createAnimation({
-						duration: 0,
-					})
-					var h1 = restRect[0].height
-					var q = wx.createSelectorQuery().in(that)
-					q.select('#mainmenu').boundingClientRect()
-					q.select('#submenu').boundingClientRect()
-					q.exec((restRect) => {
-						var diff = restRect[0].height + h1;
-						that.setData({
-							offset: res.windowHeight - diff,
-							height: res.windowHeight - diff,
-							submenuH: restRect[1].height
-						})
-						that.scrollToBottom()
-					})
-				})
 			},
 		})
 
