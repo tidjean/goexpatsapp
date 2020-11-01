@@ -102,9 +102,6 @@
 		<wux-accordion title="Medias ({{entries.media.length}})">
 			<view class="cu-card article no-card solids-bottom" wx:for="{{entries.media}}" wx:key="$index">
 				<view class="cu-item shadow">
-					<!-- <view class="title">
-						
-					</view> -->
 					<view class="content">
 						<view class="desc">
 							<view class="padding-bottom-sm">
@@ -120,5 +117,5 @@
 			</view>
 		</wux-accordion>
 	</wux-accordion-group>
-	<view class="text-center text-gray text-xs margin-top-sm">4.2.0</view>
+	<view class="text-center text-gray text-xs margin-top-sm">4.2.1</view>
 </view>

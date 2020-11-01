@@ -10,6 +10,7 @@ Page({
      * Page initial data
      */
     data: {
+        shopName: "my shop",
         products: {},
         matches: {},
         purchases: {},
@@ -83,44 +84,48 @@ Page({
      */
     onLoad: function (options) {
         var that = this
-
         var id = options.id
-        user.getShop(id, products => {
-            that.setData({
-                products,
-                id
-            })
-            if (products.length == 0) {
-                wx.showModal({
-                    cancelText: 'No',
-                    confirmText: 'Ok',
-                    content: 'You have nothing in your shop now, why don’t you sell something now',
-                    showCancel: true,
-                    title: 'Empty shop',
-                    success: (result) => {
-                        if (result.confirm) {
-                            wx.redirectTo({
-                                url: '../addListing/addListing?type=sell'
-                            })
-                        }
-                    },
-                    fail: (res) => {},
-                    complete: (res) => {},
-                })
-            }
-        })
-
         user.getUser(userData => {
-            if (userData.uid == id) {
-                user.getMyStuff(ret => {
-                    that.setData({
-                        myShop: true,
-                        matches: ret.matches,
-                        purchases: ret.purchases,
-                        sales: ret.sales
-                    })
+            user.getShop(id, products => {
+                that.setData({
+                    products,
+                    id
                 })
-            }
+                if (products.length == 0) {
+                    wx.showModal({
+                        cancelText: 'No',
+                        confirmText: 'Ok',
+                        content: 'You have nothing in your shop now, why don’t you sell something now',
+                        showCancel: true,
+                        title: 'Empty shop',
+                        success: (result) => {
+                            if (result.confirm) {
+                                wx.redirectTo({
+                                    url: '../addListing/addListing?type=sell'
+                                })
+                            }
+                        },
+                        fail: (res) => {},
+                        complete: (res) => {},
+                    })
+                }
+
+                if (userData.uid == id) {
+                    user.getMyStuff(ret => {
+                        that.setData({
+                            myShop: true,
+                            matches: ret.matches,
+                            purchases: ret.purchases,
+                            sales: ret.sales
+                        })
+                    })
+                } else {
+                    that.setData({
+                        shopName: products[0].user.name + "' shop"
+                    })
+                }
+            })
+
             that.setData({
                 user: userData
             })

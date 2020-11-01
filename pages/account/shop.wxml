@@ -1,5 +1,5 @@
 <wux-notification id="wux-notification" />
-<cu-custom bgColor="bg-market" isCustom><view slot="content">My shop</view></cu-custom>
+<cu-custom bgColor="bg-market" isCustom><view slot="content">{{shopName}}</view></cu-custom>
 
 <login display="{{login}}" content="Please login to be able to buy." quit />
 
