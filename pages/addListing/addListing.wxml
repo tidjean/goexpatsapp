@@ -52,7 +52,7 @@
             <wux-popup closable visible="{{ displayCategoryType }}" title="Select your classified's type"
                 bind:close="onClose">
                 <radio-group class="radio-group" bindchange="classifiedRadioChange" class="wux-text--left">
-                    <view wx:for="{{items}}" class="checkbox">
+                    <view wx:for="{{items}}" wx:key="$index" class="checkbox">
                         <label class="radio">
                             <radio value="{{item.value}}" checked="{{item.checked}}" class="blue" />{{item.text}}
                         </label>
@@ -165,11 +165,11 @@
         <view wx:if="{{s.type == 'review'}}">
             <view class="separator"></view>
             <view class="cu-form-group margin-top">
-                <view class="title">Post as anonymous</view>
+                <view class="title">Use an alias</view>
                 <switch class="blue" value="{{ s.anonymous}}" bindchange="isAnonymous"></switch>
             </view>
             <view class="inputContnaire first left" wx:if="{{s.anonymous}}">
-                <input class="section" name="alias" placeholder="Enter your speudo" bindinput="changeAnonymous" />
+                <input class="section padding-left" name="alias" placeholder="Enter your alias" bindinput="changeAnonymous" />
             </view>
             <view class="separator"></view>
         </view>

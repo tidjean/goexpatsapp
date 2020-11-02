@@ -2,8 +2,7 @@
 	<view class="cu-item shadow">
 		<swiper class="screen-swiper  square-dot" indicator-dots="true" indicator-color="#fff"
 			indicator-active-color="#ccc">
-			<swiper-item wx:for="{{art.pictures}}" wx:for-item="picture" wx:key="$index" catchtap="showPicuresF"
-				data-index="{{index}}">
+			<swiper-item wx:for="{{art.pictures}}" wx:for-item="picture" wx:key="$index">
 				<image lazy-load class="imagesR" mode="aspectFill" src="{{picture}}"></image>
 			</swiper-item>
 		</swiper>

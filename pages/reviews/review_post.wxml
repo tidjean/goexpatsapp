@@ -66,11 +66,11 @@
 
         <view wx:if="{{!edit}}">
             <view class="cu-form-group margin-top">
-                <view class="title">Post as anonymous</view>
+                <view class="title">Use an alias</view>
                 <switch class="blue" value="{{ s.anonymous}}" bindchange="isAnonymous"></switch>
             </view>
             <view class="inputContnaire first left" wx:if="{{user.account != 'registered' || anonymous}}">
-                <input class="section" name="alias" placeholder="Enter your speudo" />
+                <input class="section padding-left" name="alias" placeholder="Enter your alias" />
             </view>
             <view class="separator"></view>
         </view>

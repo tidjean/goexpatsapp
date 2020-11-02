@@ -35,7 +35,7 @@ Page({
         } else if ((that.data.user.account != 'registered' || that.data.anonymous) && e.detail.value.alias == '') {
             wx.showModal({
                 title: 'Oops...',
-                content: 'Please enter your speudo.',
+                content: 'Please Enter your alias.',
                 showCancel: false,
                 confirmText: 'Ok',
             })
