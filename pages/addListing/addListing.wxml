@@ -1,7 +1,11 @@
 <wux-notification id="wux-notification" />
 <cu-custom bgColor="bg-blue" isCustom></cu-custom>
 
-<view class="container">
+<view class="loading" wx:if="{{ loading }}">
+    <view class="separator"></view>
+    <image src="/pictures/loading.svg"></image>
+</view>
+<view class="container" wx:else>
     <login display="{{login}}" content="Please login to manage your content." />
     <view class="separator"></view>
     <wux-steps>
@@ -47,9 +51,97 @@
             <view class="separator"></view>
         </view>
 
-        <!-- CLASSIFIED FIELD -->
+        <!-- PLACE FIELDS-->
+        <view wx:if="{{s.type == 'place'}}">
+            <view class="cu-modal {{displayMainTags?'show':''}}" style="top:{{CustomBar}}px;" bindtap="onClose">
+                <view class="cu-dialog margin-bottom margin-top-xl" catchtap>
+                    <view class="cu-bar bg-white text-left justify-end">
+                        <view class="content text-left">
+                            Main-categories
+                        </view>
+                        <view class="action" bindtap="onClose">
+                            <text class="cuIcon-close text-red"></text>
+                        </view>
+                    </view>
+                    <radio-group class="block" bindchange="checkboxChangeMainTag">
+                        <view class="cu-list menu text-left">
+                            <view class="cu-item" wx:for="{{mainTags}}" wx:key>
+                                <label class="flex justify-between align-center flex-sub">
+                                    <view class="flex-sub">{{item.text}}</view>
+                                    <radio class="round" value="{{item.value}}" checked="{{item.checked}}"
+                                        color="#4878c0" class="blue"></radio>
+                                </label>
+                            </view>
+                        </view>
+                    </radio-group>
+                    <view class="cu-bar bg-white justify-end">
+                        <view class="action">
+                            <button class="cu-btn line-red text-red" bindtap="onClose">Close</button>
+                        </view>
+                    </view>
+                </view>
+            </view>
+
+            <view class="title1">
+                Tags:
+            </view>
+            <view class="bulle">
+                <wux-cell-group>
+                    <wux-cell isLink bindtap="showMainTagPlace">
+                        <input disabled placeholder='Select main tags' value="{{mainTagsPlace}}"></input>
+                    </wux-cell>
+                    <wux-cell wx:if="{{mainTagsPlace != '' && mainTagsPlace != null}}">
+                        <view data-vindex="{{index}}" wx:for="{{subTags}}" wx:key="value" wx:for-item="tag"
+                            class="cu-tag {{tag.checked?'bg-blue' : 'line-blue'}} round margin-bottom-xs "
+                            bindtap='selectTag'>
+                            {{tag.text}}
+                        </view>
+                    </wux-cell>
+                </wux-cell-group>
+            </view>
+            <view class="separator"></view>
+
+            <view class="title1">
+                Location:
+            </view>
+            <view class="bulle">
+                <view class="cu-form-group">
+                    <view class="title">Online service, door2door, delivery</view>
+                    <switch class="blue" data-location="online-service-delivery" checked="{{ delivery }}"
+                        bindchange="locationSwitch"></switch>
+                </view>
+                <view class="cu-form-group" bindtap="onCharity">
+                    <view class="title">Physical Emplacement</view>
+                    <switch class="blue" data-location="physical-store" checked="{{ physicalStore }}"
+                        bindchange="locationSwitch"></switch>
+                </view>
+                <view wx:if="{{showMap}}">
+                    <view class="separator"></view>
+                    <map id="map" latitude="{{map.lat}}" longitude="{{map.long}}" scale="{{map.scale}}"
+                        bindregionchange="mapChange" style="width: 100%; height: 275px;">
+                        <cover-image class="mapCover" src="/pictures/infos_icons/pin.png">
+                        </cover-image>
+                    </map>
+                    <view>Put the pin at the correct location</view>
+                    <view class="separator"></view>
+
+                    <view class="inputContnaire first left">
+                        <input placeholder='Chinese Address ' bindblur="inputChange" data-name="jr_localaddress"
+                            value="{{s.jr_localaddress}}"></input>
+                    </view>
+                    <view class="inputContnaire left">
+                        <input disabled placeholder='English/Pinyin Address' bindblur="inputChange"
+                            data-name="jr_englishaddress" value="{{s.jr_englishaddress}}"></input>
+                    </view>
+                </view>
+            </view>
+            <view class="separator"></view>
+        </view>
+
+
+        <!-- CLASSIFIED FIELDS -->
         <view wx:if="{{s.type == 'classified'}}">
-            <wux-popup closable visible="{{ displayCategoryType }}" title="Select your classified's type"
+            <wux-popup closable visible="{{ displayjr_businesstype }}" title="Select your classified's type"
                 bind:close="onClose">
                 <radio-group class="radio-group" bindchange="classifiedRadioChange" class="wux-text--left">
                     <view wx:for="{{items}}" wx:key="$index" class="checkbox">
@@ -64,7 +156,7 @@
             <view class="title1">
                 Classified type:
             </view>
-            <view class="bulle images">
+            <view class="bulle">
                 <wux-cell-group>
                     <wux-cell isLink bindtap="showClassifiedTypes">
                         <input disabled placeholder='Select a type' name="category" value="{{typeclassName}}"></input>
@@ -72,7 +164,6 @@
                 </wux-cell-group>
             </view>
             <view class="separator"></view>
-
         </view>
 
         <!-- SELL FIELD -->
@@ -169,7 +260,8 @@
                 <switch class="blue" value="{{ s.anonymous}}" bindchange="isAnonymous"></switch>
             </view>
             <view class="inputContnaire first left" wx:if="{{s.anonymous}}">
-                <input class="section padding-left" name="alias" placeholder="Enter your alias" bindinput="changeAnonymous" />
+                <input class="section padding-left" name="alias" placeholder="Enter your alias"
+                    bindinput="changeAnonymous" />
             </view>
             <view class="separator"></view>
         </view>

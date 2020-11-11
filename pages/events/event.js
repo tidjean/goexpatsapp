@@ -234,7 +234,6 @@ Page({
 
                     app.loading(false)
 
-
                     let i = 0
                     numDH()
 
@@ -276,7 +275,7 @@ Page({
                         content: res.data.message,
                         showCancel: false,
                         confirmText: 'Ok',
-                        success: function (res) {
+                        success: function () {
                             wx.redirectTo({
                                 url: '../index/index',
                             })

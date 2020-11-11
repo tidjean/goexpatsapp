@@ -16,30 +16,32 @@
         </view>
         <view class="bulle">
                 <view class="inputContnaire first left">
-                        <input placeholder='Pinyin name ' name="py_name" bindblur="inputChange" data-name="py_name" value="{{items.py_name}}"></input>
+                        <input placeholder='Pinyin name ' name="jr_pinyinname" bindblur="inputChange" data-name="jr_pinyinname" value="{{s.jr_pinyinname}}"></input>
                 </view>
                 <view class="inputContnaire left">
-                        <input placeholder='Chinese name ' name="cn_name" bindblur="inputChange" data-name="cn_name" value="{{items.cn_name}}"></input>
+                        <input placeholder='Chinese name ' name="jr_localname" bindblur="inputChange" data-name="jr_localname" value="{{s.jr_localname}}"></input>
                 </view>
                 <view class="inputContnaire left">
-                        <input placeholder='Phone number ' name="phone" bindblur="inputChange" data-name="phone" value="{{items.phone}}"></input>
+                        <input placeholder='Phone number ' name="jr_telephone" bindblur="inputChange" data-name="jr_telephone" value="{{s.jr_telephone}}"></input>
                 </view>
                 <view class="inputContnaire left">
-                        <input placeholder='Email ' name="email" bindblur="inputChange" data-name="email" value="{{items.email}}"></input>
+                        <input placeholder='Email ' name="jr_email" bindblur="inputChange" data-name="jr_email" value="{{s.jr_email}}"></input>
                 </view>
                 <view class="inputContnaire left">
-                        <input placeholder='Wechat ID ' name="wechat" bindblur="inputChange" data-name="wechat" value="{{items.wechat}}"></input>
+                        <input placeholder='Wechat ID ' name="jr_wechat" bindblur="inputChange" data-name="jr_wechat" value="{{s.jr_wechat}}"></input>
                 </view>
                 <view class="inputContnaire left">
-                        <input placeholder='Website ' name="website" bindblur="inputChange" data-name="website" value="{{items.website}}"></input>
+                        <input placeholder='Website ' name="jr_websiteurl" bindblur="inputChange" data-name="jr_websiteurl" value="{{s.jr_websiteurl}}"></input>
                 </view>
         </view>
         <view class="separator"></view>
 
-
         <view class="btn-area wux-text--center">
-                <button bindtap='validPlace3' class="cu-btn round bg-blue">
+                <button wx:if="{{s.id > 0}}" bindtap='validPlace3' class="cu-btn round bg-blue">
                         Add the place
+                </button>
+                <button wx:else bindtap='validPlace3' class="cu-btn round bg-blue">
+                        Edit the place
                 </button>
         </view>
         <view class="separator"></view>

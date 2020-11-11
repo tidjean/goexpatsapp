@@ -7,12 +7,11 @@ Page({
      * Page initial data
      */
     data: {
-        list: ['py_name', 'cn_name', 'phone', 'email', 'wechat', 'website'], //'en_name',
-        items: {}
+        // list: ['py_name', 'cn_name', 'phone', 'email', 'wechat', 'website'], //'en_name',
+        s: {}
     },
 
     inputChange(e) {
-        var that = this
         var s = wx.getStorageSync('dataPost')
         s[e.currentTarget.dataset.name] = e.detail.value
         wx.setStorageSync('dataPost', s)
@@ -115,17 +114,11 @@ Page({
     /**
      * Lifecycle function--Called when page load
      */
-    onLoad: function (options) {
+    onLoad: function () {
         var that = this
         var s = wx.getStorageSync('dataPost')
-
-        for (var i = 0; i < that.data.list.length; i++) {
-            if (typeof s[that.data.list[i]] != 'undefined') {
-                that.data.items[that.data.list[i]] = s[that.data.list[i]];
-            }
-        }
         that.setData({
-            items: that.data.items
+            s
         })
     },
 

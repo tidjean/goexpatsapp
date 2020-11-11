@@ -34,8 +34,6 @@
                                             tmp = Object.assign(res2.data.obj, usr.userInfo)
                                             tmp.location = resLocation
                                             tmp.account = 'registered'
-
-
                                         } else {
                                             tmp = usr.userInfo
                                             tmp.code = res2.data.code

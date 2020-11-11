@@ -270,19 +270,10 @@ Page({
             that.collapse()
         })
     },
-    coutNum(e) {
-        // if (e > 1000 && e < 10000) {
-        //         e = (e / 1000).toFixed(1) + 'k'
-        // }
-        // if (e > 10000) {
-        //         e = (e / 10000).toFixed(1) + 'W'
-        // }
-        return e
-    },
     edit: function () {
         var that = this
         app.navigate2({
-            url: '../page/edit?id=' + that.data.place.contentid
+            url: '../addListing/addListing?id=' + that.data.place.contentid
         })
     },
     didi: function () {

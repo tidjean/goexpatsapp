@@ -49,6 +49,18 @@
 }
 
 .categorySellsModal {
-     max-height: 70%;
-     overflow: auto;
+    max-height: 70%;
+    overflow: auto;
+}
+
+.mapCover {
+    position: absolute;
+    top: calc(50% - 54px);
+    left: calc(50% - 17.5px);
+    width: 36px;
+    height: 54px;
+}
+
+#map {
+    width: 100%;
 }

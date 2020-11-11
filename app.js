@@ -167,6 +167,20 @@ App({
         }
     },
 
+    modalError(content) {
+        wx.showModal({
+            title: 'Error',
+            content: content,
+            showCancel: false,
+            confirmText: 'Ok',
+            success: function (res) {
+                wx.redirectTo({
+                    url: '../index/index',
+                })
+            },
+        })
+    },
+
     globalData: {
         session: "",
         askUser: false,

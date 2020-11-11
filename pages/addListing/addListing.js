@@ -1,5 +1,6 @@
 var user = require('../../services/user.js')
 var classifiedService = require('../../services/classifiedService.js')
+var placeService = require('../../services/placeService.js')
 var app = getApp()
 
 Page({
@@ -8,12 +9,14 @@ Page({
      * 页面的初始数据
      */
     data: {
+        CustomBar: app.globalData.CustomBar,
         user: {},
         images: [],
         dataPost: {},
         action: 'main',
         items: null,
-        displayCategoryType: false
+        displayjr_businesstype: false,
+        loading: true
     },
     formSubmit: function (e) {
         var that = this
@@ -61,6 +64,20 @@ Page({
                 showCancel: false,
                 confirmText: 'Ok',
             })
+        } else if (s.type == 'place' && typeof s.jr_businesstype == 'undefined') {
+            wx.showModal({
+                title: 'Oops...',
+                content: 'Please define the main tag.',
+                showCancel: false,
+                confirmText: 'Ok',
+            })
+        } else if (s.type == 'place' && typeof s.jr_status == 'undefined') {
+            wx.showModal({
+                title: 'Oops...',
+                content: 'Please define the location',
+                showCancel: false,
+                confirmText: 'Ok',
+            })
         } else if (that.data.user.account != 'registered' && e.detail.value.alias == '') {
             wx.showModal({
                 title: 'Oops...',
@@ -72,55 +89,11 @@ Page({
 
             //ask type of content
             var s = wx.getStorageSync('dataPost')
-            s.title = e.detail.value.title;
-            s.introtext = e.detail.value.introtext;
-            s.alias = e.detail.value.alias;
-
-            //Save the title and the body
-            if (typeof s.type == 'undefined') {
-                wx.showActionSheet({
-                    itemList: ['Place', 'Event', 'Review/Comment', 'Classified', 'Sells'],
-                    success: function (res) {
-                        switch (res.tapIndex) {
-                            case 0:
-                                s['type'] = 'place';
-                                app.navigate2({
-                                    url: 'place1',
-                                })
-                                break;
-                            case 1:
-                                s['type'] = 'event';
-                                app.navigate2({
-                                    url: 'event1',
-                                })
-                                break;
-                            case 2:
-                                s['type'] = 'review';
-                                app.navigate2({
-                                    url: 'review1',
-                                })
-                                break;
-                            case 3:
-                                s['type'] = 'classified';
-                                app.navigate2({
-                                    url: 'classified2',
-                                })
-                                break;
-                            case 4:
-                                s['type'] = 'classified';
-                                app.navigate2({
-                                    url: 'sell1',
-                                })
-                                break;
-                        }
-                        // that.afterFirstStep(s.type)
-                        wx.setStorageSync('dataPost', s)
-                    }
-                })
-            } else {
-                that.afterFirstStep(s.type)
-                wx.setStorageSync('dataPost', s)
-            }
+            s.title = e.detail.value.title
+            s.introtext = e.detail.value.introtext
+            s.alias = e.detail.value.alias
+            that.afterFirstStep(s.type)
+            wx.setStorageSync('dataPost', s)
         }
     },
 
@@ -128,7 +101,7 @@ Page({
         switch (val) {
             case 'place':
                 app.navigate2({
-                    url: 'place1',
+                    url: 'place3',
                 })
                 break;
             case 'event':
@@ -243,20 +216,26 @@ Page({
             complete: function (res) {},
         })
     },
+    onClose() {
+        this.setData({
+            displayCategories: false,
+            displayCharity: false,
+            displaySwap: false,
+            displayjr_businesstype: false,
+            displayMainTags: false,
+            displaySubTags: false
+        })
+    },
+
+    /**
+     * Classifieds
+     */
     showCategories() {
         classifiedService.getCategories(categories => {
             this.setData({
                 displayCategories: true,
                 categories
             })
-        })
-    },
-    onClose() {
-        this.setData({
-            displayCategories: false,
-            displayCharity: false,
-            displaySwap: false,
-            displayCategoryType: false
         })
     },
     inputChange(e) {
@@ -418,10 +397,8 @@ Page({
         app.loading()
         classifiedService.getClassifiedType(types => {
             var s = wx.getStorageSync('dataPost')
-            var skip = true
 
             if (typeof s.typeclass != 'undefined') {
-                skip = false
                 for (var i = 0; i < types.length; i++) {
                     if (s.typeclass.includes(types[i].value)) {
                         types[i].checked = true
@@ -431,8 +408,7 @@ Page({
 
             that.setData({
                 items: types,
-                skip: skip,
-                displayCategoryType: true
+                displayjr_businesstype: true
             })
         })
     },
@@ -456,7 +432,6 @@ Page({
 
         that.setData({
             s,
-            skip: false,
             typeclassName
         })
     },
@@ -479,22 +454,131 @@ Page({
             url: '/pages/page/iframe?url=https://' + domaine + '.goexpats.com/introduce-charity',
         })
     },
+
+    /**
+     * PLACES
+     */
+    //checkbox of the place type
+    checkboxChangeMainTag: function (e) {
+        var that = this
+
+        for (var i = 0; i < that.data.mainTags.length; i++) {
+            if (e.detail.value == that.data.mainTags[i].value) {
+                that.setData({
+                    mainTagsPlace: that.data.mainTags[i].text,
+                    subTags: that.data.mainTags[i].subTags,
+                })
+            }
+        }
+
+        var s = wx.getStorageSync('dataPost')
+        s.jr_businesstype = e.detail.value;
+        wx.setStorageSync('dataPost', s)
+        that.setData({
+            s,
+            displayMainTags: false
+        })
+    },
+    showMainTagPlace() {
+        var that = this
+        placeService.getTags(tags => {
+            that.setData({
+                mainTags: tags,
+                displayMainTags: true
+            })
+        })
+    },
+    selectTag(e) {
+        var i = e.currentTarget.dataset.vindex
+        var that = this
+        if (typeof that.data.subTags[i].checked == 'undefined') {
+            that.data.subTags[i].checked = true
+        } else {
+            that.data.subTags[i].checked = !that.data.subTags[i].checked
+        }
+        that.setData({
+            subTags: that.data.subTags
+        })
+
+        var subtags = []
+        for (var j = 0; j < that.data.subTags.length; j++) {
+            if (typeof that.data.subTags[i].checked != 'undefined' && that.data.subTags[j].checked) {
+                subtags.push(that.data.subTags[j].value)
+            }
+        }
+        var s = wx.getStorageSync('dataPost')
+        s.jr_keywords = subtags
+        wx.setStorageSync('dataPost', s)
+        that.setData({
+            s
+        })
+    },
+    locationSwitch(e) {
+        var that = this
+        var value = e.detail.value
+        var key = e.currentTarget.dataset.location
+        var s = wx.getStorageSync('dataPost')
+
+        if (typeof s.jr_status == 'undefined') {
+            s.jr_status = [key]
+        } else {
+            if (!value) {
+                s.jr_status.splice(s.jr_status.indexOf(key), 1)
+            } else {
+                s.jr_status.push(key)
+            }
+        }
+        wx.setStorageSync('dataPost', s)
+        that.setData({
+            s
+        })
+
+        if (key == 'physical-store') {
+            that.setData({
+                showMap: value
+            })
+        }
+    },
+    mapChange(e) {
+        var that = this
+        var s = wx.getStorageSync('dataPost')
+        var ctx = wx.createMapContext('map')
+        if (e.type == 'end' && that.data.showMap) {
+            ctx.getCenterLocation({
+                success: function (loc) {
+                    s.location = {
+                        latitude: loc.latitude,
+                        longitude: loc.longitude,
+                    }
+                    wx.setStorageSync('dataPost', s)
+
+                    placeService.getAddressFromGeo(s.location, r => {
+                        s.jr_localaddress = r.address
+                        s.jr_englishaddress = r.pinyin
+                        wx.setStorageSync('dataPost', s)
+                        that.setData({
+                            s
+                        })
+                    })
+                },
+            })
+        }
+    },
+
     /**
      * 生命周期函数--监听页面加载
      */
     onLoad: function (options) {
         var that = this
-        console.log('asssdss:', options)
 
         if (options.type == 'sell') {
             var urls = [app.globalData.urlApi + 'components/com_goexpatsapi/howto/aides_Sell-1.jpg']
             app.demo(urls, 'add')
         }
 
-        app.loading()
-
         user.getUser(function (userData) {
-
+            var lat
+            var long
             that.setData({
                 user: userData
             })
@@ -508,26 +592,83 @@ Page({
                             wx.setStorageSync('dataPost', s)
                             if (options.type == 'sell' || s.type == 'sell') {
                                 that.getCategoryName(s.jr_categorysell)
-                            }
-                            var typeclassName = ''
-                            classifiedService.getClassifiedType(types => {
-                                types.forEach(e => {
-                                    if (e.value == s.jr_typeclas) {
-                                        typeclassName = e.text
+                                var typeclassName = ''
+                                classifiedService.getClassifiedType(types => {
+                                    types.forEach(e => {
+                                        if (e.value == s.jr_typeclas) {
+                                            typeclassName = e.text
+                                        }
+                                    });
+                                })
+                            } else if (s.type == 'place') {
+
+                                placeService.getTags(tags => {
+                                    that.setData({
+                                        mainTags: tags
+                                    })
+                                    for (var i = 0; i < tags.length; i++) {
+                                        if (s.jr_businesstype == tags[i].value) {
+                                            that.setData({
+                                                mainTagsPlace: tags[i].text,
+                                                subTags: tags[i].subTags,
+                                            })
+                                        }
                                     }
-                                });
-                            })
+                                    for (var j = 0; j < that.data.subTags.length; j++) {
+                                        if (s.jr_keywords.includes(that.data.subTags[j].value)) {
+                                            that.data.subTags[j].checked = true
+                                        }
+                                    }
+                                    that.setData({
+                                        subTags: that.data.subTags,
+                                    })
+                                })
+
+                                if (s.jr_status.includes('physical-store')) {
+                                    that.setData({
+                                        physicalStore: true,
+                                        showMap: true,
+                                        map: {
+                                            lat: s.jr_latitude,
+                                            long: s.jr_longitude,
+                                            scale: 11
+                                        }
+                                    })
+                                }
+                                if (s.jr_status.includes('online-service-delivery')) {
+                                    that.setData({
+                                        delivery: true
+                                    })
+                                }
+
+                            }
 
                             that.setData({
                                 s,
                                 edit: true,
-                                typeclassName
+                                typeclassName,
+                                loading: false
                             })
-                            app.loading(false)
                         }
                     })
                 } else {
                     var s = {}
+
+                    if (typeof userData.location == 'undefined' || typeof userData.location.errMsg != 'undefined') {
+                        lat = app.globalData.center.lat
+                        long = app.globalData.center.long
+                    } else {
+                        lat = userData.location.latitude
+                        long = userData.location.longitude
+                    }
+
+                    that.setData({
+                        map: {
+                            lat,
+                            long,
+                            scale: 11
+                        }
+                    })
 
                     if (typeof options.type != 'undefined') {
                         s.type = options.type
@@ -536,16 +677,16 @@ Page({
 
                     that.setData({
                         s,
-                        edit: false
+                        edit: false,
+                        loading: false
                     })
                     wx.setStorageSync('dataPost', s)
-                    app.loading(false)
                 }
             } else {
                 that.setData({
-                    login: true
+                    login: true,
+                    loading: false
                 })
-                app.loading(false)
             }
         })
     },

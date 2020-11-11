@@ -229,7 +229,6 @@ Page({
 				that.search('')
 			}
 		})
-
 	},
 	getCenterLocation: function () {
 		var that = this
