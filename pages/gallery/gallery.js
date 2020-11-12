@@ -132,31 +132,35 @@ Page({
             sourceType: ['album', 'camera'],
             success(res) {
                 user.getUser(function (userData) {
-                    var countUpFinished = 0
-                    var totalCount = res.tempFilePaths.length
                     //send to the server
-                    for (var i = 0; i < totalCount; i++) {
-                        uploadTask[i] = wx.uploadFile({
-                            url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=add&moderation=1&listing_id=' + that.data.lid + '&user_id=' + userData.uid + '&type=listing&review_id=' + that.data.rid + '&code=' + userData.wechatId,
-                            filePath: res.tempFilePaths[i],
-                            name: 'file',
-                            success: function (res) {
-                                var data = JSON.parse(res.data)
-                                if (data.success == false) {
-                                    wx.showModal({
-                                        title: 'Oops...',
-                                        content: data.message,
-                                        confirmText: 'Ok',
-                                        showCancel: false,
-                                    })
-                                }
-                                countUpFinished++
-                                if (countUpFinished == totalCount) {
-                                    that.getPictures()
-                                }
-                            }
-                        })
-                    }
+                    var mediaService = require('../../services/mediaService.js')
+                    mediaService.queueAddImage(that.data.lid, that.data.rid, 'listing', res.tempFilePaths, 0, () => {
+                        app.loading(false)
+                        that.getPictures()
+                    }, 1)
+
+                    // for (var i = 0; i < totalCount; i++) {
+                    //     uploadTask[i] = wx.uploadFile({
+                    //         url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=add&moderation=1&listing_id=' + that.data.lid + '&user_id=' + userData.uid + '&type=listing&review_id=' + that.data.rid + '&code=' + userData.wechatId,
+                    //         filePath: res.tempFilePaths[i],
+                    //         name: 'file',
+                    //         success: function (res) {
+                    //             var data = JSON.parse(res.data)
+                    //             if (data.success == false) {
+                    //                 wx.showModal({
+                    //                     title: 'Oops...',
+                    //                     content: data.message,
+                    //                     confirmText: 'Ok',
+                    //                     showCancel: false,
+                    //                 })
+                    //             }
+                    //             countUpFinished++
+                    //             if (countUpFinished == totalCount) {
+                    //                 that.getPictures()
+                    //             }
+                    //         }
+                    //     })
+                    // }
                 })
             }
         })
@@ -165,6 +169,12 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad: function (options) {
+        if (typeof options.rid == 'undefined') {
+            options.rid  =  0
+        }
+        if (typeof options.id == 'undefined') {
+            options.id  =  0
+        }
         this.setData({
             lid: options.id,
             rid: options.rid

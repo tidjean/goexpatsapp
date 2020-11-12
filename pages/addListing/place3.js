@@ -1,5 +1,5 @@
+var placeService = require('../../services/placeService.js')
 var app = getApp()
-var user = require('../../services/user.js')
 
 Page({
 
@@ -7,7 +7,6 @@ Page({
      * Page initial data
      */
     data: {
-        // list: ['py_name', 'cn_name', 'phone', 'email', 'wechat', 'website'], //'en_name',
         s: {}
     },
 
@@ -16,94 +15,26 @@ Page({
         s[e.currentTarget.dataset.name] = e.detail.value
         wx.setStorageSync('dataPost', s)
     },
-    validPlace3: function (e) {
-        app.loading()
+    validPlace3: function () {
         var that = this
         var urls = [app.globalData.urlApi + 'components/com_goexpatsapi/howto/aides_notification-after-post.jpg']
-
-        user.getUser(function (userData) {
-            //send the request
-            var url = 'object=place&action=add';
-            var s = wx.getStorageSync("dataPost")
-
-            app.callApi({
-                url: url,
-                data: s,
-                method: 'POST',
-                success: function (res) {
-
-                    var returnData = res.data.obj;
-
-                    if (res.data.success) {
-
-                        //define retrunr URL
-                        var urlR = '/pages/places/place?id=' + returnData.return.id
-
-                        //upload the images if there is some
-                        var images = wx.getStorageSync('images')
-                        wx.removeStorageSync('images')
-
-                        if (images.length) {
-                            var type = '';
-                            type = 'listing';
-
-                            var uploadTask = [];
-                            var countUpFinished = 0
-                            var totalCount = images.length
-                            for (var i = 0; i < images.length; i++) {
-
-                                //send to the server
-                                uploadTask[i] = wx.uploadFile({
-                                    url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=add&listing_id=' + res.data.obj.id + '&user_id=' + userData.uid + '&type=' + type + '&code=' + userData.wechatId,
-                                    filePath: images[i],
-                                    name: 'file',
-                                    success: function (res) {
-                                        var data = JSON.parse(res.data)
-                                        if (data.success == false) {
-                                            wx.showModal({
-                                                title: 'Oops...',
-                                                content: data.message,
-                                                confirmText: 'Ok',
-                                                showCancel: false
-                                            })
-                                        }
-                                        countUpFinished++
-                                        if (countUpFinished == totalCount) {
-                                            app.loading(false)
-
-                                            app.demo(urls, 'permission', function () {
-                                                that.setData({
-                                                    notification: true
-                                                })
-                                            })
-                                        }
-                                    }
-                                })
-                            }
-                        } else {
-                            app.loading(false)
-                            app.demo(urls, 'permission', function () {
-                                that.setData({
-                                    notification: true
-                                })
-                            })
-                        }
-                    } else {
-                        wx.hideLoading()
-                        wx.hideNavigationBarLoading()
-
-                        wx.showModal({
-                            title: 'Oops...',
-                            content: res.data.message,
-                            confirmText: 'Ok',
-                            showCancel: false
-                        })
-                    }
-                },
-                fail: function (res) {},
-                complete: function (res) {},
+        if (typeof this.data.s.id != 'undefined' && this.data.s.id > 0) {
+            placeService.edit(() => {
+                app.demo(urls, 'permission', function () {
+                    that.setData({
+                        notification: true
+                    })
+                })
             })
-        })
+        } else {
+            placeService.add(() => {
+                app.demo(urls, 'permission', function () {
+                    that.setData({
+                        notification: true
+                    })
+                })
+            })
+        }
     },
     back() {
         wx.navigateBack({

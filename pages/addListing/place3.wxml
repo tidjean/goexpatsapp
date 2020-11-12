@@ -37,11 +37,9 @@
         <view class="separator"></view>
 
         <view class="btn-area wux-text--center">
-                <button wx:if="{{s.id > 0}}" bindtap='validPlace3' class="cu-btn round bg-blue">
-                        Add the place
-                </button>
-                <button wx:else bindtap='validPlace3' class="cu-btn round bg-blue">
-                        Edit the place
+                <button bindtap='validPlace3' class="cu-btn round bg-blue">
+                        <text  wx:if="{{s.id}}">Edit the place</text>
+			<text  wx:else>Add the place</text>
                 </button>
         </view>
         <view class="separator"></view>

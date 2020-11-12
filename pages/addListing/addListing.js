@@ -1,6 +1,9 @@
 var user = require('../../services/user.js')
 var classifiedService = require('../../services/classifiedService.js')
 var placeService = require('../../services/placeService.js')
+import {
+    $wuxCalendar
+} from '../../dist/index'
 var app = getApp()
 
 Page({
@@ -16,7 +19,26 @@ Page({
         action: 'main',
         items: null,
         displayjr_businesstype: false,
-        loading: true
+        loading: true,
+        itemsCalendar: {
+            options: {
+                monthNames: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+                monthNamesShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                dayNames: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursay', 'Friday', 'Saturday'],
+                dayNamesShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+            },
+            valueTime: '',
+            times: [
+                ['00', '01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', ],
+                ['00', '15', '30', '45'],
+            ],
+            toolbar: {
+                title: "Time",
+                cancelText: "Cancel",
+                confirmText: "Valid"
+            },
+            skip: true
+        }
     },
     formSubmit: function (e) {
         var that = this
@@ -565,6 +587,41 @@ Page({
         }
     },
 
+
+    //EVENT
+    validTime: function (e) {
+        var that = this
+
+        var s = wx.getStorageSync('dataPost')
+        s.jr_timestart = e.detail.label.replace(',', ':')
+        wx.setStorageSync('dataPost', s)
+        console.log(e.detail)
+        that.setData({
+            s,
+            timeValue: e.detail.value
+        })
+    },
+    openCalendar: function () {
+        var that = this
+
+        $wuxCalendar().open({
+            monthNames: that.data.itemsCalendar.options.monthNames,
+            monthNamesShort: that.data.itemsCalendar.options.monthNamesShort,
+            dayNames: that.data.itemsCalendar.options.dayNames,
+            dayNamesShort: that.data.itemsCalendar.options.dayNamesShort,
+            value: that.data.itemsCalendar.valueCal,
+            onChange: (values, displayValues) => {
+                var s = wx.getStorageSync('dataPost')
+                s.jr_eventday = displayValues[0];
+                wx.setStorageSync('dataPost', s)
+                that.data.itemsCalendar.date = displayValues[0]
+                that.setData({
+                    itemsCalendar: that.data.itemsCalendar
+                })
+            },
+        })
+    },
+
     /**
      * 生命周期函数--监听页面加载
      */
@@ -641,6 +698,16 @@ Page({
                                     })
                                 }
 
+                            } else if (s.type == 'event') {
+                                that.data.itemsCalendar.date = s.jr_eventday
+                                that.setData({
+                                    itemsCalendar: that.data.itemsCalendar
+                                })
+
+                                //define the time
+                                that.setData({
+                                    timeValue: s.jr_timestart.split(':')
+                                })
                             }
 
                             that.setData({

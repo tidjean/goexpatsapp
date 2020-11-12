@@ -174,7 +174,7 @@ Page({
     edit: function () {
         var that = this
         app.navigate2({
-            url: '../page/edit?id=' + that.data.event.id
+            url: '../addListing/addListing?id=' + that.data.event.id
         })
     },
     delete: function () {

@@ -11,6 +11,7 @@
     <wux-steps>
         <wux-step status="process" content="Main informations"></wux-step>
         <wux-step status="wait" content="Extra informations"></wux-step>
+		<wux-step wx:if="{{s.type == 'event'}}" status="wait" content="Location"></wux-step>
         <wux-step status="wait" content="Completed"></wux-step>
     </wux-steps>
     <wux-divider show-text="{{ false }}" />
@@ -30,7 +31,7 @@
 
         <view class="separator"></view>
 
-        <view wx:if="{{!(s.contentid > 0)}}">
+        <view wx:if="{{!(s.contentid > 0 || s.id > 0)}}">
             <view class="title1">
                 Pictures (9max):
             </view>
@@ -138,6 +139,25 @@
             <view class="separator"></view>
         </view>
 
+
+        <!-- EVENT FIELDS-->
+        <view wx:if="{{s.type == 'event'}}">
+            <wux-calendar id="wux-calendar" options="{{itemsCalendar.options}}" />
+            <view class="title1">
+                Date & Time:
+            </view>
+            <view class="bulle">
+                <wux-cell-group>
+                    <wux-cell title="Date" extra="{{ itemsCalendar.date }}" bind:click="openCalendar" is-link></wux-cell>
+            
+                    <wux-picker toolbar="{{itemsCalendar.toolbar}}" options="{{ itemsCalendar.times }}" value="{{ itemsCalendar.valueTime }}"
+                        bind:confirm="validTime">
+                        <wux-cell title="Time" is-link extra="{{ s.jr_timestart }}"></wux-cell>
+                    </wux-picker>
+                </wux-cell-group>
+            </view>
+            <view class="separator"></view>
+        </view>
 
         <!-- CLASSIFIED FIELDS -->
         <view wx:if="{{s.type == 'classified'}}">

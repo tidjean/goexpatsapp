@@ -1,4 +1,5 @@
 var app = getApp()
+var eventService = require('../../services/eventService.js')
 
 Page({
 
@@ -10,7 +11,7 @@ Page({
     },
 
     //actionner of the search
-    searchListing: function(event) {
+    searchListing: function (event) {
         var that = this
         that.setData({
             query: event.detail.value
@@ -18,44 +19,56 @@ Page({
         this.searchF()
     },
 
-    //select a place for an event
-    selectPlaceForEvent: function(e) {
+    save(){
         var that = this
+        var urls = [app.globalData.urlApi + 'components/com_goexpatsapi/howto/aides_notification-after-post.jpg']
+        var s = wx.getStorageSync('dataPost')
+        if (typeof s.id != 'undefined' && s.id > 0) {
+            eventService.edit(() => {
+                app.demo(urls, 'permission', function () {
+                    that.setData({
+                        notification: true
+                    })
+                })
+            })
+        } else {
+            eventService.add(() => {
+                app.demo(urls, 'permission', function () {
+                    that.setData({
+                        notification: true
+                    })
+                })
+            })
+        }
+    },
+    //select a place for an event
+    selectPlaceForEvent: function (e) {
         var s = wx.getStorageSync('dataPost')
         s.place_id = e.currentTarget.dataset.id
         wx.setStorageSync('dataPost', s)
-        app.navigate2({
-            url: 'event3',
-        })
+        this.save()
     },
-
     //search function for the review
-    searchF: function() {
+    searchF: function () {
         var that = this
 
-        wx.showLoading({
-            title: 'Loading ....',
-            mask: true
-        })
-        wx.showNavigationBarLoading()
-
+        app.loading()
         app.callApi({
             url: 'object=content&action=search&q=' + that.data.query,
 
-            success: function(res) {
+            success: function (res) {
                 that.setData({
                     items: res.data.obj
                 })
             },
-            complete: function(res) {
-                wx.hideLoading()
-                wx.hideNavigationBarLoading()
+            complete: function (res) {
+                app.loading(false)
             },
         })
     },
 
     //arcodeon function to collapse/uncollapse
-    arc: function(event) {
+    arc: function (event) {
         var that = this
         if (that.data.activeClass == event.currentTarget.dataset.arc) {
             that.setData({
@@ -67,10 +80,11 @@ Page({
             })
         }
     },
-    validEvent2(){
-        app.navigate2({
-            url: 'event3',
-        })
+    createPlace() {
+        var s = wx.getStorageSync('dataPost')
+        s.place_id = 0
+        wx.setStorageSync('dataPost', s)
+        this.save()
     },
     back() {
         wx.navigateBack({
@@ -80,56 +94,56 @@ Page({
     /**
      * Lifecycle function--Called when page load
      */
-    onLoad: function(options) {
+    onLoad: function (options) {
 
     },
 
     /**
      * Lifecycle function--Called when page is initially rendered
      */
-    onReady: function() {
+    onReady: function () {
 
     },
 
     /**
      * Lifecycle function--Called when page show
      */
-    onShow: function() {
+    onShow: function () {
 
     },
 
     /**
      * Lifecycle function--Called when page hide
      */
-    onHide: function() {
+    onHide: function () {
 
     },
 
     /**
      * Lifecycle function--Called when page unload
      */
-    onUnload: function() {
+    onUnload: function () {
 
     },
 
     /**
      * Page event handler function--Called when user drop down
      */
-    onPullDownRefresh: function() {
+    onPullDownRefresh: function () {
 
     },
 
     /**
      * Called when page reach bottom
      */
-    onReachBottom: function() {
+    onReachBottom: function () {
 
     },
 
     /**
      * Called when user click on the top right corner to share
      */
-    onShareAppMessage: function() {
+    onShareAppMessage: function () {
 
     }
 })
