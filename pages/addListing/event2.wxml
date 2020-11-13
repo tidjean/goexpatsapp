@@ -15,7 +15,7 @@
 
 	<view class="btn-area wux-text--center">
 		<button bindtap="createPlace" class="cu-btn round bg-blue">
-			<text class="cuIcon-add">Create a place</text>
+			<text class="cuIcon-add">Create a place and link it to the event</text>
 		</button>
 	</view>
 	<wux-divider text="Or" />
@@ -41,7 +41,8 @@
 		<wux-divider text="" />
 		<view class="btn-area wux-text--center">
 			<button bindtap="save" class="cu-btn round bg-blue">
-				<text>Upate the event</text>
+				<text wx:if="{{s.id}}">Upate the event</text>
+				<text wx:else>Add the event</text>
 			</button>
 		</view>
 		<view class="separator"></view>

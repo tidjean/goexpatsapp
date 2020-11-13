@@ -100,6 +100,13 @@ Page({
                 showCancel: false,
                 confirmText: 'Ok',
             })
+        } else if (s.type == 'event' && typeof s.jr_eventday == 'undefined') {
+            wx.showModal({
+                title: 'Oops...',
+                content: 'Please select a date',
+                showCancel: false,
+                confirmText: 'Ok',
+            })
         } else if (that.data.user.account != 'registered' && e.detail.value.alias == '') {
             wx.showModal({
                 title: 'Oops...',
@@ -645,77 +652,86 @@ Page({
                     app.callApi({
                         url: 'object=content&action=getEdit&id=' + options.id,
                         success: function (res) {
-                            var s = res.data.obj
-                            wx.setStorageSync('dataPost', s)
-                            if (options.type == 'sell' || s.type == 'sell') {
-                                that.getCategoryName(s.jr_categorysell)
-                                var typeclassName = ''
-                                classifiedService.getClassifiedType(types => {
-                                    types.forEach(e => {
-                                        if (e.value == s.jr_typeclas) {
-                                            typeclassName = e.text
-                                        }
-                                    });
-                                })
-                            } else if (s.type == 'place') {
+                            if (res.data.success == true) {
+                                var s = res.data.obj
+                                wx.setStorageSync('dataPost', s)
 
-                                placeService.getTags(tags => {
-                                    that.setData({
-                                        mainTags: tags
+                                console.log(options, res, s)
+                                if (options.type == 'sell' || s.type == 'sell') {
+                                    that.getCategoryName(s.jr_categorysell)
+                                    var typeclassName = ''
+                                    classifiedService.getClassifiedType(types => {
+                                        types.forEach(e => {
+                                            if (e.value == s.jr_typeclas) {
+                                                typeclassName = e.text
+                                            }
+                                        });
                                     })
-                                    for (var i = 0; i < tags.length; i++) {
-                                        if (s.jr_businesstype == tags[i].value) {
-                                            that.setData({
-                                                mainTagsPlace: tags[i].text,
-                                                subTags: tags[i].subTags,
-                                            })
-                                        }
-                                    }
-                                    for (var j = 0; j < that.data.subTags.length; j++) {
-                                        if (s.jr_keywords.includes(that.data.subTags[j].value)) {
-                                            that.data.subTags[j].checked = true
-                                        }
-                                    }
-                                    that.setData({
-                                        subTags: that.data.subTags,
-                                    })
-                                })
+                                } else if (options.type == 'place' || s.type == 'place') {
 
-                                if (s.jr_status.includes('physical-store')) {
-                                    that.setData({
-                                        physicalStore: true,
-                                        showMap: true,
-                                        map: {
-                                            lat: s.jr_latitude,
-                                            long: s.jr_longitude,
-                                            scale: 11
+                                    placeService.getTags(tags => {
+                                        that.setData({
+                                            mainTags: tags
+                                        })
+                                        for (var i = 0; i < tags.length; i++) {
+                                            if (s.jr_businesstype == tags[i].value) {
+                                                that.setData({
+                                                    mainTagsPlace: tags[i].text,
+                                                    subTags: tags[i].subTags,
+                                                })
+                                            }
                                         }
+                                        for (var j = 0; j < that.data.subTags.length; j++) {
+                                            if (s.jr_keywords.includes(that.data.subTags[j].value)) {
+                                                that.data.subTags[j].checked = true
+                                            }
+                                        }
+                                        that.setData({
+                                            subTags: that.data.subTags,
+                                        })
+                                    })
+
+                                    if (s.jr_status.includes('physical-store')) {
+                                        that.setData({
+                                            physicalStore: true,
+                                            showMap: true,
+                                            map: {
+                                                lat: s.jr_latitude,
+                                                long: s.jr_longitude,
+                                                scale: 11
+                                            }
+                                        })
+                                    }
+                                    if (s.jr_status.includes('online-service-delivery')) {
+                                        that.setData({
+                                            delivery: true
+                                        })
+                                    }
+
+                                } else if (options.type == 'event' || s.type == 'event') {
+                                    that.data.itemsCalendar.date = s.jr_eventday
+                                    that.setData({
+                                        itemsCalendar: that.data.itemsCalendar
+                                    })
+
+                                    //define the time
+                                    that.setData({
+                                        timeValue: s.jr_timestart.split(':')
                                     })
                                 }
-                                if (s.jr_status.includes('online-service-delivery')) {
-                                    that.setData({
-                                        delivery: true
-                                    })
-                                }
 
-                            } else if (s.type == 'event') {
-                                that.data.itemsCalendar.date = s.jr_eventday
                                 that.setData({
-                                    itemsCalendar: that.data.itemsCalendar
+                                    s,
+                                    edit: true,
+                                    typeclassName,
+                                    loading: false
                                 })
-
-                                //define the time
+                            } else {
                                 that.setData({
-                                    timeValue: s.jr_timestart.split(':')
+                                    loading: false
                                 })
+                                app.modalError(res.data.message)
                             }
-
-                            that.setData({
-                                s,
-                                edit: true,
-                                typeclassName,
-                                loading: false
-                            })
                         }
                     })
                 } else {

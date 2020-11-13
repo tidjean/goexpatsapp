@@ -19,32 +19,70 @@ Page({
         this.searchF()
     },
 
-    save(){
+    save() {
         var that = this
         var urls = [app.globalData.urlApi + 'components/com_goexpatsapi/howto/aides_notification-after-post.jpg']
         var s = wx.getStorageSync('dataPost')
-        if (typeof s.id != 'undefined' && s.id > 0) {
-            eventService.edit(() => {
-                app.demo(urls, 'permission', function () {
-                    that.setData({
-                        notification: true
-                    })
-                })
+
+        if (typeof s.place_id == 'undefined') {
+            wx.showModal({
+                confirmText: 'Ok',
+                content: 'Search and select a place, or create a new one.',
+                showCancel: false,
+                title: 'No place selected'
             })
         } else {
-            eventService.add(() => {
-                app.demo(urls, 'permission', function () {
-                    that.setData({
-                        notification: true
-                    })
+            if (typeof s.id != 'undefined' && s.id > 0) {
+                eventService.edit((r) => {
+                    if (s.jr_eventlocation == 0) {
+                        wx.showModal({
+                            confirmText: 'Ok',
+                            content: 'Your event is updated, now you will be redirected to create the place.',
+                            showCancel: false,
+                            title: 'Go to create the place',
+                            success: () => {
+                                app.navigate2({
+                                    url: '../addListing/addListing?type=place&id=' + r.obj.place_id
+                                })
+                            }
+                        })
+                    } else {
+                        app.demo(urls, 'permission', function () {
+                            that.setData({
+                                notification: true
+                            })
+                        })
+                    }
                 })
-            })
+            } else {
+                eventService.add((r) => {
+                    if (s.jr_eventlocation == 0) {
+                        wx.showModal({
+                            confirmText: 'Ok',
+                            content: 'Your event is created, now you will be redirected to create the place.',
+                            showCancel: false,
+                            title: 'Go to create the place',
+                            success: () => {
+                                app.navigate2({
+                                    url: '../addListing/addListing?type=place&id=' + r.obj.place_id
+                                })
+                            }
+                        })
+                    } else {
+                        app.demo(urls, 'permission', function () {
+                            that.setData({
+                                notification: true
+                            })
+                        })
+                    }
+                })
+            }
         }
     },
     //select a place for an event
     selectPlaceForEvent: function (e) {
         var s = wx.getStorageSync('dataPost')
-        s.place_id = e.currentTarget.dataset.id
+        s.jr_eventlocation = e.currentTarget.dataset.id
         wx.setStorageSync('dataPost', s)
         this.save()
     },
@@ -82,7 +120,7 @@ Page({
     },
     createPlace() {
         var s = wx.getStorageSync('dataPost')
-        s.place_id = 0
+        s.jr_eventlocation = 0
         wx.setStorageSync('dataPost', s)
         this.save()
     },
@@ -94,8 +132,11 @@ Page({
     /**
      * Lifecycle function--Called when page load
      */
-    onLoad: function (options) {
-
+    onLoad: function () {
+        var s = wx.getStorageSync('dataPost')
+        this.setData({
+            s
+        })
     },
 
     /**

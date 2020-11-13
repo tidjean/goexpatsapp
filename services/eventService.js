@@ -25,11 +25,11 @@ function add(fnExec = function () {}) {
                     var mediaService = require('mediaService.js')
                     mediaService.queueAddImage(res.data.obj.id, 0, 'listing', images, 0, () => {
                         app.loading(false)
-                        fnExec()
+                        fnExec(res.data)
                     })
                 } else {
                     app.loading(false)
-                    fnExec()
+                    fnExec(res.data)
                 }
             } else {
                 app.loading(false)
@@ -57,7 +57,7 @@ function edit(fnExec = function () {}) {
         success: function (res) {
             if (res.data.success) {
                 app.loading(false)
-                fnExec()
+                fnExec(res.data)
             } else {
                 app.loading(false)
                 wx.showModal({

@@ -168,6 +168,7 @@ App({
     },
 
     modalError(content) {
+        app.loading(false)
         wx.showModal({
             title: 'Error',
             content: content,
