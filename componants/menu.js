@@ -247,12 +247,18 @@ Component({
 			})
 		},
 		getLink() {
+			var that = this
 			wx.showModal({
 				cancelText: 'Close',
 				confirmText: 'Copy',
 				content: this.data.path + ' - appId:' + app.globalData.appId,
 				showCancel: true,
 				title: 'Link',
+				success(res) {
+					if (res.confirm) {
+						that.copyLink()
+					}
+				}
 			})
 		},
 		copyLink() {

@@ -116,7 +116,7 @@
             <view>Wechat id : {{ticket.contact.wechatid}}</view>
             <view>Email : {{ticket.contact.email}}</view>
             <view>Name : {{ticket.contact.name}}</view>
-            <view class="text-center">
+            <view class="text-center" wx:if="{{ticket.claim == 'buy'}}">
                 <button class="cu-btn lines-blue round" bindtap="payOwner">Pay the owner</button>
             </view>
         </view>
@@ -137,7 +137,7 @@
                         <view class="padding-bottom-sm"> {{item.transaction_id}}</view>
                         <view>
                             <button class="cu-btn round lines-green cuIcon-talk margin-right" bindtap="chat" data-uid="{{item.user.id}}">Chat</button>
-                            <button class="cu-btn round lines-red cuIcon-price" bindtap="refund" data-tid="{{item.transaction_id}}" wx:if="{{isAdmin && item.status != -3 && item.paid != 1}}">Refound</button>
+                            <button class="cu-btn round lines-red cuIcon-price" bindtap="refund" data-tid="{{item.transaction_id}}" wx:if="{{isAdmin && item.status != -3 && item.paid != 1 && ticket.claim == 'buy'}}">Refound</button>
                         </view>
                     </view>
                 </view>

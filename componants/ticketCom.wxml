@@ -26,7 +26,7 @@
             ¥Free
         </view>
         <view class="price" wx:else>
-            Expired
+            Sold out
         </view>
         <view class="left" wx:if="{{(ticket.left > 0 || ticket.left == 'Unlimited') && !ticket.expired}}">
             {{ticket.left}}

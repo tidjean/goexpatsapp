@@ -1,5 +1,5 @@
 var messageService = require('../../services/messageService.js')
-var app =getApp()
+var app = getApp()
 
 Page({
 
@@ -11,10 +11,15 @@ Page({
         version: Math.floor((Math.random() * 100) + 1)
     },
     goConversation(e) {
-        // e.currentTarget.dataset.uid
-        app.navigate2({
-            url: './message?uid=' + e.currentTarget.dataset.uid,
+        wx.requestSubscribeMessage({
+            tmplIds: [app.globalData.subscription['message']],
+            complete() {
+                app.navigate2({
+                    url: './message?uid=' + e.currentTarget.dataset.uid,
+                })
+            }
         })
+
     },
     /**
      * Lifecycle function--Called when page load

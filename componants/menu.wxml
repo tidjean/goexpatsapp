@@ -84,6 +84,12 @@
                     <text class="text-gray">Add a sell <text class="cu-tag badge sellNew">New !</text></text>
                 </navigator>
             </view>
+            <view class="cu-item arrow">
+                <navigator class="content" url="/pages/tickets/addTicket">
+                    <text class="cuIcon-add text-blue"></text>
+                    <text class="text-gray">Add a ticket</text>
+                </navigator>
+            </view>
         </view>
     </view>
 </view>
