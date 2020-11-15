@@ -550,3 +550,13 @@ button.didi.infodidi {
         font-size: 14px !important;
         word-break: break-all;
 }
+
+.moderationButtonFixed {
+        position: fixed;
+        right: 10px;
+        top: 5px;
+}
+
+.desc_summary {
+        word-wrap: break-word;
+}

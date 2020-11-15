@@ -24,7 +24,7 @@ Page({
         var urls = [app.globalData.urlApi + 'components/com_goexpatsapi/howto/aides_notification-after-post.jpg']
         var s = wx.getStorageSync('dataPost')
 
-        if (typeof s.place_id == 'undefined') {
+        if (typeof s.jr_eventlocation == 'undefined') {
             wx.showModal({
                 confirmText: 'Ok',
                 content: 'Search and select a place, or create a new one.',

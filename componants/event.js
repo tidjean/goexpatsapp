@@ -1,4 +1,5 @@
 var app = getApp()
+var listingService = require('../services/listingService.js')
 
 Component({
     /**
@@ -9,7 +10,7 @@ Component({
         noaction: Boolean,
         showImage: {
             type: Boolean,
-			value: true
+            value: true
         }
     },
 
@@ -25,7 +26,7 @@ Component({
      * Component methods
      */
     methods: {
-        gotoEvent: function(event) {
+        gotoEvent: function (event) {
             if (!this.data.noaction) {
                 app.navigate2({
                     url: '../events/event?id=' + event.currentTarget.dataset.id
@@ -42,6 +43,23 @@ Component({
             wx.previewImage({
                 current: urls[index], // 当前显示图片的http链接
                 urls: urls // 需要预览的图片http链接列表 
+            })
+        },
+        moderation(e) {
+            var that = this
+            listingService.moderation(that.data.art.id, e.currentTarget.dataset.state, () => {
+                var pages = getCurrentPages()
+                var page = pages[pages.length - 1]
+                if (page.route.includes('moderation')) {
+                    page.getModeration()
+                } else {
+                    app.refresh()
+                }
+            })
+        },
+        chat() {
+            app.navigate2({
+                url: '/pages/messages/message?uid=' +  this.data.art.userid
             })
         }
     }

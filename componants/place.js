@@ -1,5 +1,6 @@
 // componants/place.js
 var user = require('../services/user.js')
+var listingService = require('../services/listingService.js')
 var app = getApp()
 
 Component({
@@ -111,6 +112,23 @@ Component({
                         },
                     })
                 }
+            })
+        },
+        moderation(e) {
+            var that = this
+            listingService.moderation(that.data.art.id, e.currentTarget.dataset.state, () => {
+                var pages = getCurrentPages()
+                var page = pages[pages.length - 1]
+                if (page.route.includes('moderation')) {
+                    page.getModeration()
+                } else {
+                    app.refresh()
+                }
+            })
+        },
+        chat() {
+            app.navigate2({
+                url: '/pages/messages/message?uid=' +  this.data.art.userid
             })
         }
     }

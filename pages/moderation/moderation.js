@@ -78,10 +78,7 @@ Page({
             })
         })
     },
-    /**
-     * Lifecycle function--Called when page load
-     */
-    onLoad: function (options) {
+    getModeration() {
         var that = this
         app.loading(true)
         app.callApi({
@@ -93,6 +90,12 @@ Page({
                 app.loading(false)
             }
         })
+    },
+    /**
+     * Lifecycle function--Called when page load
+     */
+    onLoad: function () {
+        this.getModeration()
     },
 
     /**

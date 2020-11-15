@@ -17,7 +17,6 @@ Page({
         version: Math.floor((Math.random() * 100) + 1)
     },
     changeMessage(e) {
-        console.log(e)
         this.setData({
             message: e.detail.value,
             focus: true

@@ -15,7 +15,9 @@ function claim(lid, text) {
     app.callApi({
         url: 'object=content&action=claim&id=' + lid,
         method: 'POST',
-        data: {text:text},
+        data: {
+            text: text
+        },
         success: function (res) {
             app.loading(false)
             if (res.data.success) {
@@ -57,6 +59,27 @@ function moderateClaim(claimId, status, fnExec = function () {}) {
     })
 }
 
+function moderation(id, state, fnExec = function () {}) {
+    app.loading()
+    app.callApi({
+        url: 'object=listing&action=changeState&id=' + id + '&state=' + state,
+        success: function (res) {
+            app.loading(false)
+            if (res.data.success) {
+                fnExec(res.data)
+            } else {
+                wx.showModal({
+                    title: 'Error',
+                    content: res.data.message,
+                    showCancel: false,
+                    confirmText: 'Ok'
+                })
+            }
+        }
+    })
+}
+
 module.exports.getModeration = getModeration
 module.exports.claim = claim
 module.exports.moderateClaim = moderateClaim
+module.exports.moderation = moderation

@@ -602,7 +602,6 @@ Page({
         var s = wx.getStorageSync('dataPost')
         s.jr_timestart = e.detail.label.replace(',', ':')
         wx.setStorageSync('dataPost', s)
-        console.log(e.detail)
         that.setData({
             s,
             timeValue: e.detail.value
@@ -655,8 +654,6 @@ Page({
                             if (res.data.success == true) {
                                 var s = res.data.obj
                                 wx.setStorageSync('dataPost', s)
-
-                                console.log(options, res, s)
                                 if (options.type == 'sell' || s.type == 'sell') {
                                     that.getCategoryName(s.jr_categorysell)
                                     var typeclassName = ''

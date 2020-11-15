@@ -1,5 +1,16 @@
 <view class="cu-card case" data-id="{{art.id}}" bindtap="goto">
 	<view class="cu-item shadow">
+		<view  wx:if="{{art.is_admin &&  art.state == 0}}" class="text-center padding-sm">
+			<button class="cu-btn round margin-right" catchtap="moderation" data-state="1">
+				<text class="cuIcon-roundcheck text-green"></text>
+			</button>
+			<button class="cu-btn round margin-right" catchtap="moderation" data-state="0">
+				<text class="cuIcon-roundclose text-red"></text>
+			</button>
+			<button class="cu-btn round" catchtap="chat">
+				<text class="cuIcon-message text-green"></text>
+			</button>
+		</view>
 		<view class="image">
 			<!-- <image  catchtap="showFullImage" src="{{art.img}}" mode="widthFix"></image> -->
 			<swiper class="screen-swiper  square-dot" indicator-dots="true" indicator-color="#fff"

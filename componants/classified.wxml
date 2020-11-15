@@ -1,6 +1,17 @@
 <view class="cu-card article {{isCard?'no-card':''}}" data-id="{{art.id}}" data-type="{{art.catid}}"
 	bindtap="goToClassified">
 	<view class="cu-item shadow">
+		<view  wx:if="{{art.is_admin &&  art.state == 0}}" class="text-center padding-top">
+			<button class="cu-btn round margin-right" catchtap="moderation" data-state="1">
+				<text class="cuIcon-roundcheck text-green"></text>
+			</button>
+			<button class="cu-btn round margin-right" catchtap="moderation" data-state="0">
+				<text class="cuIcon-roundclose text-red"></text>
+			</button>
+			<button class="cu-btn round" catchtap="chat">
+				<text class="cuIcon-message text-green"></text>
+			</button>
+		</view>
 		<view class="title">
 			<view class="text-cut"><text class='cuIcon-titles text-red'></text>{{art.title}} 
 				<navigator wx:if="{{art.jr_typeclas == 'second-hand-sales' && index}}" url="/pages/classifieds/sells" class="cu-tag round bg-red sm">Sale</navigator> 
