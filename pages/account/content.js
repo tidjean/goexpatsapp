@@ -15,16 +15,9 @@ Page({
      */
     onLoad: function (options) {
         var that = this
-        var version = Math.floor((Math.random() * 10000) + 1)
-        app.loading()
-
-        user.getUser((userData) => {
-            that.setData({
-                user: userData,
-                version
-            })
+        function getContent(id) {
             app.callApi({
-                url: 'object=user&action=getContent',
+                url: 'object=user&action=getContent&id=' + id,
                 success: function (res) {
                     var entries = {}
                     if (options.content == 'content') {
@@ -33,12 +26,21 @@ Page({
                         entries = res.data.obj.favorites;
                     }
                     that.setData({
-                        entries
+                        entries,
+                        user: res.data.obj.user
                     })
-                    app.loading(false)
                 }
             })
-        })
+        }
+
+        if (typeof options.id != 'undefined' && options.id > 0) {
+            getContent(options.id)
+        } else {
+            user.getUser((userData) => {
+                console.log(userData)
+                getContent(userData.uid)
+            })
+        }
 
     },
 

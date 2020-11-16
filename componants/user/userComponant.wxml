@@ -1,20 +1,68 @@
 <view class='user' bindtap="showModal">
 	<view class="cu-avatar sm round" style="background-image:url({{user.userImg}});"></view>
-	<text class="ownerName {{(user.id != '' && user.id > 0)?'text-blue':'text-gray'}} margin-left-xs text-sm">{{user.name}}</text>
+	<text
+		class="ownerName {{(user.id != '' && user.id > 0)?'text-blue':'text-gray'}} padding-left-xs text-sm">{{user.name}}</text>
 </view>
+<login display="{{login}}" content="Please login to be able to chat." quit />
+
 <view class="cu-modal {{modalUser?'show':''}}" catchtap="hideModal">
-	<view class="cu-dialog">
+	<view class="cu-dialog" id="dialog-{{user.id}}">
 		<view class="cu-bar bg-white justify-end">
 			<view class="content">
-				<view class="cu-avatar sm round" style="background-image:url({{user.userImg}});"></view>
-				<text class="ownerName text-blue margin-left-xs text-sm">{{user.name}}</text>
 			</view>
 			<view class="action" bindtap="hideModal">
 				<text class="cuIcon-close text-red"></text>
 			</view>
 		</view>
 		<view>
-			<userMenu slot="content" user="{{user}}"></userMenu>
+			<view class="cu-list menu card-menu text-left">
+				<view class="cu-item text-sm text-center">
+					<text class="ownerName text-back text-xl">{{user.name}}</text>
+				</view>
+				<view class="cu-item text-sm">
+					<view class="padding flex text-center text-grey bg-white" style="width: 100%;">
+						<view class="flex flex-sub flex-direction solid-right" catchtap="talk">
+							<view class="text-xxl text-green">
+								<text class="cuIcon-messagefill margin-lr-xs"></text>
+							</view>
+							<view>
+								Chat
+							</view>
+						</view>
+						<view class="flex flex-sub flex-direction solid-right" catchtap="content"> 
+							<view class="text-xxl text-yellow">
+								<text class="cuIcon-form margin-lr-xs"></text>
+							</view>
+							<view>
+								Content
+							</view>
+						</view>
+						<view class="flex flex-sub flex-direction" catchtap="shop">
+							<view class="text-xxl text-red">
+								<text class="cuIcon-goods margin-lr-xs"></text>
+							</view>
+							<view wx:if="{{user.hasShop}}">
+								Shop
+							</view>
+							<view wx:else>
+								No shop
+							</view>
+						</view>
+						<!-- <view class="flex flex-sub flex-direction solid-right" bindtap="like">
+							<view class="text-xxl text-yellow">
+								<text class="{{place.like  ? 'cuIcon-favorfill':'cuIcon-favor'}} margin-lr-xs"></text>
+							</view>
+							<view>
+								{{place.like ? '(Un)': 'Add'}}
+							</view>
+							<view>
+								Favorites
+							</view>
+						</view> -->
+					</view>
+				</view>
+			</view>
 		</view>
 	</view>
+	<view class="cu-avatar xl round pictureUser" style="background-image:url({{user.userImg}});top:{{top}}px;"></view>
 </view>

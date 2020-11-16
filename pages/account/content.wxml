@@ -7,12 +7,18 @@
 	<view class="UCenter-bg">
 		<view class="avatar">
 			<image wx:if="{{user.userImg != ''}}" src='{{user.userImg}}' mode="scaleToFit"></image>
-			<image wx:if="{{user.userImg == ''}}" src='{{user.avatarUrl}}' bindtap='chooseAvatar' mode="scaleToFit"></image>
+			<image wx:if="{{user.userImg == ''}}" src='{{user.avatarUrl}}' bindtap='chooseAvatar' mode="scaleToFit">
+			</image>
 			<view>{{user.name}}</view>
 		</view>
 	</view>
-
 </scroll-view>
+
+<view class="loading" wx:if="{{ !user }}">
+	<view class="separator"></view>
+	<image src="/pictures/loading.svg"></image>
+</view>
+
 <view class="container">
 	<view class="separator"></view>
 
