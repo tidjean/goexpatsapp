@@ -134,7 +134,6 @@ map {
 
 .infosBulle .label {
         clear: both;
-        color: gray;
         text-align: right;
         width: 100%;
 }

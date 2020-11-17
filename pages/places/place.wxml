@@ -97,20 +97,20 @@
             </view>
             <wux-divider show-text="{{ false }}" />
 
-            <view class="text-center">
+            <view class="text-center" wx:if="{{place.user_rating > 0}}">
                 <wux-rater wx-class="startCont" default-value="{{place.user_rating}}" disabled />
                 <view>
                     {{place.user_rating}}/5
                 </view>
+                <wux-divider show-text="{{ false }}" />
             </view>
-            <wux-divider show-text="{{ false }}" />
 
-            <view class="infosBulle">
+            <view class="infosBulle text-gray">
                 <wux-row wx:if="{{place.jr_telephone || place.jr_wechat}}">
                     <wux-col span="3">
                         <view class='label'>Contact</view>
                     </wux-col>
-                    <wux-col span="9">
+                    <wux-col span="9" class="text-gray">
                         <view class="infos" wx:if="{{place.created_by > 0}}" bindtap="talk">
                             <text class="cuIcon-message margin-lr-xs text-green"></text>
                             Start to talk

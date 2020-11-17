@@ -11,7 +11,7 @@
     <wux-steps>
         <wux-step status="process" content="Main informations"></wux-step>
         <wux-step status="wait" content="Extra informations"></wux-step>
-		<wux-step wx:if="{{s.type == 'event'}}" status="wait" content="Location"></wux-step>
+        <wux-step wx:if="{{s.type == 'event'}}" status="wait" content="Location"></wux-step>
         <wux-step status="wait" content="Completed"></wux-step>
     </wux-steps>
     <wux-divider show-text="{{ false }}" />
@@ -24,9 +24,103 @@
             <view class="inputContnaire first left">
                 <input placeholder='Write a title' name='title' value="{{s.title}}" bindinput="changeTitle"></input>
             </view>
-            <textarea maxlength="400" placeholder="Share with us some details" name="introtext" value='{{s.introtext}}'
+            <!-- <textarea maxlength="400" placeholder="Share with us some details" name="introtext" value='{{s.introtext}}'
                 bindinput="changeDesc">
-                        </textarea>
+                        </textarea> -->
+            <view class='wrapper'>
+                <view class='toolbar' bindtap="format">
+                    <i class="iconfont icon-zitijiacu {{formats.bold ? 'ql-active' : ''}}" data-name="bold"></i>
+                    <i class="iconfont icon-zitixieti {{formats.italic ? 'ql-active' : ''}}" data-name="italic"></i>
+                    <i class="iconfont icon-zitixiahuaxian {{formats.underline ? 'ql-active' : ''}}"
+                        data-name="underline"></i>
+                    <i class="iconfont icon-zitishanchuxian {{formats.strike ? 'ql-active' : ''}}"
+                        data-name="strike"></i>
+                    <i class="iconfont icon-zuoduiqi {{formats.align === 'left' ? 'ql-active' : ''}}" data-name="align"
+                        data-value="left"></i>
+                    <i class="iconfont icon-juzhongduiqi {{formats.align === 'center' ? 'ql-active' : ''}}"
+                        data-name="align" data-value="center"></i>
+                    <i class="iconfont icon-youduiqi {{formats.align === 'right' ? 'ql-active' : ''}}" data-name="align"
+                        data-value="right"></i>
+                    <i class="iconfont icon-zuoyouduiqi {{formats.align === 'justify' ? 'ql-active' : ''}}"
+                        data-name="align" data-value="justify"></i>
+                    <i class="iconfont icon-line-height {{formats.lineHeight ? 'ql-active' : ''}}"
+                        data-name="lineHeight" data-value="2"></i>
+                    <i class="iconfont icon-Character-Spacing {{formats.letterSpacing ? 'ql-active' : ''}}"
+                        data-name="letterSpacing" data-value="2em"></i>
+                    <i class="iconfont icon-722bianjiqi_duanqianju {{formats.marginTop ? 'ql-active' : ''}}"
+                        data-name="marginTop" data-value="20px"></i>
+                    <i class="iconfont icon-723bianjiqi_duanhouju {{formats.micon-previewarginBottom ? 'ql-active' : ''}}"
+                        data-name="marginBottom" data-value="20px"></i>
+                    <i class="iconfont icon-clearedformat" bindtap="removeFormat"></i>
+                    <i class="iconfont icon-font {{formats.fontFamily ? 'ql-active' : ''}}" data-name="fontFamily"
+                        data-value="Pacifico"></i>
+                    <i class="iconfont icon-fontsize {{formats.fontSize === '24px' ? 'ql-active' : ''}}"
+                        data-name="fontSize" data-value="24px"></i>
+
+                    <i class="iconfont icon-text_color" data-name="color" style="border-bottom:1px solid {{color}}"></i>
+                    <i class="iconfont icon-fontbgcolor" data-name="backgroundColor"
+                        style="border-bottom:1px solid {{background}}"></i>
+
+                    <view class="colorpickerMain {{showColor?'show':''}}">
+                        <view class="bigseparator">Select a color</view>
+                        <view class="currentColor round" style="background-color: {{colorData.pickerData.hex}};"></view>
+                        <view class="paddingPicker">
+                            <color-picker class="color-picker margin-bottom" colorData="{{colorData}}"
+                                rpxRatio="{{rpxRatio}}" bindchangecolor="onChangeColor"></color-picker>
+                        </view>
+                        <view class="separator"></view>
+
+                        <button class="cu-btn round line-blue" bindtap="onClose">Ok</button>
+                    </view>
+
+                    <view class="colorpickerMain {{showbackground?'show':''}}">
+                        <view class="bigseparator">Select a color</view>
+                        <view class="currentColor round" style="background-color: {{backgroundData.pickerData.hex}};"></view>
+                        <view class="paddingPicker">
+                            <color-picker class="color-picker margin-bottom" colorData="{{backgroundData}}"
+                                rpxRatio="{{rpxRatio}}" bindchangecolor="onChangeColor"></color-picker>
+                        </view>
+                        <view class="separator"></view>
+
+                        <button class="cu-btn round line-blue" bindtap="onClose">Ok</button>
+                    </view>
+
+                    <i class="iconfont icon-date" bindtap="insertDate"></i>
+                    <i class="iconfont icon--checklist" data-name="list" data-value="check"></i>
+                    <i class="iconfont icon-youxupailie {{formats.list === 'ordered' ? 'ql-active' : ''}}"
+                        data-name="list" data-value="ordered"></i>
+                    <i class="iconfont icon-wuxupailie {{formats.list === 'bullet' ? 'ql-active' : ''}}"
+                        data-name="list" data-value="bullet"></i>
+                    <i class="iconfont icon-undo" bindtap="undo"></i>
+                    <i class="iconfont icon-redo" bindtap="redo"></i>
+
+                    <i class="iconfont icon-outdent" data-name="indent" data-value="-1"></i>
+                    <i class="iconfont icon-indent" data-name="indent" data-value="+1"></i>
+                    <i class="iconfont icon-fengexian" bindtap="insertDivider"></i>
+                    <i class="iconfont icon-charutupian" bindtap="insertImage"></i>
+                    <i class="iconfont icon-format-header-1 {{formats.header === 1 ? 'ql-active' : ''}}"
+                        data-name="header" data-value="{{1}}"></i>
+                    <i class="iconfont icon-zitixiabiao {{formats.script === 'sub' ? 'ql-active' : ''}}"
+                        data-name="script" data-value="sub"></i>
+                    <i class="iconfont icon-zitishangbiao {{formats.script === 'super' ? 'ql-active' : ''}}"
+                        data-name="script" data-value="super"></i>
+                    <!-- <i class="iconfont icon-quanping"></i> -->
+                    <i class="iconfont icon-shanchu" bindtap="clear"></i>
+                    <i class="iconfont icon-direction-rtl {{formats.direction === 'rtl' ? 'ql-active' : ''}}"
+                        data-name="direction" data-value="rtl"></i>
+
+                </view>
+
+                <editor id="editor" class="ql-container" placeholder="Tape the description here..." showImgSize
+                    showImgToolbar showImgResize bindstatuschange="onStatusChange" read-only="{{readOnly}}"
+                    bindready="onEditorReady" bindinput="changeDesc" value="{{s.title}}">
+                </editor>
+
+                <!-- <view>
+                              <button bindtap="readOnlyChange">{{readOnly ? '可写':'只读'}}</button>
+                            </view> -->
+            </view>
+
         </view>
 
         <view class="separator"></view>
@@ -127,8 +221,8 @@
                     <view class="separator"></view>
 
                     <view class="inputContnaire first left">
-                        <input placeholder='Chinese Address ' bindblur="inputChange" data-name="jr_localaddress"
-                            value="{{s.jr_localaddress}}"></input>
+                        <input disabled placeholder='Chinese Address ' bindblur="inputChange"
+                            data-name="jr_localaddress" value="{{s.jr_localaddress}}"></input>
                     </view>
                     <view class="inputContnaire left">
                         <input disabled placeholder='English/Pinyin Address' bindblur="inputChange"
@@ -148,10 +242,11 @@
             </view>
             <view class="bulle">
                 <wux-cell-group>
-                    <wux-cell title="Date" extra="{{ itemsCalendar.date }}" bind:click="openCalendar" is-link></wux-cell>
-            
-                    <wux-picker toolbar="{{itemsCalendar.toolbar}}" options="{{ itemsCalendar.times }}" value="{{ itemsCalendar.valueTime }}"
-                        bind:confirm="validTime">
+                    <wux-cell title="Date" extra="{{ itemsCalendar.date }}" bind:click="openCalendar" is-link>
+                    </wux-cell>
+
+                    <wux-picker toolbar="{{itemsCalendar.toolbar}}" options="{{ itemsCalendar.times }}"
+                        value="{{ itemsCalendar.valueTime }}" bind:confirm="validTime">
                         <wux-cell title="Time" is-link extra="{{ s.jr_timestart }}"></wux-cell>
                     </wux-picker>
                 </wux-cell-group>

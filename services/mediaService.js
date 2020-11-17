@@ -70,6 +70,42 @@ function addMedia(lid, rid, type, image, fnExec = function () {}, moderation = 0
     })
 }
 
+
+function addMediaTmp(lid, rid, type, image, fnExec = function () {}, moderation = 0) {
+    //send to the server
+    user.getUser(function (userData) {
+        var upload1 = wx.uploadFile({
+            url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=addTmp&listing_id=' + lid + '&review_id=' + rid + '&type=' + type + '&code=' + userData.wechatId + '&moderation=' + moderation,
+            filePath: image,
+            name: 'file',
+            success: function (res) {
+                var data = JSON.parse(res.data)
+                if (data.success == false) {
+                    wx.showModal({
+                        title: 'Oops...',
+                        content: data.message,
+                        confirmText: 'Ok',
+                        showCancel: false
+                    })
+                } else {
+                    fnExec(data.obj)
+                }
+            }
+        })
+        upload1.onProgressUpdate(res => {
+            if (res.progress != 100) {
+                wx.showToast({
+                    title: res.progress + '%',
+                    icon: 'loading',
+                    duration: 5000,
+                    mask: true
+                })
+            }
+
+        })
+    })
+}
+
 function queueAddImage(lid, rid, type, images, i, fnExec = function () {}, moderation = 0) {
     if (i == 0) {
         app.loading()
@@ -99,7 +135,6 @@ function queueAddImage(lid, rid, type, images, i, fnExec = function () {}, moder
         }, moderation)
     } else {
         setTimeout(() => {
-            console.log('finished')
             wx.hideToast()
             fnExec()
         }, 750);
@@ -108,4 +143,5 @@ function queueAddImage(lid, rid, type, images, i, fnExec = function () {}, moder
 module.exports.deletedMedia = deletedMedia
 module.exports.approvedMedia = approvedMedia
 module.exports.addMedia = addMedia
+module.exports.addMediaTmp = addMediaTmp
 module.exports.queueAddImage = queueAddImage

@@ -434,7 +434,7 @@ Page({
         var q = wx.createSelectorQuery()
         q.select('#desc').boundingClientRect()
         q.exec((restRect) => {
-            if (restRect.length > 0) {
+            if (restRect.length > 0 && restRect[0] != null) {
                 var h = restRect[0].height
                 if (h > 200) {
                     that.setData({

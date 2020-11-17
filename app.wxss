@@ -286,7 +286,6 @@ input {
 .inputContnaire input,
 .inputContnaire picker {
         float: rigth;
-        text-align: right;
         padding-right: 5px;
 }
 

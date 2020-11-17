@@ -38,7 +38,48 @@ Page({
                 confirmText: "Valid"
             },
             skip: true
-        }
+        },
+        color:'#000000',
+        background:'#fffff',
+        colorData: {
+            //基础色相，即左侧色盘右上顶点的颜色，由右侧的色相条控制
+            hueData: {
+                colorStopRed: 255,
+                colorStopGreen: 0,
+                colorStopBlue: 0,
+            },
+            //选择点的信息（左侧色盘上的小圆点，即你选择的颜色）
+            pickerData: {
+                x: 0, //选择点x轴偏移量
+                y: 480, //选择点y轴偏移量
+                red: 0,
+                green: 0,
+                blue: 0,
+                hex: '#000000'
+            },
+            //色相控制条的位置
+            barY: 0
+        },
+        backgroundData: {
+            //基础色相，即左侧色盘右上顶点的颜色，由右侧的色相条控制
+            hueData: {
+                colorStopRed: 255,
+                colorStopGreen: 0,
+                colorStopBlue: 0,
+            },
+            //选择点的信息（左侧色盘上的小圆点，即你选择的颜色）
+            pickerData: {
+                x: 0, //选择点x轴偏移量
+                y: 0, //选择点y轴偏移量
+                red: 255,
+                green: 255,
+                blue: 255,
+                hex: '#ffffff'
+            },
+            //色相控制条的位置
+            barY: 0
+        },
+        rpxRatio: 1,
     },
     formSubmit: function (e) {
         var that = this
@@ -119,7 +160,6 @@ Page({
             //ask type of content
             var s = wx.getStorageSync('dataPost')
             s.title = e.detail.value.title
-            s.introtext = e.detail.value.introtext
             s.alias = e.detail.value.alias
             that.afterFirstStep(s.type)
             wx.setStorageSync('dataPost', s)
@@ -165,7 +205,7 @@ Page({
     },
     changeDesc(e) {
         var s = wx.getStorageSync('dataPost')
-        s.introtext = e.detail.value
+        s.introtext = e.detail.html
         wx.setStorageSync('dataPost', s)
         this.setData({
             s,
@@ -252,7 +292,9 @@ Page({
             displaySwap: false,
             displayjr_businesstype: false,
             displayMainTags: false,
-            displaySubTags: false
+            displaySubTags: false,
+            showColor: false,
+            showbackground: false
         })
     },
 
@@ -628,6 +670,116 @@ Page({
         })
     },
 
+
+    ////////EDITOR
+
+    onEditorReady() {
+        const that = this
+        wx.createSelectorQuery().select('#editor').context(function (res) {
+            that.editorCtx = res.context
+            that.editorCtx.setContents({
+                html: that.data.s.introtext
+            })
+        }).exec()
+    },
+
+    undo() {
+        this.editorCtx.undo()
+    },
+    redo() {
+        this.editorCtx.redo()
+    },
+
+    format(e) {
+        var that = this
+        let {
+            name,
+            value
+        } = e.target.dataset
+
+        if (name == "color") {
+            var colorData = that.data.colorData
+            colorData.pickerData.hex = that.data.color
+            this.setData({
+                colorData,
+                colorType: 'color',
+                showColor: true
+            })
+        } else if (name == "backgroundColor") {
+            var colorData = that.data.colorData
+            colorData.pickerData.hex = that.data.background
+            this.setData({
+                colorData,
+                colorType: 'background',
+                showbackground: true
+            })
+        } else {
+            if (!name) return
+            this.editorCtx.format(name, value)
+        }
+
+    },
+    onChangeColor(e) {
+        if (this.data.colorType == 'color') {
+            this.setData({
+                colorData: e.detail.colorData,
+                color: e.detail.colorData.pickerData.hex
+            })
+            this.editorCtx.format('color', e.detail.colorData.pickerData.hex)
+        } else {
+            this.setData({
+                backgroundData: e.detail.colorData,
+                background: e.detail.colorData.pickerData.hex
+            })
+            this.editorCtx.format('backgroundColor', e.detail.colorData.pickerData.hex)
+        }
+    },
+    onStatusChange(e) {
+        const formats = e.detail
+        this.setData({
+            formats
+        })
+    },
+    insertDivider() {
+        this.editorCtx.insertDivider({})
+    },
+    clear() {
+        this.editorCtx.clear({})
+    },
+    removeFormat() {
+        this.editorCtx.removeFormat()
+    },
+    insertDate() {
+        const date = new Date()
+        const formatDate = `${date.getFullYear()}/${date.getMonth() + 1}/${date.getDate()}`
+        this.editorCtx.insertText({
+            text: formatDate
+        })
+    },
+    insertImage() {
+        const that = this
+        wx.chooseImage({
+            count: 1,
+            success: function (images) {
+                var mediaService = require('../../services/mediaService.js')
+                var s = wx.getStorageSync('dataPost')
+                var lid = 0
+                var rid = 0
+                var type = 'listing'
+                if (s.id > 0) {
+                    lid = s.id
+                }
+                mediaService.addMediaTmp(lid, rid, type, images.tempFilePaths[0], (r) => {
+                    app.loading(false)
+                    that.editorCtx.insertImage({
+                        src: r.url,
+                    })
+                })
+            }
+        })
+    },
+    /////////EDITOR END
+
     /**
      * 生命周期函数--监听页面加载
      */
@@ -766,6 +918,14 @@ Page({
                 that.setData({
                     login: true,
                     loading: false
+                })
+            }
+        })
+
+        wx.getSystemInfo({
+            success(res) {
+                that.setData({
+                    rpxRatio: res.screenWidth / 750
                 })
             }
         })
