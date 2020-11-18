@@ -73,7 +73,7 @@
 					More >
 				</navigator> -->
 			</view>
-			<view wx:for="{{feed}}" wx:key="$index" wx:for-item="f">
+			<view wx:for="{{feed}}" wx:key="*this" wx:for-item="f">
 				<place index wx:if="{{f.ctype == 'place'}}" art="{{f}}"></place>
 				<classified index wx:elif="{{f.ctype == 'classified'}}" art="{{f}}"></classified>
 				<art index wx:elif="{{f.ctype == 'article'}}" art="{{f}}"></art>

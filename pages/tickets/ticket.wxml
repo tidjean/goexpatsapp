@@ -101,7 +101,7 @@
             <wux-divider text="Add staff to scan/添加人员进行扫描" bindtap="addUser" />
             <view class="bulle" wx:if="{{ticket.listUser.length}}">
                 <wux-grids col="3" bordered="{{false}}">
-                    <wux-grid wx:for="{{ticket.listUser}}" wx:key="$index" wx:for-item="userc" thumb="{{userc.userImg}}"
+                    <wux-grid wx:for="{{ticket.listUser}}" wx:key="*this" wx:for-item="userc" thumb="{{userc.userImg}}"
                         label="{{userc.name}}" wux-class="listUser" bindtap="removeUser" data-id="{{userc.id}}" />
                 </wux-grids>
                 <view class="wux-text--center">(click on a staff to remove him/点击用户将其删除)</view>
@@ -124,7 +124,7 @@
         
     </view>
     <view wx:if="{{ticket.mainOwner}}">
-        <view class="cu-card article no-card solids-bottom" wx:for="{{ticket.listTicket}}" wx:key="$index">
+        <view class="cu-card article no-card solids-bottom" wx:for="{{ticket.listTicket}}" wx:key="*this">
             <view class="cu-item shadow">
                 <view class="title">
                     <view class="text-cut">{{item.user.name}} ({{item.quantity}}) 

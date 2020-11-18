@@ -15,7 +15,7 @@
     <view style="width:100%" wx:if="{{event.pictures.length}}" class="showPicture">
         <swiper class="cover_picture_swiper  screen-swiper square-dot" autoplay circular interval="5000" duration="750"
             indicator-dots="true" easing-function="easeInOutCubic">
-            <swiper-item wx:for="{{event.pictures}}" wx:for-item="picture" wx:key="$index" bindtap="showPicture"
+            <swiper-item wx:for="{{event.pictures}}" wx:for-item="picture" wx:key="*this" bindtap="showPicture"
                 data-index="{{index}}">
                 <view
                     style="background: url({{picture}});background-size: cover;background-repeat: no-repeat;background-position: center; background-color: #f4f4f4;">
@@ -128,10 +128,10 @@
             <!-- CLEAR ATTENDING PEOPLE LIST -->
             <view id="attending" class="bulle attending {{classColapseAttending}}">
                 <view class="cu-avatar-group" wx:if="{{classColapseAttending == 'close'}}">
-                    <view wx:for="{{event.userComming}}" wx:key="$index" wx:for-item="userc" class="cu-avatar round lg"
+                    <view wx:for="{{event.userComming}}" wx:key="*this" wx:for-item="userc" class="cu-avatar round lg"
                         style="background-image:url({{userc.userImg}});"></view>
                 </view>
-                <view catchtap wx:for="{{event.userComming}}" wx:key="$index" wx:for-item="userc"
+                <view catchtap wx:for="{{event.userComming}}" wx:key="*this" wx:for-item="userc"
                     wx:if="{{classColapseAttending != 'close'}}">
                     <user user="{{userc}}"></user>
                     <view class="separator"></view>
@@ -325,7 +325,7 @@
             <view class="separator"></view>
 
             <view id="reviews">
-                <review art="{{comment}}" wx:for="{{event.comments}}" wx:for-item="comment" wx:key="$index"></review>
+                <review art="{{comment}}" wx:for="{{event.comments}}" wx:for-item="comment" wx:key="*this"></review>
             </view>
             <view class="separator"></view>
 

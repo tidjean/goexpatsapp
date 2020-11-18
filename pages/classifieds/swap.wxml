@@ -21,7 +21,7 @@
         bind:close="onClose">
         <swiper class="myItemsSwiper" circular previous-margin="10px" next-margin="10px" indicator-dots
             indicator-color="#fffff" indicator-active-color="#4878c0">
-            <swiper-item class="myItemsSwiperItem" wx:for="{{myItems}}" wx:key="$index" wx:for-item="item">
+            <swiper-item class="myItemsSwiperItem" wx:for="{{myItems}}" wx:key="*this" wx:for-item="item">
                 <view class="myItemsSwiperItemCont">
                     <image mode="aspectFill" class="imageMyItem" lazy-load src="{{item.img}}">
                     </image>

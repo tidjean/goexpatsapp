@@ -9,10 +9,10 @@
     <!-- RESULTS -->
     <wux-accordion-group title="Results:" accordion wx:if="{{items.places.length > 0 || items.events.length > 0 || items.articles.length > 0 || items.classifieds.length > 0}}">
         <wux-accordion title="Places ({{items.places.length}})">
-            <place wx:for="{{items.places}}" wx:key="art.id" wx:for-item="art" art="{{art}}" noaction bindtap="selectListing" data-id="{{art.id}}"></place>
+            <place wx:for="{{items.places}}" wx:key="id" wx:for-item="art" art="{{art}}" noaction bindtap="selectListing" data-id="{{art.id}}"></place>
         </wux-accordion>
         <wux-accordion title="Events ({{items.events.length}})">
-            <event wx:for="{{items.events}}" wx:key="art.id" wx:for-item="art" art="{{art}}" bindtap="selectListing" data-id="{{art.id}}" noaction></event>
+            <event wx:for="{{items.events}}" wx:key="id" wx:for-item="art" art="{{art}}" bindtap="selectListing" data-id="{{art.id}}" noaction></event>
         </wux-accordion>
     </wux-accordion-group>
     <view wx:else>

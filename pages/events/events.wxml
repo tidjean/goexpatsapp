@@ -8,7 +8,7 @@
 
         <!-- <view class="center">Upcoming Events</view> -->
         <view class="art-list">
-                <event wx:for="{{eventsFirst}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></event>
+                <event wx:for="{{eventsFirst}}" wx:key="id" wx:for-item="art" art="{{art}}"></event>
                 <view class="separator"></view>
 
                 <gallery></gallery>

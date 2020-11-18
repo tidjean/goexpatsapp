@@ -31,7 +31,7 @@
 			<view class="separator"></view>
 		</view>
 		<view wx:else class="arc-container">
-			<place wx:for="{{items.places}}" wx:key="art.id" wx:for-item="art" art="{{art}}" noaction
+			<place wx:for="{{items.places}}" wx:key="id" wx:for-item="art" art="{{art}}" noaction
 				bindtap="selectPlaceForEvent" data-id="{{art.id}}"></place>
 		</view>
 	</view>

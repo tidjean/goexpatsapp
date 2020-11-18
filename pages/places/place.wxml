@@ -184,11 +184,11 @@
                 <!-- CLEAR ATTENDING PEOPLE LIST -->
                 <view id="attending" class="bulle attending {{classColapseAttending}}">
                     <view class="cu-avatar-group" wx:if="{{classColapseAttending == 'close'}}">
-                        <view wx:for="{{place.userComming}}" wx:key="$index" wx:for-item="userc"
+                        <view wx:for="{{place.userComming}}" wx:key="*this" wx:for-item="userc"
                             class="cu-avatar round lg" style="background-image:url({{userc.userImg}});">
                         </view>
                     </view>
-                    <view catchtap wx:for="{{place.userComming}}" wx:key="$index" wx:for-item="userc" wx:if="{{classColapseAttending != 'close'}}">
+                    <view catchtap wx:for="{{place.userComming}}" wx:key="*this" wx:for-item="userc" wx:if="{{classColapseAttending != 'close'}}">
                         <user user="{{userc}}"></user>
                         <view class="separator"></view>
                     </view>
@@ -298,25 +298,25 @@
                 <view class="separator"></view>
             </view>
 
-            <view wx:if="{{place.jr_nearestsubwaystation  || place. jr_subwaylines || place.jr_distancefromsubway}}">
+            <view wx:if="{{place.jr_nearestsubway  || place. jr_subwayline || place.jr_distancesubway}}">
                 <view class="title1">
                     Subway
                 </view>
                 <view class='bulle'>
                     <view class="cu-list menu text-gray">
-                        <view wx:if="{{place.jr_nearestsubwaystation}}" class="cu-item">
+                        <view wx:if="{{place.jr_nearestsubway}}" class="cu-item">
                             <view class="content">
-                                <text class="cuIcon text-purple">M</text> {{place.jr_nearestsubwaystation}}
+                                <text class="cuIcon text-purple">M</text> {{place.jr_nearestsubway}}
                             </view>
                         </view>
-                        <view wx:if="{{place.jr_subwaylines}}" class="cu-item">
+                        <view wx:if="{{place.jr_subwayline}}" class="cu-item">
                             <view class="content">
-                                <text class="cuIcon text-purple">M</text> {{place.jr_subwaylines}}
+                                <text class="cuIcon text-purple">M</text> {{place.jr_subwayline}}
                             </view>
                         </view>
-                        <view wx:if="{{place.jr_distancefromsubway}}" class="cu-item">
+                        <view wx:if="{{place.jr_distancesubway}}" class="cu-item">
                             <view class="content">
-                                <text class="cuIcon-footprint text-purple"></text> {{place.jr_distancefromsubway}}
+                                <text class="cuIcon-footprint text-purple"></text> {{place.jr_distancesubway}}Meters
                             </view>
                         </view>
                     </view>

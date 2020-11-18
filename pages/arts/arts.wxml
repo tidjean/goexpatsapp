@@ -8,12 +8,12 @@
     <view class="separator"></view>
 
     <view class="art-list">
-        <art wx:for="{{arts3}}" wx:key="art.id" wx:for-item="art" art="{{art}}" data-id="{{art.id}}"></art>
+        <art wx:for="{{arts3}}" wx:key="id" wx:for-item="art" art="{{art}}" data-id="{{art.id}}"></art>
     </view>
 
     <gallery></gallery>
 
     <view class="art-list">
-        <art wx:for="{{arts}}" wx:key="art.id" wx:for-item="art" art="{{art}}" data-id="{{art.id}}"></art>
+        <art wx:for="{{arts}}" wx:key="id" wx:for-item="art" art="{{art}}" data-id="{{art.id}}"></art>
     </view>
 </view>

@@ -3,7 +3,7 @@
 	<view class="image" wx:if="{{art.pictures.length > 0}}">
 		<swiper class="screen-swiper  square-dot" indicator-dots="true" indicator-color="#fff"
 			indicator-active-color="#ccc">
-			<swiper-item wx:for="{{art.pictures}}" wx:for-item="picture" wx:key="$index" catchtap="showPicuresF"
+			<swiper-item wx:for="{{art.pictures}}" wx:for-item="picture" wx:key="*this" catchtap="showPicuresF"
 				data-index="{{index}}">
 				<image class="imagesR" mode="aspectFill" src="{{picture}}"></image>
 			</swiper-item>
@@ -26,7 +26,9 @@
 				</view>
 				<view class="bg-grey padding-sm radius margin-top-sm  text-sm" wx:if="{{art.comment}}">
 					<view class="flex">
-						<view>{{art.comment}}</view>
+						<!-- <view>{{art.comment}}</view> -->hgfhgf
+						<rich-text nodes="{{art.comment}}">
+                        </rich-text>
 					</view>
 				</view>
 				<view class="margin-top-sm flex justify-between">

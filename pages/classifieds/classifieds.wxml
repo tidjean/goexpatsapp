@@ -22,9 +22,9 @@
 
 	<!-- OTHER -->
 	<view class="art-list" wx:else>
-		<classified wx:for="{{classifieds3}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></classified>
+		<classified wx:for="{{classifieds3}}" wx:key="id" wx:for-item="art" art="{{art}}"></classified>
 		<gallery></gallery>
-		<classified wx:for="{{classifieds}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></classified>
+		<classified wx:for="{{classifieds}}" wx:key="id" wx:for-item="art" art="{{art}}"></classified>
 	</view>
 	<view class="separator"></view>
 </view>

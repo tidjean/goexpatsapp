@@ -6,35 +6,35 @@
 
 	<wux-accordion-group title="Moderation:" accordion>
 		<wux-accordion title="Places ({{entries.places.length}})">
-			<place wx:for="{{entries.places}}" wx:key="art.id" wx:for-item="art" art="{{art}}" data-id="{{art.id}}">
+			<place wx:for="{{entries.places}}" wx:key="id" wx:for-item="art" art="{{art}}" data-id="{{art.id}}">
 			</place>
 		</wux-accordion>
 		<wux-accordion title="Events ({{entries.events.length}})">
-			<event wx:for="{{entries.events}}" wx:key="art.id" wx:for-item="art" art="{{art}}" data-id="{{art.id}}">
+			<event wx:for="{{entries.events}}" wx:key="id" wx:for-item="art" art="{{art}}" data-id="{{art.id}}">
 			</event>
 		</wux-accordion>
 		<wux-accordion title="Articles ({{entries.articles.length}})">
-			<art wx:for="{{entries.articles}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></art>
+			<art wx:for="{{entries.articles}}" wx:key="id" wx:for-item="art" art="{{art}}"></art>
 		</wux-accordion>
 		<wux-accordion title="Classifieds ({{entries.classifieds.length}})">
-			<classified wx:for="{{entries.classifieds}}" wx:key="art.id" wx:for-item="art" art="{{art}}"
+			<classified wx:for="{{entries.classifieds}}" wx:key="id" wx:for-item="art" art="{{art}}"
 				data-id="{{art.id}}"></classified>
 		</wux-accordion>
 
 		<wux-accordion title="Reviews ({{entries.reviews.length}})">
-			<view wx:for="{{entries.reviews}}" wx:key="art.id" wx:for-item="art">
+			<view wx:for="{{entries.reviews}}" wx:key="id" wx:for-item="art">
 				<review click art="{{art}}"></review>
 			</view>
 		</wux-accordion>
 
 		<wux-accordion title="Tickets ({{entries.ticket.length}})">
-			<view wx:for="{{entries.ticket}}" wx:key="art.id" wx:for-item="art">
+			<view wx:for="{{entries.ticket}}" wx:key="id" wx:for-item="art">
 				<ticket ticket="{{art}}" />
 			</view>
 		</wux-accordion>
 
 		<wux-accordion title="Charities ({{entries.charities.length}})">
-			<view wx:for="{{entries.charities}}" wx:key="art.id" wx:for-item="art">
+			<view wx:for="{{entries.charities}}" wx:key="id" wx:for-item="art">
 				<view class="cu-list menu margin-bottom">
 					<navigator class="cu-item arrow" url="/pages/classifieds/classified?id={{art.id}}">
 						<view class="content">
@@ -79,7 +79,7 @@
 		</wux-accordion>
 
 		<wux-accordion title="Claims ({{entries.claim.length}})">
-			<view wx:for="{{entries.claim}}" wx:key="art.id" wx:for-item="art" class="cu-card">
+			<view wx:for="{{entries.claim}}" wx:key="id" wx:for-item="art" class="cu-card">
 				<view class="cu-list menu margin-top">
 					<navigator url="/pages/page/go?id={{art.listing_id}}" class="cu-item arrow">
 						{{art.title}}
@@ -100,7 +100,7 @@
 		</wux-accordion>
 		
 		<wux-accordion title="Medias ({{entries.media.length}})">
-			<view class="cu-card article no-card solids-bottom" wx:for="{{entries.media}}" wx:key="$index">
+			<view class="cu-card article no-card solids-bottom" wx:for="{{entries.media}}" wx:key="*this">
 				<view class="cu-item shadow">
 					<view class="content">
 						<view class="desc">

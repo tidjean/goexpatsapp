@@ -115,10 +115,6 @@
                     showImgToolbar showImgResize bindstatuschange="onStatusChange" read-only="{{readOnly}}"
                     bindready="onEditorReady" bindinput="changeDesc" value="{{s.title}}">
                 </editor>
-
-                <!-- <view>
-                              <button bindtap="readOnlyChange">{{readOnly ? '可写':'只读'}}</button>
-                            </view> -->
             </view>
 
         </view>
@@ -130,7 +126,7 @@
                 Pictures (9max):
             </view>
             <view class="bulle images">
-                <view wx:for="{{images}}" wx:for-item="image" wx:key="$index" class="imageCont">
+                <view wx:for="{{images}}" wx:for-item="image" wx:key="*this" class="imageCont">
                     <image src="{{image}}" mode="aspectFill" bindtap="imageClick" data-i="{{index}}"></image>
                 </view>
                 <view class="imageCont" bindtap='addPicture' wx:if="{{images.length < 9}}">
@@ -221,18 +217,13 @@
                     <view class="separator"></view>
 
                     <view class="inputContnaire first left">
-                        <input disabled placeholder='Chinese Address ' bindblur="inputChange"
+                        <input placeholder='Chinese Address ' bindblur="inputChange"
                             data-name="jr_localaddress" value="{{s.jr_localaddress}}"></input>
-                    </view>
-                    <view class="inputContnaire left">
-                        <input disabled placeholder='English/Pinyin Address' bindblur="inputChange"
-                            data-name="jr_englishaddress" value="{{s.jr_englishaddress}}"></input>
                     </view>
                 </view>
             </view>
             <view class="separator"></view>
         </view>
-
 
         <!-- EVENT FIELDS-->
         <view wx:if="{{s.type == 'event'}}">
@@ -259,7 +250,7 @@
             <wux-popup closable visible="{{ displayjr_businesstype }}" title="Select your classified's type"
                 bind:close="onClose">
                 <radio-group class="radio-group" bindchange="classifiedRadioChange" class="wux-text--left">
-                    <view wx:for="{{items}}" wx:key="$index" class="checkbox">
+                    <view wx:for="{{items}}" wx:key="*this" class="checkbox">
                         <label class="radio">
                             <radio value="{{item.value}}" checked="{{item.checked}}" class="blue" />{{item.text}}
                         </label>
@@ -286,7 +277,7 @@
             <view class="cu-modal {{displayCategories?'show':''}}" bindtap="onClose">
                 <view class="cu-dialog categorySellsModal  margin-bottom" catchtap>
                     <view class="cu-list menu text-left">
-                        <view class="cu-item" wx:for="{{categories}}" wx:key="$index" bindtap="selectCategory"
+                        <view class="cu-item" wx:for="{{categories}}" wx:key="*this" bindtap="selectCategory"
                             data-val="{{item.value}}">
                             <view class="content">
                                 <text class="text-gray">{{item.text}}</text>
@@ -305,7 +296,7 @@
                 <wux-divider show-text="{{ false }}" />
 
                 <radio-group class="block" bindchange="selectCharity">
-                    <view class="cu-form-group" wx:for="{{charities}}" wx:key="$index" wx:for-item="charity">
+                    <view class="cu-form-group" wx:for="{{charities}}" wx:key="*this" wx:for-item="charity">
                         <view class="title">{{charity.title}} <view class="cu-tag radius sm bg-red"
                                 catchtap="readmoreCharity" data-url="{{charity.url}}">Read more</view>
                         </view>
@@ -321,7 +312,7 @@
                 bind:close="onClose">
                 <wux-checkbox-group name="a" value="{{ s.swap.cids }}" bind:change="selectSwapCategory"
                     prefixCls="checkboxContainer">
-                    <wux-checkbox color="#4878c0" title="{{category.text}}" wx:for="{{categories}}" wx:key="$index"
+                    <wux-checkbox color="#4878c0" title="{{category.text}}" wx:for="{{categories}}" wx:key="*this"
                         wx:for-item="category" value="{{category.value}}" />
                 </wux-checkbox-group>
                 <view slot="footer" class="popup__button" bindtap="onClose">OK</view>

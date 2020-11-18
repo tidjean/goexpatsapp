@@ -64,7 +64,7 @@
 
                 <view class="form-group-title">Tune your content</view>
                 <view class="bulle">
-                    <formComponant name="{{input.name}}" wx:for="{{inputs}}" wx:key="$index" wx:for-item="input"
+                    <formComponant name="{{input.name}}" wx:for="{{inputs}}" wx:key="*this" wx:for-item="input"
                         input="{{input}}" value="{{input.value}}" bindinput="{{input.value}}"></formComponant>
                 </view>
                 <view class="separator"></view>

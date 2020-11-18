@@ -12,7 +12,7 @@
                 Places ({{results.places.length}})
             </view>
             <view wx:if='{{activeClass == "places"}}' class="arc-container">
-                <place wx:for="{{results.places}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></place>
+                <place wx:for="{{results.places}}" wx:key="id" wx:for-item="art" art="{{art}}"></place>
             </view>
         </view>
 
@@ -21,7 +21,7 @@
                 Events ({{results.events.length}})
             </view>
             <view wx:if='{{activeClass == "events"}}' class="arc-container">
-                <event wx:for="{{results.events}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></event>
+                <event wx:for="{{results.events}}" wx:key="id" wx:for-item="art" art="{{art}}"></event>
             </view>
         </view>
 
@@ -30,7 +30,7 @@
                 Articles ({{results.articles.length}})
             </view>
             <view wx:if='{{activeClass == "articles"}}' class="arc-container">
-                <art wx:for="{{results.articles}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></art>
+                <art wx:for="{{results.articles}}" wx:key="id" wx:for-item="art" art="{{art}}"></art>
             </view>
         </view>
 
@@ -39,7 +39,7 @@
                 Classifieds ({{results.classifieds.length}})
             </view>
             <view wx:if='{{activeClass == "classifieds"}}' class="arc-container">
-                <classified wx:for="{{results.classifieds}}" wx:key="art.id" wx:for-item="art" art="{{art}}"></classified>
+                <classified wx:for="{{results.classifieds}}" wx:key="id" wx:for-item="art" art="{{art}}"></classified>
             </view>
         </view>
     </view>

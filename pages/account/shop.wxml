@@ -11,7 +11,7 @@
         <view wx:if="{{matches.length}}">
             <wux-divider>Manage your matches</wux-divider>
             <view class="minMatches {{matchesExtend? 'maxSellCard':''}} {{matches[0].swapActionStatus != 1? 'minMatches2':''}}">
-                <view class="cu-card " wx:for="{{matches}}" wx:for-key="{{$index}}">
+                <view class="cu-card " wx:for="{{matches}}" wx:key="*this">
                     <view class="cu-item shadow">
                         <navigator url="/pages/classifieds/classified?id={{item.id}}" class="content">
                             <view class="matcheItem">
@@ -45,7 +45,7 @@
         <view wx:if="{{purchases.length}}">
             <wux-divider>Manage your charity purchases</wux-divider>
             <view class="minSellCard {{purchaseExtend? 'maxSellCard':''}}">
-                <navigator url="/pages/classifieds/classified?id={{item.id}}" class="cu-card article" wx:for="{{purchases}}" wx:for-key="{{$index}}">
+                <navigator url="/pages/classifieds/classified?id={{item.id}}" class="cu-card article" wx:for="{{purchases}}" wx:key="*this">
                     <view class="cu-item shadow">
                         <view class="title">
                             <view class="text-cut">{{item.title}}</view>
@@ -76,7 +76,7 @@
         <view wx:if="{{sales.length}}">
             <wux-divider>Manage your charity sales</wux-divider>
             <view class="minSellCard {{salesExtend? 'maxSellCard':''}}">
-                <navigator url="/pages/classifieds/classified?id={{item.id}}"  class="cu-card article" bindtap="goTo" wx:for="{{sales}}" wx:for-key="{{$index}}">
+                <navigator url="/pages/classifieds/classified?id={{item.id}}"  class="cu-card article" bindtap="goTo" wx:for="{{sales}}" wx:key="*this">
                     <view class="cu-item shadow">
                         <view class="title">
                             <view class="text-cut">{{item.title}}</view>

@@ -28,7 +28,7 @@
                     <view class="flex-sub">
                         <view class="cu-list menu">
                             <view class="cu-item arrow text-left {{(index == tagIndex)? '':''}}" wx:for="{{tags}}"
-                                wx:key wx:for-item="art" data-index="{{index}}" bindtap="selectMainTag">
+                                wx:key="*this" wx:for-item="art" data-index="{{index}}" bindtap="selectMainTag">
                                 <view class="content">
                                     <view>{{art.text}}</view>
                                 </view>
@@ -71,7 +71,7 @@
         </view>
         <view class="separator"></view>
         <view class="art-list">
-            <place wx:for="{{placesFirst}}" wx:key="art.id" wx:for-item="art" art="{{art}}" number="{{index + 1 }}"
+            <place wx:for="{{placesFirst}}" wx:key="id" wx:for-item="art" art="{{art}}" number="{{index + 1 }}"
                 vote="{{vote}}"></place>
         </view>
         <view class="separator"></view>
@@ -79,7 +79,7 @@
         <gallery></gallery>
 
         <view class="art-list">
-            <place wx:for="{{placesSecond}}" wx:key="art.id" wx:for-item="art" art="{{art}}" number="{{index + 4 }}"
+            <place wx:for="{{placesSecond}}" wx:key="id" wx:for-item="art" art="{{art}}" number="{{index + 4 }}"
                 vote="{{vote}}"></place>
         </view>
         <view class="separator"></view>
