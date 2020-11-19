@@ -117,7 +117,7 @@
     bottom: 57rpx;
     right: 20rpx;
     font-size: 40rpx;
-    /* font-weight: bold; */
+    text-shadow: 0px 0px 5px black;
 }
 
 .qrcodeFond {

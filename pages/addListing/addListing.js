@@ -20,6 +20,8 @@ Page({
         items: null,
         displayjr_businesstype: false,
         loading: true,
+        calendar: {},
+        times: {},
         itemsCalendar: {
             options: {
                 monthNames: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
@@ -39,8 +41,8 @@ Page({
             },
             skip: true
         },
-        color:'#000000',
-        background:'#fffff',
+        color: '#000000',
+        background: '#fffff',
         colorData: {
             //基础色相，即左侧色盘右上顶点的颜色，由右侧的色相条控制
             hueData: {
@@ -157,6 +159,33 @@ Page({
             })
         } else {
 
+            //clean event information
+            if (s.type == 'event') {
+                switch (s.jr_multidayevent) {
+                    case 'no':
+                        s.jr_day2 = ''
+                        s.jr_timestart2 = ''
+                        s.jr_timeend2 = ''
+                        s.jr_day3 = ''
+                        s.jr_timestart3 = ''
+                        s.jr_timeend3 = ''
+                        s.jr_repeatingdays = ''
+                        break;
+                    case 'yes':
+                        s.jr_repeatingdays = ''
+                        break;
+                    case 'repeat':
+                        s.jr_day2 = ''
+                        s.jr_timestart2 = ''
+                        s.jr_timeend2 = ''
+                        s.jr_day3 = ''
+                        s.jr_timestart3 = ''
+                        s.jr_timeend3 = ''
+                        break;
+                    default:
+                        break;
+                }
+            }
             //ask type of content
             var s = wx.getStorageSync('dataPost')
             s.title = e.detail.value.title
@@ -638,36 +667,75 @@ Page({
 
 
     //EVENT
+    changeDayEventType(e) {
+        var value = e.detail.value
+        var s = wx.getStorageSync('dataPost')
+        s.jr_multidayevent = value
+        wx.setStorageSync('dataPost', s)
+        this.setData({
+            s
+        })
+    },
     validTime: function (e) {
         var that = this
-
+        var field = e.currentTarget.dataset.field
+        var value = e.detail.label.replace(',', ':')
         var s = wx.getStorageSync('dataPost')
-        s.jr_timestart = e.detail.label.replace(',', ':')
+        s[field] = value
+        that.data.times[field] = e.detail.value
+
         wx.setStorageSync('dataPost', s)
         that.setData({
             s,
-            timeValue: e.detail.value
+            times: that.data.times
         })
     },
-    openCalendar: function () {
+    openCalendar: function (e) {
         var that = this
+        var field = e.currentTarget.dataset.field
 
-        $wuxCalendar().open({
+        const now = new Date()
+        var minDate = now.getTime()
+        console.log(minDate)
+
+        if (field == 'jr_repeatingdays') {
+            if (typeof that.data.calendar.jr_eventday == 'undefined') {
+                wx.showModal({
+                    confirmText: 'Ok',
+                    content: 'Define the starting date first',
+                    showCancel: false,
+                    title: 'Oops!',
+                })
+            }
+            var d = new Date(that.data.s.jr_eventday)
+            minDate = d.getTime()
+            console.log(minDate)
+        }
+
+        var cal = {
             monthNames: that.data.itemsCalendar.options.monthNames,
             monthNamesShort: that.data.itemsCalendar.options.monthNamesShort,
             dayNames: that.data.itemsCalendar.options.dayNames,
             dayNamesShort: that.data.itemsCalendar.options.dayNamesShort,
-            value: that.data.itemsCalendar.valueCal,
+            minDate,
+            value: that.data.calendar[field],
             onChange: (values, displayValues) => {
                 var s = wx.getStorageSync('dataPost')
-                s.jr_eventday = displayValues[0];
+                s[field] = displayValues[0];
+                that.data.calendar[field] = values
                 wx.setStorageSync('dataPost', s)
-                that.data.itemsCalendar.date = displayValues[0]
                 that.setData({
-                    itemsCalendar: that.data.itemsCalendar
+                    s,
+                    calendar: that.data.calendar
                 })
-            },
-        })
+            }
+        }
+        if (field == 'jr_repeatingdays') {
+            var d2 = new Date(that.data.s.jr_eventday)
+            cal.maxDate = d2.setDate(d2.getDate() + 62)
+        }
+
+        $wuxCalendar().open(cal)
     },
 
 
@@ -856,21 +924,38 @@ Page({
                                             delivery: true
                                         })
                                     }
-
                                 } else if (options.type == 'event' || s.type == 'event') {
                                     that.data.itemsCalendar.date = s.jr_eventday
                                     that.setData({
                                         itemsCalendar: that.data.itemsCalendar
                                     })
 
-                                    //define the time
-                                    that.setData({
-                                        timeValue: s.jr_timestart.split(':')
-                                    })
+                                    var d = new Date()
+                                    var d1 = new Date(s.jr_eventday)
+                                    that.data.calendar.jr_eventday = [d1.getTime()]
+
+                                    that.data.times.jr_timestart = s.jr_timestart.split(':')
+                                    that.data.times.jr_timeend = s.jr_timeend.split(':')
+
+                                    if (s.jr_multidayevent == 'yes') {
+                                        var d2 = new Date(s.jr_day2)
+                                        that.data.calendar.jr_day2 = [d2.getTime()]
+                                        var d3 = new Date(s.jr_day3)
+                                        that.data.calendar.jr_day3 = [d3.getTime()]
+                                        that.data.times.jr_timestart2 = s.jr_timestart2.split(':')
+                                        that.data.times.jr_timeend2 = s.jr_timeend2.split(':')
+                                        that.data.times.jr_timestart3 = s.jr_timestart3.split(':')
+                                        that.data.times.jr_timeend3 = s.jr_timeend3.split(':')
+                                    } else if (s.jr_multidayevent == 'repeat') {
+                                        var d4 = new Date(s.jr_repeatingdays)
+                                        that.data.calendar.jr_repeatingdays = [d4.getTime()]
+                                    }
                                 }
 
                                 that.setData({
                                     s,
+                                    calendar: that.data.calendar,
+                                    times: that.data.times,
                                     edit: true,
                                     typeclassName,
                                     loading: false
@@ -904,6 +989,10 @@ Page({
 
                     if (typeof options.type != 'undefined') {
                         s.type = options.type
+
+                        if (s.type == 'event') {
+                            s.jr_multidayevent = 'no'
+                        }
                         wx.setStorageSync('dataPost', s)
                     }
 
