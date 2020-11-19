@@ -9,6 +9,7 @@ Page({
      */
     data: {
         listing_id: 0,
+        loading:false,
         user: {},
         images: [],
         review: false,
@@ -442,7 +443,9 @@ Page({
                 })
 
                 if (options.rid > 0) {
-                    app.loading()
+                    that.setData({
+                        loading:true
+                    })
                     app.callApi({
                         url: 'object=review&action=get&id=' + options.rid,
                         success: function (res) {
@@ -458,7 +461,9 @@ Page({
                         },
                         fail: function (res) {},
                         complete: function (res) {
-                            app.loading(false)
+                            that.setData({
+                                loading:false
+                            })
                         },
                     })
                 }
