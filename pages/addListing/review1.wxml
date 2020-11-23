@@ -12,7 +12,7 @@
 	</wux-steps>
 	<wux-divider show-text="{{ false }}" />
 
-	<wux-search-bar wux-class="noblueSearchBar" focus clear placeholder="Tape a place to review" bind:confirm="searchListing" cancelText="" />
+	<wux-search-bar wux-class="noblueSearchBar" focus clear placeholder="Write a place to review" bind:confirm="searchListing" cancelText="" />
 
 	<!-- RESULTS -->
 	<wux-accordion-group title="Results:" accordion wx:if="{{items.places.length > 0 || items.events.length > 0 || items.articles.length > 0 || items.classifieds.length > 0}}">

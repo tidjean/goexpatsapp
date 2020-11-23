@@ -2,8 +2,8 @@
     <view class="gal-title">
         <text>{{gal.title}}</text>
     </view>
-    <view class="gal-image">
-        <image src="{{gal.img}}"></image>
+    <view>
+        <image  lass="gal-image" src="{{gal.img}}"></image>
     </view>
 </view>
 <view class="separator"></view>

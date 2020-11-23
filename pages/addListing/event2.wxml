@@ -20,7 +20,7 @@
 	</view>
 	<wux-divider text="Or" />
 
-	<wux-search-bar wux-class="noblueSearchBar" clear focus placeholder="Tape the location and search"
+	<wux-search-bar wux-class="noblueSearchBar" clear focus placeholder="Write the location and search"
 		bind:confirm="searchListing" cancelText="" />
 	<view class="separator"></view>
 

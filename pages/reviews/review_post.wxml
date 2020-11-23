@@ -108,7 +108,7 @@
 
                 </view>
 
-                <editor id="editor" class="ql-container" placeholder="Tape the description here..." showImgSize
+                <editor id="editor" class="ql-container" placeholder="Write the description here..." showImgSize
                     showImgToolbar showImgResize bindstatuschange="onStatusChange" read-only="{{readOnly}}"
                     bindready="onEditorReady" bindinput="changeDesc">
                 </editor>

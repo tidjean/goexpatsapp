@@ -49,7 +49,7 @@
 						<view bindtap="selectCategory" data-category="">All</view>
 					</view>
 				</view>
-				<view class="cu-item arrow" wx:for="{{categories}}" wx:key>
+				<view class="cu-item arrow" wx:for="{{categories}}" wx:key="value">
 					<view class="content">
 						<view bindtap="selectCategory" data-category="{{item.value}}">{{item.text}} ({{item.count}})
 						</view>
