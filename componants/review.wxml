@@ -26,7 +26,6 @@
 				</view>
 				<view class="bg-grey padding-sm radius margin-top-sm  text-sm" wx:if="{{art.comment}}">
 					<view class="flex">
-						<!-- <view>{{art.comment}}</view> -->hgfhgf
 						<rich-text nodes="{{art.comment}}">
                         </rich-text>
 					</view>

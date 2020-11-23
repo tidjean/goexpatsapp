@@ -62,8 +62,8 @@
                     class="action margin-0 flex-sub text-blue">
                     <text class="cuIcon-edit"></text>Edit
                 </navigator>
-                <view class="action margin-0 flex-sub text-blue solid-left" wx:if="{{art.isCharity}}" bindtap="buy">
-                    <text class="cuIcon-recharge"></text>Buy</view>
+                <!-- <view class="action margin-0 flex-sub text-blue solid-left" wx:if="{{art.isCharity}}" bindtap="buy">
+                    <text class="cuIcon-recharge"></text>Buy</view> -->
                 <navigator class="action margin-0 flex-sub text-red solid-left"
                     url="/pages/classifieds/classified?id={{art.id}}"><text class="cuIcon-info"></text>Details
                 </navigator>

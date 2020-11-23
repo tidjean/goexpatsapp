@@ -42,18 +42,18 @@
 							<text class="text-grey">{{art.title}}</text>
 						</view>
 					</navigator>
-					<navigator class="cu-item arrow" url="/pages/messages/message?uid={{art.buyer.uid}}">
-						<view class="content">
-							<text class="cuIcon-message text-grey"></text>
-							<text class="text-grey">Chat with buyer "{{art.buyer.name}}"</text>
-						</view>
-					</navigator>
 					<navigator class="cu-item arrow" url="/pages/messages/message?uid={{art.seller.uid}}">
 						<view class="content">
 							<text class="cuIcon-message text-grey"></text>
 							<text class="text-grey">Chat with the seller "{{art.seller.name}}"</text>
 						</view>
 					</navigator>
+					<view class="cu-item">
+						<view class="content">
+							<text class="cuIcon-pay text-grey"></text>
+							<text class="text-grey">Charity: {{art.charityTitle}}</text>
+						</view>
+					</view>
 					<view class="cu-item arrow" bindtap="copyClipboard" data-infos="{{art.transactionId}}">
 						<view class="content">
 							<text class="cuIcon-recharge text-grey"></text>
@@ -68,10 +68,10 @@
 					</view>
 					<view class="cu-item arrow">
 						<view class="content">
-							<button class="cu-btn round lines-blue" bindtap="valideCharity"
-								data-id="{{art.id}}">Done</button>
-							<button class="cu-btn round lines-blue" bindtap="cancelCharity"
+							<button class="cu-btn round lines-red margin-right" bindtap="cancelCharity"
 								data-id="{{art.id}}">Cancel</button>
+							<button class="cu-btn round lines-green" bindtap="valideCharity"
+								data-id="{{art.id}}">Done</button>
 						</view>
 					</view>
 				</view>

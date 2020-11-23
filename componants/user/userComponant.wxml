@@ -19,7 +19,10 @@
 				<view class="cu-item text-sm text-center">
 					<text class="ownerName text-back text-xl">{{user.name}}</text>
 				</view>
-				<view class="cu-item text-sm">
+				<view class="cu-item" wx:if="{{user.charity > 0}}">
+					{{user.charityDone}} Charity paid on {{user.charity}}
+				</view>
+					<view class="cu-item text-sm">
 					<view class="padding flex text-center text-grey bg-white" style="width: 100%;">
 						<view class="flex flex-sub flex-direction solid-right" catchtap="talk">
 							<view class="text-xxl text-green">

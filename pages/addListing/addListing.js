@@ -82,6 +82,7 @@ Page({
             barY: 0
         },
         rpxRatio: 1,
+        forceCharity: false
     },
     formSubmit: function (e) {
         var that = this
@@ -94,7 +95,7 @@ Page({
                 showCancel: false,
                 confirmText: 'Ok',
             })
-        } else if (s.type == 'classified' && (typeof s.typeclass == 'undefined' || s.typeclass == '')) {
+        } else if (s.type == 'classified' && (typeof s.jr_typeclas == 'undefined' || s.jr_typeclas == '')) {
             wx.showModal({
                 title: 'Oops...',
                 content: 'Please define the classified\'s type',
@@ -340,9 +341,10 @@ Page({
     },
     inputChange(e) {
         var s = wx.getStorageSync('dataPost')
+        var field = e.currentTarget.dataset.name
         var value = e.detail.value
 
-        s.jr_classifiedprice = value
+        s[field] = value
         wx.setStorageSync('dataPost', s)
         this.setData({
             s,
@@ -372,7 +374,14 @@ Page({
     onCharity() {
         var s = wx.getStorageSync('dataPost')
 
-        if (typeof s.charity != 'undefined' && typeof s.charity.activated && 'undefined' && s.charity.activated) {
+        if (s.id > 0) {
+            wx.showModal({
+                confirmText: 'Ok',
+                content: 'You cannot edit the charity',
+                showCancel: false,
+                title: 'Oops'
+            })
+        } else if (typeof s.charity != 'undefined' && typeof s.charity.activated && 'undefined' && s.charity.activated) {
             classifiedService.getCharities(charities => {
                 if (typeof s.charity == 'undefined' || typeof s.charity.cid == 'undefined') {
                     s.charity.cid = charities[0].id
@@ -498,9 +507,10 @@ Page({
         classifiedService.getClassifiedType(types => {
             var s = wx.getStorageSync('dataPost')
 
-            if (typeof s.typeclass != 'undefined') {
+            console.log(types, s.jr_typeclas)
+            if (typeof s.jr_typeclas != 'undefined') {
                 for (var i = 0; i < types.length; i++) {
-                    if (s.typeclass.includes(types[i].value)) {
+                    if (s.jr_typeclas.includes(types[i].value)) {
                         types[i].checked = true
                     }
                 }
@@ -515,8 +525,8 @@ Page({
     classifiedRadioChange: function (e) {
         var that = this
         var s = wx.getStorageSync('dataPost')
-        s.typeclass = e.detail.value;
-        if (s.typeclass == 'second-hand-sales') {
+        s.jr_typeclas = e.detail.value;
+        if (s.jr_typeclas == 'second-hand-sales') {
             s.type = 'sell'
         }
         wx.setStorageSync('dataPost', s)
@@ -524,7 +534,7 @@ Page({
         var typeclassName = ''
         classifiedService.getClassifiedType(types => {
             types.forEach(e => {
-                if (e.value == s.typeclass) {
+                if (e.value == s.jr_typeclas) {
                     typeclassName = e.text
                 }
             });
@@ -532,6 +542,7 @@ Page({
 
         that.setData({
             s,
+            forceCharity:true,
             typeclassName
         })
     },
@@ -698,18 +709,49 @@ Page({
         var minDate = now.getTime()
         console.log(minDate)
 
-        if (field == 'jr_repeatingdays') {
-            if (typeof that.data.calendar.jr_eventday == 'undefined') {
-                wx.showModal({
-                    confirmText: 'Ok',
-                    content: 'Define the starting date first',
-                    showCancel: false,
-                    title: 'Oops!',
-                })
-            }
-            var d = new Date(that.data.s.jr_eventday)
-            minDate = d.getTime()
-            console.log(minDate)
+        switch (field) {
+            case 'jr_repeatingdays':
+                if (typeof that.data.calendar.jr_eventday == 'undefined') {
+                    wx.showModal({
+                        confirmText: 'Ok',
+                        content: 'Define the starting date first',
+                        showCancel: false,
+                        title: 'Oops!',
+                    })
+                    return
+                }
+                var d = new Date(that.data.s.jr_eventday)
+                minDate = d.getTime()
+                break;
+            case 'jr_day2':
+                if (typeof that.data.calendar.jr_eventday == 'undefined') {
+                    wx.showModal({
+                        confirmText: 'Ok',
+                        content: 'Define the starting date first',
+                        showCancel: false,
+                        title: 'Oops!',
+                    })
+                    return
+                }
+                var d = new Date(that.data.s.jr_eventday)
+                minDate = d.getTime()
+                break;
+            case 'jr_day3':
+                if (typeof that.data.calendar.jr_day2 == 'undefined') {
+                    wx.showModal({
+                        confirmText: 'Ok',
+                        content: 'Define the date event 2 first',
+                        showCancel: false,
+                        title: 'Oops!',
+                    })
+                    return
+                }
+                var d = new Date(that.data.s.jr_day2)
+                minDate = d.getTime()
+                break;
+
+            default:
+                break;
         }
 
         var cal = {
@@ -874,8 +916,8 @@ Page({
                             if (res.data.success == true) {
                                 var s = res.data.obj
                                 wx.setStorageSync('dataPost', s)
-                                if (options.type == 'sell' || s.type == 'sell') {
-                                    that.getCategoryName(s.jr_categorysell)
+
+                                if (s.type == 'classified') {
                                     var typeclassName = ''
                                     classifiedService.getClassifiedType(types => {
                                         types.forEach(e => {
@@ -883,7 +925,12 @@ Page({
                                                 typeclassName = e.text
                                             }
                                         });
+                                        that.setData({
+                                            typeclassName
+                                        })
                                     })
+                                } else if (options.type == 'sell' || s.type == 'sell') {
+                                    that.getCategoryName(s.jr_categorysell)
                                 } else if (options.type == 'place' || s.type == 'place') {
 
                                     placeService.getTags(tags => {
@@ -957,7 +1004,6 @@ Page({
                                     calendar: that.data.calendar,
                                     times: that.data.times,
                                     edit: true,
-                                    typeclassName,
                                     loading: false
                                 })
                             } else {
@@ -971,7 +1017,7 @@ Page({
                 } else {
                     var s = {}
 
-                    if (typeof userData.location == 'undefined' || typeof userData.location.errMsg != 'undefined') {
+                    if (typeof userData.location == 'undefined' || userData.location.errMsg != 'getLocation:ok') {
                         lat = app.globalData.center.lat
                         long = app.globalData.center.long
                     } else {

@@ -16,6 +16,7 @@ Page({
         wx.setStorageSync('dataPost', s)
     },
     validPlace3: function () {
+        app.loading()
         var that = this
         var urls = [app.globalData.urlApi + 'components/com_goexpatsapi/howto/aides_notification-after-post.jpg']
         if (typeof this.data.s.id != 'undefined' && this.data.s.id > 0) {

@@ -46,7 +46,7 @@ Component({
             })
         },
         sold() {
-            classifiedService.sold(this.data.art.id, res => {
+            classifiedService.sold(this.data.art.id, this.data.art.isCharity, res => {
                 app.refresh()
             })
         },

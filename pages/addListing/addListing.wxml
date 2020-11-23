@@ -24,9 +24,6 @@
             <view class="inputContnaire first left">
                 <input placeholder='Write a title' name='title' value="{{s.title}}" bindinput="changeTitle"></input>
             </view>
-            <!-- <textarea maxlength="400" placeholder="Share with us some details" name="introtext" value='{{s.introtext}}'
-                bindinput="changeDesc">
-                        </textarea> -->
             <view class='wrapper'>
                 <view class='toolbar' bindtap="format">
                     <i class="iconfont icon-zitijiacu {{formats.bold ? 'ql-active' : ''}}" data-name="bold"></i>
@@ -198,7 +195,7 @@
             </view>
             <view class="bulle">
                 <view class="cu-form-group">
-                    <view class="title">Online service, door2door, delivery</view>
+                    <view class="title">Online service, delivery</view>
                     <switch class="blue" data-location="online-service-delivery" checked="{{ delivery }}"
                         bindchange="locationSwitch"></switch>
                 </view>
@@ -214,11 +211,11 @@
                         <cover-image class="mapCover" src="/pictures/infos_icons/pin.png">
                         </cover-image>
                     </map>
-                    <view>Put the pin at the correct location</view>
+                    <view class="text-center text-gray text-sm">Put the pin at the correct location</view>
                     <view class="separator"></view>
 
                     <view class="inputContnaire first left">
-                        <input placeholder='Chinese Address ' bindblur="inputChange" data-name="jr_localaddress"
+                        <input placeholder='Chinese Address ' bindinput="inputChange" data-name="jr_localaddress"
                             value="{{s.jr_localaddress}}"></input>
                     </view>
                 </view>
@@ -258,7 +255,7 @@
                     </wux-cell>
                     <wux-picker toolbar="{{itemsCalendar.toolbar}}" options="{{ itemsCalendar.times }}"
                         value="{{ times.jr_timestart }}" bind:confirm="validTime" data-field="jr_timestart">
-                        <wux-cell title="Time start" is-link extra="{{ s.jr_timestart }}" ></wux-cell>
+                        <wux-cell title="Time start" is-link extra="{{ s.jr_timestart }}"></wux-cell>
                     </wux-picker>
                     <wux-picker toolbar="{{itemsCalendar.toolbar}}" options="{{ itemsCalendar.times }}"
                         value="{{ times.jr_timeend  }}" bind:confirm="validTime" data-field="jr_timeend">
@@ -383,7 +380,7 @@
                 <wux-cell-group>
                     <wux-cell isLink>
                         <input type="number" placeholder='Price' name="jr_classifiedprice" bindinput="inputChange"
-                            data-name="price" value="{{s.jr_classifiedprice}}"></input>
+                            data-name="jr_classifiedprice" value="{{s.jr_classifiedprice}}"></input>
                     </wux-cell>
                     <wux-cell isLink bindtap="showCategories">
                         <input disabled placeholder='Select a category' name="category" value="{{catName}}"></input>
@@ -392,16 +389,18 @@
             </view>
             <view class="separator"></view>
 
-            <!-- <view class="title1">
+            <view class="title1">
                 Charity:
             </view>
             <view class="bulle images">
                 <view class="cu-form-group" bindtap="onCharity">
                     <view class="title">Share the sell with a charity</view>
-                    <switch class="blue" value="{{ s.charity.activated}}" bindchange="onChangeCharity"></switch>
+                    <switch class="red" value="{{ s.charity.activated }}" checked wx:if="{{s.id > 0 && !forceCharity}}" disabled></switch>
+                    <switch class="blue" value="{{ s.charity.activated }}" bindchange="onChangeCharity" wx:else>
+                    </switch>
                 </view>
             </view>
-            <view class="separator"></view> -->
+            <view class="separator"></view>
 
             <!-- <view class="title1">
                 Swap:

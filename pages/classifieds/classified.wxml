@@ -106,7 +106,7 @@
                 <wux-divider show-text="{{ false }}" />
             </view>
 
-            <view wx:if="{{classified.isCharity && classified.sold != 1}}">
+            <!-- <view wx:if="{{classified.isCharity && classified.sold != 1}}">
                 <text>
                     You can buy this product online, {{classified.charity.percentage}}% will be given to the
                     charity "{{classified.charity.title}}".
@@ -121,11 +121,14 @@
                     protection program. Click to read more
                 </view>
                 <wux-divider show-text="{{ false }}" />
-            </view>
+            </view> -->
             <view class="text-center " wx:if="{{(classified.owner || user.is_admin) && classified.sold != 1}}">
-                <view class="cu-btn round lines-blue" bindtap="manage">
+                <button class="cu-btn round lines-blue margin-right" bindtap="manage">
                     <text class="cuIcon-settingsfill"></text><text class="text-sm">Manage</text>
-                </view>
+                </button>
+                <button class="cu-btn round lines-red" bindtap="sold"  wx:if="{{classified.isCharity && classified.sold != 1}}">
+                    <text class="cuIcon-pay"></text><text class="text-sm">Sold</text>
+                </button>
             </view>
         </view>
         <view class="separator"></view>

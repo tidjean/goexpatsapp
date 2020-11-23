@@ -297,7 +297,7 @@ Page({
 		classifiedService.buy(this.data.classified.id)
 	},
 	sold() {
-		classifiedService.sold(this.data.classified.contentid, c => {
+		classifiedService.sold(this.data.classified.contentid, this.data.classified.isCharity, c => {
 			this.getClassified(this.data.classified.id)
 		})
 	},
@@ -340,14 +340,14 @@ Page({
 		}
 	},
 	valideCharity(e) {
-        var that = this
-        var id = that.data.classified.id
-        classifiedService.validateCharity(id, res => {
-            if (res.success) {
-                that.getClassified(id)
-            }
-        })
-    },
+		var that = this
+		var id = that.data.classified.id
+		classifiedService.validateCharity(id, res => {
+			if (res.success) {
+				that.getClassified(id)
+			}
+		})
+	},
 	/**
 	 * 生命周期函数--监听页面加载
 	 */
@@ -415,7 +415,7 @@ Page({
 		var title = this.data.classified.title
 
 		if (this.data.classified.jr_typeclas == 'second-hand-sales') {
-			if (this.data.classified.isCharity){
+			if (this.data.classified.isCharity) {
 				title = "Charity sale: \"" + title + "\""
 			} else {
 				title = "Sale: \"" + title + "\""
