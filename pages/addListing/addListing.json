@@ -1,6 +1,6 @@
 {
     "usingComponents": {
         "wux-slider": "../../dist/slider/index",
-        "color-picker": "../../componants/we-color-picker/color-picker"
+        "colorpickerBulle": "../../componants/colorpickerBulle"
     }
 }

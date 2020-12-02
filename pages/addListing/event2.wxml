@@ -13,6 +13,30 @@
 	</wux-steps>
 	<wux-divider show-text="{{ false }}" />
 
+	<view class="cu-modal {{displayAction?'show':''}}" style="top:{{CustomBar}}px;" bindtap="onClose">
+		<view class="cu-dialog margin-bottom margin-top-xl" catchtap>
+			<view class="cu-bar bg-white text-left justify-end">
+				<view class="content text-left">
+					No place selected
+				</view>
+				<view class="action" bindtap="onClose">
+					<text class="cuIcon-close text-red"></text>
+				</view>
+			</view>
+
+			<view class="cu-list menu text-left" catchtap="actionFn">
+				<view class="cu-item" data-action="online">
+					OnLine event
+				</view>
+				<view class="cu-item" data-action="search">
+					Search and select a place
+				</view>
+				<view class="cu-item" data-action="create">
+					Create a place
+				</view>
+			</view>
+		</view>
+	</view>
 	<view class="btn-area wux-text--center">
 		<button bindtap="createPlace" class="cu-btn round bg-blue">
 			<text class="cuIcon-add">Create a place and link it to the event</text>
@@ -39,9 +63,11 @@
 
 	<wux-divider show-text="{{ false }}" />
 	<view class="btn-area wux-text--center">
-		<button bindtap="save" class="cu-btn round bg-blue">
-			<text wx:if="{{s.id}}">Upate the event</text>
-			<text wx:else>Add the event</text>
+		<button wx:if="{{s.id}}" bindtap="save" class="cu-btn round bg-blue">
+			<text>Upate the event</text>
+		</button>
+		<button wx:else bindtap="showAction" class="cu-btn round bg-blue">
+			<text>More actions</text>
 		</button>
 	</view>
 	<view class="separator"></view>

@@ -2,7 +2,7 @@
 <cu-custom bgColor="bg-blue" isCustom="{{!showFull}}">
     <view slot="content">Poster</view>
 </cu-custom>
-<menu></menu>
+<!-- <menu></menu> -->
 <view class="container2">
     <view class="separator"></view>
 
@@ -57,8 +57,11 @@
 
                 <view class="form-group-title">Pick a main color</view>
                 <view class='bulle'>
-                    <color-picker class="color-picker" colorData="{{colorData}}" rpxRatio="{{rpxRatio}}"
-                        bindchangecolor="onChangeColor"></color-picker>
+                    <view class="cu-form-group">
+                        <view class="round colorExemple" style="background-color: {{color}};" bindtap="showColorF"></view>
+                    </view>
+                    <colorpickerBulle show="{{showColor}}" change="{{onChangeColor}}" rpxRatio="{{rpxRatio}}"
+                        color="{{color}}"></colorpickerBulle>
                 </view>
                 <view class="separator"></view>
 

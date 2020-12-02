@@ -128,3 +128,9 @@ image {
     font-size: 12px;
     text-align: center;
 }
+
+.colorExemple{
+    width: 200px;
+    height: 50px;
+    margin:auto;
+}

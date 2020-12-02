@@ -33,6 +33,9 @@
                 <view class="inputContnaire left">
                         <input placeholder='Website ' name="jr_websiteurl" bindblur="inputChange" data-name="jr_websiteurl" value="{{s.jr_websiteurl}}"></input>
                 </view>
+                <view class="inputContnaire left ">
+                        <input placeholder='Working hours' name="jr_workinghours" bindblur="inputChange" data-name="jr_workinghours" value="{{s.jr_workinghours}}"></input>
+                </view>
         </view>
         <view class="separator"></view>
 

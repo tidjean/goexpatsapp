@@ -5,7 +5,7 @@
 
     <view class="bannerBlack"></view>
 
-    <!-- <image wx:if="{{art.isCharity}}" src="../../pictures/buttons/icon-char.svg" class="charity" /> -->
+    <image wx:if="{{art.isCharity}}" src="../../pictures/buttons/icon-char.svg" class="charity" />
     <!-- <image wx:if="{{art.isSwap}}" src="../../pictures/buttons/icon-swap.svg" class="swap" /> -->
     <view class="price">
         <image src="../../pictures/buttons/pricimini.svg" class="priceImage" />

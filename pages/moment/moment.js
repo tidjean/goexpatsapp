@@ -31,33 +31,25 @@ Page({
         defaultPoster: '',
         urlApi: app.globalData.urlApi,
         miniature: 9,
-        colorData: {
-            //基础色相，即左侧色盘右上顶点的颜色，由右侧的色相条控制
-            hueData: {
-                colorStopRed: 255,
-                colorStopGreen: 0,
-                colorStopBlue: 0,
-            },
-            //选择点的信息（左侧色盘上的小圆点，即你选择的颜色）
-            pickerData: {
-                x: 0, //选择点x轴偏移量
-                y: 480, //选择点y轴偏移量
-                red: 0,
-                green: 0,
-                blue: 0,
-                hex: '#4878c0'
-            },
-            //色相控制条的位置
-            barY: 0
-        },
+        color: '#4878c0',
         rpxRatio: 1,
         form: false,
         pictures: [],
         style: 1,
+        showColor: false
+    },
+    showColorF() {
+        wx.pageScrollTo({
+            top: 0,
+            duration: 0,
+        })
+        this.setData({
+            showColor: true
+        })
     },
     onChangeColor(e) {
         this.setData({
-            colorData: e.detail.colorData
+            color: e.detail.colorData.pickerData.hex
         })
     },
     selectStyle: function (e) {
@@ -132,7 +124,7 @@ Page({
         data.qrcode = that.data.id
         data.image = that.data.pictures[that.data.image]
         data.description = e.detail.value.input2
-        data.selectedColor = that.data.colorData.pickerData.hex
+        data.selectedColor = that.data.color
 
         app.callApi({
             url: 'object=poster&action=poster2&style=' + that.data.style + '&id=' + that.data.id,
@@ -287,7 +279,8 @@ Page({
 
         that.setData({
             urlApi: app.globalData.urlApi,
-            id: options.id
+            id: options.id,
+            onChangeColor: that.onChangeColor
         })
 
         //get the miniatures

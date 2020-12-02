@@ -107,34 +107,3 @@
 .ql-active {
     color: #06c;
 }
-
-.colorpickerMain {
-    position: fixed;
-    top: 0px;
-    left: 0px;
-    right: 0px;
-    bottom: 0px;
-    text-align: center;
-    background-color: white;
-    z-index: -1;
-}
-.paddingPicker {
-    padding-left: calc(50% - 150px);
-}
-.currentColor {
-    width:150px;
-    height: 50px;
-    margin-left: auto;
-    margin-right: auto;
-    margin-bottom: 50px;
-    border: 1px solid gray;
-}
-.colorpickerMain.show {
-    z-index: 9;
-}
-
-.bigseparator {
-    height: 150px;
-    text-align: center;
-    padding-top:100px;
-}

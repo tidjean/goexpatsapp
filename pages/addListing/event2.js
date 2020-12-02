@@ -7,7 +7,7 @@ Page({
      * Page initial data
      */
     data: {
-
+        displayAction: false
     },
 
     //actionner of the search
@@ -127,10 +127,47 @@ Page({
         wx.setStorageSync('dataPost', s)
         this.save()
     },
+    onlineEvent() {
+        app.loading()
+        var s = wx.getStorageSync('dataPost')
+        s.jr_eventlocation = -1
+        wx.setStorageSync('dataPost', s)
+        this.save()
+    },
     back() {
         wx.navigateBack({
             delta: 1,
         })
+    },
+    onClose() {
+        this.setData({
+            displayAction: false
+        })
+    },
+    showAction() {
+        this.setData({
+            displayAction: true
+        })
+    },
+    actionFn(e) {
+        console.log('ddd', e)
+        var action = e.target.dataset.action
+        this.setData({
+            displayAction:false
+        })
+        switch (action) {
+            case 'search':
+                this.onClose()
+                break;
+            case 'online':
+                this.onlineEvent()
+                break;
+            case 'create':
+                this.createPlace()
+                break;
+            default:
+                break;
+        }
     },
     /**
      * Lifecycle function--Called when page load

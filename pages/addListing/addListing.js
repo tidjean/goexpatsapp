@@ -13,6 +13,7 @@ Page({
      */
     data: {
         CustomBar: app.globalData.CustomBar,
+        basicEditor: true,
         user: {},
         images: [],
         dataPost: {},
@@ -233,7 +234,40 @@ Page({
             s,
         })
     },
-    changeDesc(e) {
+    editor(e) {
+        var that = this
+        var v = e.detail.value
+        wx.getSystemInfo({
+            success: function (res) {
+                if (res.platform != 'ios') {
+                    wx.showModal({
+                        confirmText: 'Ok',
+                        content: 'This is a beta option, it may crash the mini-app',
+                        showCancel: false,
+                        title: 'Beta feature',
+                        success: () => {
+                            that.setData({
+                                basicEditor: !v
+                            })
+                        }
+                    })
+                } else {
+                    that.setData({
+                        basicEditor: !v
+                    })
+                }
+            }
+        })
+    },
+    changeDesc(e){
+        var s = wx.getStorageSync('dataPost')
+        s.introtext = e.detail.value
+        wx.setStorageSync('dataPost', s)
+        this.setData({
+            s,
+        })
+    },
+    changeDescHTML(e) {
         var s = wx.getStorageSync('dataPost')
         s.introtext = e.detail.html
         wx.setStorageSync('dataPost', s)
@@ -542,7 +576,7 @@ Page({
 
         that.setData({
             s,
-            forceCharity:true,
+            forceCharity: true,
             typeclassName
         })
     },
@@ -830,19 +864,18 @@ Page({
 
     },
     onChangeColor(e) {
-        if (this.data.colorType == 'color') {
             this.setData({
                 colorData: e.detail.colorData,
                 color: e.detail.colorData.pickerData.hex
             })
-            this.editorCtx.format('color', e.detail.colorData.pickerData.hex)
-        } else {
-            this.setData({
+            this.editorCtx.format('color', e.detail.colorData.pickerData.hex)      
+    },
+    onChangeColorB(e) {
+                 this.setData({
                 backgroundData: e.detail.colorData,
                 background: e.detail.colorData.pickerData.hex
             })
             this.editorCtx.format('backgroundColor', e.detail.colorData.pickerData.hex)
-        }
     },
     onStatusChange(e) {
         const formats = e.detail
@@ -962,7 +995,7 @@ Page({
                                             map: {
                                                 lat: s.jr_latitude,
                                                 long: s.jr_longitude,
-                                                scale: 11
+                                                scale: 18
                                             }
                                         })
                                     }
@@ -1029,9 +1062,13 @@ Page({
                         map: {
                             lat,
                             long,
-                            scale: 11
+                            scale: 18
                         }
                     })
+                    s.location = {
+                        latitude : lat,
+                        longitude: long
+                    }
 
                     if (typeof options.type != 'undefined') {
                         s.type = options.type
@@ -1047,6 +1084,16 @@ Page({
                         edit: false,
                         loading: false
                     })
+
+                    placeService.getAddressFromGeo(s.location, r => {
+                        s.jr_localaddress = r.address
+                        s.jr_englishaddress = r.pinyin
+                        wx.setStorageSync('dataPost', s)
+                        that.setData({
+                            s
+                        })
+                    })
+
                     wx.setStorageSync('dataPost', s)
                 }
             } else {
@@ -1060,7 +1107,9 @@ Page({
         wx.getSystemInfo({
             success(res) {
                 that.setData({
-                    rpxRatio: res.screenWidth / 750
+                    rpxRatio: res.screenWidth / 750,
+                    onChangeColor: that.onChangeColor,
+                    onChangeColorB: that.onChangeColorB,
                 })
             }
         })

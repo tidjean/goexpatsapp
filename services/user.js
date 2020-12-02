@@ -13,7 +13,12 @@
                 var code = resL.code
                 wx.getLocation({
                     altitude: true,
+                    type: 'gcj02',
+//                     latitude: 32.16839
+// longitude: 115.65481
+                    isHighAccuracy: true,
                     complete: function (resLocation) {
+                        console.log('llll', resLocation)
                         wx.getUserInfo({
                             success: function (usr) {
                                 var data = {

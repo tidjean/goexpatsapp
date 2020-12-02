@@ -9,7 +9,8 @@ Page({
      */
     data: {
         listing_id: 0,
-        loading:false,
+        loading: false,
+        basicEditor: true,
         user: {},
         images: [],
         review: false,
@@ -213,10 +214,36 @@ Page({
             })
         }
     },
+    editor(e) {
+        var that = this
+        var v = e.detail.value
+        wx.getSystemInfo({
+            success: function (res) {
+                if (res.platform != 'ios') {
+                    wx.showModal({
+                        confirmText: 'Ok',
+                        content: 'This is a beta option, it may crash the mini-app.',
+                        showCancel: false,
+                        title: 'Beta feature',
+                        success: () => {
+                            that.setData({
+                                basicEditor: !v
+                            })
+                        }
+                    })
+                } else {
+                    that.setData({
+                        basicEditor: !v
+                    })
+                }
+            }
+        })
+
+    },
     changeDesc(e) {
         var s = wx.getStorageSync('dataPost')
         this.setData({
-            comment:e.detail.html
+            comment: e.detail.html
         })
     },
     redirect: function (red) {
@@ -352,19 +379,18 @@ Page({
 
     },
     onChangeColor(e) {
-        if (this.data.colorType == 'color') {
-            this.setData({
-                colorData: e.detail.colorData,
-                color: e.detail.colorData.pickerData.hex
-            })
-            this.editorCtx.format('color', e.detail.colorData.pickerData.hex)
-        } else {
-            this.setData({
-                backgroundData: e.detail.colorData,
-                background: e.detail.colorData.pickerData.hex
-            })
-            this.editorCtx.format('backgroundColor', e.detail.colorData.pickerData.hex)
-        }
+        this.setData({
+            colorData: e.detail.colorData,
+            color: e.detail.colorData.pickerData.hex
+        })
+        this.editorCtx.format('color', e.detail.colorData.pickerData.hex)
+    },
+    onChangeColorB(e) {
+        this.setData({
+            backgroundData: e.detail.colorData,
+            background: e.detail.colorData.pickerData.hex
+        })
+        this.editorCtx.format('backgroundColor', e.detail.colorData.pickerData.hex)
     },
     onStatusChange(e) {
         const formats = e.detail
@@ -375,18 +401,8 @@ Page({
     insertDivider() {
         this.editorCtx.insertDivider({})
     },
-    clear() {
-        this.editorCtx.clear({})
-    },
     removeFormat() {
         this.editorCtx.removeFormat()
-    },
-    insertDate() {
-        const date = new Date()
-        const formatDate = `${date.getFullYear()}/${date.getMonth() + 1}/${date.getDate()}`
-        this.editorCtx.insertText({
-            text: formatDate
-        })
     },
     insertImage() {
         const that = this
@@ -444,7 +460,7 @@ Page({
 
                 if (options.rid > 0) {
                     that.setData({
-                        loading:true
+                        loading: true
                     })
                     app.callApi({
                         url: 'object=review&action=get&id=' + options.rid,
@@ -462,7 +478,7 @@ Page({
                         fail: function (res) {},
                         complete: function (res) {
                             that.setData({
-                                loading:false
+                                loading: false
                             })
                         },
                     })
@@ -471,7 +487,9 @@ Page({
             wx.getSystemInfo({
                 success(res) {
                     that.setData({
-                        rpxRatio: res.screenWidth / 750
+                        rpxRatio: res.screenWidth / 750,
+                        onChangeColor: that.onChangeColor,
+                        onChangeColorB: that.onChangeColorB
                     })
                 }
             })

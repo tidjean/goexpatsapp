@@ -145,7 +145,7 @@ function sold(id, charity, fnExec) {
     if (charity) {
         wx.showModal({
             confirmText: 'Ok',
-            content: 'You need to send you share first. Thank you for them!',
+            content: 'Congratulations on your charity sale, please proceed to your donation.',
             showCancel: false,
             title: 'Charity',
             success: (result) => {
