@@ -768,7 +768,7 @@ Page({
                     return
                 }
                 var d = new Date(that.data.s.jr_eventday)
-                minDate = d.getTime()
+                minDate = d.setDate(d.getDate() - 1)
                 break;
             case 'jr_day3':
                 if (typeof that.data.calendar.jr_day2 == 'undefined') {
@@ -781,7 +781,7 @@ Page({
                     return
                 }
                 var d = new Date(that.data.s.jr_day2)
-                minDate = d.getTime()
+                minDate = d.setDate(d.getDate() - 1)
                 break;
 
             default:

@@ -46,7 +46,7 @@ Page({
 	},
 	copyMail: function () {
 		wx.setClipboardData({
-			data: this.data.classified.email,
+			data: this.data.classified.jr_emailci,
 		})
 		wx.showToast({
 			title: 'Copy email into clipboard.',
@@ -56,7 +56,7 @@ Page({
 	},
 	copyWechat: function () {
 		wx.setClipboardData({
-			data: this.data.classified.wechat,
+			data: this.data.classified.jr_wechatci,
 		})
 		wx.showToast({
 			title: 'Copy wechat into clipboard.',
@@ -66,7 +66,7 @@ Page({
 	},
 	openUrl: function () {
 		wx.setClipboardData({
-			data: this.data.classified.web,
+			data: this.data.classified.jr_web,
 		})
 		wx.showToast({
 			title: 'Copy URL into clipboard.',
@@ -75,8 +75,9 @@ Page({
 		})
 	},
 	makecall: function () {
+		console.log('555555555555')
 		wx.makePhoneCall({
-			phoneNumber: this.data.classified.tel
+			phoneNumber: this.data.classified.jr_telephoneinf
 		})
 	},
 	edit: function () {

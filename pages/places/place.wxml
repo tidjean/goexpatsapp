@@ -151,7 +151,7 @@
                     <text class="cuIcon-settingsfill"></text><text class="text-sm">Manage</text>
                 </button>
                 <button class="cu-btn round lines-blue sm" bindtap="addTicket">
-                    <text class="cuIcon-ticket"></text><text class="text-sm">Add promo or fidelity card</text>
+                    <text class="cuIcon-ticket"></text><text class="text-sm">Offer a discount or a fidelity card</text>
                 </button>
             </view>
         </view>

@@ -117,5 +117,5 @@
 			</view>
 		</wux-accordion>
 	</wux-accordion-group>
-	<view class="text-center text-gray text-xs margin-top-sm">4.3.0</view>
+	<view class="text-center text-gray text-xs margin-top-sm">4.3.1</view>
 </view>
