@@ -79,7 +79,21 @@ function moderation(id, state, fnExec = function () {}) {
     })
 }
 
+function search(query, fnExec = function () {}) {
+    app.loading()
+    app.callApi({
+        url: 'object=content&action=search&q=' + query,
+        success: function(res) {
+            fnExec(res.data.obj)
+        },
+        complete: function() {
+            app.loading(false)
+        },
+    })
+}
+
 module.exports.getModeration = getModeration
 module.exports.claim = claim
 module.exports.moderateClaim = moderateClaim
 module.exports.moderation = moderation
+module.exports.search = search

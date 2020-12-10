@@ -48,7 +48,8 @@
         "pages/account/editProfile",
         "pages/account/content",
         "pages/account/notifications",
-        "pages/classifieds/sells"
+        "pages/classifieds/sells",
+        "pages/ads/newAd"
     ],
     "window": {
         "backgroundTextStyle": "light",

@@ -81,13 +81,19 @@
             <view class="cu-item arrow">
                 <navigator class="content" url="/pages/addListing/addListing?type=sell">
                     <text class="cuIcon-goodsnewfill text-red"></text>
-                    <text class="text-gray">Add a sell <text class="cu-tag badge sellNew">New !</text></text>
+                    <text class="text-gray">Add a sell</text>
                 </navigator>
             </view>
             <view class="cu-item arrow">
                 <navigator class="content" url="/pages/tickets/addTicket">
-                    <text class="cuIcon-add text-blue"></text>
+                    <text class="cuIcon-ticket text-blue"></text>
                     <text class="text-gray">Add a ticket</text>
+                </navigator>
+            </view>
+            <view class="cu-item arrow">
+                <navigator class="content" url="/pages/ads/newAd">
+                    <text class="cuIcon-picfill text-orange"></text>
+                    <text class="text-gray">Add a banner AD <text class="cu-tag badge sellNew">New !</text></text>
                 </navigator>
             </view>
         </view>

@@ -5,7 +5,17 @@ Component({
      * Component properties
      */
     properties: {
-        gal: Object
+        gal: Object,
+        title: String,
+        img: {
+            type: String,
+            value: '',
+            observer: 'changeImg'
+        },
+        exemple: {
+            type: Boolean,
+            value: false
+        }
     },
 
     /**
@@ -19,8 +29,7 @@ Component({
      * Component methods
      */
     methods: {
-        goTo: function(event) {
-            var that = this
+        goTo: function (event) {
             if (this.data.gal.appid) {
                 wx.navigateToMiniProgram({
                     appId: this.data.gal.appid,
@@ -31,18 +40,35 @@ Component({
                     url: '../' + event.currentTarget.dataset.url
                 })
             }
+        },
+        changeImg(v) {
+            var that = this
+            that.data.gal.img = v
+            that.setData({
+                gal: that.data.gal
+            })
         }
     },
-    ready: function() {
+    ready: function () {
         var app = getApp()
         var that = this
-        app.callApi({
-            url: 'object=gallery&action=get',
-            success: function(res) {
-                that.setData({
-                    gal: res.data.obj
-                })
+        if (!that.data.exemple) {
+            app.callApi({
+                url: 'object=gallery&action=get',
+                success: function (res) {
+                    that.setData({
+                        gal: res.data.obj
+                    })
+                }
+            })
+        } else {
+            var gal = {
+                title: that.data.title,
+                img: that.data.img
             }
-        })
+            that.setData({
+                gal
+            })
+        }
     }
 })

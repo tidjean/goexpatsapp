@@ -741,7 +741,6 @@ Page({
 
         const now = new Date()
         var minDate = now.getTime()
-        console.log(minDate)
 
         switch (field) {
             case 'jr_repeatingdays':

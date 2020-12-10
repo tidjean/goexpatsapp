@@ -1,0 +1,165 @@
+<cu-custom bgColor="bg-blue" isCustom>
+    <view slot="content">Add campain</view>
+</cu-custom>
+<menu></menu>
+<wux-calendar id="wux-calendar" />
+
+
+<view class="separator"></view>
+<view class="container">
+    <view class="title1">
+        Title:
+    </view>
+    <view class="bulle">
+
+        <view class="cu-form-group" wx:if="{{isAdmin}}">
+            <input placeholder='UserId' value="{{a.uid}}" bindinput="change" data-name="userid"></input>
+            <button class="cu-btn bg-blue shadow" bindtap="ShowsearchUser"><text class="cuIcon-search"></text></button>
+            <view class="cu-modal {{displayUserSearch?'show':''}}" style="top:{{CustomBar}}px;" bindtap="onClose">
+                <view class="cu-dialog margin-bottom margin-top-xl" catchtap>
+                    <view class="cu-bar search bg-white">
+                        <view class="search-form round">
+                            <text class="cuIcon-search"></text>
+                            <input type="text" class="text-left" placeholder="Search user" confirm-type="search"
+                                bindconfirm="searchUser"></input>
+                        </view>
+                    </view>
+                    <view class="cu-list menu-avatar text-left">
+                        <view class="cu-item" wx:for="{{resultsUser}}" wx:key="*this" catchtap="selectUser"
+                            data-val="{{item.id}}">
+                            <view class="cu-avatar radius margin-left" style="background-image:url({{item.userImg}});">
+                            </view>
+                            <view class="content">
+                                <text class="text-gray"> {{item.name}}</text>
+                            </view>
+                        </view>
+                        <view wx:if="{{!results || results.length == 0}}" class="cu-item">
+                            <view class="content">
+                                <text class="text-gray"> No result</text>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="cu-form-group">
+            <input placeholder='Add title' data-name='title' value="{{a.title}}" bindinput="change"></input>
+        </view>
+    </view>
+    <view class="separator"></view>
+
+    <view class="title1">
+        Date of the campain:
+    </view>
+    <view class="bulle">
+        <view class="cu-form-group" bindtap="openCalendar" data-field="start">
+            <input disabled placeholder='Date start' value="{{a.start}}"></input>
+            <text class="cuIcon-calendar text-orange"></text>
+
+        </view>
+        <view class="cu-form-group" bindtap="openCalendar" data-field="end">
+            <input placeholder='Date end' value="{{a.end}}"></input>
+            <text class="cuIcon-calendar text-orange"></text>
+        </view>
+    </view>
+    <view class="separator"></view>
+
+    <view wx:if="{{a.start && a.end}}">
+        <view class="title1">
+            Visibility (%):
+        </view>
+        <view class="title2">
+            Probability to be displayed on a page
+        </view>
+        <view class="bulle">
+            <wux-slider wux-class="percentageSlider" controlled showValue step="5" min="5" max="{{maxPercentage}}"
+                bind:change="charityPercentage" value="{{[a.percentage]}}" />
+        </view>
+        <view class="separator"></view>
+    </view>
+
+    <view class="title1">
+        Banner
+    </view>
+    <view class="bulle images">
+        <view>
+            <button bindtap='addPicture' class="cu-btn round lines-blue cuIcon-upload">Upload my own deisgn</button>
+            <text class="text-gray text-xs"> (free)</text>
+            <wux-divider show-text="{{ false }}" />
+
+            <button class="cu-btn round lines-blue cuIcon-evaluate_fill">Hire a designer</button> <text
+                class="text-gray text-xs"> (Only ¥500)</text>
+            <wux-divider show-text="{{ false }}" />
+
+            <button class="cu-btn round lines-blue cuIcon-evaluate_fill">Use a template</button> <text
+                class="text-gray text-xs"> (free)</text>
+
+        </view>
+    </view>
+    <view class="separator"></view>
+
+    <view class="title1">
+        Link to:
+    </view>
+    <view class="bulle">
+        <view class="cu-modal {{displayContent?'show':''}}" style="top:{{CustomBar}}px;" bindtap="onClose">
+            <view class="cu-dialog margin-bottom margin-top-xl" catchtap>
+                <view class="cu-bar bg-white">
+                    <view class="search-form round" wx:if="{{isAdmin}}">
+                        <text class="cuIcon-search"></text>
+                        <input type="text" class="text-left" placeholder="Search" confirm-type="search"
+                            bindconfirm="search"></input>
+                    </view>
+                    <view wx:else class="action">
+                        <text class="cuIcon-title text-red"></text> Your content
+                      </view>
+                </view>
+                <view class="cu-list menu-avatar text-left">
+                    <view class="cu-item" wx:for="{{results}}" wx:key="*this" catchtap="selectListing"
+                        data-val="{{item}}">
+                        <view class="cu-avatar radius margin-left" style="background-image:url({{item.img}});">
+                        </view>
+                        <view class="content">
+                            <text class="text-gray"> {{item.title}}</text>
+                        </view>
+                    </view>
+                    <view wx:if="{{!results || results.length == 0}}" class="cu-item">
+                        <view class="content">
+                            <text class="text-gray"> No result</text>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="cu-list  menu-avatar text-left">
+            <view class="cu-item itembutton">
+                <view class="content">
+                    <button bindtap="showContent" class="cu-btn round lines-blue cuIcon-searchlist">
+                        Select a place or
+                        event
+                    </button>
+                </view>
+            </view>
+            <view class="cu-item solid-top" wx:if="{{a.link.title}}">
+                <view class="cu-avatar radius margin-left" style="background-image:url({{a.link.img}});">
+                </view>
+                <view class="content">
+                    <text class="text-gray">{{a.link.title}}</text>
+                </view>
+            </view>
+        </view>
+    </view>
+
+    <view class="cu-bar bg-white margin-top">
+        <view class="action">
+            <text class="cuIcon-attentionfill text-red"></text>Preview:
+        </view>
+    </view>
+
+    <gallery title="{{a.title}}" img="{{a.image}}" exemple></gallery>
+
+    <view class="separator"></view>
+    <view class="text-center">
+        <button class="cu-btn round bg-blue" bindtap="confirm">Confirm</button>
+    </view>
+</view>

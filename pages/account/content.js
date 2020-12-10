@@ -1,5 +1,5 @@
 var app = getApp()
-var user = require('../../services/user.js')
+var userService = require('../../services/user.js')
 
 Page({
 
@@ -16,27 +16,24 @@ Page({
     onLoad: function (options) {
         var that = this
         function getContent(id) {
-            app.callApi({
-                url: 'object=user&action=getContent&id=' + id,
-                success: function (res) {
-                    var entries = {}
-                    if (options.content == 'content') {
-                        entries = res.data.obj.entries;
-                    } else {
-                        entries = res.data.obj.favorites;
-                    }
-                    that.setData({
-                        entries,
-                        user: res.data.obj.user
-                    })
+            userService.getContent(id, rEntries => {
+                var entries = {}
+                if (options.content == 'content') {
+                    entries = rEntries.entries;
+                } else {
+                    entries = rEntries.favorites;
                 }
+                that.setData({
+                    entries,
+                    user: rEntries.user
+                })
             })
         }
 
         if (typeof options.id != 'undefined' && options.id > 0) {
             getContent(options.id)
         } else {
-            user.getUser((userData) => {
+            userService.getUser((userData) => {
                 console.log(userData)
                 getContent(userData.uid)
             })

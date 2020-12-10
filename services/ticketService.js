@@ -6,8 +6,7 @@ function buy(mid, nb, fnRet) {
 
     user.getUser(function (userData) {
         if (userData.account != 'registered') {
-            wx.hideLoading()
-            wx.hideNavigationBarLoading()
+            app.loading(false)
 
             var page = getCurrentPages()[getCurrentPages().length - 1]
             page.setData({
