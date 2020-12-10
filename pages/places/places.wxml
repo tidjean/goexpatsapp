@@ -38,15 +38,15 @@
                     </view>
                     <view class="flex-sub">
                         <view>
-                            <wux-tag color="red" bindtap="selectTagIcone" data-id="{{tags[tagIndex].value}}"
-                                data-text="{{tags[tagIndex].text}}">All</wux-tag>
+                                <view class="cu-tag bg-red round margin-bottom-xs"  bindtap="selectTagIcone" data-id="{{tags[tagIndex].value}}">All</view>
                         </view>
                         <view class="separator"></view>
 
                         <view class=" text-left padding-sm">
-                            <wux-tag data-value="{{tag}}" wx:for="{{tags[tagIndex].subTags}}" wux-class="tag2"
-                                wx:key="value" wx:for-item="tag" color="#4878c0" bindtap='selectTag'>{{tag.text}}
-                            </wux-tag>
+                            <view data-value="{{tag}}" wx:for="{{tags[tagIndex].subTags}}" wx:key="value" wx:for-item="tag"
+                class="cu-tag bg-blue round margin-bottom-xs" bindtap='selectTag'>
+                {{tag.text}}
+            </view>
                         </view>
                     </view>
                 </view>

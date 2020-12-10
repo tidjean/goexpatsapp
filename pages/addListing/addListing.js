@@ -565,11 +565,11 @@ Page({
         }
         wx.setStorageSync('dataPost', s)
 
-        var typeclassName = ''
+        var typeclass = ''
         classifiedService.getClassifiedType(types => {
             types.forEach(e => {
                 if (e.value == s.jr_typeclas) {
-                    typeclassName = e.text
+                    typeclass = e.text
                 }
             });
         })
@@ -577,7 +577,7 @@ Page({
         that.setData({
             s,
             forceCharity: true,
-            typeclassName
+            typeclass
         })
     },
     goTAndC() {
@@ -951,15 +951,15 @@ Page({
                                 wx.setStorageSync('dataPost', s)
 
                                 if (s.type == 'classified') {
-                                    var typeclassName = ''
+                                    var typeclass = ''
                                     classifiedService.getClassifiedType(types => {
                                         types.forEach(e => {
                                             if (e.value == s.jr_typeclas) {
-                                                typeclassName = e.text
+                                                typeclass = e.text
                                             }
                                         });
                                         that.setData({
-                                            typeclassName
+                                            typeclass
                                         })
                                     })
                                 } else if (options.type == 'sell' || s.type == 'sell') {

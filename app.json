@@ -104,7 +104,6 @@
         "wux-notification": "/dist/notification/index",
         "wux-input-number": "/dist/input-number/index",
         "wux-image": "/dist/image/index",
-        "wux-tag": "/dist/tag/index",
         "wux-steps": "/dist/steps/index",
         "wux-step": "/dist/step/index",
         "cu-custom": "/componants/cu-custom/cu-custom"
