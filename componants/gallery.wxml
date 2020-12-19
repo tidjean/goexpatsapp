@@ -1,9 +1,10 @@
-<view class="gal" data-url="{{gal.url}}" bindtap="goTo">
+<view class="gal" data-url="{{gal.link}}" bindtap="goTo">
     <view class="gal-title">
         <text>{{gal.title}}</text>
     </view>
     <view>
-        <image class="gal-image" src="{{gal.img}}"></image>
+    <video class="gal-image" src="{{gal.img}}"  autoplay controls="{{false}}" loop show-progress="{{false}}" show-center-play-btn="{{false}}" show-play-btn="{{false}}"></video>
+        <!-- <image class="gal-image" src="{{gal.img}}"></image> -->
     </view>
 </view>
 <view class="separator"></view>

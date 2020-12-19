@@ -1,8 +1,3 @@
 {
-    "usingComponents": {
-        "wux-row": "../../dist/row/index",
-        "wux-col": "../../dist/col/index",
-        "wux-dialog": "../../dist/dialog/index",
-        "wux-divider": "../../dist/divider/index"
-    }
+    "usingComponents": {}
 }

@@ -3,7 +3,6 @@
 .mainContainer {
         display: inline-block;
         width: calc(100% - 8px);
-        /* padding: 5px; */
         background: white;
         margin: 4px 4px;
         position: relative;

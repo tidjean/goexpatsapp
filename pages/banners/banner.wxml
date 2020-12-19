@@ -1,0 +1,11 @@
+<cu-custom bgColor="bg-blue" isCustom>
+    <view slot="content">
+        {{banner.title}}
+    </view>
+</cu-custom>
+<menu></menu>
+
+<view>
+    <ec-canvas id="mychart-dom-bar" canvas-id="mychart-bar" ec="{{ ec }}"></ec-canvas>
+
+</view>

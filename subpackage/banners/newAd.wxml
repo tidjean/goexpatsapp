@@ -4,16 +4,14 @@
 <menu></menu>
 <wux-calendar id="wux-calendar" />
 
-
 <view class="separator"></view>
 <view class="container">
     <view class="title1">
         Title:
     </view>
     <view class="bulle">
-
         <view class="cu-form-group" wx:if="{{isAdmin}}">
-            <input placeholder='UserId' value="{{a.uid}}" bindinput="change" data-name="userid"></input>
+            <input placeholder='UserId' value="{{a.uid}}" bindinput="change" data-name="uid"></input>
             <button class="cu-btn bg-blue shadow" bindtap="ShowsearchUser"><text class="cuIcon-search"></text></button>
             <view class="cu-modal {{displayUserSearch?'show':''}}" style="top:{{CustomBar}}px;" bindtap="onClose">
                 <view class="cu-dialog margin-bottom margin-top-xl" catchtap>
@@ -61,19 +59,20 @@
             <input placeholder='Date end' value="{{a.end}}"></input>
             <text class="cuIcon-calendar text-orange"></text>
         </view>
+
+    </view>
+    <view class="charCont" wx:if="{{a.start && a.end}}">
+        <ec-canvas id="mychart-dom-line" canvas-id="mychart-line" ec="{{ ec }}"></ec-canvas>
     </view>
     <view class="separator"></view>
 
     <view wx:if="{{a.start && a.end}}">
         <view class="title1">
-            Visibility (%):
-        </view>
-        <view class="title2">
-            Probability to be displayed on a page
+            Choose your visibility (number of views per day)
         </view>
         <view class="bulle">
-            <wux-slider wux-class="percentageSlider" controlled showValue step="5" min="5" max="{{maxPercentage}}"
-                bind:change="charityPercentage" value="{{[a.percentage]}}" />
+            <wux-slider wux-class="nb_viewsSlider" controlled showValue step="10" min="10" max="{{maxnb_views}}"
+                bind:change="charitynb_views" value="{{[a.nb_views]}}" />
         </view>
         <view class="separator"></view>
     </view>
@@ -82,19 +81,24 @@
         Banner
     </view>
     <view class="bulle images">
-        <view>
-            <button bindtap='addPicture' class="cu-btn round lines-blue cuIcon-upload">Upload my own deisgn</button>
-            <text class="text-gray text-xs"> (free)</text>
-            <wux-divider show-text="{{ false }}" />
-
-            <button class="cu-btn round lines-blue cuIcon-evaluate_fill">Hire a designer</button> <text
-                class="text-gray text-xs"> (Only ¥500)</text>
-            <wux-divider show-text="{{ false }}" />
-
-            <button class="cu-btn round lines-blue cuIcon-evaluate_fill">Use a template</button> <text
-                class="text-gray text-xs"> (free)</text>
-
+        <view class="cu-list grid col-3 no-border">
+            <view class="cu-item" bindtap='addPicture'>
+                <view class="cuIcon-upload text-red">
+                </view>
+                <text>Upload my own deisgn (free)</text>
+            </view>
+            <view class="cu-item">
+                <view class="cuIcon-evaluate_fill text-green">
+                </view>
+                <text>Hire a designer (Only ¥500)</text>
+            </view>
+            <view class="cu-item">
+                <view class="cuIcon-evaluate_fill text-yellow">
+                </view>
+                <text>Use a template (free)</text>
+            </view>
         </view>
+
     </view>
     <view class="separator"></view>
 
@@ -112,7 +116,7 @@
                     </view>
                     <view wx:else class="action">
                         <text class="cuIcon-title text-red"></text> Your content
-                      </view>
+                    </view>
                 </view>
                 <view class="cu-list menu-avatar text-left">
                     <view class="cu-item" wx:for="{{results}}" wx:key="*this" catchtap="selectListing"
@@ -160,6 +164,6 @@
 
     <view class="separator"></view>
     <view class="text-center">
-        <button class="cu-btn round bg-blue" bindtap="confirm">Confirm</button>
+        <button class="cu-btn round bg-blue" bindtap="confirmAdd">Confirm</button>
     </view>
 </view>

@@ -4,6 +4,7 @@
     "description": "Documentation : http://open.wechat.com/cgi-bin/newreadtemplate?t=overseas_open/docs/mini-programs/development/brief-tutorial#development_brief-tutorial",
     "main": "app.js",
     "dependencies": {
+        "echarts": "^5.0.0",
         "we-color-picker": "^1.1.9",
         "wux-weapp": "^3.8.3"
     },

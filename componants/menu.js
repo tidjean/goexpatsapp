@@ -293,6 +293,7 @@ Component({
 	ready: function () {
 		var that = this
 		var jConf = require('../appConfigLocal.js')
+
 		var base = app.globalData.urlApi
 		var imagePath = app.globalData.imagePath
 		if (typeof app.globalData.urlApi == 'undefined') {
@@ -347,6 +348,7 @@ Component({
 				var connected = 'connected'
 				that.setData({
 					isAdmin: userData.is_admin,
+					isOwner: userData.isOwner,
 					accountImg: url,
 					uid: userData.uid,
 					userName: userData.name,

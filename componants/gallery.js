@@ -30,6 +30,21 @@ Component({
      */
     methods: {
         goTo: function (event) {
+            var that = this
+
+            var pages = getCurrentPages()
+            that.data.gal.url = pages[pages.length - 1].route
+
+            app.callApi({
+                url: 'object=gallery&action=clicked',
+                method: "POST",
+                data: that.data.gal,
+                success: function (res) {
+                    app.loading(false)
+                    console.log('gallery;', res);        
+                }
+            })
+
             if (this.data.gal.appid) {
                 wx.navigateToMiniProgram({
                     appId: this.data.gal.appid,
@@ -37,7 +52,7 @@ Component({
                 })
             } else {
                 app.navigate2({
-                    url: '../' + event.currentTarget.dataset.url
+                    url: '../' + event.currentTarget.dataset.link
                 })
             }
         },
@@ -53,8 +68,11 @@ Component({
         var app = getApp()
         var that = this
         if (!that.data.exemple) {
+            var pages = getCurrentPages()
+            var url = pages[pages.length - 1].route
+
             app.callApi({
-                url: 'object=gallery&action=get',
+                url: 'object=gallery&action=get&url=' + url,
                 success: function (res) {
                     that.setData({
                         gal: res.data.obj

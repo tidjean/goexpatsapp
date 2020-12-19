@@ -1,0 +1,14 @@
+<cu-custom bgColor="bg-blue" isCustom>
+    <view slot="content">
+        {{banner.title}}
+    </view>
+</cu-custom>
+<menu></menu>
+
+<view class="charCont">
+    <ec-canvas id="mychart-dom-line" canvas-id="mychart-line" ec="{{ ec }}"></ec-canvas>
+</view>
+<view class="text-center">
+    <button class="cu-btn round lines-blue margin-right" bindtap="previous">Previous</button>
+    <button class="cu-btn round lines-blue" bindtap="next">Next</button>
+</view>

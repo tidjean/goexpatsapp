@@ -1,0 +1,21 @@
+.itembutton {
+    text-align: left !important;
+}
+.itembutton .content {
+    width: 100% !important;
+}
+
+ec-canvas {
+    width: 100%;
+    height: 100%;
+}
+
+.ec-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.charCont {
+    width: 100%;
+    height: 300px;
+}

@@ -1,12 +1,13 @@
 var app = getApp()
+var userService = require('./user.js')
 
-function getMaxPercentage(fnExec = function (){}) {
+function getMaxnb_views(fnExec = function () {}) {
     app.callApi({
-        url: 'object=gallery&action=getMaxPercentage',
+        url: 'object=gallery&action=getMaxnb_views',
         success: function (res) {
             if (res.data.success) {
-                    app.loading(false)
-                    fnExec(res.data.obj.max)
+                app.loading(false)
+                fnExec(res.data.obj.max)
             } else {
                 app.loading(false)
                 wx.showModal({
@@ -20,14 +21,140 @@ function getMaxPercentage(fnExec = function (){}) {
     })
 }
 
-function add(a, fnExec = function (){}) {
-
+function add(a, fnExec = function () {}) {
+    userService.getUser(function (userData) {
+        wx.uploadFile({
+            url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=gallery&action=add&code=' + userData.wechatId,
+            filePath: a.image, //文件临时路径
+            name: 'file',
+            formData: a,
+            header: {
+                'Content-Type': 'multipart/form-data;charset=utf-8'
+            },
+            success: function (res) {
+                var r = JSON.parse(res.data)
+                fnExec(r.obj)
+            },
+        })
+    })
 }
 
-function pay(fnExec = function (){}) {
+function buy(pid, fnExec = function () {}) {
+    app.loading()
 
+    app.callApi({
+        url: 'object=gallery&action=prepaid&pid=' + pid,
+
+        success: function (resPrepaid) {
+            app.loading(false)
+
+            if (resPrepaid.data.success) {
+                wx.requestPayment({
+                    timeStamp: resPrepaid.data.obj.timeStamp,
+                    nonceStr: resPrepaid.data.obj.nonceStr,
+                    package: resPrepaid.data.obj.package,
+                    signType: 'MD5',
+                    paySign: resPrepaid.data.obj.paySign,
+                    success: function (resPayed) {
+                        console.log(resPayed)
+                        wx.showModal({
+                            title: 'Transaction succeed',
+                            content: 'You banner will be moderated.',
+                            showCancel: false,
+                            confirmText: "Ok",
+                            success: function () {
+                                wx.requestSubscribeMessage({
+                                    tmplIds: [
+                                        app.globalData.subscription['message'],
+                                    ],
+                                    complete: function () {
+                                        fnExec(resPayed)
+                                    }
+                                })
+                            }
+                        })
+                    },
+                    fail: function (res) {},
+                })
+            } else {
+                app.loading(false)
+                wx.showModal({
+                    title: 'Error',
+                    content: resPrepaid.data.message,
+                    showCancel: false,
+                    confirmText: 'Ok'
+                })
+            }
+        },
+        fail: function () {
+            app.loading(false)
+        },
+    })
 }
 
-module.exports.getMaxPercentage = getMaxPercentage
+function getBanners(fnExec = function () {}) {
+    app.callApi({
+        url: 'object=gallery&action=getBanners',
+        success: function (res) {
+            if (res.data.success) {
+                app.loading(false)
+                fnExec(res.data.obj)
+            } else {
+                app.loading(false)
+                wx.showModal({
+                    title: 'Oops...',
+                    content: res.data.message,
+                    confirmText: 'Ok',
+                    showCancel: false
+                })
+            }
+        }
+    })
+}
+
+function getBanner(id, fnExec = function () {}) {
+    app.callApi({
+        url: 'object=gallery&action=getBanner&id=' + id,
+        success: function (res) {
+            if (res.data.success) {
+                app.loading(false)
+                fnExec(res.data.obj)
+            } else {
+                app.loading(false)
+                wx.showModal({
+                    title: 'Oops...',
+                    content: res.data.message,
+                    confirmText: 'Ok',
+                    showCancel: false
+                })
+            }
+        }
+    })
+}
+
+function getDisponibilities(start, end, fnExec = function () {}) {
+    app.callApi({
+        url: 'object=gallery&action=getDisponibilities&start=' + start + '&end=' + end,
+        success: function (res) {
+            if (res.data.success) {
+                app.loading(false)
+                fnExec(res.data.obj)
+            } else {
+                app.loading(false)
+                wx.showModal({
+                    title: 'Oops...',
+                    content: res.data.message,
+                    confirmText: 'Ok',
+                    showCancel: false
+                })
+            }
+        }
+    })
+}
+
+module.exports.getMaxnb_views = getMaxnb_views
 module.exports.add = add
-module.exports.pay = pay
+module.exports.buy = buy
+module.exports.getBanners = getBanners
+module.exports.getBanner = getBanner
+module.exports.getDisponibilities = getDisponibilities

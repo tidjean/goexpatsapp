@@ -95,9 +95,7 @@
     top: calc(50% - 25rpx);
     right: 100rpx;
     height: 70rpx;
-    /* background: white; *//* border-radius: 70rpx; *//* text-align: center; *//* line-height: 70rpx; */
     width: 200rpx;
-    /* font-weight: bold; *//* box-shadow: 0rpx 4rpx 8rpx black; */
 }
 
 .buttonBuyClaim image {

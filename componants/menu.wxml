@@ -91,9 +91,9 @@
                 </navigator>
             </view>
             <view class="cu-item arrow">
-                <navigator class="content" url="/pages/ads/newAd">
+                <navigator class="content" url="/subpackage/banners/newAd">
                     <text class="cuIcon-picfill text-orange"></text>
-                    <text class="text-gray">Add a banner AD <text class="cu-tag badge sellNew">New !</text></text>
+                    <text class="text-gray">Add a banner AD <text class="cu-tag badge sellNew">NEW!</text></text>
                 </navigator>
             </view>
         </view>
@@ -101,7 +101,6 @@
 </view>
 
 <view id="fixBMenu" class="fixBMenu">
-
     <view class="cu-bar tabbar  bg-white">
         <view class="action text-gray" bindtap="openClose">
             <view class="cuIcon-list"></view>
@@ -109,7 +108,7 @@
         </view>
         <navigator open-type="reLaunch" class="action text-gray" url="/pages/classifieds/sells">
             <view class="cuIcon-shop">
-                <view class="cu-tag badge">New !</view>
+                <!-- <view class="cu-tag badge">New !</view> -->
             </view>
             Flea Market
         </navigator>
@@ -295,8 +294,15 @@
             </view>
             <view class="cu-item arrow">
                 <navigator open-type="redirect" class="content" url="/pages/tickets/tikets">
-                    <text class="cuIcon-pay text-green"></text>
+                    <text class="cuIcon-pay text-blue"></text>
                     <text class="text-grey">Wallet/Promotion</text>
+                </navigator>
+            </view>
+            <view class="cu-item arrow" wx:if="{{isOwner}}">
+                <navigator open-type="redirect" class="content" url="/subpackage/banners/banners">
+                    <text class="cuIcon-picfill text-yellow"></text>
+                    <text class="text-grey">My banners</text>
+                    <view class="cu-tag round bg-red sm">NEW!</view>
                 </navigator>
             </view>
         </view>

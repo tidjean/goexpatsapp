@@ -14,7 +14,7 @@ Page({
         CustomBar: app.globalData.CustomBar,
         a: {},
         isAdmin: false,
-        maxPercentage: 10,
+        maxnb_views: 300,
         calendar: {},
         content: [],
         itemsCalendar: {
@@ -36,7 +36,6 @@ Page({
         var field = e.currentTarget.dataset.name
         var value = e.detail.value
         that.data.a[field] = value
-        console.log(e, field, value)
         that.setData({
             a: that.data.a
         })
@@ -78,7 +77,7 @@ Page({
             minDate,
             value: that.data.calendar[field],
             onChange: (values, displayValues) => {
-                var a = wx.getStorageSync('dataBanner')
+                var a = that.data.a
                 a[field] = displayValues[0];
                 that.data.calendar[field] = values
                 wx.setStorageSync('dataBanner', a)
@@ -87,9 +86,9 @@ Page({
                     calendar: that.data.calendar
                 })
                 if (field == 'end') {
-                    galleryService.getMaxPercentage((max) => {
+                    galleryService.getMaxnb_views((max) => {
                         that.setData({
-                            maxPercentage: max
+                            maxnb_views: max
                         })
                     })
                 }
@@ -122,8 +121,8 @@ Page({
             }
         })
     },
-    charityPercentage(e) {
-        this.data.a.percentage = e.detail.value[0]
+    charitynb_views(e) {
+        this.data.a.nb_views = e.detail.value[0]
         this.setData({
             a: this.data.a
         })
@@ -181,13 +180,24 @@ Page({
             displayUserSearch: false
         })
     },
-    confirm() {
+    confirmAdd() {
+        var that = this
+        that.data.a.linkId = that.data.a.link.id
         galleryService.add(that.data.a, (r) => {
-            appwx.reLaunch({
-                url: '/pages/index/index',
+            userService.getUser(userData => {
+                if (!that.data.isAdmin) {
+                    galleryService.buy(r.pid, r2 => {
+                        wx.reLaunch({
+                            url: '/pages/index/index',
+                        })
+                    })
+                } else {
+                    wx.reLaunch({
+                        url: '/pages/index/index',
+                    })
+                }
             })
         })
-
     },
     /**
      * Lifecycle function--Called when page load
@@ -197,7 +207,7 @@ Page({
 
         app.loading()
         var a = {
-            percentage: [10]
+            nb_views: 10
         }
 
         userService.getUser(userData => {

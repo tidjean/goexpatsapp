@@ -92,12 +92,10 @@
 }
 
 .homeBtn {
-        /* width: 50px; */
         vertical-align: middle;
-        width:20vw;
+        width: 20vw;
         font-size: 25px !important;
         background-color: transparent !important;
-        /* display: inline-block; */
 }
 
 .search {
@@ -214,27 +212,10 @@
         transform: scale(1);
 }
 
-/* .accountMenu {
-        position: fixed;
-        width: 300px;
-        top: 50%;
-        left: 50%;
-        margin-left: 0px !important;
-        margin-right: 0px !important;
-        transition: 0.5s;
-        transform: scale(0, 0) translate(-50%, calc(-50% - 1rpx - env(safe-area-inset-bottom)));
-        z-index: 5;
-}
-
-.accountMenu.popupActive {
-        transform: scale(1, 1) translate(-50%, calc(-50% - 1rpx - env(safe-area-inset-bottom)));
-        transition: 0.5s;
-} */
 .cu-modal .cu-list {
         margin: 0px !important;
         text-align: left;
 }
-
 
 .addMenu {
         text-align: left;
@@ -270,5 +251,5 @@
 }
 
 .wux-search-bar__cancel {
-        display:none;
+        display: none;
 }
