@@ -145,7 +145,6 @@ Page({
         })
     },
     actionFn(e) {
-        console.log('ddd', e)
         var action = e.target.dataset.action
         this.setData({
             displayAction: false

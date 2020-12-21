@@ -538,7 +538,6 @@ Page({
         classifiedService.getClassifiedType(types => {
             var s = wx.getStorageSync('dataPost')
 
-            console.log(types, s.jr_typeclas)
             if (typeof s.jr_typeclas != 'undefined') {
                 for (var i = 0; i < types.length; i++) {
                     if (s.jr_typeclas.includes(types[i].value)) {
