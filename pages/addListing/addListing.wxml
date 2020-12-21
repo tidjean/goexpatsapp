@@ -153,7 +153,7 @@
                     <switch class="blue" data-location="online-service-delivery" checked="{{ delivery }}"
                         bindchange="locationSwitch"></switch>
                 </view>
-                <view class="cu-form-group" bindtap="onCharity">
+                <view class="cu-form-group">
                     <view class="title">Offline business</view>
                     <switch class="blue" data-location="physical-store" checked="{{ physicalStore }}"
                         bindchange="locationSwitch"></switch>
@@ -300,7 +300,7 @@
                 <wux-divider show-text="{{ false }}" />
 
                 <view class="sub-title ">How much (%) would you like to offer to charity?</view>
-                <wux-slider wux-class="percentageSlider" controlled showValue step="5" min="20" max="100"
+                <wux-slider wux-class="percentageSlider" controlled showValue step="5" min="{{minChartiry}}" max="100"
                     bind:change="charityPercentage" value="{{[s.charity.percentage]}}" />
                 <wux-divider show-text="{{ false }}" />
 
@@ -349,7 +349,7 @@
             <view class="bulle images">
                 <view class="cu-form-group" bindtap="onCharity">
                     <view class="title">Share the sell with a charity</view>
-                    <switch class="red" value="{{ s.charity.activated }}" checked wx:if="{{s.id > 0 && !forceCharity}}"
+                    <switch class="red" value="{{ s.charity.activated }}" checked wx:if="{{s.id > 0 && s.charity.csid > 0}}"
                         disabled></switch>
                     <switch class="blue" value="{{ s.charity.activated }}" bindchange="onChangeCharity" wx:else>
                     </switch>

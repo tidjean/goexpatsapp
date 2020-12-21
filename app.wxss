@@ -261,6 +261,8 @@ view {
 textarea {
         width: inherit;
         background: white;
+        word-wrap: break-word;
+        overflow: auto !important;
 }
 
 input {

@@ -131,9 +131,6 @@ Page({
         var that = this
         app.loading()
 
-        var urls = [app.globalData.urlApi + 'components/com_goexpatsapi/howto/aides_Market-1.jpg']
-        app.demo(urls, 'market')
-
         that.getClassified()
         classifiedService.getCategories(categories => {
             that.setData({

@@ -72,7 +72,7 @@ Page({
      */
     onShareAppMessage: function () {
         return {
-            title: 'Article',
+            title: this.data.title,
             path: '/pages/page/iframe?url=' + encodeURIComponent(this.data.url) + "&title=" + this.data.title,
             success: function (res) {},
             fail: function (res) {}
@@ -80,7 +80,7 @@ Page({
     },
     onShareTimeline: function () {
         return {
-            title: 'Article',
+            title: this.data.title,
             path: '/pages/page/iframe?url=' + encodeURIComponent(this.data.url) + "&title=" + this.data.title,
             success: function (res) {},
             fail: function (res) {}

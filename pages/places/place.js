@@ -538,12 +538,6 @@ Page({
         console.log('id:::', options.id)
         var that = this
 
-        var urls = [
-            app.globalData.urlApi + 'components/com_goexpatsapi/howto/aides_content-1.jpg',
-            app.globalData.urlApi + 'components/com_goexpatsapi/howto/aides_content2.jpg'
-        ]
-        app.demo(urls, 'content')
-
         user.getUser(function (userData) {
             that.setData({
                 user: userData

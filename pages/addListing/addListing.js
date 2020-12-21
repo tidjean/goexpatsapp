@@ -23,6 +23,7 @@ Page({
         loading: true,
         calendar: {},
         times: {},
+        minChartiry:20,
         itemsCalendar: {
             options: {
                 monthNames: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
@@ -408,14 +409,7 @@ Page({
     onCharity() {
         var s = wx.getStorageSync('dataPost')
 
-        if (s.id > 0) {
-            wx.showModal({
-                confirmText: 'Ok',
-                content: 'You cannot edit the charity',
-                showCancel: false,
-                title: 'Oops'
-            })
-        } else if (typeof s.charity != 'undefined' && typeof s.charity.activated && 'undefined' && s.charity.activated) {
+        if (typeof s.charity != 'undefined' && typeof s.charity.activated && 'undefined' && s.charity.activated) {
             classifiedService.getCharities(charities => {
                 if (typeof s.charity == 'undefined' || typeof s.charity.cid == 'undefined') {
                     s.charity.cid = charities[0].id
@@ -439,7 +433,10 @@ Page({
                 cid: 0
             }
         }
-        s.charity.activated = e.detail.value
+        console.log('=============', e.detail.value)
+        if (typeof s.charity.csid == 'undefined'){
+            s.charity.activated = e.detail.value
+        }
         if (s.charity.activated) {
             classifiedService.getCharities(charities => {
                 if (typeof s.charity == 'undefined' || typeof s.charity.cid == 'undefined' || s.charity.cid == 0) {
@@ -929,11 +926,6 @@ Page({
     onLoad: function (options) {
         var that = this
 
-        if (options.type == 'sell') {
-            var urls = [app.globalData.urlApi + 'components/com_goexpatsapi/howto/aides_Sell-1.jpg']
-            app.demo(urls, 'add')
-        }
-
         user.getUser(function (userData) {
             var lat
             var long
@@ -964,6 +956,11 @@ Page({
                                     })
                                 } else if (options.type == 'sell' || s.type == 'sell') {
                                     that.getCategoryName(s.jr_categorysell)
+                                    if (typeof s.charity != 'undefined' && typeof s.charity.percentage != 'undefined'){
+                                        that.setData({
+                                            minChartiry: s.charity.percentage
+                                        })
+                                    }
                                 } else if (options.type == 'place' || s.type == 'place') {
 
                                     placeService.getTags(tags => {

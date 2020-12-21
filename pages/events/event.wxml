@@ -139,13 +139,13 @@
             </view>
         </view>
         <view class="separator"></view>
-
-        <ticket ticket="{{event.ticket}}" wx:if="{{event.ticket != null}}"></ticket>
+        
+        <ticket wx:for="{{event.tickets}}" wx:key="ticket.id" wx:for-item="ticket" ticket="{{ticket}}"></ticket>
+        <!-- <ticket ticket="{{event.ticket}}" wx:if="{{event.ticket != null}}"></ticket>
         <wux-accordion-group accordion wx:if="{{event.tickets.length > 0}}">
             <wux-accordion title="More tickets ({{event.tickets.length}})" wux-class="accordionNoPadding">
-                <ticket wx:for="{{event.tickets}}" wx:key="ticket.id" wx:for-item="ticket" ticket="{{ticket}}"></ticket>
             </wux-accordion>
-        </wux-accordion-group>
+        </wux-accordion-group> -->
         <view class="separator"></view>
 
         <view wx:if="{{currentTab == 'infos'}}">

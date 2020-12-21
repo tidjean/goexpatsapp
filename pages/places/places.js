@@ -138,26 +138,9 @@ Page({
 		that.search(event.detail.value)
 	},
 	selectTag: function (event) {
-		var that = this
-		this.setData({
-			DrawerModalL: false,
-			tag: event.currentTarget.dataset.value,
-			lastTag: event.currentTarget.dataset.value.value,
-			lastTagText: event.currentTarget.dataset.value.text,
-			page: 0,
-			next: true,
-			markers: [],
-			points: []
+		wx.redirectTo({
+			url: '/pages/places/places?tag=' + event.currentTarget.dataset.value.value
 		})
-		var that = this
-
-		if (that.data.lastTag == 0) {
-			this.setData({
-				lastTag: 49,
-				lastTagText: that.data.tags[that.data.indexTag].text,
-			})
-		}
-		that.search('')
 	},
 	selectTagIcone: function (event) {
 		var that = this
@@ -193,9 +176,6 @@ Page({
 	onLoad: function (options) {
 
 		var that = this
-
-		var urls = [app.globalData.urlApi + 'components/com_goexpatsapi/howto/aides_Places.jpg']
-		app.demo(urls, 'add')
 
 		that.getCenterLocation() // Good position of map view
 		app.loading()
@@ -285,7 +265,6 @@ Page({
 		}
 	},
 	onShareAppMessage: function () {
-		var name = "places";
 		var c = this.data.lastTag;
 		if (this.data.lastTag > 0) {
 			this.data.mainTags.forEach(function (e) {
@@ -302,7 +281,6 @@ Page({
 		}
 	},
 	onShareTimeline() {
-		var name = "places";
 		var c = this.data.lastTag;
 		if (this.data.lastTag > 0) {
 			this.data.mainTags.forEach(function (e) {
