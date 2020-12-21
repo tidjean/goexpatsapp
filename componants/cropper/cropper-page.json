@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "cropper":"/componants/cropper/cropper"
+  },
+  "disableScroll": true
+}

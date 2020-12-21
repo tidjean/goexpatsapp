@@ -1,6 +1,7 @@
 .itembutton {
     text-align: left !important;
 }
+
 .itembutton .content {
     width: 100% !important;
 }
@@ -11,11 +12,39 @@ ec-canvas {
 }
 
 .ec-canvas {
-  width: 100%;
-  height: 100%;
+    width: 100%;
+    height: 100%;
 }
 
 .charCont {
     width: 100%;
     height: 300px;
+}
+
+.contentCropper {
+    position: fixed;
+    height: 100%;
+    flex-direction: column;
+    top: 0px;
+    left: 0px;
+    right: 0px;
+    bottom: 0px;
+    display: none;
+    z-index: 9999;
+}
+
+.buttonCropper {
+    flex-direction: row;
+    background-color: black;
+    text-align:center;
+    padding-bottom: 20px;
+}
+
+.contentCropper.show {
+
+    display: flex;
+}
+
+.stage {
+    flex-grow: 1;
 }

@@ -240,8 +240,12 @@ Page({
         })
 
     },
+    textareaChange(e) {
+        this.setData({
+            comment: e.detail.value,
+        })
+    },
     changeDesc(e) {
-        var s = wx.getStorageSync('dataPost')
         this.setData({
             comment: e.detail.html
         })

@@ -167,6 +167,16 @@ App({
             return false
         }
     },
+    checkVideoExtension(file) {
+        file = file.split('.')
+        var extension = file[file.length - 1]
+        var list = ['mp4', '3gp', 'm3u8']
+        if (list.indexOf(extension.toLowerCase()) >= 0) {
+            return true
+        } else {
+            return false
+        }
+    },
 
     modalError(content) {
         app.loading(false)

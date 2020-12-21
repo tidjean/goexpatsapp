@@ -25,7 +25,7 @@ function add(a, fnExec = function () {}) {
     userService.getUser(function (userData) {
         wx.uploadFile({
             url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=gallery&action=add&code=' + userData.wechatId,
-            filePath: a.image, //文件临时路径
+            filePath: a.media, //文件临时路径
             name: 'file',
             formData: a,
             header: {
@@ -34,7 +34,7 @@ function add(a, fnExec = function () {}) {
             success: function (res) {
                 var r = JSON.parse(res.data)
                 fnExec(r.obj)
-            },
+            }
         })
     })
 }

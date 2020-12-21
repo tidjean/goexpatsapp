@@ -34,6 +34,12 @@ input, textarea {
     padding-left: 5px;
 }
 
+textarea {
+    padding: 12px 15px;
+    width: 100%;
+    min-height: 30vh;
+}
+
 
 /* EDITOR */
 

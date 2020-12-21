@@ -18,21 +18,16 @@ Page({
     validPlace3: function () {
         app.loading()
         var that = this
-        var urls = [app.globalData.urlApi + 'components/com_goexpatsapi/howto/aides_notification-after-post.jpg']
         if (typeof this.data.s.id != 'undefined' && this.data.s.id > 0) {
             placeService.edit(() => {
-                app.demo(urls, 'permission', function () {
-                    that.setData({
-                        notification: true
-                    })
+                that.setData({
+                    notification: true
                 })
             })
         } else {
             placeService.add(() => {
-                app.demo(urls, 'permission', function () {
-                    that.setData({
-                        notification: true
-                    })
+                that.setData({
+                    notification: true
                 })
             })
         }

@@ -1,13 +1,17 @@
 var app = getApp()
+var userService = require('../services/user.js')
 
 Component({
     /**
      * Component properties
      */
     properties: {
-        gal: Object,
+        gal: {
+            type:Object,
+            observer: 'changeGal'
+        },
         title: String,
-        img: {
+        media: {
             type: String,
             value: '',
             observer: 'changeImg'
@@ -38,11 +42,7 @@ Component({
             app.callApi({
                 url: 'object=gallery&action=clicked',
                 method: "POST",
-                data: that.data.gal,
-                success: function (res) {
-                    app.loading(false)
-                    console.log('gallery;', res);        
-                }
+                data: that.data.gal
             })
 
             if (this.data.gal.appid) {
@@ -58,9 +58,26 @@ Component({
         },
         changeImg(v) {
             var that = this
-            that.data.gal.img = v
+            that.data.gal.media = v
             that.setData({
                 gal: that.data.gal
+            })
+        },
+        changeGal(v) {
+            var that = this
+            that.data.gal = v
+            that.setData({
+                gal: that.data.gal
+            })
+        },
+        adminGal(){
+            var that = this
+            userService.getUser(userData => {
+                if (userData.is_admin) {
+                    app.navigate2({
+                        url:"/subpackage/banners/banner?id=" + that.data.gal.id
+                    })
+                }
             })
         }
     },
@@ -82,7 +99,7 @@ Component({
         } else {
             var gal = {
                 title: that.data.title,
-                img: that.data.img
+                media: that.data.media
             }
             that.setData({
                 gal

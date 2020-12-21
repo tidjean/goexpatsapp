@@ -474,13 +474,7 @@ Page({
         console.log('id:::', options.id)
         var that = this
 
-        var urls = [
-            app.globalData.urlApi + 'components/com_goexpatsapi/howto/aides_content-1.jpg',
-            app.globalData.urlApi + 'components/com_goexpatsapi/howto/aides_content2.jpg'
-        ]
-        app.demo(urls, 'content')
-
-        wx.showNavigationBarLoading()
+        app.loading()
 
         that.setData({
             urlApi: app.globalData.urlApi

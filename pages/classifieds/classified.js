@@ -75,7 +75,6 @@ Page({
 		})
 	},
 	makecall: function () {
-		console.log('555555555555')
 		wx.makePhoneCall({
 			phoneNumber: this.data.classified.jr_telephoneinf
 		})

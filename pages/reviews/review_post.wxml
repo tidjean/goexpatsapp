@@ -18,7 +18,7 @@
         </view>
         <view class="bulle images">
             <view class="cu-form-group">
-                <input placeholder='Add title' name='title' value="{{s.title}}" bindinput="changeTitle"></input>
+                <input placeholder='Add title' name='title' value="{{title}}" bindinput="changeTitle"></input>
             </view>
             <view class="cu-form-group">
                 <view class="title">Full editor</view>
@@ -26,7 +26,7 @@
             </view>
             <view class="cu-form-group" wx:if="{{basicEditor}}">
                 <textarea maxlength="400" placeholder="Share with us some details" name="comment" value='{{comment}}'
-                    bindinput="textarea">
+                    bindinput="textareaChange">
                         </textarea>
             </view>
             <view class='wrapper solid-top' wx:else>

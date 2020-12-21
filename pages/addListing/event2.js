@@ -22,7 +22,6 @@ Page({
     save() {
         app.loading()
         var that = this
-        var urls = [app.globalData.urlApi + 'components/com_goexpatsapi/howto/aides_notification-after-post.jpg']
         var s = wx.getStorageSync('dataPost')
 
         if (typeof s.jr_eventlocation == 'undefined') {
@@ -49,10 +48,8 @@ Page({
                             }
                         })
                     } else {
-                        app.demo(urls, 'permission', function () {
-                            that.setData({
-                                notification: true
-                            })
+                        that.setData({
+                            notification: true
                         })
                     }
                 })
@@ -71,10 +68,8 @@ Page({
                             }
                         })
                     } else {
-                        app.demo(urls, 'permission', function () {
-                            that.setData({
-                                notification: true
-                            })
+                        that.setData({
+                            notification: true
                         })
                     }
                 })
@@ -153,7 +148,7 @@ Page({
         console.log('ddd', e)
         var action = e.target.dataset.action
         this.setData({
-            displayAction:false
+            displayAction: false
         })
         switch (action) {
             case 'search':

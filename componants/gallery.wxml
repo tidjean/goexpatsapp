@@ -1,10 +1,11 @@
-<view class="gal" data-url="{{gal.link}}" bindtap="goTo">
+<view class="gal" data-url="{{gal.link}}" bindtap="goTo" bindlongtap="adminGal">
     <view class="gal-title">
         <text>{{gal.title}}</text>
     </view>
     <view>
-    <video class="gal-image" src="{{gal.img}}"  autoplay controls="{{false}}" loop show-progress="{{false}}" show-center-play-btn="{{false}}" show-play-btn="{{false}}"></video>
-        <!-- <image class="gal-image" src="{{gal.img}}"></image> -->
+        <video class="gal-image" src="{{gal.media}}" autoplay controls="{{false}}" loop show-progress="{{false}}"
+            show-center-play-btn="{{false}}" show-play-btn="{{false}}" wx:if="{{gal.mediaType == 'video'}}"></video>
+        <image class="gal-image" src="{{gal.media}}" wx:else></image>
     </view>
 </view>
 <view class="separator"></view>

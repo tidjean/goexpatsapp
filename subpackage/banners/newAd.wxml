@@ -81,14 +81,31 @@
         Banner
     </view>
     <view class="bulle images">
-        <view class="cu-list grid col-3 no-border">
-            <view class="cu-item" bindtap='addPicture'>
-                <view class="cuIcon-upload text-red">
-                </view>
-                <text>Upload my own deisgn (free)</text>
+
+        <view class="contentCropper {{displayCropper?'show':''}}">
+            <cropper id='cropper' class='stage'></cropper>
+            <view class="buttonCropper">
+                <button class="cu-btn round lines-white" bindtap="validateCropper">Validate</button>
             </view>
+        </view>
+
+
+        <view class="cu-list grid col-2 no-border">
+            <view class="cu-item" bindtap='addPicture'>
+                <view class="cuIcon-picfill text-red">
+                </view>
+                <text>Upload my own static deisgn (free)</text>
+            </view>
+
+            <view class="cu-item" bindtap='addVideo'>
+                <view class="cuIcon-videofill text-green">
+                </view>
+                <text>Upload my own video (free)</text>
+            </view>
+
+            <wux-divider show-text="{{ false }}" />
             <view class="cu-item">
-                <view class="cuIcon-evaluate_fill text-green">
+                <view class="cuIcon-servicefill text-purple">
                 </view>
                 <text>Hire a designer (Only ¥500)</text>
             </view>
@@ -160,7 +177,7 @@
         </view>
     </view>
 
-    <gallery title="{{a.title}}" img="{{a.image}}" exemple></gallery>
+    <gallery gal="{{a}}" exemple></gallery>
 
     <view class="separator"></view>
     <view class="text-center">

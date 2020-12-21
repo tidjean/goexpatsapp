@@ -33,7 +33,6 @@ Page({
             getContent(options.id)
         } else {
             userService.getUser((userData) => {
-                console.log(userData)
                 getContent(userData.uid)
             })
         }

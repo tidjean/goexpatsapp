@@ -1,6 +1,7 @@
 {
   "usingComponents": {
     "wux-slider": "../../dist/slider/index",
-    "ec-canvas": "./ec-canvas/ec-canvas"
+    "ec-canvas": "./ec-canvas/ec-canvas",
+    "cropper": "../../componants/cropper/cropper"
   }
 }

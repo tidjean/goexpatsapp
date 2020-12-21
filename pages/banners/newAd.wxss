@@ -1,6 +1,0 @@
-.itembutton {
-    text-align: left !important;
-}
-.itembutton .content {
-    width: 100% !important;
-}

@@ -8,6 +8,7 @@ var galleryService = require('../../services/galleryService')
 var listingService = require('../../services/listingService.js')
 var userService = require('../../services/user.js')
 let chart
+let cropper = null
 
 Page({
     /**
@@ -115,7 +116,7 @@ Page({
 
         $wuxCalendar().open(cal)
     },
-    addPicture: function () {
+    addPicture() {
         var that = this
         wx.chooseImage({
             count: 1,
@@ -124,11 +125,53 @@ Page({
             success(res) {
                 var check = app.checkImageExtension(res.tempFilePaths[0])
                 if (check) {
-                    that.data.a.image = res.tempFilePaths[0]
+                    that.data.a.media = res.tempFilePaths[0]
+                    that.data.a.mediaType = 'image'
+                    that.setData({
+                        displayCropper: true
+                    })
+                    
+                    cropper.fnInit({
+                        imagePath: res.tempFilePaths[0],
+                        debug: false,
+                        outputFileType: 'jpg',
+                        quality: 1,
+                        aspectRatio: 2.36,
+                        minBoxWidthRatio: 0.2,
+                        minBoxHeightRatio: 0.2,
+                        initialBoxWidthRatio: 0.6,
+                        initialBoxHeightRatio: 0.6
+                    });
                 } else {
                     wx.showModal({
                         title: 'Incorrect format',
                         content: 'Please select an image (png, jpeg, jpg, gif or svg).',
+                        showCancel: false,
+                        confirmText: 'Ok',
+                    })
+                }
+                that.setData({
+                    a: that.data.a
+                })
+            }
+        })
+    },
+
+    addVideo() {
+        var that = this
+        wx.chooseVideo({
+            compressed: false,
+            sourceType: ['album'],
+            success(res) {
+                console.log(res)
+                var check = app.checkVideoExtension(res.tempFilePath)
+                if (check) {
+                    that.data.a.media = res.tempFilePath
+                    that.data.a.mediaType = 'video'
+                } else {
+                    wx.showModal({
+                        title: 'Incorrect format',
+                        content: 'Please select an image (mp4).',
                         showCancel: false,
                         confirmText: 'Ok',
                     })
@@ -195,12 +238,14 @@ Page({
     onClose() {
         this.setData({
             displayContent: false,
-            displayUserSearch: false
+            displayUserSearch: false,
+            displayCropper: false
         })
     },
     confirmAdd() {
         var that = this
         that.data.a.linkId = that.data.a.link.id
+
         galleryService.add(that.data.a, (r) => {
             userService.getUser(userData => {
                 if (!that.data.isAdmin) {
@@ -242,7 +287,7 @@ Page({
             xAxis: {
                 type: 'category',
                 boundaryGap: false,
-                data: [1,1,1]
+                data: [1, 1, 1]
             },
             yAxis: {
                 x: 'center',
@@ -257,20 +302,33 @@ Page({
                 name: 'NB views',
                 type: 'line',
                 smooth: true,
-                data: [1,2,1]
+                data: [1, 2, 1]
             }]
         };
-        
+
         chart.setOption(option)
         return chart;
     },
-
+    validateCropper() {
+        var that = this
+        cropper.fnCrop({
+            success: function (res) {
+                that.data.a.media = res.tempFilePath
+                that.setData({
+                    a:that.data.a
+                })
+                that.onClose()
+            },
+        });
+    },
     /**
      * Lifecycle function--Called when page load
      */
     onLoad: function (options) {
         var that = this
 
+        cropper = this.selectComponent('#cropper')
+        console.log('pppp', cropper)
         app.loading()
         var a = {
             nb_views: 10
