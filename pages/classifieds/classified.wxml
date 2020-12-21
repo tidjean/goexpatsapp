@@ -112,9 +112,8 @@
                     charity "{{classified.charity.title}}".
                 </text>
                 <view class="separator"></view>
-                <view class="charityText" bindtap="goCondition">
-                    This is a sale for charity, it's open to direct secured payment and you are covered by our buyer
-                    protection program. Click to read more
+                <view class="charityText">
+                    This item is sold for charity: {{user.name}}". will give {{classified.charity.percentage}}% of the sales to "{{classified.charity.title}}".
                 </view>
                 <wux-divider show-text="{{ false }}" />
             </view>
