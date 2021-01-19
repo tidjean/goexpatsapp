@@ -107,7 +107,7 @@ Page({
                 }
             },
             fail: function () {
-                wx.hideLoading()
+                app.loading(false)
             }
         })
     },

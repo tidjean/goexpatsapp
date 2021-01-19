@@ -124,11 +124,8 @@ Page({
 	},
 	searchName: function (event) {
 		var that = this
-		wx.showLoading({
-			title: 'Loading ....',
-			mask: true
-		})
-		wx.showNavigationBarLoading()
+		app.loading()
+		
 		that.setData({
 			page: 0,
 			next: true,

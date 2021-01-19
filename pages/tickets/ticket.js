@@ -183,7 +183,7 @@ Page({
     },
     payOwner() {
         var that = this
-        ticketService.payOnwer(that.data.ticket.id, function() {
+        ticketService.payOnwer(that.data.ticket.id, function () {
             that.getTicket()
         })
     },

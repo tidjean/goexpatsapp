@@ -55,6 +55,11 @@ Page({
             }
         })
     },
+    cardSwiper(e) {
+        this.setData({
+            cardCur: e.detail.current
+        })
+    },
     onLoad: function (options) {
         var that = this
 

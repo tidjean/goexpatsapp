@@ -4,10 +4,66 @@
 
 page {
         font-family: "Helvetica Neue", sans-serif !important;
-        --marketBlue: #1a8098;
         word-break: keep-all;
+        --marketBlue: #1a8098;
+        --voucher: #68a042;
+        --addpoint: #f6891f;
+        --sell: #2a3f88;
+        --discount: #c7166b;
 }
 
+switch.voucher[checked] .wx-switch-input,
+checkbox.voucher[checked] .wx-checkbox-input,
+radio.voucher[checked] .wx-radio-input {
+	border-color: var(--voucher) !important;
+}
+
+switch.addpoint[checked] .wx-switch-input,
+checkbox.addpoint[checked] .wx-checkbox-input,
+radio.addpoint[checked] .wx-radio-input {
+	border-color: var(--addpoint) !important;
+}
+
+switch.sell[checked] .wx-switch-input,
+checkbox.sell[checked] .wx-checkbox-input,
+radio.sell[checked] .wx-radio-input {
+	border-color: var(--sell) !important;
+}
+
+switch.discount[checked] .wx-switch-input,
+checkbox.discount[checked] .wx-checkbox-input,
+radio.discount[checked] .wx-radio-input {
+	border-color: var(--discount) !important;
+}
+
+
+switch.voucher[checked] .wx-switch-input.wx-switch-input-checked,
+checkbox.voucher[checked] .wx-checkbox-input,
+radio.voucher[checked] .wx-radio-input {
+	background-color: var(--voucher) !important;
+	color: var(--white) !important;
+}
+
+switch.addpoint[checked] .wx-switch-input.wx-switch-input-checked,
+checkbox.addpoint[checked] .wx-checkbox-input,
+radio.addpoint[checked] .wx-radio-input {
+	background-color: var(--addpoint) !important;
+	color: var(--white) !important;
+}
+
+switch.sell[checked] .wx-switch-input.wx-switch-input-checked,
+checkbox.sell[checked] .wx-checkbox-input,
+radio.sell[checked] .wx-radio-input {
+	background-color: var(--sell) !important;
+	color: var(--white) !important;
+}
+
+switch.discount[checked] .wx-switch-input.wx-switch-input-checked,
+checkbox.discount[checked] .wx-checkbox-input,
+radio.discount[checked] .wx-radio-input {
+	background-color: var(--discount) !important;
+	color: var(--white) !important;
+}
 
 .loading {
         height: 100%;
@@ -269,27 +325,6 @@ input {
         height: 30px;
 }
 
-.inputContnaire {
-        border-bottom: 1px solid #f4f4f4;
-        padding: 15px 0px;
-}
-
-.inputContnaire.first {
-        border-top: 1px solid #f4f4f4;
-        background: white;
-}
-
-.inputContnaire .label {
-        float: left;
-        width: 120px;
-        padding-left: 5px;
-}
-
-.inputContnaire input,
-.inputContnaire picker {
-        float: rigth;
-        padding-right: 5px;
-}
 
 button.disable {
         background: gray;
@@ -334,17 +369,6 @@ swiper .art-item {
         border-top-left-radius: 25px;
         border-top-right-radius: 25px;
         padding: 20px 15px 0px 15px;
-}
-
-.bulle {
-        padding: 10px 15px;
-        border-radius: 7px;
-        box-shadow: 0px 0px 10px gainsboro;
-        background: white;
-}
-
-.bullenopadding {
-        padding: 0px;
 }
 
 .bulle2 {
@@ -411,7 +435,7 @@ swiper .art-item {
 
 button.didi {
         background: #ff7f41;
-        width: 50%;
+        width: auto;
         display: inline-block;
         border-top-left-radius: 0px;
         border-bottom-left-radius: 0px;
@@ -497,7 +521,7 @@ button.didi.infodidi {
 }
 
 .bg-green {
-        background: #68a042;
+        background: var(--voucher);
         color: var(--white);
 }
 

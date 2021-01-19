@@ -87,7 +87,7 @@
     <view class="goto">
         <view class="separator"></view>
 
-        <view class="wux-text--center">
+        <view class="text-center">
             <button class="cu-btn round bg-blue margin-top" wx:if="{{ticket.listing.type == 'place'}}" bindtap='goPlace'
                 data-id='{{ticket.listing.id}}'>
                 Go to place
@@ -99,28 +99,26 @@
         </view>
         <view wx:if="{{ticket.mainOwner || isAdmin}}">
             <wux-divider text="Add staff to scan/添加人员进行扫描" bindtap="addUser" />
-            <view class="bulle" wx:if="{{ticket.listUser.length}}">
+            <bulle wx:if="{{ticket.listUser.length}}">
                 <wux-grids col="3" bordered="{{false}}">
                     <wux-grid wx:for="{{ticket.listUser}}" wx:key="*this" wx:for-item="userc" thumb="{{userc.userImg}}"
                         label="{{userc.name}}" wux-class="listUser" bindtap="removeUser" data-id="{{userc.id}}" />
                 </wux-grids>
-                <view class="wux-text--center">(click on a staff to remove him/点击用户将其删除)</view>
-            </view>
-            <view class="separator"></view>
+                <view class="text-center">(click on a staff to remove him/点击用户将其删除)</view>
+            </bulle>
         </view>
     </view>
     <view class="separator"></view>
 
     <view wx:if="{{isAdmin}}">
-        <view class="bulle">
+        <bulle>
             <view>Wechat id : {{ticket.contact.wechatid}}</view>
             <view>Email : {{ticket.contact.email}}</view>
             <view>Name : {{ticket.contact.name}}</view>
             <view class="text-center" wx:if="{{ticket.claim == 'buy'}}">
                 <button class="cu-btn lines-blue round" bindtap="payOwner">Pay the owner</button>
             </view>
-        </view>
-        <view class="separator"></view>
+        </bulle>
         
     </view>
     <view wx:if="{{ticket.mainOwner}}">

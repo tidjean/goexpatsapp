@@ -17,8 +17,8 @@
         </view>
         <view class="cu-bar bg-white justify-end">
             <view class="action">
-                <button class="cu-btn line-green text-green" bindtap="hideModal">Cancel</button>
-                <button class="cu-btn bg-green margin-left" bindtap="claim">Ok</button>
+                <button class="cu-btn line-red text-red" bindtap="hideModal">Cancel</button>
+                <button class="cu-btn bg-blue margin-left" bindtap="claim">Ok</button>
             </view>
         </view>
     </view>

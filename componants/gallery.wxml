@@ -3,8 +3,8 @@
         <text>{{gal.title}}</text>
     </view>
     <view>
-        <video class="gal-image" src="{{gal.media}}" autoplay controls="{{false}}" loop show-progress="{{false}}"
-            show-center-play-btn="{{false}}" show-play-btn="{{false}}" wx:if="{{gal.mediaType == 'video'}}"></video>
+        <video class="gal-image" src="{{gal.media}}" autoplay show-fullscreen-btn="{{false}}" loop show-progress="{{false}}"
+            show-center-play-btn="{{false}}" show-play-btn="{{false}}" show-mute-btn wx:if="{{gal.mediaType == 'video'}}"></video>
         <image class="gal-image" src="{{gal.media}}" wx:else></image>
     </view>
 </view>

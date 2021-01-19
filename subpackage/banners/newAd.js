@@ -44,6 +44,15 @@ Page({
             a: that.data.a
         })
     },
+    specialSwitch(e) {
+        var that = this
+        var value = e.detail.value
+        that.data.a.special = value ? 1 : 0
+        console.log('pppp', that.data.a)
+        that.setData({
+            a: that.data.a
+        })
+    },
     openCalendar: function (e) {
         var that = this
         var field = e.currentTarget.dataset.field
@@ -130,7 +139,7 @@ Page({
                     that.setData({
                         displayCropper: true
                     })
-                    
+
                     cropper.fnInit({
                         imagePath: res.tempFilePaths[0],
                         debug: false,
@@ -244,23 +253,38 @@ Page({
     },
     confirmAdd() {
         var that = this
-        that.data.a.linkId = that.data.a.link.id
 
-        galleryService.add(that.data.a, (r) => {
-            userService.getUser(userData => {
-                if (!that.data.isAdmin) {
-                    galleryService.buy(r.pid, r2 => {
+        var message = ''
+        if (typeof that.data.a.link == 'undefined') {
+            message = "Select a content to link your banner."
+        }
+
+        if (message != '') {
+            wx.showModal({
+                confirmText: 'Ok',
+                content: message,
+                showCancel: False,
+                title: 'Oops',
+            })
+        } else {
+            that.data.a.linkId = that.data.a.link.id
+
+            galleryService.add(that.data.a, (r) => {
+                userService.getUser(userData => {
+                    if (!that.data.isAdmin) {
+                        galleryService.buy(r.pid, r2 => {
+                            wx.reLaunch({
+                                url: '/pages/index/index',
+                            })
+                        })
+                    } else {
                         wx.reLaunch({
                             url: '/pages/index/index',
                         })
-                    })
-                } else {
-                    wx.reLaunch({
-                        url: '/pages/index/index',
-                    })
-                }
+                    }
+                })
             })
-        })
+        }
     },
 
     initChart(canvas, width, height, dpr) {
@@ -315,7 +339,7 @@ Page({
             success: function (res) {
                 that.data.a.media = res.tempFilePath
                 that.setData({
-                    a:that.data.a
+                    a: that.data.a
                 })
                 that.onClose()
             },

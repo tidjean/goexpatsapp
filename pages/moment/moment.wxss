@@ -78,10 +78,6 @@
     padding: 5px;
 }
 
-.inputContnaire {
-    background: white;
-}
-
 .icon {
     width: 24px;
     height: 24px;

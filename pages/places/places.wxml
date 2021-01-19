@@ -5,8 +5,9 @@
 
 <view class="container">
     <menu></menu>
-    <view>
+    <loading show="{{showLoading}}"></loading>
 
+    <view>
         <view class="cu-bar bg-blue search">
             <view class="search-form radius">
                 <text class="cuIcon-search"></text>
@@ -38,15 +39,16 @@
                     </view>
                     <view class="flex-sub">
                         <view>
-                                <view class="cu-tag bg-red round margin-bottom-xs"  bindtap="selectTagIcone" data-id="{{tags[tagIndex].value}}">All</view>
+                            <view class="cu-tag bg-red round margin-bottom-xs" bindtap="selectTagIcone"
+                                data-id="{{tags[tagIndex].value}}">All</view>
                         </view>
                         <view class="separator"></view>
 
                         <view class=" text-left padding-sm">
-                            <view data-value="{{tag}}" wx:for="{{tags[tagIndex].subTags}}" wx:key="value" wx:for-item="tag"
-                class="cu-tag bg-blue round margin-bottom-xs" bindtap='selectTag'>
-                {{tag.text}}
-            </view>
+                            <view data-value="{{tag}}" wx:for="{{tags[tagIndex].subTags}}" wx:key="value"
+                                wx:for-item="tag" class="cu-tag bg-blue round margin-bottom-xs" bindtap='selectTag'>
+                                {{tag.text}}
+                            </view>
                         </view>
                     </view>
                 </view>
@@ -66,9 +68,9 @@
     <view class="separator"></view>
 
     <view>
-        <view wx:if="{{vote.id> 0 }}" class="bulle"> You can vote for your favorite place in the category:
+        <bulle wx:if="{{vote.id> 0 }}"> You can vote for your favorite place in the category:
             {{vote.title}}. All votes are final.
-        </view>
+        </bulle>
         <view class="separator"></view>
         <view class="art-list">
             <place wx:for="{{placesFirst}}" wx:key="id" wx:for-item="art" art="{{art}}" number="{{index + 1 }}"
@@ -84,12 +86,12 @@
         </view>
         <view class="separator"></view>
         <wux-row>
-            <wux-col class="wux-text--center" span="6">
+            <wux-col class="text-center" span="6">
                 <button class="cu-btn round lines-blue" bindtap='previousPage' wx:if="{{page != 0}}">Previous
                     page</button>
             </wux-col>
 
-            <wux-col class="wux-text--center" span="6">
+            <wux-col class="text-center" span="6">
                 <button class="cu-btn round lines-blue" bindtap='nextPage' wx:if="{{next}}">Next page</button>
             </wux-col>
         </wux-row>

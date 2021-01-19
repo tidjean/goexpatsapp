@@ -53,11 +53,17 @@ Page({
             onChange: (values, displayValues) => {
                 var ticket = that.data.ticket
                 ticket.expire = displayValues[0]
-                this.setData({
+                that.setData({
                     ticket,
                     calendar: false
                 })
             },
+            onClose() {
+                console.log('oasdfsdaf')
+                that.setData({
+                    calendar: false
+                })
+            }
         }
         that.setData({
             calendar: true
@@ -233,8 +239,7 @@ Page({
         })
         user.getUser(function (user) {
             if (user.account != 'registered') {
-                wx.hideLoading()
-                wx.hideNavigationBarLoading()
+                app.loading(false)
                 that.setData({
                     login: true
                 })

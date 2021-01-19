@@ -2,26 +2,3 @@
     padding-left: 0px;
     padding-right: 0px;
 }
-
-.arc-container {
-    padding:0px 10px;
-}
-
-.view-arc {
-    transition:1s;
-    height: 0px;
-    overflow: hidden;
-}
-
-.active {
-    height: 100%;
-}
-
- .title-arc {
-     border-bottom: 1px solid gray;
-     background: rgb(44, 44, 44);
-     text-align: center;
-     width: 100%;
-     padding:10px 0px;
-     color:white;
- }

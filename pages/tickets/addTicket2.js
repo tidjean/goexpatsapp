@@ -32,11 +32,7 @@ Page({
     searchF: function () {
         var that = this
 
-        wx.showLoading({
-            title: 'Loading ....',
-            mask: true
-        })
-        wx.showNavigationBarLoading()
+        app.loading()
 
         app.callApi({
             url: 'object=content&action=search&q=' + that.data.query,
@@ -47,8 +43,7 @@ Page({
                 })
             },
             complete: function (res) {
-                wx.hideLoading()
-                wx.hideNavigationBarLoading()
+                app.loading(false)
             },
         })
     },

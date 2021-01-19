@@ -1,6 +1,7 @@
 <!--pages/account/account.wxml-->
 <wux-notification id="wux-notification" />
 <menu></menu>
+<loading show="{{showLoading}}"></loading>
 
 <cu-custom bgColor="bg-blue" isCustom></cu-custom>
 
@@ -124,9 +125,9 @@
 </view>
 
 <view wx:if="{{action == 'askPermission'}}">
-	<view class="bulle">
+	<bulle>
 		Please allow login via public info, in order to access your tailored part of the application
-	</view>
+	</bulle>
 	<view class="separator"></view>
 
 	<button class="authorize" open-type="getUserInfo" bindgetuserinfo="bindGetUserInfo">

@@ -2,56 +2,9 @@ input {
     height: 30px;
 }
 
-.inputContnaire {
-    border-bottom: 1px solid #f4f4f4;
-    padding: 15px 0px;
-}
-
-.inputContnaire.first {
-    border-top: 1px solid #f4f4f4;
-    background: white;
-}
-
-.inputContnaire .label {
-    float: left;
-    width: 120px;
-    padding-left: 5px;
-}
 
 .icon {
     width: 24px;
     height: 24px;
     float:left;
-}
-
-.inputContnaire input, .inputContnaire picker {
-    float: rigth;
-    text-align: right;
-    padding-right: 5px;
-}
-
-.bulle .icone {
-    display: inline-block;
-    width: 70px;
-    height: 70px;
-    border-radius: 70px;
-    vertical-align: top;
-}
-
-.bulle .content {
-    padding-left: 5px;
-    width: calc(100% - 76px);
-    display: inline-block;
-    font-size: 12px;
-}
-
-.bulle .infos image {
-    display: inline-block;
-    padding: 0px 5px 0px 0px;
-    width: 20px;
-    height: 20px;
-}
-
-.mandatory {
-    color: red;
 }

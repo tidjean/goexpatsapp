@@ -93,16 +93,11 @@
 
 .homeBtn {
         vertical-align: middle;
-        width: 20vw;
+        width: calc(20vw - 12px);
         font-size: 25px !important;
         background-color: transparent !important;
 }
 
-.search {
-        display: inline-block;
-        vertical-align: middle;
-        background-color: #ededed !important;
-}
 
 .menu_bottom .bar-menu {
         height: 45px;
@@ -160,10 +155,6 @@
 .separator {
         height: 15px;
         background: #ededed;
-}
-
-.wux-search-bar {
-        background-color: #ededed !important;
 }
 
 .outBox {
@@ -248,8 +239,4 @@
 .imgAccount {
         width: 25px;
         height: 25px;
-}
-
-.wux-search-bar__cancel {
-        display: none;
 }

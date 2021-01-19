@@ -136,11 +136,7 @@ Page({
      */
     onReachBottom: function () {
         var that = this
-        wx.showLoading({
-            title: 'Loading ....',
-            mask: true
-        })
-        wx.showNavigationBarLoading()
+        app.loading()
         app.callApi({
             url: 'object=classified&action=getAll&page=' +
                 that.data.page + '&type=' + that.data.typeC + "&charityOnly=" + that.data.charityOnly,
@@ -153,7 +149,7 @@ Page({
                         classifieds: that.data.classifieds.concat(res.data.obj),
                     })
                 }
-                wx.hideLoading()
+                app.loading(false)
             }
         })
     },

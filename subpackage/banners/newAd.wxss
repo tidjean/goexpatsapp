@@ -36,7 +36,7 @@ ec-canvas {
 .buttonCropper {
     flex-direction: row;
     background-color: black;
-    text-align:center;
+    text-align: center;
     padding-bottom: 20px;
 }
 
@@ -47,4 +47,8 @@ ec-canvas {
 
 .stage {
     flex-grow: 1;
+}
+
+.iconUpload {
+    font-size: 40px !important;
 }

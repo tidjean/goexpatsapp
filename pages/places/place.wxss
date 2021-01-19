@@ -163,6 +163,7 @@ map {
 }
 
 .didi {
+        width: 10%;
         background: #ff7f41;
         color: white;
 }
@@ -191,7 +192,8 @@ map {
         vertical-align: inherit !important;
 }
 
-.bulle .contacts .label, .bulle .rating .label {
+.bulle .contacts .label,
+.bulle .rating .label {
         display: inline-block;
         vertical-align: top;
         color: gray;

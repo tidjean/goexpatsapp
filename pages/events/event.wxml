@@ -11,6 +11,7 @@
 </view>
 <view class="container" wx:else bindtouchstart="checkNotification">
     <login display="{{login}}" content="Please login to manage your content." quit />
+    <loading show="{{showLoading}}"></loading>
 
     <view style="width:100%" wx:if="{{event.pictures.length}}" class="showPicture">
         <swiper class="cover_picture_swiper  screen-swiper square-dot" autoplay circular interval="5000" duration="750"
@@ -41,7 +42,8 @@
         <user user="{{event.userOwner}}"></user>
         <wux-divider show-text="{{ false }}" />
 
-        <view class='bulle'>
+        <bulle>
+
             <view class="padding flex text-center text-grey bg-white">
                 <view class="flex flex-sub flex-direction solid-right">
                     <view class="text-xxl text-red">
@@ -107,38 +109,24 @@
                     <text class="cuIcon-ticket"></text><text class="text-sm">Sell a ticket</text>
                 </button>
             </view>
-        </view>
+        </bulle>
         <wux-divider show-text="{{ false }}" />
 
-        <view wx:if="{{event.userComming.length > 0}}" bindtap="uncollapseAttending">
-            <view class="title1" wx:if="{{event.userComming.length == 1}}">
-                1 member is attending
+        <!-- CLEAR ATTENDING PEOPLE LIST -->
+        <bulle padding wx:if="{{event.userComming.length > 0}}" bindtap="uncollapseAttending"
+            title1="{{event.userComming.length}} member{{(event.userComming.length > 1)?'s':''}} are attending"
+            title2="{{classColapseAttending != 'open'?'Click to show names':'Show only the picture'}}">
+            <view class="cu-avatar-group" wx:if="{{classColapseAttending == 'close'}}">
+                <view wx:for="{{event.userComming}}" wx:key="*this" wx:for-item="userc" class="cu-avatar round lg"
+                    style="background-image:url({{userc.userImg}});"></view>
             </view>
-            <view class="title1" wx:if="{{event.userComming.length > 1}}">
-                {{event.userComming.length}} members are attending
+            <view catchtap wx:for="{{event.userComming}}" wx:key="*this" wx:for-item="userc"
+                wx:if="{{classColapseAttending != 'close'}}">
+                <user user="{{userc}}"></user>
+                <view class="separator"></view>
             </view>
 
-            <view class="title2" wx:if="{{classColapseAttending != 'open' && event.userComming.length > 3}}">
-                click to show names
-            </view>
-            <view class="title2" wx:if="{{classColapseAttending == 'open' && event.userComming.length > 3}}">
-                Show only the picture.
-            </view>
-
-            <!-- CLEAR ATTENDING PEOPLE LIST -->
-            <view id="attending" class="bulle attending {{classColapseAttending}}">
-                <view class="cu-avatar-group" wx:if="{{classColapseAttending == 'close'}}">
-                    <view wx:for="{{event.userComming}}" wx:key="*this" wx:for-item="userc" class="cu-avatar round lg"
-                        style="background-image:url({{userc.userImg}});"></view>
-                </view>
-                <view catchtap wx:for="{{event.userComming}}" wx:key="*this" wx:for-item="userc"
-                    wx:if="{{classColapseAttending != 'close'}}">
-                    <user user="{{userc}}"></user>
-                    <view class="separator"></view>
-                </view>
-            </view>
-        </view>
-        <view class="separator"></view>
+        </bulle>
         
         <ticket wx:for="{{event.tickets}}" wx:key="ticket.id" wx:for-item="ticket" ticket="{{ticket}}"></ticket>
         <!-- <ticket ticket="{{event.ticket}}" wx:if="{{event.ticket != null}}"></ticket>
@@ -148,11 +136,8 @@
         </wux-accordion-group> -->
         <view class="separator"></view>
 
-        <view wx:if="{{currentTab == 'infos'}}">
-            <view class="title1">
-                <text>Event infos</text>
-            </view>
-            <view class='bulle'>
+        <view>
+            <bulle title1="Event infos:" wx:if="{{currentTab == 'infos'}}">
                 <view class="cu-list menu text-gray">
                     <view wx:if="{{event.date}}" class="cu-item">
                         <view class="content">
@@ -171,7 +156,8 @@
                     </view>
                     <view wx:if="{{event.jr_repeatingdays}}" class="cu-item">
                         <view class="content">
-                            <text class="cuIcon-time text-yellow"></text> for {{event.jr_repeatingdays }} day{{(event.jr_repeatingdays > 1)? 's':''}}
+                            <text class="cuIcon-time text-yellow"></text> for {{event.jr_repeatingdays }}
+                            day{{(event.jr_repeatingdays > 1)? 's':''}}
                         </view>
                     </view>
                     <view wx:if="{{event.price}}" class="cu-item">
@@ -180,16 +166,11 @@
                         </view>
                     </view>
                 </view>
-            </view>
-            <view class="separator"></view>
+            </bulle>
 
-            <view wx:if="{{event.location.name || event.location.name || event.location.adder}}">
-                <view class="title1" bindtap='showmap'>
-                    Venue
-                </view>
-                <view class="title2" bindtap='showmap'>
-                    click to open the venue's page
-                </view>
+            <bulle wx:if="{{event.location.name || event.location.name || event.location.adder}}" title1="Venue:"
+                title2="Click to open the venue's page">
+
                 <view class='bulle' data-tab="venue" bindtap="gotoPlace">
                     <view class="cu-list menu text-gray">
                         <view wx:if="{{event.location.name}}" class="cu-item arrow">
@@ -218,103 +199,82 @@
                         </view>
                     </view>
                 </view>
-                <view class="separator"></view>
-            </view>
+            </bulle>
 
-            <view
+            <bulle title1="Booking infos:" title2="Click to open map"
                 wx:if="{{event.location.name || event.contact_name || event.contact_tel || event.contact_email || event.contact_wechat || event.contact_web}}">
-                <view class="title1" bindtap='showmap'>
-                    Booking infos
-                </view>
-                <view class="title2" bindtap='showmap'>
-                    click to open map
-                </view>
-                <view class='bulle'>
-                    <view class="cu-list menu text-gray">
-                        <view wx:if="{{event.location.name}}" class="cu-item arrow" bindtap="gotoPlace">
-                            <view class="content">
-                                <text class="cuIcon-location text-green"></text> {{event.location.name}}
-                            </view>
-                        </view>
-                        <view wx:if="{{event.contact_name}}" class="cu-item arrow">
-                            <view class="content">
-                                <text class="cuIcon-profile text-green"></text> {{event.contact_name}}
-                            </view>
-                        </view>
-                        <view wx:if="{{event.contact_email}}" class="cu-item arrow" bindtap="copyMail">
-                            <view class="content">
-                                <text class="cuIcon-mail text-green"></text> {{event.contact_email}}
-                            </view>
-                        </view>
-                        <view wx:if="{{event.contact_tel}}" class="cu-item arrow" bindtap="makecall">
-                            <view class="content">
-                                <text class="cuIcon-mobile text-green"></text> {{event.contact_tel}}
-                            </view>
-                        </view>
-                        <view wx:if="{{event.contact_wechat}}" class="cu-item arrow" bindtap="copyWechat">
-                            <view class="content">
-                                <text class="cuIcon-weixin text-green"></text> {{event.contact_wechat}}
-                            </view>
-                        </view>
-                        <view wx:if="{{event.contact_web}}" class="cu-item arrow" bindtap="openUrl">
-                            <view class="content">
-                                <text class="cuIcon-link text-green"></text> {{event.contact_web}}
-                            </view>
-                        </view>
-                    </view>
-                </view>
-                <view class="separator"></view>
-            </view>
 
-            <view wx:if='{{event.introtext}}'>
-                <view class="title1 ">
-                    <text>Description</text>
-                </view>
-                <view class='bulle'>
-                    <view class="desc_summary {{collapse}}">
-                        <view class="overlay_desc"></view>
-                        <rich-text id="desc" nodes="{{event.introtext}}">
-                        </rich-text>
+                <view class="cu-list menu text-gray">
+                    <view wx:if="{{event.location.name}}" class="cu-item arrow" bindtap="gotoPlace">
+                        <view class="content">
+                            <text class="cuIcon-location text-green"></text> {{event.location.name}}
+                        </view>
                     </view>
-                    <view class="separator "></view>
-                    <view class="wux-text--center">
-                        <button bindtap='goWechatDesc' wx:if='{{event.readmoreWechat}}' class="cu-btn round lines-blue">
-                            Read more
-                        </button>
-                        <button bindtap='uncollapse' wx:elif='{{collapse == "collapse"}}'
-                            class="cu-btn round lines-blue">
-                            Read more
-                        </button>
+                    <view wx:if="{{event.contact_name}}" class="cu-item arrow">
+                        <view class="content">
+                            <text class="cuIcon-profile text-green"></text> {{event.contact_name}}
+                        </view>
+                    </view>
+                    <view wx:if="{{event.contact_email}}" class="cu-item arrow" bindtap="copyMail">
+                        <view class="content">
+                            <text class="cuIcon-mail text-green"></text> {{event.contact_email}}
+                        </view>
+                    </view>
+                    <view wx:if="{{event.contact_tel}}" class="cu-item arrow" bindtap="makecall">
+                        <view class="content">
+                            <text class="cuIcon-mobile text-green"></text> {{event.contact_tel}}
+                        </view>
+                    </view>
+                    <view wx:if="{{event.contact_wechat}}" class="cu-item arrow" bindtap="copyWechat">
+                        <view class="content">
+                            <text class="cuIcon-weixin text-green"></text> {{event.contact_wechat}}
+                        </view>
+                    </view>
+                    <view wx:if="{{event.contact_web}}" class="cu-item arrow" bindtap="openUrl">
+                        <view class="content">
+                            <text class="cuIcon-link text-green"></text> {{event.contact_web}}
+                        </view>
                     </view>
                 </view>
-            </view>
+            </bulle>
 
-            <view class="separator"></view>
-            <view class="map" wx:if="{{event.location.jr_longitude && event.location.jr_latitude}}">
-                <view class="title1" bindtap='showmap'>
-                    Map
+            <bulle padding title1="Description:" wx:if='{{event.introtext}}'>
+                <view class="desc_summary {{collapse}}">
+                    <view class="overlay_desc"></view>
+                    <rich-text id="desc" nodes="{{event.introtext}}">
+                    </rich-text>
                 </view>
-                <view class="title2" bindtap='showmap'>
-                    click to open map
+                <view class="separator "></view>
+                <view class="text-center">
+                    <button bindtap='goWechatDesc' wx:if='{{event.readmoreWechat}}' class="cu-btn round lines-blue">
+                        Read more
+                    </button>
+                    <button bindtap='uncollapse' wx:elif='{{collapse == "collapse"}}' class="cu-btn round lines-blue">
+                        Read more
+                    </button>
                 </view>
-                <view class="bulle">
-                    <view class="mapLive">
-                        <map style="width:100%;" longitude="{{event.location.jr_longitude}}"
-                            latitude="{{event.location.jr_latitude}}" markers="{{markers}}">
-                        </map>
-                    </view>
+            </bulle>
+
+            <bulle title1="Map:" title2="Click to open map"
+                wx:if="{{event.location.jr_longitude && event.location.jr_latitude}}" bindtap='showmap'>
+                <view class="mapLive">
+                    <map style="width:100%;" longitude="{{event.location.jr_longitude}}"
+                        latitude="{{event.location.jr_latitude}}" markers="{{markers}}">
+                    </map>
                 </view>
-                <button class="mapButton" bindtap='showmap'>
-                    <image src='/pictures/buttons/map.png'></image>Open map
-                </button>
-                <button class='didi' bindtap='didi'>
-                    <image src='/pictures/buttons/didi.png'></image>
-                    Call a didi
-                </button>
-            </view>
-            <view class="separator"></view>
+                <view class="text-center">
+                    <button class="mapButton" bindtap='showmap'>
+                        <image src='/pictures/buttons/map.png'></image>Open map
+                    </button>
+                    <button class='didi' catchtap='didi'>
+                        <image src='/pictures/buttons/didi.png'></image>
+                        Call a didi
+                    </button>
+                </view>
+            </bulle>
 
             <gallery></gallery>
+            <view class="separator"></view>
 
             <view
                 wx:if="{{event.relatedEntries.classifieds.length > 0 || event.relatedEntries.places.length > 0 || event.relatedEntries.events.length > 0 || event.relatedEntries.articles.length > 0 }}">

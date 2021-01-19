@@ -16,8 +16,7 @@ Page({
     onLoad: function(options) {
         user.getUser(function(user) {
             if (user.account != 'registered') {
-                wx.hideLoading()
-                wx.hideNavigationBarLoading()
+                app.loading(false)
                 wx.showModal({
                     title: 'Account does not exist/帐号不存在',
                     content: 'Please create an account/创建一个帐户',

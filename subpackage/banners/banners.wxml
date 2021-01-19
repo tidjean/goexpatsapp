@@ -23,7 +23,8 @@
         <navigator class="cu-item arrow solid-bottom" wx:for="{{banners}}" wx:key="id" url="/subpackage/banners/banner?id={{item.id}}">
             <view class="content">
                 <text class="cuIcon-circlefill text-grey"></text>
-                <text class="text-grey">{{item.title}}</text>
+                <text class="text-grey">{{item.title}} </text>
+                <view class="cu-tag round {{item.status == 'Finished'?'bg-green':'bg-red'}}">{{item.status}}</view>
             </view>
         </navigator>
     </view>

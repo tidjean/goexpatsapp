@@ -25,26 +25,6 @@ Page({
         })
         this.searchF()
     },
-
-    //arcodeon function to collapse/uncollapse
-    arc: function(event) {
-        var that = this
-        if (that.data.activeClass == event.currentTarget.dataset.arc) {
-            that.setData({
-                activeClass: '',
-            })
-        } else {
-            that.setData({
-                activeClass: event.currentTarget.dataset.arc,
-            })
-        }
-    },
-    clear() {
-        var that = this
-        that.setData({
-            query: ''
-        })
-    },
     /**
      * Lifecycle function--Called when page load
      */

@@ -1,19 +1,23 @@
-<wux-notification id="wux-notification" />
+<cu-custom bgColor="bg-blue" isCustom>
+    <view slot="content">
+        Scan
+    </view>
+</cu-custom>
 <menu></menu>
 <view class="container">
     <view class="separator"></view>
-    <view class="separator"></view>
-    <view class="separator"></view>
-    <view class="separator"></view>
-    <view class="separator"></view>
     <view wx:if="{{message}}">
-        <view class="bulle">
-            {{message}}
-        </view>
+        <bulle>
+            <view class="padding">
+                {{message}}
+            </view>
+        </bulle>
         <view class="separator"></view>
 
-        <button bindtap="scan">
-            Scan
-        </button>
+        <view class="text-center">
+            <button class="cu-btn bg-blue" bindtap="scan">
+                <text class="cuIcon-qrcode"></text> Scan
+            </button>
+        </view>
     </view>
 </view>

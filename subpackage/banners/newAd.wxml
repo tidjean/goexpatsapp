@@ -3,13 +3,11 @@
 </cu-custom>
 <menu></menu>
 <wux-calendar id="wux-calendar" />
+<loading show="{{showLoading}}"></loading>
 
 <view class="separator"></view>
 <view class="container">
-    <view class="title1">
-        Title:
-    </view>
-    <view class="bulle">
+    <bulle title1="Title:">
         <view class="cu-form-group" wx:if="{{isAdmin}}">
             <input placeholder='UserId' value="{{a.uid}}" bindinput="change" data-name="uid"></input>
             <button class="cu-btn bg-blue shadow" bindtap="ShowsearchUser"><text class="cuIcon-search"></text></button>
@@ -40,48 +38,38 @@
                 </view>
             </view>
         </view>
+        <view class="cu-form-group" wx:if="{{isAdmin}}">
+            <view class="title">Special banner</view>
+            <switch class="red" checked="{{ a.special }}" bindchange="specialSwitch"></switch>
+        </view>
         <view class="cu-form-group">
             <input placeholder='Add title' data-name='title' value="{{a.title}}" bindinput="change"></input>
         </view>
-    </view>
-    <view class="separator"></view>
+    </bulle>
 
-    <view class="title1">
-        Date of the campain:
-    </view>
-    <view class="bulle">
+    <bulle title1="Date of the campain:">
         <view class="cu-form-group" bindtap="openCalendar" data-field="start">
             <input disabled placeholder='Date start' value="{{a.start}}"></input>
             <text class="cuIcon-calendar text-orange"></text>
 
         </view>
         <view class="cu-form-group" bindtap="openCalendar" data-field="end">
-            <input placeholder='Date end' value="{{a.end}}"></input>
+            <input placeholder='Date end' value="{{a.end}}" disabled></input>
             <text class="cuIcon-calendar text-orange"></text>
         </view>
+    </bulle>
 
-    </view>
     <view class="charCont" wx:if="{{a.start && a.end}}">
-        <ec-canvas id="mychart-dom-line" canvas-id="mychart-line" ec="{{ ec }}"></ec-canvas>
+        <ec-canvas id="mychart-dom-line" canvas-id="mychart-line" ec="{{ec}}"></ec-canvas>
     </view>
     <view class="separator"></view>
 
-    <view wx:if="{{a.start && a.end}}">
-        <view class="title1">
-            Choose your visibility (number of views per day)
-        </view>
-        <view class="bulle">
-            <wux-slider wux-class="nb_viewsSlider" controlled showValue step="10" min="10" max="{{maxnb_views}}"
-                bind:change="charitynb_views" value="{{[a.nb_views]}}" />
-        </view>
-        <view class="separator"></view>
-    </view>
+    <bulle title1="Choose your visibility (number of views per day)" wx:if="{{a.start && a.end}}" padding>
+        <wux-slider wux-class="nb_viewsSlider" controlled showValue step="10" min="10" max="{{maxnb_views}}"
+            bind:change="charitynb_views" value="{{[a.nb_views]}}" />
+    </bulle>
 
-    <view class="title1">
-        Banner
-    </view>
-    <view class="bulle images">
-
+    <bulle title1="Banner:">
         <view class="contentCropper {{displayCropper?'show':''}}">
             <cropper id='cropper' class='stage'></cropper>
             <view class="buttonCropper">
@@ -92,37 +80,33 @@
 
         <view class="cu-list grid col-2 no-border">
             <view class="cu-item" bindtap='addPicture'>
-                <view class="cuIcon-picfill text-red">
+                <view class="cuIcon-picfill text-red iconUpload">
                 </view>
                 <text>Upload my own static deisgn (free)</text>
             </view>
 
             <view class="cu-item" bindtap='addVideo'>
-                <view class="cuIcon-videofill text-green">
+                <view class="cuIcon-videofill text-green iconUpload">
                 </view>
                 <text>Upload my own video (free)</text>
             </view>
 
             <wux-divider show-text="{{ false }}" />
             <view class="cu-item">
-                <view class="cuIcon-servicefill text-purple">
+                <view class="cuIcon-servicefill text-purple iconUpload">
                 </view>
                 <text>Hire a designer (Only ¥500)</text>
             </view>
             <view class="cu-item">
-                <view class="cuIcon-evaluate_fill text-yellow">
+                <view class="cuIcon-evaluate_fill text-yellow iconUpload">
                 </view>
                 <text>Use a template (free)</text>
             </view>
         </view>
+    </bulle>
 
-    </view>
-    <view class="separator"></view>
+    <bulle title1="Link to:">
 
-    <view class="title1">
-        Link to:
-    </view>
-    <view class="bulle">
         <view class="cu-modal {{displayContent?'show':''}}" style="top:{{CustomBar}}px;" bindtap="onClose">
             <view class="cu-dialog margin-bottom margin-top-xl" catchtap>
                 <view class="cu-bar bg-white">
@@ -169,7 +153,7 @@
                 </view>
             </view>
         </view>
-    </view>
+    </bulle>
 
     <view class="cu-bar bg-white margin-top">
         <view class="action">

@@ -1,23 +1,5 @@
 @import "/iconEditor.wxss";
 
-.inputContnaire.left input {
-    text-align: left;
-    float: inherit;
-}
-
-.images .imageCont {
-    width: calc(33vw - 20px);
-    height: calc(33vw - 20px);
-    display: inline-block;
-}
-
-.images image {
-    width: calc(100% - 10px);
-    height: calc(100% - 10px);
-    padding: 5px;
-}
-
-
 .percentageSlider .wux-slider__min {
     margin-right: 0px;
 }
@@ -106,4 +88,14 @@
 
 .ql-active {
     color: #06c;
+}
+
+.tags {
+    display: block;
+    padding-top: 10px;
+
+}
+
+.picker {
+    text-align: left !important;
 }

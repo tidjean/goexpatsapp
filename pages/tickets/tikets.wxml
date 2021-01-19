@@ -94,15 +94,15 @@
                 </view>
             </view>
         </view>
-        <image class="subShadow" src="../../pictures/menu/ticketbuttom.svg" />
+        <!-- <image class="subShadow" src="../../pictures/menu/ticketbuttom.svg" /> -->
     </view>
     <view class="separator"></view>
 
     <view class="containerTickets">
         <view wx:if="{{currentTab == 'fidelity' || currentTab == ''}}">
-            <view class="bulle" wx:if='{{fidelities.length == 0 && currentTab != ""}}'>
+            <bulle wx:if='{{fidelities.length == 0 && currentTab != ""}}'>
                 <text>No card available.</text>
-            </view>
+            </bulle>
             <view wx:if='{{fidelities.length > 0}}'>
                 <ticket wx:for="{{fidelities}}" wx:key="id" wx:for-item="ticket" ticket='{{ticket}}'>
                 </ticket>
@@ -110,9 +110,9 @@
         </view>
 
         <view wx:if="{{currentTab == 'ticket' || currentTab == ''}}">
-            <view class="bulle" wx:if='{{buyTickets.length == 0 && currentTab != ""}}'>
+            <bulle wx:if='{{buyTickets.length == 0 && currentTab != ""}}'>
                 <text>No ticket available.</text>
-            </view>
+            </bulle>
             <view wx:if='{{buyTickets.length > 0}}'>
                 <ticket wx:for="{{buyTickets}}" wx:key="id" wx:for-item="ticket" ticket='{{ticket}}'>
                 </ticket>
@@ -120,9 +120,9 @@
         </view>
 
         <view wx:if="{{currentTab == 'discount' || currentTab == ''}}">
-            <view class="bulle" wx:if='{{discounts.length == 0 && currentTab != ""}}'>
+            <bulle wx:if='{{discounts.length == 0 && currentTab != ""}}'>
                 <text>No cards available.</text>
-            </view>
+            </bulle>
             <view wx:if='{{discounts.length > 0}}'>
                 <ticket wx:for="{{discounts}}" wx:key="id" wx:for-item="ticket" ticket='{{ticket}}'>
                 </ticket>
@@ -130,9 +130,9 @@
         </view>
 
         <view wx:if="{{currentTab == 'voucher' || currentTab == ''}}">
-            <view class="bulle" wx:if='{{tickets.length == 0 && currentTab != ""}}'>
+            <bulle wx:if='{{tickets.length == 0 && currentTab != ""}}'>
                 <text>No ticket available.</text>
-            </view>
+            </bulle>
             <view wx:if='{{tickets.length > 0}}'>
                 <ticket wx:for="{{tickets}}" wx:key="id" wx:for-item="ticket" ticket='{{ticket}}'>
                 </ticket>
@@ -140,9 +140,9 @@
         </view>
 
         <view wx:if="{{currentTab == 'history'}}">
-            <view class="bulle" wx:if='{{expired.length == 0}}'>
+            <bulle wx:if='{{expired.length == 0}}'>
                 <text>No cards available.</text>
-            </view>
+            </bulle>
             <view wx:if='{{expired.length > 0}}'>
                 <ticket wx:for="{{expired}}" wx:key="id" wx:for-item="ticket" ticket='{{ticket}}'>
                 </ticket>

@@ -62,16 +62,6 @@ form input {
         margin-right: 5px;
 }
 
-.inputContnaire {
-        border-bottom: none;
-        padding: 0px;
-}
-
-.inputContnaire input {
-        text-align: left;
-        border: none;
-}
-
 .tags {
         margin-top: 3px;
         padding: 0px 10px;

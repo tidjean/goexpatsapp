@@ -1,6 +1,4 @@
 {
   "component": true,
-  "usingComponents": {
-    "cell": "plugin://contactPlugin/cell"
-  }
+  "usingComponents": {}
 }

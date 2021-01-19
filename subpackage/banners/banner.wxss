@@ -1,6 +1,11 @@
+.container {
+  padding-left: 0px;
+  padding-right: 0px;
+}
+
 ec-canvas {
-    width: 100%;
-    height: 100%;
+  width: 100%;
+  height: 100%;
 }
 
 .ec-canvas {
@@ -9,6 +14,6 @@ ec-canvas {
 }
 
 .charCont {
-    width: 100%;
-    height: 300px;
+  width: 100%;
+  height: 300px;
 }

@@ -44,7 +44,6 @@ App({
 
         wx.getSystemInfo({
             success: e => {
-                console.log(e)
                 this.globalData.StatusBar = e.statusBarHeight
                 let capsule = wx.getMenuButtonBoundingClientRect()
                 if (capsule) {
@@ -108,14 +107,17 @@ App({
     },
 
     loading(l = true) {
+        var pages = getCurrentPages()
+        var page = pages[pages.length - 1]
         if (l) {
-            wx.showLoading({
-                title: 'Loading',
-                mask: true,
+            page.setData({
+                showLoading: true
             })
             wx.showNavigationBarLoading()
         } else {
-            wx.hideLoading()
+            page.setData({
+                showLoading: false
+            })
             wx.hideNavigationBarLoading()
         }
     },

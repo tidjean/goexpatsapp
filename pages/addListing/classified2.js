@@ -82,6 +82,9 @@ Page({
                                         countUpFinished++
                                         if (countUpFinished == totalCount) {
                                             app.loading(false)
+                                            that.setData({
+                                                notification: true
+                                            })
                                         }
                                     }
                                 })

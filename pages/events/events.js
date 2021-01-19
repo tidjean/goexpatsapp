@@ -41,18 +41,13 @@ Page({
      */
     onLoad: function(options) {
         var that = this
-        wx.showLoading({
-            title: 'Loading ....',
-            mask: true
-        })
-        wx.showNavigationBarLoading()
+        app.loading()
 
         app.callApi({
             url: 'object=event&action=getAll',
             success: function(res) {
                 that.setEvents(res.data.obj)
-                wx.hideLoading()
-                wx.hideNavigationBarLoading()
+                app.loading(false)
             }
         })
     },

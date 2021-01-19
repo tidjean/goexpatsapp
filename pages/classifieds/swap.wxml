@@ -71,7 +71,7 @@
         </view>
 
         <image mode="aspectFill" class="imageSwap" lazy-load src="{{items[indexItem].img}}" />
-        <view class="wux-text--center">
+        <view class="text-center">
             {{items[indexItem].title? items[indexItem].title:'No more item'}}
         </view>
         <view class="padding">
@@ -80,14 +80,14 @@
     </view>
     <view class="swapActions" wx:if="{{myItem.id > 0 && items[indexItem].id > 0}}">
         <wux-row>
-            <wux-col span="4" class="wux-text--center">
+            <wux-col span="4" class="text-center">
                 <button class="cu-btn round lines-red" bindtap="nope" data-action="-1">I dont
                     like</button>
             </wux-col>
-            <wux-col span="4" class="wux-text--center">
+            <wux-col span="4" class="text-center">
                 <button class="cu-btn round lines-gray" bindtap="next" data-action="0">later</button>
             </wux-col>
-            <wux-col span="4" class="wux-text--center">
+            <wux-col span="4" class="text-center">
                 <button class="cu-btn round lines-blue" bindtap="like" data-action="1">I
                     like</button>
             </wux-col>
@@ -96,7 +96,7 @@
 
     <view class="swapContainer maincontainerRotate" style="top:calc({{customBar}}px + 10px);">
         <image mode="aspectFill" class="imageSwap" lazy-load src="{{item2.img}}" />
-        <view class="wux-text--center">
+        <view class="text-center">
             {{item2.title?item2.title:'No more item'}}
         </view>
 

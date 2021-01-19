@@ -27,8 +27,7 @@ Page({
         var userData = user.getUser('/pages/page/article?id=' + options.id)
         if (userData) {
             if (userData.account != 'registered') {
-                wx.hideLoading()
-                wx.hideNavigationBarLoading()
+                app.loading(false)
                 that.setData({
                     login: true
                 })

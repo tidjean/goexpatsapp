@@ -15,10 +15,7 @@ Page({
      */
     onLoad: function(options) {
         var that = this
-        wx.showLoading({
-            title: 'Loading',
-            mask: true
-        })
+        app.loading()
 
         that.setData({
             urlApi: app.globalData.urlApi
@@ -30,10 +27,9 @@ Page({
 
         user.getUser(function (userData){
             if (userData) {
-                wx.hideLoading()
-                wx.hideNavigationBarLoading()
+                app.loading(false)
                 if (userData.account != 'registered') {
-                    wx.hideLoading()
+                    app.loading(false)
                     wx.hideNavigationBarLoading()
                     wx.showModal({
                         title: 'Account does not exist',

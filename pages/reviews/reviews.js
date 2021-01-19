@@ -34,8 +34,7 @@ Page({
                 that.setData({
                     reviews: res.data.obj,
                 })
-                wx.hideLoading()
-                wx.hideNavigationBarLoading()
+                app.loading(false)
             }
         })
     },

@@ -198,11 +198,6 @@ Page({
 			url: '../page/iframe?url=' + url
 		})
 	},
-	goCondition() {
-		app.navigate2({
-			url: '../page/iframe?url=' + app.globalData.urlApi + 'charity-policies'
-		})
-	},
 	manage() {
 		var that = this
 		var action = ['Manage Pictures', 'Edit', 'Remove']
@@ -256,7 +251,7 @@ Page({
 						})
 					},
 					complete: function (res) {
-						wx.hideLoading()
+						app.loading(false)
 						wx.hideNavigationBarLoading()
 					},
 				})

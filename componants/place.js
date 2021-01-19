@@ -74,11 +74,7 @@ Component({
                         },
                     })
                 } else {
-                    wx.showLoading({
-                        title: 'Loading ....',
-                        mask: true
-                    })
-                    wx.showNavigationBarLoading()
+                    app.loading(false)
                     app.callApi({
                         url: 'object=place&action=vote&code=' + userData.wechatId,
                         data: data,
@@ -107,8 +103,7 @@ Component({
                         },
                         fail: function (res) {},
                         complete: function (res) {
-                            wx.hideLoading()
-                            wx.hideNavigationBarLoading()
+                            app.loading(false)
                         },
                     })
                 }

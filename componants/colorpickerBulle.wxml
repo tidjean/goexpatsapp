@@ -1,6 +1,6 @@
 <view class="colorpickerMain {{show?'show':''}}">
     <view class="colorpickerSub" wx:if="{{show}}">
-        <view class="bigseparator">Select a color -{{colorData.pickerData.y}}-</view>
+        <view class="bigseparator">Select a color</view>
         <view class="currentColor round" style="background-color: {{colorData.pickerData.hex}};">
         </view>
         <view class="paddingPicker">
