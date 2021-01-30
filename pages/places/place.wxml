@@ -180,8 +180,8 @@
         </view>
 
         <view class="separator" wx:if="{{place.votes.length > 0}}"></view>
-        <bulle wx:if="{{place.votes.length > 0}}">
-            <view wx:for="{{place.votes}}" wx:for-item="vote" wx:key="id">
+        <bulle wx:if="{{place.votes.length > 0}}" class="cu-list menu text-gray">
+            <view wx:for="{{place.votes}}" wx:for-item="vote" wx:key="id" class="padding-left">
                 Vote for : {{vote.title}}
                 <button catchtap='vote' wx:if="{{vote.myvote == null}}" data-id='{{vote.id}}'
                     class="cu-btn round bg-blue">

@@ -119,7 +119,7 @@
                     </text>
                     <view class="separator"></view>
                     <view class="charityText">
-                        This item is sold for charity: {{user.name}}". will give {{classified.charity.percentage}}% of
+                        This item is sold for charity: "{{classified.userOwner.name}}" will give {{classified.charity.percentage}}% of
                         the
                         sales to "{{classified.charity.title}}".
                     </view>

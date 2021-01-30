@@ -154,12 +154,6 @@
                             <text class="cuIcon-time text-yellow"></text> {{event.date3}}
                         </view>
                     </view>
-                    <view wx:if="{{event.jr_repeatingdays}}" class="cu-item">
-                        <view class="content">
-                            <text class="cuIcon-time text-yellow"></text> for {{event.jr_repeatingdays }}
-                            day{{(event.jr_repeatingdays > 1)? 's':''}}
-                        </view>
-                    </view>
                     <view wx:if="{{event.price}}" class="cu-item">
                         <view class="content">
                             <text class="cuIcon-recharge text-yellow"></text> {{event.price}}

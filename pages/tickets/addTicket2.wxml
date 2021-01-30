@@ -1,5 +1,6 @@
 <notification display="{{notification}}" redirection="{{redirection}}" />
 <cu-custom isCustom bgColor="bg-blue"></cu-custom>
+<loading show="{{showLoading}}"></loading>
 
 <view class="container no-padding">
     <view class="cu-bar search bg-blue">

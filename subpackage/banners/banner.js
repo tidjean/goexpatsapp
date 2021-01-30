@@ -63,7 +63,7 @@ Page({
     next() {
         var that = this
         var c = that.data.currentMonth
-        if (c < (that.data.banner.data.length - 1)) {
+        if (c < that.data.banner.data.length - 1) {
             c = c + 1
         } else {
             c = 0
@@ -95,12 +95,14 @@ Page({
     previous() {
         var that = this
         var c = that.data.currentMonth
+        console.log(c)
         if (c > 0) {
             c = c - 1
         } else {
             c = that.data.banner.data.length - 1
         }
-
+        console.log(c)
+        
         var m = that.data.banner.data[c]
 
         chart.setOption({

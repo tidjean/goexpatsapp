@@ -82,7 +82,7 @@
             <view class="cu-list menu">
                 <view class="cu-item text-grey ">{{ticket.title}} ({{ticket.left}} left) - ¥{{ticket.price * nbTicket / 100}}</view>
                 <view class="cu-item text-center">
-                    <wux-input-number default-value="1" min="1" max="{{ max }}" slot="footer" bind:change="onChangeNbTicket"
+                    <wux-input-number value="1" default-value="1" min="1" max="{{ max || 1 }}" slot="footer" bind:change="onChangeNbTicket"
                     shape="circle" style="margin:auto;"/>
                 </view>
             </view>

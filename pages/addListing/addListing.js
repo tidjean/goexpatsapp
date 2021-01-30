@@ -319,7 +319,7 @@ Page({
         })
         wx.setStorageSync('images', that.data.images)
     },
-    ViewImage(e){
+    ViewImage(e) {
         var that = this
         wx.previewImage({
             current: that.data.images[e.currentTarget.dataset.i],
@@ -651,8 +651,29 @@ Page({
         })
 
         if (key == 'physical-store') {
-            that.setData({
-                showMap: value
+            user.getUser(function (userData) {
+                if (typeof that.data.map == 'undefined') {
+                    var lat
+                    var long
+                    if (typeof userData.location == 'undefined' || userData.location.errMsg != 'getLocation:ok') {
+                        lat = app.globalData.center.lat
+                        long = app.globalData.center.long
+                    } else {
+                        lat = userData.location.latitude
+                        long = userData.location.longitude
+                    }
+
+                    that.setData({
+                        map: {
+                            lat,
+                            long,
+                            scale: 18
+                        }
+                    })
+                }
+                that.setData({
+                    showMap: value
+                })
             })
         }
     },
@@ -710,8 +731,8 @@ Page({
         var that = this
         var field = e.currentTarget.dataset.field
 
-        const now = new Date()
-        var minDate = now.getTime()
+        var now = new Date()
+        var minDate = now.setDate(now.getDate() - 1)
 
         switch (field) {
             case 'jr_repeatingdays':
@@ -753,7 +774,6 @@ Page({
                 var d = new Date(that.data.s.jr_day2)
                 minDate = d.setDate(d.getDate() - 1)
                 break;
-
             default:
                 break;
         }
@@ -786,7 +806,6 @@ Page({
 
 
     ////////EDITOR
-
     onEditorReady() {
         const that = this
         wx.createSelectorQuery().select('#editor').context(function (res) {

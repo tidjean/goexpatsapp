@@ -144,16 +144,21 @@
     </view>
 </view>
 
-<wux-popup closable position="bottom" visible="{{ showBuyNumber }}" bind:close="onClosePopupTicket" zIndex="99999">
-    <wux-cell-group title="Buy your ticket(s)">
-        <wux-cell hover-class="none"
-            title="{{ticket.title}} ({{ticket.left}} left) - ¥{{ticket.price * ticket.nb / 100}}"></wux-cell>
-        <wux-cell hover-class="none" title="Quantity:">
-            <wux-input-number controlled value="{{ticket.nb}}" min="1" max="{{ max }}" slot="footer"
-                bind:change="onChangeNbTicket" shape="circle" />
-        </wux-cell>
-        <wux-cell hover-class="none">
-            <button bindtap="buy" class="buy round cu-btn bg-blue">Buy</button>
-        </wux-cell>
-    </wux-cell-group>
-</wux-popup>
+<view class="cu-modal bottom-modal {{showBuyNumber?'show':''}}">
+    <view class="cu-dialog">
+        <view class="cu-bar bg-white">
+            <view class="action text-grey text-xl">Buy your ticket(s)</view>
+            <view class="action text-red" bindtap="onClosePopupTicket">Close</view>
+        </view>
+        <view class="">
+            <view class="cu-list menu">
+                <view class="cu-item text-grey ">{{ticket.title}} ({{ticket.left}} left) - ¥{{ticket.price * ticket.nb / 100}}</view>
+                <view class="cu-item text-center">
+                    <wux-input-number value="1" default-value="1" min="1" max="{{ max || 1 }}" slot="footer" bind:change="onChangeNbTicket"
+                    shape="circle" style="margin:auto;"/>
+                </view>
+            </view>
+            <button bindtap="buy" class="buy round cu-btn bg-blue margin-top">Buy</button>
+        </view>
+    </view>
+</view>

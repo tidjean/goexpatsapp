@@ -1,6 +1,7 @@
-input {
+@import "/main.wxss";
+/* input {
     height: 30px;
-}
+} */
 
 
 .icon {

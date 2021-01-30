@@ -42,14 +42,17 @@ Page({
     openCalendar() {
         var that = this
         var date = new Date()
-        var items = {
 
+        var now = new Date()
+        var minDate = now.setDate(now.getDate() - 1)
+
+        var items = {
             monthNames: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
             monthNamesShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-            dayNames: ['Monday', 'Tuesday', 'Wednesday', 'Thursay', 'Friday', 'Saturday', 'Sunday'],
-            dayNamesShort: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+            dayNames: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursay', 'Friday', 'Saturday'],
+            dayNamesShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
             value: date,
-            minDate: new Date().getTime(),
+            minDate: minDate,
             onChange: (values, displayValues) => {
                 var ticket = that.data.ticket
                 ticket.expire = displayValues[0]
@@ -197,7 +200,7 @@ Page({
                     showCancel: false
                 })
             } else {
-                if (ticket.price > 0 ){
+                if (ticket.price > 0) {
                     ticket.price = ticket.price / 100
                 }
                 if (typeof ticket.related_entry != 'undefined') {

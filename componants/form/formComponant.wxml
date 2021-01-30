@@ -1,12 +1,12 @@
 <!-- INPUT -->
-<view class="inputContnaire" wx:if="{{input.type == 'text'}}">
-    <image class="icon" src="{{input.icone}}"></image>
+<view class="cu-form-group">
+    <!-- <image class="icon" src="{{input.icone}}"></image>
     <view class="label">
         {{input.label}}:
         <text wx:if="{{input.mandatory}}" class="mandatory">*</text>
-    </view>
-    <input class="section" value="{{input.value}}" name="{{input.name}}" placeholder="{{input.placeholder}}" bindinput="getInputValue" />
+    </view> -->
+    <input wx:if="{{input.type == 'text'}}" class="section" value="{{input.value}}" name="{{input.name}}" placeholder="{{input.placeholder}}" bindinput="getInputValue" />
+    <!-- TEXTAREA -->
+    <textarea wx:if="{{input.type == 'textarea'}}" maxlength="3000" placeholder="{{input.placeholder}}" name="{{input.name}}" value='{{input.value}}' bindinput="getInputValue"></textarea>
 </view>
 
-<!-- TEXTAREA -->
-<textarea wx:if="{{input.type == 'textarea'}}" maxlength="3000" placeholder="{{input.placeholder}}" name="{{input.name}}" value='{{input.value}}' bindinput="getInputValue"></textarea>

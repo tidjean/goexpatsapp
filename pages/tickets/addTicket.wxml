@@ -47,6 +47,7 @@
             </view>
             <view class="cu-form-group" bindtap="openCalendar">
                 <input placeholder='Expiration date' disabled value="{{ticket.expire}}" bindtap="openCalendar"></input>
+                <text class="cuIcon-calendar text-gray"></text>
             </view>
             <view class="cu-form-group">
                 <input placeholder='Qty/user (Leave empty for unlimited)' data-field="ticket_qttperuser"

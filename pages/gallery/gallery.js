@@ -17,56 +17,42 @@ Page({
     },
     order(e) {
         var that = this
-        var order = e.currentTarget.dataset.order;
+        var order = e.currentTarget.dataset.order
         var id = e.currentTarget.dataset.id
+        var newOrder = e.detail.value
+        var picture1, picture2;
 
-        $wuxDialog().prompt({
-            resetOnClose: true,
-            title: 'Order',
-            content: 'Define the position of the picture',
-            fieldtype: 'number',
-            password: 0,
-            confirmText: 'Ok',
-            cancelText: 'Cancel',
-            closable: true,
-            placeholder: order,
-            maxlength: 3,
-            onConfirm(e2, newOrder) {
-                var picture1, picture2;
+        for (var i = 0; i < that.data.pictures.length; i++) {
+            if (that.data.pictures[i].order == newOrder) {
+                that.data.pictures[i].order = order;
+                picture1 = that.data.pictures[i]
+            }
+        }
+        for (var i = 0; i < that.data.pictures.length; i++) {
+            if (that.data.pictures[i].id == id) {
+                that.data.pictures[i].order = newOrder;
+                picture2 = that.data.pictures[i];
+            }
+        }
+        app.loading()
 
-                for (var i = 0; i < that.data.pictures.length; i++) {
-                    if (that.data.pictures[i].order == newOrder) {
-                        that.data.pictures[i].order = order;
-                        picture1 = that.data.pictures[i]
-                    }
-                }
-                for (var i = 0; i < that.data.pictures.length; i++) {
-                    if (that.data.pictures[i].id == id) {
-                        that.data.pictures[i].order = newOrder;
-                        picture2 = that.data.pictures[i];
-                    }
-                }
-                app.loading()
+        //set the pictures list empty
+        that.setData({
+            pictures: {}
+        })
 
-                //set the pictures list empty
-                that.setData({
-                    pictures: {}
-                })
-
-                //send the request to switch the order
-                app.callApi({
-                    url: 'object=media&action=changeOrder',
-                    data: {
-                        pictures: [picture1, picture2]
-                    },
-                    method: 'POST',
-                    success: function (res) {
-                        that.getPictures()
-                    },
-                    complete: function (res) {
-                        app.loading(false)
-                    },
-                })
+        //send the request to switch the order
+        app.callApi({
+            url: 'object=media&action=changeOrder',
+            data: {
+                pictures: [picture1, picture2]
+            },
+            method: 'POST',
+            success: function (res) {
+                that.getPictures()
+            },
+            complete: function (res) {
+                app.loading(false)
             },
         })
     },
@@ -106,8 +92,8 @@ Page({
         that.setData({
             pictures: {}
         })
-        
-        mediaService.deletedMedia(id, function() {
+
+        mediaService.deletedMedia(id, function () {
             that.getPictures()
         })
     },
@@ -170,10 +156,10 @@ Page({
      */
     onLoad: function (options) {
         if (typeof options.rid == 'undefined') {
-            options.rid  =  0
+            options.rid = 0
         }
         if (typeof options.id == 'undefined') {
-            options.id  =  0
+            options.id = 0
         }
         this.setData({
             lid: options.id,

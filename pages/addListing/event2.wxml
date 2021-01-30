@@ -7,76 +7,65 @@
 	<view class="separator"></view>
 
 	<view class="cu-steps">
-        <view class="cu-item text-blue">
-            <text class="num" data-index="1"></text> Main infos
-        </view>
-        <view class="cu-item text-blue">
-            <text class="num text-blue" data-index="2"></text> Extra infos
-        </view>
-        <view class="cu-item text-blue">
-            <text class="num" data-index="3"></text> Location
-        </view>
-        <view class="cu-item">
-            <text class="num" data-index="4"></text> Completed
-        </view>
-    </view>
+		<view class="cu-item text-blue">
+			<text class="num" data-index="1"></text> Main infos
+		</view>
+		<view class="cu-item text-blue">
+			<text class="num text-blue" data-index="2"></text> Extra infos
+		</view>
+		<view class="cu-item text-blue">
+			<text class="num" data-index="3"></text> Location
+		</view>
+		<view class="cu-item">
+			<text class="num" data-index="4"></text> Completed
+		</view>
+	</view>
 	<wux-divider show-text="{{ false }}" />
 
-	<view class="cu-modal {{displayAction?'show':''}}" style="top:{{CustomBar}}px;" bindtap="onClose">
-		<view class="cu-dialog margin-bottom margin-top-xl" catchtap>
-			<view class="cu-bar bg-white text-left justify-end">
-				<view class="content text-left">
-					No place selected
-				</view>
-				<view class="action" bindtap="onClose">
-					<text class="cuIcon-close text-red"></text>
-				</view>
-			</view>
-
-			<view class="cu-list menu text-left" catchtap="actionFn">
-				<view class="cu-item" data-action="online">
-					OnLine event
-				</view>
-				<view class="cu-item" data-action="search">
-					Search and select a place
-				</view>
-				<view class="cu-item" data-action="create">
-					Create a place
-				</view>
-			</view>
+	<view class="cu-bar search bg-blue" wx:if="{{searchShow}}">
+		<view class="search-form round">
+			<text class="cuIcon-search"></text>
+			<input type="text" placeholder="Search the location and search" confirm-type="search" bindconfirm="searchListing"
+				value="{{query}}" defaultValue="{{query}}" controlled></input>
 		</view>
 	</view>
-	<view class="btn-area text-center">
-		<button bindtap="createPlace" class="cu-btn round bg-blue">
-			<text class="cuIcon-add">Create a place and link it to the event</text>
-		</button>
+	<view class="cu-list grid col-2 no-border" bindtap="actionFn" wx:else>
+		<view class="cu-item  solid-right" data-action="online">
+			<view class="cuIcon-picfill text-red iconUpload" data-action="online">
+			</view>
+			<text data-action="online">OnLine event</text>
+		</view>
+		<view class="cu-item" data-action="search">
+			<view class="cuIcon-picfill text-red iconUpload" data-action="search">
+			</view>
+			<text data-action="search">Place's event</text>
+		</view>
 	</view>
-	<wux-divider text="Or" />
 
-	<wux-search-bar wux-class="noblueSearchBar" clear focus placeholder="Write the location and search"
-		bind:confirm="searchListing" cancelText="" />
-	<view class="separator"></view>
+	<!-- <wux-search-bar wux-class="noblueSearchBar" clear focus placeholder="Write the location and search" -->
+	<!-- bind:confirm="searchListing" cancelText="" /> -->
+	<!-- <view class="separator"></view> -->
 
 	<!-- RESULTS -->
-	<view>
-		<view wx:if="{{items.places.length == 0}}">
-			Search a place for the event.
-			<view class="separator"></view>
-		</view>
-		<view wx:else class="arc-container">
-			<place wx:for="{{items.places}}" wx:key="id" wx:for-item="art" art="{{art}}" noaction
-				bindtap="selectPlaceForEvent" data-id="{{art.id}}"></place>
+	<view wx:if="{{items.places.length == 0}}">
+		<view class="grey margin-left">
+			No results
 		</view>
 	</view>
+	<view wx:else class="arc-container">
+		<place wx:for="{{items.places}}" wx:key="id" wx:for-item="art" art="{{art}}" noaction
+			bindtap="selectPlaceForEvent" data-id="{{art.id}}"></place>
+	</view>
+	<view class="separator"></view>
+	
+	<button class="cu-btn bg-blue round margin" catchtap="actionFn" data-action="create" wx:if="{{items.places.length >= 0}}">Create a place and link it
+		to the event</button>
 	<view class="separator"></view>
 
 	<wux-divider show-text="{{ false }}" />
 	<view class="btn-area text-center">
 		<button wx:if="{{s.id}}" bindtap="save" class="cu-btn round bg-blue">
 			<text>Upate the event</text>
-		</button>
-		<button wx:else bindtap="showAction" class="cu-btn round bg-blue">
-			<text>More actions</text>
 		</button>
 	</view>
 	<view class="separator"></view>

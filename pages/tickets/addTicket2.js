@@ -21,6 +21,7 @@ Page({
 
     //select a place for an event
     selectListing: function (e) {
+        app.loading()
         var ticket = wx.getStorageSync('ticket')
         ticket.related_entry = e.currentTarget.dataset.id
         wx.setStorageSync('ticket', ticket)
