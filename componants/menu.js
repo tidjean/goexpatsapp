@@ -320,10 +320,7 @@ Component({
 				var q = wx.createSelectorQuery().in(that)
 				q.select('#fixBMenu').boundingClientRect()
 				q.exec((restRect) => {
-					var a = wx.createAnimation({
-						duration: 0,
-					})
-					if (restRect.length > 0) {
+					if (restRect.length > 0 && restRect[0] != null) {
 						var h1 = restRect[0].height
 						var q = wx.createSelectorQuery().in(that)
 						q.select('#mainmenu').boundingClientRect()

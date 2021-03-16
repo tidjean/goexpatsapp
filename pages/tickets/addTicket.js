@@ -14,7 +14,6 @@ Page({
         ticket: {
             type: '',
             title: '',
-            contact: '',
             expire: '',
             conditions: '',
             point_toget: '',
@@ -159,9 +158,6 @@ Page({
             var fields = []
             if (ticket.title == '') {
                 fields.push('title')
-            }
-            if (ticket.contact == '') {
-                fields.push('Wechat ID')
             }
             if (ticket.conditions == '') {
                 fields.push('conditions')

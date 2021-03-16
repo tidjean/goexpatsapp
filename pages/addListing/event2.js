@@ -119,6 +119,7 @@ Page({
     createPlace() {
         app.loading()
         var s = wx.getStorageSync('dataPost')
+        s.placeName = this.data.query
         s.jr_eventlocation = 0
         wx.setStorageSync('dataPost', s)
         this.save()

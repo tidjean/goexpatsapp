@@ -99,19 +99,22 @@
         </view>
         <view wx:if="{{ticket.mainOwner || isAdmin}}">
             <wux-divider text="Add staff to scan/添加人员进行扫描" bindtap="addUser" />
-            <bulle wx:if="{{ticket.listUser.length}}">
-                <wux-grids col="3" bordered="{{false}}">
-                    <wux-grid wx:for="{{ticket.listUser}}" wx:key="*this" wx:for-item="userc" thumb="{{userc.userImg}}"
-                        label="{{userc.name}}" wux-class="listUser" bindtap="removeUser" data-id="{{userc.id}}" />
-                </wux-grids>
-                <view class="text-center">(click on a staff to remove him/点击用户将其删除)</view>
+            <bulle wx:if="{{ticket.listUser.length}}" padding>
+                <view class="cu-list menu">
+                    <view class="cu-item" wx:for="{{ticket.listUser}}" wx:key="*this" wx:for-item="userc">
+                        <user user="{{userc}}" catchtap="removeUser" data-id="{{userc.id}}"></user>
+                    </view>
+                    <view class="cu-item">
+                        (click on a staff to remove him/点击用户将其删除)
+                    </view>
+                </view>
             </bulle>
         </view>
     </view>
     <view class="separator"></view>
 
     <view wx:if="{{isAdmin}}">
-        <bulle>
+        <bulle padding>
             <view>Wechat id : {{ticket.contact.wechatid}}</view>
             <view>Email : {{ticket.contact.email}}</view>
             <view>Name : {{ticket.contact.name}}</view>
@@ -119,13 +122,13 @@
                 <button class="cu-btn lines-blue round" bindtap="payOwner">Pay the owner</button>
             </view>
         </bulle>
-        
+
     </view>
     <view wx:if="{{ticket.mainOwner}}">
         <view class="cu-card article no-card solids-bottom" wx:for="{{ticket.listTicket}}" wx:key="*this">
             <view class="cu-item shadow">
                 <view class="title">
-                    <view class="text-cut">{{item.user.name}} ({{item.quantity}}) 
+                    <view class="text-cut">{{item.user.name}} ({{item.quantity}})
                         <text wx:if="{{item.status == -3}}" class="cu-tag round bg-red">Refounded</text>
                         <text wx:if="{{item.paid == 1}}" class="cu-tag round bg-green">Paid</text>
                     </view>
@@ -134,8 +137,11 @@
                     <view class="desc">
                         <view class="padding-bottom-sm"> {{item.transaction_id}}</view>
                         <view>
-                            <button class="cu-btn round lines-green cuIcon-talk margin-right" bindtap="chat" data-uid="{{item.user.id}}">Chat</button>
-                            <button class="cu-btn round lines-red cuIcon-price" bindtap="refund" data-tid="{{item.transaction_id}}" wx:if="{{isAdmin && item.status != -3 && item.paid != 1 && ticket.claim == 'buy'}}">Refound</button>
+                            <button class="cu-btn round lines-green cuIcon-talk margin-right" bindtap="chat"
+                                data-uid="{{item.user.id}}">Chat</button>
+                            <button class="cu-btn round lines-red cuIcon-price" bindtap="refund"
+                                data-tid="{{item.transaction_id}}"
+                                wx:if="{{isAdmin && item.status != -3 && item.paid != 1 && ticket.claim == 'buy'}}">Refound</button>
                         </view>
                     </view>
                 </view>
@@ -152,10 +158,11 @@
         </view>
         <view class="">
             <view class="cu-list menu">
-                <view class="cu-item text-grey ">{{ticket.title}} ({{ticket.left}} left) - ¥{{ticket.price * ticket.nb / 100}}</view>
+                <view class="cu-item text-grey ">{{ticket.title}} ({{ticket.left}} left) -
+                    ¥{{ticket.price * ticket.nb / 100}}</view>
                 <view class="cu-item text-center">
-                    <wux-input-number value="1" default-value="1" min="1" max="{{ max || 1 }}" slot="footer" bind:change="onChangeNbTicket"
-                    shape="circle" style="margin:auto;"/>
+                    <wux-input-number value="1" default-value="1" min="1" max="{{ max || 1 }}" slot="footer"
+                        bind:change="onChangeNbTicket" shape="circle" style="margin:auto;" />
                 </view>
             </view>
             <button bindtap="buy" class="buy round cu-btn bg-blue margin-top">Buy</button>

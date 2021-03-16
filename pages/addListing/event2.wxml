@@ -25,7 +25,7 @@
 	<view class="cu-bar search bg-blue" wx:if="{{searchShow}}">
 		<view class="search-form round">
 			<text class="cuIcon-search"></text>
-			<input type="text" placeholder="Search the location and search" confirm-type="search" bindconfirm="searchListing"
+			<input type="text" placeholder="Search for a location" confirm-type="search" bindconfirm="searchListing"
 				value="{{query}}" defaultValue="{{query}}" controlled></input>
 		</view>
 	</view>
@@ -33,12 +33,12 @@
 		<view class="cu-item  solid-right" data-action="online">
 			<view class="cuIcon-picfill text-red iconUpload" data-action="online">
 			</view>
-			<text data-action="online">OnLine event</text>
+			<text data-action="online">Online event</text>
 		</view>
 		<view class="cu-item" data-action="search">
 			<view class="cuIcon-picfill text-red iconUpload" data-action="search">
 			</view>
-			<text data-action="search">Place's event</text>
+			<text data-action="search">Choose a location</text>
 		</view>
 	</view>
 
@@ -48,7 +48,7 @@
 
 	<!-- RESULTS -->
 	<view wx:if="{{items.places.length == 0}}">
-		<view class="grey margin-left">
+		<view class="grey margin">
 			No results
 		</view>
 	</view>
@@ -58,14 +58,13 @@
 	</view>
 	<view class="separator"></view>
 	
-	<button class="cu-btn bg-blue round margin" catchtap="actionFn" data-action="create" wx:if="{{items.places.length >= 0}}">Create a place and link it
-		to the event</button>
+	<button class="cu-btn bg-blue round margin" catchtap="actionFn" data-action="create" wx:if="{{items.places.length >= 0}}">Create the location: "{{query}}"</button>
 	<view class="separator"></view>
 
 	<wux-divider show-text="{{ false }}" />
 	<view class="btn-area text-center">
 		<button wx:if="{{s.id}}" bindtap="save" class="cu-btn round bg-blue">
-			<text>Upate the event</text>
+			<text>Update the event</text>
 		</button>
 	</view>
 	<view class="separator"></view>

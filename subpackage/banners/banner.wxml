@@ -7,6 +7,10 @@
 
 <view class="container">
     <view class="separator"></view>
+    <view class="margin">
+        <gallery gal="{{banner}}" exemple></gallery>
+    </view>
+
     <view class="charCont">
         <ec-canvas id="mychart-dom-line" canvas-id="mychart-line" ec="{{ ec }}"></ec-canvas>
     </view>
@@ -20,14 +24,14 @@
         <view class="cu-item">
             <view class="content">
                 <text>Total views: </text>
-                <view class="cu-tag round bg-green">{{banner.totalViews}}</view>
+                <view class="cu-tag round bg-blue">{{banner.totalViews}}</view>
             </view>
         </view>
         <view class="cu-item">Total spent: ¥{{banner.totalSpent}}</view>
         <view class="cu-item">
             <view class="content">
                 <text>Status: </text>
-                <view class="cu-tag round {{banner.status == 'finished'?'bg-green':'bg-red'}}">{{banner.status}}</view>
+                <view class="cu-tag round {{banner.status == 'finished'?'bg-red':'bg-green'}}">{{banner.status}}</view>
             </view>
         </view>
     </view>

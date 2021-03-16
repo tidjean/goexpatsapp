@@ -78,7 +78,7 @@
                     <text class="text-gray">Add a ticket</text>
                 </navigator>
             </view>
-            <view class="cu-item arrow">
+            <view class="cu-item arrow" wx:if="{{isAdmin}}">
                 <navigator class="content" url="/subpackage/banners/newAd">
                     <text class="cuIcon-picfill text-orange"></text>
                     <text class="text-gray">Add a banner AD <text class="cu-tag badge sellNew">NEW!</text></text>

@@ -97,13 +97,14 @@ Component({
                 }
             })
         } else {
-            var gal = {
-                title: that.data.title,
-                media: that.data.media
-            }
-            that.setData({
-                gal
-            })
+            // var gal = {
+            //     title: that.data.title,
+            //     media: that.data.media
+            // }
+            // console.log('gal,', gal)
+            // that.setData({
+            //     gal
+            // })
         }
     }
 })

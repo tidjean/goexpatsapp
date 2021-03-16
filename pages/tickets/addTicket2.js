@@ -49,19 +49,6 @@ Page({
         })
     },
 
-    //arcodeon function to collapse/uncollapse
-    arc: function (event) {
-        var that = this
-        if (that.data.activeClass == event.currentTarget.dataset.arc) {
-            that.setData({
-                activeClass: '',
-            })
-        } else {
-            that.setData({
-                activeClass: event.currentTarget.dataset.arc,
-            })
-        }
-    },
     /**
      * Lifecycle function--Called when page load
      */

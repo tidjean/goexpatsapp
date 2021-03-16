@@ -42,9 +42,6 @@
             <view class="cu-form-group">
                 <input placeholder='Title' data-field="title" bindinput="onChange"></input>
             </view>
-            <view class="cu-form-group">
-                <input placeholder='Your wechat ID' data-field="contact" bindinput="onChange"></input>
-            </view>
             <view class="cu-form-group" bindtap="openCalendar">
                 <input placeholder='Expiration date' disabled value="{{ticket.expire}}" bindtap="openCalendar"></input>
                 <text class="cuIcon-calendar text-gray"></text>

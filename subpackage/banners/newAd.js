@@ -48,7 +48,6 @@ Page({
         var that = this
         var value = e.detail.value
         that.data.a.special = value ? 1 : 0
-        console.log('pppp', that.data.a)
         that.setData({
             a: that.data.a
         })
@@ -57,13 +56,10 @@ Page({
         var that = this
         var field = e.currentTarget.dataset.field
 
-        const now = new Date()
-        var minDate = now.getTime()
-
         switch (field) {
             case 'start':
-                const now = new Date()
-                var minDate = now.getTime()
+                var now = new Date()
+                var minDate = now.setDate(now.getDate() - 1)
                 break;
             case 'end':
                 if (typeof that.data.calendar.start == 'undefined') {
@@ -263,7 +259,7 @@ Page({
             wx.showModal({
                 confirmText: 'Ok',
                 content: message,
-                showCancel: False,
+                showCancel: false,
                 title: 'Oops',
             })
         } else {

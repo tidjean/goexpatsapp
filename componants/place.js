@@ -9,7 +9,6 @@ Component({
      */
     properties: {
         art: Object,
-        number: Number,
         vote: Object,
         noaction: Boolean,
         index: {
@@ -23,7 +22,6 @@ Component({
      */
     data: {
         art: {},
-        number: 0,
         vote: {},
         noaction: false
     },
@@ -123,7 +121,7 @@ Component({
         },
         chat() {
             app.navigate2({
-                url: '/pages/messages/message?uid=' +  this.data.art.userid
+                url: '/pages/messages/message?uid=' + this.data.art.userid
             })
         }
     }
