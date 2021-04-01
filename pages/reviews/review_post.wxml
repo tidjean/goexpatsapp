@@ -8,15 +8,13 @@
     <image src="/pictures/loading.svg"></image>
 </view>
 <view class="container" wx:else>
+    <loading show="{{showLoading}}"></loading>
     <login display="{{login}}" content="Please login to manage your content." />
     <notification display="{{notification}}" redirection="{{redirection}}" anonymous="{{anonymous}}" />
     <view class="separator"></view>
 
     <form bindsubmit="formSubmit">
-        <view class="title1">
-            Title & Description:
-        </view>
-        <view class="bulle images">
+        <bulle title1="Title & Description">
             <view class="cu-form-group">
                 <input placeholder='Add title' name='title' value="{{title}}" bindinput="changeTitle"></input>
             </view>
@@ -66,62 +64,55 @@
                 </editor>
 
             </view>
-        </view>
+        </bulle>
 
-        <view class="separator"></view>
-
-        <view wx:if="{{review == 1}}">
-            <view class="title1">
-                Rating:
-            </view>
-            <view class="bulle images">
-                <wux-cell-group title="Rating">
-                    <wux-cell>
-                        Please rate the above criteria from 1 to 5.
-                        Choose zero for non relevant criteria by double tapping.
-                    </wux-cell>
-                    <wux-cell title="Environmement" hover-class="none">
-                        <wux-rater max="5" controlled slot="footer" allow-touch-move allow-clear
-                            value="{{ rating.environment }}" bind:change="bindchangeStars" id="environment" />
-                    </wux-cell>
-                    <wux-cell title="Quality" hover-class="none">
-                        <wux-rater max="5" controlled slot="footer" allow-touch-move allow-clear
-                            value="{{ rating.quality }}" bind:change="bindchangeStars" id="quality" />
-                    </wux-cell>
-                    <wux-cell title="Service" hover-class="none">
-                        <wux-rater max="5" controlled slot="footer" allow-touch-move allow-clear
-                            value="{{ rating.service }}" bind:change="bindchangeStars" id="service" />
-                    </wux-cell>
-                    <wux-cell title="Price" hover-class="none">
-                        <wux-rater max="5" controlled slot="footer" allow-touch-move allow-clear
-                            value="{{ rating.price }}" bind:change="bindchangeStars" id="price" />
-                    </wux-cell>
-                    <wux-cell title="Expatready" hover-class="none">
-                        <wux-rater max="5" controlled slot="footer" allow-touch-move allow-clear
-                            value="{{ rating.expatready }}" bind:change="bindchangeStars" id="expatready" />
-                    </wux-cell>
-                </wux-cell-group>
-            </view>
-        </view>
-        <view class="separator" wx:if="{{review}}"></view>
+        <bulle title1="Rating:" wx:if="{{review == 1}}">
+            <wux-cell-group title="Rating">
+                <wux-cell>
+                    Please rate the above criteria from 1 to 5.
+                    Choose zero for non relevant criteria by double tapping.
+                </wux-cell>
+                <wux-cell title="Environmement" hover-class="none">
+                    <wux-rater max="5" controlled slot="footer" allow-touch-move allow-clear
+                        value="{{ rating.environment }}" bind:change="bindchangeStars" id="environment" />
+                </wux-cell>
+                <wux-cell title="Quality" hover-class="none">
+                    <wux-rater max="5" controlled slot="footer" allow-touch-move allow-clear
+                        value="{{ rating.quality }}" bind:change="bindchangeStars" id="quality" />
+                </wux-cell>
+                <wux-cell title="Service" hover-class="none">
+                    <wux-rater max="5" controlled slot="footer" allow-touch-move allow-clear
+                        value="{{ rating.service }}" bind:change="bindchangeStars" id="service" />
+                </wux-cell>
+                <wux-cell title="Price" hover-class="none">
+                    <wux-rater max="5" controlled slot="footer" allow-touch-move allow-clear value="{{ rating.price }}"
+                        bind:change="bindchangeStars" id="price" />
+                </wux-cell>
+                <wux-cell title="Expatready" hover-class="none">
+                    <wux-rater max="5" controlled slot="footer" allow-touch-move allow-clear
+                        value="{{ rating.expatready }}" bind:change="bindchangeStars" id="expatready" />
+                </wux-cell>
+            </wux-cell-group>
+        </bulle>
 
         <view wx:if="{{edit}}">
             <wux-divider text="Edit gallery" bindtap="gallery" />
         </view>
         <view wx:else>
-            <view class="title1">
-                Pictures (9max):
-            </view>
-            <view class="bulle images">
-                <view wx:for="{{images}}" wx:for-item="image" wx:key="*this" class="imageCont">
-                    <image src="{{image}}" mode="aspectFill" bindtap="imageClick" data-i="{{index}}"></image>
-
+            <bulle title1="Pictures (9max):" padding>
+                <view class="grid col-3 grid-square flex-sub">
+                    <view class="bg-img" wx:for="{{images}}" wx:key="{{index}}" bindtap="ViewImage"
+                        data-i="{{images[index]}}">
+                        <image src='{{images[index]}}' mode='aspectFill'></image>
+                        <view class="cu-tag bg-red" catchtap="DelImg" data-i="{{index}}">
+                            <text class="cuIcon-close"></text>
+                        </view>
+                    </view>
+                    <view class="solids" bindtap="addPicture" wx:if="{{images.length < 9}}">
+                        <text class="cuIcon-cameraadd"></text>
+                    </view>
                 </view>
-                <view class="imageCont" bindtap='addPicture' wx:if="{{images.length < 5}}">
-                    <image mode="scaleToFill" src="/pictures/buttons/apn.png"></image>
-                </view>
-                <view wx:if="{{images.length}}">Click on the picture to remove it or display it.</view>
-            </view>
+            </bulle>
         </view>
         <view class="separator"></view>
 
@@ -130,13 +121,13 @@
                 <view class="title">Use an alias</view>
                 <switch class="blue" value="{{ s.anonymous}}" bindchange="isAnonymous"></switch>
             </view>
-            <view class="inputContnaire first left" wx:if="{{user.account != 'registered' || anonymous}}">
+            <view class="cu-form-group" wx:if="{{user.account != 'registered' || anonymous}}">
                 <input class="section padding-left" name="alias" placeholder="Enter your alias" />
             </view>
             <view class="separator"></view>
         </view>
 
-        <view class="btn-area  wux-text--center">
+        <view class="btn-area  text-center">
             <button form-type='submit' class="cu-btn round bg-blue">
                 Submit my review
             </button>

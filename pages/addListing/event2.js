@@ -7,7 +7,8 @@ Page({
      * Page initial data
      */
     data: {
-        displayAction: false
+        searchShow: false,
+        items: {}
     },
 
     //actionner of the search
@@ -118,6 +119,7 @@ Page({
     createPlace() {
         app.loading()
         var s = wx.getStorageSync('dataPost')
+        s.placeName = this.data.query
         s.jr_eventlocation = 0
         wx.setStorageSync('dataPost', s)
         this.save()
@@ -134,25 +136,13 @@ Page({
             delta: 1,
         })
     },
-    onClose() {
-        this.setData({
-            displayAction: false
-        })
-    },
-    showAction() {
-        this.setData({
-            displayAction: true
-        })
-    },
     actionFn(e) {
-        console.log('ddd', e)
         var action = e.target.dataset.action
-        this.setData({
-            displayAction: false
-        })
         switch (action) {
             case 'search':
-                this.onClose()
+                this.setData({
+                    searchShow: true
+                })
                 break;
             case 'online':
                 this.onlineEvent()

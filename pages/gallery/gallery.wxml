@@ -1,5 +1,4 @@
-<wux-notification id="wux-notification" />
-<wux-dialog id="wux-dialog" />
+<loading show="{{showLoading}}"></loading>
 
 <cu-custom isCustom bgColor="bg-blue">
     <view slot="content">
@@ -11,63 +10,47 @@
     <view class="separator"></view>
 
     <view wx:if="{{pictures.length > 0}}">
-        <wux-row>
-            <wux-col span="6">
-                Image
-            </wux-col>
-            <wux-col span="3">
-                Order
-            </wux-col>
-            <wux-col span="3">
-                Delete
-            </wux-col>
-        </wux-row>
+        <view class="flex  p-xs margin-bottom-sm mb-sm">
+            <view class="flex-treble bg-blue padding-sm margin-xs radius">Image</view>
+            <view class="flex-sub bg-blue padding-sm margin-xs radius">Order</view>
+            <view class="flex-sub bg-blue padding-sm margin-xs radius">Delete</view>
+        </view>
+
         <view class="separator"></view>
 
-        <view wx:for="{{pictures}}" wx:for-item="picture" wx:key="index">
-            <wux-row>
-                <wux-col span="6">
-                    <!-- <wux-image width="75px" height="75px" wux-class="image" shape="rounded" src="{{picture.url}}" data-index="{{index}}" bind:click="preview" loading="loading" /> -->
-                    <image class="image" src="{{picture.url}}" />
-                    <view class="cu-tag bg-red round margin-top" wx:if="{{picture.moderation == 0}}">Pending moderation</view>
-                </wux-col>
-                <wux-col span="3" bindtap="order" data-id="{{picture.id}}" data-order="{{picture.order}}">
-                    <view class="fifty">
-                        <view class="around">{{picture.order}}</view>
-                    </view>
-                </wux-col>
-                <wux-col span="3">
-                    <view class="fifty">
-                        <view class="around" bindtap="deletePicture" data-id="{{picture.id}}">
-                            <text class="cuIcon-delete"></text>
-                        </view>
-                    </view>
-                </wux-col>
-            </wux-row>
-            <view class="separator"></view>
-        </view>
-        <wux-divider show-text="{{ false }}" />
-    </view>
-
-    <!-- add images -->
-    <wux-row bindtap="uploadPictures">
-        <wux-col span="6">
-            <wux-image width="50px" height="50" height="50px" wux-class="image" shape="rounded"
-                src="/pictures/buttons/apn.png" loading="loading" />
-        </wux-col>
-        <wux-col span="3">
-            <view class="fifty">
-                <view class="around">add</view>
-            </view>
-        </wux-col>
-        <wux-col span="3">
-            <view class="fifty">
-                <view class="around text-xl">
-                    <text class="cuIcon-add"></text>
+        <view class="flex p-xs margin-bottom-sm mb-sm v-center" wx:for="{{pictures}}" wx:for-item="picture" wx:key="index">
+            <view class="flex-treble padding-sm margin-xs radius">
+                <image class="image" src="{{picture.url}}" />
+                <view class="cu-tag bg-red round margin-top" wx:if="{{picture.moderation == 0}}">Pending moderation
                 </view>
             </view>
-        </wux-col>
-    </wux-row>
+            <view class="flex-sub padding-sm margin-xs radius">
+                <input class="bg-grey radius" type="number" bindblur="order" bindconfirm="order" data-id="{{picture.id}}"
+                data-order="{{picture.order}}" value="{{picture.order}}"></input>
+            </view>
+            <view class="flex-sub padding-sm margin-xs radius">
+                <view bindtap="deletePicture" data-id="{{picture.id}}">
+                    <button class="cu-btn bg-grey cuIcon-delete"></button>
+                </view>
+            </view>
+        </view>
+
+        <view class="separator"></view>
+    </view>
+    <wux-divider show-text="{{ false }}" />
+
+    <!-- add images -->
+    <view class="flex p-xs margin-bottom-sm mb-sm" bindtap="uploadPictures">
+        <view class="flex-treble padding-sm margin-xs radius">
+            <button class="cu-btn bg-grey cuIcon-cameraadd text-xl"></button>
+        </view>
+        <view class="flex-sub padding-sm margin-xs radius">
+            <button class="cu-btn bg-grey">add</button>
+        </view>
+        <view class="flex-sub padding-sm margin-xs radius">
+            <button class="cu-btn bg-grey cuIcon-add"></button>
+        </view>
+    </view>
     <view class="separator"></view>
 
     <wux-divider text="Go back" bindtap="back" />

@@ -1,9 +1,21 @@
-<view class="gal" data-url="{{gal.url}}" bindtap="goTo">
-    <view class="gal-title">
-        <text>{{gal.title}}</text>
+<view class="gal" data-url="{{gal.link}}" bindtap="goTo" bindlongtap="adminGal">
+    <view class="bar bg-white text-center">
+        {{gal.title}}
     </view>
     <view>
-        <image class="gal-image" src="{{gal.img}}"></image>
+        <video class="gal-image" src="{{gal.media}}" autoplay show-fullscreen-btn="{{false}}" loop
+            show-progress="{{false}}" show-center-play-btn="{{false}}" show-play-btn="{{false}}" muted
+            wx:if="{{gal.mediaType == 'video'}}"></video>
+        <image class="gal-image" src="{{gal.media}}" wx:else></image>
+    </view>
+    <view class="bar2 bg-white text-right ">
+        <view class="fl text-grey">
+            Sponsored ad
+        </view>
+
+        <view class="fr" catchtap="contactSupport">
+            Create a campain
+        </view>
     </view>
 </view>
 <view class="separator"></view>

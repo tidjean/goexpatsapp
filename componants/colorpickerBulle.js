@@ -6,8 +6,7 @@ Component({
     properties: {
         show: {
             type: Boolean,
-            value: false,
-            observer: 'aferShow'
+            value: false
         },
         color: {
             type: String,
@@ -60,17 +59,6 @@ Component({
                 colorData: e.detail.colorData
             })
             that.data.change(e)
-        },
-        aferShow() {
-            // var that = this
-            // wx.createSelectorQuery().selectViewport().scrollOffset(function (res) {
-            //     var colorData = that.data.colorData
-            //     colorData.pickerData.y = res.scrollTop + 485
-            //     that.setData({
-            //         colorData
-            //     })
-            //     console.log('es', res, colorData)
-            // }).exec()
         }
     },
     ready() {

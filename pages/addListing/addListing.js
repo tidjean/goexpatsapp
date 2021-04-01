@@ -22,24 +22,13 @@ Page({
         displayjr_businesstype: false,
         loading: true,
         calendar: {},
-        times: {},
-        minChartiry:20,
+        minChartiry: 20,
         itemsCalendar: {
             options: {
                 monthNames: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
                 monthNamesShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
                 dayNames: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursay', 'Friday', 'Saturday'],
                 dayNamesShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
-            },
-            valueTime: '',
-            times: [
-                ['00', '01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', ],
-                ['00', '15', '30', '45'],
-            ],
-            toolbar: {
-                title: "Time",
-                cancelText: "Cancel",
-                confirmText: "Valid"
             },
             skip: true
         },
@@ -260,7 +249,7 @@ Page({
             }
         })
     },
-    changeDesc(e){
+    changeDesc(e) {
         var s = wx.getStorageSync('dataPost')
         s.introtext = e.detail.value
         wx.setStorageSync('dataPost', s)
@@ -321,33 +310,20 @@ Page({
             }
         })
     },
-
-    //display or delete the picture
-    imageClick: function (e) {
+    DelImg(e) {
         var that = this
-        wx.showModal({
-            title: 'Image',
-            content: 'Do you want to delete or display as full screen the picture',
-            showCancel: true,
-            cancelText: 'Delete',
-            confirmText: 'Show',
-            success: function (res) {
-                if (res.confirm) {
-                    wx.previewImage({
-                        current: that.data.images[e.currentTarget.dataset.i],
-                        urls: that.data.images,
-                    })
-                } else {
-                    var tmp = that.data.images;
-                    tmp.splice(e.currentTarget.dataset.i, 1)
-                    that.setData({
-                        images: tmp
-                    })
-                    wx.setStorageSync('images', that.data.images)
-                }
-            },
-            fail: function (res) {},
-            complete: function (res) {},
+        var tmp = that.data.images;
+        tmp.splice(e.currentTarget.dataset.i, 1)
+        that.setData({
+            images: tmp
+        })
+        wx.setStorageSync('images', that.data.images)
+    },
+    ViewImage(e) {
+        var that = this
+        wx.previewImage({
+            current: that.data.images[e.currentTarget.dataset.i],
+            urls: that.data.images,
         })
     },
     onClose() {
@@ -434,7 +410,7 @@ Page({
             }
         }
         console.log('=============', e.detail.value)
-        if (typeof s.charity.csid == 'undefined'){
+        if (typeof s.charity.csid == 'undefined') {
             s.charity.activated = e.detail.value
         }
         if (s.charity.activated) {
@@ -538,7 +514,6 @@ Page({
         classifiedService.getClassifiedType(types => {
             var s = wx.getStorageSync('dataPost')
 
-            console.log(types, s.jr_typeclas)
             if (typeof s.jr_typeclas != 'undefined') {
                 for (var i = 0; i < types.length; i++) {
                     if (s.jr_typeclas.includes(types[i].value)) {
@@ -676,8 +651,29 @@ Page({
         })
 
         if (key == 'physical-store') {
-            that.setData({
-                showMap: value
+            user.getUser(function (userData) {
+                if (typeof that.data.map == 'undefined') {
+                    var lat
+                    var long
+                    if (typeof userData.location == 'undefined' || userData.location.errMsg != 'getLocation:ok') {
+                        lat = app.globalData.center.lat
+                        long = app.globalData.center.long
+                    } else {
+                        lat = userData.location.latitude
+                        long = userData.location.longitude
+                    }
+
+                    that.setData({
+                        map: {
+                            lat,
+                            long,
+                            scale: 18
+                        }
+                    })
+                }
+                that.setData({
+                    showMap: value
+                })
             })
         }
     },
@@ -721,24 +717,22 @@ Page({
     validTime: function (e) {
         var that = this
         var field = e.currentTarget.dataset.field
-        var value = e.detail.label.replace(',', ':')
+        console.log(e)
+        var value = e.detail.value
         var s = wx.getStorageSync('dataPost')
         s[field] = value
-        that.data.times[field] = e.detail.value
 
         wx.setStorageSync('dataPost', s)
         that.setData({
             s,
-            times: that.data.times
         })
     },
     openCalendar: function (e) {
         var that = this
         var field = e.currentTarget.dataset.field
 
-        const now = new Date()
-        var minDate = now.getTime()
-        console.log(minDate)
+        var now = new Date()
+        var minDate = now.setDate(now.getDate() - 1)
 
         switch (field) {
             case 'jr_repeatingdays':
@@ -780,7 +774,6 @@ Page({
                 var d = new Date(that.data.s.jr_day2)
                 minDate = d.setDate(d.getDate() - 1)
                 break;
-
             default:
                 break;
         }
@@ -813,7 +806,6 @@ Page({
 
 
     ////////EDITOR
-
     onEditorReady() {
         const that = this
         wx.createSelectorQuery().select('#editor').context(function (res) {
@@ -861,18 +853,18 @@ Page({
 
     },
     onChangeColor(e) {
-            this.setData({
-                colorData: e.detail.colorData,
-                color: e.detail.colorData.pickerData.hex
-            })
-            this.editorCtx.format('color', e.detail.colorData.pickerData.hex)      
+        this.setData({
+            colorData: e.detail.colorData,
+            color: e.detail.colorData.pickerData.hex
+        })
+        this.editorCtx.format('color', e.detail.colorData.pickerData.hex)
     },
     onChangeColorB(e) {
-                 this.setData({
-                backgroundData: e.detail.colorData,
-                background: e.detail.colorData.pickerData.hex
-            })
-            this.editorCtx.format('backgroundColor', e.detail.colorData.pickerData.hex)
+        this.setData({
+            backgroundData: e.detail.colorData,
+            background: e.detail.colorData.pickerData.hex
+        })
+        this.editorCtx.format('backgroundColor', e.detail.colorData.pickerData.hex)
     },
     onStatusChange(e) {
         const formats = e.detail
@@ -956,7 +948,7 @@ Page({
                                     })
                                 } else if (options.type == 'sell' || s.type == 'sell') {
                                     that.getCategoryName(s.jr_categorysell)
-                                    if (typeof s.charity != 'undefined' && typeof s.charity.percentage != 'undefined'){
+                                    if (typeof s.charity != 'undefined' && typeof s.charity.percentage != 'undefined') {
                                         that.setData({
                                             minChartiry: s.charity.percentage
                                         })
@@ -1011,18 +1003,11 @@ Page({
                                     var d1 = new Date(s.jr_eventday)
                                     that.data.calendar.jr_eventday = [d1.getTime()]
 
-                                    that.data.times.jr_timestart = s.jr_timestart.split(':')
-                                    that.data.times.jr_timeend = s.jr_timeend.split(':')
-
                                     if (s.jr_multidayevent == 'yes') {
                                         var d2 = new Date(s.jr_day2)
                                         that.data.calendar.jr_day2 = [d2.getTime()]
                                         var d3 = new Date(s.jr_day3)
                                         that.data.calendar.jr_day3 = [d3.getTime()]
-                                        that.data.times.jr_timestart2 = s.jr_timestart2.split(':')
-                                        that.data.times.jr_timeend2 = s.jr_timeend2.split(':')
-                                        that.data.times.jr_timestart3 = s.jr_timestart3.split(':')
-                                        that.data.times.jr_timeend3 = s.jr_timeend3.split(':')
                                     } else if (s.jr_multidayevent == 'repeat') {
                                         var d4 = new Date(s.jr_repeatingdays)
                                         that.data.calendar.jr_repeatingdays = [d4.getTime()]
@@ -1032,7 +1017,6 @@ Page({
                                 that.setData({
                                     s,
                                     calendar: that.data.calendar,
-                                    times: that.data.times,
                                     edit: true,
                                     loading: false
                                 })
@@ -1062,16 +1046,17 @@ Page({
                             scale: 18
                         }
                     })
-                    s.location = {
-                        latitude : lat,
-                        longitude: long
-                    }
+                    // s.location = {
+                    //     latitude: lat,
+                    //     longitude: long
+                    // }
 
                     if (typeof options.type != 'undefined') {
                         s.type = options.type
 
                         if (s.type == 'event') {
-                            s.jr_multidayevent = 'no'
+                            s.jr_multidayevent = 'no',
+                                s.jr_timestart = "12:00"
                         }
                         wx.setStorageSync('dataPost', s)
                     }

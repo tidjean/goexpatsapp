@@ -8,19 +8,22 @@
 <view class="container" wx:else>
     <login display="{{login}}" content="Please login to manage your content." />
     <view class="separator"></view>
-    <wux-steps>
-        <wux-step status="process" content="Main informations"></wux-step>
-        <wux-step status="wait" content="Extra informations"></wux-step>
-        <wux-step wx:if="{{s.type == 'event'}}" status="wait" content="Location"></wux-step>
-        <wux-step status="wait" content="Completed"></wux-step>
-    </wux-steps>
+    <view class="cu-steps">
+        <view class="cu-item text-blue">
+            <text class="num " data-index="1"></text> Main infos
+        </view>
+        <view class="cu-item ">
+            <text class="num " data-index="2"></text> Extra infos
+        </view>
+        <view class="cu-item ">
+            <text class="num " data-index="3"></text> Completed
+        </view>
+    </view>
     <wux-divider show-text="{{ false }}" />
 
     <form bindsubmit="formSubmit">
-        <view class="title1">
-            Title & Description:
-        </view>
-        <view class="bulle images">
+        <bulle title1="Title & Description:">
+
             <view class="cu-form-group">
                 <input placeholder='Add title' name='title' value="{{s.title}}" bindinput="changeTitle"></input>
             </view>
@@ -65,30 +68,29 @@
                 </view>
 
                 <editor id="editor" class="ql-container" placeholder="Write your content here..." showImgSize
-                    showImgToolbar showImgResize bindstatuschange="onStatusChange" bindready="onEditorReady" bindinput="changeDescHTML">
+                    showImgToolbar showImgResize bindstatuschange="onStatusChange" bindready="onEditorReady"
+                    bindinput="changeDescHTML">
                 </editor>
             </view>
-
-        </view>
-
-        <view class="separator"></view>
+        </bulle>
 
         <view wx:if="{{!(s.contentid > 0 || s.id > 0)}}">
-            <view class="title1">
-                Pictures (9max):
-            </view>
-            <view class="bulle images">
-                <view wx:for="{{images}}" wx:for-item="image" wx:key="*this" class="imageCont">
-                    <image src="{{image}}" mode="aspectFill" bindtap="imageClick" data-i="{{index}}"></image>
+            <bulle title1="Pictures (9max):" padding>
+                <view class="grid col-3 grid-square flex-sub">
+                    <view class="bg-img" wx:for="{{images}}" wx:key="{{index}}" bindtap="ViewImage"
+                        data-i="{{images[index]}}">
+                        <image src='{{images[index]}}' mode='aspectFill'></image>
+                        <view class="cu-tag bg-red" catchtap="DelImg" data-i="{{index}}">
+                            <text class="cuIcon-close"></text>
+                        </view>
+                    </view>
+                    <view class="solids" bindtap="addPicture" wx:if="{{images.length < 9}}">
+                        <text class="cuIcon-cameraadd"></text>
+                    </view>
                 </view>
-                <view class="imageCont" bindtap='addPicture' wx:if="{{images.length < 9}}">
-                    <image mode="scaleToFill" src="/pictures/buttons/apn.png"></image>
-                </view>
-                <view wx:if="{{images.length}}">Click on the picture to remove it or display it.</view>
-            </view>
-            <view class="separator"></view>
+            </bulle>
 
-            <view class="inputContnaire first left" wx:if="{{user.account != 'registered'}}">
+            <view class="cu-form-group" wx:if="{{user.account != 'registered'}}">
                 <input class="section" name="alias" placeholder="Enter your pseudo" value="{{dataPost.title}}" />
             </view>
             <view class="separator"></view>
@@ -125,29 +127,21 @@
                 </view>
             </view>
 
-            <view class="title1">
-                Tags:
-            </view>
-            <view class="bulle">
-                <wux-cell-group>
-                    <wux-cell isLink bindtap="showMainTagPlace">
-                        <input disabled placeholder='Select main tags' value="{{mainTagsPlace}}"></input>
-                    </wux-cell>
-                    <wux-cell wx:if="{{mainTagsPlace != '' && mainTagsPlace != null}}">
-                        <view data-vindex="{{index}}" wx:for="{{subTags}}" wx:key="value" wx:for-item="tag"
-                            class="cu-tag {{tag.checked?'bg-blue' : 'line-blue'}} round margin-bottom-xs "
-                            bindtap='selectTag'>
-                            {{tag.text}}
-                        </view>
-                    </wux-cell>
-                </wux-cell-group>
-            </view>
-            <view class="separator"></view>
+            <bulle title1="Tags:">
+                <view class="cu-form-group" bindtap="showMainTagPlace">
+                    <input disabled placeholder='Select main tags' value="{{mainTagsPlace}}"></input>
+                </view>
+                <view class="cu-form-group tags">
+                    <view data-vindex="{{index}}" wx:for="{{subTags}}" wx:key="value" wx:for-item="tag"
+                        class="cu-tag {{tag.checked?'bg-blue' : 'line-blue'}} round margin-bottom-xs "
+                        bindtap='selectTag'>
+                        {{tag.text}}
+                    </view>
+                </view>
+            </bulle>
 
-            <view class="title1">
-                Location:
-            </view>
-            <view class="bulle">
+
+            <bulle title1="Location:">
                 <view class="cu-form-group">
                     <view class="title">Online business</view>
                     <switch class="blue" data-location="online-service-delivery" checked="{{ delivery }}"
@@ -168,23 +162,19 @@
                     <view class="text-center text-gray text-sm">Put the pin at the correct location</view>
                     <view class="separator"></view>
 
-                    <view class="inputContnaire first left">
+                    <view class="cu-form-group">
                         <input placeholder='Chinese Address ' bindinput="inputChange" data-name="jr_localaddress"
                             value="{{s.jr_localaddress}}"></input>
                     </view>
                 </view>
-            </view>
-            <view class="separator"></view>
+            </bulle>
         </view>
 
         <!-- EVENT FIELDS-->
         <view wx:if="{{s.type == 'event'}}">
             <wux-calendar id="wux-calendar" />
 
-            <view class="title1">
-                Date & Time:
-            </view>
-            <view class="bulle">
+            <bulle title1="Date & Time:">
                 <radio-group class="block" bindchange="changeDayEventType">
                     <view class="cu-form-group margin-top">
                         <view class="title">One-time event</view>
@@ -202,56 +192,82 @@
                             class="blue"></radio>
                     </view>
                 </radio-group>
+                <wux-divider>Day1</wux-divider>
 
-                <wux-cell-group wux-class="margin-top">
-                    <wux-cell title="Date" extra="{{ s.jr_eventday }}" bind:click="openCalendar"
-                        data-field="jr_eventday" is-link>
-                    </wux-cell>
-                    <wux-picker toolbar="{{itemsCalendar.toolbar}}" options="{{ itemsCalendar.times }}"
-                        value="{{ times.jr_timestart }}" bind:confirm="validTime" data-field="jr_timestart">
-                        <wux-cell title="Time start" is-link extra="{{ s.jr_timestart }}"></wux-cell>
-                    </wux-picker>
-                    <wux-picker toolbar="{{itemsCalendar.toolbar}}" options="{{ itemsCalendar.times }}"
-                        value="{{ times.jr_timeend  }}" bind:confirm="validTime" data-field="jr_timeend">
-                        <wux-cell title="Time end" is-link extra="{{ s.jr_timeend }}"></wux-cell>
-                    </wux-picker>
-                </wux-cell-group>
+                <view class="cu-form-group">
+                    <input placeholder='Date' disabled value="{{s.jr_eventday}}" bindtap="openCalendar"
+                        data-field="jr_eventday"></input>
+                    <text class="cuIcon-calendar text-gray"></text>
+                </view>
+                <view class="cu-form-group">
+                    <picker mode="time" value="{{s.jr_timestart}}" start="00:00" end="23:00" bindchange="validTime"
+                        data-field="jr_timestart">
+                        <view class="picker">
+                            Time start: {{s.jr_timestart}}
+                        </view>
+                    </picker>
+                </view>
+                <view class="cu-form-group">
+                    <picker mode="time" value="{{s.jr_timeend}}" start="00:00" end="23:00" bindchange="validTime"
+                        data-field="jr_timeend">
+                        <view class="picker">
+                            Time end: {{s.jr_timeend}}
+                        </view>
+                    </picker>
+                </view>
+                <view class="cu-form-group" wx:if="{{s.jr_multidayevent == 'repeat'}}">
+                    <input placeholder='Date end' disabled value="{{s.jr_repeatingdays}}" bindtap="openCalendar"
+                        data-field="jr_repeatingdays"></input>
+                    <text class="cuIcon-calendar text-gray"></text>
+                </view>
 
-                <wux-cell-group wx:if="{{s.jr_multidayevent == 'yes'}}">
-                    <wux-cell title="Date event 2" extra="{{ s.jr_day2 }}" bind:click="openCalendar"
-                        data-field="jr_day2" is-link>
-                    </wux-cell>
-                    <wux-picker toolbar="{{itemsCalendar.toolbar}}" options="{{ itemsCalendar.times }}"
-                        value="{{ times.jr_timestart2 }}" bind:confirm="validTime" data-field="jr_timestart2">
-                        <wux-cell title="Time start 2" is-link extra="{{ s.jr_timestart2 }}"></wux-cell>
-                    </wux-picker>
-                    <wux-picker toolbar="{{itemsCalendar.toolbar}}" options="{{ itemsCalendar.times }}"
-                        value="{{ times.jr_timeend2 }}" bind:confirm="validTime" data-field="jr_timeend2">
-                        <wux-cell title="Time end 2" is-link extra="{{ s.jr_timeend2 }}"></wux-cell>
-                    </wux-picker>
-                </wux-cell-group>
-
-                <wux-cell-group wx:if="{{s.jr_multidayevent == 'yes'}}">
-                    <wux-cell title="Date event 3" extra="{{ s.jr_day3 }}" bind:click="openCalendar"
-                        data-field="jr_day3" is-link>
-                    </wux-cell>
-                    <wux-picker toolbar="{{itemsCalendar.toolbar}}" options="{{ itemsCalendar.times }}"
-                        value="{{ times.jr_timestart3 }}" bind:confirm="validTime" data-field="jr_timestart3">
-                        <wux-cell title="Time start 3" is-link extra="{{ s.jr_timestart3 }}"></wux-cell>
-                    </wux-picker>
-                    <wux-picker toolbar="{{itemsCalendar.toolbar}}" options="{{ itemsCalendar.times }}"
-                        value="{{ times.jr_timeend3 }}" bind:confirm="validTime" data-field="jr_timeend3">
-                        <wux-cell title="Time end 3" is-link extra="{{ s.jr_timeend3 }}"></wux-cell>
-                    </wux-picker>
-                </wux-cell-group>
-
-                <wux-cell-group wx:if="{{s.jr_multidayevent == 'repeat'}}">
-                    <wux-cell title="Date end" extra="{{ s.jr_repeatingdays }}" bind:click="openCalendar"
-                        data-field="jr_repeatingdays" is-link>
-                    </wux-cell>
-                </wux-cell-group>
-            </view>
-            <view class="separator"></view>
+                <view wx:if="{{s.jr_multidayevent == 'yes'}}">
+                    <wux-divider>Day2</wux-divider>
+                    <view class="cu-form-group">
+                        <input placeholder='Date event 2' disabled value="{{s.jr_day2}}" bindtap="openCalendar"
+                            data-field="jr_day2"></input>
+                        <text class="cuIcon-calendar text-gray"></text>
+                    </view>
+                    <view class="cu-form-group">
+                        <picker mode="time" value="{{s.jr_timestart2}}" start="00:00" end="23:00" bindchange="validTime"
+                            data-field="jr_timestart2">
+                            <view class="picker">
+                                Time start: {{s.jr_timestart2}}
+                            </view>
+                        </picker>
+                    </view>
+                    <view class="cu-form-group">
+                        <picker mode="time" value="{{s.jr_timeend2}}" start="00:00" end="23:00" bindchange="validTime"
+                            data-field="jr_timeend2">
+                            <view class="picker">
+                                Time end: {{s.jr_timeend2}}
+                            </view>
+                        </picker>
+                    </view>
+                    <wux-divider>Day3</wux-divider>
+                    <view class="cu-form-group">
+                        <input placeholder='Date event 3' disabled value="{{s.jr_day3}}" bindtap="openCalendar"
+                            data-field="jr_day3"></input>
+                        <text class="cuIcon-calendar text-gray"></text>
+                    </view>
+                    <view class="cu-form-group">
+                        <picker mode="time" value="{{s.jr_timestart3}}" start="00:00" end="23:59" bindchange="validTime"
+                            data-field="jr_timestart3">
+                            <view class="picker">
+                                Time start: {{s.jr_timestart3}}
+                            </view>
+                        </picker>
+                    </view>
+                    <view class="cu-form-group">
+                        <picker mode="time" value="{{s.jr_timeend3}}" start="00:00" end="23:59" bindchange="validTime"
+                            data-field="jr_timeend3">
+                            <view class="picker">
+                                Time end: {{s.jr_timeend3}}
+                            </view>
+                        </picker>
+                    </view>
+                </view>
+            </bulle>
         </view>
 
         <!-- CLASSIFIED FIELDS -->
@@ -268,17 +284,11 @@
                 <view wx:if="{{!skip}}" slot="footer" class="popup__button" bindtap="onClose">OK</view>
             </wux-popup>
 
-            <view class="title1">
-                Classified type:
-            </view>
-            <view class="bulle">
-                <wux-cell-group>
-                    <wux-cell isLink bindtap="showClassifiedTypes">
-                        <input disabled placeholder='Select a type' name="category" value="{{typeclass}}"></input>
-                    </wux-cell>
-                </wux-cell-group>
-            </view>
-            <view class="separator"></view>
+            <bulle title1=" Classified type:">
+                <view class="cu-form-group" bindtap="showClassifiedTypes">
+                    <input disabled placeholder='Select a type' name="category" value="{{typeclass}}"></input>
+                </view>
+            </bulle>
         </view>
 
         <!-- SELL FIELD -->
@@ -327,48 +337,35 @@
                 <view slot="footer" class="popup__button" bindtap="onClose">OK</view>
             </wux-popup>
 
-            <view class="title1">
-                Sells informations:
-            </view>
-            <view class="bulle images">
-                <wux-cell-group>
-                    <wux-cell isLink>
-                        <input type="number" placeholder='Price' name="jr_classifiedprice" bindinput="inputChange"
-                            data-name="jr_classifiedprice" value="{{s.jr_classifiedprice}}"></input>
-                    </wux-cell>
-                    <wux-cell isLink bindtap="showCategories">
-                        <input disabled placeholder='Select a category' name="category" value="{{catName}}"></input>
-                    </wux-cell>
-                </wux-cell-group>
-            </view>
-            <view class="separator"></view>
+            <bulle title1="Sells informations:">
+                <view class="cu-form-group">
+                    <input type="number" placeholder='Price' name="jr_classifiedprice" bindinput="inputChange"
+                        data-name="jr_classifiedprice" value="{{s.jr_classifiedprice}}"></input>
+                </view>
+                <view class="cu-form-group" bindtap="showCategories">
+                    <input disabled placeholder='Select a category' name="category" value="{{catName}}"></input>
+                </view>
+            </bulle>
 
-            <view class="title1">
-                Charity:
-            </view>
-            <view class="bulle images">
+            <bulle title1="Charity:">
                 <view class="cu-form-group" bindtap="onCharity">
                     <view class="title">Share the sell with a charity</view>
-                    <switch class="red" value="{{ s.charity.activated }}" checked wx:if="{{s.id > 0 && s.charity.csid > 0}}"
-                        disabled></switch>
+                    <switch class="red" value="{{ s.charity.activated }}" checked
+                        wx:if="{{s.id > 0 && s.charity.csid > 0}}" disabled></switch>
                     <switch class="blue" value="{{ s.charity.activated }}" bindchange="onChangeCharity" wx:else>
                     </switch>
                 </view>
-            </view>
-            <view class="separator"></view>
+            </bulle>
 
-            <!-- <view class="title1">
-                Swap:
-            </view>
-            <view class="bulle images">
-                <wux-cell-group>
-                    <wux-cell title="Do you want to exange your item?" bindtap="onSwap">
-                        <wux-switch name="light" slot="footer" color="#4878c0" value="{{ s.swap.activated }}"
-                            bind:change="onChangeSwap" />
-                    </wux-cell>
-                </wux-cell-group>
-            </view>
-            <view class="separator"></view> -->
+            <!-- 
+                 <bulle title1="Swap:">
+                     <wux-cell-group>
+                         <wux-cell title="Do you want to exange your item?" bindtap="onSwap">
+                             <wux-switch name="light" slot="footer" color="#4878c0" value="{{ s.swap.activated }}"
+                                 bind:change="onChangeSwap" />
+                         </wux-cell>
+                     </wux-cell-group>
+            </bulle> -->
         </view>
 
         <view wx:if="{{s.type == 'review'}}">
@@ -377,7 +374,7 @@
                 <view class="title">Use an alias</view>
                 <switch class="blue" value="{{ s.anonymous}}" bindchange="isAnonymous"></switch>
             </view>
-            <view class="inputContnaire first left" wx:if="{{s.anonymous}}">
+            <view class="cu-form-group" wx:if="{{s.anonymous}}">
                 <input class="section padding-left" name="alias" placeholder="Enter your alias"
                     bindinput="changeAnonymous" />
             </view>
@@ -385,7 +382,7 @@
         </view>
 
 
-        <view class="btn-area wux-text--center">
+        <view class="btn-area text-center">
             <button form-type='submit' class="cu-btn round bg-blue">
                 Next 1/2
             </button>

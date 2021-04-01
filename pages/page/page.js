@@ -21,17 +21,14 @@ Page({
   onLoad: function(options) {
     console.log('id:::', options.id)
     var that = this
-    wx.showLoading({
-      title: 'Loading ....',
-      mask: true
-    })
+    app.loading()
     app.callApi({
       url: 'object=content&action=getArticle&id=' + options.id,
       success: function(res) {
         that.setData({
           article: res.data.obj,
         })
-        wx.hideLoading()
+        app.loading(false)
       }
     })
     app.callApi({

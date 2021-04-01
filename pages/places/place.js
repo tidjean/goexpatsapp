@@ -332,7 +332,6 @@ Page({
                     login: true
                 })
             } else {
-                wx.showNavigationBarLoading()
                 app.callApi({
                     url: 'object=place&action=vote',
                     data: data,
@@ -424,11 +423,7 @@ Page({
     },
     clearListComming: function () {
         var that = this
-        wx.showLoading({
-            title: 'Loading ....',
-            mask: true
-        })
-        wx.showNavigationBarLoading()
+        app.loading()
 
         app.callApi({
             url: 'object=place&action=planningGoClean&id=' + that.data.place.id,
@@ -494,8 +489,8 @@ Page({
         var q = wx.createSelectorQuery()
         q.select('#desc').boundingClientRect()
         q.exec((restRect) => {
-            if (restRect.length > 0) {
-                console.log('h', h)
+            if (typeof restRect != 'undefined' && restRect.length > 0) {
+                console.log(restRect)
                 var h = restRect[0].height
                 if (h > 200) {
                     that.setData({

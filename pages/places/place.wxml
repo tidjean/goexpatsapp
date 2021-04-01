@@ -1,7 +1,6 @@
 <wux-notification id="wux-notification" />
 <cu-custom isCustom isFull></cu-custom>
 <menu noShare="{{place.state}}"></menu>
-
 <reviewNotification showNoNotification="{{showNoNotification}}" askNotification="{{askNotification}}">
 </reviewNotification>
 
@@ -10,6 +9,7 @@
     <image src="/pictures/loading.svg"></image>
 </view>
 <view class="container" wx:if="{{place.id}}" bindtouchstart="checkNotification">
+    <loading show="{{showLoading}}"></loading>
     <login display="{{login}}" content="Please login to manage your content." quit />
 
     <view class='moderation1' bindtap='moderations' data-state="1" wx:if="{{user.is_admin && place.state == 0}}">
@@ -46,7 +46,7 @@
                 {{tag.text}}
             </view>
         </view>
-        <view class='bulle'>
+        <bulle>
             <view class="padding flex text-center text-grey bg-white">
                 <view class="flex flex-sub flex-direction solid-right">
                     <view class="text-xxl text-red">
@@ -105,12 +105,10 @@
                 <wux-divider show-text="{{ false }}" />
             </view>
 
-            <view class="infosBulle text-gray">
-                <wux-row wx:if="{{place.jr_telephone || place.jr_wechat}}">
-                    <wux-col span="3">
-                        <view class='label'>Contact</view>
-                    </wux-col>
-                    <wux-col span="9" class="text-gray">
+            <view class="text-gray">
+                <view wx:if="{{place.jr_telephone || place.jr_wechat}}" class="flex margin-bottom-xs">
+                    <view class="flex-sub text-right">Contact</view>
+                    <view class="flex-twice">
                         <view class="infos" wx:if="{{place.created_by > 0}}" bindtap="talk">
                             <text class="cuIcon-message margin-lr-xs text-green"></text>
                             Start to talk
@@ -123,19 +121,18 @@
                             <text class="cuIcon-weixin margin-lr-xs text-green"></text>
                             {{place.jr_wechat}}
                         </view>
-                    </wux-col>
-                </wux-row>
-                <wux-row wx:if="{{place.jr_workinghours}}">
-                    <wux-col span="3">
-                        <view class='label'>Open hour</view>
-                    </wux-col>
-                    <wux-col span="9">
+                    </view>
+                </view>
+
+                <view wx:if="{{place.jr_workinghours}}" class="flex p-xs margin-bottom-sm mb-sm">
+                    <view class="flex-sub text-right">Open hour</view>
+                    <view class="flex-twice">
                         <view class="infos">
                             <text class="cuIcon-time margin-lr-xs text-yellow"></text>
                             {{place.jr_workinghours}}
                         </view>
-                    </wux-col>
-                </wux-row>
+                    </view>
+                </view>
             </view>
             <wux-divider show-text="{{ false }}" />
 
@@ -154,11 +151,10 @@
                     <text class="cuIcon-ticket"></text><text class="text-sm">Offer a discount or a fidelity card</text>
                 </button>
             </view>
-        </view>
-        <view class="separator"></view>
+        </bulle>
         <!-- end first bull -->
 
-        <ticket wx:for="{{place.tickets}}" wx:key="ticket.id" wx:for-item="ticket" ticket="{{ticket}}"></ticket>
+        <ticket wx:for="{{place.tickets}}" wx:key="id" wx:for-item="ticket" ticket="{{ticket}}"></ticket>
         <!-- <ticket ticket="{{place.ticket}}" wx:if="{{place.ticket != null}}"></ticket>
         <wux-accordion-group accordion wx:if="{{place.tickets.length > 0}}">
             <wux-accordion title="More tickets ({{place.tickets.length}})" wux-class="accordionNoPadding">
@@ -166,40 +162,26 @@
         </wux-accordion-group> -->
         <view class="separator"></view>
 
-        <view id="attendingC">
-            <view wx:if="{{place.userComming.length > 0}}" bindtap="uncollapseAttending">
-                <view class="title1" wx:if="{{place.userComming.length == 1}}">
-                    1 member fan
-                </view>
-                <view class="title1" wx:if="{{place.userComming.length > 1}}">
-                    {{place.userComming.length}} members fans
-                </view>
-                <view class="title2" wx:if="{{classColapseAttending != 'open'}}">
-                    click to show all
-                </view>
-                <view class="title2" wx:if="{{classColapseAttending == 'open'}}">
-                    Show only the picture
-                </view>
-
-                <!-- CLEAR ATTENDING PEOPLE LIST -->
-                <view id="attending" class="bulle attending {{classColapseAttending}}">
-                    <view class="cu-avatar-group" wx:if="{{classColapseAttending == 'close'}}">
-                        <view wx:for="{{place.userComming}}" wx:key="*this" wx:for-item="userc"
-                            class="cu-avatar round lg" style="background-image:url({{userc.userImg}});">
-                        </view>
-                    </view>
-                    <view catchtap wx:for="{{place.userComming}}" wx:key="*this" wx:for-item="userc" wx:if="{{classColapseAttending != 'close'}}">
-                        <user user="{{userc}}"></user>
-                        <view class="separator"></view>
+        <view wx:if="{{place.userComming.length > 0}}" bindtap="uncollapseAttending">
+            <bulle
+                title1="{{(place.userComming.length == 1)?'1 member fan':place.userComming.length + ' members fans'}}"
+                title2="{{(classColapseAttending)?'Show only the picture':'Click to show all'}}" padding>
+                <view class="cu-avatar-group" wx:if="{{classColapseAttending == 'close'}}">
+                    <view wx:for="{{place.userComming}}" wx:key="id" wx:for-item="userc" class="cu-avatar round lg"
+                        style="background-image:url({{userc.userImg}});">
                     </view>
                 </view>
-                <view class="separator"></view>
-            </view>
+                <view catchtap wx:for="{{place.userComming}}" wx:key="id" wx:for-item="userc"
+                    wx:if="{{classColapseAttending != 'close'}}">
+                    <user user="{{userc}}"></user>
+                    <view class="separator"></view>
+                </view>
+            </bulle>
         </view>
 
         <view class="separator" wx:if="{{place.votes.length > 0}}"></view>
-        <view wx:if="{{place.votes.length > 0}}" class="bulle">
-            <view wx:for="{{place.votes}}" wx:for-item="vote" wx:key="id">
+        <bulle wx:if="{{place.votes.length > 0}}" class="cu-list menu text-gray">
+            <view wx:for="{{place.votes}}" wx:for-item="vote" wx:key="id" class="padding-left">
                 Vote for : {{vote.title}}
                 <button catchtap='vote' wx:if="{{vote.myvote == null}}" data-id='{{vote.id}}'
                     class="cu-btn round bg-blue">
@@ -210,178 +192,131 @@
                 <view wx:if="{{vote.myvote != null && vote.myvote.listing_id != place.id}}" class="disable">
                     Already voted</view>
             </view>
-        </view>
+        </bulle>
         <view class="separator"></view>
 
         <view class="infos_cont">
-            <view wx:if="{{place.jr_localname || place.jr_pinyinname || place.jr_englishname}}">
-                <view class="title1">
-                    Place's name:
-                </view>
-                <view class="title2">
-                    click to copy
-                </view>
-                <view class='bulle'>
-                    <view class="cu-list menu text-gray">
-                        <view wx:if="{{place.jr_localname}}" class="cu-item arrow" bindtap="copylocalname">
-                            <view class="content">
-                                <text class="cuIcon-shop text-yellow"></text> {{place.jr_localname}}
-                            </view>
+            <bulle title1="Place's name:" title2="Click to copy"
+                wx:if="{{place.jr_localname || place.jr_pinyinname || place.jr_englishname}}">
+                <view class="cu-list menu text-gray">
+                    <view wx:if="{{place.jr_localname}}" class="cu-item arrow" bindtap="copylocalname">
+                        <view class="content">
+                            <text class="cuIcon-shop text-yellow"></text> {{place.jr_localname}}
                         </view>
-                        <view wx:if="{{place.jr_pinyinname}}" class="cu-item arrow" bindtap="copypinyinname">
-                            <view class="content">
-                                <text class="cuIcon-shop text-yellow"></text> {{place.jr_pinyinname}}
-                            </view>
+                    </view>
+                    <view wx:if="{{place.jr_pinyinname}}" class="cu-item arrow" bindtap="copypinyinname">
+                        <view class="content">
+                            <text class="cuIcon-shop text-yellow"></text> {{place.jr_pinyinname}}
                         </view>
-                        <view wx:if="{{place.jr_englishname}}" class="cu-item arrow" bindtap="copyenglishname">
-                            <view class="content">
-                                <text class="cuIcon-shop text-yellow"></text> {{place.jr_englishname}}
-                            </view>
+                    </view>
+                    <view wx:if="{{place.jr_englishname}}" class="cu-item arrow" bindtap="copyenglishname">
+                        <view class="content">
+                            <text class="cuIcon-shop text-yellow"></text> {{place.jr_englishname}}
                         </view>
                     </view>
                 </view>
-                <view class="separator"></view>
-            </view>
-            <view wx:if="{{place.jr_websiteurl || place.jr_email}}">
-                <view class="title1">
-                    Contact
-                </view>
-                <view class="title2">
-                    click to copy
-                </view>
-                <view class='bulle'>
-                    <view class="cu-list menu text-gray">
-                        <view wx:if="{{place.jr_websiteurl}}" class="cu-item arrow" bindtap="openUrl">
-                            <view class="content">
-                                <text class="cuIcon-link text-green"></text> {{place.jr_websiteurl}}
-                            </view>
-                        </view>
-                        <view wx:if="{{place.jr_email}}" class="cu-item arrow" bindtap="copyMail">
-                            <view class="content">
-                                <text class="cuIcon-mail text-green"></text> {{place.jr_email}}
-                            </view>
-                        </view>
-                    </view>
-                </view>
-                <view class="separator"></view>
-            </view>
+            </bulle>
 
-            <view wx:if='{{place.jr_englishaddress || place.jr_localaddress}}'>
-                <view class="title1">
-                    Address
-                </view>
-                <view class="title2">
-                    click to copy
-                </view>
-                <view class='bulle'>
-                    <view class="cu-list menu text-gray">
-                        <view wx:if="{{place.jr_localaddress}}" class="cu-item arrow" bindtap="copyChineseAddress">
-                            <view class="content">
-                                <text class="cuIcon-location text-blue"></text> {{place.jr_localaddress}}
-                            </view>
+            <bulle title1="Contact:" title2="Click to copy" wx:if="{{place.jr_websiteurl || place.jr_email}}">
+                <view class="cu-list menu text-gray">
+                    <view wx:if="{{place.jr_websiteurl}}" class="cu-item arrow" bindtap="openUrl">
+                        <view class="content">
+                            <text class="cuIcon-link text-green"></text> {{place.jr_websiteurl}}
                         </view>
-                        <view wx:if="{{place.jr_englishaddress}}" class="cu-item arrow" bindtap="copyPinyinAddress">
-                            <view class="content">
-                                <text class="cuIcon-location text-blue"></text> {{place.jr_englishaddress}}
-                            </view>
-                        </view>
-                        <view wx:if="{{place.jr_longitude != '' && place.jr_latitude != ''}}" class="cu-item">
-                            <view class="content text-center" catchtap="didi">
-                                <button class='didi infodidi margin-top-sm'>
-                                    <image src='/pictures/buttons/didi.png'></image>
-                                    Call a didi
-                                </button>
-                            </view>
+                    </view>
+                    <view wx:if="{{place.jr_email}}" class="cu-item arrow" bindtap="copyMail">
+                        <view class="content">
+                            <text class="cuIcon-mail text-green"></text> {{place.jr_email}}
                         </view>
                     </view>
                 </view>
-                <view class="separator"></view>
-            </view>
+            </bulle>
 
-            <view wx:if="{{place.jr_nearestsubway  || place. jr_subwayline || place.jr_distancesubway}}">
-                <view class="title1">
-                    Subway
-                </view>
-                <view class='bulle'>
-                    <view class="cu-list menu text-gray">
-                        <view wx:if="{{place.jr_nearestsubway}}" class="cu-item">
-                            <view class="content">
-                                <text class="cuIcon text-purple">M</text> {{place.jr_nearestsubway}}
-                            </view>
-                        </view>
-                        <view wx:if="{{place.jr_subwayline}}" class="cu-item">
-                            <view class="content">
-                                <text class="cuIcon text-purple">M</text> {{place.jr_subwayline}}
-                            </view>
-                        </view>
-                        <view wx:if="{{place.jr_distancesubway}}" class="cu-item">
-                            <view class="content">
-                                <text class="cuIcon-footprint text-purple"></text> {{place.jr_distancesubway}}Meters
-                            </view>
+            <bulle title1="Address:" title2="Click to copy"
+                wx:if='{{place.jr_englishaddress || place.jr_localaddress}}'>
+                <view class="cu-list menu text-gray">
+                    <view wx:if="{{place.jr_localaddress}}" class="cu-item arrow" bindtap="copyChineseAddress">
+                        <view class="content">
+                            <text class="cuIcon-location text-blue"></text> {{place.jr_localaddress}}
                         </view>
                     </view>
+                    <view wx:if="{{place.jr_englishaddress}}" class="cu-item arrow" bindtap="copyPinyinAddress">
+                        <view class="content">
+                            <text class="cuIcon-location text-blue"></text> {{place.jr_englishaddress}}
+                        </view>
+                    </view>
+                    <view wx:if="{{place.jr_longitude != '' && place.jr_latitude != ''}}" class="cu-item">
+                        <view class="content text-center" catchtap="didi">
+                            <button class='didi infodidi margin-top-sm'>
+                                <image src='/pictures/buttons/didi.png'></image>
+                                Call a didi
+                            </button>
+                        </view>
+                    </view>
+                </view>
+            </bulle>
+
+            <bulle title1="Subway:"
+                wx:if="{{(place.jr_nearestsubway && place.jr_nearestsubway != ' ') || place. jr_subwayline || place.jr_distancesubway}}">
+                <view class="cu-list menu text-gray">
+                    <view wx:if="{{place.jr_nearestsubway}}" class="cu-item">
+                        <view class="content">
+                            <text class="cuIcon text-purple">M</text> {{place.jr_nearestsubway}}
+                        </view>
+                    </view>
+                    <view wx:if="{{place.jr_subwayline}}" class="cu-item">
+                        <view class="content">
+                            <text class="cuIcon text-purple">M</text> {{place.jr_subwayline}}
+                        </view>
+                    </view>
+                    <view wx:if="{{place.jr_distancesubway}}" class="cu-item">
+                        <view class="content">
+                            <text class="cuIcon-footprint text-purple"></text> {{place.jr_distancesubway}}Meters
+                        </view>
+                    </view>
+                </view>
+            </bulle>
+
+            <bulle padding title1="Description:" wx:if='{{place.introtext}}'>
+                <view class="desc_summary {{collapse}}">
+                    <view class="overlay_desc"></view>
+                    <rich-text id="desc" nodes="{{place.introtext}}">
+                    </rich-text>
                 </view>
                 <view class="separator "></view>
-            </view>
-
-            <view wx:if='{{place.introtext}}'>
-                <view class="title1 ">
-                    <text>Description</text>
+                <view class="text-center">
+                    <button bindtap='goWechatDesc' wx:if='{{place.readmoreWechat}}' class="cu-btn round lines-blue">
+                        Read more
+                    </button>
+                    <button bindtap='uncollapse' wx:elif='{{collapse == "collapse"}}' class="cu-btn round lines-blue">
+                        Read more
+                    </button>
                 </view>
-                <view class='bulle'>
-                    <view class="desc_summary {{collapse}}">
-                        <view class="overlay_desc"></view>
-                        <rich-text id="desc" nodes="{{place.introtext}}">
-                        </rich-text>
-                    </view>
-                    <view class="separator "></view>
-                    <view class="wux-text--center">
-                        <button bindtap='goWechatDesc' wx:if='{{place.readmoreWechat}}' class="cu-btn round lines-blue">
-                            Read more
-                        </button>
-                        <button bindtap='uncollapse' wx:elif='{{collapse == "collapse"}}'
-                            class="cu-btn round lines-blue">
-                            Read more
-                        </button>
-                    </view>
-                </view>
-                <view class="separator "></view>
-            </view>
+            </bulle>
 
             <view class="map_cont " wx:if="{{place.jr_longitude != '' && place.jr_latitude != ''}}">
-                <view class="title1" bindtap='showmap'>
-                    Map
-                </view>
-                <view class="title2">
-                    click to open map
-                </view>
-                <view class="bulle ">
+                <bulle title1="Map:" title2="Click to open map">
                     <view class="mapLive ">
                         <map style="width:100%; " longitude="{{place.jr_longitude}}" latitude="{{place.jr_latitude}}"
                             markers="{{markers}}">
                         </map>
                     </view>
-                    <button class="mapButton " bindtap='showmap'>
-                        <image src='/pictures/buttons/map.png'></image>Open map
-                    </button>
-                    <button class='didi' bindtap='didi'>
-                        <image src='/pictures/buttons/didi.png'></image> Call a didi
-                    </button>
-                </view>
+                    <view class="text-center">
+                        <button class="mapButton " bindtap='showmap'>
+                            <image src='/pictures/buttons/map.png'></image>Open map
+                        </button>
+                        <button class='didi' catchtap='didi'>
+                            <image src='/pictures/buttons/didi.png'></image> Call a didi
+                        </button>
+                    </view>
+                </bulle>
             </view>
-            <view class="separator "></view>
 
             <gallery></gallery>
 
-            <view wx:if="{{place.relatedEntries.length> 0}}">
-                <view class="title1">
-                    <text>Related entries</text>
-                </view>
-                <view class="bulle">
-                    <list wx:for="{{place.relatedEntries}}" wx:key="id" wx:for-item="art" art="{{art}}"></list>
-                </view>
-            </view>
-            <view class="separator"></view>
+            <bulle title1="Related entries" wx:if="{{place.relatedEntries.length> 0}}">
+                <list wx:for="{{place.relatedEntries}}" wx:key="id" wx:for-item="art" art="{{art}}"></list>
+            </bulle>
 
             <view wx:if="{{place.events.length > 0}}">
                 <view class="title1">Upcoming events</view>

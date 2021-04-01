@@ -51,35 +51,35 @@
 }
 
 .voucher .title {
-    color: #68a042;
+    color: var(--voucher);
 }
 
 .addpoint .title {
-    color: #f6891f;
+    color: var(--addpoint);
 }
 
 .sell .title {
-    color: #2a3f88;
+    color: var(--sell);
 }
 
 .discount .title {
-    color: #c7166b;
+    color: var(--discount);
 }
 
 .voucher .title2 {
-    background: #68a042;
+    background: var(--voucher);
 }
 
 .addpoint .title2 {
-    background: #f6891f;
+    background: var(--addpoint);
 }
 
 .sell .title2 {
-    background: #2a3f88;
+    background: var(--sell);
 }
 
 .discount .title2 {
-    background: #c7166b;
+    background: var(--discount);
 }
 
 .BulleImage {
@@ -95,9 +95,7 @@
     top: calc(50% - 25rpx);
     right: 100rpx;
     height: 70rpx;
-    /* background: white; *//* border-radius: 70rpx; *//* text-align: center; *//* line-height: 70rpx; */
     width: 200rpx;
-    /* font-weight: bold; *//* box-shadow: 0rpx 4rpx 8rpx black; */
 }
 
 .buttonBuyClaim image {
@@ -175,3 +173,6 @@
     font-style: normal;
 }
 
+.buymb {
+    margin-bottom: calc(env(safe-area-inset-bottom) / 2);
+}

@@ -21,6 +21,7 @@ Page({
 
     //select a place for an event
     selectListing: function (e) {
+        app.loading()
         var ticket = wx.getStorageSync('ticket')
         ticket.related_entry = e.currentTarget.dataset.id
         wx.setStorageSync('ticket', ticket)
@@ -32,11 +33,7 @@ Page({
     searchF: function () {
         var that = this
 
-        wx.showLoading({
-            title: 'Loading ....',
-            mask: true
-        })
-        wx.showNavigationBarLoading()
+        app.loading()
 
         app.callApi({
             url: 'object=content&action=search&q=' + that.data.query,
@@ -47,25 +44,11 @@ Page({
                 })
             },
             complete: function (res) {
-                wx.hideLoading()
-                wx.hideNavigationBarLoading()
+                app.loading(false)
             },
         })
     },
 
-    //arcodeon function to collapse/uncollapse
-    arc: function (event) {
-        var that = this
-        if (that.data.activeClass == event.currentTarget.dataset.arc) {
-            that.setData({
-                activeClass: '',
-            })
-        } else {
-            that.setData({
-                activeClass: event.currentTarget.dataset.arc,
-            })
-        }
-    },
     /**
      * Lifecycle function--Called when page load
      */

@@ -1,0 +1,31 @@
+<cu-custom bgColor="bg-blue" isCustom></cu-custom>
+<menu></menu>
+
+<scroll-view scroll-y class="scrollPage">
+    <view class="UCenter-bg">
+        <view class="avatar">
+            <image wx:if="{{user.userImg != ''}}" src='{{user.userImg}}' mode="scaleToFit"></image>
+            <image wx:if="{{user.userImg == ''}}" src='{{user.avatarUrl}}' bindtap='chooseAvatar' mode="scaleToFit">
+            </image>
+            <view>{{user.name}}</view>
+        </view>
+    </view>
+</scroll-view>
+
+<view class="loading" wx:if="{{ !banners }}">
+    <view class="separator"></view>
+    <image src="/pictures/loading.svg"></image>
+</view>
+
+<view class="" wx:else>
+    <view class="separator"></view>
+    <view class="cu-list menu">
+        <navigator class="cu-item arrow solid-bottom" wx:for="{{banners}}" wx:key="id" url="/subpackage/banners/banner?id={{item.id}}">
+            <view class="content">
+                <text class="cuIcon-circlefill text-grey"></text>
+                <text class="text-grey">{{item.title}} </text>
+                <view class="cu-tag round {{item.status == 'Finished'?'bg-red':'bg-green'}}">{{item.status}}</view>
+            </view>
+        </navigator>
+    </view>
+</view>

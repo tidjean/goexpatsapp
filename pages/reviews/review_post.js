@@ -258,8 +258,7 @@ Page({
                     url: red,
                 })
             } else {
-                wx.hideLoading()
-                wx.hideNavigationBarLoading()
+                app.loading(false)
                 wx.showModal({
                     title: 'Moderation',
                     content: 'Your post will be moderate by our team before being published',
@@ -287,6 +286,22 @@ Page({
                     images: that.data.images.concat(res.tempFilePaths)
                 })
             }
+        })
+    },
+    DelImg(e) {
+        var that = this
+        var tmp = that.data.images;
+        tmp.splice(e.currentTarget.dataset.i, 1)
+        that.setData({
+            images: tmp
+        })
+        wx.setStorageSync('images', that.data.images)
+    },
+    ViewImage(e){
+        var that = this
+        wx.previewImage({
+            current: that.data.images[e.currentTarget.dataset.i],
+            urls: that.data.images,
         })
     },
     imageClick: function (e) {

@@ -1,4 +1,3 @@
-/* componants/review.wxss */
 @import "/main.wxss";
 
 .picture {

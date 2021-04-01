@@ -1,6 +1,7 @@
 <wux-notification id="wux-notification" />
 <notification display="{{notification}}" review/>
 <cu-custom bgColor="bg-blue" isCustom></cu-custom>
+<loading show="{{showLoading}}"></loading>
 
 <!-- RATING -->
 <view class="container">
@@ -35,7 +36,7 @@
 	</wux-cell-group>
 	<view class="separator"></view>
 
-	<view class="btn-area wux-text--center">
+	<view class="btn-area text-center">
 		<button bindtap='submit' class="cu-btn round bg-blue">
 			Add my review
 		</button>

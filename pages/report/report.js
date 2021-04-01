@@ -18,11 +18,7 @@ Page({
                 content: 'Please fill the description of your repport.',
             })
         }
-        wx.showNavigationBarLoading()
-        wx.showLoading({
-            title: 'Loading ....',
-            mask: true
-        })
+        app.loading()
         // var pages = getCurrentPages()
         // var pageTmp = pages[pages.length - 2];
         // var page = {
@@ -47,8 +43,7 @@ Page({
                 wx.navigateBack({
                     delta: 1,
                 })
-                wx.hideLoading()
-                wx.hideNavigationBarLoading()
+                app.loading(false)
                 wx.showToast({
                     title: 'Report sent.',
                     icon: 'success',

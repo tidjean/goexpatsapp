@@ -1,89 +1,89 @@
-<wux-notification id="wux-notification" />
 <wux-calendar id="wux-calendar" />
 <cu-custom isCustom bgColor="bg-blue"></cu-custom>
-<notification display="{{notification}}" redirection="{{redirection}}"/>
+<notification display="{{notification}}" redirection="{{redirection}}" />
 
 <view class="container">
     <menu></menu>
     <login display="{{login}}" content="Please login to manage your content." quit />
+    <view class="separator"></view>
 
     <form bindsubmit="formSubmit">
-        <wux-checkbox-group name="type" value="{{typeIndex}}" title="Type" bind:change="onChangeType">
-            <!-- <wux-checkbox title="Promo" label="Send a promo to your communauty" value="voucher" color="#5dc6a7" /> -->
-            <wux-checkbox title="Promo" label="Send a promo to your communauty" value="discount" color="#c7166b" />
-            <wux-checkbox title="Fidelity" label="Create a fidelity card" value="addpoint" color="#f6891f" />
-            <wux-checkbox title="Ticket" label="Sell limited ticket" value="sell" color="#2a3f88" />
-        </wux-checkbox-group>
-        <view class="separator"></view>
+        <bulle title1="Type">
+            <radio-group class="block" bindchange="onChangeType">
+                <view class="cu-list menu text-left">
+                    <view class="cu-item">
+                        <label class="flex justify-between align-center flex-sub">
+                            <view class="flex-sub">Send a promo to your communauty</view>
+                            <radio class="round" value="discount" checked="{{item.checked}}" class="discount"></radio>
+                        </label>
+                    </view>
+                    <view class="cu-item">
+                        <label class="flex justify-between align-center flex-sub">
+                            <view class="flex-sub">Create a fidelity card</view>
+                            <radio class="round" value="addpoint" checked="{{item.checked}}" class="addpoint"></radio>
+                        </label>
+                    </view>
+                    <view class="cu-item">
+                        <label class="flex justify-between align-center flex-sub">
+                            <view class="flex-sub">Sell limited ticket</view>
+                            <radio class="round" value="sell" checked="{{item.checked}}" class="sell"></radio>
+                        </label>
+                    </view>
+                </view>
+            </radio-group>
+        </bulle>
 
         <view class="termsConditions text-left text-sm padding-sm" wx:if="{{typeIndex[0] == 'sell'}}">
-            By submitting your ticket you accept the <text bindtap="goTAndC" class="text-blue">terms and conditions</text>
+            By submitting your ticket you accept the <text bindtap="goTAndC" class="text-blue">terms and
+                conditions</text>
         </view>
-        <view class="separator"></view>
 
-        <wux-cell-group title="Informations">
-            <wux-cell>
-                <wux-field name="title">
-                    <!-- <wux-input label="title" data-field="title" bind:change="onChange" /> -->
-                    <input placeholder="Title" data-field="title" bindinput="onChange"></input>
-                </wux-field>
-            </wux-cell>
-            <wux-cell>
-                <wux-field name="Your wechat ID">
-                    <!-- <wux-input label="title" data-field="title" bind:change="onChange" /> -->
-                    <input placeholder="Your wechat ID" data-field="contact" bindinput="onChange"></input>
-                </wux-field>
-            </wux-cell>
-            <wux-cell title="Expiration date" extra="{{ticket.expire}}" bind:click="openCalendar"></wux-cell>
-            <wux-cell>
-                <wux-field name="ticket_qttperuser">
-                    <!-- <wux-input label="Qty/user" type="number" data-field="ticket_qttperuser" bind:change="onChange" /> -->
-                    <input placeholder="Qty/user (Leave empty for unlimited)" type="number"
-                        data-field="ticket_qttperuser" bindinput="onChange"></input>
-                </wux-field>
-            </wux-cell>
-            <wux-cell wx:if="{{ticket.type != 'addpoint'}}">
-                <wux-field name="qty">
-                    <!-- <wux-input label="Qty total" type="number" data-field="quantity" bind:change="onChange" /> -->
-                    <input placeholder="Qty total (Leave empty for unlimited)" type="number" data-field="quantity"
-                        bindinput="onChange" value="{{ticket.quantity}}"></input>
-                </wux-field>
-            </wux-cell>
-            <wux-cell wx:if="{{ticket.type == 'addpoint'}}">
-                <wux-field name="point">
-                    <!-- <wux-input label="Point to get" type="number" data-field="point_toget" bind:change="onChange" /> -->
-                    <input placeholder="Point to get" type="number" data-field="point_toget"
-                        bindinput="onChange"></input>
-                </wux-field>
-            </wux-cell>
-            <wux-cell wx:if="{{ticket.type == 'sell'}}">
-                <wux-field name="price">
-                    <!-- <wux-input label="Price" type="number"  data-field="price" bind:change="onChange"/> -->
-                    <input placeholder="Price" type="number" data-field="price" bindinput="onChange"></input>
-                </wux-field>
-            </wux-cell>
-            <wux-cell title="Conditions">
-                <wux-field name="conditions">
-                    <textarea rows="3" placeholder="Write here" data-field="conditions" bindinput="onChange"
-                        wx:if="{{!calendar}}" />
-                    </wux-field>
-            </wux-cell>
-        </wux-cell-group>
-        <wux-cell-group title="Picture">
-            <wux-cell>
-                <!-- <view class="btn-area"> -->
-                <!-- <button bindtap='addPicture'>Select a picture</button> -->
-                <image bindtap='addPicture' class="imageButton" mode="scaleToFill" src="/pictures/buttons/apn.png"></image>
+        <bulle title1="Informations">
+            <view class="cu-form-group">
+                <input placeholder='Title' data-field="title" bindinput="onChange"></input>
+            </view>
+            <view class="cu-form-group" bindtap="openCalendar">
+                <input placeholder='Expiration date' disabled value="{{ticket.expire}}" bindtap="openCalendar"></input>
+                <text class="cuIcon-calendar text-gray"></text>
+            </view>
+            <view class="cu-form-group">
+                <input placeholder='Qty/user (Leave empty for unlimited)' data-field="ticket_qttperuser"
+                    bindinput="onChange" type="number"></input>
+            </view>
+            <view class="cu-form-group" wx:if="{{ticket.type != 'addpoint'}}">
+                <input placeholder='Qty total (Leave empty for unlimited)' data-field="quantity" bindinput="onChange"
+                    type="number"></input>
+            </view>
+            <view class="cu-form-group" wx:if="{{ticket.type == 'addpoint'}}">
+                <input placeholder='Point to get' type="number" data-field="point_toget" bindinput="onChange"></input>
+            </view>
+            <view class="cu-form-group" wx:if="{{ticket.type == 'sell'}}">
+                <input placeholder='Price' data-field="price" type="number" bindinput="onChange"></input>
+            </view>
+        </bulle>
 
-                <!-- </view> -->
-            </wux-cell>
-        </wux-cell-group>
+        <bulle title1="Conditions">
+            <textarea rows="3" class="padding" placeholder="Write here" data-field="conditions" bindinput="onChange"
+                wx:if="{{!calendar}}" />
+            </bulle>
 
-        <wux-cell-group title="Preview">
-            <view class="separator"></view>
+        <bulle title1="Picture">
+            <view class="cu-form-group">
+                <view class="grid col-4 grid-square flex-sub">
+                    <view class="bg-img" wx:for="{{imgList}}" wx:key="index" bindtap="ViewImage" data-url="{{imgList[index]}}">
+                        <image src='{{imgList[index]}}' mode='aspectFill'></image>
+                        <view class="cu-tag bg-red" catchtap="DelImg" data-index="{{index}}">
+                            <text class="cuIcon-close"></text>
+                        </view>
+                    </view>
+                    <view class="solids line-blue" bindtap="addPicture">
+                        <text class="cuIcon-cameraadd"></text>
+                    </view>
+                </view>
+            </view>
+        </bulle>
 
-            <ticket ticket="{{ticket}}"></ticket>
-        </wux-cell-group>
+        <ticket ticket="{{ticket}}"></ticket>
 
         <view class="btn-area text-center">
             <button wx:if="{{ticket.related_entry > 0}}" formType="submit" class="cu-btn round bg-blue">

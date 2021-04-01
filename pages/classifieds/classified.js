@@ -75,7 +75,6 @@ Page({
 		})
 	},
 	makecall: function () {
-		console.log('555555555555')
 		wx.makePhoneCall({
 			phoneNumber: this.data.classified.jr_telephoneinf
 		})
@@ -252,7 +251,7 @@ Page({
 						})
 					},
 					complete: function (res) {
-						wx.hideLoading()
+						app.loading(false)
 						wx.hideNavigationBarLoading()
 					},
 				})

@@ -83,7 +83,7 @@ Page({
 				})
 				res.data.obj.forEach(function (entry) { // Add marker for each 20 places
 					place_img = place_img + 1;
-					that.setMarker(entry.jr_longitude, entry.jr_latitude, place_img, entry.id, entry.title)
+					that.setMarker(entry.jr_longitude, entry.jr_latitude, entry.img, entry.id, entry.title)
 				})
 
 				//set the scrolling off if result less than 20
@@ -124,11 +124,8 @@ Page({
 	},
 	searchName: function (event) {
 		var that = this
-		wx.showLoading({
-			title: 'Loading ....',
-			mask: true
-		})
-		wx.showNavigationBarLoading()
+		app.loading()
+
 		that.setData({
 			page: 0,
 			next: true,
@@ -245,11 +242,16 @@ Page({
 			that.data.markers.push({
 				id: id,
 				title: title,
-				iconPath: "../../pictures/places/" + img + ".png",
+				iconPath: img,
 				latitude: latitude,
 				longitude: longitude,
 				width: 25,
-				height: 25
+				height: 25,
+				callout: {
+					content: title,
+					padding: 15,
+					display: "BYCLICK"
+				},
 			})
 			that.data.points.push({
 				latitude: latitude,
@@ -257,7 +259,7 @@ Page({
 			})
 		}
 	},
-	markertap(e) {
+	callouttap(e) {
 		if (!this.data.DrawerModalL) {
 			app.navigate2({
 				url: '../places/place?id=' + e.markerId,

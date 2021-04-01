@@ -91,14 +91,16 @@
 						{{art.claim_text}}
 					</view>
 					<view class="cu-item text-center">
-						<button class="cu-btn round cuIcon-roundcheck lines-red" bindtap="cancelClaim" data-id="{{art.claim_id}}">Cancel</button>
-						<button class="cu-btn round cuIcon-roundclose lines-green" bindtap="confirmClaim" data-id="{{art.claim_id}}">Ok</button>
+						<button class="cu-btn round cuIcon-roundcheck lines-red" bindtap="cancelClaim"
+							data-id="{{art.claim_id}}">Cancel</button>
+						<button class="cu-btn round cuIcon-roundclose lines-green" bindtap="confirmClaim"
+							data-id="{{art.claim_id}}">Ok</button>
 						<button class="cu-btn round cuIcon-roundclose lines-white" data-id="{{art.claim_id}}">.</button>
 					</view>
 				</view>
 			</view>
 		</wux-accordion>
-		
+
 		<wux-accordion title="Medias ({{entries.media.length}})">
 			<view class="cu-card article no-card solids-bottom" wx:for="{{entries.media}}" wx:key="*this">
 				<view class="cu-item shadow">
@@ -108,8 +110,10 @@
 								<image class="imageMedia" src="{{item.url}}"></image>
 							</view>
 							<view>
-								<button class="cu-btn round lines-red cuIcon-talk margin-right" bindtap="deletedMedia" data-mid="{{item.id}}">Delete</button>
-								<button wx:if="{{item.status != -3}}" class="cu-btn round lines-green cuIcon-price" bindtap="approvedMedia" data-mid="{{item.id}}">Validate</button>
+								<button class="cu-btn round lines-red cuIcon-talk margin-right" bindtap="deletedMedia"
+									data-mid="{{item.id}}">Delete</button>
+								<button wx:if="{{item.status != -3}}" class="cu-btn round lines-green cuIcon-price"
+									bindtap="approvedMedia" data-mid="{{item.id}}">Validate</button>
 							</view>
 						</view>
 					</view>
@@ -117,5 +121,6 @@
 			</view>
 		</wux-accordion>
 	</wux-accordion-group>
-	<view class="text-center text-gray text-xs margin-top-sm">4.3.3</view>
+	<navigator class="cu-btn round bg-blue margin-top" url="/subpackage/banners/adminBanner">Admin Banners</navigator>
+	<view class="text-center text-gray text-xs margin-top-sm">4.4.0</view>
 </view>

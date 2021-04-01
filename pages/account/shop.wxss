@@ -1,4 +1,3 @@
-/* pages/account/profil.wxss */
 .cu-card.article>.cu-item .content {
     padding: 0px !important;
 }

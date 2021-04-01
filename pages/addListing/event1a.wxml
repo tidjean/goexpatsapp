@@ -26,7 +26,7 @@
 	<view wx:if="{{skip}}">
 		Please enter a date for your event.
 	</view>
-	<view class="btn-area wux-text--center" wx:if="{{!skip}}">
+	<view class="btn-area text-center" wx:if="{{!skip}}">
 		<button bindtap="validEvent1" class="cu-btn round bg-blue">
 			Next 2/2
 		</button>

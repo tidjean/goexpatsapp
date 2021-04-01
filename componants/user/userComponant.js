@@ -30,7 +30,6 @@ Component({
             var q = wx.createSelectorQuery().in(that)
             q.select('#dialog-' + this.data.user.id).boundingClientRect()
             q.exec((restRect) => {
-                console.log('r', restRect)
                 if (restRect.length > 0) {
                     that.setData({
                         top: restRect[0].top - 16
@@ -44,7 +43,6 @@ Component({
             })
         },
         talk() {
-            console.log('atal')
             var that = this
             user.getUser(userData => {
                 var logged = (userData.account == 'registered') ? true : false

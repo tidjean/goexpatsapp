@@ -24,15 +24,11 @@ Page({
     onLoad: function(options) {
         var that = this
 
-        wx.showLoading({
-            title: 'Loading ....',
-            mask: true
-        })
+        app.loading()
         this.setData({
             typeIndex: options.type
         })
 
-        wx.showNavigationBarLoading()
         app.callApi({
             url: 'object=content&action=' + that.data.typeArt[that.data.typeIndex] + '&page=0',
             success: function(res) {
@@ -49,8 +45,7 @@ Page({
                     arts3: arts3,
                     arts: arts
                 })
-                wx.hideLoading()
-                wx.hideNavigationBarLoading()
+                app.loading(false)
             }
         })
     },
@@ -95,10 +90,7 @@ Page({
      */
     onReachBottom: function(event) {
         var that = this
-        wx.showLoading({
-            title: 'Loading ....',
-            mask: true
-        })
+        app.loading()
         app.callApi({
             url: 'object=content&action=' + that.data.typeArt[that.data.typeIndex] + '&page=' +
                 that.data.page,
@@ -111,7 +103,7 @@ Page({
                         arts: that.data.arts.concat(res.data.obj),
                     })
                 }
-                wx.hideLoading()
+                app.loading(false)
             }
         })
 

@@ -328,11 +328,7 @@ Page({
 
     clearListComming: function () {
         var that = this
-        wx.showLoading({
-            title: 'Loading ....',
-            mask: true
-        })
-        wx.showNavigationBarLoading()
+        app.loading()
 
         app.callApi({
             url: 'object=event&action=planningGoClean&id=' + this.data.event.id,
@@ -474,8 +470,6 @@ Page({
         console.log('id:::', options.id)
         var that = this
 
-        app.loading()
-
         that.setData({
             urlApi: app.globalData.urlApi
         })
@@ -486,8 +480,6 @@ Page({
             })
             that.getEvent(options.id, userData.wechatId)
         })
-
-
     },
 
     /**

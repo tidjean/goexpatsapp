@@ -1,5 +1,3 @@
-/* colorui/components/cu-custom.wxss */
-
 .cu-custom-full {
         position: absolute !important;
         color: white;

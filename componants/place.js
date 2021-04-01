@@ -9,7 +9,6 @@ Component({
      */
     properties: {
         art: Object,
-        number: Number,
         vote: Object,
         noaction: Boolean,
         index: {
@@ -23,7 +22,6 @@ Component({
      */
     data: {
         art: {},
-        number: 0,
         vote: {},
         noaction: false
     },
@@ -74,11 +72,7 @@ Component({
                         },
                     })
                 } else {
-                    wx.showLoading({
-                        title: 'Loading ....',
-                        mask: true
-                    })
-                    wx.showNavigationBarLoading()
+                    app.loading(false)
                     app.callApi({
                         url: 'object=place&action=vote&code=' + userData.wechatId,
                         data: data,
@@ -107,8 +101,7 @@ Component({
                         },
                         fail: function (res) {},
                         complete: function (res) {
-                            wx.hideLoading()
-                            wx.hideNavigationBarLoading()
+                            app.loading(false)
                         },
                     })
                 }
@@ -128,7 +121,7 @@ Component({
         },
         chat() {
             app.navigate2({
-                url: '/pages/messages/message?uid=' +  this.data.art.userid
+                url: '/pages/messages/message?uid=' + this.data.art.userid
             })
         }
     }

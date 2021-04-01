@@ -16,9 +16,6 @@
     margin: auto;
 }
 
-.inputContnaire {
-    background: white;
-}
 
 .btn-area {
     margin: 0px 20px;

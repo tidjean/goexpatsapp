@@ -92,19 +92,12 @@
 }
 
 .homeBtn {
-        /* width: 50px; */
         vertical-align: middle;
-        width:20vw;
+        width: calc(20vw - 12px);
         font-size: 25px !important;
         background-color: transparent !important;
-        /* display: inline-block; */
 }
 
-.search {
-        display: inline-block;
-        vertical-align: middle;
-        background-color: #ededed !important;
-}
 
 .menu_bottom .bar-menu {
         height: 45px;
@@ -164,10 +157,6 @@
         background: #ededed;
 }
 
-.wux-search-bar {
-        background-color: #ededed !important;
-}
-
 .outBox {
         position: fixed;
         top: 0px;
@@ -214,27 +203,10 @@
         transform: scale(1);
 }
 
-/* .accountMenu {
-        position: fixed;
-        width: 300px;
-        top: 50%;
-        left: 50%;
-        margin-left: 0px !important;
-        margin-right: 0px !important;
-        transition: 0.5s;
-        transform: scale(0, 0) translate(-50%, calc(-50% - 1rpx - env(safe-area-inset-bottom)));
-        z-index: 5;
-}
-
-.accountMenu.popupActive {
-        transform: scale(1, 1) translate(-50%, calc(-50% - 1rpx - env(safe-area-inset-bottom)));
-        transition: 0.5s;
-} */
 .cu-modal .cu-list {
         margin: 0px !important;
         text-align: left;
 }
-
 
 .addMenu {
         text-align: left;
@@ -267,8 +239,4 @@
 .imgAccount {
         width: 25px;
         height: 25px;
-}
-
-.wux-search-bar__cancel {
-        display:none;
 }

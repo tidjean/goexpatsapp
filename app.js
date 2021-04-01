@@ -1,5 +1,5 @@
 //app.js
-App({
+App({ 
     onLaunch: function () {
         if (wx.canIUse('getUpdateManager')) {
             const updateManager = wx.getUpdateManager()
@@ -44,7 +44,6 @@ App({
 
         wx.getSystemInfo({
             success: e => {
-                console.log(e)
                 this.globalData.StatusBar = e.statusBarHeight
                 let capsule = wx.getMenuButtonBoundingClientRect()
                 if (capsule) {
@@ -108,14 +107,17 @@ App({
     },
 
     loading(l = true) {
+        var pages = getCurrentPages()
+        var page = pages[pages.length - 1]
         if (l) {
-            wx.showLoading({
-                title: 'Loading',
-                mask: true,
+            page.setData({
+                showLoading: true
             })
             wx.showNavigationBarLoading()
         } else {
-            wx.hideLoading()
+            page.setData({
+                showLoading: false
+            })
             wx.hideNavigationBarLoading()
         }
     },
@@ -161,6 +163,16 @@ App({
         file = file.split('.')
         var extension = file[file.length - 1]
         var list = ['png', 'jpeg', 'jpg', 'gif', 'svg']
+        if (list.indexOf(extension.toLowerCase()) >= 0) {
+            return true
+        } else {
+            return false
+        }
+    },
+    checkVideoExtension(file) {
+        file = file.split('.')
+        var extension = file[file.length - 1]
+        var list = ['mp4', '3gp', 'm3u8']
         if (list.indexOf(extension.toLowerCase()) >= 0) {
             return true
         } else {

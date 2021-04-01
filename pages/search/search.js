@@ -1,5 +1,4 @@
-// pages/search/search.js
-var app = getApp()
+var listingService = require('../../services/listingService.js')
 
 Page({
 
@@ -14,52 +13,17 @@ Page({
     },
     searchF: function() {
         var that = this
-        wx.showLoading({
-            title: 'Loading ....',
-            mask: true
+        listingService.search(that.data.query, results => {
+            that.setData({
+                results
+            })
         })
-        // user.tracking(user.getUser(), '/search?q=' + that.data.query)
-        wx.showNavigationBarLoading()
-        app.callApi({
-            url: 'object=content&action=search&q=' + that.data.query,
-
-            success: function(res) {
-                that.setData({
-                    results: res.data.obj
-                })
-            },
-            complete: function(res) {
-                wx.hideLoading()
-                wx.hideNavigationBarLoading()
-            },
-        })
-
     },
     searchE: function(event) {
         this.setData({
             query: event.detail.value
         })
         this.searchF()
-    },
-
-    //arcodeon function to collapse/uncollapse
-    arc: function(event) {
-        var that = this
-        if (that.data.activeClass == event.currentTarget.dataset.arc) {
-            that.setData({
-                activeClass: '',
-            })
-        } else {
-            that.setData({
-                activeClass: event.currentTarget.dataset.arc,
-            })
-        }
-    },
-    clear() {
-        var that = this
-        that.setData({
-            query: ''
-        })
     },
     /**
      * Lifecycle function--Called when page load

@@ -131,10 +131,12 @@ Component({
     ready: function () {
         var that = this
         user.getUser(function (userData) {
-            that.data.art.is_admin = userData.is_admin
-            that.setData({
-                art: that.data.art
-            })
+            if (typeof that.data.art != 'undefined'){
+                that.data.art.is_admin = userData.is_admin
+                that.setData({
+                    art: that.data.art
+                })
+            }
         })
     }
 })

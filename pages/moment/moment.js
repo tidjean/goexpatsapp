@@ -59,16 +59,13 @@ Page({
             miniature: style,
             style: e.currentTarget.dataset.style
         })
-        wx.showLoading({
-            title: 'Loading',
-            mask: true,
-        })
+        app.loading()
         if (e.currentTarget.dataset.form) {
             that.setData({
                 form: true
             })
         }
-        wx.showNavigationBarLoading()
+        
         app.callApi({
             url: 'object=poster&action=poster1&style=' + that.data.style + '&id=' + that.data.id,
             success: function (res) {
@@ -90,11 +87,10 @@ Page({
                     })
                 })
 
-                wx.hideLoading()
-                wx.hideNavigationBarLoading()
+                app.loading(false)
             },
             fail: function (res) {
-                wx.hideLoading()
+                app.loading(false)
             }
         })
     },
@@ -284,7 +280,7 @@ Page({
         //         that.setData({
         //             miniatures: r.data.obj.urls
         //         })
-        //         wx.hideLoading()
+        //         app.loading(false)
         //         wx.hideNavigationBarLoading()
         //     }
         // })

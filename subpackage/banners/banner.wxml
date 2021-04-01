@@ -1,0 +1,59 @@
+<cu-custom bgColor="bg-blue" isCustom>
+    <view slot="content">
+        {{banner.title}}
+    </view>
+</cu-custom>
+<menu></menu>
+<loading show="{{showLoading}}"></loading>
+
+<view class="container">
+    <view class="separator"></view>
+    <view class="">
+        <gallery gal="{{banner}}" exemple></gallery>
+    </view>
+
+    <view class="cu-list grid col-3 no-border">
+        <view class="cu-item" bindtap='addPicture'>
+            <view class="cuIcon-picfill text-red iconUpload">
+            </view>
+            <text>Upload a banner</text>
+        </view>
+
+        <view class="cu-item" bindtap='addVideo'>
+            <view class="cuIcon-videofill text-green iconUpload">
+            </view>
+            <text>Upload a video (free)</text>
+        </view>
+
+        <wux-divider show-text="{{ false }}" />
+        <view class="cu-item" bindtap="hireDesigner">
+            <view class="cuIcon-servicefill text-purple iconUpload">
+            </view>
+            <text>Hire a designer</text>
+        </view>
+    </view>
+    
+    <view class="charCont">
+        <ec-canvas id="mychart-dom-line" canvas-id="mychart-line" ec="{{ ec }}"></ec-canvas>
+    </view>
+    <view class="text-center">
+        <button class="cu-btn round lines-blue margin-right" bindtap="previous"><view class="cuIcon-backwardfill"></view>Prev</button>
+        <button class="cu-btn round lines-blue" bindtap="next">Next<view class="cuIcon-play_forward_fill"></view></button>
+    </view>
+    <wux-divider show-text="{{false}}"></wux-divider>
+    <view class="cu-list menu margin-bottom">
+        <view class="cu-item">From: {{banner.start}} To: {{banner.end}}</view>
+        <view class="cu-item">
+            <view class="content">
+                <text>Total views: </text>{{banner.totalViews}}
+            </view>
+        </view>
+        <view class="cu-item">Total spent: ¥{{banner.totalSpent}}</view>
+        <view class="cu-item">
+            <view class="content">
+                <text>Status: </text>
+                <view class="cu-tag round {{banner.status == 'finished'?'bg-red':'bg-green'}}">{{banner.status}}</view>
+            </view>
+        </view>
+    </view>
+</view>

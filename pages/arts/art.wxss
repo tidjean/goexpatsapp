@@ -1,4 +1,7 @@
 /* pages/arts/art.wxss */
+.container {
+    padding: 0px;
+}
 
 .manage button {
     width: 90px;
@@ -21,6 +24,7 @@
     left: 0px;
     right: 0px;
 }
+
 .readmoreBtn {
     width: 150px;
     text-align: center;

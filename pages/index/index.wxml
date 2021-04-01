@@ -1,5 +1,4 @@
 <!--index.wxml-->
-<wux-notification id="wux-notification" />
 <cu-custom bgColor="bg-blue" isCustom>
 	<view slot="content" bindtap="showApps">
 		{{appTitle}} Goexpats <text class="cuIcon-unfold"></text>
@@ -10,8 +9,7 @@
 <view class="cu-modal {{showAppsB?'show':''}}" bindtap="onClose">
 	<view class="cu-dialog" catchtap>
 		<view class="cu-list menu text-left">
-			<view class="cu-item arrow" wx:for="{{apps}}" wx:key="appId" bindtap="gotoApp"
-				data-appId="{{item.appId}}">
+			<view class="cu-item arrow" wx:for="{{apps}}" wx:key="appId" bindtap="gotoApp" data-appId="{{item.appId}}">
 				<view class="content">
 					<text class="cuIcon-apps text-blue"></text>
 					<text class="text-gray">{{item.name}} GoExpats</text>
@@ -24,9 +22,9 @@
 	<image src="/pictures/loading.svg"></image>
 </view>
 <view wx:else>
-	
+
 	<view class="container container-index">
-		<view class="cont">
+		<!-- <view class="cont">
 			<view wx:if="{{events.length > 0}}">
 				<view class="block_list">
 					<view class="cu-bar bg-white solid-bottom">
@@ -44,25 +42,36 @@
 				</view>
 				<view class="separator"></view>
 			</view>
-		</view>
+		</view> -->
 
 		<view class="cont">
-			<gallery></gallery>
-			<view class="separator"></view>
-
 			<!-- COUPON -->
 			<view wx:if='{{coupons.length > 0}}'>
 				<view class="title">
 					Coupons
 					<text class="more" bindtap='goTickets'>More ></text>
 				</view>
-				<ticket wx:for="{{coupons}}" wx:key="id" wx:for-item="ticket" ticket='{{ticket}}'>
-				</ticket>
+				<view>
+					<!-- <ticket wx:for="{{coupons}}" wx:key="id" wx:for-item="ticket" ticket='{{ticket}}'>
+					</ticket> -->
+					<swiper class="card-swiper round-dot" indicator-dots="true" circular="true" autoplay="true"
+						interval="5000" duration="500" bindchange="cardSwiper" indicator-color="#8799a3"
+						indicator-active-color="#0081ff">
+						<swiper-item wx:for="{{coupons}}" wx:key="index" class="{{cardCur==index?'cur':''}}">
+							<view class="swiper-item">
+								<ticket ticket='{{item}}'>
+								</ticket>
+							</view>
+						</swiper-item>
+					</swiper>
+				</view>
 			</view>
 			<view class="separator"></view>
 
-			<!-- <gallery></gallery>
-			<view class="separator"></view> -->
+			<view class="">
+				<gallery></gallery>
+			</view>
+			<view class="separator"></view>
 
 			<!-- FEED -->
 			<view class="cu-bar bg-white solid-bottom">
@@ -78,6 +87,7 @@
 				<classified index wx:elif="{{f.ctype == 'classified'}}" art="{{f}}"></classified>
 				<art index wx:elif="{{f.ctype == 'article'}}" art="{{f}}"></art>
 				<review index click border wx:elif="{{f.ctype == 'review'}}" art="{{f}}"></review>
+				<event art="{{f}}" wx:elif="{{f.ctype == 'event'}}"></event>
 			</view>
 			<view class="separator"></view>
 

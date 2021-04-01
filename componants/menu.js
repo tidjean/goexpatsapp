@@ -293,6 +293,7 @@ Component({
 	ready: function () {
 		var that = this
 		var jConf = require('../appConfigLocal.js')
+
 		var base = app.globalData.urlApi
 		var imagePath = app.globalData.imagePath
 		if (typeof app.globalData.urlApi == 'undefined') {
@@ -319,10 +320,7 @@ Component({
 				var q = wx.createSelectorQuery().in(that)
 				q.select('#fixBMenu').boundingClientRect()
 				q.exec((restRect) => {
-					var a = wx.createAnimation({
-						duration: 0,
-					})
-					if (restRect.length > 0) {
+					if (restRect.length > 0 && restRect[0] != null) {
 						var h1 = restRect[0].height
 						var q = wx.createSelectorQuery().in(that)
 						q.select('#mainmenu').boundingClientRect()
@@ -347,6 +345,8 @@ Component({
 				var connected = 'connected'
 				that.setData({
 					isAdmin: userData.is_admin,
+					isOwner: userData.isOwner,
+					hasBanner: userData.hasBanner,
 					accountImg: url,
 					uid: userData.uid,
 					userName: userData.name,

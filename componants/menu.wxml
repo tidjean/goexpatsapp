@@ -25,18 +25,6 @@
     </navigator>
 </view>
 
-<!-- <view class="backgroundAccount {{displayAdd? 'popupActive':''}}" bindtap="onClose">
-</view>
-<view
-    class="cu-list menu card-menu margin-top-xl margin-bottom-xl shadow-lg radius accountMenu {{showAccountPopup? 'popupActive':''}}">
-    <view class="cu-item">
-        <view class="cu-avatar round" style="background-image:url({{accountImg}});">
-        </view>
-        <view class="content text-gray padding-left">
-            {{userName}}
-        </view>
-    </view>
-</view> -->
 <view class="cu-modal {{showAccountPopup?'show':''}}" bindtap="closePop">
     <view class="cu-dialog" catchtap>
         <view class="cu-list menu card-menu margin-top-xl margin-bottom-xl shadow-lg radius">
@@ -81,13 +69,19 @@
             <view class="cu-item arrow">
                 <navigator class="content" url="/pages/addListing/addListing?type=sell">
                     <text class="cuIcon-goodsnewfill text-red"></text>
-                    <text class="text-gray">Add a sell <text class="cu-tag badge sellNew">New !</text></text>
+                    <text class="text-gray">Add a sell</text>
                 </navigator>
             </view>
             <view class="cu-item arrow">
                 <navigator class="content" url="/pages/tickets/addTicket">
-                    <text class="cuIcon-add text-blue"></text>
+                    <text class="cuIcon-ticket text-blue"></text>
                     <text class="text-gray">Add a ticket</text>
+                </navigator>
+            </view>
+            <view class="cu-item arrow" wx:if="{{isAdmin}}">
+                <navigator class="content" url="/subpackage/banners/newAd">
+                    <text class="cuIcon-picfill text-orange"></text>
+                    <text class="text-gray">Add a banner AD <text class="cu-tag badge sellNew">NEW!</text></text>
                 </navigator>
             </view>
         </view>
@@ -95,7 +89,6 @@
 </view>
 
 <view id="fixBMenu" class="fixBMenu">
-
     <view class="cu-bar tabbar  bg-white">
         <view class="action text-gray" bindtap="openClose">
             <view class="cuIcon-list"></view>
@@ -103,7 +96,7 @@
         </view>
         <navigator open-type="reLaunch" class="action text-gray" url="/pages/classifieds/sells">
             <view class="cuIcon-shop">
-                <view class="cu-tag badge">New !</view>
+                <!-- <view class="cu-tag badge">New !</view> -->
             </view>
             Flea Market
         </navigator>
@@ -149,8 +142,6 @@
             Account
         </view>
     </view>
-
-
 </view>
 
 <login display="{{login}}" content="Please login to manage your content." quit />
@@ -165,15 +156,15 @@
     </view>
 
     <view id="submenu" class="submenu">
-        <view class="separator"></view>
-
-        <view class="line">
-            <navigator url="/pages/index/index" open-type="reLaunch" class="cu-btn cuIcon-home text-blue homeBtn">
+        <view class="cu-bar search {{market? 'marketColor':'bg-blue'}}">
+            <navigator url="/pages/index/index" open-type="reLaunch" class="cu-avatar cuIcon-home text-white homeBtn">
             </navigator>
-            <wux-search-bar clear placeholder="Search" cancelText="Cancel"
-                class="search  {{market? 'marketColorSearch':''}}" bind:confirm="search" wux-class="search" />
-            <view class="separator"></view>
+            <view class="search-form round">
+                <text class="cuIcon-search"></text>
+                <input type="text" placeholder="Search" confirm-type="search" bindconfirm="search"></input>
+            </view>
         </view>
+        <view class="separator"></view>
 
         <view class='menu text-gray'>
             <view class='line'>
@@ -289,8 +280,16 @@
             </view>
             <view class="cu-item arrow">
                 <navigator open-type="redirect" class="content" url="/pages/tickets/tikets">
-                    <text class="cuIcon-pay text-green"></text>
+                    <text class="cuIcon-pay text-blue"></text>
                     <text class="text-grey">Wallet/Promotion</text>
+                </navigator>
+            </view>
+            <!-- <view class="cu-item arrow" wx:if="{{isOwner}}"> -->
+                <view class="cu-item arrow" wx:if="{{hasBanner || isAdmin}}">
+                <navigator open-type="redirect" class="content" url="/subpackage/banners/banners">
+                    <text class="cuIcon-picfill text-yellow"></text>
+                    <text class="text-grey">My banners</text>
+                    <view class="cu-tag round bg-red sm">NEW!</view>
                 </navigator>
             </view>
         </view>
