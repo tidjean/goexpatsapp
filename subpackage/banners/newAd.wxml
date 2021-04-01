@@ -78,30 +78,30 @@
         </view>
 
 
-        <view class="cu-list grid col-2 no-border">
+        <view class="cu-list grid col-3 no-border">
             <view class="cu-item" bindtap='addPicture'>
                 <view class="cuIcon-picfill text-red iconUpload">
                 </view>
-                <text>Upload my own static deisgn (free)</text>
+                <text>Upload a banner</text>
             </view>
 
             <view class="cu-item" bindtap='addVideo'>
                 <view class="cuIcon-videofill text-green iconUpload">
                 </view>
-                <text>Upload my own video (free)</text>
+                <text>Upload a video</text>
             </view>
 
             <wux-divider show-text="{{ false }}" />
-            <view class="cu-item">
+            <view class="cu-item" bindtap="hireDesigner">
                 <view class="cuIcon-servicefill text-purple iconUpload">
                 </view>
-                <text>Hire a designer (Only ¥500)</text>
+                <text>Hire a designer</text>
             </view>
-            <view class="cu-item">
+            <!-- <view class="cu-item">
                 <view class="cuIcon-evaluate_fill text-yellow iconUpload">
                 </view>
                 <text>Use a template (free)</text>
-            </view>
+            </view> -->
         </view>
     </bulle>
 
@@ -152,6 +152,12 @@
                     <text class="text-gray">{{a.link.title}}</text>
                 </view>
             </view>
+            <!-- <view class="cu-item">
+                Or
+            </view>
+            <view class="cu-item">
+                <input placeholder='AppID' data-name='title' value="{{a.appid}}" bindinput="change"></input>
+            </view> -->
         </view>
     </bulle>
 

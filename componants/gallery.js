@@ -7,7 +7,7 @@ Component({
      */
     properties: {
         gal: {
-            type:Object,
+            type: Object,
             observer: 'changeGal'
         },
         title: String,
@@ -51,8 +51,9 @@ Component({
                     path: this.data.gal.url,
                 })
             } else {
+                console.log(this.data.gal.link)
                 app.navigate2({
-                    url: '../' + event.currentTarget.dataset.link
+                    url: this.data.gal.link
                 })
             }
         },
@@ -70,16 +71,25 @@ Component({
                 gal: that.data.gal
             })
         },
-        adminGal(){
+        adminGal() {
             var that = this
             userService.getUser(userData => {
                 if (userData.is_admin) {
                     app.navigate2({
-                        url:"/subpackage/banners/banner?id=" + that.data.gal.id
+                        url: "/subpackage/banners/banner?id=" + that.data.gal.id
                     })
                 }
             })
-        }
+        },
+        contactSupport() {
+            var messageService = require('../services/messageService.js')
+            messageService.sendMessage(app.globalData.support, "Hello, I would like to create a ad campain.", () => {
+                app.navigate2({
+                    url: '/pages/messages/message?uid=' + app.globalData.support
+                })
+            })
+
+        },
     },
     ready: function () {
         var app = getApp()

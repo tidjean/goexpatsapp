@@ -84,16 +84,14 @@
                 vote="{{vote}}"></place>
         </view>
         <view class="separator"></view>
-        <wux-row>
-            <wux-col class="text-center" span="6">
-                <button class="cu-btn round lines-blue" bindtap='previousPage' wx:if="{{page != 0}}">Previous
-                    page</button>
-            </wux-col>
 
-            <wux-col class="text-center" span="6">
-                <button class="cu-btn round lines-blue" bindtap='nextPage' wx:if="{{next}}">Next page</button>
-            </wux-col>
-        </wux-row>
+        <view class="text-center">
+            <button class="cu-btn round lines-blue margin-right" bindtap="previousPage" wx:if="{{page != 0}}">
+                <view class="cuIcon-backwardfill"></view>Prev
+            </button>
+            <button class="cu-btn round lines-blue" bindtap="nextPage">Next<view class="cuIcon-play_forward_fill"
+                    wx:if="{{next}}"></view></button>
+        </view>
     </view>
     <view class="separator"></view>
 </view>

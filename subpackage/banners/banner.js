@@ -1,4 +1,6 @@
 var galleryService = require('../../services/galleryService')
+var app = getApp()
+
 import * as echarts from '../../subpackage/banners/ec-canvas/echarts'
 
 let chart
@@ -102,7 +104,7 @@ Page({
             c = that.data.banner.data.length - 1
         }
         console.log(c)
-        
+
         var m = that.data.banner.data[c]
 
         chart.setOption({
@@ -124,6 +126,90 @@ Page({
         })
         that.setData({
             currentMonth: c,
+        })
+    },
+    addPicture() {
+        var that = this
+        wx.chooseImage({
+            count: 1,
+            sizeType: ['original', 'compressed'],
+            sourceType: ['album'],
+            success(res) {
+                var check = app.checkImageExtension(res.tempFilePaths[0])
+                if (check) {
+                    app.loading()
+                    var a = {}
+                    a.bid = that.data.banner.id
+                    a.media = res.tempFilePaths[0]
+                    a.mediaType = 'image'
+                    galleryService.editBanner(a, () => {
+                        galleryService.getBanner(that.data.banner.id, banner => {
+                            that.setData({
+                                banner,
+                                currentMonth: 0,
+                                ec: {
+                                    onInit: that.initChart
+                                }
+                            })
+                            app.loading(false)
+                        })
+                    })
+                } else {
+                    wx.showModal({
+                        title: 'Incorrect format',
+                        content: 'Please select an image (png, jpeg, jpg, gif or svg).',
+                        showCancel: false,
+                        confirmText: 'Ok',
+                    })
+                }
+
+            }
+        })
+    },
+
+    addVideo() {
+        var that = this
+        wx.chooseVideo({
+            compressed: false,
+            sourceType: ['album'],
+            success(res) {
+                var check = app.checkVideoExtension(res.tempFilePath)
+                if (check) {
+                    app.loading()
+                    var a = {}
+                    a.bid = that.data.banner.id
+                    a.media = res.tempFilePath
+                    a.mediaType = 'video'
+                    galleryService.editBanner(a, () => {
+                        galleryService.getBanner(that.data.banner.id, banner => {
+                            that.setData({
+                                banner,
+                                currentMonth: 0,
+                                ec: {
+                                    onInit: that.initChart
+                                }
+                            })
+                            app.loading(false)
+                        })
+                    })
+                } else {
+                    wx.showModal({
+                        title: 'Incorrect format',
+                        content: 'Please select an image (mp4).',
+                        showCancel: false,
+                        confirmText: 'Ok',
+                    })
+                }
+            }
+        })
+    },
+
+    hireDesigner() {
+        var messageService = require('../../services/messageService.js')
+        messageService.sendMessage(app.globalData.support, "Hello, I would like to know more about design service for a banner", () => {
+            app.navigate2({
+                url: '/pages/messages/message?uid=' + app.globalData.support
+            })
         })
     },
     /**

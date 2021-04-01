@@ -1,5 +1,5 @@
 //app.js
-App({
+App({ 
     onLaunch: function () {
         if (wx.canIUse('getUpdateManager')) {
             const updateManager = wx.getUpdateManager()

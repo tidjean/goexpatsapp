@@ -8,7 +8,6 @@ var galleryService = require('../../services/galleryService')
 var listingService = require('../../services/listingService.js')
 var userService = require('../../services/user.js')
 let chart
-let cropper = null
 
 Page({
     /**
@@ -132,21 +131,11 @@ Page({
                 if (check) {
                     that.data.a.media = res.tempFilePaths[0]
                     that.data.a.mediaType = 'image'
+                    that.data.a.media = res.tempFilePaths[0]
                     that.setData({
-                        displayCropper: true
+                        a: that.data.a
                     })
-
-                    cropper.fnInit({
-                        imagePath: res.tempFilePaths[0],
-                        debug: false,
-                        outputFileType: 'jpg',
-                        quality: 1,
-                        aspectRatio: 2.36,
-                        minBoxWidthRatio: 0.2,
-                        minBoxHeightRatio: 0.2,
-                        initialBoxWidthRatio: 0.6,
-                        initialBoxHeightRatio: 0.6
-                    });
+                    that.onClose()
                 } else {
                     wx.showModal({
                         title: 'Incorrect format',
@@ -244,7 +233,6 @@ Page({
         this.setData({
             displayContent: false,
             displayUserSearch: false,
-            displayCropper: false
         })
     },
     confirmAdd() {
@@ -329,17 +317,14 @@ Page({
         chart.setOption(option)
         return chart;
     },
-    validateCropper() {
-        var that = this
-        cropper.fnCrop({
-            success: function (res) {
-                that.data.a.media = res.tempFilePath
-                that.setData({
-                    a: that.data.a
-                })
-                that.onClose()
-            },
-        });
+    hireDesigner() {
+        var messageService = require('../../services/messageService.js')
+        messageService.sendMessage(app.globalData.support, "Hello, I would like to know more about design service for a banner", () => {
+            app.navigate2({
+                url: '/pages/messages/message?uid=' + app.globalData.support
+            })
+        })
+
     },
     /**
      * Lifecycle function--Called when page load
@@ -347,8 +332,6 @@ Page({
     onLoad: function (options) {
         var that = this
 
-        cropper = this.selectComponent('#cropper')
-        console.log('pppp', cropper)
         app.loading()
         var a = {
             nb_views: 10

@@ -68,7 +68,7 @@
 			</view>
 			<view class="separator"></view>
 
-			<view class="padding">
+			<view class="">
 				<gallery></gallery>
 			</view>
 			<view class="separator"></view>

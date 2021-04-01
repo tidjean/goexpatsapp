@@ -49,15 +49,18 @@
         "pages/account/notifications",
         "pages/classifieds/sells"
     ],
-    "subpackages": [{
-        "name": "graph",
-        "root": "subpackage/banners",
-        "pages": [
-            "newAd",
-            "banners",
-            "banner"
-        ]
-    }],
+    "subpackages": [
+        {
+            "name": "graph",
+            "root": "subpackage/banners",
+            "pages": [
+                "newAd",
+                "banners",
+                "banner",
+                "adminBanner"
+            ]
+        }
+    ],
     "window": {
         "backgroundTextStyle": "light",
         "navigationBarBackgroundColor": "#4878c0",

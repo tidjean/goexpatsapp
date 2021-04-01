@@ -346,6 +346,7 @@ Component({
 				that.setData({
 					isAdmin: userData.is_admin,
 					isOwner: userData.isOwner,
+					hasBanner: userData.hasBanner,
 					accountImg: url,
 					uid: userData.uid,
 					userName: userData.name,

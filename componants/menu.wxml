@@ -284,7 +284,8 @@
                     <text class="text-grey">Wallet/Promotion</text>
                 </navigator>
             </view>
-            <view class="cu-item arrow" wx:if="{{isOwner}}">
+            <!-- <view class="cu-item arrow" wx:if="{{isOwner}}"> -->
+                <view class="cu-item arrow" wx:if="{{hasBanner || isAdmin}}">
                 <navigator open-type="redirect" class="content" url="/subpackage/banners/banners">
                     <text class="cuIcon-picfill text-yellow"></text>
                     <text class="text-grey">My banners</text>

@@ -151,7 +151,7 @@
 </view>
 
 <view class="cu-modal bottom-modal {{showBuyNumber?'show':''}}">
-    <view class="cu-dialog">
+    <view class="cu-dialog buymb">
         <view class="cu-bar bg-white">
             <view class="action text-grey text-xl">Buy your ticket(s)</view>
             <view class="action text-red" bindtap="onClosePopupTicket">Close</view>
