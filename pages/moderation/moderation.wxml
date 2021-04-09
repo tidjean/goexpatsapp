@@ -122,5 +122,5 @@
 		</wux-accordion>
 	</wux-accordion-group>
 	<navigator class="cu-btn round bg-blue margin-top" url="/subpackage/banners/adminBanner">Admin Banners</navigator>
-	<view class="text-center text-gray text-xs margin-top-sm">4.4.0</view>
+	<view class="text-center text-gray text-xs margin-top-sm">4.4.1</view>
 </view>

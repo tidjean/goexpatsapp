@@ -1,5 +1,5 @@
 //app.js
-App({ 
+App({
     onLaunch: function () {
         if (wx.canIUse('getUpdateManager')) {
             const updateManager = wx.getUpdateManager()
@@ -18,7 +18,7 @@ App({
                             }
                         })
                     })
-                    updateManager.onUpdateFailed(function () {})
+                    updateManager.onUpdateFailed(function () { })
                 }
             })
         }
@@ -55,7 +55,7 @@ App({
             }
         })
     },
-    demo(urls, key, fnExec = function () {}) {
+    demo(urls, key, fnExec = function () { }) {
         var demo = wx.getStorageSync('Demo') || {}
         if (typeof demo[key] == 'undefined' || demo[key] != true) {
             wx.previewImage({
@@ -71,9 +71,35 @@ App({
             fnExec()
         }
     },
-    ln(key) {
-        var ln = require('../ln.json')
-        return ln.en[key]
+    getLn(key, fnExec = function () { }) {
+        var that = this
+        if (!this.globalData.askLn && !this.globalData.askedLn) {
+            this.globalData.askLn = true
+            this.callApi({
+                url: 'object=content&action=getLanguage&ln=en',
+                success: function (res) {
+                    wx.setStorageSync('ln', res.data.obj)
+                    that.globalData.askLn = false
+                    that.globalData.askedLn = true
+                    // that.refresh()
+                    that.ln(key, fnExec)
+                },
+            })
+        } else {
+            that.ln(key, fnExec)
+        }
+    },
+    ln(key, fnExec = function () { }) {
+        var ln18 = wx.getStorageSync('ln') || null
+        var that = this
+        if (ln18 == null) {
+            setTimeout(() => {
+                //get the language
+                that.getLn(key, fnExec)
+            }, 300);
+        } else {
+            fnExec(ln18[key])
+        }
     },
     getUserInfo: function (cb) {
         var that = this
@@ -100,10 +126,14 @@ App({
         if (typeof app.globalData.urlApi == 'undefined') {
             base = jConf.conf.urlApi
         }
-        user.getUser(function (userData) {
-            data.url = base + 'index.php?option=com_goexpatsapi&' + data.url + '&code=' + userData.wechatId + '&session=' + app.globalData.session
+        if (data.url == 'object=content&action=getLanguage&ln=en') {
+            data.url = base + 'index.php?option=com_goexpatsapi&' + data.url + '&session=' + app.globalData.session
             wx.request(data)
-        })
+        } else
+            user.getUser(function (userData) {
+                data.url = base + 'index.php?option=com_goexpatsapi&' + data.url + '&code=' + userData.wechatId + '&session=' + app.globalData.session
+                wx.request(data)
+            })
     },
 
     loading(l = true) {
@@ -198,6 +228,8 @@ App({
     globalData: {
         session: "",
         askUser: false,
+        askLn: false,
+        askedLn: false,
         getNotification: false,
     }
 })

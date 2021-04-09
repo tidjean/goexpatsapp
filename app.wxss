@@ -15,54 +15,54 @@ page {
 switch.voucher[checked] .wx-switch-input,
 checkbox.voucher[checked] .wx-checkbox-input,
 radio.voucher[checked] .wx-radio-input {
-	border-color: var(--voucher) !important;
+        border-color: var(--voucher) !important;
 }
 
 switch.addpoint[checked] .wx-switch-input,
 checkbox.addpoint[checked] .wx-checkbox-input,
 radio.addpoint[checked] .wx-radio-input {
-	border-color: var(--addpoint) !important;
+        border-color: var(--addpoint) !important;
 }
 
 switch.sell[checked] .wx-switch-input,
 checkbox.sell[checked] .wx-checkbox-input,
 radio.sell[checked] .wx-radio-input {
-	border-color: var(--sell) !important;
+        border-color: var(--sell) !important;
 }
 
 switch.discount[checked] .wx-switch-input,
 checkbox.discount[checked] .wx-checkbox-input,
 radio.discount[checked] .wx-radio-input {
-	border-color: var(--discount) !important;
+        border-color: var(--discount) !important;
 }
 
 
 switch.voucher[checked] .wx-switch-input.wx-switch-input-checked,
 checkbox.voucher[checked] .wx-checkbox-input,
 radio.voucher[checked] .wx-radio-input {
-	background-color: var(--voucher) !important;
-	color: var(--white) !important;
+        background-color: var(--voucher) !important;
+        color: var(--white) !important;
 }
 
 switch.addpoint[checked] .wx-switch-input.wx-switch-input-checked,
 checkbox.addpoint[checked] .wx-checkbox-input,
 radio.addpoint[checked] .wx-radio-input {
-	background-color: var(--addpoint) !important;
-	color: var(--white) !important;
+        background-color: var(--addpoint) !important;
+        color: var(--white) !important;
 }
 
 switch.sell[checked] .wx-switch-input.wx-switch-input-checked,
 checkbox.sell[checked] .wx-checkbox-input,
 radio.sell[checked] .wx-radio-input {
-	background-color: var(--sell) !important;
-	color: var(--white) !important;
+        background-color: var(--sell) !important;
+        color: var(--white) !important;
 }
 
 switch.discount[checked] .wx-switch-input.wx-switch-input-checked,
 checkbox.discount[checked] .wx-checkbox-input,
 radio.discount[checked] .wx-radio-input {
-	background-color: var(--discount) !important;
-	color: var(--white) !important;
+        background-color: var(--discount) !important;
+        color: var(--white) !important;
 }
 
 .loading {
@@ -584,4 +584,10 @@ button.didi.infodidi {
 
 .desc_summary {
         word-wrap: break-word;
+}
+
+.titleCard {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
 }

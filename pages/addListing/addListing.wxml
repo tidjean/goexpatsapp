@@ -23,18 +23,17 @@
 
     <form bindsubmit="formSubmit">
         <bulle title1="Title & Description:">
-
             <view class="cu-form-group">
                 <input placeholder='Add title' name='title' value="{{s.title}}" bindinput="changeTitle"></input>
             </view>
-            <view class="cu-form-group">
+            <view class="cu-form-group" wx:if="{{user.is_admin}}">
                 <view class="title">Full editor</view>
-                <switch class="blue" bindchange="editor"></switch>
+                <switch class="blue" checked="{{!basicEditor}}" bindchange="editor"></switch>
             </view>
             <view class="cu-form-group" wx:if="{{basicEditor}}">
                 <textarea maxlength="400" placeholder="Share with us some details" name="introtext"
                     value='{{s.introtext}}' bindinput="changeDesc">
-                        </textarea>
+                </textarea>
             </view>
             <view class='wrapper solid-top' wx:else>
                 <view class='toolbar' bindtap="format">
@@ -53,14 +52,6 @@
                     <i class="iconfont icon-fontsize {{formats.fontSize === '24px' ? 'ql-active' : ''}}"
                         data-name="fontSize" data-value="24px"></i>
 
-                    <i class="iconfont icon-text_color" data-name="color" style="border-bottom:1px solid {{color}}"></i>
-                    <i class="iconfont icon-fontbgcolor" data-name="backgroundColor"
-                        style="border-bottom:1px solid {{background}}"></i>
-
-                    <colorpickerBulle show="{{showColor}}" change="{{onChangeColor}}" rpxRatio="{{rpxRatio}}"
-                        color="{{color}}"></colorpickerBulle>
-                    <colorpickerBulle show="{{showbackground}}" change="{{onChangeColorB}}" rpxRatio="{{rpxRatio}}"
-                        color="{{background}}"></colorpickerBulle>
                     <i class="iconfont icon-wuxupailie {{formats.list === 'bullet' ? 'ql-active' : ''}}"
                         data-name="list" data-value="bullet"></i>
                     <i class="iconfont icon-fengexian" bindtap="insertDivider"></i>

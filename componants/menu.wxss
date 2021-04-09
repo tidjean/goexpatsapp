@@ -7,6 +7,10 @@
         font-size: 22rpx;
 }
 
+.menu-tag {
+        position: absolute;
+}
+
 .menu-item {
         width: 20%;
         text-align: center;
@@ -236,7 +240,51 @@
         color: white;
 }
 
+.bgMenu {
+        /* background: #00000090; */
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 1005;
+        position: fixed;
+        transform: scale(0, 0);
+        opacity: 0;
+}
+
 .imgAccount {
         width: 25px;
         height: 25px;
+}
+
+.img-switch-style {
+        height: 120rpx;
+        width: 120rpx;
+        position: fixed;
+        bottom: 250rpx;
+        right: 100rpx;
+        z-index: 1006;
+}
+
+.img-style {
+        height: 130rpx;
+        /* width: 120rpx; */
+        position: absolute;
+        bottom: 50rpx;
+        right: calc(50% - 38rpx);
+        opacity: 0;
+        text-align: center;
+        color: white;
+        z-index: 1006;
+        text-shadow: 0px 0px 3px black;
+        color: white;
+}
+
+.img-style .round {
+        box-shadow: 0px 0px 5px white;
+        font-size: 20px;
+        width: 38px;
+        margin: auto;
+        text-shadow: none;
+        color: white;
 }

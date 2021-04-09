@@ -1,6 +1,6 @@
 <view class="cu-card case" data-id="{{art.id}}" bindtap="gotoEvent">
 	<view class="cu-item shadow">
-		<view  wx:if="{{art.is_admin &&  art.state == 0}}" class="text-center padding-sm">
+		<view wx:if="{{art.is_admin &&  art.state == 0}}" class="text-center padding-sm">
 			<button class="cu-btn round margin-right" catchtap="moderation" data-state="1">
 				<text class="cuIcon-roundcheck text-green"></text>
 			</button>
@@ -32,7 +32,8 @@
 					</view>
 				</view>
 				<view class="content flex-sub">
-					<view class="text-grey"><text class="number" wx:if="{{number > 0}}">{{number}}</text>{{art.title}}
+					<view class="text-grey "><text class="number"
+							wx:if="{{number > 0}}">{{number}}</text>{{art.title}}
 					</view>
 					<view class="text-gray text-sm justify-between">
 						<view>{{art.date}}</view>

@@ -10,7 +10,7 @@ Page({
     data: {
         listing_id: 0,
         loading: false,
-        basicEditor: true,
+        basicEditor: false,
         user: {},
         images: [],
         review: false,
@@ -26,44 +26,6 @@ Page({
 
         color: '#000000',
         background: '#fffff',
-        colorData: {
-            //基础色相，即左侧色盘右上顶点的颜色，由右侧的色相条控制
-            hueData: {
-                colorStopRed: 255,
-                colorStopGreen: 0,
-                colorStopBlue: 0,
-            },
-            //选择点的信息（左侧色盘上的小圆点，即你选择的颜色）
-            pickerData: {
-                x: 0, //选择点x轴偏移量
-                y: 480, //选择点y轴偏移量
-                red: 0,
-                green: 0,
-                blue: 0,
-                hex: '#000000'
-            },
-            //色相控制条的位置
-            barY: 0
-        },
-        backgroundData: {
-            //基础色相，即左侧色盘右上顶点的颜色，由右侧的色相条控制
-            hueData: {
-                colorStopRed: 255,
-                colorStopGreen: 0,
-                colorStopBlue: 0,
-            },
-            //选择点的信息（左侧色盘上的小圆点，即你选择的颜色）
-            pickerData: {
-                x: 0, //选择点x轴偏移量
-                y: 0, //选择点y轴偏移量
-                red: 255,
-                green: 255,
-                blue: 255,
-                hex: '#ffffff'
-            },
-            //色相控制条的位置
-            barY: 0
-        },
         rpxRatio: 1
     },
     formSubmit: function (e) {
@@ -217,28 +179,10 @@ Page({
     editor(e) {
         var that = this
         var v = e.detail.value
-        wx.getSystemInfo({
-            success: function (res) {
-                if (res.platform != 'ios') {
-                    wx.showModal({
-                        confirmText: 'Ok',
-                        content: 'This is a beta option, it may crash the mini-app.',
-                        showCancel: false,
-                        title: 'Beta feature',
-                        success: () => {
-                            that.setData({
-                                basicEditor: !v
-                            })
-                        }
-                    })
-                } else {
-                    that.setData({
-                        basicEditor: !v
-                    })
-                }
-            }
-        })
 
+        that.setData({
+            basicEditor: !v
+        })
     },
     textareaChange(e) {
         this.setData({
@@ -452,7 +396,6 @@ Page({
      */
     onLoad: function (options) {
         var that = this
-
         var title = reviewService.getReview()
         if (title) {
             that.setData({

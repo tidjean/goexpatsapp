@@ -6,6 +6,8 @@
         "wux-input-number",
         "wux-slider",
         "wux-rater",
-        "wux-popup"
+        "wux-popup",
+        "wux-cell",
+        "wux-cell-group"
     ]
 }

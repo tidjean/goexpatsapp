@@ -48,7 +48,17 @@ Component({
 		support: app.globalData.support,
 		isListing: false,
 		uid: 0,
-		showShareMoment: false
+		showShareMoment: false,
+
+		//circle menu
+		isPopping: false,
+		animPlus: {},
+		animCollect: {},
+		animTranspond: {},
+		animInput: {},
+		animCloud: {},
+		animWrite: {},
+		animBg: {}
 	},
 
 	/**
@@ -159,7 +169,7 @@ Component({
 		slide(e) {
 			var that = this
 			if (!that.data.animeTop) {
-				var y = e.touches[0].clientY;
+				var y = e.touches[0].clientY
 				if (that.data.lastTouch == 0) {
 					that.setData({
 						lastTouch: e.touches[0].clientY
@@ -283,11 +293,148 @@ Component({
 				content: 'Click on the menu "..." on the top right, then click on "share on moment.',
 				showCancel: false,
 				title: 'Explain',
-				success: (result) => {},
-				fail: (res) => {},
-				complete: (res) => {},
+				success: (result) => { },
+				fail: (res) => { },
+				complete: (res) => { },
 			})
-		}
+		},
+
+		//circle menu
+		plus: function () {
+			if (!this.data.isPopping) {
+				//缩回动画
+				this.popp()
+				this.setData({
+					isPopping: false
+				})
+			} else if (this.data.isPopping) {
+				//弹出动画
+				this.takeback()
+				this.setData({
+					isPopping: true
+				})
+			}
+		},
+		popp: function () {
+			//plus顺时针旋转
+			var animationPlus = wx.createAnimation({
+				duration: 400,
+				delay: 200,
+				timingFunction: 'ease-out',
+				transformOrigin: '0  50% 0'
+			})
+			var animationcollect = wx.createAnimation({
+				duration: 400,
+				delay: 200,
+				timingFunction: 'ease-out',
+			})
+			var animationTranspond = wx.createAnimation({
+				duration: 400,
+				delay: 200,
+				timingFunction: 'ease-out',
+			})
+			var animationInput = wx.createAnimation({
+				duration: 400,
+				delay: 200,
+				timingFunction: 'ease-out',
+			})
+			var animationCloud = wx.createAnimation({
+				duration: 400,
+				delay: 200,
+				timingFunction: 'ease-out',
+				// transformOrigin: '0  50% 0'
+			})
+			var animationWrite = wx.createAnimation({
+				duration: 400,
+				delay: 200,
+				timingFunction: 'ease-out',
+			})
+			var animationBg = wx.createAnimation({
+				duration: 200,
+				timingFunction: 'ease-out',
+				// transformOrigin: '0  50% 0'
+
+			})
+
+			wx.getSystemInfo({
+				success: (result) => {
+					var width = result.windowWidth / 2
+					var widthIcone = 38 / 2
+					animationInput.translate(width * -0.9 + widthIcone, -20).rotateZ(-360).opacity(1).step()
+					animationcollect.translate(width * -0.7 + widthIcone, width * -0.3 - 20).rotateZ(-360).opacity(1).step()
+					animationPlus.translate(width * -0.35 + widthIcone, width * -0.5 - 20).rotateZ(-360).opacity(1).step()
+
+					animationTranspond.translate(width * 0.35 - widthIcone, width * -0.5 - 20).rotateZ(360).opacity(1).step()
+					animationCloud.translate(width * 0.7 - widthIcone, width * -0.3 - 20).rotateZ(360).opacity(1).step()
+					animationWrite.translate(width * 0.9 - widthIcone, -20).rotateZ(360).opacity(1).step()
+
+					animationBg.scale(1, 1).opacity(1).step()
+
+					this.setData({
+						animPlus: animationPlus.export(),
+						animCollect: animationcollect.export(),
+						animTranspond: animationTranspond.export(),
+						animInput: animationInput.export(),
+						animCloud: animationCloud.export(),
+						animWrite: animationWrite.export(),
+						animBg: animationBg.export(),
+					})
+					console.log(this.data)
+				},
+			})
+
+		},
+		//收回动画
+		takeback: function () {
+			//plus逆时针旋转
+			var animationPlus = wx.createAnimation({
+				duration: 400,
+				timingFunction: 'ease-out'
+			})
+			var animationcollect = wx.createAnimation({
+				duration: 400,
+				timingFunction: 'ease-out'
+			})
+			var animationTranspond = wx.createAnimation({
+				duration: 400,
+				timingFunction: 'ease-out'
+			})
+			var animationInput = wx.createAnimation({
+				duration: 400,
+				timingFunction: 'ease-out'
+			})
+			var animationCloud = wx.createAnimation({
+				duration: 400,
+				timingFunction: 'ease-out'
+			})
+			var animationWrite = wx.createAnimation({
+				duration: 400,
+				timingFunction: 'ease-out'
+			})
+			var animationBg = wx.createAnimation({
+				duration: 50,
+				delay: 400,
+				timingFunction: 'ease-out'
+			})
+
+			animationcollect.translate(0, 0).rotateZ(0).opacity(0).step()
+			animationTranspond.translate(0, 0).rotateZ(0).opacity(0).step()
+			animationInput.translate(0, 0).rotateZ(0).opacity(0).step()
+			animationCloud.translate(0, 0).rotateZ(0).opacity(0).step()
+			animationWrite.translate(0, 0).rotateZ(0).opacity(0).step()
+			animationPlus.translate(0, 0).rotateZ(0).opacity(0).step()
+			animationBg.scale(0).opacity(0).step()
+
+			this.setData({
+				animBg: animationBg.export(),
+				animPlus: animationPlus.export(),
+				animCollect: animationcollect.export(),
+				animTranspond: animationTranspond.export(),
+				animInput: animationInput.export(),
+				animCloud: animationCloud.export(),
+				animWrite: animationWrite.export(),
+			})
+		},
 	},
 
 	ready: function () {
@@ -302,7 +449,7 @@ Component({
 		if (typeof app.globalData.imagePath == 'undefined') {
 			imagePath = jConf.conf.imagePath
 		}
-		var url = base + imagePath + 'profile/anonymous.png';
+		var url = base + imagePath + 'profile/anonymous.png'
 		that.setData({
 			accountImg: url,
 			offset: -1000,
@@ -326,7 +473,7 @@ Component({
 						q.select('#mainmenu').boundingClientRect()
 						q.select('#submenu').boundingClientRect()
 						q.exec((restRect) => {
-							var diff = restRect[0].height + h1;
+							var diff = restRect[0].height + h1
 							that.setData({
 								offset: res.windowHeight - diff,
 								height: res.windowHeight - diff,
@@ -341,7 +488,7 @@ Component({
 
 		user.getUser(userData => {
 			if (userData.account == 'registered') {
-				var url = userData.userImg;
+				var url = userData.userImg
 				var connected = 'connected'
 				that.setData({
 					isAdmin: userData.is_admin,
@@ -367,9 +514,9 @@ Component({
 			var pages = getCurrentPages()
 			var route = pages[pages.length - 1].route
 			var options = pages[pages.length - 1].options
-			var opts = '';
+			var opts = ''
 			for (const [key, value] of Object.entries(options)) {
-				opts += key + '=' + value;
+				opts += key + '=' + value
 			}
 			// opts = opts.substring(0, opts.length - 1)
 			if (opts.length > 0) {

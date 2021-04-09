@@ -86,11 +86,21 @@ Page({
                 that.setData({
                     tickets: resT.data.obj['voucher'],
                     fidelities: resT.data.obj['addpoint'],
-                    expired: resT.data.obj['expired'],
+                    // expired: resT.data.obj['expired'],
                     discounts: resT.data.obj['discount'],
                     buyTickets: resT.data.obj['sell']
                 })
                 app.loading(false)
+
+                app.callApi({
+                    url: 'object=ticket&action=getExpired',
+                    success: function (resT) {
+                        that.setData({
+                            expired: resT.data.obj,
+                        })
+                    },
+                })
+
             },
             fail: function (res) {
                 app.loading(false)
@@ -127,7 +137,7 @@ Page({
      */
     onLoad: function (options) {
         var that = this
-       app.loading()
+        app.loading()
         if (typeof options.currentTab != 'undefined' && options.currentTab != '') {
             that.setData({
                 currentTab: options.currentTab
@@ -140,7 +150,6 @@ Page({
             })
             if (userData.account != 'registered') {
                 app.loading(false)
-
                 that.setData({
                     login: true
                 })
@@ -206,6 +215,6 @@ Page({
     /**
      * 用户点击右上角分享
      */
-    onShareAppMessage() {},
-    onShareTimeline() {}
+    onShareAppMessage() { },
+    onShareTimeline() { }
 })

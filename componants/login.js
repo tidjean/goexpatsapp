@@ -7,7 +7,9 @@ Component({
      */
     properties: {
         display: Boolean,
-        content: String,
+        content: {
+            type: String
+        },
         quit: Boolean
     },
 
@@ -16,12 +18,23 @@ Component({
      */
     data: {
         display: true,
-        content: "Please loggin to mange your content"
+        content: "LOGIN_LOGINMANAGEYOURCONTENT"
     },
 
     /**
      * Component methods
      */
+    observers: {
+        'content': function (key) {
+            var that = this
+            var app = getApp()
+            app.ln(key, str => {
+                that.setData({
+                    contentD: str
+                })
+            })
+        },
+    },
     methods: {
         bindGetUserInfo: function (e) {
             var that = this
@@ -70,6 +83,19 @@ Component({
             app.navigate2({
                 url: '/pages/page/iframe?url=https://' + domaine + '.goexpats.com/terms-and-conditions',
             })
+        },
+        translate(key = this.data.content) {
+            var app = getApp()
+            var str = app.ln(key)
+
+            if (str == null) {
+                setTimeout(() => {
+                    this.translate(key)
+                }, 500);
+            }
+            this.setData({
+                contentD: str
+            })
         }
-    }
+    },
 })

@@ -1,6 +1,7 @@
 {
     "usingComponents": {
         "wux-rater": "../../dist/rater/index",
-        "colorpickerBulle": "../../componants/colorpickerBulle"
+        "wux-cell-group": "../../dist/cell-group/index",
+        "wux-cell": "../../dist/cell/index"
     }
 }

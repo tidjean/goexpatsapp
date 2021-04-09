@@ -22,10 +22,12 @@ Component({
      */
     methods: {
         translate(key = this.data.key) {
-            var ln = require('/ln.json')
-            var ln2 = require('/ln2.json')
-            this.setData({
-                string: ln.en[key]
+            var that = this
+            var app = getApp()
+            app.ln(key, str => {
+                that.setData({
+                    string: str
+                })
             })
         }
     }

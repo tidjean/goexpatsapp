@@ -76,7 +76,7 @@
     "sitemapLocation": "sitemap.json",
     "usingComponents": {
         "login": "./componants/login",
-        "ln": "./componants/ln",
+        "ln": "./componants/ln/ln",
         "notification": "/componants/getNotification",
         "loading": "/componants/loading/loading",
         "bulle": "/componants/bulle/bulle",

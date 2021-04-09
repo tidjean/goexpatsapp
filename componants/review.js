@@ -86,14 +86,18 @@ Component({
                                 var page = pages[pages.length - 1];
                                 var red = "/" + page.route + "?id=" + page.options.id
 
-                                wx.redirectTo({
-                                    url: red,
-                                })
+                                if (page.route.indexOf('moderation')) {
+                                    page.getModeration()
+                                } else {
+                                    wx.redirectTo({
+                                        url: red,
+                                    })
+                                }
                             },
                         })
                     }
                 },
-                fail: function (res) {},
+                fail: function (res) { },
                 complete: function (res) {
                     app.loading(false)
                 },
@@ -109,9 +113,13 @@ Component({
                     var page = pages[pages.length - 1];
                     var red = "/" + page.route + "?id=" + page.options.id
 
-                    wx.redirectTo({
-                        url: red,
-                    })
+                    if (page.route.indexOf('moderation')) {
+                        page.getModeration()
+                    } else {
+                        wx.redirectTo({
+                            url: red,
+                        })
+                    }
                 },
             })
         },
@@ -131,7 +139,7 @@ Component({
     ready: function () {
         var that = this
         user.getUser(function (userData) {
-            if (typeof that.data.art != 'undefined'){
+            if (typeof that.data.art != 'undefined') {
                 that.data.art.is_admin = userData.is_admin
                 that.setData({
                     art: that.data.art

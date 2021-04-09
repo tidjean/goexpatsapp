@@ -9,7 +9,8 @@
 <view class="cu-modal {{showAppsB?'show':''}}" bindtap="onClose">
 	<view class="cu-dialog" catchtap>
 		<view class="cu-list menu text-left">
-			<view class="cu-item arrow" wx:for="{{apps}}" wx:key="appId" bindtap="gotoApp" data-appId="{{item.appId}}">
+			<view class="cu-item arrow" wx:for="{{apps}}" wx:key="appId" bindtap="gotoApp"
+				data-appId="{{item.appId}}">
 				<view class="content">
 					<text class="cuIcon-apps text-blue"></text>
 					<text class="text-gray">{{item.name}} GoExpats</text>
@@ -22,7 +23,6 @@
 	<image src="/pictures/loading.svg"></image>
 </view>
 <view wx:else>
-
 	<view class="container container-index">
 		<!-- <view class="cont">
 			<view wx:if="{{events.length > 0}}">
@@ -45,19 +45,23 @@
 		</view> -->
 
 		<view class="cont">
+			<official-account binderror="showerror"></official-account>
+			<view>{{error}}</view>
 			<!-- COUPON -->
 			<view wx:if='{{coupons.length > 0}}'>
 				<view class="title">
+					<ln key="MEMU_ADD_PLACE"></ln>
 					Coupons
 					<text class="more" bindtap='goTickets'>More ></text>
 				</view>
 				<view>
 					<!-- <ticket wx:for="{{coupons}}" wx:key="id" wx:for-item="ticket" ticket='{{ticket}}'>
 					</ticket> -->
-					<swiper class="card-swiper round-dot" indicator-dots="true" circular="true" autoplay="true"
-						interval="5000" duration="500" bindchange="cardSwiper" indicator-color="#8799a3"
-						indicator-active-color="#0081ff">
-						<swiper-item wx:for="{{coupons}}" wx:key="index" class="{{cardCur==index?'cur':''}}">
+					<swiper class="card-swiper round-dot" indicator-dots="true" circular="true"
+						autoplay="true" interval="5000" duration="500" bindchange="cardSwiper"
+						indicator-color="#8799a3" indicator-active-color="#0081ff">
+						<swiper-item wx:for="{{coupons}}" wx:key="index"
+							class="{{cardCur==index?'cur':''}}">
 							<view class="swiper-item">
 								<ticket ticket='{{item}}'>
 								</ticket>
@@ -76,7 +80,8 @@
 			<!-- FEED -->
 			<view class="cu-bar bg-white solid-bottom">
 				<view class='action'>
-					<text class='cuIcon-titles text-orange '></text> Feed
+					<text class='cuIcon-titles text-orange '></text>
+					<ln key="INDEX_FEED"></ln>
 				</view>
 				<!-- <navigator class='action' url="/pages/events/events">
 					More >

@@ -3,8 +3,8 @@
 	<view class="image" wx:if="{{art.pictures.length > 0}}">
 		<swiper class="screen-swiper  square-dot" indicator-dots="true" indicator-color="#fff"
 			indicator-active-color="#ccc">
-			<swiper-item wx:for="{{art.pictures}}" wx:for-item="picture" wx:key="*this" catchtap="showPicuresF"
-				data-index="{{index}}">
+			<swiper-item wx:for="{{art.pictures}}" wx:for-item="picture" wx:key="*this"
+				catchtap="showPicuresF" data-index="{{index}}">
 				<image class="imagesR" mode="aspectFill" src="{{picture}}"></image>
 			</swiper-item>
 		</swiper>
@@ -12,11 +12,10 @@
 	<view class="cu-list menu-avatar comment">
 		<view class="cu-item">
 			<view class="content">
-				
 				<user catchtap user="{{art.user}}"></user>
-
 				<view wx:if="{{art.rating != 0.0}}">
-					<wux-rater fontSize="15" slot="footer" default-value="{{art.rating_png}}" disabled />
+					<wux-rater fontSize="15" slot="footer" default-value="{{art.rating_png}}"
+						disabled />
 				</view>
 				<view class="text-grey text-content text-xs margin-bottom-sm">
 					{{art.titleListing}}
@@ -27,13 +26,15 @@
 				<view class="bg-grey padding-sm radius margin-top-sm  text-sm" wx:if="{{art.comment}}">
 					<view class="flex">
 						<rich-text nodes="{{art.comment}}">
-                        </rich-text>
+						</rich-text>
 					</view>
 				</view>
 				<view class="margin-top-sm flex justify-between">
 					<view class="text-gray text-df">{{art.date}}</view>
-					<view class="control" wx:if="{{art.owner || art.is_admin}}">
-						<text class="cuIcon-appreciate margin-right-sm" wx:if="{{art.is_admin &&  art.state == 0}}"  catchtap="validate"></text>
+					<view class="control text-xl" wx:if="{{art.owner || art.is_admin}}">
+						<text class="cuIcon-appreciate margin-right-sm"
+							wx:if="{{art.is_admin &&  art.state == 0}}"
+							catchtap="validate"></text>
 						<text class="cuIcon-pic margin-right-sm" catchtap="gallery"></text>
 						<text class="cuIcon-edit margin-right-sm" catchtap="edit"></text>
 						<text class="cuIcon-delete" catchtap="delete"></text>

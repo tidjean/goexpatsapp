@@ -13,7 +13,7 @@ Page({
      */
     data: {
         CustomBar: app.globalData.CustomBar,
-        basicEditor: true,
+        basicEditor: false,
         user: {},
         images: [],
         dataPost: {},
@@ -31,46 +31,6 @@ Page({
                 dayNamesShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
             },
             skip: true
-        },
-        color: '#000000',
-        background: '#fffff',
-        colorData: {
-            //基础色相，即左侧色盘右上顶点的颜色，由右侧的色相条控制
-            hueData: {
-                colorStopRed: 255,
-                colorStopGreen: 0,
-                colorStopBlue: 0,
-            },
-            //选择点的信息（左侧色盘上的小圆点，即你选择的颜色）
-            pickerData: {
-                x: 0, //选择点x轴偏移量
-                y: 480, //选择点y轴偏移量
-                red: 0,
-                green: 0,
-                blue: 0,
-                hex: '#000000'
-            },
-            //色相控制条的位置
-            barY: 0
-        },
-        backgroundData: {
-            //基础色相，即左侧色盘右上顶点的颜色，由右侧的色相条控制
-            hueData: {
-                colorStopRed: 255,
-                colorStopGreen: 0,
-                colorStopBlue: 0,
-            },
-            //选择点的信息（左侧色盘上的小圆点，即你选择的颜色）
-            pickerData: {
-                x: 0, //选择点x轴偏移量
-                y: 0, //选择点y轴偏移量
-                red: 255,
-                green: 255,
-                blue: 255,
-                hex: '#ffffff'
-            },
-            //色相控制条的位置
-            barY: 0
         },
         rpxRatio: 1,
         forceCharity: false
@@ -227,26 +187,8 @@ Page({
     editor(e) {
         var that = this
         var v = e.detail.value
-        wx.getSystemInfo({
-            success: function (res) {
-                if (res.platform != 'ios') {
-                    wx.showModal({
-                        confirmText: 'Ok',
-                        content: 'This is a beta option, it may crash the mini-app',
-                        showCancel: false,
-                        title: 'Beta feature',
-                        success: () => {
-                            that.setData({
-                                basicEditor: !v
-                            })
-                        }
-                    })
-                } else {
-                    that.setData({
-                        basicEditor: !v
-                    })
-                }
-            }
+        that.setData({
+            basicEditor: !v
         })
     },
     changeDesc(e) {
@@ -409,7 +351,6 @@ Page({
                 cid: 0
             }
         }
-        console.log('=============', e.detail.value)
         if (typeof s.charity.csid == 'undefined') {
             s.charity.activated = e.detail.value
         }
@@ -691,12 +632,32 @@ Page({
                     wx.setStorageSync('dataPost', s)
 
                     placeService.getAddressFromGeo(s.location, r => {
-                        s.jr_localaddress = r.address
-                        s.jr_englishaddress = r.pinyin
-                        wx.setStorageSync('dataPost', s)
-                        that.setData({
-                            s
-                        })
+                        if (s.jr_localaddress != '') {
+                            wx.showModal({
+                              cancelText: 'No',
+                              confirmText: 'Ok',
+                                content: 'Do you want to override the address with this one? ' + r.address,
+                              showCancel: true,
+                              title: 'Change address?',
+                              success: (result) => {
+                                  if (result.confirm) {
+                                      s.jr_localaddress = r.address
+                                      s.jr_englishaddress = r.pinyin
+                                      wx.setStorageSync('dataPost', s)
+                                      that.setData({
+                                          s
+                                      })
+                                  }
+                              },
+                            })
+                        } else {
+                            s.jr_localaddress = r.address
+                            s.jr_englishaddress = r.pinyin
+                            wx.setStorageSync('dataPost', s)
+                            that.setData({
+                                s
+                            })
+                        }
                     })
                 },
             })
@@ -717,7 +678,6 @@ Page({
     validTime: function (e) {
         var that = this
         var field = e.currentTarget.dataset.field
-        console.log(e)
         var value = e.detail.value
         var s = wx.getStorageSync('dataPost')
         s[field] = value
@@ -1114,7 +1074,7 @@ Page({
     /**
      * 生命周期函数--监听页面隐藏
      */
-    onHide: function () {},
+    onHide: function () { },
 
     /**
      * 生命周期函数--监听页面卸载
@@ -1143,5 +1103,5 @@ Page({
     onShareAppMessage: function () {
 
     },
-    onShareTimeline() {}
+    onShareTimeline() { }
 })

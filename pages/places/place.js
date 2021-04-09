@@ -490,7 +490,6 @@ Page({
         q.select('#desc').boundingClientRect()
         q.exec((restRect) => {
             if (typeof restRect != 'undefined' && restRect.length > 0) {
-                console.log(restRect)
                 var h = restRect[0].height
                 if (h > 200) {
                     that.setData({

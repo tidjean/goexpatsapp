@@ -61,7 +61,6 @@ Page({
                 })
             },
             onClose() {
-                console.log('oasdfsdaf')
                 that.setData({
                     calendar: false
                 })

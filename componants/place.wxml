@@ -23,7 +23,7 @@
 		<view class="cu-list menu-avatar">
 			<view class="cu-item">
 				<view class="content noPicture flex-sub">
-					<view class="text-grey"><text wx:if="{{index}}" class='cuIcon-titles text-yellow'></text>{{art.title}}
+					<view class="text-grey titleCard"><text wx:if="{{index}}" class='cuIcon-titles text-yellow'></text>{{art.title}}
 						<navigator wx:if="{{index}}" url="/pages/places/places" class="cu-tag round bg-yellow sm">Places
 						</navigator>
 					</view>

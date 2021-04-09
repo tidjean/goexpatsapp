@@ -19,7 +19,15 @@ Page({
         loading: true,
         page: 0,
         showAppsB: false,
-        apps: app.globalData.appGoexpats
+        apps: app.globalData.appGoexpats,
+    },
+    showerror(e) {
+        console.log('error', e)
+        this.setData(
+            {
+                error: e.detail.errMsg + ' - ' + e.detail.scene
+            }
+        )
     },
     showApps() {
         this.setData({
@@ -117,8 +125,8 @@ Page({
         return {
             title: app.globalData.title + ' GoExpats',
             path: '/pages/index/index',
-            success: function (res) {},
-            fail: function (res) {}
+            success: function (res) { },
+            fail: function (res) { }
         }
     },
     onShareTimeline() {
