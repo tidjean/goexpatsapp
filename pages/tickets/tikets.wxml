@@ -16,19 +16,19 @@
                 <view class="cu-item arrow" bindtap="add">
                     <view class="content">
                         <text class="cuIcon-add text-red"></text>
-                        <text class="text-gray">Add a ticket</text>
+                        <ln class="text-gray" key="TICKET_ADD_TICKET"></ln>
                     </view>
                 </view>
                 <view class="cu-item arrow" data-tab="history" bindtap="tab">
                     <view class="content">
                         <text class="cuIcon-time text-blue"></text>
-                        <text class="text-gray">Show history</text>
+                        <ln class="text-gray" key="TICKET_SHOW_HISTORY"></ln>
                     </view>
                 </view>
                 <view class="cu-item arrow" bindtap="scan">
                     <view class="content">
                         <text class="cuIcon-qrcode text-green"></text>
-                        <text class="text-gray">Scan QrCode</text>
+                        <ln class="text-gray" key="TICKET_SCAN_QRCODE"></ln>
                     </view>
                 </view>
             </view>
@@ -38,8 +38,8 @@
     <view class="header">
         <image class="fond1" mode="top" src="../../pictures/menu/fondwallet1.svg"></image>
         <view class="text-white money" wx:if="{{amount >= 0}}" bindtap="withdraw">
-            <text class="text-xl text-yellow">¥{{amount}}</text>
-            <text class="text-sm text-gray"> - Click to withdraw</text>
+            <text class="text-xl text-yellow">¥{{amount}}</text> -
+            <text class="text-sm text-gray" key="TICKET_CLICK_WITHDRAW"></text>
         </view>
         <image class="fond2" mode="top" src="../../pictures/menu/fondwallet2.svg"></image>
         <view class="subHeader">
@@ -52,7 +52,7 @@
                         {{tickets.length}}
                     </view>
                     <view class="nameCard">
-                        Vouchers
+                        <ln key="TICKET_VOUCHERS"></ln>
                     </view>
                     <view class="titeUnderline"></view>
                 </view>
@@ -64,7 +64,7 @@
                         {{discounts.length}}
                     </view>
                     <view class="nameCard">
-                        Discounts
+                        <ln key="TICKET_DISCOUNTS"></ln>
                     </view>
                     <view class="titeUnderline"></view>
                 </view>
@@ -76,7 +76,7 @@
                         {{fidelities.length}}
                     </view>
                     <view class="nameCard">
-                        Rewards
+                        <ln key="TICKET_REWARDS"></ln>
                     </view>
                     <view class="titeUnderline"></view>
                 </view>
@@ -88,7 +88,7 @@
                         {{buyTickets.length}}
                     </view>
                     <view class="nameCard">
-                        Tickets
+                        <ln key="TICKET_TICKETS"></ln>
                     </view>
                     <view class="titeUnderline"></view>
                 </view>
@@ -101,7 +101,7 @@
     <view class="containerTickets">
         <view wx:if="{{currentTab == 'fidelity' || currentTab == ''}}">
             <bulle wx:if='{{fidelities.length == 0 && currentTab != ""}}'>
-                <text>No card available.</text>
+                <ln key="TICKET_NO_CARD_AVAILABLE"></ln>
             </bulle>
             <view wx:if='{{fidelities.length > 0}}'>
                 <ticket wx:for="{{fidelities}}" wx:key="id" wx:for-item="ticket" ticket='{{ticket}}'>
@@ -111,7 +111,7 @@
 
         <view wx:if="{{currentTab == 'ticket' || currentTab == ''}}">
             <bulle wx:if='{{buyTickets.length == 0 && currentTab != ""}}'>
-                <text>No ticket available.</text>
+                <ln key="TICKET_NO_TICKET_AVAILABLE"></ln>
             </bulle>
             <view wx:if='{{buyTickets.length > 0}}'>
                 <ticket wx:for="{{buyTickets}}" wx:key="id" wx:for-item="ticket" ticket='{{ticket}}'>
@@ -121,7 +121,7 @@
 
         <view wx:if="{{currentTab == 'discount' || currentTab == ''}}">
             <bulle wx:if='{{discounts.length == 0 && currentTab != ""}}'>
-                <text>No cards available.</text>
+                <ln key="TICKET_NO_CARD_AVAILABLE"></ln>
             </bulle>
             <view wx:if='{{discounts.length > 0}}'>
                 <ticket wx:for="{{discounts}}" wx:key="id" wx:for-item="ticket" ticket='{{ticket}}'>
@@ -131,7 +131,7 @@
 
         <view wx:if="{{currentTab == 'voucher' || currentTab == ''}}">
             <bulle wx:if='{{tickets.length == 0 && currentTab != ""}}'>
-                <text>No ticket available.</text>
+                <ln key="TICKET_NO_TICKET_AVAILABLE"></ln>
             </bulle>
             <view wx:if='{{tickets.length > 0}}'>
                 <ticket wx:for="{{tickets}}" wx:key="id" wx:for-item="ticket" ticket='{{ticket}}'>
@@ -141,7 +141,7 @@
 
         <view wx:if="{{currentTab == 'history'}}">
             <bulle wx:if='{{expired.length == 0}}'>
-                <text>No cards available.</text>
+                <ln key="TICKET_NO_CARD_AVAILABLE"></ln>
             </bulle>
             <view wx:if='{{expired.length > 0}}'>
                 <ticket wx:for="{{expired}}" wx:key="id" wx:for-item="ticket" ticket='{{ticket}}'>

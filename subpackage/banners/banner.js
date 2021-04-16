@@ -159,7 +159,7 @@ Page({
                         title: 'Incorrect format',
                         content: 'Please select an image (png, jpeg, jpg, gif or svg).',
                         showCancel: false,
-                        confirmText: 'Ok',
+                        confirmtext: "OK",
                     })
                 }
 
@@ -197,7 +197,7 @@ Page({
                         title: 'Incorrect format',
                         content: 'Please select an image (mp4).',
                         showCancel: false,
-                        confirmText: 'Ok',
+                        confirmtext: "OK",
                     })
                 }
             }

@@ -6,33 +6,36 @@
     <image src="/pictures/loading.svg"></image>
 </view>
 <view class="container" wx:else>
-    <login display="{{login}}" content="Please login to manage your content." />
+    <login display="{{login}}" content="LOGIN_LOGINMANAGEYOURCONTENT" />
     <view class="separator"></view>
     <view class="cu-steps">
         <view class="cu-item text-blue">
-            <text class="num " data-index="1"></text> Main infos
+            <text class="num " data-index="1"></text>
+            <ln key="ADDLISTING_MAIN_INFOS"></ln>
         </view>
         <view class="cu-item ">
-            <text class="num " data-index="2"></text> Extra infos
+            <text class="num " data-index="2"></text>
+            <ln key="ADDLISTING_EXTRA_INFOS"></ln>
         </view>
         <view class="cu-item ">
-            <text class="num " data-index="3"></text> Completed
+            <text class="num " data-index="3"></text>
+            <ln key="ADDLISTING_COMPLETED"></ln>
         </view>
     </view>
     <wux-divider show-text="{{ false }}" />
 
     <form bindsubmit="formSubmit">
-        <bulle title1="Title & Description:">
+        <bulle title1="ADDLISTING_BULLE_TITLE_DESCRIPTION">
             <view class="cu-form-group">
-                <input placeholder='Add title' name='title' value="{{s.title}}" bindinput="changeTitle"></input>
+                <input placeholder="{{ln.title}}" name='title' value="{{s.title}}" bindinput="changeTitle"></input>
             </view>
             <view class="cu-form-group" wx:if="{{user.is_admin}}">
                 <view class="title">Full editor</view>
                 <switch class="blue" checked="{{!basicEditor}}" bindchange="editor"></switch>
             </view>
             <view class="cu-form-group" wx:if="{{basicEditor}}">
-                <textarea maxlength="400" placeholder="Share with us some details" name="introtext"
-                    value='{{s.introtext}}' bindinput="changeDesc">
+                <textarea maxlength="400" placeholder="{{ln.content}}" name="introtext" value='{{s.introtext}}'
+                    bindinput="changeDesc">
                 </textarea>
             </view>
             <view class='wrapper solid-top' wx:else>
@@ -58,15 +61,15 @@
                     <i class="iconfont icon-charutupian" bindtap="insertImage"></i>
                 </view>
 
-                <editor id="editor" class="ql-container" placeholder="Write your content here..." showImgSize
-                    showImgToolbar showImgResize bindstatuschange="onStatusChange" bindready="onEditorReady"
+                <editor id="editor" class="ql-container" placeholder="{{ln.content}}" showImgSize showImgToolbar
+                    showImgResize bindstatuschange="onStatusChange" bindready="onEditorReady"
                     bindinput="changeDescHTML">
                 </editor>
             </view>
         </bulle>
 
         <view wx:if="{{!(s.contentid > 0 || s.id > 0)}}">
-            <bulle title1="Pictures (9max):" padding>
+            <bulle title1="COMMON_9_PICTURES" padding>
                 <view class="grid col-3 grid-square flex-sub">
                     <view class="bg-img" wx:for="{{images}}" wx:key="{{index}}" bindtap="ViewImage"
                         data-i="{{images[index]}}">
@@ -82,7 +85,7 @@
             </bulle>
 
             <view class="cu-form-group" wx:if="{{user.account != 'registered'}}">
-                <input class="section" name="alias" placeholder="Enter your pseudo" value="{{dataPost.title}}" />
+                <input class="section" name="alias" placeholder="ln.speudo" value="{{dataPost.title}}" />
             </view>
             <view class="separator"></view>
         </view>
@@ -93,7 +96,7 @@
                 <view class="cu-dialog margin-bottom margin-top-xl" catchtap>
                     <view class="cu-bar bg-white text-left justify-end">
                         <view class="content text-left">
-                            Main-categories
+                            <ln key="ADDLISTING_MAIN_CATEGORIES"></ln>
                         </view>
                         <view class="action" bindtap="onClose">
                             <text class="cuIcon-close text-red"></text>
@@ -112,15 +115,17 @@
                     </radio-group>
                     <view class="cu-bar bg-white justify-end">
                         <view class="action">
-                            <button class="cu-btn line-red text-red" bindtap="onClose">Close</button>
+                            <button class="cu-btn line-red text-red" bindtap="onClose">
+                                <ln key="COMMON_CLOSE"></ln>
+                            </button>
                         </view>
                     </view>
                 </view>
             </view>
 
-            <bulle title1="Tags:">
+            <bulle title1="ADDLISTING_BULLE_TAGS">
                 <view class="cu-form-group" bindtap="showMainTagPlace">
-                    <input disabled placeholder='Select main tags' value="{{mainTagsPlace}}"></input>
+                    <input disabled placeholder="{{ln.mainTags}}" value="{{mainTagsPlace}}"></input>
                 </view>
                 <view class="cu-form-group tags">
                     <view data-vindex="{{index}}" wx:for="{{subTags}}" wx:key="value" wx:for-item="tag"
@@ -131,15 +136,18 @@
                 </view>
             </bulle>
 
-
-            <bulle title1="Location:">
+            <bulle title1="ADDLISTING_BULLE_LOCATION">
                 <view class="cu-form-group">
-                    <view class="title">Online business</view>
+                    <view class="title">
+                        <ln key="ADDLISTING_ONLINE_BUSINESS"></ln>
+                    </view>
                     <switch class="blue" data-location="online-service-delivery" checked="{{ delivery }}"
                         bindchange="locationSwitch"></switch>
                 </view>
                 <view class="cu-form-group">
-                    <view class="title">Offline business</view>
+                    <view class="title">
+                        <ln key="ADDLISTING_OFFLINE_BUSINESS"></ln>
+                    </view>
                     <switch class="blue" data-location="physical-store" checked="{{ physicalStore }}"
                         bindchange="locationSwitch"></switch>
                 </view>
@@ -150,11 +158,13 @@
                         <cover-image class="mapCover" src="/pictures/infos_icons/pin.png">
                         </cover-image>
                     </map>
-                    <view class="text-center text-gray text-sm">Put the pin at the correct location</view>
+                    <view class="text-center text-gray text-sm">
+                        <ln key="ADDLISTING_PUT_PIN"></ln>
+                    </view>
                     <view class="separator"></view>
 
                     <view class="cu-form-group">
-                        <input placeholder='Chinese Address ' bindinput="inputChange" data-name="jr_localaddress"
+                        <input placeholder="{{ln.cnAddress}}" bindinput="inputChange" data-name="jr_localaddress"
                             value="{{s.jr_localaddress}}"></input>
                     </view>
                 </view>
@@ -165,28 +175,36 @@
         <view wx:if="{{s.type == 'event'}}">
             <wux-calendar id="wux-calendar" />
 
-            <bulle title1="Date & Time:">
+            <bulle title1="ADDLISTING_BULLE_DATE_TIME">
                 <radio-group class="block" bindchange="changeDayEventType">
                     <view class="cu-form-group margin-top">
-                        <view class="title">One-time event</view>
+                        <view class="title">
+                            <ln key="ADDLISTING_ONETIME_EVENT"></ln>
+                        </view>
                         <radio class="round" value="no" checked="{{s.jr_multidayevent == 'no'}}" color="#4878c0"
                             class="blue"></radio>
                     </view>
                     <view class="cu-form-group">
-                        <view class="title">Repeating event</view>
+                        <view class="title">
+                            <ln key="ADDLISTING_REPEATING_EVENT"></ln>
+                        </view>
                         <radio class="round" value="yes" checked="{{s.jr_multidayevent == 'yes'}}" color="#4878c0"
                             class="blue"></radio>
                     </view>
                     <view class="cu-form-group">
-                        <view class="title">Ongoing event</view>
+                        <view class="title">
+                            <ln key="ADDLISTING_ONGOIN_EVENT"></ln>
+                        </view>
                         <radio class="round" value="repeat" checked="{{s.jr_multidayevent == 'repeat'}}" color="#4878c0"
                             class="blue"></radio>
                     </view>
                 </radio-group>
-                <wux-divider>Day1</wux-divider>
+                <wux-divider>
+                    <ln key="ADDLISTING_DAY1"></ln>
+                </wux-divider>
 
                 <view class="cu-form-group">
-                    <input placeholder='Date' disabled value="{{s.jr_eventday}}" bindtap="openCalendar"
+                    <input placeholder="{{ln.date}}" disabled value="{{s.jr_eventday}}" bindtap="openCalendar"
                         data-field="jr_eventday"></input>
                     <text class="cuIcon-calendar text-gray"></text>
                 </view>
@@ -194,7 +212,7 @@
                     <picker mode="time" value="{{s.jr_timestart}}" start="00:00" end="23:00" bindchange="validTime"
                         data-field="jr_timestart">
                         <view class="picker">
-                            Time start: {{s.jr_timestart}}
+                            <ln key="ADDLISTING_TIME_START"></ln>: {{s.jr_timestart}}
                         </view>
                     </picker>
                 </view>
@@ -202,20 +220,22 @@
                     <picker mode="time" value="{{s.jr_timeend}}" start="00:00" end="23:00" bindchange="validTime"
                         data-field="jr_timeend">
                         <view class="picker">
-                            Time end: {{s.jr_timeend}}
+                            <ln key="ADDLISTING_TIME_START"></ln>: {{s.jr_timeend}}
                         </view>
                     </picker>
                 </view>
                 <view class="cu-form-group" wx:if="{{s.jr_multidayevent == 'repeat'}}">
-                    <input placeholder='Date end' disabled value="{{s.jr_repeatingdays}}" bindtap="openCalendar"
+                    <input placeholder="{{ln.dateEnd}}" disabled value="{{s.jr_repeatingdays}}" bindtap="openCalendar"
                         data-field="jr_repeatingdays"></input>
                     <text class="cuIcon-calendar text-gray"></text>
                 </view>
 
                 <view wx:if="{{s.jr_multidayevent == 'yes'}}">
-                    <wux-divider>Day2</wux-divider>
+                    <wux-divider>
+                        <ln key="ADDLISTING_DAY2"></ln>
+                    </wux-divider>
                     <view class="cu-form-group">
-                        <input placeholder='Date event 2' disabled value="{{s.jr_day2}}" bindtap="openCalendar"
+                        <input placeholder="{{ln.dateEvent2}}" disabled value="{{s.jr_day2}}" bindtap="openCalendar"
                             data-field="jr_day2"></input>
                         <text class="cuIcon-calendar text-gray"></text>
                     </view>
@@ -223,7 +243,7 @@
                         <picker mode="time" value="{{s.jr_timestart2}}" start="00:00" end="23:00" bindchange="validTime"
                             data-field="jr_timestart2">
                             <view class="picker">
-                                Time start: {{s.jr_timestart2}}
+                                <ln key="ADDLISTING_TIME_START"></ln>: {{s.jr_timestart2}}
                             </view>
                         </picker>
                     </view>
@@ -231,13 +251,15 @@
                         <picker mode="time" value="{{s.jr_timeend2}}" start="00:00" end="23:00" bindchange="validTime"
                             data-field="jr_timeend2">
                             <view class="picker">
-                                Time end: {{s.jr_timeend2}}
+                                <ln key="ADDLISTING_TIME_END"></ln>: {{s.jr_timeend2}}
                             </view>
                         </picker>
                     </view>
-                    <wux-divider>Day3</wux-divider>
+                    <wux-divider>
+                        <ln key="ADDLISTING_DAY3"></ln>
+                    </wux-divider>
                     <view class="cu-form-group">
-                        <input placeholder='Date event 3' disabled value="{{s.jr_day3}}" bindtap="openCalendar"
+                        <input placeholder="{{ln.dateEvent3}}" disabled value="{{s.jr_day3}}" bindtap="openCalendar"
                             data-field="jr_day3"></input>
                         <text class="cuIcon-calendar text-gray"></text>
                     </view>
@@ -245,7 +267,7 @@
                         <picker mode="time" value="{{s.jr_timestart3}}" start="00:00" end="23:59" bindchange="validTime"
                             data-field="jr_timestart3">
                             <view class="picker">
-                                Time start: {{s.jr_timestart3}}
+                                <ln key="ADDLISTING_TIME_START"></ln>: {{s.jr_timestart3}}
                             </view>
                         </picker>
                     </view>
@@ -253,7 +275,7 @@
                         <picker mode="time" value="{{s.jr_timeend3}}" start="00:00" end="23:59" bindchange="validTime"
                             data-field="jr_timeend3">
                             <view class="picker">
-                                Time end: {{s.jr_timeend3}}
+                                <ln key="ADDLISTING_TIME_END"></ln>: {{s.jr_timeend3}}
                             </view>
                         </picker>
                     </view>
@@ -263,7 +285,7 @@
 
         <!-- CLASSIFIED FIELDS -->
         <view wx:if="{{s.type == 'classified'}}">
-            <wux-popup closable visible="{{ displayjr_businesstype }}" title="Select your classified's type"
+            <wux-popup closable visible="{{ displayjr_businesstype }}" title="{{ln.classifiedType}}"
                 bind:close="onClose">
                 <radio-group class="radio-group" bindchange="classifiedRadioChange" class="wux-text--left">
                     <view wx:for="{{items}}" wx:key="*this" class="checkbox">
@@ -272,12 +294,14 @@
                         </label>
                     </view>
                 </radio-group>
-                <view wx:if="{{!skip}}" slot="footer" class="popup__button" bindtap="onClose">OK</view>
+                <view wx:if="{{!skip}}" slot="footer" class="popup__button" bindtap="onClose">
+                    <ln key="COMMON_OK"></ln>
+                </view>
             </wux-popup>
 
-            <bulle title1=" Classified type:">
+            <bulle title1="ADDLISTING_BULLE_CLASSIFIED_TYPE">
                 <view class="cu-form-group" bindtap="showClassifiedTypes">
-                    <input disabled placeholder='Select a type' name="category" value="{{typeclass}}"></input>
+                    <input disabled placeholder="{{ln.selectType}}" name="category" value="{{typeclass}}"></input>
                 </view>
             </bulle>
         </view>
@@ -297,10 +321,12 @@
                 </view>
             </view>
 
-            <wux-popup closable visible="{{ displayCharity }}" title="Charity" bind:close="onClose">
+            <wux-popup closable visible="{{ displayCharity }}" title="{{ln.charity}}" bind:close="onClose">
                 <wux-divider show-text="{{ false }}" />
 
-                <view class="sub-title ">How much (%) would you like to offer to charity?</view>
+                <view class="sub-title ">
+                    <ln key="ADDLISTING_HOW_MUCH_CHARITY"></ln>
+                </view>
                 <wux-slider wux-class="percentageSlider" controlled showValue step="5" min="{{minChartiry}}" max="100"
                     bind:change="charityPercentage" value="{{[s.charity.percentage]}}" />
                 <wux-divider show-text="{{ false }}" />
@@ -308,39 +334,48 @@
                 <radio-group class="block" bindchange="selectCharity">
                     <view class="cu-form-group" wx:for="{{charities}}" wx:key="*this" wx:for-item="charity">
                         <view class="title">{{charity.title}} <view class="cu-tag radius sm bg-red"
-                                catchtap="readmoreCharity" data-url="{{charity.url}}">Read more</view>
+                                catchtap="readmoreCharity" data-url="{{charity.url}}">
+                                <ln key="COMMON_READMORE"></ln>
+                            </view>
                         </view>
                         <radio class="blue" value="{{charity.id}}" checked></radio>
                     </view>
                 </radio-group>
                 <wux-divider show-text="{{ false }}" />
-                <view class="text-sm text-blue" bindtap="recommandCharity">Recommend a Charity</view>
-                <view slot="footer" class="popup__button" bindtap="onClose">OK</view>
+                <view class="text-sm text-blue" bindtap="recommandCharity">
+                    <ln key="ADDLISTING_HOW_MUCH_CHARITY"></ln>
+                </view>
+                <view slot="footer" class="popup__button" bindtap="onClose">
+                    <ln key="COMMON_OK"></ln>
+                </view>
             </wux-popup>
 
-            <wux-popup closable visible="{{ displaySwap }}" title="Select categories you are willing to exange with"
-                bind:close="onClose">
+            <wux-popup closable visible="{{ displaySwap }}" title="{{ln.categoryExange}}" bind:close="onClose">
                 <wux-checkbox-group name="a" value="{{ s.swap.cids }}" bind:change="selectSwapCategory"
                     prefixCls="checkboxContainer">
                     <wux-checkbox color="#4878c0" title="{{category.text}}" wx:for="{{categories}}" wx:key="*this"
                         wx:for-item="category" value="{{category.value}}" />
                 </wux-checkbox-group>
-                <view slot="footer" class="popup__button" bindtap="onClose">OK</view>
+                <view slot="footer" class="popup__button" bindtap="onClose">
+                    <ln key="COMMON_OK"></ln>
+                </view>
             </wux-popup>
 
-            <bulle title1="Sells informations:">
+            <bulle title1="ADDLISTING_BULLE_SELLS_INFORMATIONS">
                 <view class="cu-form-group">
-                    <input type="number" placeholder='Price' name="jr_classifiedprice" bindinput="inputChange"
+                    <input type="number" placeholder="{{ln.price}}" name="jr_classifiedprice" bindinput="inputChange"
                         data-name="jr_classifiedprice" value="{{s.jr_classifiedprice}}"></input>
                 </view>
                 <view class="cu-form-group" bindtap="showCategories">
-                    <input disabled placeholder='Select a category' name="category" value="{{catName}}"></input>
+                    <input disabled placeholder="{{ln.selectCategory}}" name="category" value="{{catName}}"></input>
                 </view>
             </bulle>
 
-            <bulle title1="Charity:">
+            <bulle title1="ADDLISTING_BULLE_CHARITY">
                 <view class="cu-form-group" bindtap="onCharity">
-                    <view class="title">Share the sell with a charity</view>
+                    <view class="title">
+                        <ln key="ADDLISTING_SHARE_WITH_CHARITY"></ln>
+                    </view>
                     <switch class="red" value="{{ s.charity.activated }}" checked
                         wx:if="{{s.id > 0 && s.charity.csid > 0}}" disabled></switch>
                     <switch class="blue" value="{{ s.charity.activated }}" bindchange="onChangeCharity" wx:else>
@@ -349,7 +384,7 @@
             </bulle>
 
             <!-- 
-                 <bulle title1="Swap:">
+                 <bulle title1="ADDLISTING_BULLE_SWAP">
                      <wux-cell-group>
                          <wux-cell title="Do you want to exange your item?" bindtap="onSwap">
                              <wux-switch name="light" slot="footer" color="#4878c0" value="{{ s.swap.activated }}"
@@ -362,11 +397,13 @@
         <view wx:if="{{s.type == 'review'}}">
             <view class="separator"></view>
             <view class="cu-form-group margin-top">
-                <view class="title">Use an alias</view>
+                <view class="title">
+                    <ln key="ADDLISTING_USE_ALIAS"></ln>
+                </view>
                 <switch class="blue" value="{{ s.anonymous}}" bindchange="isAnonymous"></switch>
             </view>
             <view class="cu-form-group" wx:if="{{s.anonymous}}">
-                <input class="section padding-left" name="alias" placeholder="Enter your alias"
+                <input class="section padding-left" name="alias" placeholder="{{ln.alias}}"
                     bindinput="changeAnonymous" />
             </view>
             <view class="separator"></view>
@@ -375,11 +412,14 @@
 
         <view class="btn-area text-center">
             <button form-type='submit' class="cu-btn round bg-blue">
-                Next 1/2
+                <ln key="COMMON_NEXT"></ln> 1/2
             </button>
         </view>
         <view class="termsConditions text-left text-sm padding-sm" wx:if="{{s.type == 'sell'}}">
-            By clicking "Next" you accept the <text bindtap="goTAndC" class="text-blue">terms and conditions</text>
+            <ln key="ADDLISTING_BY_CLICKING"></ln><text bindtap="goTAndC" class="text-blue">
+                <ln key="ADDLISTING_TERMS_CONDITIONS">
+                </ln>
+            </text>
         </view>
         <view class="separator"></view>
     </form>

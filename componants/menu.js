@@ -58,7 +58,12 @@ Component({
 		animInput: {},
 		animCloud: {},
 		animWrite: {},
-		animBg: {}
+		animBg: {},
+
+		//language
+		ln: {
+			search: 'COMMON_SEARCH',
+		}
 	},
 
 	/**
@@ -289,7 +294,7 @@ Component({
 		showShareMoment() {
 			wx.showModal({
 				confirmColor: 'confirmColor',
-				confirmText: 'Got it!',
+				confirmText: 'Ok',
 				content: 'Click on the menu "..." on the top right, then click on "share on moment.',
 				showCancel: false,
 				title: 'Explain',
@@ -379,7 +384,6 @@ Component({
 						animWrite: animationWrite.export(),
 						animBg: animationBg.export(),
 					})
-					console.log(this.data)
 				},
 			})
 
@@ -440,6 +444,17 @@ Component({
 	ready: function () {
 		var that = this
 		var jConf = require('../appConfigLocal.js')
+
+		var l = require("../services/languageService.js")
+		Object.entries(that.data.ln).map(item => {
+			l._t(item[1], r => {
+				var ln = that.data.ln
+				ln[item[0]] = r
+				this.setData({
+					ln
+				})
+			})
+		})
 
 		var base = app.globalData.urlApi
 		var imagePath = app.globalData.imagePath

@@ -87,9 +87,11 @@
 
         <view class="text-center">
             <button class="cu-btn round lines-blue margin-right" bindtap="previousPage" wx:if="{{page != 0}}">
-                <view class="cuIcon-backwardfill"></view>Prev
+                <view class="cuIcon-backwardfill"></view><ln key="COMMON_PREVIOUS"></ln>
+
             </button>
-            <button class="cu-btn round lines-blue" bindtap="nextPage">Next<view class="cuIcon-play_forward_fill"
+            <button class="cu-btn round lines-blue" bindtap="nextPage"><ln key="COMMON_NEXT"></ln>
+<view class="cuIcon-play_forward_fill"
                     wx:if="{{next}}"></view></button>
         </view>
     </view>

@@ -12,18 +12,18 @@ Page({
     scan() {
         wx.scanCode({
             onlyFromCamera: true,
-            success: function(res) {
+            success: function (res) {
                 if (typeof res.path == 'undefined') {
-                    wx.showModal({
-                        title: 'Error/错误',
-                        content: 'You need to scan a GoExpats QRcode',
+                    app.showModal({
+                        title: 'TICKET_ERROR',
+                        content: 'TICKET_SCAN_GOEXPAT_CODE',
                         showCancel: false,
-                        confirmText: 'Ok',
+                        confirmtext: "MODAL_OK",
                     })
                 } else {
                     wx.redirectTo({
                         url: '/' + res.path,
-                        complete: function(res) {},
+                        complete: function (res) { },
                     })
                 }
             }
@@ -32,18 +32,18 @@ Page({
     /**
      * Lifecycle function--Called when page load
      */
-    onLoad: function(options) {
+    onLoad: function (options) {
         var that = this
 
-        user.getUser(function(user) {
+        user.getUser(function (user) {
             if (user.account != 'registered') {
                 app.loading(false)
-                wx.showModal({
-                    title: 'No account/帐号不存在',
-                    content: 'Please create an account/创建一个帐户',
-                    confirmText: "Ok/创建",
+                app.showModal({
+                    title: "TICKET_NO_ACCOUNT",
+                    content: "TICKET_CREATE_ACCOUNT",
+                    confirmText: "TICKET_OK",
                     showCancel: false,
-                    success: function(res) {
+                    success: function (res) {
                         if (res.confirm) {
                             wx.redirectTo({
                                 url: '../account/account'
@@ -54,8 +54,7 @@ Page({
             } else {
                 app.callApi({
                     url: 'object=ticket&action=scan&id=' + options.id + '&wecheck=' + options.wecheck,
-                    success: function(res) {
-                        var title = ''
+                    success: function (res) {
                         that.setData({
                             message: res.data.message
                         })
@@ -68,49 +67,49 @@ Page({
     /**
      * Lifecycle function--Called when page is initially rendered
      */
-    onReady: function() {
+    onReady: function () {
 
     },
 
     /**
      * Lifecycle function--Called when page show
      */
-    onShow: function() {
+    onShow: function () {
 
     },
 
     /**
      * Lifecycle function--Called when page hide
      */
-    onHide: function() {
+    onHide: function () {
 
     },
 
     /**
      * Lifecycle function--Called when page unload
      */
-    onUnload: function() {
+    onUnload: function () {
 
     },
 
     /**
      * Page event handler function--Called when user drop down
      */
-    onPullDownRefresh: function() {
+    onPullDownRefresh: function () {
 
     },
 
     /**
      * Called when page reach bottom
      */
-    onReachBottom: function() {
+    onReachBottom: function () {
 
     },
 
     /**
      * Called when user click on the top right corner to share
      */
-    onShareAppMessage: function() {
+    onShareAppMessage: function () {
 
     }
 })

@@ -44,45 +44,25 @@ function postReview(data) {
                                 success: function (res) {
                                     var data = JSON.parse(res.data)
                                     if (data.success == false) {
-                                        wx.showModal({
-                                            title: 'Error',
-                                            content: data.message,
-                                            confirmText: 'Ok',
-                                            showCancel: false
-                                        })
+                                        app.modalError(data.message)
                                     }
                                     countUpFinished++
                                     if (countUpFinished == totalCount) {
                                         app.loading(false)
-                                        app.demo(urls, 'permission', function () {
-                                            page.setData({
-                                                notification: true
-                                            })
-                                        })
                                     }
                                 }
                             })
                         }
                     } else {
                         app.loading(false)
-                        app.demo(urls, 'permission', function () {
-                            page.setData({
-                                notification: true
-                            })
-                        })
                     }
                 } else {
                     app.loading(false)
-                    wx.showModal({
-                        title: 'Error',
-                        content: res.data.message,
-                        confirmText: 'Ok',
-                        showCancel: false
-                    })
+                    app.modalError(res.data.message)
                 }
             },
-            fail: function (res) {},
-            complete: function (res) {},
+            fail: function (res) { },
+            complete: function (res) { },
         })
     })
 }

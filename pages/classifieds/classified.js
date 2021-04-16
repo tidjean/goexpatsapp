@@ -58,20 +58,24 @@ Page({
 		wx.setClipboardData({
 			data: this.data.classified.jr_wechatci,
 		})
-		wx.showToast({
-			title: 'Copy wechat into clipboard.',
-			icon: 'success',
-			duration: 2000
+		app.ln("MODAL_COPIED", str => {
+			wx.showToast({
+				title: str,
+				icon: 'success',
+				duration: 2000
+			})
 		})
 	},
 	openUrl: function () {
 		wx.setClipboardData({
 			data: this.data.classified.jr_web,
 		})
-		wx.showToast({
-			title: 'Copy URL into clipboard.',
-			icon: 'success',
-			duration: 2000
+		app.ln("MODAL_COPIED", str => {
+			wx.showToast({
+				title: str,
+				icon: 'success',
+				duration: 2000
+			})
 		})
 	},
 	makecall: function () {
@@ -87,33 +91,33 @@ Page({
 
 	delete: function () {
 		var that = this
-		wx.showModal({
-			title: 'confirm',
-			content: 'Are you sure you want to delete this content?',
+		app.showModal({
+			title: "MODAL_CONFIRM",
+			content: "MODAL_DELETE_CONTENT",
 			showCancel: true,
-			cancelText: 'No',
-			confirmText: 'Yes',
+			cancelText: "MODAL_NO",
+			content: "MODAL_YES",
 			success: function (res) {
 				app.callApi({
 					url: 'object=content&action=remove&id=' + that.data.classified.id,
-					success: function (res) {
-						wx.showToast({
-							title: 'Success',
-							icon: 'success',
-							image: '',
-							duration: 2000,
-							mask: true,
-							success: function (res) {
-								wx.reLaunch({
-									url: '/pages/index/index',
-								})
-							},
+					success: function () {
+						app.ln("MODAL_SUCCESS", str => {
+							wx.showToast({
+								title: str,
+								icon: 'success',
+								image: '',
+								duration: 2000,
+								mask: true,
+								success: function (res) {
+									wx.reLaunch({
+										url: '/pages/index/index',
+									})
+								},
+							})
 						})
 					},
 				})
 			},
-			fail: function (res) {},
-			complete: function (res) {},
 		})
 	},
 	getClassified: function (id) {
@@ -132,11 +136,11 @@ Page({
 			}
 
 			if (that.data.classified.sold == 1) {
-				wx.showModal({
-					confirmText: 'Ok',
-					content: 'This item is sold already.',
+				app.showModal({
+					confirmText: 'MODAL_OK',
+					content: 'CLASSIFIED_ITEM_ALREADY_SOLD',
 					showCancel: false,
-					title: 'Sold!'
+					title: 'CLASSIFIED_SOLD'
 				})
 			}
 
@@ -244,15 +248,16 @@ Page({
 							classified: tmp
 						})
 
-						wx.showToast({
-							title: 'Success',
-							duration: 2000,
-							mask: true,
+						app.ln("MODAL_SUCCESS", str => {
+							wx.showToast({
+								title: str,
+								duration: 2000,
+								mask: true,
+							})
 						})
 					},
-					complete: function (res) {
+					complete: function () {
 						app.loading(false)
-						wx.hideNavigationBarLoading()
 					},
 				})
 			}
@@ -419,8 +424,8 @@ Page({
 		return {
 			title,
 			imageUrl: this.data.classified.pictures[0],
-			success: function (res) {},
-			fail: function (res) {}
+			success: function (res) { },
+			fail: function (res) { }
 		}
 	},
 	onShareTimeline: function () {
@@ -432,8 +437,8 @@ Page({
 		return {
 			title,
 			imageUrl: this.data.classified.pictures[0],
-			success: function (res) {},
-			fail: function (res) {}
+			success: function (res) { },
+			fail: function (res) { }
 		}
 	}
 })

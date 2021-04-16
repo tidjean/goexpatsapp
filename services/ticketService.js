@@ -34,42 +34,32 @@ function buy(mid, nb, fnRet) {
                 success: function (resPrepaid) {
                     if (resPrepaid.data.success) {
 
-                        var nonceStr = makeid()
-                        wx.hideLoading()
-                        wx.hideNavigationBarLoading()
+                        appp.loading(false)
                         wx.requestPayment({
                             timeStamp: resPrepaid.data.obj.timeStamp,
                             nonceStr: resPrepaid.data.obj.nonceStr,
                             package: resPrepaid.data.obj.package,
                             signType: 'MD5',
                             paySign: resPrepaid.data.obj.paySign,
-                            success: function (resPayed) {
-
-                                wx.showModal({
-                                    title: 'Transaction succeed',
-                                    content: 'Thank you for your purchase you will find your ticket in the Wallet.',
+                            success: function () {
+                                app.showModal({
+                                    title: 'MODAL_TRANSACTION_SUCCEED',
+                                    content: 'TICKET_THANK_PURCHASE_FIND_TICKET_WALLET',
                                     showCancel: false,
-                                    confirmText: "Ok",
+                                    confirmText: "MODAL_OK",
                                     success: function (res2) {
                                         app.refresh()
                                     }
                                 })
                             },
-                            fail: function (res) {},
                         })
                     } else {
                         app.loading(false)
-                        wx.showModal({
-                            title: 'Error',
-                            content: resPrepaid.data.message,
-                            showCancel: false,
-                            confirmText: 'Ok'
-                        })
+                        app.modalError(resPrepaid.data.message)
                     }
                 },
-                fail: function (res) {
-                    wx.hideLoading()
-                    wx.hideNavigationBarLoading()
+                fail: function () {
+                    app.loading(false)
                 },
             })
         }
@@ -90,10 +80,10 @@ function claim(mid, claimLeft) {
                 success: function (resClaim) {
                     var claims = resClaim.data.obj.nb
                     if (claims <= 0) {
-                        wx.showModal({
-                            title: 'Too many claims',
-                            confirmText: 'Ok',
-                            content: 'You alerady have 3 active claims, use one or contact our support to solve this situation.',
+                        app.showModal({
+                            title: 'TICKET_TOO_MANU_CLAIMS',
+                            confirmtext: "MODAL_OK",
+                            content: 'TICKET_3_CLAIMS',
                             showCancel: false,
                         })
                     } else {
@@ -101,18 +91,18 @@ function claim(mid, claimLeft) {
                             title: claims + 'claim(s) left',
                             content: 'After claiming this voucher you will have ' + (claims - 1) + ' left to claim.',
                             showCancel: true,
-                            cancelText: 'No',
-                            confirmText: 'Ok',
+                            cancelText: "No",
+                            confirmtext: "Ok",
                             success: function (res) {
                                 if (res.confirm) {
                                     app.loading()
                                     user.getUser(function (userData) {
                                         if (userData.account != 'registered') {
                                             app.loading(false)
-                                            wx.showModal({
+                                            app.showModal({
                                                 title: 'Account does not exist',
-                                                content: 'Please create an account before make your purchase.',
-                                                confirmText: "Ok",
+                                                content: 'MODAL_CFREATE_ACCOUNT_BEFORE_PURCHASE',
+                                                confirmText: "MODAL_OK",
                                                 showCancel: false,
                                                 success: function (res) {
                                                     if (res.confirm) {
@@ -132,18 +122,16 @@ function claim(mid, claimLeft) {
                                                             url: '/pages/tickets/ticket?id=' + res.data.obj.id,
                                                         })
                                                     } else {
-                                                        wx.showModal({
-                                                            title: 'Error',
+                                                        app.showModal({
+                                                            title: "MODAL_ERROR",
                                                             content: res.data.message,
                                                             showCancel: false,
-                                                            confirmText: 'Ok',
-                                                            success: function (res) {
+                                                            confirmtext: "MODAL_OK",
+                                                            success: function () {
                                                                 app.navigate2({
                                                                     url: '/pages/tickets/tikets',
                                                                 })
-                                                            },
-                                                            fail: function (res) {},
-                                                            complete: function (res) {},
+                                                            }
                                                         })
                                                     }
                                                 }
@@ -152,8 +140,8 @@ function claim(mid, claimLeft) {
                                     })
                                 }
                             },
-                            fail: function (res) {},
-                            complete: function (res) {},
+                            fail: function (res) { },
+                            complete: function (res) { },
                         })
                     }
                 }
@@ -182,12 +170,7 @@ function create(ticket, fnExec) {
                     app.loading(false)
                     var data = JSON.parse(res.data)
                     if (data.success == false) {
-                        wx.showModal({
-                            title: 'Error',
-                            content: data.message,
-                            confirmText: 'Ok',
-                            showCancel: false,
-                        })
+                        app.modalError(res.data.message)
                     } else {
                         var page = getCurrentPages()[getCurrentPages().length - 1]
                         page.setData({
@@ -201,7 +184,7 @@ function create(ticket, fnExec) {
     })
 }
 
-function refound(tid, fnExec = function () {}) {
+function refound(tid, fnExec = function () { }) {
     app.loading()
     app.callApi({
         url: 'object=ticket&action=refound&tid=' + tid,
@@ -209,11 +192,11 @@ function refound(tid, fnExec = function () {}) {
             if (res.data.success) {
                 fnExec()
             } else {
-                wx.showModal({
-                    title: 'Error',
+                app.showModal({
+                    title: "MODAL_ERROR",
                     content: res.data.message,
                     showCancel: false,
-                    confirmText: 'Ok',
+                    confirmtext: "MODAL_OK",
                     success: function () {
                         app.navigate2({
                             url: '/pages/tickets/tikets',
@@ -228,16 +211,16 @@ function refound(tid, fnExec = function () {}) {
     })
 }
 
-function payOnwer(id, fnExec = function () {}) {
+function payOnwer(id, fnExec = function () { }) {
     app.loading()
     app.callApi({
         url: 'object=ticket&action=prePayOwner&id=' + id,
         success: function (res) {
             app.loading(false)
             if (res.data.success) {
-                wx.showModal({
-                    cancelText: 'Cancel',
-                    confirmText: 'Ok',
+                app.showModal({
+                    canceltext: "MODAL_CANCEL",
+                    confirmtext: "MODAL_OK",
                     content: 'You will pay ¥' + res.data.price,
                     showCancel: true,
                     title: 'Pay the owner',
@@ -250,11 +233,11 @@ function payOnwer(id, fnExec = function () {}) {
                                     if (res.data.success) {
                                         fnExec()
                                     } else {
-                                        wx.showModal({
-                                            title: 'Error',
+                                        app.showModal({
+                                            title: "MODAL_ERROR",
                                             content: res.data.message,
                                             showCancel: false,
-                                            confirmText: 'Ok',
+                                            confirmtext: "MODAL_OK",
                                             success: function () {
                                                 fnExec()
                                             },
@@ -266,11 +249,11 @@ function payOnwer(id, fnExec = function () {}) {
                     }
                 })
             } else {
-                wx.showModal({
-                    title: 'Error',
+                app.showModal({
+                    title: "MODAL_ERROR",
                     content: res.data.message,
                     showCancel: false,
-                    confirmText: 'Ok',
+                    confirmtext: "MODAL_OK",
                     success: function () {
                         app.navigate2({
                             url: '/pages/tickets/tikets',

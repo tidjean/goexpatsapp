@@ -10,7 +10,7 @@
     <image src="/pictures/loading.svg"></image>
 </view>
 <view class="container" wx:else bindtouchstart="checkNotification">
-    <login display="{{login}}" content="Please login to manage your content." quit />
+    <login display="{{login}}" content="LOGIN_LOGINMANAGEYOURCONTENT" quit />
     <loading show="{{showLoading}}"></loading>
 
     <view style="width:100%" wx:if="{{event.pictures.length}}" class="showPicture">
@@ -53,7 +53,7 @@
                         {{visiteTotal}}
                     </view>
                     <view>
-                        views
+                        <ln key="COMMON_VIEWS"></ln>
                     </view>
                 </view>
                 <view class="flex flex-sub flex-direction solid-right" bindtap="planningGo">
@@ -65,7 +65,7 @@
                         {{likeCount}}
                     </view>
                     <view>
-                        Going
+                        <ln key="EVENT_GOING"></ln>
                     </view>
                 </view>
                 <view class="flex flex-sub flex-direction solid-right" bindtap="goreviews">
@@ -76,7 +76,7 @@
                         {{reviewsL}}
                     </view>
                     <view>
-                        comments
+                        <ln key="COMMON_COMMENTS"></ln>
                     </view>
                 </view>
 
@@ -88,7 +88,7 @@
                         {{event.like ? '(Un)': 'Add'}}
                     </view>
                     <view>
-                        Favorites
+                        <ln key="COMMON_FAVORITES"></ln>
                     </view>
                 </view>
             </view>
@@ -103,10 +103,12 @@
             </view>
             <view class="text-center " wx:if="{{event.owner || user.is_admin}}">
                 <button class="cu-btn round lines-blue sm margin-right-sm" bindtap="manage">
-                    <text class="cuIcon-settingsfill"></text><text class="text-sm">Manage</text>
+                    <text class="cuIcon-settingsfill"></text>
+                    <ln class="text-sm" key="COMMON_MANAGE"></ln>
                 </button>
                 <button class="cu-btn round lines-blue sm" bindtap="addTicket">
-                    <text class="cuIcon-ticket"></text><text class="text-sm">Sell a ticket</text>
+                    <text class="cuIcon-ticket"></text>
+                    <ln class="text-sm" key="EVENT_SELL_TICKET"></ln>
                 </button>
             </view>
         </bulle>
@@ -114,8 +116,8 @@
 
         <!-- CLEAR ATTENDING PEOPLE LIST -->
         <bulle padding wx:if="{{event.userComming.length > 0}}" bindtap="uncollapseAttending"
-            title1="{{event.userComming.length}} member{{(event.userComming.length > 1)?'s':''}} are attending"
-            title2="{{classColapseAttending != 'open'?'Click to show names':'Show only the picture'}}">
+            title1="EVENT_MEMBERS_ATTENDING" params1="{{[event.userComming.length]}}"
+            title2="{{classColapseAttending != 'open'?'EVENT_EXPEND_LIST':'EVENT_INPEND_LIST'}}">
             <view class="cu-avatar-group" wx:if="{{classColapseAttending == 'close'}}">
                 <view wx:for="{{event.userComming}}" wx:key="*this" wx:for-item="userc" class="cu-avatar round lg"
                     style="background-image:url({{userc.userImg}});"></view>
@@ -126,7 +128,7 @@
                 <view class="separator"></view>
             </view>
         </bulle>
-        
+
         <ticket wx:for="{{event.tickets}}" wx:key="ticket.id" wx:for-item="ticket" ticket="{{ticket}}"></ticket>
         <!-- <ticket ticket="{{event.ticket}}" wx:if="{{event.ticket != null}}"></ticket>
         <wux-accordion-group accordion wx:if="{{event.tickets.length > 0}}">
@@ -136,7 +138,7 @@
         <view class="separator"></view>
 
         <view>
-            <bulle title1="Event infos:" wx:if="{{currentTab == 'infos'}}">
+            <bulle title1="EVENT_EVENT_INFOS" wx:if="{{currentTab == 'infos'}}">
                 <view class="cu-list menu text-gray">
                     <view wx:if="{{event.date}}" class="cu-item">
                         <view class="content">
@@ -161,9 +163,9 @@
                 </view>
             </bulle>
 
-            <bulle wx:if="{{event.location.name || event.location.name || event.location.adder}}" title1="Venue:"
-                title2="Click to open the venue's page">
-
+            <bulle wx:if="{{event.location.name || event.location.name || event.location.adder}}"
+                title1="EVENT_BULLE_VENUE"
+                title2="EVENT_BULLE_CLICK_OPEN_VENUE">
                 <view class='bulle' data-tab="venue" bindtap="gotoPlace">
                     <view class="cu-list menu text-gray">
                         <view wx:if="{{event.location.name}}" class="cu-item arrow">
@@ -186,7 +188,7 @@
                             <view class="content text-center" catchtap="didi">
                                 <button class='didi infodidi margin-top-sm'>
                                     <image src='/pictures/buttons/didi.png'></image>
-                                    Call a didi
+                                    <ln key="COMMON_CALL_DIDI"></ln>
                                 </button>
                             </view>
                         </view>
@@ -194,7 +196,7 @@
                 </view>
             </bulle>
 
-            <bulle title1="Booking infos:" title2="Click to open map"
+            <bulle title1="EVENT_BOOKING_INFOS" title2="COMMON_CLICK_OPEN_MAP"
                 wx:if="{{event.location.name || event.contact_name || event.contact_tel || event.contact_email || event.contact_wechat || event.contact_web}}">
 
                 <view class="cu-list menu text-gray">
@@ -231,7 +233,7 @@
                 </view>
             </bulle>
 
-            <bulle padding title1="Description:" wx:if='{{event.introtext}}'>
+            <bulle padding title1="COMMON_DESCRIPTION" wx:if='{{event.introtext}}'>
                 <view class="desc_summary {{collapse}}">
                     <view class="overlay_desc"></view>
                     <rich-text id="desc" nodes="{{event.introtext}}">
@@ -240,15 +242,15 @@
                 <view class="separator "></view>
                 <view class="text-center">
                     <button bindtap='goWechatDesc' wx:if='{{event.readmoreWechat}}' class="cu-btn round lines-blue">
-                        Read more
+                        <ln key="COMMON_READMORE"></ln>
                     </button>
                     <button bindtap='uncollapse' wx:elif='{{collapse == "collapse"}}' class="cu-btn round lines-blue">
-                        Read more
+                        <ln key="COMMON_READMORE"></ln>
                     </button>
                 </view>
             </bulle>
 
-            <bulle title1="Map:" title2="Click to open map"
+            <bulle title1="COMMON_BULLE_MAP" title2="COMMON_CLICK_OPEN_MAP"
                 wx:if="{{event.location.jr_longitude && event.location.jr_latitude}}" bindtap='showmap'>
                 <view class="mapLive">
                     <map style="width:100%;" longitude="{{event.location.jr_longitude}}"
@@ -257,11 +259,12 @@
                 </view>
                 <view class="text-center">
                     <button class="mapButton" bindtap='showmap'>
-                        <image src='/pictures/buttons/map.png'></image>Open map
+                        <image src='/pictures/buttons/map.png'></image>
+                        <ln key="COMMON_OPEN_MAP"></ln>
                     </button>
                     <button class='didi' catchtap='didi'>
                         <image src='/pictures/buttons/didi.png'></image>
-                        Call a didi
+                        <ln key="COMMON_CALL_DIDI"></ln>
                     </button>
                 </view>
             </bulle>
@@ -272,7 +275,7 @@
             <view
                 wx:if="{{event.relatedEntries.classifieds.length > 0 || event.relatedEntries.places.length > 0 || event.relatedEntries.events.length > 0 || event.relatedEntries.articles.length > 0 }}">
                 <view class="title1">
-                    <text>Related entries</text>
+                    <ln key="COMMON_RELATED_ENTRIES"></ln>
                 </view>
                 <list wx:for="{{event.relatedEntries}}" wx:key="id" wx:for-item="art" art="{{art}}"></list>
                 <view class="separator"></view>

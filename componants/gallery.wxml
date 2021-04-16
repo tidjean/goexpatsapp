@@ -10,11 +10,11 @@
     </view>
     <view class="bar2 bg-white text-right ">
         <view class="fl text-grey">
-            Sponsored ad
+            <ln key="BANNER_SPONSERED"></ln>
         </view>
 
         <view class="fr" catchtap="contactSupport">
-            Create a campain
+            <ln key="BANNER_CREATE_CAMPAIN"></ln>
         </view>
     </view>
 </view>

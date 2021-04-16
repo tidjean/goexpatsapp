@@ -7,55 +7,59 @@
         <view class="separator"></view>
         <view class="cu-steps">
                 <view class="cu-item text-blue">
-                        <text class="num" data-index="1"></text> Main infos
+                        <text class="num" data-index="1"></text>
+                        <ln key="ADDLISTING_MAIN_INFOS"></ln>
+
                 </view>
                 <view class="cu-item text-blue">
-                        <text class="num text-blue" data-index="2"></text> Extra infos
+                        <text class="num text-blue" data-index="2"></text>
+                        <ln key="ADDLISTING_EXTRA_INFOS"></ln>
                 </view>
                 <view class="cu-item">
-                        <text class="num" data-index="3"></text> Completed
+                        <text class="num" data-index="3"></text>
+                        <ln key="ADDLISTING_COMPLETED"></ln>
                 </view>
         </view>
         <wux-divider show-text="{{ false }}" />
 
-        <bulle title1="Details:">
+        <bulle title1="ADDLISTING_BULLE_DETAILS">
                 <view class="cu-form-group">
-                        <input placeholder='Pinyin name ' name="jr_pinyinname" bindblur="inputChange"
+                        <input placeholder="{{ln.pyName}}" name="jr_pinyinname" bindblur="inputChange"
                                 data-name="jr_pinyinname" value="{{s.jr_pinyinname}}"></input>
                 </view>
                 <view class="cu-form-group">
-                        <input placeholder='Chinese name ' name="jr_localname" bindblur="inputChange"
+                        <input placeholder="{{ln.cnName}}" name="jr_localname" bindblur="inputChange"
                                 data-name="jr_localname" value="{{s.jr_localname}}"></input>
                 </view>
                 <view class="cu-form-group">
-                        <input placeholder='Phone number ' name="jr_telephone" bindblur="inputChange"
+                        <input placeholder="{{ln.phone}}" name="jr_telephone" bindblur="inputChange"
                                 data-name="jr_telephone" value="{{s.jr_telephone}}"></input>
                 </view>
                 <view class="cu-form-group">
-                        <input placeholder='Email ' name="jr_email" bindblur="inputChange" data-name="jr_email"
+                        <input placeholder="{{ln.email}}" name="jr_email" bindblur="inputChange" data-name="jr_email"
                                 value="{{s.jr_email}}"></input>
                 </view>
                 <view class="cu-form-group">
-                        <input placeholder='Wechat ID ' name="jr_wechat" bindblur="inputChange" data-name="jr_wechat"
+                        <input placeholder="{{ln.wechat}}" name="jr_wechat" bindblur="inputChange" data-name="jr_wechat"
                                 value="{{s.jr_wechat}}"></input>
                 </view>
                 <view class="cu-form-group">
-                        <input placeholder='Website ' name="jr_websiteurl" bindblur="inputChange"
+                        <input placeholder="{{ln.web}}" name="jr_websiteurl" bindblur="inputChange"
                                 data-name="jr_websiteurl" value="{{s.jr_websiteurl}}"></input>
                 </view>
                 <view class="cu-form-group ">
-                        <input placeholder='Working hours' name="jr_workinghours" bindblur="inputChange"
+                        <input placeholder="{{ln.workingHours}}" name="jr_workinghours" bindblur="inputChange"
                                 data-name="jr_workinghours" value="{{s.jr_workinghours}}"></input>
                 </view>
         </bulle>
 
         <view class="btn-area text-center">
                 <button bindtap='validPlace3' class="cu-btn round bg-blue">
-                        <text wx:if="{{s.id}}">Edit the place</text>
-                        <text wx:else>Add the place</text>
+                        <ln wx:if="{{s.id}}" key="ADDLISTING_EDIT_PLACE"></ln>
+                        <ln wx:else key="ADDLISTING_ADD_PLACE"></ln>
                 </button>
         </view>
         <view class="separator"></view>
 
-        <wux-divider text="Back" bindtap="back" data-action="place2" />
+        <wux-divider text="{{ln.back}}" bindtap="back" data-action="place2" />
 </view>

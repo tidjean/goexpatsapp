@@ -14,76 +14,40 @@ function login(fnExec) {
             wx.getLocation({
                 altitude: true,
                 type: 'gcj02',
-                //                     latitude: 32.16839
-                // longitude: 115.65481
                 isHighAccuracy: true,
                 complete: function (resLocation) {
-                    wx.getUserInfo({
-                        success: function (usr) {
-                            var data = {
-                                code: code,
-                                location: resLocation,
-                                alias: usr.userInfo.nickName,
-                                img: usr.userInfo.avatarUrl,
-                                is_admin: false
-                            }
-                            //get info from api
-                            wx.request({
-                                url: app.globalData.urlApi + 'index.php?option=com_goexpatsapi&object=user&action=get&session=' + session,
-                                method: 'POST',
-                                data: data,
-                                success: function (res2) {
-                                    var tmp = []
-                                    if (res2.data.success === true) {
-                                        tmp = Object.assign(res2.data.obj, usr.userInfo)
-                                        tmp.location = resLocation
-                                        tmp.account = 'registered'
-                                    } else {
-                                        tmp = usr.userInfo
-                                        tmp.code = res2.data.code
-                                        tmp.uid = 1
-                                        tmp.location = resLocation
-                                        tmp.wechatId = res2.data.code
-                                        tmp.account = 'noregistered'
-                                        tmp.is_admin = false
-                                    }
-
-                                    tmp.session = session
-                                    app.user = tmp
-                                    app.globalData.askUser = false
-                                    if (typeof fnExec == 'function') {
-                                        fnExec(app.user)
-                                    }
-                                },
-                                fail: function () {
-                                    app.user = {
-                                        account: 'noregistered',
-                                        uid: 1,
-                                        wechatId: '',
-                                        session: session,
-                                        location: resLocation,
-                                        nickName: usr.userInfo.nickName,
-                                        is_admin: false
-                                    }
-                                    app.globalData.askUser = false
-                                    fnExec(app.user)
-                                }
-                            })
-                        },
-                        fail: function (r) {
-                            app.user = {
-                                nickName: 'nouser',
-                                wechatId: 'undefined',
-                                account: 'noPermission1',
-                                session: session,
-                                uid: 1,
-                                location: resLocation,
-                                is_admin: false
-                            }
+                    var data = {
+                        code: code,
+                        location: resLocation
+                    }
+                    //get info from api
+                    wx.request({
+                        url: app.globalData.urlApi + 'index.php?option=com_goexpatsapi&object=user&action=get&session=' + session,
+                        method: 'POST',
+                        data: data,
+                        success: function (res2) {
+                            var tmp = []
+                            tmp = res2.data.obj
+                            tmp.location = resLocation
+                            tmp.session = session
+                            app.user = tmp
                             app.globalData.askUser = false
                             if (typeof fnExec == 'function') {
                                 fnExec(app.user)
                             }
+                        },
+                        fail: function () {
+                            app.user = {
+                                account: 'noregistered',
+                                uid: 1,
+                                wechatId: '',
+                                session: session,
+                                location: resLocation,
+                                nickName: usr.userInfo.nickName,
+                                is_admin: false
+                            }
+                            app.globalData.askUser = false
+                            fnExec(app.user)
                         }
                     })
                 },
@@ -133,9 +97,6 @@ function getUser(fnExec = function () { }) {
         }
         return user
     } else {
-        // if (user.account == 'registered') {
-        //     getHongbao(user.uid, user.wechatId)
-        // }
         fnExec(app.user)
         return user
     }
@@ -143,52 +104,47 @@ function getUser(fnExec = function () { }) {
 
 function getHongbao(uid, openId) { }
 
-function createAccount() {
-    getUser(function (userData) {
-        var data = {
-            code: userData.code,
-            alias: userData.nickName,
-            img: userData.avatarUrl
-        }
-        app.loading()
-        app.callApi({
-            url: 'object=user&action=create',
-            method: 'POST',
-            data: data,
-            success: function (res) {
-                app.loading(false)
-                if (res.data.success == true) {
-                    wx.showToast({
-                        title: 'Success!',
-                        icon: 'success',
-                        duration: 2000,
-                        success: function () {
-                            app.user = null
-                            var page = getCurrentPages()[getCurrentPages().length - 1]
-                            var url = '/' + page.route + '?'
-                            for (var o in page.options) {
-                                url += o + '=' + page.options[o] + '&'
-                            }
-
-                            wx.redirectTo({
-                                url,
-                            })
+function createAccount(userData) {
+    // getUser(function (userData) {
+    var data = {
+        code: userData.code,
+        alias: userData.nickName,
+        img: userData.avatarUrl
+    }
+    app.loading()
+    app.callApi({
+        url: 'object=user&action=create',
+        method: 'POST',
+        data: data,
+        success: function (res) {
+            app.loading(false)
+            if (res.data.success == true) {
+                wx.showToast({
+                    title: 'Success!',
+                    icon: 'success',
+                    duration: 2000,
+                    success: function () {
+                        app.user = null
+                        var page = getCurrentPages()[getCurrentPages().length - 1]
+                        var url = '/' + page.route + '?'
+                        for (var o in page.options) {
+                            url += o + '=' + page.options[o] + '&'
                         }
-                    })
-                } else {
-                    wx.showModal({
-                        title: "Error",
-                        content: res.data.message,
-                        confirmText: "Ok",
-                        showCancel: false
-                    })
-                }
-            },
-            fail: function () {
-                app.loading(false)
+
+                        wx.redirectTo({
+                            url,
+                        })
+                    }
+                })
+            } else {
+                app.modalError(res.data.message)
             }
-        })
+        },
+        fail: function () {
+            app.loading(false)
+        }
     })
+    // })
 }
 
 function getUnreadNotification() {
@@ -230,17 +186,7 @@ function getShop(uid, fnExec = function () { }) {
             if (res.data.success) {
                 fnExec(res.data.obj)
             } else {
-                wx.showModal({
-                    title: 'Error',
-                    content: res.data.message,
-                    showCancel: false,
-                    confirmText: 'Ok',
-                    success: function (res) {
-                        wx.redirectTo({
-                            url: '../index/index',
-                        })
-                    },
-                })
+                app.modalError(res.data.message, true)
             }
         }
     })
@@ -318,21 +264,21 @@ function withdraw(fnExec = function () { }) {
         success: function (res) {
             app.loading(false)
             if (res.data.success) {
-                wx.showModal({
-                    confirmText: 'Ok',
-                    content: 'You should received your money on your wechat wallet.',
+                app.showModal({
+                    confirmtext: "MODAL_OK",
+                    content: 'MODAL_RECEIVE_MONEY_WALLET',
                     showCancel: false,
-                    title: 'Transaction complete',
+                    title: 'MODAL_TRANSACTION_SUCCEED',
                     success: () => {
                         fnExec()
                     },
                 })
             } else {
-                wx.showModal({
-                    confirmText: 'Ok',
+                app.showModal({
+                    title: "MODAL_ERROR",
+                    confirmtext: "MODAL_OK",
                     content: res.data.message,
                     showCancel: false,
-                    title: 'Error',
                     success: () => {
                         fnExec()
                     },

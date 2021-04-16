@@ -58,12 +58,7 @@ Page({
             onlyFromCamera: true,
             success: function (res) {
                 if (typeof res.path == 'undefined') {
-                    wx.showModal({
-                        title: 'Oops...',
-                        content: 'You need to scan a GoExpats QRcode',
-                        showCancel: false,
-                        confirmText: 'Ok',
-                    })
+                    app.modalError('TICKET_SCAN_GOEXPAT_CODE')
                 } else {
                     app.navigate2({
                         url: '/' + res.path
@@ -86,7 +81,6 @@ Page({
                 that.setData({
                     tickets: resT.data.obj['voucher'],
                     fidelities: resT.data.obj['addpoint'],
-                    // expired: resT.data.obj['expired'],
                     discounts: resT.data.obj['discount'],
                     buyTickets: resT.data.obj['sell']
                 })

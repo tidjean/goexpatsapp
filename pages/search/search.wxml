@@ -1,6 +1,7 @@
 <cu-custom bgColor="bg-blue" isCustom>
     <view slot="content">
         Search
+        <ln key="SEARCH_SEARCH"></ln>
     </view>
 </cu-custom>
 <menu></menu>
@@ -10,7 +11,7 @@
     <view class="cu-bar search bg-blue">
         <view class="search-form round">
             <text class="cuIcon-search"></text>
-            <input type="text" placeholder="Search" confirm-type="search" bindconfirm="searchE" value="{{query}}"
+            <input type="text" placeholder="{{ln.search}}" confirm-type="search" bindconfirm="searchE" value="{{query}}"
                 defaultValue="{{query}}" controlled></input>
         </view>
     </view>

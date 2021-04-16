@@ -25,17 +25,17 @@
 	<view class="cu-bar search bg-white headerFilter">
 		<view class="action filter {{(sort == 'priceAsc' || sort == 'priceDes') ? 'text-red':''}}" bindtap="sort"
 			data-sort="price">
-			Price<text class="cuIcon-{{sort == 'priceAsc' ? 'triangleupfill':'triangledownfill'}} more"></text>
+			<ln key="SHOP_PRICE"></ln><text class="cuIcon-{{sort == 'priceAsc' ? 'triangleupfill':'triangledownfill'}} more"></text>
 		</view>
 		<view class="action filter margin-left {{sort == 'date' ? 'text-red':''}}" bindtap="sort" data-sort="date">
-			Date<text class="cuIcon-triangledownfill more"></text>
+			<ln key="SHOP_DATE"></ln><text class="cuIcon-triangledownfill more"></text>
 
 		</view>
 		<!-- <view class="action filter margin-left {{charityOnly ? 'text-red':''}}" bindtap="charityOnlySwitch">
 			Charity<text class="cuIcon-triangledownfill more"></text>
 		</view> -->
 		<view class="action filter {{category != ''? 'text-red':''}}" bindtap="showcategories">
-			Categories<text class="cuIcon-triangledownfill more"></text>
+			<ln key="SHOP_CATEGORIES"></ln><text class="cuIcon-triangledownfill more"></text>
 		</view>
 	</view>
 
@@ -46,7 +46,10 @@
 			<view class="cu-list menu text-left">
 				<view class="cu-item arrow">
 					<view class="content">
-						<view bindtap="selectCategory" data-category="">All</view>
+    "COMMON_ALL": "All",
+						<view bindtap="selectCategory" data-category="">
+							<ln key="COMMON_ALL"></ln>
+						</view>
 					</view>
 				</view>
 				<view class="cu-item arrow" wx:for="{{categories}}" wx:key="value">

@@ -15,10 +15,12 @@ Page({
         wx.setClipboardData({
             data: e.currentTarget.dataset.infos,
         })
-        wx.showToast({
-            title: 'Copied.',
-            icon: 'success',
-            duration: 2000
+        app.ln("MODAL_COPIED", str => {
+            wx.showToast({
+                title: str,
+                icon: 'success',
+                duration: 2000
+            })
         })
     },
     valideCharity(e) {

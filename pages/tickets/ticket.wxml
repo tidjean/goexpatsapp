@@ -1,7 +1,7 @@
 <wux-notification id="wux-notification" />
 <cu-custom isCustom bgColor="bg-blue"></cu-custom>
 <menu></menu>
-<login display="{{login}}" content="Please login to access your wallet." />
+<login display="{{login}}" content="LOGIN_ACCESS_WALLET" />
 
 <view class="loading" wx:if="{{ticket.id == null}}">
     <view class="separator"></view>
@@ -44,12 +44,12 @@
                 <user user="{{ticket.contact.owner}}"></user>
             </view>
             <view class="cond">
-                Conditions : {{ticket.condition}}
+                <ln key="TICKET_CONDITIONS"></ln> {{ticket.condition}}
             </view>
             <view class="separator"></view>
 
             <view class="expire">
-                Expire date : {{ticket.expire}}
+                <ln key="TICKET_EXPIRE_DATE"></ln> {{ticket.expire}}
             </view>
             <view class="separator"></view>
 
@@ -60,21 +60,23 @@
                         <view class="nbTicket" wx:if="{{ticket.left != 0}}" data-ticket="{{index}}" catchtap='removeTicket'>-</view>{{ticket.nb}}
                         <view class="nbTicket" catchtap='addTicket' data-ticket="{{index}}" wx:if="ticket.left !=  0}}">+</view> ticket ({{ticket.left}} Left) : ¥{{ticket.price * ticket.nb / 100}}
                     </view> -->
-                    <button class="cu-btn round bg-blue" wx:if="{{ticket.left != 0}}" bindtap="buyTicket">Buy</button>
+                    <button class="cu-btn round bg-blue" wx:if="{{ticket.left != 0}}" bindtap="buyTicket">
+                        <ln key="TICKET_BUY"></ln>
+                    </button>
 
                     <view wx:elif="{{ticket.left == 0}}">
-                        Tickets sold out
+                        <ln key="TICKET_SOULD_OUT"></ln>
                     </view>
                 </view>
                 <view wx:elif="{{ticket.claim == 'claim'}}">
                     <button class="buyTicket" bindtap="claim">
-                        Claim
+                        <ln key="TICKET_CLAIM"></ln>
                     </button>
                 </view>
                 <view wx:else bindtap='showQr'>
                     <image src='{{ticket.qrImage}}'></image>
                     <view>
-                        (click to open)
+                        <ln key="TICKET_P_CLICK_OPEN_P"></ln>
                     </view>
                 </view>
             </view>
@@ -90,22 +92,22 @@
         <view class="text-center">
             <button class="cu-btn round bg-blue margin-top" wx:if="{{ticket.listing.type == 'place'}}" bindtap='goPlace'
                 data-id='{{ticket.listing.id}}'>
-                Go to place
+                <ln key="TICKET_GO_PLACE"></ln>
             </button>
             <button class="cu-btn round bg-blue" wx:if="{{ticket.listing.type == 'event'}}" bindtap='goEvent'
                 data-id='{{ticket.listing.id}}'>
-                Go to event
+                <ln key="TICKET_GO_EVENT"></ln>
             </button>
         </view>
         <view wx:if="{{ticket.mainOwner || isAdmin}}">
-            <wux-divider text="Add staff to scan/添加人员进行扫描" bindtap="addUser" />
+            <wux-divider text="{{ln.addStaff}}" bindtap="addUser" />
             <bulle wx:if="{{ticket.listUser.length}}" padding>
                 <view class="cu-list menu">
                     <view class="cu-item" wx:for="{{ticket.listUser}}" wx:key="*this" wx:for-item="userc">
                         <user user="{{userc}}" catchtap="removeUser" data-id="{{userc.id}}"></user>
                     </view>
                     <view class="cu-item">
-                        (click on a staff to remove him/点击用户将其删除)
+                        <ln key="TICKET_DEL_STAFF"></ln>
                     </view>
                 </view>
             </bulle>
@@ -115,11 +117,19 @@
 
     <view wx:if="{{isAdmin}}">
         <bulle padding>
-            <view>Wechat id : {{ticket.contact.wechatid}}</view>
-            <view>Email : {{ticket.contact.email}}</view>
-            <view>Name : {{ticket.contact.name}}</view>
+            <view>
+                <ln key="TICKET_WECHAT_ID"></ln> {{ticket.contact.wechatid}}
+            </view>
+            <view>
+                <ln key="TICKET_EMAIL"></ln>: {{ticket.contact.email}}
+            </view>
+            <view>
+                <ln key="TICKET_NAME"></ln>: {{ticket.contact.name}}
+            </view>
             <view class="text-center" wx:if="{{ticket.claim == 'buy'}}">
-                <button class="cu-btn lines-blue round" bindtap="payOwner">Pay the owner</button>
+                <button class="cu-btn lines-blue round" bindtap="payOwner">
+                    <ln key="TICKET_PAY_OWNER"></ln>
+                </button>
             </view>
         </bulle>
 
@@ -129,8 +139,8 @@
             <view class="cu-item shadow">
                 <view class="title">
                     <view class="text-cut">{{item.user.name}} ({{item.quantity}})
-                        <text wx:if="{{item.status == -3}}" class="cu-tag round bg-red">Refounded</text>
-                        <text wx:if="{{item.paid == 1}}" class="cu-tag round bg-green">Paid</text>
+                        <ln wx:if="{{item.status == -3}}" class="cu-tag round bg-red" key="TICKET_REFOUNDED"></ln>
+                        <ln wx:if="{{item.paid == 1}}" class="cu-tag round bg-green" key="TICKET_PAID"></ln>
                     </view>
                 </view>
                 <view class="content">
@@ -138,10 +148,14 @@
                         <view class="padding-bottom-sm"> {{item.transaction_id}}</view>
                         <view>
                             <button class="cu-btn round lines-green cuIcon-talk margin-right" bindtap="chat"
-                                data-uid="{{item.user.id}}">Chat</button>
+                                data-uid="{{item.user.id}}">
+                                <ln key="COMMON_CHAT"></ln>
+                            </button>
                             <button class="cu-btn round lines-red cuIcon-price" bindtap="refund"
                                 data-tid="{{item.transaction_id}}"
-                                wx:if="{{isAdmin && item.status != -3 && item.paid != 1 && ticket.claim == 'buy'}}">Refound</button>
+                                wx:if="{{isAdmin && item.status != -3 && item.paid != 1 && ticket.claim == 'buy'}}">
+                                <ln key="TICKET_REFOUND"></ln>>
+                            </button>
                         </view>
                     </view>
                 </view>
@@ -153,8 +167,12 @@
 <view class="cu-modal bottom-modal {{showBuyNumber?'show':''}}">
     <view class="cu-dialog buymb">
         <view class="cu-bar bg-white">
-            <view class="action text-grey text-xl">Buy your ticket(s)</view>
-            <view class="action text-red" bindtap="onClosePopupTicket">Close</view>
+            <view class="action text-grey text-xl">
+                <ln key="TICKET_BUY_YOUR_TICKET"></ln>
+            </view>
+            <view class="action text-red" bindtap="onClosePopupTicket">
+                <ln key="COMMON_CLOSE"></ln>
+            </view>
         </view>
         <view class="">
             <view class="cu-list menu">
@@ -165,7 +183,9 @@
                         bind:change="onChangeNbTicket" shape="circle" style="margin:auto;" />
                 </view>
             </view>
-            <button bindtap="buy" class="buy round cu-btn bg-blue margin-top">Buy</button>
+            <button bindtap="buy" class="buy round cu-btn bg-blue margin-top">
+                <ln key="TICKET_BUY"></ln>
+            </button>
         </view>
     </view>
 </view>

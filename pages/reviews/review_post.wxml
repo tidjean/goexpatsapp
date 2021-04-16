@@ -9,7 +9,7 @@
 </view>
 <view class="container" wx:else>
     <loading show="{{showLoading}}"></loading>
-    <login display="{{login}}" content="Please login to manage your content." />
+    <login display="{{login}}" content="LOGIN_LOGINMANAGEYOURCONTENT" />
     <notification display="{{notification}}" redirection="{{redirection}}" anonymous="{{anonymous}}" />
     <view class="separator"></view>
 
@@ -91,7 +91,7 @@
             <wux-divider text="Edit gallery" bindtap="gallery" />
         </view>
         <view wx:else>
-            <bulle title1="Pictures (9max):" padding>
+            <bulle title1="COMMON_9_PICTURES" padding>
                 <view class="grid col-3 grid-square flex-sub">
                     <view class="bg-img" wx:for="{{images}}" wx:key="{{index}}" bindtap="ViewImage"
                         data-i="{{images[index]}}">

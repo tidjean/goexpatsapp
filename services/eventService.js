@@ -5,7 +5,7 @@ function claim(lid) {
     listingService.claim(lid)
 }
 
-function add(fnExec = function () {}) {
+function add(fnExec = function () { }) {
     app.loading()
     //send the request
     var url = 'object=event&action=add';
@@ -33,18 +33,13 @@ function add(fnExec = function () {}) {
                 }
             } else {
                 app.loading(false)
-                wx.showModal({
-                    title: 'Oops...',
-                    content: res.data.message,
-                    confirmText: 'Ok',
-                    showCancel: false
-                })
+                app.modalError(res.data.message)
             }
         }
     })
 }
 
-function edit(fnExec = function () {}) {
+function edit(fnExec = function () { }) {
     app.loading()
     //send the request
     var url = 'object=event&action=edit';
@@ -60,12 +55,7 @@ function edit(fnExec = function () {}) {
                 fnExec(res.data)
             } else {
                 app.loading(false)
-                wx.showModal({
-                    title: 'Oops...',
-                    content: res.data.message,
-                    confirmText: 'Ok',
-                    showCancel: false
-                })
+                app.modalError(res.data.message)
             }
         }
     })

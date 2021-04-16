@@ -8,7 +8,12 @@ Page({
      */
     data: {
         searchShow: false,
-        items: {}
+        items: {
+        },
+        ln: {
+            searchLocation: "ADDLISTING_SEARCH_LOCATION",
+            back: "COMMON_BACK"
+        }
     },
 
     //actionner of the search
@@ -27,21 +32,21 @@ Page({
 
         if (typeof s.jr_eventlocation == 'undefined') {
             app.loading(false)
-            wx.showModal({
-                confirmText: 'Ok',
-                content: 'Search and select a place, or create a new one.',
+            app.showModal({
+                confirmtext: "MODAL_OK",
+                content: 'MODAL_SEARCH_AND_SELECT_PLACE',
                 showCancel: false,
-                title: 'No place selected'
+                title: 'MODAL_NO_PLACE_SELECTED'
             })
         } else {
             if (typeof s.id != 'undefined' && s.id > 0) {
                 eventService.edit((r) => {
                     if (s.jr_eventlocation == 0) {
-                        wx.showModal({
-                            confirmText: 'Ok',
-                            content: 'Your event is updated, now you will be redirected to create the place.',
+                        app.showModal({
+                            confirmtext: "MODAL_OK",
+                            content: "EVENT_EVENT_UPDATED",
                             showCancel: false,
-                            title: 'Go to create the place',
+                            title: "EVENT_MODAL_GO_PLACE",
                             success: () => {
                                 app.navigate2({
                                     url: '../addListing/addListing?type=place&id=' + r.obj.place_id
@@ -57,11 +62,11 @@ Page({
             } else {
                 eventService.add((r) => {
                     if (s.jr_eventlocation == 0) {
-                        wx.showModal({
-                            confirmText: 'Ok',
-                            content: 'Your event is created, now you will be redirected to create the place.',
+                        app.showModal({
+                            confirmtext: "MODAL_OK",
+                            content: 'EVENT_EVENT_CREATED',
                             showCancel: false,
-                            title: 'Go to create the place',
+                            title: "EVENT_MODAL_GO_PLACE",
                             success: () => {
                                 app.navigate2({
                                     url: '../addListing/addListing?type=place&id=' + r.obj.place_id
@@ -158,6 +163,20 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad: function () {
+        var that = this
+
+        //get the translation
+        var l = require("../../services/languageService.js")
+        Object.entries(that.data.ln).map(item => {
+            l._t(item[1], r => {
+                var ln = that.data.ln
+                ln[item[0]] = r
+                this.setData({
+                    ln
+                })
+            })
+        })
+
         var s = wx.getStorageSync('dataPost')
         this.setData({
             s

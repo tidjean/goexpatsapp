@@ -68,12 +68,12 @@ Component({
 
         delete() {
             var that = this
-            wx.showModal({
-                title: 'Delete?',
-                content: 'Are you sure?',
+            app.showModal({
+                title: 'MODAL_DELETE',
+                content: 'MODAL_ARE_YOU_SURE',
                 showCancel: true,
-                cancelText: 'No',
-                confirmText: 'Yes',
+                cancelText: "MODAL_NO",
+                content: "MODAL_YES",
                 confirmColor: '',
                 success: function (res) {
                     if (res.confirm) {

@@ -7,7 +7,8 @@
 	<view class="UCenter-bg">
 		<view class="avatar">
 			<image wx:if="{{user.userImg != ''}}" src='{{user.userImg}}' mode="scaleToFit"></image>
-			<image wx:if="{{user.userImg == ''}}" src='{{user.avatarUrl}}' bindtap='chooseAvatar' mode="scaleToFit"></image>
+			<image wx:if="{{user.userImg == ''}}" src='{{user.avatarUrl}}' bindtap='chooseAvatar'
+				mode="scaleToFit"></image>
 			<view>{{user.name}}</view>
 		</view>
 	</view>
@@ -15,13 +16,16 @@
 </scroll-view>
 <view class="container">
 	<view class="separator"></view>
-	<view wx:for="{{notifications}}" wx:key="id" wx:for-item="art" bindtap="goNotificaion" data-id="{{art.lid}}" data-type="{{art.type}}">
-		<view>{{art.title}} <view wx:if="{{art.status < 2}}" class="cu-tag round bg-red sm">new</view></view>
+	<view wx:for="{{notifications}}" wx:key="id" wx:for-item="art" bindtap="goNotificaion" data-id="{{art.lid}}"
+		data-type="{{art.type}}">
+		<view>{{art.title}} <view wx:if="{{art.status < 2}}" class="cu-tag round bg-red sm">new</view>
+		</view>
 		<view class="text-sm text-gray"> {{art.date}}</view>
 		<view>{{art.message}}</view>
-		<navigator wx:if="{{art.support}}"  url="'/pages/messages/message?uid={{support}}">
+		<navigator wx:if="{{art.support}}" url="'/pages/messages/message?uid={{support}}">
 			<text class="cuIcon-messagefill text-green text-sm"></text>
-			Or click here to chat with our support directly</navigator>
+			<ln key="NOTIFICATION_CHAT_DIRECT"></ln>
+		</navigator>
 		<wux-divider showText="{{false}}"> </wux-divider>
 	</view>
 </view>

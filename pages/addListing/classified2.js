@@ -6,7 +6,16 @@ Page({
     /**
      * Page initial data
      */
-    data: {},
+    data: {
+        ln: {
+            contact: "ADDLISTING_CONTACT",
+            phone: "ADDLISTING_PHONE",
+            email: "ADDLISTING_EMAIL",
+            wechat: "ADDLISTING_WECHAT",
+            web: "ADDLISTING_WEB",
+            back: "COMMON_BACK"
+        }
+    },
     inputChange(e) {
         var that = this
         var s = wx.getStorageSync('dataPost')
@@ -18,6 +27,19 @@ Page({
      */
     onLoad: function () {
         var that = this
+
+        //get the translation
+        var l = require("../../services/languageService.js")
+        Object.entries(that.data.ln).map(item => {
+            l._t(item[1], r => {
+                var ln = that.data.ln
+                ln[item[0]] = r
+                this.setData({
+                    ln
+                })
+            })
+        })
+
         var s = wx.getStorageSync('dataPost')
         app.loading()
         if (typeof s.contactInfoDl == 'undefined' && typeof s.id == 'undefined') {
@@ -72,12 +94,7 @@ Page({
                                     success: function (res) {
                                         var data = JSON.parse(res.data)
                                         if (data.success == false) {
-                                            wx.showModal({
-                                                title: 'Oops...',
-                                                content: data.message,
-                                                confirmText: 'Ok',
-                                                showCancel: false
-                                            })
+                                            app.modalError(data.message)
                                         }
                                         countUpFinished++
                                         if (countUpFinished == totalCount) {
@@ -97,17 +114,11 @@ Page({
                         }
                     } else {
                         app.loading(false)
-
-                        wx.showModal({
-                            title: 'Oops...',
-                            content: res.data.message,
-                            confirmText: 'Ok',
-                            showCancel: false
-                        })
+                        app.modalError(res.data.message)
                     }
                 },
-                fail: function (res) {},
-                complete: function (res) {},
+                fail: function (res) { },
+                complete: function (res) { },
             })
         })
     },

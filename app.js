@@ -10,7 +10,7 @@ App({
                             title: 'New version',
                             content: 'Update the app to get the last functionalities',
                             showCancel: false,
-                            confirmText: 'Ok',
+                            confirmtext: "MODAL_OK",
                             success: function (res) {
                                 if (res.confirm) {
                                     updateManager.applyUpdate()
@@ -38,9 +38,7 @@ App({
             title: this.globalData.title + 'GoExpats',
         })
 
-        var demo = wx.getStorageSync('Demo') || {}
         wx.clearStorageSync()
-        wx.setStorageSync('Demo', demo)
 
         wx.getSystemInfo({
             success: e => {
@@ -55,66 +53,9 @@ App({
             }
         })
     },
-    demo(urls, key, fnExec = function () { }) {
-        var demo = wx.getStorageSync('Demo') || {}
-        if (typeof demo[key] == 'undefined' || demo[key] != true) {
-            wx.previewImage({
-                urls,
-                complete: (res) => {
-                    fnExec()
-                },
-            })
-            demo[key] = true
-            wx.setStorageSync('Demo', demo)
-            fnExec()
-        } else {
-            fnExec()
-        }
-    },
-    getLn(key, fnExec = function () { }) {
-        var that = this
-        if (!this.globalData.askLn && !this.globalData.askedLn) {
-            this.globalData.askLn = true
-            this.callApi({
-                url: 'object=content&action=getLanguage&ln=en',
-                success: function (res) {
-                    wx.setStorageSync('ln', res.data.obj)
-                    that.globalData.askLn = false
-                    that.globalData.askedLn = true
-                    // that.refresh()
-                    that.ln(key, fnExec)
-                },
-            })
-        } else {
-            that.ln(key, fnExec)
-        }
-    },
-    ln(key, fnExec = function () { }) {
-        var ln18 = wx.getStorageSync('ln') || null
-        var that = this
-        if (ln18 == null) {
-            setTimeout(() => {
-                //get the language
-                that.getLn(key, fnExec)
-            }, 300);
-        } else {
-            fnExec(ln18[key])
-        }
-    },
-    getUserInfo: function (cb) {
-        var that = this
-        if (this.globalData.userInfo) {
-            typeof cb == "function" && cb(this.globalData.userInfo)
-        } else {
-            //调用登录接口
-            wx.getUserInfo({
-                withCredentials: false,
-                success: function (res) {
-                    that.globalData.userInfo = res.userInfo
-                    typeof cb == "function" && cb(that.globalData.userInfo)
-                }
-            })
-        }
+    ln(key, fnExec = function () { }, params = []) {
+        var l = require("/services/languageService.js")
+        l._t(key, fnExec, params)
     },
 
     //call api
@@ -210,17 +151,28 @@ App({
         }
     },
 
-    modalError(content) {
-        app.loading(false)
-        wx.showModal({
-            title: 'Error',
+    showModal(params) {
+        this.ln([params.title, params.content, params.cancelText, params.confirmText], strs => {
+            params.title = strs[0]
+            params.content = strs[1]
+            params.cancelText = strs[2]
+            params.confirmText = strs[3]
+            wx.showModal(params)
+        })
+    },
+    modalError(content, redirect = false) {
+        this.loading(false)
+        this.showModal({
+            title: "COMMON_ERROR",
             content: content,
             showCancel: false,
-            confirmText: 'Ok',
-            success: function (res) {
-                wx.redirectTo({
-                    url: '../index/index',
-                })
+            confirmText: 'MODAL_OK',
+            success: function () {
+                if (redirect) {
+                    wx.redirectTo({
+                        url: '../index/index',
+                    })
+                }
             },
         })
     },

@@ -25,14 +25,14 @@
             <image src="../pictures/buttons/button_{{ticket.type}}.svg"></image>
         </view>
         <view class="price" wx:if="{{(ticket.left > 0 || ticket.left == 'Unlimited') && !ticket.expired}}">
-            ¥Free
+            <ln key="TICKET_FREE"></ln>
         </view>
         <view class="price" wx:else>
-            Sold out
+            <ln key="TICKET_SOLD_OUT"></ln>
         </view>
         <view class="left" wx:if="{{(ticket.left > 0 || ticket.left == 'Unlimited') && !ticket.expired}}">
             {{ticket.left}}
-            <text wx:if="{{ticket.left != 'Unlimited'}}">Left</text>
+            <text wx:if="{{ticket.left != 'Unlimited'}}"><ln key="TICKET_LEFT"></ln></text>
         </view>
     </view>
 
@@ -80,10 +80,11 @@
         </view>
         <view class="">
             <view class="cu-list menu">
-                <view class="cu-item text-grey ">{{ticket.title}} ({{ticket.left}} left) - ¥{{ticket.price * nbTicket / 100}}</view>
+                <view class="cu-item text-grey ">{{ticket.title}} ({{ticket.left}} left) -
+                    ¥{{ticket.price * nbTicket / 100}}</view>
                 <view class="cu-item text-center">
-                    <wux-input-number value="1" default-value="1" min="1" max="{{ max || 1 }}" slot="footer" bind:change="onChangeNbTicket"
-                    shape="circle" style="margin:auto;"/>
+                    <wux-input-number value="1" default-value="1" min="1" max="{{ max || 1 }}" slot="footer"
+                        bind:change="onChangeNbTicket" shape="circle" style="margin:auto;" />
                 </view>
             </view>
             <button bindtap="buy" class="buy round cu-btn bg-blue margin-top margin-bottom">Buy</button>

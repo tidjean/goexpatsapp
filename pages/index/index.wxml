@@ -45,14 +45,11 @@
 		</view> -->
 
 		<view class="cont">
-			<official-account binderror="showerror"></official-account>
-			<view>{{error}}</view>
 			<!-- COUPON -->
 			<view wx:if='{{coupons.length > 0}}'>
 				<view class="title">
-					<ln key="MEMU_ADD_PLACE"></ln>
-					Coupons
-					<text class="more" bindtap='goTickets'>More ></text>
+					<ln key="HOME_COUPONS"></ln>
+					<ln class="more" bindtap='goTickets' key="HOME_MORE"></ln>
 				</view>
 				<view>
 					<!-- <ticket wx:for="{{coupons}}" wx:key="id" wx:for-item="ticket" ticket='{{ticket}}'>
@@ -81,7 +78,7 @@
 			<view class="cu-bar bg-white solid-bottom">
 				<view class='action'>
 					<text class='cuIcon-titles text-orange '></text>
-					<ln key="INDEX_FEED"></ln>
+					<ln key="HOME_FEED"></ln>
 				</view>
 				<!-- <navigator class='action' url="/pages/events/events">
 					More >

@@ -13,6 +13,14 @@ Page({
             quality: 0,
             price: 0,
             expatready: 0
+        },
+        ln: {
+            back: "COMMON_BACK",
+            environmement: "ADDLISTING_RATING_ENVIRONMENT",
+            quality: "ADDLISTING_RATING_QUALITY",
+            price: "ADDLISTING_RATING_PRICE",
+            service: "ADDLISTING_RATING_SERVICE",
+            expatready: "ADDLISTING_RATING_EXPATREADY"
         }
     },
 
@@ -42,6 +50,19 @@ Page({
      */
     onLoad: function (options) {
         var that = this
+
+        //get the translation
+        var l = require("../../services/languageService.js")
+        Object.entries(that.data.ln).map(item => {
+            l._t(item[1], r => {
+                var ln = that.data.ln
+                ln[item[0]] = r
+                this.setData({
+                    ln
+                })
+            })
+        })
+
         var s = wx.getStorageSync('dataPost')
         if (typeof s.rating == 'undefined') {
             s.rating = that.data.items

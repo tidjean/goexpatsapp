@@ -13,7 +13,7 @@ Page({
     /**
      * 生命周期函数--监听页面加载
      */
-    onLoad: function(options) {
+    onLoad: function (options) {
         var that = this
         app.loading()
 
@@ -25,17 +25,15 @@ Page({
             place_id: options.id,
         })
 
-        user.getUser(function (userData){
+        user.getUser(function (userData) {
             if (userData) {
                 app.loading(false)
                 if (userData.account != 'registered') {
-                    app.loading(false)
-                    wx.hideNavigationBarLoading()
-                    wx.showModal({
-                        title: 'Account does not exist',
-                        content: 'Please click on "Ok" to create an account ( and be able to manage your posts). You may also prefer to stay anonymous',
-                        confirmText: "Ok",
-                        cancelText: "No",
+                    app.showModal({
+                        title: 'MODAL_NO_ACCOUNT',
+                        content: "MODAL_CLICK_OK_CREATE_ACCOUNT",
+                        confirmText: "MODAL_OK",
+                        cancelText: "MODAL_NO",
                         success: function (res) {
                             if (res.confirm) {
                                 app.navigate2({
@@ -51,55 +49,55 @@ Page({
                 }
             }
         })
-        
+
     },
 
     /**
      * 生命周期函数--监听页面初次渲染完成
      */
-    onReady: function() {
+    onReady: function () {
 
     },
 
     /**
      * 生命周期函数--监听页面显示
      */
-    onShow: function() {
+    onShow: function () {
 
     },
 
     /**
      * 生命周期函数--监听页面隐藏
      */
-    onHide: function() {
+    onHide: function () {
 
     },
 
     /**
      * 生命周期函数--监听页面卸载
      */
-    onUnload: function() {
+    onUnload: function () {
 
     },
 
     /**
      * 页面相关事件处理函数--监听用户下拉动作
      */
-    onPullDownRefresh: function() {
+    onPullDownRefresh: function () {
 
     },
 
     /**
      * 页面上拉触底事件的处理函数
      */
-    onReachBottom: function() {
+    onReachBottom: function () {
 
     },
 
     /**
      * 用户点击右上角分享
      */
-    onShareAppMessage: function() {
+    onShareAppMessage: function () {
 
     }
 })

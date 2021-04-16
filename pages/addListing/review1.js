@@ -9,7 +9,14 @@ Page({
      * Page initial data
      */
     data: {
-
+        ln: {
+            back: "COMMON_BACK",
+            writeReview: "ADDLISTING_WRITE_A_PLACE_REVIEW",
+            aPlaces: "ACCORDEON_PLACES",
+            aEvents: "ACCORDEON_EVENTS",
+            aArticles: "ACCORDEON_ARTICLES",
+            aClassifieds: "ACCORDEON_CLASSIFIEDS",
+        }
     },
     //actionner of the search
     searchListing: function (event) {
@@ -62,7 +69,7 @@ Page({
         s.review = 1;
         s.type = 'review';
         wx.setStorageSync('dataPost', s)
-       
+
         app.navigate2({
             url: 'review2',
         })
@@ -87,7 +94,19 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad: function (options) {
+        var that = this
 
+        //get the translation
+        var l = require("../../services/languageService.js")
+        Object.entries(that.data.ln).map(item => {
+            l._t(item[1], r => {
+                var ln = that.data.ln
+                ln[item[0]] = r
+                this.setData({
+                    ln
+                })
+            })
+        })
     },
 
     /**

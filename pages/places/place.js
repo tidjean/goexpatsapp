@@ -76,80 +76,96 @@ Page({
         wx.setClipboardData({
             data: this.data.place.jr_localname,
         })
-        wx.showToast({
-            title: 'Copied.',
-            icon: 'success',
-            duration: 2000
+        app.ln("MODAL_COPIED", str => {
+            wx.showToast({
+                title: str,
+                icon: 'success',
+                duration: 2000
+            })
         })
     },
     copypinyinname: function () {
         wx.setClipboardData({
             data: this.data.place.jr_pinyinname,
         })
-        wx.showToast({
-            title: 'Copied.',
-            icon: 'success',
-            duration: 2000
+        app.ln("MODAL_COPIED", str => {
+            wx.showToast({
+                title: str,
+                icon: 'success',
+                duration: 2000
+            })
         })
     },
     copyenglishname: function () {
         wx.setClipboardData({
             data: this.data.place.jr_englishname,
         })
-        wx.showToast({
-            title: 'Copied.',
-            icon: 'success',
-            duration: 2000
+        app.ln("MODAL_COPIED", str => {
+            wx.showToast({
+                title: str,
+                icon: 'success',
+                duration: 2000
+            })
         })
     },
     copyMail: function () {
         wx.setClipboardData({
             data: this.data.place.jr_email,
         })
-        wx.showToast({
-            title: 'Copied.',
-            icon: 'success',
-            duration: 2000
+        app.ln("MODAL_COPIED", str => {
+            wx.showToast({
+                title: str,
+                icon: 'success',
+                duration: 2000
+            })
         })
     },
     copyWechat: function () {
         wx.setClipboardData({
             data: this.data.place.jr_wechat,
         })
-        wx.showToast({
-            title: 'Copied',
-            icon: 'success',
-            duration: 2000
+        app.ln("MODAL_COPIED", str => {
+            wx.showToast({
+                title: str,
+                icon: 'success',
+                duration: 2000
+            })
         })
     },
     copyPinyinAddress: function () {
         wx.setClipboardData({
             data: this.data.place.jr_englishaddress,
         })
-        wx.showToast({
-            title: 'Copied.',
-            icon: 'success',
-            duration: 2000
+        app.ln("MODAL_COPIED", str => {
+            wx.showToast({
+                title: str,
+                icon: 'success',
+                duration: 2000
+            })
         })
     },
     copyChineseAddress: function () {
         wx.setClipboardData({
             data: this.data.place.jr_localaddress,
         })
-        wx.showToast({
-            title: 'Copied.',
-            icon: 'success',
-            duration: 2000
+        app.ln("MODAL_COPIED", str => {
+            wx.showToast({
+                title: str,
+                icon: 'success',
+                duration: 2000
+            })
         })
     },
     openUrl: function () {
         wx.setClipboardData({
             data: this.data.place.jr_websiteurl,
         })
-        wx.showToast({
-            title: 'Copied',
-            icon: 'success',
-            duration: 2000
+        app.ln("MODAL_COPIED", str => {
+            wx.showToast({
+                title: str,
+                icon: 'success',
+                duration: 2000
+            })
         })
     },
     showPicture: function (e) {
@@ -286,35 +302,34 @@ Page({
     },
     delete: function () {
         var that = this
-        wx.showModal({
-            title: 'confirm',
-            content: 'Are you sure you want to delete this content?',
+        app.showModal({
+            title: "MODAL_CONFIRM",
+            content: "MODAL_DELETE_CONTENT",
             showCancel: true,
-            cancelText: 'No',
-            confirmText: 'Yes',
+            cancelText: "MODAL_NO",
+            content: "MODAL_YES",
             success: function (res) {
                 if (res.confirm) {
                     app.callApi({
                         url: 'object=content&action=remove&id=' + that.data.place.contentid,
                         success: function () {
-                            wx.showToast({
-                                title: 'Success',
-                                icon: 'success',
-                                image: '',
-                                duration: 2000,
-                                mask: true,
-                                success: function (res) {
-                                    wx.reLaunch({
-                                        url: '/pages/index/index',
-                                    })
-                                },
+                            app.ln("MODAL_SUCCESS", str => {
+                                wx.showToast({
+                                    title: str,
+                                    icon: 'success',
+                                    duration: 2000,
+                                    mask: true,
+                                    success: function () {
+                                        wx.reLaunch({
+                                            url: '/pages/index/index',
+                                        })
+                                    },
+                                })
                             })
                         },
                     })
                 }
             },
-            fail: function (res) {},
-            complete: function (res) {},
         })
     },
     vote: function (event) {
@@ -339,10 +354,10 @@ Page({
                     success: function (res) {
                         app.loading()
                         that.getPlace(that.data.place.id)
-                        wx.showModal({
-                            title: 'Thank you',
-                            content: 'Thank you for your vote',
-                            confirmText: 'you\'re welcome',
+                        app.showModal({
+                            title: "MODAL_THANK_YOU",
+                            content: 'MODAL_THANK_YOU_FOR_YOUR_VOTE',
+                            confirmText: "MODAL_OK",
                             showCancel: false,
                         })
                     },
@@ -581,15 +596,15 @@ Page({
     /**
      * 页面上拉触底事件的处理函数
      */
-    onReachBottom: function () {},
+    onReachBottom: function () { },
     onShareAppMessage: function () {
         var that = this
         return {
             title: that.data.place.title,
             path: '/pages/places/place?id=' + that.data.place.id,
             imageUrl: that.data.place.pictures[0],
-            success: function (res) {},
-            fail: function (res) {}
+            success: function (res) { },
+            fail: function (res) { }
         }
     },
     onShareTimeline: function () {
@@ -598,8 +613,8 @@ Page({
             title: that.data.place.title,
             path: '/pages/places/place?id=' + that.data.place.id,
             imageUrl: that.data.place.pictures[0],
-            success: function (res) {},
-            fail: function (res) {}
+            success: function (res) { },
+            fail: function (res) { }
         }
     }
 })

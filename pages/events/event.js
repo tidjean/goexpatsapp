@@ -84,30 +84,36 @@ Page({
         wx.setClipboardData({
             data: this.data.event.contact_email,
         })
-        wx.showToast({
-            title: 'Copied.',
-            icon: 'success',
-            duration: 2000
+        app.ln("MODAL_COPIED", str => {
+            wx.showToast({
+                title: str,
+                icon: 'success',
+                duration: 2000
+            })
         })
     },
     copyWechat: function () {
         wx.setClipboardData({
             data: this.data.event.contact_wechat,
         })
-        wx.showToast({
-            title: 'Copied.',
-            icon: 'success',
-            duration: 2000
+        app.ln("MODAL_COPIED", str => {
+            wx.showToast({
+                title: str,
+                icon: 'success',
+                duration: 2000
+            })
         })
     },
     openUrl: function () {
         wx.setClipboardData({
             data: this.data.event.contact_web,
         })
-        wx.showToast({
-            title: 'Copied.',
-            icon: 'success',
-            duration: 2000
+        app.ln("MODAL_COPIED", str => {
+            wx.showToast({
+                title: str,
+                icon: 'success',
+                duration: 2000
+            })
         })
     },
     showmap: function () {
@@ -179,35 +185,35 @@ Page({
     },
     delete: function () {
         var that = this
-        wx.showModal({
-            title: 'confirm',
-            content: 'Are you sure you want to delete this content?',
+        app.showModal({
+            title: "MODAL_CONFIRM",
+            content: "MODAL_DELETE_CONTENT",
             showCancel: true,
-            cancelText: 'No',
-            confirmText: 'Yes',
+            cancelText: "MODAL_NO",
+            content: "MODAL_YES",
             success: function (res) {
                 if (res.confirm) {
                     app.callApi({
                         url: 'object=content&action=remove&id=' + that.data.event.id,
                         success: function (res) {
-                            wx.showToast({
-                                title: 'Success',
-                                icon: 'success',
-                                image: '',
-                                duration: 2000,
-                                mask: true,
-                                success: function (res) {
-                                    wx.reLaunch({
-                                        url: '/pages/index/index',
-                                    })
-                                },
+                            app.ln("MODAL_SUCCESS", str => {
+                                wx.showToast({
+                                    title: str,
+                                    icon: 'success',
+                                    image: '',
+                                    duration: 2000,
+                                    mask: true,
+                                    success: function (res) {
+                                        wx.reLaunch({
+                                            url: '/pages/index/index',
+                                        })
+                                    },
+                                })
                             })
                         },
                     })
                 }
-            },
-            fail: function (res) {},
-            complete: function (res) {},
+            }
         })
     },
     getEvent: function (id) {
@@ -221,7 +227,6 @@ Page({
                         longitude: res.data.obj.location.jr_longitude,
                         latitude: res.data.obj.location.jr_latitude,
                         iconPath: '/pictures/infos_icons/here.png'
-
                     })
                     that.setData({
                         event: res.data.obj,
@@ -270,17 +275,7 @@ Page({
                     }
                     that.collapse()
                 } else {
-                    wx.showModal({
-                        title: 'Oops...',
-                        content: res.data.message,
-                        showCancel: false,
-                        confirmText: 'Ok',
-                        success: function () {
-                            wx.redirectTo({
-                                url: '../index/index',
-                            })
-                        },
-                    })
+                    app.modalError(res.data.message, true)
                 }
             }
         })
@@ -400,10 +395,13 @@ Page({
                         } else {
                             text = 'Event removed to favorite';
                         }
-                        wx.showToast({
-                            title: 'Success',
-                            duration: 2000,
-                            mask: true,
+
+                        app.ln("MODAL_COPIED", str => {
+                            wx.showToast({
+                                title: str,
+                                icon: 'success',
+                                duration: 2000
+                            })
                         })
                     },
                     complete: function () {
@@ -536,8 +534,8 @@ Page({
             title: this.data.event.title,
             path: '/pages/events/event?id=' + this.data.event.id,
             imageUrl: this.data.event.pictures[0],
-            success: function (res) {},
-            fail: function (res) {}
+            success: function (res) { },
+            fail: function (res) { }
         }
     },
     onShareTimeline: function () {
@@ -545,8 +543,8 @@ Page({
             title: this.data.event.title,
             path: '/pages/events/event?id=' + this.data.event.id,
             imageUrl: this.data.event.pictures[0],
-            success: function (res) {},
-            fail: function (res) {}
+            success: function (res) { },
+            fail: function (res) { }
         }
     }
 })

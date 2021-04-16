@@ -33,82 +33,51 @@ Page({
             skip: true
         },
         rpxRatio: 1,
-        forceCharity: false
+        forceCharity: false,
+
+        ln: {
+            title: "ADDLISTING_TITLE",
+            content: "ADDLISTING_CONTENT",
+            speudo: "ADDLISTING_SPEUDO",
+            mainTags: "ADDLISTING_MAIN_TAGS",
+            cnAddress: "ADDLISTING_CHINESE_ADDRESS",
+            date: "ADDLISTING_DATE",
+            dateEnd: "ADDLISTING_DATE_END",
+            dateEvent2: "ADDLISTING_DATE_EVENT_2",
+            dateEvent3: "ADDLISTING_DATE_EVENT_3",
+            selectType: "ADDLISTING_SELECT_TYPE",
+            price: "ADDLISTING_PRICE",
+            selectCategory: "ADDLISTING_SELECT_CATEGORY",
+            alias: "ADDLISTING_ALIAS",
+            classifiedType: "ADDLISTING_CLASSIFIED_TYPE",
+            categoryExange: "ADDLISTING_CATEGORY_EXANGE",
+            charity: "ADDLISTING_CHARITY"
+        }
     },
     formSubmit: function (e) {
         var that = this
         var s = wx.getStorageSync('dataPost')
 
         if (e.detail.value.title == '') {
-            wx.showModal({
-                title: 'Oops...',
-                content: 'Please enter a title.',
-                showCancel: false,
-                confirmText: 'Ok',
-            })
+            app.modalError("ADDLISTING_ADD_TITLE")
         } else if (s.type == 'classified' && (typeof s.jr_typeclas == 'undefined' || s.jr_typeclas == '')) {
-            wx.showModal({
-                title: 'Oops...',
-                content: 'Please define the classified\'s type',
-                showCancel: false,
-                confirmText: 'Ok',
-            })
+            app.modalError("ADDLISTING_ADD_CLASSIFIED_TYPE")
         } else if (s.type == 'sell' && e.detail.value.alias == '') {
-            wx.showModal({
-                title: 'Oops...',
-                content: 'Please enter your pseudo.',
-                showCancel: false,
-                confirmText: 'Ok',
-            })
+            app.modalError("ADDLISTING_ADD_SPEUDO")
         } else if (s.type == 'sell' && (typeof s.jr_categorysell == 'undefined' || s.jr_categorysell == '')) {
-            wx.showModal({
-                title: 'Oops...',
-                content: 'Please select a category.',
-                showCancel: false,
-                confirmText: 'Ok',
-            })
+            app.modalError("ADDLISTING_ADD_CATEGORY")
         } else if (s.type == 'sell' && typeof s.charity != 'undefined' && s.charity.activated && (typeof s.jr_classifiedprice == 'undefined' || s.jr_classifiedprice == '')) {
-            wx.showModal({
-                title: 'Oops...',
-                content: 'Please enter the price in RMB.',
-                showCancel: false,
-                confirmText: 'Ok',
-            })
+            app.modalError("ADDLISTING_ADD_PRICE")
         } else if (s.type == 'sell' && that.data.images.length == 0 && !that.data.edit) {
-            wx.showModal({
-                title: 'Oops...',
-                content: 'Please upload at least one image.',
-                showCancel: false,
-                confirmText: 'Ok',
-            })
+            app.modalError("ADDLISTING_ADD_IMAGE")
         } else if (s.type == 'place' && typeof s.jr_businesstype == 'undefined') {
-            wx.showModal({
-                title: 'Oops...',
-                content: 'Please define the main tag.',
-                showCancel: false,
-                confirmText: 'Ok',
-            })
+            app.modalError("ADDLISTING_ADD_MAIN_TAG")
         } else if (s.type == 'place' && typeof s.jr_status == 'undefined') {
-            wx.showModal({
-                title: 'Oops...',
-                content: 'Please define the location',
-                showCancel: false,
-                confirmText: 'Ok',
-            })
+            app.modalError("ADDLISTING_ADD_LOCATION")
         } else if (s.type == 'event' && typeof s.jr_eventday == 'undefined') {
-            wx.showModal({
-                title: 'Oops...',
-                content: 'Please select a date',
-                showCancel: false,
-                confirmText: 'Ok',
-            })
+            app.modalError("ADDLISTING_ADD_DATE")
         } else if (that.data.user.account != 'registered' && e.detail.value.alias == '') {
-            wx.showModal({
-                title: 'Oops...',
-                content: 'Please enter your pseudo.',
-                showCancel: false,
-                confirmText: 'Ok',
-            })
+            app.modalError("ADDLISTING_ADD_SPEUDO")
         } else {
 
             //clean event information
@@ -237,12 +206,7 @@ Page({
                     if (check) {
                         that.data.images.push(res.tempFilePaths[i])
                     } else {
-                        wx.showModal({
-                            title: 'Incorrect format',
-                            content: 'Please select an image (png, jpeg, jpg, gif or svg).',
-                            showCancel: false,
-                            confirmText: 'Ok',
-                        })
+                        app.modalError("ADDLISTING_SELECT_IMAGE")
                     }
                 }
                 that.setData({
@@ -632,32 +596,34 @@ Page({
                     wx.setStorageSync('dataPost', s)
 
                     placeService.getAddressFromGeo(s.location, r => {
-                        if (s.jr_localaddress != '') {
-                            wx.showModal({
-                              cancelText: 'No',
-                              confirmText: 'Ok',
-                                content: 'Do you want to override the address with this one? ' + r.address,
-                              showCancel: true,
-                              title: 'Change address?',
-                              success: (result) => {
-                                  if (result.confirm) {
-                                      s.jr_localaddress = r.address
-                                      s.jr_englishaddress = r.pinyin
-                                      wx.setStorageSync('dataPost', s)
-                                      that.setData({
-                                          s
-                                      })
-                                  }
-                              },
-                            })
-                        } else {
-                            s.jr_localaddress = r.address
-                            s.jr_englishaddress = r.pinyin
-                            wx.setStorageSync('dataPost', s)
-                            that.setData({
-                                s
-                            })
-                        }
+                        app.ln('ADDLISTING_OVERRIDE_ADDRESS', str => {
+                            if (typeof s.jr_localaddress != 'undefined' && s.jr_localaddress != '') {
+                                app.showModal({
+                                    cancelText: "MODAL_NO",
+                                    confirmtext: "MODAL_OK",
+                                    content: str + ' ' + r.address,
+                                    showCancel: true,
+                                    title: 'Change address?',
+                                    success: (result) => {
+                                        if (result.confirm) {
+                                            s.jr_localaddress = r.address
+                                            s.jr_englishaddress = r.pinyin
+                                            wx.setStorageSync('dataPost', s)
+                                            that.setData({
+                                                s
+                                            })
+                                        }
+                                    },
+                                })
+                            } else {
+                                s.jr_localaddress = r.address
+                                s.jr_englishaddress = r.pinyin
+                                wx.setStorageSync('dataPost', s)
+                                that.setData({
+                                    s
+                                })
+                            }
+                        })
                     })
                 },
             })
@@ -697,12 +663,7 @@ Page({
         switch (field) {
             case 'jr_repeatingdays':
                 if (typeof that.data.calendar.jr_eventday == 'undefined') {
-                    wx.showModal({
-                        confirmText: 'Ok',
-                        content: 'Define the starting date first',
-                        showCancel: false,
-                        title: 'Oops!',
-                    })
+                    app.modalError("MODAL_DEFINE_START_DATE")
                     return
                 }
                 var d = new Date(that.data.s.jr_eventday)
@@ -710,12 +671,7 @@ Page({
                 break;
             case 'jr_day2':
                 if (typeof that.data.calendar.jr_eventday == 'undefined') {
-                    wx.showModal({
-                        confirmText: 'Ok',
-                        content: 'Define the starting date first',
-                        showCancel: false,
-                        title: 'Oops!',
-                    })
+                    app.modalError("MODAL_DEFINE_START_DATE")
                     return
                 }
                 var d = new Date(that.data.s.jr_eventday)
@@ -723,12 +679,7 @@ Page({
                 break;
             case 'jr_day3':
                 if (typeof that.data.calendar.jr_day2 == 'undefined') {
-                    wx.showModal({
-                        confirmText: 'Ok',
-                        content: 'Define the date event 2 first',
-                        showCancel: false,
-                        title: 'Oops!',
-                    })
+                    app.modalError("MODAL_DEFINE_START_2_DATE")
                     return
                 }
                 var d = new Date(that.data.s.jr_day2)
@@ -878,6 +829,18 @@ Page({
     onLoad: function (options) {
         var that = this
 
+        //get the translation
+        var l = require("../../services/languageService.js")
+        Object.entries(that.data.ln).map(item => {
+            l._t(item[1], r => {
+                var ln = that.data.ln
+                ln[item[0]] = r
+                this.setData({
+                    ln
+                })
+            })
+        })
+
         user.getUser(function (userData) {
             var lat
             var long
@@ -984,7 +947,7 @@ Page({
                                 that.setData({
                                     loading: false
                                 })
-                                app.modalError(res.data.message)
+                                app.modalError(res.data.message, true)
                             }
                         }
                     })

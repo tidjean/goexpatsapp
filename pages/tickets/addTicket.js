@@ -26,7 +26,16 @@ Page({
         },
         types: ['voucher', 'discount', 'addpoint', 'sell'],
         typeIndex: [],
-        date: ''
+        date: '',
+        ln: {
+            title: "TICKET_INPUT_TITLE",
+            expireDate: "TICKET_INPUT_EXPIRE_DATE",
+            qtyUser: "TICKET_QTY_USER",
+            qtytotal: "TICKET_QTY_TOTAL",
+            point: "TICKET_POINT_GET",
+            price: "TICKET_PRICE",
+            write: "TICKET_WRITE_HERE"
+        }
     },
     onChangeType(e) {
         var that = this
@@ -130,11 +139,11 @@ Page({
                         ticket
                     })
                 } else {
-                    wx.showModal({
-                        title: 'Incorrect format',
-                        content: 'Please select an image (png, jpeg, jpg, gif or svg).',
+                    app.showModal({
+                        title: "MODAL_INCORRECT_FORMAT",
+                        content: "MODAL_SELECT_IMAGE",
                         showCancel: false,
-                        confirmText: 'Ok',
+                        confirmtext: "MODAL_OK",
                     })
                 }
             }
@@ -147,12 +156,7 @@ Page({
             calendar: false
         })
         if (ticket.type == '') {
-            wx.showModal({
-                title: 'Oops...',
-                content: 'You need to specify the type.',
-                showCancel: false,
-                confirmText: 'Ok',
-            })
+            app.modalError("MODAL_SPECITFY_TYPE")
         } else {
             var fields = []
             if (ticket.title == '') {
@@ -181,19 +185,16 @@ Page({
                 }
             }
             if (fields.length > 0) {
-                wx.showModal({
-                    title: 'Oops...',
-                    content: 'Please input this field(s) : ' + fields.join(', '),
-                    confirmText: 'Ok',
-                    showCancel: false
-                })
+                app.ln(['MODAL_ERROR', "MODAL_INPUTS_FIELDS"], strs => {
+                    app.showModal({
+                        title: strs[0],
+                        content: strs[1],
+                        confirmtext: "MODAL_OK",
+                        showCancel: false
+                    })
+                }, [[], [fields.join(', ')]])
             } else if (ticket.quantity != '' && ticket.quantity != -1 && parseInt(ticket.ticket_qttperuser) > parseInt(ticket.quantity)) {
-                wx.showModal({
-                    title: 'Oops...',
-                    content: 'Quantity per user cannot be superior than the total quantity.',
-                    confirmText: 'Ok',
-                    showCancel: false
-                })
+                app.modalError("MODAL_QTY_CONNOT_SUP_TOTAL")
             } else {
                 if (ticket.price > 0) {
                     ticket.price = ticket.price / 100
@@ -220,6 +221,21 @@ Page({
      */
     onLoad: function (options) {
         var that = this
+
+        var that = this
+
+        //get the translation
+        var l = require("../../services/languageService.js")
+        Object.entries(that.data.ln).map(item => {
+            l._t(item[1], r => {
+                var ln = that.data.ln
+                ln[item[0]] = r
+                this.setData({
+                    ln
+                })
+            })
+        })
+
         var date = new Date()
         var month = (date.getMonth() + 1) + ""
         if (month.length == 1) {

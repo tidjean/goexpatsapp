@@ -8,16 +8,20 @@
 
 	<view class="cu-steps">
 		<view class="cu-item text-blue">
-			<text class="num" data-index="1"></text> Main infos
+			<text class="num" data-index="1"></text>
+			<ln key="ADDLISTING_MAIN_INFOS"></ln>
 		</view>
 		<view class="cu-item text-blue">
-			<text class="num text-blue" data-index="2"></text> Extra infos
+			<text class="num text-blue" data-index="2"></text>
+			<ln key="ADDLISTING_EXTRA_INFOS"></ln>
 		</view>
 		<view class="cu-item text-blue">
-			<text class="num" data-index="3"></text> Location
+			<text class="num" data-index="3"></text>
+			<ln key="ADDLISTING_LOCATION"></ln>
 		</view>
 		<view class="cu-item">
-			<text class="num" data-index="4"></text> Completed
+			<text class="num" data-index="4"></text>
+			<ln key="ADDLISTING_COMPLETED"></ln>
 		</view>
 	</view>
 	<wux-divider show-text="{{ false }}" />
@@ -25,31 +29,28 @@
 	<view class="cu-bar search bg-blue" wx:if="{{searchShow}}">
 		<view class="search-form round">
 			<text class="cuIcon-search"></text>
-			<input type="text" placeholder="Search for a location" confirm-type="search" bindconfirm="searchListing"
-				value="{{query}}" defaultValue="{{query}}" controlled></input>
+			<input type="text" placeholder="{{ln.searchLocation}}" confirm-type="search"
+				bindconfirm="searchListing" value="{{query}}" defaultValue="{{query}}"
+				controlled></input>
 		</view>
 	</view>
 	<view class="cu-list grid col-2 no-border" bindtap="actionFn" wx:else>
 		<view class="cu-item  solid-right" data-action="online">
 			<view class="cuIcon-picfill text-red iconUpload" data-action="online">
 			</view>
-			<text data-action="online">Online event</text>
+			<ln data-action="online" key="ADDLISTING_ONLINE_EVENT"></ln>
 		</view>
 		<view class="cu-item" data-action="search">
 			<view class="cuIcon-picfill text-red iconUpload" data-action="search">
 			</view>
-			<text data-action="search">Choose a location</text>
+			<ln data-action="search" key="ADDLISTING_CHOOSE_LOCATION"></ln>
 		</view>
 	</view>
-
-	<!-- <wux-search-bar wux-class="noblueSearchBar" clear focus placeholder="Write the location and search" -->
-	<!-- bind:confirm="searchListing" cancelText="" /> -->
-	<!-- <view class="separator"></view> -->
 
 	<!-- RESULTS -->
 	<view wx:if="{{items.places.length == 0}}">
 		<view class="grey margin">
-			No results
+			<ln key="COMMON_NO_RESUTLS"></ln>
 		</view>
 	</view>
 	<view wx:else class="arc-container">
@@ -57,18 +58,21 @@
 			bindtap="selectPlaceForEvent" data-id="{{art.id}}"></place>
 	</view>
 	<view class="separator"></view>
-	
-	<button class="cu-btn bg-blue round margin" catchtap="actionFn" data-action="create" wx:if="{{items.places.length >= 0}}">Create the location: "{{query}}"</button>
+
+	<button class="cu-btn bg-blue round margin" catchtap="actionFn" data-action="create"
+		wx:if="{{items.places.length >= 0}}">
+		<ln key="ADDLISTING_CREATE_LOCATION"></ln>: "{{query}}"
+	</button>
 	<view class="separator"></view>
 
-	<wux-divider show-text="{{ false }}" />
-	<view class="btn-area text-center">
-		<button wx:if="{{s.id}}" bindtap="save" class="cu-btn round bg-blue">
-			<text>Update the event</text>
+	<view wx:if="{{s.id}}" class="btn-area text-center">
+		<wux-divider show-text="{{ false }}" />
+		<button bindtap="save" class="cu-btn round bg-blue">
+			<ln key="ADDLISTING_UPDATE_EVENT"></ln>
 		</button>
 	</view>
 	<view class="separator"></view>
 
-	<wux-divider text="Back" bindtap="back" data-action="event1" />
+	<wux-divider text="{{ln.back}}" bindtap="back" data-action="event1" />
 	<view class="separator"></view>
 </view>

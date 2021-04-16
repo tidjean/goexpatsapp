@@ -1,19 +1,23 @@
 <button class="cu-btn round lines-blue sm" bindtap="showClaim">
-    <text class="cuIcon-shopfill"></text><text class="text-xxs">Claim ownership</text>
+    <text class="cuIcon-shopfill"></text>
+    <ln class="text-xxs" key="CLAIM_OWNERSHIP"></ln>
 </button>
 
-<login display="{{login}}" content="Please login to claim." quit />
+<login display="{{login}}" content="LOGIN_CLAIM" quit />
 
 <view class="cu-modal {{showModal==true?'show':''}}">
     <view class="cu-dialog">
         <view class="cu-bar bg-white justify-end">
-            <view class="content">Claim ownership</view>
+            <view class="content">
+                <ln key="CLAIM_OWNERSHIP"></ln>
+            </view>
             <view class="action" bindtap="hideModal">
                 <text class="cuIcon-close text-red"></text>
             </view>
         </view>
         <view class="padding-xl">
-            <textarea wx:if="{{showModal==true}}" class="text-left padding-sm" autofocus placeholder="Write your contact and the raison why you claim." bindinput="tapText"></textarea>
+            <textarea wx:if="{{showModal==true}}" class="text-left padding-sm" autofocus placeholder="writeContact"
+                bindinput="tapText"></textarea>
         </view>
         <view class="cu-bar bg-white justify-end">
             <view class="action">

@@ -14,7 +14,11 @@ Component({
      */
     data: {
         lid: 0,
-        review: false
+        review: false,
+        ln: {
+            review: "REVIEW_WRITE_REVIEW",
+            comment: "REVIEW_WRITE_COMMENT"
+        }
     },
 
     /**
@@ -31,5 +35,18 @@ Component({
                 url: url
             })
         }
+    },
+    ready() {
+        var that = this
+        var l = require("../../services/languageService.js")
+        Object.entries(that.data.ln).map(item => {
+            l._t(item[1], r => {
+                var ln = that.data.ln
+                ln[item[0]] = r
+                this.setData({
+                    ln
+                })
+            })
+        })
     }
 })

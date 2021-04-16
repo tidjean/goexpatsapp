@@ -10,7 +10,7 @@
 </view>
 <view class="container" wx:if="{{place.id}}" bindtouchstart="checkNotification">
     <loading show="{{showLoading}}"></loading>
-    <login display="{{login}}" content="Please login to manage your content." quit />
+    <login display="{{login}}" content="LOGIN_LOGINMANAGEYOURCONTENT" quit />
 
     <view class='moderation1' bindtap='moderations' data-state="1" wx:if="{{user.is_admin && place.state == 0}}">
         <view class="cu-btn round">
@@ -56,7 +56,7 @@
                         {{visiteTotal}}
                     </view>
                     <view>
-                        views
+                        <ln key="COMMON_VIEWS"></ln>
                     </view>
                 </view>
                 <view class="flex flex-sub flex-direction solid-right" bindtap="planningGo">
@@ -68,7 +68,7 @@
                         {{likeCount}}
                     </view>
                     <view>
-                        likes
+                        <ln key="PLACE_LIKES"></ln>
                     </view>
                 </view>
                 <view class="flex flex-sub flex-direction solid-right" bindtap="goreviews">
@@ -79,7 +79,7 @@
                         {{reviewsL}}
                     </view>
                     <view>
-                        comments
+                        <ln key="COMMON_COMMENTS"></ln>
                     </view>
                 </view>
 
@@ -91,7 +91,7 @@
                         {{place.like ? '(Un)': 'Add'}}
                     </view>
                     <view>
-                        Favorites
+                        <ln key="COMMON_FAVORITES"></ln>
                     </view>
                 </view>
             </view>
@@ -111,7 +111,7 @@
                     <view class="flex-twice">
                         <view class="infos" wx:if="{{place.created_by > 0}}" bindtap="talk">
                             <text class="cuIcon-message margin-lr-xs text-green"></text>
-                            Start to talk
+                            <ln key="PLACE_START_TALK"></ln>
                         </view>
                         <view class="infos" wx:if="{{place.jr_telephone}}" bindtap="makecall">
                             <text class="cuIcon-phone margin-lr-xs text-green"></text>
@@ -125,7 +125,9 @@
                 </view>
 
                 <view wx:if="{{place.jr_workinghours}}" class="flex p-xs margin-bottom-sm mb-sm">
-                    <view class="flex-sub text-right">Open hour</view>
+                    <view class="flex-sub text-right">
+                        <ln key="PLACE_OPEN_HOURS"></ln>
+                    </view>
                     <view class="flex-twice">
                         <view class="infos">
                             <text class="cuIcon-time margin-lr-xs text-yellow"></text>
@@ -145,10 +147,12 @@
             </view>
             <view class="text-center " wx:if="{{place.owner || user.is_admin}}">
                 <button class="cu-btn round lines-blue sm margin-right-sm" bindtap="manage">
-                    <text class="cuIcon-settingsfill"></text><text class="text-sm">Manage</text>
+                    <text class="cuIcon-settingsfill"></text>
+                    <ln class="text-sm" key="COMMON_MANAGE"></ln>
                 </button>
                 <button class="cu-btn round lines-blue sm" bindtap="addTicket">
-                    <text class="cuIcon-ticket"></text><text class="text-sm">Offer a discount or a fidelity card</text>
+                    <text class="cuIcon-ticket"></text>
+                    <ln class="text-sm" key="PLACE_OFFER_PROMO"></ln>
                 </button>
             </view>
         </bulle>
@@ -163,9 +167,8 @@
         <view class="separator"></view>
 
         <view wx:if="{{place.userComming.length > 0}}" bindtap="uncollapseAttending">
-            <bulle
-                title1="{{(place.userComming.length == 1)?'1 member fan':place.userComming.length + ' members fans'}}"
-                title2="{{(classColapseAttending)?'Show only the picture':'Click to show all'}}" padding>
+            <bulle title1="PLACE_MEMBER_FAN" params1="{{[place.userComming.length]}}"
+                title2="{{(classColapseAttending)?'EVENT_EXPEND_LIST':'EVENT_INPEND_LIST'}}" padding>
                 <view class="cu-avatar-group" wx:if="{{classColapseAttending == 'close'}}">
                     <view wx:for="{{place.userComming}}" wx:key="id" wx:for-item="userc" class="cu-avatar round lg"
                         style="background-image:url({{userc.userImg}});">
@@ -182,21 +185,24 @@
         <view class="separator" wx:if="{{place.votes.length > 0}}"></view>
         <bulle wx:if="{{place.votes.length > 0}}" class="cu-list menu text-gray">
             <view wx:for="{{place.votes}}" wx:for-item="vote" wx:key="id" class="padding-left">
-                Vote for : {{vote.title}}
+                <ln key="PLACE_VOTE_FOR"></ln>: {{vote.title}}
                 <button catchtap='vote' wx:if="{{vote.myvote == null}}" data-id='{{vote.id}}'
                     class="cu-btn round bg-blue">
-                    <image src="/pictures/buttons/vote.png"></image> Vote
+                    <image src="/pictures/buttons/vote.png"></image>
+                    <ln key="PLACE_VOTE"></ln>
                 </button>
                 <view wx:if="{{vote.myvote.listing_id == place.id}}" class="voted">
-                    Already voted!</view>
+                    <ln key="PLACE_VOTED_EX"></ln>
+                </view>
                 <view wx:if="{{vote.myvote != null && vote.myvote.listing_id != place.id}}" class="disable">
-                    Already voted</view>
+                    <ln key="PLACE_VOTED"></ln>
+                </view>
             </view>
         </bulle>
         <view class="separator"></view>
 
         <view class="infos_cont">
-            <bulle title1="Place's name:" title2="Click to copy"
+            <bulle title1="PLACE_BULLE_NAME" title2="COMMON_CLICK_COPY"
                 wx:if="{{place.jr_localname || place.jr_pinyinname || place.jr_englishname}}">
                 <view class="cu-list menu text-gray">
                     <view wx:if="{{place.jr_localname}}" class="cu-item arrow" bindtap="copylocalname">
@@ -217,7 +223,7 @@
                 </view>
             </bulle>
 
-            <bulle title1="Contact:" title2="Click to copy" wx:if="{{place.jr_websiteurl || place.jr_email}}">
+            <bulle title1="PLACE_BULLE_CONTACT" title2="COMMON_CLICK_COPY" wx:if="{{place.jr_websiteurl || place.jr_email}}">
                 <view class="cu-list menu text-gray">
                     <view wx:if="{{place.jr_websiteurl}}" class="cu-item arrow" bindtap="openUrl">
                         <view class="content">
@@ -232,7 +238,7 @@
                 </view>
             </bulle>
 
-            <bulle title1="Address:" title2="Click to copy"
+            <bulle title1="PLACE_BULLE_ADDRESS" title2="COMMON_CLICK_COPY"
                 wx:if='{{place.jr_englishaddress || place.jr_localaddress}}'>
                 <view class="cu-list menu text-gray">
                     <view wx:if="{{place.jr_localaddress}}" class="cu-item arrow" bindtap="copyChineseAddress">
@@ -249,14 +255,14 @@
                         <view class="content text-center" catchtap="didi">
                             <button class='didi infodidi margin-top-sm'>
                                 <image src='/pictures/buttons/didi.png'></image>
-                                Call a didi
+                                <ln key="COMMON_CALL_DIDI"></ln>
                             </button>
                         </view>
                     </view>
                 </view>
             </bulle>
 
-            <bulle title1="Subway:"
+            <bulle title1="PLACE_BULLE_SUBWAY"
                 wx:if="{{(place.jr_nearestsubway && place.jr_nearestsubway != ' ') || place. jr_subwayline || place.jr_distancesubway}}">
                 <view class="cu-list menu text-gray">
                     <view wx:if="{{place.jr_nearestsubway}}" class="cu-item">
@@ -271,13 +277,13 @@
                     </view>
                     <view wx:if="{{place.jr_distancesubway}}" class="cu-item">
                         <view class="content">
-                            <text class="cuIcon-footprint text-purple"></text> {{place.jr_distancesubway}}Meters
+                            <text class="cuIcon-footprint text-purple"></text> {{place.jr_distancesubway}}<ln key="PLACE_METERS"></ln>
                         </view>
                     </view>
                 </view>
             </bulle>
 
-            <bulle padding title1="Description:" wx:if='{{place.introtext}}'>
+            <bulle padding title1="COMMON_DESCRIPTION" wx:if='{{place.introtext}}'>
                 <view class="desc_summary {{collapse}}">
                     <view class="overlay_desc"></view>
                     <rich-text id="desc" nodes="{{place.introtext}}">
@@ -286,16 +292,16 @@
                 <view class="separator "></view>
                 <view class="text-center">
                     <button bindtap='goWechatDesc' wx:if='{{place.readmoreWechat}}' class="cu-btn round lines-blue">
-                        Read more
+                        <ln key="COMMON_READMORE"></ln>
                     </button>
                     <button bindtap='uncollapse' wx:elif='{{collapse == "collapse"}}' class="cu-btn round lines-blue">
-                        Read more
+                        <ln key="COMMON_READMORE"></ln>
                     </button>
                 </view>
             </bulle>
 
             <view class="map_cont " wx:if="{{place.jr_longitude != '' && place.jr_latitude != ''}}">
-                <bulle title1="Map:" title2="Click to open map">
+                <bulle title1="COMMON_BULLE_MAP" title2="COMMON_CLICK_OPEN_MAP">
                     <view class="mapLive ">
                         <map style="width:100%; " longitude="{{place.jr_longitude}}" latitude="{{place.jr_latitude}}"
                             markers="{{markers}}">
@@ -303,10 +309,12 @@
                     </view>
                     <view class="text-center">
                         <button class="mapButton " bindtap='showmap'>
-                            <image src='/pictures/buttons/map.png'></image>Open map
+                            <image src='/pictures/buttons/map.png'></image>
+                            <ln key="COMMON_OPEN_MAP"></ln>
                         </button>
                         <button class='didi' catchtap='didi'>
-                            <image src='/pictures/buttons/didi.png'></image> Call a didi
+                            <image src='/pictures/buttons/didi.png'></image>
+                            <ln key="COMMON_CALL_DIDI"></ln>
                         </button>
                     </view>
                 </bulle>
@@ -314,19 +322,23 @@
 
             <gallery></gallery>
 
-            <bulle title1="Related entries" wx:if="{{place.relatedEntries.length> 0}}">
+            <bulle title1="COMMON_RELATED_ENTRIES" wx:if="{{place.relatedEntries.length> 0}}">
                 <list wx:for="{{place.relatedEntries}}" wx:key="id" wx:for-item="art" art="{{art}}"></list>
             </bulle>
 
             <view wx:if="{{place.events.length > 0}}">
-                <view class="title1">Upcoming events</view>
+                <view class="title1">
+                    <ln key="PLACE_UPCOMING_EVENTS"></ln>
+                </view>
                 <view class="art-list">
                     <event wx:for="{{place.events}}" wx:key="id" wx:for-item="art" art="{{art}}">
                     </event>
                 </view>
             </view>
             <view wx:if="{{place.events.length == 0 && place.old_events.length > 0}}">
-                <view class="title1">Past events</view>
+                <view class="title1">
+                    <ln key="PLACE_PAST_EVENTS"></ln>
+                </view>
                 <event wx:for="{{place.old_events3}}" wx:key="id" wx:for-item="art" art="{{art}}"></event>
                 <wux-divider text="Show all past events" wx:if="{{place.old_events.length > 1}}"
                     bindtap="showOldEvent" />
@@ -340,7 +352,9 @@
             <view class="separator"></view>
 
             <view id="reviews" wx:if="{{ place.reviews.length > 0}}">
-                <view class="title1">Reviews</view>
+                <view class="title1">
+                    <ln key="PLACE_REVIEWS"></ln>
+                </view>
                 <review wx:for="{{place.reviews}}" wx:key="id" wx:for-item="review" art="{{review}}"></review>
             </view>
             <view class="separator"></view>

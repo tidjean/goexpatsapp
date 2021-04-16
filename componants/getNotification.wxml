@@ -1,27 +1,19 @@
-<!-- <wux-popup closable visible="{{ display }}" title="Receive notification"
-    content="Thank you for your submission. We will review it immediately and send you soon a notification of successful publication! "
-    bind:close="onClose">
-    <view slot="footer" class="popup__button">
-        <view class="footer" bindtap="notif">
-            Got it
-        </view>
-    </view>
-</wux-popup> -->
 <view class="cu-modal {{display?'show':''}}">
     <view class="cu-dialog">
         <view class="cu-bar bg-white justify-end">
-            <view class="content">Receive notification</view>
+            <view class="content">
+                <ln key="NOTIFICATION_RECEIVE_NOTIFICATION"></ln>
+            </view>
             <view class="action" bindtap="onClose">
                 <text class="cuIcon-close text-red"></text>
             </view>
         </view>
         <view class="padding-xl">
-            Thank you for your submission. We will review it immediately and send you soon a notification of successful
-            publication!
+            <ln key="NOTIFICATION_THX"></ln>
         </view>
         <view class="bg-white justify-end padding">
             <view class="content">
-                <button class="cu-btn round bg-blue" bindtap="notif">Got it!</button>
+                <button class="cu-btn round bg-blue" bindtap="notif"><ln key="NOTIFICATION_OK"></ln></button>
             </view>
         </view>
     </view>

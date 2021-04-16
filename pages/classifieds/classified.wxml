@@ -71,7 +71,7 @@
                         {{visiteTotal}}
                     </view>
                     <view>
-                        views
+                        <ln key="COMMON_VIEWS"></ln>
                     </view>
                 </view>
 
@@ -83,7 +83,7 @@
                         {{classified.like ? '(Un)': 'Add'}}
                     </view>
                     <view>
-                        Favorites
+                        <ln key="COMMON_FAVORITES"></ln>
                     </view>
                 </view>
             </view>
@@ -95,17 +95,23 @@
                 <view class="padding">
                     <navigator wx:if="{{classified.price > 0}}"
                         url="/pages/messages/message?uid={{classified.userOwner.id}}">
-                        Price: ¥{{classified.price}} - <button
-                            class="cu-btn cuIcon-message round lines-green">Chat</button>
+                        <ln key="CLASSIFIED_PRICE"></ln>: ¥{{classified.price}} - <button
+                            class="cu-btn cuIcon-message round lines-green">
+                            <ln key="COMMON_CHAT"></ln>
+                        </button>
                     </navigator>
                     <navigator wx:else url="/pages/messages/message?uid={{classified.userOwner.id}}">
-                        Price to negociate : <button class="cu-btn cuIcon-message round lines-green">Chat</button>
+                        <ln key="CLASSIFIED_PRICE_NEGOCIATE"></ln>: <button
+                            class="cu-btn cuIcon-message round lines-green">
+                            <ln key="COMMON_CHAT"></ln>
+                        </button>
                     </navigator>
                     <view wx:if="{{classified.charity.status == 2 && user.uid == classified.charity.userid}}">
                         <wux-divider show-text="{{ false }}" />
-                        Confirm you got your item.
-                        <button class="cu-btn round light sm line-blue cuIcon-check"
-                            catchtap="valideCharity">Confirm</button>
+                        <ln key="CLASSIFIED_CONFIRM_GOT_ITEM"></ln>
+                        <button class="cu-btn round light sm line-blue cuIcon-check" catchtap="valideCharity">
+                            <ln key="MODAL_CONFIRM"></ln>
+                        </button>
                     </view>
                     <wux-divider show-text="{{ false }}" />
                 </view>
@@ -113,15 +119,13 @@
 
             <view wx:if="{{classified.isCharity && classified.sold != 1}}">
                 <view class="padding">
-                    <text>
-                        You can buy this product online, {{classified.charity.percentage}}% will be given to the
-                        charity "{{classified.charity.title}}".
-                    </text>
+                    <ln key="CLASSIFIED_BUY_PRODUCT_WILL_SHARE_X_PERCENTAGE"
+                        params="{{[classified.charity.percentage, classified.charity.title]}}"></ln>
                     <view class="separator"></view>
                     <view class="charityText">
-                        This item is sold for charity: "{{classified.userOwner.name}}" will give {{classified.charity.percentage}}% of
-                        the
-                        sales to "{{classified.charity.title}}".
+                        <ln key="CLASSIFIED_SOLD_CHARITY_GIVE_OF_THE_SALES"
+                            params="{{[classified.userOwner.name, classified.charity.percentage, classified.charity.title]}}">
+                        </ln>
                     </view>
                 </view>
 
@@ -129,46 +133,52 @@
             </view>
             <view class="text-center " wx:if="{{(classified.owner || user.is_admin) && classified.sold != 1}}">
                 <button class="cu-btn round lines-blue margin-right" bindtap="manage">
-                    <text class="cuIcon-settingsfill"></text><text class="text-sm">Manage</text>
+                    <text class="cuIcon-settingsfill"></text><ln class="text-sm" key="COMMON_MANAGE"></ln>
                 </button>
                 <button class="cu-btn round lines-red" bindtap="sold"
                     wx:if="{{classified.isCharity && classified.sold != 1}}">
-                    <text class="cuIcon-pay"></text><text class="text-sm">Sold</text>
+                    <text class="cuIcon-pay"></text>
+                    <ln class="text-sm" key="CLASSIFIED_SOLD"></ln>
                 </button>
             </view>
         </bulle>
 
-        <bulle title1="Your match:" wx:if="{{classified.swap.match}}">
+        <bulle title1="CLASSIFIED_BULLE_YOUR_MATCH" wx:if="{{classified.swap.match}}">
             <classified art="{{classified.swap.match}}"></classified>
             <view class="padding flex text-center text-grey bg-white" wx:if="{{classified.swap.match.Mstatus == 1}}">
                 <view class="flex flex-sub flex-direction solid-right" bindtap="swapAction" data-action="decline">
-
                     <view class="margin-top-sm">
-                        Decline</view>
+                        <ln key="CLASSIFIED_DECLINE"></ln>
+                    </view>
                 </view>
                 <view class="flex flex-sub flex-direction solid-right" bindtap="swapAction" data-action="discuss">
                     <view class="margin-top-sm">
-                        Discuss</view>
+                        <ln key="CLASSIFIED_DISCUSS"></ln>
+                    </view>
                 </view>
                 <view class="flex flex-sub flex-direction" bindtap="swapAction" data-action="confirm">
                     <view class="margin-top-sm">
-                        Confirm
+                        <ln key="CLASSIFIED_CONFIRM"></ln>
                     </view>
                 </view>
             </view>
         </bulle>
 
-        <bulle padding title1="Description:" wx:if='{{classified.introtext}}'>
+        <bulle padding title1="COMMON_DESCRIPTION" wx:if='{{classified.introtext}}'>
             <view class="desc_summary {{collapse}}">
                 <rich-text id="desc" nodes="{{classified.introtext}} ">
                 </rich-text>
             </view>
             <view class="separator "></view>
-            <button bindtap='goWechatDesc' wx:if='{{classified.readmoreWechat}}'>Read more</button>
-            <button bindtap='uncollapse' wx:elif='{{collapse == "collapse"}}'>Read more</button>
+            <button bindtap='goWechatDesc' wx:if='{{classified.readmoreWechat}}'>
+                <ln key="COMMON_READMORE"></ln>
+            </button>
+            <button bindtap='uncollapse' wx:elif='{{collapse == "collapse"}}'>
+                <ln key="COMMON_READMORE"></ln>
+            </button>
         </bulle>
 
-        <bulle title1="Contact Infos:" title2="Click to copy"
+        <bulle title1="CLASSIFIED_BULLE_CONTACT_INFOS" title2="COMMON_CLICK_COPY"
             wx:if="{{classified.name || classified.jr_telephoneinf || classified.jr_emailci || classified.jr_wechatci || classified.jr_web}}">
             <view class="cu-list menu text-gray">
                 <view wx:if="{{classified.name}}" class="cu-item">
@@ -208,7 +218,7 @@
             <view class="title1">Comments</view>
             <review wx:for="{{classified.comments}}" wx:key="id" wx:for-item="review" art="{{review}}"></review>
         </view> -->
-        <bulle title1="Related entries:" wx:if="{{classified.relatedEntries.length > 0}}">
+        <bulle title1="COMMON_RELATED_ENTRIES" wx:if="{{classified.relatedEntries.length > 0}}">
             <list wx:for="{{classified.relatedEntries}}" wx:key="id" wx:for-item="art" art="{{art}}"></list>
         </bulle>
     </view>

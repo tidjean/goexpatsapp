@@ -5,7 +5,16 @@ Page({
     /**
      * Page initial data
      */
-    data: {},
+    data: {
+        ln: {
+            contact: "ADDLISTING_CONTACT",
+            phone: "ADDLISTING_PHONE",
+            email: "ADDLISTING_EMAIL",
+            wechat: "ADDLISTING_WECHAT",
+            web: "ADDLISTING_WEB",
+            back: "COMMON_BACK",
+        }
+    },
 
     inputChange(e) {
         var s = wx.getStorageSync('dataPost')
@@ -26,6 +35,20 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad: function () {
+        var that = this
+
+        //get the translation
+        var l = require("../../services/languageService.js")
+        Object.entries(that.data.ln).map(item => {
+            l._t(item[1], r => {
+                var ln = that.data.ln
+                ln[item[0]] = r
+                this.setData({
+                    ln
+                })
+            })
+        })
+
         var s = wx.getStorageSync('dataPost')
         this.setData({
             s
@@ -35,35 +58,35 @@ Page({
     /**
      * Lifecycle function--Called when page is initially rendered
      */
-    onReady: function () {},
+    onReady: function () { },
 
     /**
      * Lifecycle function--Called when page show
      */
-    onShow: function () {},
+    onShow: function () { },
 
     /**
      * Lifecycle function--Called when page hide
      */
-    onHide: function () {},
+    onHide: function () { },
 
     /**
      * Lifecycle function--Called when page unload
      */
-    onUnload: function () {},
+    onUnload: function () { },
 
     /**
      * Page event handler function--Called when user drop down
      */
-    onPullDownRefresh: function () {},
+    onPullDownRefresh: function () { },
 
     /**
      * Called when page reach bottom
      */
-    onReachBottom: function () {},
+    onReachBottom: function () { },
 
     /**
      * Called when user click on the top right corner to share
      */
-    onShareAppMessage: function () {}
+    onShareAppMessage: function () { }
 })

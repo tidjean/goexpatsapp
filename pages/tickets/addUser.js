@@ -13,16 +13,17 @@ Page({
     /**
      * Lifecycle function--Called when page load
      */
-    onLoad: function(options) {
-        user.getUser(function(user) {
+    onLoad: function (options) {
+        user.getUser(function (user) {
             if (user.account != 'registered') {
                 app.loading(false)
-                wx.showModal({
-                    title: 'Account does not exist/帐号不存在',
-                    content: 'Please create an account/创建一个帐户',
-                    confirmText: "Ok/创建",
+
+                app.showModal({
+                    title: "TICKET_ADDUSER_NO_ACCOUNT",
+                    content: "TICKET_CREATE_ACCOUNT",
+                    confirmText: "TICKET_OK",
                     showCancel: false,
-                    success: function(res) {
+                    success: function (res) {
                         if (res.confirm) {
                             wx.redirectTo({
                                 url: '../account/account'
@@ -33,26 +34,26 @@ Page({
             } else {
                 app.callApi({
                     url: 'object=ticket&action=addUser&id=' + options.id,
-                    success: function(res) {
+                    success: function (res) {
                         if (res.data.success) {
-                            wx.showModal({
-                                title: 'Success/成功',
+                            app.showModal({
+                                title: "TICKET_SUCCESS",
                                 content: res.data.message,
                                 showCancel: false,
-                                confirmText: 'Ok',
-                                success: function(res) {
+                                confirmText: 'MODAL_OK',
+                                success: function () {
                                     app.navigate2({
                                         url: '/pages/tickets/tikets'
                                     })
                                 }
                             })
                         } else {
-                            wx.showModal({
-                                title: 'Error/错误',
+                            app.showModal({
+                                title: 'TICKET_ERROR',
                                 content: res.data.message,
                                 showCancel: false,
-                                confirmText: 'Ok',
-                                success: function() {
+                                confirmtext: "MODAL_OK",
+                                success: function () {
                                     app.navigate2({
                                         url: '/pages/tickets/tikets'
                                     })
@@ -68,49 +69,49 @@ Page({
     /**
      * Lifecycle function--Called when page is initially rendered
      */
-    onReady: function() {
+    onReady: function () {
 
     },
 
     /**
      * Lifecycle function--Called when page show
      */
-    onShow: function() {
+    onShow: function () {
 
     },
 
     /**
      * Lifecycle function--Called when page hide
      */
-    onHide: function() {
+    onHide: function () {
 
     },
 
     /**
      * Lifecycle function--Called when page unload
      */
-    onUnload: function() {
+    onUnload: function () {
 
     },
 
     /**
      * Page event handler function--Called when user drop down
      */
-    onPullDownRefresh: function() {
+    onPullDownRefresh: function () {
 
     },
 
     /**
      * Called when page reach bottom
      */
-    onReachBottom: function() {
+    onReachBottom: function () {
 
     },
 
     /**
      * Called when user click on the top right corner to share
      */
-    onShareAppMessage: function() {
+    onShareAppMessage: function () {
 
     }
 })

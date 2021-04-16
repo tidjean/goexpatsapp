@@ -8,9 +8,15 @@
 	<view class="separator"></view>
 
 	<view wx:if="{{ebay}}">
-		<view bindtap="charityOnlySwitch" wx:if="{{charityOnly}}">hide charity</view>
-		<view bindtap="charityOnlySwitch" wx:else>Show charity</view>
-		<view bindtap="swap">Swap</view>
+		<view bindtap="charityOnlySwitch" wx:if="{{charityOnly}}">
+			<ln key="CLASSIFIED_HIDE_CHARITY"></ln>
+		</view>
+		<view bindtap="charityOnlySwitch" wx:else>
+			<ln key="CLASSIFIED_SHOW_CHARITY"></ln>
+		</view>
+		<view bindtap="swap">
+			<ln key="CLASSIFIED_SHOW_CHARITY"></ln>
+		</view>
 	</view>
 
 	<!-- SECOND HAND -->

@@ -1,8 +1,8 @@
 <view class="title1">
-    {{title1}}
+    {{t1}}
 </view>
 <view class="title2">
-    {{title2}}
+    {{t2}}
 </view>
 <view class="bulle {{padding?'padding':''}}">
     <slot></slot>

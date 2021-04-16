@@ -3,9 +3,13 @@
 
 <view class="container">
     <view class="separator"></view>
-    <view>Please tell us if you found mistake, bugs or how to improve that page of the application</view>
+    <view>
+        <ln key="REPPORT_TELL_US_BUG"></ln>
+    </view>
     <form bindsubmit="submit">
-        <textarea name="report" placeholder='Type here'></textarea>
-        <button form-type="submit">Send report</button>
+        <textarea name="report" placeholder="{{ln.type}}"></textarea>
+        <button form-type="submit">
+        <ln key="REPPORT_SEND"></ln>
+        </button>
     </form>
 </view>

@@ -3,7 +3,7 @@
         style="top:{{CustomBar}}px;" open-type="openSetting">
         <view class="action">
             <text class="cuIcon-title text-red"></text>
-            <text>You decline to receive notification, click here to open your settings.</text>
+            <ln key="NOTIFICATION_DECLINED"></ln>
         </view>
     </button>
 
@@ -11,7 +11,7 @@
         style="top:{{CustomBar}}px;" bindtap="ask">
         <view class="action">
             <text class="cuIcon-title text-red"></text>
-            <text>To never miss an important notification about your content. Please allow and choose « don't ask again » and we won't bother you anymore</text>
+            <ln key="NOTIFICATION_NEVER_MISS"></ln>
         </view>
     </button>
 </view>

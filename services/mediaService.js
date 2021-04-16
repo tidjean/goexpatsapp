@@ -1,7 +1,7 @@
 var app = getApp()
 var user = require('user.js')
 
-function deletedMedia(mid, fnExec = function () {}) {
+function deletedMedia(mid, fnExec = function () { }) {
     app.loading()
     app.callApi({
         url: 'object=media&action=delete&id=' + mid,
@@ -10,12 +10,7 @@ function deletedMedia(mid, fnExec = function () {}) {
             if (res.data.success) {
                 fnExec()
             } else {
-                wx.showModal({
-                    title: 'Error',
-                    content: res.data.message,
-                    showCancel: false,
-                    confirmText: 'Ok'
-                })
+                app.modalError(res.data.message)
             }
         },
         complete: function () {
@@ -24,7 +19,7 @@ function deletedMedia(mid, fnExec = function () {}) {
     })
 }
 
-function approvedMedia(mid, fnExec = function () {}) {
+function approvedMedia(mid, fnExec = function () { }) {
     app.loading()
     app.callApi({
         url: 'object=media&action=approved&id=' + mid,
@@ -33,12 +28,7 @@ function approvedMedia(mid, fnExec = function () {}) {
             if (res.data.success) {
                 fnExec()
             } else {
-                wx.showModal({
-                    title: 'Error',
-                    content: res.data.message,
-                    showCancel: false,
-                    confirmText: 'Ok'
-                })
+                app.modalError(res.data.message)
             }
         },
         complete: function () {
@@ -47,7 +37,7 @@ function approvedMedia(mid, fnExec = function () {}) {
     })
 }
 
-function addMedia(lid, rid, type, image, fnExec = function () {}, moderation = 0) {
+function addMedia(lid, rid, type, image, fnExec = function () { }, moderation = 0) {
     //send to the server
     user.getUser(function (userData) {
         var upload1 = wx.uploadFile({
@@ -57,12 +47,7 @@ function addMedia(lid, rid, type, image, fnExec = function () {}, moderation = 0
             success: function (res) {
                 var data = JSON.parse(res.data)
                 if (data.success == false) {
-                    wx.showModal({
-                        title: 'Oops...',
-                        content: data.message,
-                        confirmText: 'Ok',
-                        showCancel: false
-                    })
+                    app.modalError(data.message)
                 }
             }
         })
@@ -71,7 +56,7 @@ function addMedia(lid, rid, type, image, fnExec = function () {}, moderation = 0
 }
 
 
-function addMediaTmp(lid, rid, type, image, fnExec = function () {}, moderation = 0) {
+function addMediaTmp(lid, rid, type, image, fnExec = function () { }, moderation = 0) {
     //send to the server
     user.getUser(function (userData) {
         var upload1 = wx.uploadFile({
@@ -81,12 +66,7 @@ function addMediaTmp(lid, rid, type, image, fnExec = function () {}, moderation 
             success: function (res) {
                 var data = JSON.parse(res.data)
                 if (data.success == false) {
-                    wx.showModal({
-                        title: 'Oops...',
-                        content: data.message,
-                        confirmText: 'Ok',
-                        showCancel: false
-                    })
+                    app.modalError(data.message)
                 } else {
                     fnExec(data.obj)
                 }
@@ -106,7 +86,7 @@ function addMediaTmp(lid, rid, type, image, fnExec = function () {}, moderation 
     })
 }
 
-function queueAddImage(lid, rid, type, images, i, fnExec = function () {}, moderation = 0) {
+function queueAddImage(lid, rid, type, images, i, fnExec = function () { }, moderation = 0) {
     if (i == 0) {
         app.loading()
     }

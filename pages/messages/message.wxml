@@ -3,12 +3,13 @@
         <view slot="content">{{receiver}}</view>
     </cu-custom>
 
-    <login display="{{login}}" content="Please login to be able to chat." />
+    <login display="{{login}}" content="LOGIN_CHAT" />
 
-    <button wx:if="{{showNoNotification}}" class="cu-bar bg-white margin-top notificationSettings" style="top:{{CustomBar}}px;" open-type="openSetting">
+    <button wx:if="{{showNoNotification}}" class="cu-bar bg-white margin-top notificationSettings"
+        style="top:{{CustomBar}}px;" open-type="openSetting">
         <view class="action">
             <text class="cuIcon-title text-red"></text>
-            <text>You decline to receive notification, click here to open your settings.</text>
+            <ln key="MESSAGE_DECLINE_RECEIVE_NOTIFICATION"></ln>
         </view>
     </button>
 
@@ -35,7 +36,6 @@
                 </view>
             </view>
         </view>
-        <view class="separator"></view>
         <view class="separator"></view>
     </view>
     <view class="cu-bar foot input" :style="[{bottom:InputBottom+'px'}]">

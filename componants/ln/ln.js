@@ -8,6 +8,10 @@ Component({
             type: String,
             observer: 'translate',
         },
+        params: {
+            type: Array,
+            default: []
+        }
     },
 
     /**
@@ -25,10 +29,12 @@ Component({
             var that = this
             var app = getApp()
             app.ln(key, str => {
-                that.setData({
-                    string: str
-                })
-            })
+                if (typeof str != 'undefined') {
+                    that.setData({
+                        string: str
+                    })
+                }
+            }, that.data.params)
         }
     }
 })

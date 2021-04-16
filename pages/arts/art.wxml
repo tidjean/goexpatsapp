@@ -3,16 +3,16 @@
 
 <view class="container cont_article" wx:if="{{article.title}}">
 	<menu></menu>
-	<login display="{{login}}" content="Please login to manage your content." quit />
-    <loading show="{{showLoading}}"></loading>
+	<login display="{{login}}" content="LOGIN_LOGINMANAGEYOURCONTENT" quit />
+	<loading show="{{showLoading}}"></loading>
 
 	<!-- <view class="separator"></view>
 	<bulle> -->
-		<view style="background: white;">
+	<view style="background: white;">
 		<view style="width:100%" wx:if="{{article.pictures.length}}" class="showPicture">
 			<swiper autoplay circular interval="5000" duration="750">
-				<swiper-item wx:for="{{article.pictures}}" wx:for-item="picture" wx:key="*this" bindtap="showPicture"
-					data-index="{{index}}">
+				<swiper-item wx:for="{{article.pictures}}" wx:for-item="picture" wx:key="*this"
+					bindtap="showPicture" data-index="{{index}}">
 					<view
 						style="background: url({{picture}});background-size: cover;background-repeat: no-repeat;background-position: center; background-color: #f4f4f4;">
 					</view>
@@ -22,7 +22,9 @@
 		<view>
 			<view class="title short padding-sm">{{article.title}}</view>
 			<view wx:if="{{article.owner}}" class="manage">
-				<button bindtap="manage">Manage</button>
+				<button bindtap="manage">
+					<ln key="COMMON_MANAGE"></ln>
+				</button>
 			</view>
 			<view class="date text-gray padding-left-sm">{{article.date}}</view>
 			<view class="separator"></view>
@@ -37,7 +39,7 @@
 						{{visiteTotal}}
 					</view>
 					<view>
-						views
+						<ln key="COMMON_VIEWS"></ln>
 					</view>
 				</view>
 				<view class="flex flex-sub flex-direction solid-right" bindtap="goreviews">
@@ -48,19 +50,20 @@
 						{{reviewsL}}
 					</view>
 					<view>
-						comments
+						<ln key="COMMON_COMMENTS"></ln>
 					</view>
 				</view>
 
 				<view class="flex flex-sub flex-direction" bindtap="like">
 					<view class="text-xxl text-yellow">
-						<text class="{{article.like  ? 'cuIcon-favorfill':'cuIcon-favor'}} margin-lr-xs"></text>
+						<text
+							class="{{article.like  ? 'cuIcon-favorfill':'cuIcon-favor'}} margin-lr-xs"></text>
 					</view>
 					<view>
 						{{article.like ? '(Un)': 'Add'}}
 					</view>
 					<view>
-						Favorites
+						<ln key="COMMON_FAVORITES"></ln>
 					</view>
 				</view>
 			</view>
@@ -68,11 +71,13 @@
 			<view class="padding-sm">
 				<review-inline lid="{{article.id}}" wx:if="{{!article.reviewed}}" />
 			</view>
-			<view class="text-center " wx:if="{{(classified.owner || user.is_admin) && classified.sold != 1}}">
-                <view class="cu-btn round lines-blue" bindtap="manage">
-                    <text class="cuIcon-settingsfill"></text><text class="text-sm">Manage</text>
-                </view>
-            </view>
+			<view class="text-center "
+				wx:if="{{(classified.owner || user.is_admin) && classified.sold != 1}}">
+				<view class="cu-btn round lines-blue" bindtap="manage">
+					<text class="cuIcon-settingsfill"></text>
+					<ln class="text-sm" key="COMMON_MANAGE"></ln>
+				</view>
+			</view>
 			<view class="separator"></view>
 
 		</view>
@@ -85,10 +90,10 @@
 	<view class="separator"></view>
 	<view class="readmoreBtn">
 		<button class="cu-btn round lines-blue" bindtap='goWechatDesc' wx:if='{{article.readmoreWechat}}'>
-			Read more
+			<ln key="COMMON_READMORE"></ln>
 		</button>
 		<button class="cu-btn round lines-blue" bindtap='uncollapse' wx:elif='{{collapse == "collapse"}}'>
-			Read more
+			<ln key="COMMON_READMORE"></ln>
 		</button>
 
 	</view>
@@ -107,10 +112,9 @@
 	<view class="separator"></view>
 	<view wx:if="{{article.relatedEntries.length > 0}}">
 		<view class="title1">
-			<text>Related entries</text>
+			<ln key="COMMON_RELATED_ENTRIES"></ln>
 		</view>
 		<list wx:for="{{article.relatedEntries}}" wx:key="id" wx:for-item="art" art="{{art}}"></list>
-
 		<view class="separator"></view>
 	</view>
 </view>

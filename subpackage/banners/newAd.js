@@ -29,7 +29,7 @@ Page({
             },
             valueTime: '',
             times: [
-                ['00', '01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', ],
+                ['00', '01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23',],
                 ['00', '15', '30', '45'],
             ],
         },
@@ -62,12 +62,7 @@ Page({
                 break;
             case 'end':
                 if (typeof that.data.calendar.start == 'undefined') {
-                    wx.showModal({
-                        confirmText: 'Ok',
-                        content: 'Define the starting date first',
-                        showCancel: false,
-                        title: 'Oops!',
-                    })
+                    app.modalError("MODAL_DEFINE_START_DATE")
                     return
                 }
                 var d = new Date(that.data.a.start)
@@ -141,7 +136,7 @@ Page({
                         title: 'Incorrect format',
                         content: 'Please select an image (png, jpeg, jpg, gif or svg).',
                         showCancel: false,
-                        confirmText: 'Ok',
+                        confirmtext: "OK",
                     })
                 }
                 that.setData({
@@ -167,7 +162,7 @@ Page({
                         title: 'Incorrect format',
                         content: 'Please select an image (mp4).',
                         showCancel: false,
-                        confirmText: 'Ok',
+                        confirmtext: "OK",
                     })
                 }
                 that.setData({
@@ -244,12 +239,7 @@ Page({
         }
 
         if (message != '') {
-            wx.showModal({
-                confirmText: 'Ok',
-                content: message,
-                showCancel: false,
-                title: 'Oops',
-            })
+            app.modalError(message)
         } else {
             that.data.a.linkId = that.data.a.link.id
 
@@ -358,17 +348,7 @@ Page({
                     console.log(rEntries)
                     var r = rEntries.entries['places'].concat(rEntries.entries['events'])
                     if (r.length == 0) {
-                        wx.showModal({
-                            confirmText: 'Ok',
-                            content: 'You don\'t have any content.',
-                            showCancel: false,
-                            title: 'Oops',
-                            success: () => {
-                                wx.reLaunch({
-                                    url: '/pages/index/index',
-                                })
-                            }
-                        })
+                        app.modalError("MODAL_NO_CONTENT")
                     }
                     that.setData({
                         results: r

@@ -57,12 +57,12 @@ Component({
             user.getUser(function (userData) {
 
                 if (userData.account == 'noregistered' || userData.account == 'noPermission') {
-                    wx.showModal({
-                        title: 'Need to be register',
-                        content: 'Please create or link your account first to be abble to vote',
+                    app.showModal({
+                        title: 'MODAL_NEED_REGISTER',
+                        content: 'MODAL_CREATE_ACCOUNT_TO_VOTE',
                         showCancel: true,
-                        cancelText: 'No',
-                        confirmText: 'Ok',
+                        cancelText: "MODAL_NO",
+                        confirmtext: "MODAL_OK",
                         success: function (res) {
                             if (res.confirm) {
                                 app.navigate2({
@@ -79,24 +79,19 @@ Component({
                         method: 'POST',
                         success: function (res) {
                             if (res.data.success) {
-                                wx.showModal({
-                                    title: 'Thank you',
-                                    content: 'Thank you for your vote',
-                                    confirmText: 'you\'re welcome',
+                                app.showModal({
+                                    title: 'MODAL_THANK_YOU',
+                                    content:'MODAL_THANK_YOU_FOR_YOUR_VOTE',
+                                    confirmText: 'MODAL_OK',
                                     showCancel: false,
-                                    complete: function (res) {
+                                    complete: function () {
                                         app.navigate2({
                                             url: '../places/place?id=' + event.currentTarget.dataset.id
                                         })
                                     },
                                 })
                             } else {
-                                wx.showModal({
-                                    title: 'Oops...',
-                                    content: res.data.message,
-                                    showCancel: false,
-                                    confirmText: 'Ok'
-                                })
+                                modalError(res.data.message)
                             }
                         },
                         complete: function () {

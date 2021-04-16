@@ -11,7 +11,10 @@ Page({
     data: {
         ticket: null,
         load: true,
-        matrix: false
+        matrix: false,
+        ln:{
+            addStaff:"TICKET_ADD_STAFF"
+        }
     },
     showQr: function () {
         var that = this
@@ -109,12 +112,12 @@ Page({
     removeUser(e) {
         var that = this
         var id = e.currentTarget.dataset.id
-        wx.showModal({
-            title: 'Remove?/去掉？',
-            content: 'Are you sure?/你确定吗？',
+        app.showModal({
+            title: 'TICKET_REMOVE',
+            content: 'TICKET_ARE_YOU_SURE',
             showCancel: true,
-            cancelText: 'No/不',
-            confirmText: 'Yes/对',
+            cancelText: 'TICKET_NO',
+            confirmText: 'TICKET_YES',
             success: function (res) {
                 if (res.confirm) {
                     app.loading()
@@ -130,8 +133,8 @@ Page({
                     })
                 }
             },
-            fail: function (res) {},
-            complete: function (res) {},
+            fail: function (res) { },
+            complete: function (res) { },
         })
     },
     moderations(e) {
@@ -165,12 +168,12 @@ Page({
         })
     },
     refund(e) {
-        wx.showModal({
-            cancelText: 'Cancel',
-            confirmText: 'Ok',
-            content: 'Are you sure?',
+        app.showModal({
+            canceltext: "MODAL_CANCEL",
+            confirmtext: "MODAL_OK",
+            content: 'MODAL_ARE_YOU_SURE',
             showCancel: true,
-            title: 'Confirm',
+            title: "MODAL_CONFIRM",
             success: (result) => {
                 if (result.confirm) {
                     var that = this
@@ -192,6 +195,18 @@ Page({
      */
     onLoad: function (options) {
         var that = this
+
+        //get the translation
+        var l = require("../../services/languageService.js")
+        Object.entries(that.data.ln).map(item => {
+            l._t(item[1], r => {
+                var ln = that.data.ln
+                ln[item[0]] = r
+                this.setData({
+                    ln
+                })
+            })
+        })
 
         user.getUser(function (userData) {
             that.setData({
@@ -286,8 +301,8 @@ Page({
             title: 'Wallet',
             imageUrl: '/pictures/menu/wallet.png',
             path: '/pages/tickets/tikets',
-            success: function (res) {},
-            fail: function (res) {}
+            success: function (res) { },
+            fail: function (res) { }
         }
     },
     onShareTimeline: function () {
@@ -295,8 +310,8 @@ Page({
             title: 'Wallet',
             imageUrl: '/pictures/menu/wallet.png',
             path: '/pages/tickets/tikets',
-            success: function (res) {},
-            fail: function (res) {}
+            success: function (res) { },
+            fail: function (res) { }
         }
     }
 })

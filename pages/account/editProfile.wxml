@@ -11,7 +11,7 @@
 			</image>
 			<image wx:if="{{user.userImg == ''}}" src='{{user.avatarUrl}}' bindtap='chooseAvatar' mode="scaleToFit">
 			</image>
-			<view>Click to change your picture</view>
+			<view><ln key="ACCOUNT_CHANGE_PICTURE"></ln></view>
 		</view>
 	</view>
 	<view class="separator"></view>
@@ -35,7 +35,7 @@
 
 			<view class="text-center">
 				<button form-type='submit' class="cu-btn round lines-blue">
-					Update profile
+					<ln key="ACCOUNT_UPDATE_PROFILE"></ln>
 				</button>
 			</view>
 		</bulle>
@@ -43,13 +43,13 @@
 		<bulle>
 			<view class="cu-list menu">
 				<view class="cu-item">
-					Name is your public name visible by the community
+					<ln key="ACCOUNT_NAME_PUBLIC"></ln>
 				</view>
 				<view class="cu-item">
-					Set up a correct email in order to receive notifications
+					<ln key="ACCOUNT_EMAIL_ORDER"></ln>
 				</view>
 				<view class="cu-item">
-					Use this login/password to login to tianjin.goexpats.com
+					<ln key="ACCOUNT_LOGIN_PASSWORD"></ln>
 				</view>
 			</view>
 		</bulle>

@@ -36,7 +36,7 @@ Page({
                     }
                 })
             },
-            fail: function (res) {},
+            fail: function (res) { },
             complete: function (res) {
                 app.loading(false)
             },
@@ -44,10 +44,10 @@ Page({
     },
     showEditName: function () {
         if (this.data.edit) {
-            wx.showModal({
-                title: 'Change name',
-                content: 'Choose your login wisely, it can’t be changed.',
-                confirmText: 'Ok',
+            app.showModal({
+                title: 'MODAL_CHANGE_NAME',
+                content: 'MODAL_CHOOSE_CANNOT_CHANGE',
+                confirmtext: "MODAL_OK",
                 showCancel: false
             })
             this.setData({
@@ -56,10 +56,10 @@ Page({
         }
     },
     editName: function () {
-        wx.showModal({
-            title: "Sorry",
-            content: "You cannot change login from the app, please contact the support if needed.",
-            confirmText: "Ok",
+        app.showModal({
+            title: "MODAL_SORRY",
+            content: "MODAL_CANNOT_CHANGE_LOGIN",
+            confirmText: "MODAL_OK",
             showCancel: false
         })
     },
@@ -98,12 +98,7 @@ Page({
                         })
                     })
                 } else {
-                    wx.showModal({
-                        title: "Error",
-                        content: res.data.message,
-                        confirmText: "Ok",
-                        showCancel: false
-                    })
+                    app.modalError(res.data.message)
                 }
             },
             fail: function () {

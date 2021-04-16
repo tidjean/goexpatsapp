@@ -1,7 +1,7 @@
 var app = getApp()
 var userService = require('./user.js')
 
-function getMaxnb_views(fnExec = function () {}) {
+function getMaxnb_views(fnExec = function () { }) {
     app.callApi({
         url: 'object=gallery&action=getMaxnb_views',
         success: function (res) {
@@ -10,18 +10,13 @@ function getMaxnb_views(fnExec = function () {}) {
                 fnExec(res.data.obj.max)
             } else {
                 app.loading(false)
-                wx.showModal({
-                    title: 'Oops...',
-                    content: res.data.message,
-                    confirmText: 'Ok',
-                    showCancel: false
-                })
+                app.modalError(res.data.message)
             }
         }
     })
 }
 
-function add(a, fnExec = function () {}) {
+function add(a, fnExec = function () { }) {
     userService.getUser(function (userData) {
         wx.uploadFile({
             url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=gallery&action=add&code=' + userData.wechatId,
@@ -39,7 +34,7 @@ function add(a, fnExec = function () {}) {
     })
 }
 
-function buy(pid, fnExec = function () {}) {
+function buy(pid, fnExec = function () { }) {
     app.loading()
 
     app.callApi({
@@ -56,12 +51,11 @@ function buy(pid, fnExec = function () {}) {
                     signType: 'MD5',
                     paySign: resPrepaid.data.obj.paySign,
                     success: function (resPayed) {
-                        console.log(resPayed)
-                        wx.showModal({
-                            title: 'Transaction succeed',
-                            content: 'You banner will be moderated.',
+                        app.showModal({
+                            title: "MODAL_TRANSACTION_SUCCEED",
+                            content: 'MODAL_BANNER_WILL_MODERATE',
                             showCancel: false,
-                            confirmText: "Ok",
+                            confirmText: "MODAL_OK",
                             success: function () {
                                 wx.requestSubscribeMessage({
                                     tmplIds: [
@@ -74,16 +68,11 @@ function buy(pid, fnExec = function () {}) {
                             }
                         })
                     },
-                    fail: function (res) {},
+                    fail: function (res) { },
                 })
             } else {
                 app.loading(false)
-                wx.showModal({
-                    title: 'Error',
-                    content: resPrepaid.data.message,
-                    showCancel: false,
-                    confirmText: 'Ok'
-                })
+                app.modalError(resPrepaid.data.message)
             }
         },
         fail: function () {
@@ -92,7 +81,7 @@ function buy(pid, fnExec = function () {}) {
     })
 }
 
-function getBanners(fnExec = function () {}) {
+function getBanners(fnExec = function () { }) {
     app.callApi({
         url: 'object=gallery&action=getBanners',
         success: function (res) {
@@ -101,18 +90,13 @@ function getBanners(fnExec = function () {}) {
                 fnExec(res.data.obj)
             } else {
                 app.loading(false)
-                wx.showModal({
-                    title: 'Oops...',
-                    content: res.data.message,
-                    confirmText: 'Ok',
-                    showCancel: false
-                })
+                app.modalError(res.data.message)
             }
         }
     })
 }
 
-function getAdminBanners(fnExec = function () {}) {
+function getAdminBanners(fnExec = function () { }) {
     app.callApi({
         url: 'object=gallery&action=getAdminBanners',
         success: function (res) {
@@ -121,18 +105,13 @@ function getAdminBanners(fnExec = function () {}) {
                 fnExec(res.data.obj)
             } else {
                 app.loading(false)
-                wx.showModal({
-                    title: 'Oops...',
-                    content: res.data.message,
-                    confirmText: 'Ok',
-                    showCancel: false
-                })
+                app.modalError(res.data.message)
             }
         }
     })
 }
 
-function getBanner(id, fnExec = function () {}) {
+function getBanner(id, fnExec = function () { }) {
     app.callApi({
         url: 'object=gallery&action=getBanner&id=' + id,
         success: function (res) {
@@ -141,18 +120,13 @@ function getBanner(id, fnExec = function () {}) {
                 fnExec(res.data.obj)
             } else {
                 app.loading(false)
-                wx.showModal({
-                    title: 'Oops...',
-                    content: res.data.message,
-                    confirmText: 'Ok',
-                    showCancel: false
-                })
+                app.modalError(res.data.message)
             }
         }
     })
 }
 
-function getDisponibilities(start, end, fnExec = function () {}) {
+function getDisponibilities(start, end, fnExec = function () { }) {
     app.callApi({
         url: 'object=gallery&action=getDisponibilities&start=' + start + '&end=' + end,
         success: function (res) {
@@ -161,18 +135,13 @@ function getDisponibilities(start, end, fnExec = function () {}) {
                 fnExec(res.data.obj)
             } else {
                 app.loading(false)
-                wx.showModal({
-                    title: 'Oops...',
-                    content: res.data.message,
-                    confirmText: 'Ok',
-                    showCancel: false
-                })
+                app.modalError(res.data.message)
             }
         }
     })
 }
 
-function editBanner(a, fnExec = function () {}) {
+function editBanner(a, fnExec = function () { }) {
     userService.getUser(function (userData) {
         wx.uploadFile({
             url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=gallery&action=editMedia&code=' + userData.wechatId,

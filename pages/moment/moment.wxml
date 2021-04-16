@@ -1,6 +1,8 @@
 <!-- <wux-notification id="wux-notification" /> -->
 <cu-custom bgColor="bg-blue" isCustom="{{!showFull}}">
-    <view slot="content">Poster</view>
+    <view slot="content">
+        <ln key="MOMENT_POSTER"></ln>
+    </view>
 </cu-custom>
 <!-- <menu></menu> -->
 <view class="container2">
@@ -13,7 +15,7 @@
     <view class="separator"></view>
 
     <bulle bindtap="openQrcode">
-        Save the unique QR code and use it for your own design.
+        <ln key="MOMENT_SAVE_QRCODE_AND_USE_IT"></ln>
         <view class="separator"></view>
         <view
             style="background: url({{qrcode}});background-size: contain;background-repeat: no-repeat;background-position: center; background-color:white;height:200px;">
@@ -25,12 +27,16 @@
 
     <wux-divider showText="{{false}}" />
     <view class="separator"></view>
-    <view class="form-group-title">Or Design your own poster with our models</view>
+    <view class="form-group-title">
+        <ln key="MOMENT_OR_DESIGN_YOUR_OWN"></ln>
+    </view>
     <view class="separator"></view>
     <wux-divider showText="{{false}}" />
 
 
-    <view class="form-group-title">Choose a style</view>
+    <view class="form-group-title">
+        <ln key="MOMENT_CHOOSE_STYLE"></ln>
+    </view>
     <view class='bulle'>
         <view class="inputContnaire">
             <view wx:for="{{miniatures}}" wx:key="index" wx:for-item="picture" class="imagePreview miniature">
@@ -56,7 +62,9 @@
             <form bindsubmit="formSubmit">
                 <view class="separator"></view>
 
-                <view class="form-group-title">Pick a main color</view>
+                <view class="form-group-title">
+                    <ln key="MOMENT_PICK_MAIN_COLOR"></ln>
+                </view>
                 <bulle padding>
                     <view class="cu-form-group">
                         <view class="round colorExemple" style="background-color: {{color}};" bindtap="showColorF">
@@ -66,14 +74,18 @@
                         color="{{color}}"></colorpickerBulle>
                 </bulle>
 
-                <view class="form-group-title">Tune your content</view>
+                <view class="form-group-title">
+                    <ln key="MOMENT_TUNE_CONTENT"></ln>
+                </view>
                 <bulle>
                     <formComponant name="{{input.name}}" wx:for="{{inputs}}" wx:key="*this" wx:for-item="input"
                         input="{{input}}" value="{{input.value}}" bindinput="{{input.value}}"></formComponant>
                 </bulle>
                 <view class="separator"></view>
 
-                <view class="form-group-title">Select your image</view>
+                <view class="form-group-title">
+                    <ln key="MOMENT_SELECT_IMAGE"></ln>
+                </view>
                 <view class='bulle'>
                     <view class="inputContnaire">
                         <view wx:for="{{pictures}}" wx:key="index" wx:for-item="picture" class="imagePreview"
@@ -95,7 +107,7 @@
 
                 <view class="btn-area text-center margin-top-sm">
                     <button form-type='submit' class="cu-btn round bg-blue">
-                        DESIGN!
+                        <ln key="MOMENT_DESIGN"></ln>
                     </button>
                 </view>
                 <view class="separator"></view>
@@ -103,7 +115,9 @@
         </view>
 
         <view wx:if="{{picture1 != ''}}">
-            <view class="form-group-title">Your poster</view>
+            <view class="form-group-title">
+                <ln key="MOMENT_YOUR_POSTER"></ln>
+            </view>
             <bulle bindtap="openFinalDesign" data-pos="1">
                 <image src="{{picture1}}" mode="aspectFit"></image>
             </bulle>
@@ -111,12 +125,16 @@
                 <view class="close" bindtap="closeFull">X</view>
                 <image src="{{picture1}}" mode="aspectFit"></image>
                 <view class="butttomBlock">
-                    Save your poster into your phone gallery to share it with others.
+                    <ln key="MOMENT_SAVE_POSTER_INTO_GALLERY"></ln>
                     <view class="separator"></view>
                     <view class="text-center">
-                        <button class="cu-btn round lines-blue margin-right" bindtap="savePicture">Save</button>
+                        <button class="cu-btn round lines-blue margin-right" bindtap="savePicture">
+                            <ln key="COMMON_SAVE"></ln>
+                        </button>
 
-                        <button class="cu-btn round lines-blue" bindtap="closeFull">Edit</button>
+                        <button class="cu-btn round lines-blue" bindtap="closeFull">
+                            <ln key="COMMON_EDIT"></ln>
+                        </button>
                     </view>
                 </view>
             </view>
@@ -126,7 +144,7 @@
 
 <wux-popup visible="{{ askSavePerm }}" title="Authorization">
     <view class="wux-text--left">
-        You need to allow to save to photo album and try again.
+        <ln key="GALLERY_NEED_ALLOW_TO_SAVE"></ln>
     </view>
     <view slot="footer" class="popup__button" bindtap="ShowPermission">OK</view>
 </wux-popup>

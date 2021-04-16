@@ -92,9 +92,9 @@ Page({
                     id
                 })
                 if (products.length == 0) {
-                    wx.showModal({
-                        cancelText: 'No',
-                        confirmText: 'Ok',
+                    app.showModal({
+                        cancelText: "MODAL_NO",
+                        confirmtext: "MODAL_OK",
                         content: 'You have nothing in your shop now, why don’t you sell something now',
                         showCancel: true,
                         title: 'Empty shop',
@@ -105,8 +105,8 @@ Page({
                                 })
                             }
                         },
-                        fail: (res) => {},
-                        complete: (res) => {},
+                        fail: (res) => { },
+                        complete: (res) => { },
                     })
                 }
 

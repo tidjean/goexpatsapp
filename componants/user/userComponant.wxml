@@ -3,7 +3,7 @@
 	<text
 		class="ownerName {{(user.id != '' && user.id > 0)?'text-blue':'text-gray'}} padding-left-xs text-sm">{{user.name}}</text>
 </view>
-<login display="{{login}}" content="Please login to be able to chat." quit />
+<login display="{{login}}" content="LOGIN_CHAT" quit />
 
 <view class="cu-modal {{modalUser?'show':''}}" catchtap="hideModal">
 	<view class="cu-dialog" id="dialog-{{user.id}}">
@@ -22,22 +22,23 @@
 				<view class="cu-item" wx:if="{{user.charity > 0}}">
 					{{user.charityDone}} Charity paid on {{user.charity}}
 				</view>
-					<view class="cu-item text-sm">
+				<view class="cu-item text-sm">
 					<view class="padding flex text-center text-grey bg-white" style="width: 100%;">
 						<view class="flex flex-sub flex-direction solid-right" catchtap="talk">
 							<view class="text-xxl text-green">
 								<text class="cuIcon-messagefill margin-lr-xs"></text>
 							</view>
 							<view>
-								Chat
+								<ln key="COMMON_CHAT"></ln>
 							</view>
 						</view>
-						<view class="flex flex-sub flex-direction solid-right" catchtap="content"> 
+						<view class="flex flex-sub flex-direction solid-right"
+							catchtap="content">
 							<view class="text-xxl text-yellow">
 								<text class="cuIcon-form margin-lr-xs"></text>
 							</view>
 							<view>
-								Content
+								<ln key="USER_CONTNET"></ln>
 							</view>
 						</view>
 						<view class="flex flex-sub flex-direction" catchtap="shop">
@@ -45,27 +46,17 @@
 								<text class="cuIcon-goods margin-lr-xs"></text>
 							</view>
 							<view wx:if="{{user.hasShop}}">
-								Shop
+								<ln key="USER_SHOP"></ln>
 							</view>
 							<view wx:else>
-								No shop
+								<ln key="USER_NO_SHOP"></ln>
 							</view>
 						</view>
-						<!-- <view class="flex flex-sub flex-direction solid-right" bindtap="like">
-							<view class="text-xxl text-yellow">
-								<text class="{{place.like  ? 'cuIcon-favorfill':'cuIcon-favor'}} margin-lr-xs"></text>
-							</view>
-							<view>
-								{{place.like ? '(Un)': 'Add'}}
-							</view>
-							<view>
-								Favorites
-							</view>
-						</view> -->
 					</view>
 				</view>
 			</view>
 		</view>
 	</view>
-	<view class="cu-avatar xl round pictureUser" style="background-image:url({{user.userImg}});top:{{top}}px;"></view>
+	<view class="cu-avatar xl round pictureUser" style="background-image:url({{user.userImg}});top:{{top}}px;">
+	</view>
 </view>

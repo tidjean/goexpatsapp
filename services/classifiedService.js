@@ -1,7 +1,7 @@
 var app = getApp()
 var user = require('user.js')
 
-function getClassified(id, fnExec = function () {}) {
+function getClassified(id, fnExec = function () { }) {
     var that = this
     app.callApi({
         url: 'object=classified&action=get&id=' + id,
@@ -12,23 +12,13 @@ function getClassified(id, fnExec = function () {}) {
                 app.loading(false)
             } else {
                 app.loading(false)
-                wx.showModal({
-                    title: 'Error',
-                    content: res.data.message,
-                    showCancel: false,
-                    confirmText: 'Ok',
-                    success: function (res) {
-                        wx.redirectTo({
-                            url: '../index/index',
-                        })
-                    },
-                })
+                app.modalError(resPrepaid.data.message, true)
             }
         }
     })
 }
 
-function getCategories(fnExec = function () {}) {
+function getCategories(fnExec = function () { }) {
     app.loading()
     var categoriesSell = wx.getStorageSync('categoriesSell') || []
     if (categoriesSell.length == 0) {
@@ -46,7 +36,7 @@ function getCategories(fnExec = function () {}) {
     }
 }
 
-function getCharities(fnExec = function () {}) {
+function getCharities(fnExec = function () { }) {
     app.loading()
     var charities = wx.getStorageSync('charities') || []
     if (charities.length == 0) {
@@ -64,7 +54,7 @@ function getCharities(fnExec = function () {}) {
     }
 }
 
-function buy(id, fnRet = function () {}) {
+function buy(id, fnRet = function () { }) {
     app.loading()
 
     var data = {}
@@ -84,12 +74,11 @@ function buy(id, fnRet = function () {}) {
                     signType: 'MD5',
                     paySign: resPrepaid.data.obj.paySign,
                     success: function (resPayed) {
-                        console.log(resPayed)
-                        wx.showModal({
-                            title: 'Transaction succeed',
-                            content: 'Thank you for your purchase your charity will soon be notified.',
+                        app.showModal({
+                            title: 'MODAL_TRANSACTION_SUCCEED',
+                            content: 'CLASSIFIED_THANK_YOU_PURCHASE',
                             showCancel: false,
-                            confirmText: "Ok",
+                            confirmText: "MODAL_OK",
                             success: function () {
                                 wx.requestSubscribeMessage({
                                     tmplIds: [
@@ -102,16 +91,11 @@ function buy(id, fnRet = function () {}) {
                             }
                         })
                     },
-                    fail: function (res) {},
+                    fail: function (res) { },
                 })
             } else {
                 app.loading(false)
-                wx.showModal({
-                    title: 'Error',
-                    content: resPrepaid.data.message,
-                    showCancel: false,
-                    confirmText: 'Ok'
-                })
+                app.modalError(resPrepaid.data.message)
             }
         },
         fail: function () {
@@ -129,12 +113,7 @@ function sendSold(id, fnExec) {
             if (res.data.success) {
                 fnExec(res.data.obj)
             } else {
-                wx.showModal({
-                    title: 'Error',
-                    content: res.data.message,
-                    showCancel: false,
-                    confirmText: 'Ok'
-                })
+                app.modalError(res.data.message)
             }
         }
     })
@@ -143,25 +122,23 @@ function sendSold(id, fnExec) {
 function sold(id, charity, fnExec) {
 
     if (charity) {
-        wx.showModal({
-            confirmText: 'Ok',
-            content: 'Congratulations on your charity sale, please proceed to your donation.',
+        app.showModal({
+            title: 'MODAL_CHARITY',
+            content: 'MODAL_CONGRATULATION_CHARITY_SALE',
+            confirmtext: "MODAL_OK",
             showCancel: false,
-            title: 'Charity',
-            success: (result) => {
+            success: () => {
                 buy(id, r => {
-                    
+
                 })
-            },
-            fail: (res) => {},
-            complete: (res) => {},
+            }
         })
     } else {
         sendSold(id, fnExec)
     }
 }
 
-function getMyItemToSwap(fnExec = function () {}) {
+function getMyItemToSwap(fnExec = function () { }) {
     app.loading()
     app.callApi({
         url: 'object=classified&action=getObjectSwap',
@@ -170,18 +147,13 @@ function getMyItemToSwap(fnExec = function () {}) {
             if (res.data.success) {
                 fnExec(res.data.obj)
             } else {
-                wx.showModal({
-                    title: 'Error',
-                    content: res.data.message,
-                    showCancel: false,
-                    confirmText: 'Ok'
-                })
+                app.modalError(res.data.message)
             }
         }
     })
 }
 
-function getItemToSwap(id, fnExec = function () {}) {
+function getItemToSwap(id, fnExec = function () { }) {
     app.loading()
     app.callApi({
         url: 'object=classified&action=getSwap&id=' + id,
@@ -190,18 +162,13 @@ function getItemToSwap(id, fnExec = function () {}) {
             if (res.data.success) {
                 fnExec(res.data.obj)
             } else {
-                wx.showModal({
-                    title: 'Error',
-                    content: res.data.message,
-                    showCancel: false,
-                    confirmText: 'Ok'
-                })
+                app.modalError(res.data.message)
             }
         }
     })
 }
 
-function setSwapAction(id, toId, action, fnExec = function () {}) {
+function setSwapAction(id, toId, action, fnExec = function () { }) {
     // app.loading()
     app.callApi({
         url: 'object=classified&action=swapAction&from_id=' + id + '&to_id=' + toId + '&status=' + action,
@@ -210,18 +177,13 @@ function setSwapAction(id, toId, action, fnExec = function () {}) {
             if (res.data.success) {
                 fnExec(res.data)
             } else {
-                wx.showModal({
-                    title: 'Error',
-                    content: res.data.message,
-                    showCancel: false,
-                    confirmText: 'Ok'
-                })
+                app.modalError(res.data.message)
             }
         }
     })
 }
 
-function changeSwapActionStatus(id, status, fnExec = function () {}) {
+function changeSwapActionStatus(id, status, fnExec = function () { }) {
     // app.loading()
     app.callApi({
         url: 'object=classified&action=changeSwapActionStatus&id=' + id + '&status=' + status,
@@ -230,18 +192,13 @@ function changeSwapActionStatus(id, status, fnExec = function () {}) {
             if (res.data.success) {
                 fnExec(res.data)
             } else {
-                wx.showModal({
-                    title: 'Error',
-                    content: res.data.message,
-                    showCancel: false,
-                    confirmText: 'Ok'
-                })
+                app.modalError(res.data.message)
             }
         }
     })
 }
 
-function getClassifiedType(fnExec = function () {}) {
+function getClassifiedType(fnExec = function () { }) {
     var types = wx.getStorageSync('classifiedTypes') || []
     if (types.length == 0) {
         app.callApi({
@@ -258,7 +215,7 @@ function getClassifiedType(fnExec = function () {}) {
     }
 }
 
-function validateCharity(id, fnExec = function () {}) {
+function validateCharity(id, fnExec = function () { }) {
     app.callApi({
         url: 'object=classified&action=validateCharitySell&id=' + id,
         success: function (res) {
@@ -266,18 +223,13 @@ function validateCharity(id, fnExec = function () {}) {
             if (res.data.success) {
                 fnExec(res.data)
             } else {
-                wx.showModal({
-                    title: 'Error',
-                    content: res.data.message,
-                    showCancel: false,
-                    confirmText: 'Ok'
-                })
+                app.modalError(res.data.message)
             }
         },
     })
 }
 
-function cancelCharity(id, fnExec = function () {}) {
+function cancelCharity(id, fnExec = function () { }) {
     app.callApi({
         url: 'object=classified&action=cancelCharitySell&id=' + id,
         success: function (res) {
@@ -285,12 +237,7 @@ function cancelCharity(id, fnExec = function () {}) {
             if (res.data.success) {
                 fnExec(res.data)
             } else {
-                wx.showModal({
-                    title: 'Error',
-                    content: res.data.message,
-                    showCancel: false,
-                    confirmText: 'Ok'
-                })
+                app.modalError(res.data.message)
             }
         },
     })

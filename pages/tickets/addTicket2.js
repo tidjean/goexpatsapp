@@ -7,7 +7,9 @@ Page({
      * Page initial data
      */
     data: {
-
+        ln: {
+            search: "COMMON_SEARCH"
+        }
     },
 
     //actionner of the search
@@ -52,7 +54,21 @@ Page({
     /**
      * Lifecycle function--Called when page load
      */
-    onLoad: function () {},
+    onLoad: function () {
+        var that = this
+
+        //get the translation
+        var l = require("../../services/languageService.js")
+        Object.entries(that.data.ln).map(item => {
+            l._t(item[1], r => {
+                var ln = that.data.ln
+                ln[item[0]] = r
+                this.setData({
+                    ln
+                })
+            })
+        })
+    },
 
     /**
      * Lifecycle function--Called when page is initially rendered

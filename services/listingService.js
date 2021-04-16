@@ -1,6 +1,6 @@
 var app = getApp()
 
-function getModeration(fnExec = function () {}) {
+function getModeration(fnExec = function () { }) {
     app.callApi({
         url: 'object=listing&action=getModeration',
         success: function (res) {
@@ -21,25 +21,20 @@ function claim(lid, text) {
         success: function (res) {
             app.loading(false)
             if (res.data.success) {
-                wx.showModal({
-                    title: 'Success',
-                    content: "Your claim was submitted, thank you.",
+                app.showModal({
+                    title: 'MODAL_SUCCESS',
+                    content: "MODAL_CLAIM_SUBMITTED",
                     showCancel: false,
-                    confirmText: 'Ok'
+                    confirmtext: "MODAL_OK"
                 })
             } else {
-                wx.showModal({
-                    title: 'Error',
-                    content: res.data.message,
-                    showCancel: false,
-                    confirmText: 'Ok'
-                })
+                app.modalError(res.data.message)
             }
         }
     })
 }
 
-function moderateClaim(claimId, status, fnExec = function () {}) {
+function moderateClaim(claimId, status, fnExec = function () { }) {
     app.loading()
     app.callApi({
         url: 'object=content&action=moderateClaim&id=' + claimId + "&status=" + status,
@@ -48,18 +43,13 @@ function moderateClaim(claimId, status, fnExec = function () {}) {
             if (res.data.success) {
                 fnExec()
             } else {
-                wx.showModal({
-                    title: 'Error',
-                    content: res.data.message,
-                    showCancel: false,
-                    confirmText: 'Ok'
-                })
+                app.modalError(res.data.message)
             }
         }
     })
 }
 
-function moderation(id, state, fnExec = function () {}) {
+function moderation(id, state, fnExec = function () { }) {
     app.loading()
     app.callApi({
         url: 'object=listing&action=changeState&id=' + id + '&state=' + state,
@@ -68,25 +58,20 @@ function moderation(id, state, fnExec = function () {}) {
             if (res.data.success) {
                 fnExec(res.data)
             } else {
-                wx.showModal({
-                    title: 'Error',
-                    content: res.data.message,
-                    showCancel: false,
-                    confirmText: 'Ok'
-                })
+                app.modalError(res.data.message)
             }
         }
     })
 }
 
-function search(query, fnExec = function () {}) {
+function search(query, fnExec = function () { }) {
     app.loading()
     app.callApi({
         url: 'object=content&action=search&q=' + query,
-        success: function(res) {
+        success: function (res) {
             fnExec(res.data.obj)
         },
-        complete: function() {
+        complete: function () {
             app.loading(false)
         },
     })

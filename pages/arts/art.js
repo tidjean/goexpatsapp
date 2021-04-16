@@ -19,35 +19,35 @@ Page({
     },
     delete: function () {
         var that = this
-        wx.showModal({
-            title: 'confirm',
-            content: 'Are you sure you want to delete this content?',
+        app.showModal({
+            title: 'MODAL_CONFIRM',
+            content: 'MODAL_DELETE_CONTENT',
             showCancel: true,
-            cancelText: 'No',
-            confirmText: 'Yes',
+            cancelText: 'MODAL_NO',
+            confirmText: 'MODAL_YES',
             success: function (res) {
                 if (res.confirm) {
                     app.callApi({
                         url: 'object=content&action=remove&id=' + that.data.article.id,
-                        success: function (res) {
-                            wx.showToast({
-                                title: 'Success',
-                                icon: 'success',
-                                image: '',
-                                duration: 2000,
-                                mask: true,
-                                success: function (res) {
-                                    wx.reLaunch({
-                                        url: '/pages/index/index',
-                                    })
-                                },
+                        success: function () {
+                            app.ln('MODAL_SUCCESS', title => {
+                                wx.showToast({
+                                    title: title,
+                                    icon: 'success',
+                                    image: '',
+                                    duration: 2000,
+                                    mask: true,
+                                    success: function () {
+                                        wx.reLaunch({
+                                            url: '/pages/index/index',
+                                        })
+                                    },
+                                })
                             })
                         },
                     })
                 }
-            },
-            fail: function (res) {},
-            complete: function (res) {},
+            }
         })
     },
     getarticle: function (id, code) {
@@ -116,23 +116,25 @@ Page({
     },
     manage() {
         var that = this
-        wx.showActionSheet({
-            itemList: ['Manage Pictures', 'Edit', 'Remove'],
-            success: function (res) {
-                switch (res.tapIndex) {
-                    case 0:
-                        app.navigate2({
-                            url: '/pages/gallery/gallery?id=' + that.data.article.id,
-                        })
-                        break;
-                    case 1:
-                        that.edit()
-                        break;
-                    case 2:
-                        that.delete()
-                        break;
+        app.ln(['COMMON_MANAGE_PICTURES', 'COMMON_EDIT', 'COMMON_REMOVE'], strs => {
+            wx.showActionSheet({
+                itemList: strs,
+                success: function (res) {
+                    switch (res.tapIndex) {
+                        case 0:
+                            app.navigate2({
+                                url: '/pages/gallery/gallery?id=' + that.data.article.id,
+                            })
+                            break;
+                        case 1:
+                            that.edit()
+                            break;
+                        case 2:
+                            that.delete()
+                            break;
+                    }
                 }
-            }
+            })
         })
     },
     goreviews() {
@@ -263,16 +265,16 @@ Page({
         return {
             title: this.data.article.title,
             imageUrl: this.data.article.pictures[0],
-            success: function (res) {},
-            fail: function (res) {}
+            success: function (res) { },
+            fail: function (res) { }
         }
     },
     onShareTimeline: function () {
         return {
             title: this.data.article.title,
             imageUrl: this.data.article.pictures[0],
-            success: function (res) {},
-            fail: function (res) {}
+            success: function (res) { },
+            fail: function (res) { }
         }
     }
 })

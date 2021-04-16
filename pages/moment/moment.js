@@ -127,31 +127,16 @@ Page({
             method: 'POST',
             data: data,
             success: function (res) {
-                // setTimeout(function() {
                 that.setData({
                     showFull: true,
-                    picture1: res.data.obj.url //res.tempFilePath,
+                    picture1: res.data.obj.url 
                 })
-                // wx.downloadFile({
-                //     url: res.data.obj.url, //Example only, not real resource
-                //     success(res) {
-                //         if (res.statusCode === 200) {
                 app.loading(false)
                 wx.pageScrollTo({
                     scrollTop: 99999999999,
                     duration: 1000,
                 })
-                // }
-                // },
-                // complete: function() {
-                // }
             }
-
-            // }, 5000)
-            // wx.previewImage({
-            //     current: '',
-            //     urls: [res.data.obj.url],
-            // })
         })
     },
     closeFull: function () {
@@ -167,7 +152,7 @@ Page({
     ShowPermission() {
         var that = this
         wx.openSetting({
-            complete(res) {
+            complete() {
                 that.setData({
                     askSavePerm: false
                 })
@@ -184,11 +169,13 @@ Page({
                 if (res.statusCode === 200) {
                     wx.saveImageToPhotosAlbum({
                         filePath: res.tempFilePath,
-                        success(res) {
-                            wx.showToast({
-                                title: 'Saved to album',
-                                duration: 1000,
-                                icon: 'success'
+                        success() {
+                            app.ln("MODAL_SAVED_ALBUM", str => {
+                                wx.showToast({
+                                    title: str,
+                                    duration: 1000,
+                                    icon: 'success'
+                                })
                             })
                         },
                         fail(res) {
@@ -209,7 +196,6 @@ Page({
         })
     },
     openFinal: function (e) {
-        var that = this
         var urls = [
             this.data.qrcode,
             this.data.picture1,
@@ -272,18 +258,6 @@ Page({
             id: options.id,
             onChangeColor: that.onChangeColor
         })
-
-        //get the miniatures
-        // app.callApi({
-        //     url: 'object=poster&action=miniatures&id=' + that.data.id,
-        //     success: function (r) {
-        //         that.setData({
-        //             miniatures: r.data.obj.urls
-        //         })
-        //         app.loading(false)
-        //         wx.hideNavigationBarLoading()
-        //     }
-        // })
 
         //get the qrcode
         that.setData({

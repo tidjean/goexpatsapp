@@ -2,10 +2,6 @@ var user = require('../../services/user.js')
 var mediaService = require('../../services/mediaService.js')
 var app = getApp()
 
-import {
-    $wuxDialog
-} from '../../dist/index';
-
 Page({
 
     /**
@@ -124,29 +120,6 @@ Page({
                         app.loading(false)
                         that.getPictures()
                     }, 1)
-
-                    // for (var i = 0; i < totalCount; i++) {
-                    //     uploadTask[i] = wx.uploadFile({
-                    //         url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=add&moderation=1&listing_id=' + that.data.lid + '&user_id=' + userData.uid + '&type=listing&review_id=' + that.data.rid + '&code=' + userData.wechatId,
-                    //         filePath: res.tempFilePaths[i],
-                    //         name: 'file',
-                    //         success: function (res) {
-                    //             var data = JSON.parse(res.data)
-                    //             if (data.success == false) {
-                    //                 wx.showModal({
-                    //                     title: 'Oops...',
-                    //                     content: data.message,
-                    //                     confirmText: 'Ok',
-                    //                     showCancel: false,
-                    //                 })
-                    //             }
-                    //             countUpFinished++
-                    //             if (countUpFinished == totalCount) {
-                    //                 that.getPictures()
-                    //             }
-                    //         }
-                    //     })
-                    // }
                 })
             }
         })

@@ -7,7 +7,16 @@ Page({
      * Page initial data
      */
     data: {
-        s: {}
+        s: {},
+        ln: {
+            pyName: "ADDLISTING_PY_NAME",
+            cnName: "ADDLISTING_CN_NAME",
+            phone: "ADDLISTING_PHONE",
+            wechat: "ADDLISTING_WECHAT",
+            web: "ADDLISTING_WEB",
+            email: "ADDLISTING_EMAIL",
+            workingHours: "ADDLISTING_WORKING_HOURS"
+        }
     },
 
     inputChange(e) {
@@ -43,6 +52,19 @@ Page({
      */
     onLoad: function () {
         var that = this
+
+        //get the translation
+        var l = require("../../services/languageService.js")
+        Object.entries(that.data.ln).map(item => {
+            l._t(item[1], r => {
+                var ln = that.data.ln
+                ln[item[0]] = r
+                this.setData({
+                    ln
+                })
+            })
+        })
+
         var s = wx.getStorageSync('dataPost')
         that.setData({
             s

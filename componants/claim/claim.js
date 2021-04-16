@@ -16,7 +16,10 @@ Component({
         lid: 0,
         showModal: false,
         login: false,
-        text: ''
+        text: '',
+        ln: {
+            writeContact: "CLAIM_WRITE_CONTACT_RAISON"
+        }
     },
 
     /**
@@ -51,11 +54,11 @@ Component({
         claim() {
             var that = this
             if (that.data.text == '') {
-                wx.showModal({
-                    confirmText: 'Ok',
-                    content: 'Please write your contact\'s information and the raisons why do you claim.',
+                app.showModal({
+                    confirmtext: "MODAL_OK",
+                    content: 'MODAL_WRITE_CONTACT_TO_CLAIM',
                     showCancel: true,
-                    title: 'Error'
+                    title: "MODAL_ERROR"
                 })
             } else {
                 listingService.claim(that.data.lid, that.data.text)
@@ -64,5 +67,18 @@ Component({
                 })
             }
         }
+    },
+    ready() {
+        var that = this
+        var l = require("../../services/languageService.js")
+        Object.entries(that.data.ln).map(item => {
+            l._t(item[1], r => {
+                var ln = that.data.ln
+                ln[item[0]] = r
+                this.setData({
+                    ln
+                })
+            })
+        })
     }
 })

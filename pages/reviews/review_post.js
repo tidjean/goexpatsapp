@@ -32,19 +32,9 @@ Page({
         var that = this
 
         if (e.detail.value.title == '') {
-            wx.showModal({
-                title: 'Oops...',
-                content: 'Please input a title.',
-                showCancel: false,
-                confirmText: 'Ok',
-            })
+            app.modalError("MODAL_INPUT_TITLE")
         } else if ((that.data.user.account != 'registered' || that.data.anonymous) && e.detail.value.alias == '') {
-            wx.showModal({
-                title: 'Oops...',
-                content: 'Please Enter your alias.',
-                showCancel: false,
-                confirmText: 'Ok',
-            })
+            app.modalError("MODAL_INPUT_ALIAS")
         } else {
 
             //loading
@@ -99,31 +89,27 @@ Page({
                                         name: 'file',
                                         success: function (res) {
                                             var data = JSON.parse(res.data)
+                                            
                                             if (data.success == false) {
-                                                wx.showModal({
-                                                    title: 'Oops...',
-                                                    content: data.message,
-                                                    confirmText: 'Ok',
-                                                    showCancel: false
-                                                })
+                                                app.modalError(data.message)
+
                                                 //remove the image from the list
                                                 var tmp = that.data.images;
                                                 tmp.splice(data.i, 1)
                                                 that.setData({
                                                     images: tmp
                                                 })
-
                                             }
                                             countUpFinished++
                                             if (countUpFinished == totalCount) {
                                                 app.loading(false)
                                                 if (that.data.anonymous) {
-                                                    wx.showModal({
-                                                        title: 'Complete',
-                                                        content: 'Thank for your comment, we will review it very soon.',
+                                                    app.showModal({
+                                                        title: "MODAL_COMPLETE",
+                                                        content: "MODAL_THANKS_COMMENT",
                                                         showCancel: false,
-                                                        confirmText: 'Ok',
-                                                        success: function (res) {
+                                                        confirmtext: "MODAL_OK",
+                                                        success: function () {
                                                             wx.redirectTo({
                                                                 url: '../index/index',
                                                             })
@@ -142,12 +128,12 @@ Page({
                             } else {
                                 app.loading(false)
                                 if (that.data.anonymous) {
-                                    wx.showModal({
-                                        title: 'Complete',
-                                        content: 'Thank for your comment, we will review it very soon.',
+                                    app.showModal({
+                                        title: "MODAL_COMPLETE",
+                                        content: "MODAL_THANKS_COMMENT",
                                         showCancel: false,
-                                        confirmText: 'Ok',
-                                        success: function (res) {
+                                        confirmtext: "MODAL_OK",
+                                        success: function () {
                                             wx.redirectTo({
                                                 url: '../index/index',
                                             })
@@ -162,16 +148,11 @@ Page({
                             }
                         } else {
                             app.loading(false)
-                            wx.showModal({
-                                title: 'Oops...',
-                                content: res.data.message,
-                                confirmText: 'Ok',
-                                showCancel: false
-                            })
+                            app.modalError(res.data.message)
                         }
                     },
-                    fail: function (res) {},
-                    complete: function (res) {},
+                    fail: function (res) { },
+                    complete: function (res) { },
                 })
             })
         }
@@ -203,18 +184,19 @@ Page({
                 })
             } else {
                 app.loading(false)
-                wx.showModal({
-                    title: 'Moderation',
-                    content: 'Your post will be moderate by our team before being published',
-                    confirmText: 'Ok',
+
+                app.showModal({
+                    title: "MODAL_MODERATION",
+                    content: 'MODAL_MODERATE_BY_TEAM_BEFORE_PUBLISH',
+                    confirmtext: "MODAL_OK",
                     showCancel: false,
-                    success: function (res) {
+                    success: function () {
                         app.navigate2({
                             url: red,
                         })
                     },
-                    fail: function (res) {},
-                    complete: function (res) {},
+                    fail: function (res) { },
+                    complete: function (res) { },
                 })
             }
         })
@@ -241,37 +223,11 @@ Page({
         })
         wx.setStorageSync('images', that.data.images)
     },
-    ViewImage(e){
+    ViewImage(e) {
         var that = this
         wx.previewImage({
             current: that.data.images[e.currentTarget.dataset.i],
             urls: that.data.images,
-        })
-    },
-    imageClick: function (e) {
-        var that = this
-        wx.showModal({
-            title: 'Image',
-            content: 'Do you want to delete or display as full screen the picture',
-            showCancel: true,
-            cancelText: 'Delete',
-            confirmText: 'Show',
-            success: function (res) {
-                if (res.confirm) {
-                    wx.previewImage({
-                        current: that.data.images[e.currentTarget.dataset.i],
-                        urls: that.data.images,
-                    })
-                } else {
-                    var tmp = that.data.images;
-                    tmp.splice(e.currentTarget.dataset.i, 1)
-                    that.setData({
-                        images: tmp
-                    })
-                }
-            },
-            fail: function (res) {},
-            complete: function (res) {},
         })
     },
     bindchangeStars(e) {
@@ -437,7 +393,7 @@ Page({
                                 listing_id: res.data.obj.pid
                             })
                         },
-                        fail: function (res) {},
+                        fail: function (res) { },
                         complete: function (res) {
                             that.setData({
                                 loading: false

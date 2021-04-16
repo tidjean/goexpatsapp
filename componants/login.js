@@ -18,32 +18,53 @@ Component({
      */
     data: {
         display: true,
-        content: "LOGIN_LOGINMANAGEYOURCONTENT"
+        content: "LOGIN_LOGINMANAGEYOURCONTENT",
+        canIUseGetUserProfile: false,
     },
 
     /**
      * Component methods
      */
     observers: {
-        'content': function (key) {
-            var that = this
-            var app = getApp()
-            app.ln(key, str => {
-                that.setData({
-                    contentD: str
-                })
-            })
-        },
+        // 'content': function (key) {
+        //     var that = this
+        //     var app = getApp()
+        //     app.ln(key, str => {
+        //         that.setData({
+        //             contentD: str,
+        //             notLogged:"LOGIN_NOT_LOGGED"
+        //         })
+        //     })
+        // },
     },
     methods: {
+        getUserProfile() {
+            wx.getUserProfile({
+                desc: 'User infos',
+                success(d) {
+                    console.log(d)
+                    user.getUser(function (userData) {
+                        d.userInfo.code = userData.code
+                        user.createAccount(d.userInfo)
+                    })
+                },
+                fail(d) {
+                    console.log('error', d)
+                },
+                complete(d) {
+                    console.log('error', d)
+                }
+            })
+        },
         bindGetUserInfo: function (e) {
-            var that = this
             app.loading()
+            console.log('nooo')
             app.user = null
             if (e.detail.userInfo) {
                 user.getUser(function (userData) {
                     if (userData.account == 'noregistered') {
-                        user.createAccount()
+                        e.detail.userInfo.code = userData.code
+                        user.createAccount(e.detail.userInfo)
                     } else {
                         var page = getCurrentPages()[getCurrentPages().length - 1]
                         var url = '/' + page.route + '?'
@@ -98,4 +119,11 @@ Component({
             })
         }
     },
+    ready() {
+        if (wx.getUserProfile) {
+            this.setData({
+                canIUseGetUserProfile: true
+            })
+        }
+    }
 })

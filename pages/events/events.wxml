@@ -1,6 +1,6 @@
 <wux-notification id="wux-notification" />
 <cu-custom bgColor="bg-blue" isCustom>
-		<view slot="content">Events</view>
+		<view slot="content"><ln key="EVENT_EVENTS_TITLE"></ln></view>
 </cu-custom>
 <view class="container">
         <menu></menu>

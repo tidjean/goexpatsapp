@@ -21,14 +21,6 @@ Page({
         showAppsB: false,
         apps: app.globalData.appGoexpats,
     },
-    showerror(e) {
-        console.log('error', e)
-        this.setData(
-            {
-                error: e.detail.errMsg + ' - ' + e.detail.scene
-            }
-        )
-    },
     showApps() {
         this.setData({
             showAppsB: true

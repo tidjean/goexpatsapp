@@ -1,30 +1,20 @@
 var app = getApp()
 var user = require('user.js')
 
-function getPlace(id, fnExec = function () {}) {
+function getPlace(id, fnExec = function () { }) {
     app.callApi({
         url: 'object=place&action=get&id=' + id,
         success: function (res) {
             if (res.data.success) {
                 fnExec(res.data.obj)
             } else {
-                wx.showModal({
-                    title: 'Error',
-                    content: res.data.message,
-                    showCancel: false,
-                    confirmText: 'Ok',
-                    success: function (res) {
-                        wx.redirectTo({
-                            url: '../index/index',
-                        })
-                    },
-                })
+                app.modalError(res.data.message, true)
             }
         }
     })
 }
 
-function getReviews(id, fnExec = function () {}) {
+function getReviews(id, fnExec = function () { }) {
     app.callApi({
         url: 'object=place&action=getReviews&id=' + id,
         success: function (res) {
@@ -37,7 +27,7 @@ function getReviews(id, fnExec = function () {}) {
     })
 }
 
-function getTags(fnExec = function () {}) {
+function getTags(fnExec = function () { }) {
     app.callApi({
         url: 'object=place&action=getAllTags',
         success: function (res) {
@@ -46,7 +36,7 @@ function getTags(fnExec = function () {}) {
     })
 }
 
-function getAddressFromGeo(location, fnExec = function () {}) {
+function getAddressFromGeo(location, fnExec = function () { }) {
     app.callApi({
         url: 'object=place&action=getAddress&lat=' + location.latitude + '&long=' + location.longitude,
         success: function (res) {
@@ -59,7 +49,7 @@ function getAddressFromGeo(location, fnExec = function () {}) {
     })
 }
 
-function add(fnExec = function () {}) {
+function add(fnExec = function () { }) {
     app.loading()
     //send the request
     var url = 'object=place&action=add';
@@ -87,19 +77,14 @@ function add(fnExec = function () {}) {
                 }
             } else {
                 app.loading(false)
-                wx.showModal({
-                    title: 'Oops...',
-                    content: res.data.message,
-                    confirmText: 'Ok',
-                    showCancel: false
-                })
+                app.modalError(res.data.message)
             }
         }
     })
 }
 
 
-function edit(fnExec = function () {}) {
+function edit(fnExec = function () { }) {
     app.loading()
     //send the request
     var url = 'object=place&action=edit';
@@ -115,12 +100,7 @@ function edit(fnExec = function () {}) {
                 fnExec()
             } else {
                 app.loading(false)
-                wx.showModal({
-                    title: 'Oops...',
-                    content: res.data.message,
-                    confirmText: 'Ok',
-                    showCancel: false
-                })
+                app.modalError(res.data.message)
             }
         }
     })
