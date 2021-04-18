@@ -46,10 +46,13 @@ Component({
             })
 
             if (this.data.gal.appid) {
-                wx.navigateToMiniProgram({
+                var p = {
                     appId: this.data.gal.appid,
-                    path: this.data.gal.url,
-                })
+                }
+                if (this.data.gal.link != '' && this.data.gal.link != null) {
+                    p.path = this.data.gal.link
+                }
+                wx.navigateToMiniProgram(p)
             } else {
                 console.log(this.data.gal.link)
                 app.navigate2({
