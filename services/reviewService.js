@@ -11,6 +11,7 @@ function getReview() {
 function postReview(data) {
     var app = getApp()
     var user = require('./user.js')
+    app.loading()
     user.getUser(function (userData) {
         app.callApi({
             url: 'object=content&action=add',
@@ -49,20 +50,24 @@ function postReview(data) {
                                     countUpFinished++
                                     if (countUpFinished == totalCount) {
                                         app.loading(false)
+                                        page.setData({
+                                            notification: true
+                                        })
                                     }
                                 }
                             })
                         }
                     } else {
                         app.loading(false)
+                        page.setData({
+                            notification: true
+                        })
                     }
                 } else {
                     app.loading(false)
                     app.modalError(res.data.message)
                 }
             },
-            fail: function (res) { },
-            complete: function (res) { },
         })
     })
 }

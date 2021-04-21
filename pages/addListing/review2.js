@@ -38,7 +38,6 @@ Page({
     submit() {
         var s = wx.getStorageSync('dataPost')
         reviewService.postReview(s)
-
     },
     back() {
         wx.navigateBack({

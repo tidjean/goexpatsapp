@@ -26,7 +26,12 @@ function _t(key, fnExec = function () { }, params = []) {
                 }, 300);
         } else {
                 if (typeof key == "string") {
-                        var str = ln18[key]
+                        var str = ''
+                        if (ln18.hasOwnProperty(key)) {
+                                var str = ln18[key]
+                        } else {
+                                str = key
+                        }
                         var i = 0
                         if (params.length > 0) {
                                 str = str.replace(/%d/g, function () {
@@ -40,9 +45,14 @@ function _t(key, fnExec = function () { }, params = []) {
                         var ret = []
                         for (var i = 0; i < key.length; i++) {
                                 if (typeof key[i] != "undefined") {
-                                        var str = ln18[key[i]]
+                                        var str = ''
+                                        if (ln18.hasOwnProperty(key[i])) {
+                                                var str = ln18[key[i]]
+                                        } else {
+                                                str = key[i]
+                                        }
                                         var j = 0
-                                        if (params[i].length > 0) {
+                                        if (Array.isArray(params[i]) && params[i].length > 0) {
                                                 str = str.replace(/%d/g, function () {
                                                         var tmp = params[i][j]
                                                         j++
@@ -51,7 +61,7 @@ function _t(key, fnExec = function () { }, params = []) {
                                         }
                                         ret[i] = str
                                 } else {
-                                        ret[i] = ''
+                                        ret[i] = ''// key[i]
                                 }
                         }
                         fnExec(ret)

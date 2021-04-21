@@ -151,15 +151,16 @@ App({
         }
     },
 
-    showModal(params) {
+    showModal(params, d = []) {
         this.ln([params.title, params.content, params.cancelText, params.confirmText], strs => {
             params.title = strs[0]
             params.content = strs[1]
             params.cancelText = strs[2]
             params.confirmText = strs[3]
             wx.showModal(params)
-        })
+        }, d)
     },
+
     modalError(content, redirect = false) {
         this.loading(false)
         this.showModal({

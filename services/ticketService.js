@@ -13,6 +13,8 @@ function buy(mid, nb, fnRet) {
                 login: true
             })
         } else {
+            app.loading()
+
             function makeid() {
                 var text = "";
                 var possible = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
@@ -33,8 +35,7 @@ function buy(mid, nb, fnRet) {
                 method: 'POST',
                 success: function (resPrepaid) {
                     if (resPrepaid.data.success) {
-
-                        appp.loading(false)
+                        app.loading(false)
                         wx.requestPayment({
                             timeStamp: resPrepaid.data.obj.timeStamp,
                             nonceStr: resPrepaid.data.obj.nonceStr,
@@ -51,7 +52,7 @@ function buy(mid, nb, fnRet) {
                                         app.refresh()
                                     }
                                 })
-                            },
+                            }
                         })
                     } else {
                         app.loading(false)
@@ -221,7 +222,7 @@ function payOnwer(id, fnExec = function () { }) {
                 app.showModal({
                     canceltext: "MODAL_CANCEL",
                     confirmtext: "MODAL_OK",
-                    content: 'You will pay ¥' + res.data.price,
+                    content: 'TICKET_YOU_PAY_OWNER',
                     showCancel: true,
                     title: 'Pay the owner',
                     success: (r) => {
@@ -247,7 +248,7 @@ function payOnwer(id, fnExec = function () { }) {
                             })
                         }
                     }
-                })
+                }, [[], [res.data.price]])
             } else {
                 app.showModal({
                     title: "MODAL_ERROR",

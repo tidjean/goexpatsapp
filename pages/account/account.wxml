@@ -118,8 +118,8 @@
 	</bulle>
 	<view class="separator"></view>
 
-	<button class="authorize" open-type="getUserInfo" bindgetuserinfo="bindGetUserInfo">
+	<!-- <button class="authorize" open-type="getUserInfo" bindgetuserinfo="bindGetUserInfo">
 		<image src="/pictures/buttons/login.svg" />
-	</button>
+	</button> -->
 </view>
 <!-- </view> -->
