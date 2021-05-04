@@ -6,14 +6,12 @@ Page({
     /**
      * Page initial data
      */
-    data: {
-
-    },
+    data: {},
 
     /**
      * Lifecycle function--Called when page load
      */
-    onLoad: function (options) {
+    onLoad: function () {
         var that = this
         userService.getUser(userData => {
             that.setData({
@@ -22,7 +20,7 @@ Page({
         })
         galleryService.getBanners(banners => {
             that.setData({
-                banners
+                banners,
             })
         })
     },

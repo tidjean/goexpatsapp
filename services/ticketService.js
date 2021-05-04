@@ -83,7 +83,7 @@ function claim(mid, claimLeft) {
                     if (claims <= 0) {
                         app.showModal({
                             title: 'TICKET_TOO_MANU_CLAIMS',
-                            confirmtext: "MODAL_OK",
+                            confirmText: "MODAL_OK",
                             content: 'TICKET_3_CLAIMS',
                             showCancel: false,
                         })
@@ -93,7 +93,7 @@ function claim(mid, claimLeft) {
                             content: 'After claiming this voucher you will have ' + (claims - 1) + ' left to claim.',
                             showCancel: true,
                             cancelText: "No",
-                            confirmtext: "Ok",
+                            confirmText: "Ok",
                             success: function (res) {
                                 if (res.confirm) {
                                     app.loading()
@@ -127,7 +127,7 @@ function claim(mid, claimLeft) {
                                                             title: "MODAL_ERROR",
                                                             content: res.data.message,
                                                             showCancel: false,
-                                                            confirmtext: "MODAL_OK",
+                                                            confirmText: "MODAL_OK",
                                                             success: function () {
                                                                 app.navigate2({
                                                                     url: '/pages/tickets/tikets',
@@ -197,7 +197,7 @@ function refound(tid, fnExec = function () { }) {
                     title: "MODAL_ERROR",
                     content: res.data.message,
                     showCancel: false,
-                    confirmtext: "MODAL_OK",
+                    confirmText: "MODAL_OK",
                     success: function () {
                         app.navigate2({
                             url: '/pages/tickets/tikets',
@@ -220,8 +220,8 @@ function payOnwer(id, fnExec = function () { }) {
             app.loading(false)
             if (res.data.success) {
                 app.showModal({
-                    canceltext: "MODAL_CANCEL",
-                    confirmtext: "MODAL_OK",
+                    cancelText: "MODAL_CANCEL",
+                    confirmText: "MODAL_OK",
                     content: 'TICKET_YOU_PAY_OWNER',
                     showCancel: true,
                     title: 'Pay the owner',
@@ -232,13 +232,20 @@ function payOnwer(id, fnExec = function () { }) {
                                 success: function (res) {
                                     app.loading(false)
                                     if (res.data.success) {
+                                        app.ln("MODAL_SUCCESS", str => {
+                                            wx.showToast({
+                                                title: str,
+                                                icon: 'success',
+                                                duration: 2000
+                                            })
+                                        })
                                         fnExec()
                                     } else {
                                         app.showModal({
                                             title: "MODAL_ERROR",
                                             content: res.data.message,
                                             showCancel: false,
-                                            confirmtext: "MODAL_OK",
+                                            confirmText: "MODAL_OK",
                                             success: function () {
                                                 fnExec()
                                             },
@@ -254,7 +261,7 @@ function payOnwer(id, fnExec = function () { }) {
                     title: "MODAL_ERROR",
                     content: res.data.message,
                     showCancel: false,
-                    confirmtext: "MODAL_OK",
+                    confirmText: "MODAL_OK",
                     success: function () {
                         app.navigate2({
                             url: '/pages/tickets/tikets',

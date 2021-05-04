@@ -25,7 +25,7 @@ function claim(lid, text) {
                     title: 'MODAL_SUCCESS',
                     content: "MODAL_CLAIM_SUBMITTED",
                     showCancel: false,
-                    confirmtext: "MODAL_OK"
+                    confirmText: "MODAL_OK"
                 })
             } else {
                 app.modalError(res.data.message)

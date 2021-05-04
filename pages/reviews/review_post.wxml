@@ -18,7 +18,7 @@
             <view class="cu-form-group">
                 <input placeholder='Add title' name='title' value="{{title}}" bindinput="changeTitle"></input>
             </view>
-            <view class="cu-form-group" wx:if="{{user.is_admin}}">
+            <view class="cu-form-group" wx:if="{{user.isAdmin}}">
                 <view class="title">Full editor</view>
                 <switch checked="{{!basicEditor}}" class="blue" bindchange="editor"></switch>
             </view>

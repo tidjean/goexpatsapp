@@ -45,6 +45,12 @@
         <view class="cu-form-group">
             <input placeholder='Add title' data-name='title' value="{{a.title}}" bindinput="change"></input>
         </view>
+        <view class="cu-form-group">
+            <input placeholder='AppID' data-name='appid' value="{{a.appid}}" bindinput="change"></input>
+        </view>
+        <view class="cu-form-group" wx:if="{{a.appid != '' && a.appid != null}}">
+            <input placeholder='App link' data-name='applink' value="{{a.applink}}" bindinput="change"></input>
+        </view>
     </bulle>
 
     <bulle title1="Date of the campain:">
@@ -105,7 +111,7 @@
         </view>
     </bulle>
 
-    <bulle title1="Link to:">
+    <bulle title1="Link to:" wx:if="{{a.appid == '' || a.appid == null}}">
 
         <view class="cu-modal {{displayContent?'show':''}}" style="top:{{CustomBar}}px;" bindtap="onClose">
             <view class="cu-dialog margin-bottom margin-top-xl" catchtap>

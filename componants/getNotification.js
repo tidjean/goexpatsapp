@@ -88,5 +88,13 @@ Component({
                 })
             }
         }
+    },
+    ready() {
+        var that = this
+        user.getUser(userData => {
+            that.setData({
+                user:userData
+            })
+        })
     }
 })

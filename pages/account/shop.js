@@ -94,7 +94,7 @@ Page({
                 if (products.length == 0) {
                     app.showModal({
                         cancelText: "MODAL_NO",
-                        confirmtext: "MODAL_OK",
+                        confirmText: "MODAL_OK",
                         content: 'You have nothing in your shop now, why don’t you sell something now',
                         showCancel: true,
                         title: 'Empty shop',

@@ -32,6 +32,21 @@ function login(fnExec) {
                             tmp.session = session
                             app.user = tmp
                             app.globalData.askUser = false
+
+                            if (tmp.account == 'blacklist') {
+                                app.showModal({
+                                  confirmText: 'MODAL_OK',
+                                  content: 'MODAL_ACCOUNT_BLACLISTED',
+                                  showCancel: false,
+                                  title: 'MODAL_ERROR',
+                                  success: () => {
+                                      app.navigate2({
+                                          url: '/pages/page/mike',
+                                      })
+                                  },
+                                })
+                            }
+
                             if (typeof fnExec == 'function') {
                                 fnExec(app.user)
                             }
@@ -44,7 +59,7 @@ function login(fnExec) {
                                 session: session,
                                 location: resLocation,
                                 nickName: usr.userInfo.nickName,
-                                is_admin: false
+                                isAdmin: false
                             }
                             app.globalData.askUser = false
                             fnExec(app.user)
@@ -61,7 +76,7 @@ function login(fnExec) {
                 session: '',
                 uid: 1,
                 location: {},
-                is_admin: false
+                isAdmin: false
             }
             app.globalData.askUser = false
             fnExec(app.user)
@@ -83,7 +98,7 @@ function makeSession(length = 16) {
     return text
 }
 
-function getUser(fnExec = function () { }) {
+function getUser(fnExec = function () {}) {
     var app = getApp()
     var user = app.user
 
@@ -102,7 +117,7 @@ function getUser(fnExec = function () { }) {
     }
 }
 
-function getHongbao(uid, openId) { }
+function getHongbao(uid, openId) {}
 
 function createAccount(userData) {
     // getUser(function (userData) {
@@ -179,7 +194,7 @@ function getUnreadNotification() {
     // }
 }
 
-function getShop(uid, fnExec = function () { }) {
+function getShop(uid, fnExec = function () {}) {
     app.callApi({
         url: 'object=classified&action=getShop&uid=' + uid,
         success: function (res) {
@@ -192,7 +207,7 @@ function getShop(uid, fnExec = function () { }) {
     })
 }
 
-function userGetNbNotification(fnExec = function () { }) {
+function userGetNbNotification(fnExec = function () {}) {
     getUser(userData => {
         if (userData.account == 'registered') {
             app.callApi({
@@ -214,7 +229,7 @@ function userGetNbNotification(fnExec = function () { }) {
     })
 }
 
-function getNotification(fnExec = function () { }) {
+function getNotification(fnExec = function () {}) {
     app.callApi({
         url: 'object=user&action=getNotification',
         success: function (res) {
@@ -227,7 +242,7 @@ function getNotification(fnExec = function () { }) {
     })
 }
 
-function getCOntactClassfied(fnExec = function () { }) {
+function getCOntactClassfied(fnExec = function () {}) {
     app.callApi({
         url: 'object=user&action=getCOntactClassfied',
         success: function (res) {
@@ -237,7 +252,7 @@ function getCOntactClassfied(fnExec = function () { }) {
     })
 }
 
-function getMyStuff(fnExec = function () { }) {
+function getMyStuff(fnExec = function () {}) {
     app.callApi({
         url: 'object=classified&action=getMyStuff',
         success: function (res) {
@@ -247,7 +262,7 @@ function getMyStuff(fnExec = function () { }) {
     })
 }
 
-function getAmountMoney(fnExec = function () { }) {
+function getAmountMoney(fnExec = function () {}) {
     app.callApi({
         url: 'object=wallet&action=getAmountAvailable',
         success: function (res) {
@@ -257,7 +272,7 @@ function getAmountMoney(fnExec = function () { }) {
     })
 }
 
-function withdraw(fnExec = function () { }) {
+function withdraw(fnExec = function () {}) {
     app.loading()
     app.callApi({
         url: 'object=wallet&action=withdraw',
@@ -265,7 +280,7 @@ function withdraw(fnExec = function () { }) {
             app.loading(false)
             if (res.data.success) {
                 app.showModal({
-                    confirmtext: "MODAL_OK",
+                    confirmText: "MODAL_OK",
                     content: 'MODAL_RECEIVE_MONEY_WALLET',
                     showCancel: false,
                     title: 'MODAL_TRANSACTION_SUCCEED',
@@ -276,7 +291,7 @@ function withdraw(fnExec = function () { }) {
             } else {
                 app.showModal({
                     title: "MODAL_ERROR",
-                    confirmtext: "MODAL_OK",
+                    confirmText: "MODAL_OK",
                     content: res.data.message,
                     showCancel: false,
                     success: () => {
@@ -290,12 +305,11 @@ function withdraw(fnExec = function () { }) {
 }
 
 
-function search(query, fnExec = function () { }) {
+function search(query, fnExec = function () {}) {
     app.loading()
     app.callApi({
         url: 'object=user&action=search&q=' + query,
         success: function (res) {
-            console.log(res)
             fnExec(res.data.obj)
         },
         complete: function () {
@@ -304,7 +318,7 @@ function search(query, fnExec = function () { }) {
     })
 }
 
-function getContent(id, fnExec = function () { }) {
+function getContent(id, fnExec = function () {}) {
     app.loading()
     app.callApi({
         url: 'object=user&action=getContent&id=' + id,
@@ -312,6 +326,16 @@ function getContent(id, fnExec = function () { }) {
             app.loading(false)
             fnExec(res.data.obj)
         }
+    })
+}
+
+function saveGroups(id, groups) {
+    app.callApi({
+        url: 'object=user&action=saveGroups&id=' + id,
+        data: {
+            groups
+        },
+        method: "POST"
     })
 }
 module.exports.getUser = getUser
@@ -327,3 +351,4 @@ module.exports.getAmountMoney = getAmountMoney
 module.exports.withdraw = withdraw
 module.exports.search = search
 module.exports.getContent = getContent
+module.exports.saveGroups = saveGroups

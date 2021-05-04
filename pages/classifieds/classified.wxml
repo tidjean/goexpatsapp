@@ -33,12 +33,12 @@
     <login display="{{login}}" content="Please login to be abble to make purchases." quit />
     <loading show="{{showLoading}}"></loading>
 
-    <view class='moderation1' bindtap='moderations' data-state="1" wx:if="{{user.is_admin && classified.state == 0}}">
+    <view class='moderation1' bindtap='moderations' data-state="1" wx:if="{{user.isAdmin && (classified.state == 0 || classified.moderationL2)}}">
         <view class="cu-btn round">
             <text class="cuIcon-roundcheck text-green"></text>
         </view>
     </view>
-    <view class='moderation2' bindtap='moderations' data-state="-2" wx:if="{{user.is_admin && classified.state == 0}}">
+    <view class='moderation2' bindtap='moderations' data-state="-2" wx:if="{{user.isAdmin && (classified.state == 0 || classified.moderationL2)}}">
         <view class="cu-btn round">
             <text class="cuIcon-roundclose text-red"></text>
         </view>
@@ -131,7 +131,7 @@
 
                 <wux-divider show-text="{{ false }}" />
             </view>
-            <view class="text-center " wx:if="{{(classified.owner || user.is_admin) && classified.sold != 1}}">
+            <view class="text-center " wx:if="{{(classified.owner || user.isAdmin) && classified.sold != 1}}">
                 <button class="cu-btn round lines-blue margin-right" bindtap="manage">
                     <text class="cuIcon-settingsfill"></text><ln class="text-sm" key="COMMON_MANAGE"></ln>
                 </button>

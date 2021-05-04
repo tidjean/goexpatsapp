@@ -33,7 +33,7 @@ Page({
         if (typeof s.jr_eventlocation == 'undefined') {
             app.loading(false)
             app.showModal({
-                confirmtext: "MODAL_OK",
+                confirmText: "MODAL_OK",
                 content: 'MODAL_SEARCH_AND_SELECT_PLACE',
                 showCancel: false,
                 title: 'MODAL_NO_PLACE_SELECTED'
@@ -43,7 +43,7 @@ Page({
                 eventService.edit((r) => {
                     if (s.jr_eventlocation == 0) {
                         app.showModal({
-                            confirmtext: "MODAL_OK",
+                            confirmText: "MODAL_OK",
                             content: "EVENT_EVENT_UPDATED",
                             showCancel: false,
                             title: "EVENT_MODAL_GO_PLACE",
@@ -63,7 +63,7 @@ Page({
                 eventService.add((r) => {
                     if (s.jr_eventlocation == 0) {
                         app.showModal({
-                            confirmtext: "MODAL_OK",
+                            confirmText: "MODAL_OK",
                             content: 'EVENT_EVENT_CREATED',
                             showCancel: false,
                             title: "EVENT_MODAL_GO_PLACE",

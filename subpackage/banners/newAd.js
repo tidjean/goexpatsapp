@@ -29,7 +29,7 @@ Page({
             },
             valueTime: '',
             times: [
-                ['00', '01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23',],
+                ['00', '01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', ],
                 ['00', '15', '30', '45'],
             ],
         },
@@ -136,7 +136,7 @@ Page({
                         title: 'Incorrect format',
                         content: 'Please select an image (png, jpeg, jpg, gif or svg).',
                         showCancel: false,
-                        confirmtext: "OK",
+                        confirmText: "OK",
                     })
                 }
                 that.setData({
@@ -162,7 +162,7 @@ Page({
                         title: 'Incorrect format',
                         content: 'Please select an image (mp4).',
                         showCancel: false,
-                        confirmtext: "OK",
+                        confirmText: "OK",
                     })
                 }
                 that.setData({
@@ -185,7 +185,6 @@ Page({
     searchUser(e) {
         var that = this
         userService.search(e.detail.value, results => {
-            console.log(results)
             that.setData({
                 resultsUser: results
             })
@@ -234,29 +233,27 @@ Page({
         var that = this
 
         var message = ''
-        if (typeof that.data.a.link == 'undefined') {
+        if (typeof that.data.a.link == 'undefined' && (typeof that.data.a.appid == 'undefined' || that.data.a.appid == '')) {
             message = "Select a content to link your banner."
         }
 
         if (message != '') {
             app.modalError(message)
         } else {
-            that.data.a.linkId = that.data.a.link.id
+            that.data.a.linkId = (typeof that.data.a.link == 'undefined') ? '' : that.data.a.link.id
 
             galleryService.add(that.data.a, (r) => {
-                userService.getUser(userData => {
-                    if (!that.data.isAdmin) {
-                        galleryService.buy(r.pid, r2 => {
-                            wx.reLaunch({
-                                url: '/pages/index/index',
-                            })
-                        })
-                    } else {
+                if (!that.data.isAdmin) {
+                    galleryService.buy(r.pid, r2 => {
                         wx.reLaunch({
                             url: '/pages/index/index',
                         })
-                    }
-                })
+                    })
+                } else {
+                    wx.reLaunch({
+                        url: '/pages/index/index',
+                    })
+                }
             })
         }
     },
@@ -333,7 +330,7 @@ Page({
             }
         })
         userService.getUser(userData => {
-            var isAdmin = userData.is_admin
+            var isAdmin = userData.isAdmin
 
             that.setData({
                 a,

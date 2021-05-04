@@ -8,6 +8,12 @@
 
 <view class="" wx:else>
     <view class="separator"></view>
+
+    <navigator url="/subpackage/banners/newAd" class="text-center">
+        <button class="cu-btn cuIcon-add round bg-blue" >Add banner</button>
+    </navigator>
+    <view class="separator"></view>
+    
     <view class="cu-list menu">
         <navigator class="cu-item arrow solid-bottom" wx:for="{{banners}}" wx:key="id" url="/subpackage/banners/banner?id={{item.id}}">
             <view class="content">

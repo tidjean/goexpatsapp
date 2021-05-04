@@ -203,7 +203,7 @@ Page({
         wx.showModal({
             title: 'No item',
             content: 'You need an item to swap, but you can see items blablabla...',
-            confirmtext: "Ok",
+            confirmText: "Ok",
             showCancel: false
         })
         classifiedService.getItemToSwap(0, items => {

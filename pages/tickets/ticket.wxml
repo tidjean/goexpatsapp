@@ -10,12 +10,12 @@
 
 <view class="container" wx:else>
 
-    <view class='moderation1' bindtap='moderations' data-state="1" wx:if="{{user.is_admin && ticket.publish == 0}}">
+    <view class='moderation1' bindtap='moderations' data-state="1" wx:if="{{user.isAdmin && ticket.publish == 0}}">
         <view class="cu-btn round">
             <text class="cuIcon-roundcheck text-green"></text>
         </view>
     </view>
-    <view class='moderation2' bindtap='moderations' data-state="-1" wx:if="{{user.is_admin && ticket.publish == 0}}">
+    <view class='moderation2' bindtap='moderations' data-state="-1" wx:if="{{user.isAdmin && ticket.publish == 0}}">
         <view class="cu-btn round">
             <text class="cuIcon-roundclose text-red"></text>
         </view>

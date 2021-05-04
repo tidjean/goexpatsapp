@@ -13,7 +13,8 @@ Component({
      * Component initial data
      */
     data: {
-        modalUser: false
+        modalUser: false,
+        groups: {}
     },
 
     /**
@@ -39,7 +40,8 @@ Component({
         },
         hideModal() {
             this.setData({
-                modalUser: false
+                modalUser: false,
+                modalGroups: false
             })
         },
         talk() {
@@ -69,6 +71,51 @@ Component({
             app.navigate2({
                 url: '/pages/account/content?content=content&id=' + this.data.user.id
             })
+        },
+        editGroups() {
+            this.setData({
+                modalGroups:true
+            })
+        },
+        GroupChange(e) {
+            console.log(e)
+            var that = this
+            var groupSelected = e.detail.value
+            that.data.user.groups.forEach((v) => {
+                console.log(typeof groupSelected)
+                if (groupSelected.includes(v.id) && v.in == false){
+                    that.selectGroup(v.id, true)
+                    user.saveGroups(that.data.user.id, that.data.user.groups)
+                } else if  (!groupSelected.includes(v.id) && v.in == true) {
+                    that.selectGroup(v.id, false)
+                    user.saveGroups(that.data.user.id, that.data.user.groups)
+                }
+            })
+        },
+        selectGroup(id, t){
+            var that = this
+            that.data.user.groups.forEach((v, i) => {
+                if (v.id == id) {
+                    that.data.user.groups[i].in = t
+                    that.setData({
+                        user:that.data.user
+                    })
+                    if (t && v.parent_id != 1) {
+                        console.log(v.parent_id)
+                        return that.selectGroup(v.parent_id, true)
+                    } else {
+                        return true
+                    }
+                }
+            })
         }
     },
+    ready() {
+        var that = this
+        user.getUser(userData => {
+            that.setData({
+                isAdmin: userData.isAdmin
+            })
+        })
+    }
 })

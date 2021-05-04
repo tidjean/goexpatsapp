@@ -55,7 +55,7 @@ Component({
             var that = this
             if (that.data.text == '') {
                 app.showModal({
-                    confirmtext: "MODAL_OK",
+                    confirmText: "MODAL_OK",
                     content: 'MODAL_WRITE_CONTACT_TO_CLAIM',
                     showCancel: true,
                     title: "MODAL_ERROR"

@@ -96,7 +96,7 @@ Page({
 			content: "MODAL_DELETE_CONTENT",
 			showCancel: true,
 			cancelText: "MODAL_NO",
-			content: "MODAL_YES",
+			            confirmText: "MODAL_YES",
 			success: function (res) {
 				app.callApi({
 					url: 'object=content&action=remove&id=' + that.data.classified.id,

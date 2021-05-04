@@ -47,7 +47,7 @@ Page({
             app.showModal({
                 title: 'MODAL_CHANGE_NAME',
                 content: 'MODAL_CHOOSE_CANNOT_CHANGE',
-                confirmtext: "MODAL_OK",
+                confirmText: "MODAL_OK",
                 showCancel: false
             })
             this.setData({

@@ -52,7 +52,7 @@ Page({
                                 title: 'TICKET_ERROR',
                                 content: res.data.message,
                                 showCancel: false,
-                                confirmtext: "MODAL_OK",
+                                confirmText: "MODAL_OK",
                                 success: function () {
                                     app.navigate2({
                                         url: '/pages/tickets/tikets'

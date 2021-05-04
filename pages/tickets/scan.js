@@ -18,7 +18,7 @@ Page({
                         title: 'TICKET_ERROR',
                         content: 'TICKET_SCAN_GOEXPAT_CODE',
                         showCancel: false,
-                        confirmtext: "MODAL_OK",
+                        confirmText: "MODAL_OK",
                     })
                 } else {
                     wx.redirectTo({

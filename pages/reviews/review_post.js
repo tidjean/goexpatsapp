@@ -108,7 +108,7 @@ Page({
                                                         title: "MODAL_COMPLETE",
                                                         content: "MODAL_THANKS_COMMENT",
                                                         showCancel: false,
-                                                        confirmtext: "MODAL_OK",
+                                                        confirmText: "MODAL_OK",
                                                         success: function () {
                                                             wx.redirectTo({
                                                                 url: '../index/index',
@@ -132,7 +132,7 @@ Page({
                                         title: "MODAL_COMPLETE",
                                         content: "MODAL_THANKS_COMMENT",
                                         showCancel: false,
-                                        confirmtext: "MODAL_OK",
+                                        confirmText: "MODAL_OK",
                                         success: function () {
                                             wx.redirectTo({
                                                 url: '../index/index',
@@ -178,7 +178,7 @@ Page({
     redirect: function (red) {
         app.loading(false)
         user.getUser(function (userData) {
-            if (userData.is_admin) {
+            if (userData.isAdmin) {
                 app.navigate2({
                     url: red,
                 })
@@ -188,7 +188,7 @@ Page({
                 app.showModal({
                     title: "MODAL_MODERATION",
                     content: 'MODAL_MODERATE_BY_TEAM_BEFORE_PUBLISH',
-                    confirmtext: "MODAL_OK",
+                    confirmText: "MODAL_OK",
                     showCancel: false,
                     success: function () {
                         app.navigate2({

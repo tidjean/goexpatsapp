@@ -29,7 +29,7 @@
             <view class="cu-form-group">
                 <input placeholder="{{ln.title}}" name='title' value="{{s.title}}" bindinput="changeTitle"></input>
             </view>
-            <view class="cu-form-group" wx:if="{{user.is_admin}}">
+            <view class="cu-form-group" wx:if="{{user.isAdmin}}">
                 <view class="title">Full editor</view>
                 <switch class="blue" checked="{{!basicEditor}}" bindchange="editor"></switch>
             </view>
@@ -220,7 +220,7 @@
                     <picker mode="time" value="{{s.jr_timeend}}" start="00:00" end="23:00" bindchange="validTime"
                         data-field="jr_timeend">
                         <view class="picker">
-                            <ln key="ADDLISTING_TIME_START"></ln>: {{s.jr_timeend}}
+                            <ln key="ADDLISTING_TIME_END"></ln>: {{s.jr_timeend}}
                         </view>
                     </picker>
                 </view>

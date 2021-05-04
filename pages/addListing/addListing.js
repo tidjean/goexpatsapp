@@ -600,7 +600,7 @@ Page({
                             if (typeof s.jr_localaddress != 'undefined' && s.jr_localaddress != '') {
                                 app.showModal({
                                     cancelText: "MODAL_NO",
-                                    confirmtext: "MODAL_OK",
+                                    confirmText: "MODAL_OK",
                                     content: str + ' ' + r.address,
                                     showCancel: true,
                                     title: 'Change address?',

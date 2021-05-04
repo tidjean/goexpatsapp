@@ -1,4 +1,7 @@
 var galleryService = require('../../services/galleryService')
+var userService = require('../../services/user.js')
+var listingService = require('../../services/listingService.js')
+
 var app = getApp()
 
 import * as echarts from '../../subpackage/banners/ec-canvas/echarts'
@@ -159,7 +162,7 @@ Page({
                         title: 'Incorrect format',
                         content: 'Please select an image (png, jpeg, jpg, gif or svg).',
                         showCancel: false,
-                        confirmtext: "OK",
+                        confirmText: "OK",
                     })
                 }
 
@@ -197,7 +200,7 @@ Page({
                         title: 'Incorrect format',
                         content: 'Please select an image (mp4).',
                         showCancel: false,
-                        confirmtext: "OK",
+                        confirmText: "OK",
                     })
                 }
             }
@@ -212,18 +215,104 @@ Page({
             })
         })
     },
+
+    ShowsearchUser() {
+        this.setData({
+            displayUserSearch: true
+        })
+    },
+    searchUser(e) {
+        var that = this
+        userService.search(e.detail.value, results => {
+            console.log(results)
+            that.setData({
+                resultsUser: results
+            })
+        })
+    },
+    selectUser(e) {
+        var that = this
+        var uid = e.currentTarget.dataset.val
+        that.data.banner.uid = uid
+        that.setData({
+            banner: that.data.banner
+        })
+        that.onClose()
+    },
+    onClose() {
+        this.setData({
+            displayContent: false,
+            displayUserSearch: false,
+        })
+    },
+    showContent() {
+        this.setData({
+            displayContent: true
+        })
+    },
+    search(e) {
+        var that = this
+        listingService.search(e.detail.value, results => {
+            console.log(results)
+            var r = results['places'].concat(results['events'])
+            that.setData({
+                results: r
+            })
+        })
+    },
+    selectListing(e) {
+        var that = this
+        var item = e.currentTarget.dataset.val
+        that.data.banner.link = item
+        that.setData({
+            banner: that.data.banner
+        })
+        that.onClose()
+    },
+    change(e) {
+        var that = this
+        var field = e.currentTarget.dataset.name
+        var value = e.detail.value
+        that.data.banner[field] = value
+        that.setData({
+            banner: that.data.banner
+        })
+    },
+    confirmEdit() {
+        var that = this
+        that.data.banner.linkId = (typeof that.data.banner.link == 'undefined') ? '' : that.data.banner.link.id
+
+        galleryService.edit(that.data.banner, (r) => {
+            if (!that.data.isAdmin) {
+                galleryService.getBanner(options.id, banner => {
+                    this.setData({
+                        banner,
+                    })
+                })
+            } else {
+                galleryService.getBanner(that.data.banner.id, banner => {
+                    this.setData({
+                        banner,
+                    })
+                })
+            }
+        })
+    },
     /**
      * Lifecycle function--Called when page load
      */
     onLoad: function (options) {
         var that = this
-        galleryService.getBanner(options.id, banner => {
-            this.setData({
-                banner,
-                currentMonth: 0,
-                ec: {
-                    onInit: that.initChart
-                }
+        userService.getUser(userData => {
+            galleryService.getBanner(options.id, banner => {
+                this.setData({
+                    isAdmin: userData.isAdmin,
+                    banner,
+                    currentMonth: 0,
+                    ec: {
+                        onInit: that.initChart
+                    }
+                })
             })
         })
     },

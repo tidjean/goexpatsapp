@@ -62,7 +62,7 @@ Component({
                         content: 'MODAL_CREATE_ACCOUNT_TO_VOTE',
                         showCancel: true,
                         cancelText: "MODAL_NO",
-                        confirmtext: "MODAL_OK",
+                        confirmText: "MODAL_OK",
                         success: function (res) {
                             if (res.confirm) {
                                 app.navigate2({

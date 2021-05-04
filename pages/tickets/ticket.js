@@ -169,8 +169,8 @@ Page({
     },
     refund(e) {
         app.showModal({
-            canceltext: "MODAL_CANCEL",
-            confirmtext: "MODAL_OK",
+            cancelText: "MODAL_CANCEL",
+            confirmText: "MODAL_OK",
             content: 'MODAL_ARE_YOU_SURE',
             showCancel: true,
             title: "MODAL_CONFIRM",
@@ -241,7 +241,7 @@ Page({
             }
 
             that.setData({
-                isAdmin: userData.is_admin
+                isAdmin: userData.isAdmin
             })
         })
     },

@@ -10,7 +10,7 @@ App({
                             title: 'New version',
                             content: 'Update the app to get the last functionalities',
                             showCancel: false,
-                            confirmtext: "MODAL_OK",
+                            confirmText: "MODAL_OK",
                             success: function (res) {
                                 if (res.confirm) {
                                     updateManager.applyUpdate()

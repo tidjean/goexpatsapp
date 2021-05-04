@@ -9,7 +9,9 @@
             </view>
         </view>
         <view class="padding-xl">
-            <ln key="NOTIFICATION_THX"></ln>
+            <ln wx:if="{{user.isModerated}}" key="NOTIFICATION_THX_MODERATED"></ln>
+            <ln wx:else key="NOTIFICATION_THX"></ln>
+            
         </view>
         <view class="bg-white justify-end padding">
             <view class="content">

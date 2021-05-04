@@ -2,6 +2,7 @@ var app = getApp()
 var classifiedService = require('../../services/classifiedService.js')
 var listingService = require('../../services/listingService.js')
 var mediaService = require('../../services/mediaService.js')
+var userService = require('../../services/user.js')
 
 Page({
 
@@ -91,6 +92,14 @@ Page({
                 })
                 app.loading(false)
             }
+        })
+    },
+    searchUser(e) {
+        var that = this
+        userService.search(e.detail.value, results => {
+            that.setData({
+                users: results
+            })
         })
     },
     /**

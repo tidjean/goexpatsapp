@@ -1,238 +1,238 @@
 {
-        "description": "Tianjin GoExpats App。",
-        "setting": {
-                "urlCheck": false,
-                "es6": true,
-                "enhance": false,
-                "postcss": true,
-                "preloadBackgroundData": false,
-                "minified": true,
-                "newFeature": false,
-                "coverView": true,
-                "nodeModules": true,
-                "autoAudits": false,
-                "showShadowRootInWxmlPanel": false,
-                "scopeDataCheck": false,
-                "uglifyFileName": false,
-                "checkInvalidKey": true,
-                "checkSiteMap": true,
-                "uploadWithSourceMap": true,
-                "compileHotReLoad": true,
-                "useMultiFrameRuntime": true,
-                "useApiHook": true,
-                "useApiHostProcess": true,
-                "babelSetting": {
-                        "ignore": [],
-                        "disablePlugins": [],
-                        "outputPath": ""
-                },
-                "enableEngineNative": false,
-                "bundle": false,
-                "useIsolateContext": true,
-                "useCompilerModule": true,
-                "userConfirmedUseCompilerModuleSwitch": true,
-                "userConfirmedBundleSwitch": true,
-                "packNpmManually": false,
-                "packNpmRelationList": [],
-                "minifyWXSS": true
+    "description": "Tianjin GoExpats App。",
+    "setting": {
+        "urlCheck": false,
+        "es6": true,
+        "enhance": false,
+        "postcss": true,
+        "preloadBackgroundData": false,
+        "minified": true,
+        "newFeature": false,
+        "coverView": true,
+        "nodeModules": true,
+        "autoAudits": false,
+        "showShadowRootInWxmlPanel": false,
+        "scopeDataCheck": false,
+        "uglifyFileName": false,
+        "checkInvalidKey": true,
+        "checkSiteMap": true,
+        "uploadWithSourceMap": true,
+        "compileHotReLoad": true,
+        "useMultiFrameRuntime": true,
+        "useApiHook": true,
+        "useApiHostProcess": true,
+        "babelSetting": {
+            "ignore": [],
+            "disablePlugins": [],
+            "outputPath": ""
         },
-        "compileType": "miniprogram",
-        "libVersion": "2.16.0",
-        "appid": "wx57d2f234802d3fda",
-        "projectname": "TianjinExpatsApp",
-        "isGameTourist": false,
-        "simulatorType": "wechat",
-        "simulatorPluginLibVersion": {},
-        "condition": {
-                "plugin": {
-                        "list": []
+        "enableEngineNative": false,
+        "bundle": false,
+        "useIsolateContext": true,
+        "useCompilerModule": true,
+        "userConfirmedUseCompilerModuleSwitch": true,
+        "userConfirmedBundleSwitch": true,
+        "packNpmManually": false,
+        "packNpmRelationList": [],
+        "minifyWXSS": true
+    },
+    "compileType": "miniprogram",
+    "libVersion": "2.16.0",
+    "appid": "wx57d2f234802d3fda",
+    "projectname": "TianjinExpatsApp",
+    "isGameTourist": false,
+    "simulatorType": "wechat",
+    "simulatorPluginLibVersion": {},
+    "condition": {
+        "plugin": {
+            "list": []
+        },
+        "game": {
+            "list": []
+        },
+        "gamePlugin": {
+            "list": []
+        },
+        "miniprogram": {
+            "list": [
+                {
+                    "name": "place",
+                    "pathName": "pages/places/place",
+                    "query": "id=2931",
+                    "scene": null
                 },
-                "game": {
-                        "list": []
+                {
+                    "name": "event",
+                    "pathName": "pages/events/event",
+                    "query": "id=3249",
+                    "scene": null
                 },
-                "gamePlugin": {
-                        "list": []
+                {
+                    "id": 2,
+                    "name": "places",
+                    "pathName": "pages/places/places",
+                    "query": "tag=western",
+                    "scene": null
                 },
-                "miniprogram": {
-                        "list": [
-                                {
-                                        "name": "place",
-                                        "pathName": "pages/places/place",
-                                        "query": "id=2931",
-                                        "scene": null
-                                },
-                                {
-                                        "name": "event",
-                                        "pathName": "pages/events/event",
-                                        "query": "id=3249",
-                                        "scene": null
-                                },
-                                {
-                                        "id": 2,
-                                        "name": "places",
-                                        "pathName": "pages/places/places",
-                                        "query": "tag=western",
-                                        "scene": null
-                                },
-                                {
-                                        "id": 3,
-                                        "name": "classifieds",
-                                        "pathName": "pages/classifieds/classifieds",
-                                        "query": ""
-                                },
-                                {
-                                        "id": 4,
-                                        "name": "ticket",
-                                        "pathName": "pages/tickets/ticket",
-                                        "query": "mid=137",
-                                        "scene": null
-                                },
-                                {
-                                        "id": -1,
-                                        "name": "account",
-                                        "pathName": "pages/account/account",
-                                        "query": ""
-                                },
-                                {
-                                        "id": 6,
-                                        "name": "classified",
-                                        "pathName": "pages/classifieds/classified",
-                                        "query": "id=6483",
-                                        "scene": null
-                                },
-                                {
-                                        "id": -1,
-                                        "name": "tickets",
-                                        "pathName": "pages/tickets/tikets",
-                                        "query": ""
-                                },
-                                {
-                                        "id": -1,
-                                        "name": "howto",
-                                        "pathName": "pages/howto/howto",
-                                        "query": ""
-                                },
-                                {
-                                        "id": 9,
-                                        "name": "articles",
-                                        "pathName": "pages/arts/arts",
-                                        "query": "",
-                                        "scene": null
-                                },
-                                {
-                                        "id": 10,
-                                        "name": "article",
-                                        "pathName": "pages/arts/art",
-                                        "query": "id=7929",
-                                        "scene": null
-                                },
-                                {
-                                        "id": 11,
-                                        "name": "howto",
-                                        "pathName": "pages/howto/howto",
-                                        "query": "id=2931",
-                                        "scene": null
-                                },
-                                {
-                                        "id": 12,
-                                        "name": "moment",
-                                        "pathName": "pages/moment/moment",
-                                        "query": "id=3249",
-                                        "scene": null
-                                },
-                                {
-                                        "id": 13,
-                                        "name": "eview_post",
-                                        "pathName": "pages/places/review_post",
-                                        "query": "id=3249&review=1",
-                                        "scene": null
-                                },
-                                {
-                                        "id": 14,
-                                        "name": "Go",
-                                        "pathName": "pages/page/go",
-                                        "query": "id=7978&wv=1",
-                                        "scene": null
-                                },
-                                {
-                                        "id": -1,
-                                        "name": "pages/gallery/gallery",
-                                        "pathName": "pages/gallery/gallery",
-                                        "query": "id=7654",
-                                        "scene": null
-                                },
-                                {
-                                        "name": "pages/addListing/addListing",
-                                        "pathName": "pages/addListing/addListing",
-                                        "query": "type=review",
-                                        "scene": null
-                                },
-                                {
-                                        "id": -1,
-                                        "name": "scan",
-                                        "pathName": "pages/tickets/scan",
-                                        "query": "id=28&code=5e31549415f88",
-                                        "scene": null
-                                },
-                                {
-                                        "id": -1,
-                                        "name": "add ticket user",
-                                        "pathName": "pages/tickets/addUser",
-                                        "query": "id=162",
-                                        "scene": null
-                                },
-                                {
-                                        "id": -1,
-                                        "name": "add ticket",
-                                        "pathName": "pages/tickets/addTicket",
-                                        "query": "id=3249",
-                                        "scene": null
-                                },
-                                {
-                                        "id": -1,
-                                        "name": "sells",
-                                        "pathName": "pages/classifieds/sells",
-                                        "query": "",
-                                        "scene": null
-                                },
-                                {
-                                        "id": -1,
-                                        "name": "message with myself",
-                                        "pathName": "pages/messages/message",
-                                        "query": "uid=3285",
-                                        "scene": null
-                                },
-                                {
-                                        "name": "addlisting share",
-                                        "pathName": "pages/addListing/addListing.html",
-                                        "query": "type=review",
-                                        "scene": null
-                                },
-                                {
-                                        "name": "add place",
-                                        "pathName": "pages/addListing/addListing",
-                                        "query": "type=place",
-                                        "scene": null
-                                },
-                                {
-                                        "name": "newAd",
-                                        "pathName": "subpackage/banners/newAd",
-                                        "query": "type=place",
-                                        "scene": null
-                                },
-                                {
-                                        "name": "subpackage/banners/banner",
-                                        "pathName": "subpackage/banners/banner",
-                                        "query": "id=23",
-                                        "scene": null
-                                },
-                                {
-                                        "name": "banner admin view",
-                                        "pathName": "subpackage/banners/banner",
-                                        "query": "id=21",
-                                        "scene": null
-                                }
-                        ]
+                {
+                    "id": 3,
+                    "name": "classifieds",
+                    "pathName": "pages/classifieds/classifieds",
+                    "query": ""
+                },
+                {
+                    "id": 4,
+                    "name": "ticket",
+                    "pathName": "pages/tickets/ticket",
+                    "query": "mid=137",
+                    "scene": null
+                },
+                {
+                    "id": -1,
+                    "name": "account",
+                    "pathName": "pages/account/account",
+                    "query": ""
+                },
+                {
+                    "id": 6,
+                    "name": "classified",
+                    "pathName": "pages/classifieds/classified",
+                    "query": "id=6483",
+                    "scene": null
+                },
+                {
+                    "id": -1,
+                    "name": "tickets",
+                    "pathName": "pages/tickets/tikets",
+                    "query": ""
+                },
+                {
+                    "id": -1,
+                    "name": "howto",
+                    "pathName": "pages/howto/howto",
+                    "query": ""
+                },
+                {
+                    "id": 9,
+                    "name": "articles",
+                    "pathName": "pages/arts/arts",
+                    "query": "",
+                    "scene": null
+                },
+                {
+                    "id": 10,
+                    "name": "article",
+                    "pathName": "pages/arts/art",
+                    "query": "id=7929",
+                    "scene": null
+                },
+                {
+                    "id": 11,
+                    "name": "howto",
+                    "pathName": "pages/howto/howto",
+                    "query": "id=2931",
+                    "scene": null
+                },
+                {
+                    "id": 12,
+                    "name": "moment",
+                    "pathName": "pages/moment/moment",
+                    "query": "id=3249",
+                    "scene": null
+                },
+                {
+                    "id": 13,
+                    "name": "eview_post",
+                    "pathName": "pages/places/review_post",
+                    "query": "id=3249&review=1",
+                    "scene": null
+                },
+                {
+                    "id": 14,
+                    "name": "Go",
+                    "pathName": "pages/page/go",
+                    "query": "id=7978&wv=1",
+                    "scene": null
+                },
+                {
+                    "id": -1,
+                    "name": "pages/gallery/gallery",
+                    "pathName": "pages/gallery/gallery",
+                    "query": "id=7654",
+                    "scene": null
+                },
+                {
+                    "name": "pages/addListing/addListing",
+                    "pathName": "pages/addListing/addListing",
+                    "query": "type=review",
+                    "scene": null
+                },
+                {
+                    "id": -1,
+                    "name": "scan",
+                    "pathName": "pages/tickets/scan",
+                    "query": "id=28&code=5e31549415f88",
+                    "scene": null
+                },
+                {
+                    "id": -1,
+                    "name": "add ticket user",
+                    "pathName": "pages/tickets/addUser",
+                    "query": "id=162",
+                    "scene": null
+                },
+                {
+                    "id": -1,
+                    "name": "add ticket",
+                    "pathName": "pages/tickets/addTicket",
+                    "query": "id=3249",
+                    "scene": null
+                },
+                {
+                    "id": -1,
+                    "name": "sells",
+                    "pathName": "pages/classifieds/sells",
+                    "query": "",
+                    "scene": null
+                },
+                {
+                    "id": -1,
+                    "name": "message with myself",
+                    "pathName": "pages/messages/message",
+                    "query": "uid=3285",
+                    "scene": null
+                },
+                {
+                    "name": "addlisting share",
+                    "pathName": "pages/addListing/addListing.html",
+                    "query": "type=review",
+                    "scene": null
+                },
+                {
+                    "name": "add place",
+                    "pathName": "pages/addListing/addListing",
+                    "query": "type=place",
+                    "scene": null
+                },
+                {
+                    "name": "newAd",
+                    "pathName": "subpackage/banners/newAd",
+                    "query": "type=place",
+                    "scene": null
+                },
+                {
+                    "name": "subpackage/banners/banner",
+                    "pathName": "subpackage/banners/banner",
+                    "query": "id=23",
+                    "scene": null
+                },
+                {
+                    "name": "banner admin view",
+                    "pathName": "subpackage/banners/banner",
+                    "query": "id=21",
+                    "scene": null
                 }
+            ]
         }
+    }
 }

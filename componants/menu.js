@@ -506,7 +506,7 @@ Component({
 				var url = userData.userImg
 				var connected = 'connected'
 				that.setData({
-					isAdmin: userData.is_admin,
+					isAdmin: userData.isAdmin,
 					isOwner: userData.isOwner,
 					hasBanner: userData.hasBanner,
 					accountImg: url,

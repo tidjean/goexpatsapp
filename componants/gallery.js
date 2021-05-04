@@ -77,7 +77,7 @@ Component({
         adminGal() {
             var that = this
             userService.getUser(userData => {
-                if (userData.is_admin) {
+                if (userData.isAdmin) {
                     app.navigate2({
                         url: "/subpackage/banners/banner?id=" + that.data.gal.id
                     })

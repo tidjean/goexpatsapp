@@ -143,7 +143,7 @@ Page({
                         title: "MODAL_INCORRECT_FORMAT",
                         content: "MODAL_SELECT_IMAGE",
                         showCancel: false,
-                        confirmtext: "MODAL_OK",
+                        confirmText: "MODAL_OK",
                     })
                 }
             }
@@ -189,7 +189,7 @@ Page({
                     app.showModal({
                         title: strs[0],
                         content: strs[1],
-                        confirmtext: "MODAL_OK",
+                        confirmText: "MODAL_OK",
                         showCancel: false
                     })
                 }, [[], [fields.join(', ')]])

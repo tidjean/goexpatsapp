@@ -19,6 +19,15 @@
 				<view class="cu-item text-sm text-center">
 					<text class="ownerName text-back text-xl">{{user.name}}</text>
 				</view>
+				<view class="cu-item" wx:if="{{isAdmin}}" catchtap="editGroups">
+					<view class="padding-top-sm">
+						<view class="cu-tag round bg-yellow margin-bottom-sm" wx:if="{{group.in}}" wx:for="{{user.groups}}" wx:key="id"
+							wx:for-item="group">{{group.title}}</view>
+						<view class="cu-tag round bg-blue margin-bottom-sm" >
+							<ln key="COMMON_EDIT"></ln>
+						</view>
+					</view>
+				</view>
 				<view class="cu-item" wx:if="{{user.charity > 0}}">
 					{{user.charityDone}} Charity paid on {{user.charity}}
 				</view>
@@ -32,13 +41,12 @@
 								<ln key="COMMON_CHAT"></ln>
 							</view>
 						</view>
-						<view class="flex flex-sub flex-direction solid-right"
-							catchtap="content">
+						<view class="flex flex-sub flex-direction solid-right" catchtap="content">
 							<view class="text-xxl text-yellow">
 								<text class="cuIcon-form margin-lr-xs"></text>
 							</view>
 							<view>
-								<ln key="USER_CONTNET"></ln>
+								<ln key="USER_CONTENT"></ln>
 							</view>
 						</view>
 						<view class="flex flex-sub flex-direction" catchtap="shop">
@@ -58,5 +66,21 @@
 		</view>
 	</view>
 	<view class="cu-avatar xl round pictureUser" style="background-image:url({{user.userImg}});top:{{top}}px;">
+	</view>
+
+	<view class="cu-modal {{modalGroups?'show':''}}" bindtap="hideModal">
+		<view class="cu-dialog" catchtap>
+			<checkbox-group bindchange="GroupChange" class="block">
+				<view class="cu-list menu text-left">
+					<view class="cu-item" wx:for="{{user.groups}}" wx:key="id">
+						<label class="flex justify-between align-center flex-sub">
+							<view class="flex-sub">{{item.title}}</view>
+							<checkbox class="round blue" checked="{{item.in}}" value="{{item.id}}"></checkbox>
+						</label>
+					</view>
+				</view>
+			</checkbox-group>
+			<!-- <button class="cu-btn bg-blue margin-sl"><ln key="COMMON_CLOSE"></ln></button> -->
+		</view>
 	</view>
 </view>

@@ -1,7 +1,7 @@
 var app = getApp()
 var userService = require('./user.js')
 
-function getMaxnb_views(fnExec = function () { }) {
+function getMaxnb_views(fnExec = function () {}) {
     app.callApi({
         url: 'object=gallery&action=getMaxnb_views',
         success: function (res) {
@@ -16,7 +16,7 @@ function getMaxnb_views(fnExec = function () { }) {
     })
 }
 
-function add(a, fnExec = function () { }) {
+function add(a, fnExec = function () {}) {
     userService.getUser(function (userData) {
         wx.uploadFile({
             url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=gallery&action=add&code=' + userData.wechatId,
@@ -34,7 +34,21 @@ function add(a, fnExec = function () { }) {
     })
 }
 
-function buy(pid, fnExec = function () { }) {
+function edit(a, fnExec = function () {}) {
+    app.loading()
+
+    app.callApi({
+        url: 'object=gallery&action=edit',
+        data: a,
+        method: 'POST',
+        success: (result) => {
+            app.loading(false)
+            fnExec(result)
+        },
+    })
+}
+
+function buy(pid, fnExec = function () {}) {
     app.loading()
 
     app.callApi({
@@ -68,7 +82,7 @@ function buy(pid, fnExec = function () { }) {
                             }
                         })
                     },
-                    fail: function (res) { },
+                    fail: function (res) {},
                 })
             } else {
                 app.loading(false)
@@ -81,7 +95,7 @@ function buy(pid, fnExec = function () { }) {
     })
 }
 
-function getBanners(fnExec = function () { }) {
+function getBanners(fnExec = function () {}) {
     app.callApi({
         url: 'object=gallery&action=getBanners',
         success: function (res) {
@@ -96,7 +110,7 @@ function getBanners(fnExec = function () { }) {
     })
 }
 
-function getAdminBanners(fnExec = function () { }) {
+function getAdminBanners(fnExec = function () {}) {
     app.callApi({
         url: 'object=gallery&action=getAdminBanners',
         success: function (res) {
@@ -111,7 +125,7 @@ function getAdminBanners(fnExec = function () { }) {
     })
 }
 
-function getBanner(id, fnExec = function () { }) {
+function getBanner(id, fnExec = function () {}) {
     app.callApi({
         url: 'object=gallery&action=getBanner&id=' + id,
         success: function (res) {
@@ -126,7 +140,7 @@ function getBanner(id, fnExec = function () { }) {
     })
 }
 
-function getDisponibilities(start, end, fnExec = function () { }) {
+function getDisponibilities(start, end, fnExec = function () {}) {
     app.callApi({
         url: 'object=gallery&action=getDisponibilities&start=' + start + '&end=' + end,
         success: function (res) {
@@ -141,7 +155,8 @@ function getDisponibilities(start, end, fnExec = function () { }) {
     })
 }
 
-function editBanner(a, fnExec = function () { }) {
+function editBanner(a, fnExec = function () {}) {
+    app.loading()
     userService.getUser(function (userData) {
         wx.uploadFile({
             url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=gallery&action=editMedia&code=' + userData.wechatId,
@@ -152,6 +167,7 @@ function editBanner(a, fnExec = function () { }) {
                 'Content-Type': 'multipart/form-data;charset=utf-8'
             },
             success: function (res) {
+                app.loading(false)
                 var r = JSON.parse(res.data)
                 fnExec(r.obj)
             }
@@ -167,3 +183,4 @@ module.exports.getAdminBanners = getAdminBanners
 module.exports.getBanner = getBanner
 module.exports.getDisponibilities = getDisponibilities
 module.exports.editBanner = editBanner
+module.exports.edit = edit

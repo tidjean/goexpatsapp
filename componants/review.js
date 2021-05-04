@@ -37,8 +37,7 @@ Component({
         showPicuresF: function (e) {
             var index = e.currentTarget.dataset.index
             var urls = []
-            this.data.art.pictures.forEach(function (e, i) {
-                // http simple, not https
+            this.data.art.pictures_original.forEach(function (e, i) {
                 urls.push(e)
             })
             wx.previewImage({
@@ -73,7 +72,7 @@ Component({
                 content: 'MODAL_ARE_YOU_SURE',
                 showCancel: true,
                 cancelText: "MODAL_NO",
-                content: "MODAL_YES",
+                            confirmText: "MODAL_YES",
                 confirmColor: '',
                 success: function (res) {
                     if (res.confirm) {
@@ -97,8 +96,7 @@ Component({
                         })
                     }
                 },
-                fail: function (res) { },
-                complete: function (res) {
+                complete: function () {
                     app.loading(false)
                 },
             })
@@ -111,14 +109,11 @@ Component({
                 success: function (res) {
                     var pages = getCurrentPages()
                     var page = pages[pages.length - 1];
-                    var red = "/" + page.route + "?id=" + page.options.id
 
-                    if (page.route.indexOf('moderation')) {
+                    if (page.route.indexOf('moderation') != -1) {
                         page.getModeration()
                     } else {
-                        wx.redirectTo({
-                            url: red,
-                        })
+                        app.refresh()
                     }
                 },
             })
@@ -140,7 +135,7 @@ Component({
         var that = this
         user.getUser(function (userData) {
             if (typeof that.data.art != 'undefined') {
-                that.data.art.is_admin = userData.is_admin
+                that.data.art.isAdmin = userData.isAdmin
                 that.setData({
                     art: that.data.art
                 })

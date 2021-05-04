@@ -12,12 +12,12 @@
     <loading show="{{showLoading}}"></loading>
     <login display="{{login}}" content="LOGIN_LOGINMANAGEYOURCONTENT" quit />
 
-    <view class='moderation1' bindtap='moderations' data-state="1" wx:if="{{user.is_admin && place.state == 0}}">
+    <view class='moderation1' bindtap='moderations' data-state="1" wx:if="{{user.isAdmin && (place.state == 0 || place.moderationL2)}}">
         <view class="cu-btn round">
             <text class="cuIcon-roundcheck text-green"></text>
         </view>
     </view>
-    <view class='moderation2' bindtap='moderations' data-state="-2" wx:if="{{user.is_admin && place.state == 0}}">
+    <view class='moderation2' bindtap='moderations' data-state="-2" wx:if="{{user.isAdmin && (place.state == 0 || place.moderationL2)}}">
         <view class="cu-btn round">
             <text class="cuIcon-roundclose text-red"></text>
         </view>
@@ -145,7 +145,7 @@
                 <claim lid="{{place.id}}"></claim>
                 <wux-divider show-text="{{ false }}" />
             </view>
-            <view class="text-center " wx:if="{{place.owner || user.is_admin}}">
+            <view class="text-center " wx:if="{{place.owner || user.isAdmin}}">
                 <button class="cu-btn round lines-blue sm margin-right-sm" bindtap="manage">
                     <text class="cuIcon-settingsfill"></text>
                     <ln class="text-sm" key="COMMON_MANAGE"></ln>

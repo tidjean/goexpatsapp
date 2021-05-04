@@ -1,7 +1,7 @@
 <view class="cu-card article {{isCard?'no-card':''}}" data-id="{{art.id}}" data-type="{{art.catid}}"
 	bindtap="goToClassified">
 	<view class="cu-item shadow">
-		<view  wx:if="{{art.is_admin &&  art.state == 0}}" class="text-center padding-top">
+		<view  wx:if="{{art.isAdmin && (art.state == 0 || art.moderationL2)}}" class="text-center padding-top">
 			<button class="cu-btn round margin-right" catchtap="moderation" data-state="1">
 				<text class="cuIcon-roundcheck text-green"></text>
 			</button>

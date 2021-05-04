@@ -125,7 +125,7 @@ function sold(id, charity, fnExec) {
         app.showModal({
             title: 'MODAL_CHARITY',
             content: 'MODAL_CONGRATULATION_CHARITY_SALE',
-            confirmtext: "MODAL_OK",
+            confirmText: "MODAL_OK",
             showCancel: false,
             success: () => {
                 buy(id, r => {
