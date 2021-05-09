@@ -1,4 +1,0 @@
-/* pages/addListing/review1.wxss */
-.wux-search-bar.noblueSearchBar {
-    background-color: #efeff4 !important;
-}

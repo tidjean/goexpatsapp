@@ -1,6 +1,9 @@
 var user = require('../../services/user.js')
 var classifiedService = require('../../services/classifiedService.js')
 var placeService = require('../../services/placeService.js')
+var reviewService = require('../../services/reviewService.js')
+var listingService = require('../../services/listingService.js')
+
 import {
     $wuxCalendar
 } from '../../dist/index'
@@ -51,14 +54,20 @@ Page({
             alias: "ADDLISTING_ALIAS",
             classifiedType: "ADDLISTING_CLASSIFIED_TYPE",
             categoryExange: "ADDLISTING_CATEGORY_EXANGE",
-            charity: "ADDLISTING_CHARITY"
+            charity: "ADDLISTING_CHARITY",
+            environmement: "ADDLISTING_RATING_ENVIRONMENT",
+            quality: "ADDLISTING_RATING_QUALITY",
+            priceRating: "ADDLISTING_RATING_PRICE",
+            service: "ADDLISTING_RATING_SERVICE",
+            expatready: "ADDLISTING_RATING_EXPATREADY",
+            rating: "ADDLISTING_RATING"
         }
     },
     formSubmit: function (e) {
         var that = this
         var s = wx.getStorageSync('dataPost')
 
-        if (e.detail.value.title == '') {
+        if (typeof s.title == 'undefined' && s.title == '' && s.type != 'review') {
             app.modalError("ADDLISTING_ADD_TITLE")
         } else if (s.type == 'classified' && (typeof s.jr_typeclas == 'undefined' || s.jr_typeclas == '')) {
             app.modalError("ADDLISTING_ADD_CLASSIFIED_TYPE")
@@ -78,41 +87,50 @@ Page({
             app.modalError("ADDLISTING_ADD_DATE")
         } else if (that.data.user.account != 'registered' && e.detail.value.alias == '') {
             app.modalError("ADDLISTING_ADD_SPEUDO")
+        } else if (s.type == 'review' && (typeof s.introtext == 'undefined' || s.introtext == '')) {
+            app.modalError("ADDLISTING_ADD_COMMENT")
+        } else if (s.type == 'review' && typeof s.ref == 'undefined') {
+            app.modalError("ADDLISTING_ADD_LISTING_REVIEW_REF")
         } else {
 
             //clean event information
-            if (s.type == 'event') {
-                switch (s.jr_multidayevent) {
-                    case 'no':
-                        s.jr_day2 = ''
-                        s.jr_timestart2 = ''
-                        s.jr_timeend2 = ''
-                        s.jr_day3 = ''
-                        s.jr_timestart3 = ''
-                        s.jr_timeend3 = ''
-                        s.jr_repeatingdays = ''
-                        break;
-                    case 'yes':
-                        s.jr_repeatingdays = ''
-                        break;
-                    case 'repeat':
-                        s.jr_day2 = ''
-                        s.jr_timestart2 = ''
-                        s.jr_timeend2 = ''
-                        s.jr_day3 = ''
-                        s.jr_timestart3 = ''
-                        s.jr_timeend3 = ''
-                        break;
-                    default:
-                        break;
+            if (s.type == 'review') {
+                var s = wx.getStorageSync('dataPost')
+                reviewService.postReview(s)
+            } else {
+                if (s.type == 'event') {
+                    switch (s.jr_multidayevent) {
+                        case 'no':
+                            s.jr_day2 = ''
+                            s.jr_timestart2 = ''
+                            s.jr_timeend2 = ''
+                            s.jr_day3 = ''
+                            s.jr_timestart3 = ''
+                            s.jr_timeend3 = ''
+                            s.jr_repeatingdays = ''
+                            break;
+                        case 'yes':
+                            s.jr_repeatingdays = ''
+                            break;
+                        case 'repeat':
+                            s.jr_day2 = ''
+                            s.jr_timestart2 = ''
+                            s.jr_timeend2 = ''
+                            s.jr_day3 = ''
+                            s.jr_timestart3 = ''
+                            s.jr_timeend3 = ''
+                            break;
+                        default:
+                            break;
+                    }
                 }
+                //ask type of content
+                var s = wx.getStorageSync('dataPost')
+                s.title = e.detail.value.title
+                s.alias = e.detail.value.alias
+                that.afterFirstStep(s.type)
+                wx.setStorageSync('dataPost', s)
             }
-            //ask type of content
-            var s = wx.getStorageSync('dataPost')
-            s.title = e.detail.value.title
-            s.alias = e.detail.value.alias
-            that.afterFirstStep(s.type)
-            wx.setStorageSync('dataPost', s)
         }
     },
 
@@ -821,6 +839,46 @@ Page({
             }
         })
     },
+    bindchangeStars(e) {
+        var that = this
+        var s = wx.getStorageSync('dataPost')
+        s.rating = e.detail.value;
+        wx.setStorageSync('dataPost', s)
+        that.setData({
+            s
+        })
+    },
+
+    showContent() {
+        this.setData({
+            displayContent: true
+        })
+    },
+    search(e) {
+        var that = this
+        listingService.search(e.detail.value, results => {
+            var r = results['places'].concat(results['events']).concat(results['classifieds']).concat(results['articles'])
+            that.setData({
+                results: r
+            })
+        })
+    },
+    selectListing(e) {
+        var that = this
+        var item = e.currentTarget.dataset.val
+        var s = wx.getStorageSync('dataPost')
+        s.ref = item
+        wx.setStorageSync('dataPost', s)
+        that.setData({
+            s
+        })
+        that.onClose()
+    },
+    onClose() {
+        this.setData({
+            displayContent: false
+        })
+    },
     /////////EDITOR END
 
     /**
@@ -848,8 +906,32 @@ Page({
                 user: userData
             })
             if (userData.account == 'registered') {
+                if (typeof options.review != 'undefined') {
+                    if (typeof options.rid != 'undefined') {
+                        reviewService.getReview(options.rid, res => {
+                            var s = res.data.obj
+                            wx.setStorageSync('dataPost', s)
+                            that.setData({
+                                s,
+                                edit: true,
+                                loading: false
+                            })
+                        })
+                    } else if (typeof options.id != 'undefined') {
+                        reviewService.getReviewListing(options.id, res => {
+                            var s = {}
+                            s.ref = res.data.obj
+                            s.type = 'review'
+                            wx.setStorageSync('dataPost', s)
+                            that.setData({
+                                s,
+                                edit: false,
+                                loading: false
+                            })
+                        })
+                    }
+                } else if (typeof options.id != 'undefined') {
 
-                if (typeof options.id != 'undefined') {
                     app.callApi({
                         url: 'object=content&action=getEdit&id=' + options.id,
                         success: function (res) {
@@ -969,10 +1051,6 @@ Page({
                             scale: 18
                         }
                     })
-                    // s.location = {
-                    //     latitude: lat,
-                    //     longitude: long
-                    // }
 
                     if (typeof options.type != 'undefined') {
                         s.type = options.type
@@ -981,6 +1059,13 @@ Page({
                             s.jr_multidayevent = 'no',
                                 s.jr_timestart = "12:00"
                         }
+
+                        if (s.type == 'review') {
+                            that.setData({
+                                displayContent: true
+                            })
+                        }
+
                         wx.setStorageSync('dataPost', s)
                     }
 
@@ -990,14 +1075,16 @@ Page({
                         loading: false
                     })
 
-                    placeService.getAddressFromGeo(s.location, r => {
-                        s.jr_localaddress = r.address
-                        s.jr_englishaddress = r.pinyin
-                        wx.setStorageSync('dataPost', s)
-                        that.setData({
-                            s
+                    if (typeof s.location != 'undefined' && typeof s.location.latitude != 'undefined') {
+                        placeService.getAddressFromGeo(s.location, r => {
+                            s.jr_localaddress = r.address
+                            s.jr_englishaddress = r.pinyin
+                            wx.setStorageSync('dataPost', s)
+                            that.setData({
+                                s
+                            })
                         })
-                    })
+                    }
 
                     wx.setStorageSync('dataPost', s)
                 }
@@ -1037,7 +1124,7 @@ Page({
     /**
      * 生命周期函数--监听页面隐藏
      */
-    onHide: function () { },
+    onHide: function () {},
 
     /**
      * 生命周期函数--监听页面卸载
@@ -1066,5 +1153,5 @@ Page({
     onShareAppMessage: function () {
 
     },
-    onShareTimeline() { }
+    onShareTimeline() {}
 })

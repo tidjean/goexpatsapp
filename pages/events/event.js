@@ -61,7 +61,7 @@ Page({
     },
     postReview: function () {
         app.navigate2({
-            url: '../reviews/review_post?id=' + this.data.event.id
+            url: '../addListing/addListing?review&id=' + this.data.event.id
         })
     },
     showPicture: function (e) {
@@ -155,27 +155,6 @@ Page({
             name: that.data.event.location.name,
             // address: that.data.event.location.address
         })
-    },
-    addTicket: function (e) {
-        var that = this
-        var index = e.currentTarget.dataset.ticket;
-        if (this.data.event.tickets[index].nb < this.data.event.tickets[index].left) {
-            that.data.event.tickets[index].nb += 1;
-            this.setData({
-                event: that.data.event
-            })
-        }
-    },
-    removeTicket: function (e) {
-        var that = this
-        var index = e.currentTarget.dataset.ticket;
-
-        if (this.data.event.tickets[index].nb > 1) {
-            this.data.event.tickets[index].nb -= 1;
-            this.setData({
-                event: that.data.event
-            })
-        }
     },
     edit: function () {
         var that = this

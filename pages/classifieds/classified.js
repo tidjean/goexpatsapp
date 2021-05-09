@@ -41,7 +41,7 @@ Page({
 	},
 	postReview: function () {
 		app.navigate2({
-			url: '../reviews/review_post?id=' + this.data.classified.id
+			url: '../addListing/addListing?review&id=' + this.data.classified.id
 		})
 	},
 	copyMail: function () {

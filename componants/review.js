@@ -61,7 +61,7 @@ Component({
         edit() {
             var that = this
             app.navigate2({
-                url: '/pages/reviews/review_post?review=' + that.data.art.isReview + '&rid=' + that.data.art.id,
+                url: '/pages/addListing/addListing?review=' + that.data.art.isReview + '&rid=' + that.data.art.id,
             })
         },
 
@@ -85,7 +85,7 @@ Component({
                                 var page = pages[pages.length - 1];
                                 var red = "/" + page.route + "?id=" + page.options.id
 
-                                if (page.route.indexOf('moderation')) {
+                                if (page.route.indexOf('moderation') != -1) {
                                     page.getModeration()
                                 } else {
                                     wx.redirectTo({
@@ -125,7 +125,7 @@ Component({
                 })
             }
         },
-        c(e) {
+        c() {
             this.setData({
                 popVisible: false
             })

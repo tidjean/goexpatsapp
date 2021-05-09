@@ -35,18 +35,40 @@ function login(fnExec) {
 
                             if (tmp.account == 'blacklist') {
                                 app.showModal({
-                                  confirmText: 'MODAL_OK',
-                                  content: 'MODAL_ACCOUNT_BLACLISTED',
-                                  showCancel: false,
-                                  title: 'MODAL_ERROR',
-                                  success: () => {
-                                      app.navigate2({
-                                          url: '/pages/page/mike',
-                                      })
-                                  },
+                                    confirmText: 'MODAL_OK',
+                                    content: 'MODAL_ACCOUNT_BLACLISTED',
+                                    showCancel: false,
+                                    title: 'MODAL_ERROR',
+                                    success: () => {
+                                        app.navigate2({
+                                            url: '/pages/page/mike',
+                                        })
+                                    },
                                 })
                             }
 
+                            app.callApi({
+                                url: 'object=user&action=isFellowingOfficialAccount',
+                                success: res => {
+                                    console.log('is fellowing', res.data.obj)
+                                    if (res.data.obj == false) {
+                                        app.showModal({
+                                            title: 'MODAL_FELLOW_OFFICIAL_ACCOUNT_TITLE',
+                                            content: 'MODAL_FELLOW_OFFICIAL_ACCOUNT_CONTENT',
+                                            confirmText: "MODAL_OK",
+                                            showCancel: true,
+                                            cancelText: "MODAL_NO",
+                                            success: e => {
+                                                if (e.confirm) {
+                                                    app.navigate2({
+                                                        url: '/pages/page/iframe?url=https://' + app.globalData.subDomain + '.goexpats.com/fellow-offical-account',
+                                                    })
+                                                }
+                                            }
+                                        })
+                                    }
+                                }
+                            })
                             if (typeof fnExec == 'function') {
                                 fnExec(app.user)
                             }

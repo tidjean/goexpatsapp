@@ -1,1 +1,0 @@
-    <web-view wx:if="{{userid != ''}}" src="{{urlApi}}index.php?option=com_goexpatsapi&object=content&action=post_item&uid={{uid}}&oid={{openid}}&dest={{dest}}"></web-view>    

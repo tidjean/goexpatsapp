@@ -25,9 +25,9 @@ Component({
      * Component methods
      */
     methods: {
-        send(e) {
-            // review.setReview(e.detail.value.comment)
-            var url = '/pages/reviews/review_post?id=' + this.data.lid
+        send() {
+            // var url = '/pages/reviews/review_post?id=' + this.data.lid
+            var url = '/pages/addListing/addListing?review&id=' + this.data.lid
             if (this.data.review) {
                 url += '&review=1' 
             }

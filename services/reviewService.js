@@ -12,21 +12,24 @@ function postReview(data) {
     var app = getApp()
     var user = require('./user.js')
     app.loading()
+
+    if (typeof data.rid && data.rid > 0) {
+        var url = 'object=review&action=edit';
+        data.id = data.rid
+    } else {
+        var url = 'object=review&action=add';
+    }
     user.getUser(function (userData) {
         app.callApi({
-            url: 'object=content&action=add',
+            url: url,
             data,
             method: 'POST',
             success: function (res) {
-                var urls = [app.globalData.urlApi + 'components/com_goexpatsapi/howto/aides_notification-after-post.jpg']
                 var page = getCurrentPages()[getCurrentPages().length - 1]
                 var returnData = res.data.obj;
 
                 if (res.data.success) {
-
-                    //define retrunr URL
-                    var urlR = '/pages/index/index';
-
+                    
                     //upload the images if there is some
                     var images = wx.getStorageSync('images')
                     wx.removeStorageSync('images')
@@ -72,7 +75,29 @@ function postReview(data) {
     })
 }
 
+function getReview(id, fnExec = function() {}) {
+    app.loading()
+    app.callApi({
+        url: 'object=review&action=get&id=' + id,
+        success: function (res) {
+            app.loading(false)
+            fnExec(res)
+        }
+    })
+}
+
+function getReviewListing(id, fnExec = function (){}) {
+    app.loading()
+    app.callApi({
+        url: 'object=content&action=getbyId&id=' + id,
+        success: function (res) {
+            app.loading(false)
+            fnExec(res)
+        }
+    })
+}
 
 module.exports.setReview = setReview
 module.exports.getReview = getReview
 module.exports.postReview = postReview
+module.exports.getReviewListing = getReviewListing

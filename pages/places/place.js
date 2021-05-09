@@ -195,7 +195,7 @@ Page({
     },
     postReview: function () {
         app.navigate2({
-            url: '../reviews/review_post?id=' + this.data.place.id + '&review=1'
+            url: '../addListing/addListing?review&id=' + this.data.place.id + '&review=1'
         })
     },
     searchTag: function (event) {
