@@ -591,3 +591,7 @@ button.didi.infodidi {
         overflow: hidden;
         text-overflow: ellipsis;
 }
+
+rich-text {
+        word-break: break-all;
+}

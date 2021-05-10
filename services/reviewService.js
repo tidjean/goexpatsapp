@@ -29,7 +29,7 @@ function postReview(data) {
                 var returnData = res.data.obj;
 
                 if (res.data.success) {
-                    
+
                     //upload the images if there is some
                     var images = wx.getStorageSync('images')
                     wx.removeStorageSync('images')
@@ -46,13 +46,13 @@ function postReview(data) {
                                 filePath: images[i],
                                 name: 'file',
                                 success: function (res) {
+                                    app.loading(false)
                                     var data = JSON.parse(res.data)
                                     if (data.success == false) {
                                         app.modalError(data.message)
                                     }
                                     countUpFinished++
                                     if (countUpFinished == totalCount) {
-                                        app.loading(false)
                                         page.setData({
                                             notification: true
                                         })
@@ -75,7 +75,7 @@ function postReview(data) {
     })
 }
 
-function getReview(id, fnExec = function() {}) {
+function getReview(id, fnExec = function () {}) {
     app.loading()
     app.callApi({
         url: 'object=review&action=get&id=' + id,
@@ -86,7 +86,7 @@ function getReview(id, fnExec = function() {}) {
     })
 }
 
-function getReviewListing(id, fnExec = function (){}) {
+function getReviewListing(id, fnExec = function () {}) {
     app.loading()
     app.callApi({
         url: 'object=content&action=getbyId&id=' + id,

@@ -47,8 +47,8 @@ function login(fnExec) {
                                 })
                             }
 
-                            app.callApi({
-                                url: 'object=user&action=isFellowingOfficialAccount',
+                            wx.request({
+                                url: app.globalData.urlApi + 'index.php?option=com_goexpatsapi&object=user&action=isFellowingOfficialAccount&code=' + app.user.wechatId,
                                 success: res => {
                                     console.log('is fellowing', res.data.obj)
                                     if (res.data.obj == false) {

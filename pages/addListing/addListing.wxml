@@ -1,5 +1,6 @@
 <cu-custom bgColor="bg-blue" isCustom></cu-custom>
 <notification display="{{notification}}" review />
+<loading show="{{showLoading}}"></loading>
 
 <view class="loading" wx:if="{{ loading }}">
     <view class="separator"></view>
@@ -468,10 +469,10 @@
         </view>
 
         <view class="btn-area text-center">
-            <button form-type='submit' class="cu-btn round bg-blue" wx:if="{{s.type != 'review'}}">
+            <button form-type='submit' class="cu-btn round bg-blue response" wx:if="{{s.type != 'review'}}">
                 <ln key="COMMON_NEXT"></ln> 1/2
             </button>
-            <button form-type='submit' class="cu-btn round bg-blue" wx:else>
+            <button form-type='submit' class="cu-btn round bg-blue response" wx:else>
                 <ln key="ADDLISTING_POST_REVIEW"></ln>
             </button>
         </view>
