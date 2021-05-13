@@ -342,7 +342,9 @@
                     </view>
                 </radio-group>
                 <view wx:if="{{!skip}}" slot="footer" class="popup__button" bindtap="onClose">
-                    <ln key="COMMON_OK"></ln>
+                   <button class="cu-btn round bg-blue">
+                       <ln key="COMMON_OK"></ln>
+                   </button>
                 </view>
             </wux-popup>
 

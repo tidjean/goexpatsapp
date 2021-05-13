@@ -9,13 +9,15 @@ Page({
     data: {
         s: {},
         ln: {
+
             pyName: "ADDLISTING_PY_NAME",
             cnName: "ADDLISTING_CN_NAME",
             phone: "ADDLISTING_PHONE",
             wechat: "ADDLISTING_WECHAT",
             web: "ADDLISTING_WEB",
             email: "ADDLISTING_EMAIL",
-            workingHours: "ADDLISTING_WORKING_HOURS"
+            workingHours: "ADDLISTING_WORKING_HOURS",
+            back: "COMMON_BACK"
         }
     },
 

@@ -10,6 +10,7 @@ var app = getApp()
 Page({
     data: {
         appTitle: app.globalData.title,
+        urlApi: app.globalData.urlApi,
         feed: {},
         reviews: [],
         places: [],
@@ -19,7 +20,8 @@ Page({
         loading: true,
         page: 0,
         showAppsB: false,
-        apps: app.globalData.appGoexpats,
+        // apps: app.globalData.appGoexpats,
+        displayFellowOfficialAccount: false
     },
     showApps() {
         this.setData({
@@ -35,7 +37,8 @@ Page({
     },
     onClose() {
         this.setData({
-            showAppsB: false
+            showAppsB: false,
+            displayFellowOfficialAccount: false
         })
     },
     getFeed() {
@@ -58,6 +61,11 @@ Page({
     cardSwiper(e) {
         this.setData({
             cardCur: e.detail.current
+        })
+    },
+    goFellow() {
+        app.navigate2({
+            url: '/pages/page/iframe?url=' + app.globalData.urlApi + 'follow-us'
         })
     },
     onLoad: function (options) {
@@ -84,20 +92,32 @@ Page({
                         that.setData({
                             coupons: res.data.obj
                         })
+
+                        if (!userData.fellowOfficialAccount) {
+                            var n = Date.now()
+                            var d = n - 604800000
+                            var d2 = wx.getStorageSync('fellowPopup') || 0
+                            if (d2 < d) {
+                                wx.setStorageSync('fellowPopup', n)
+                                that.setData({
+                                    displayFellowOfficialAccount: true
+                                })
+                            }
+                        }
                     }
                 })
 
                 that.getFeed()
 
-                app.callApi({
-                    url: 'object=feed&action=get2',
-                    success: function (res) {
-                        that.setData({
-                            events: res.data.obj
-                        })
-                        app.loading(false)
-                    }
-                })
+                // app.callApi({
+                //     url: 'object=feed&action=get2',
+                //     success: function (res) {
+                //         that.setData({
+                //             events: res.data.obj
+                //         })
+                //         app.loading(false)
+                //     }
+                // })
             })
         }
     },

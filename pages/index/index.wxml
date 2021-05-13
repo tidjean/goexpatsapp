@@ -6,6 +6,35 @@
 </cu-custom>
 <menu></menu>
 
+<!-- fellow official account cu-modal -->
+<view class="cu-modal {{displayFellowOfficialAccount?'show':''}}" bindtap="onClose">
+	<view class="cu-dialog" catchtap>
+		<view class="cu-bar bg-white justify-end">
+			<view class="content">
+				<ln key="MODAL_FELLOW_OFFICIAL_ACCOUNT_TITLE"></ln>
+			</view>
+			<view class="action" catchtap="onClose">
+				<text class="cuIcon-close text-red"></text>
+			</view>
+		</view>
+		<view class="padding-xl" catchtap="goFellow">
+			<ln key="MODAL_FELLOW_OFFICIAL_ACCOUNT_CONTENT"></ln>
+			<video class="bg-white" src="{{urlApi}}/components/com_goexpatsapi/medias/fellowus.mp4" autoplay
+				show-fullscreen-btn="{{false}}" loop show-progress="{{false}}"
+				show-center-play-btn="{{false}}" show-play-btn="{{false}}"></video>
+			<official-account></official-account>
+		</view>
+		<view class="bg-white justify-end padding">
+			<view class="content">
+				<button class="cu-btn round bg-blue margin-top-sm margin-bottom-sm" catchtap="goFellow">
+					<ln key="MODAL_FELLOW_OFFICIAL_ACCOUNT_OK"></ln>
+				</button>
+			</view>
+		</view>
+	</view>
+</view>
+
+<!-- MODAL OTHER APPS -->
 <view class="cu-modal {{showAppsB?'show':''}}" bindtap="onClose">
 	<view class="cu-dialog" catchtap>
 		<view class="cu-list menu text-left">
@@ -90,6 +119,26 @@
 				<art index wx:elif="{{f.ctype == 'article'}}" art="{{f}}"></art>
 				<review index click border wx:elif="{{f.ctype == 'review'}}" art="{{f}}"></review>
 				<event art="{{f}}" wx:elif="{{f.ctype == 'event'}}"></event>
+				<view wx:elif="{{f.ctype == 'offical-account'}}" class="cu-card article"
+					bindtap="goFellow">
+					<view class="cu-item shadow">
+						<view class="title">
+							<view class="text-cut">
+								<ln key="MODAL_FELLOW_OFFICIAL_ACCOUNT_TITLE"></ln>
+							</view>
+						</view>
+						<view class="content">
+							<image lazy-load
+								src="https://dev.goexpats.com/components/com_goexpatsapi/mike.jpg"
+								mode="aspectFill"></image>
+							<view class="desc">
+								<ln class="text-content"
+									key="MODAL_FELLOW_OFFICIAL_ACCOUNT_CONTENT">
+								</ln>
+							</view>
+						</view>
+					</view>
+				</view>
 			</view>
 			<view class="separator"></view>
 

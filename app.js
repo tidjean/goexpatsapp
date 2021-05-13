@@ -38,7 +38,9 @@ App({
             title: this.globalData.title + 'GoExpats',
         })
 
+        var d = wx.getStorageSync('fellowPopup') || 0
         wx.clearStorageSync()
+        wx.setStorageSync('fellowPopup', d)
 
         wx.getSystemInfo({
             success: e => {
