@@ -42,7 +42,8 @@
         "pages/account/content",
         "pages/account/notifications",
         "pages/classifieds/sells",
-        "pages/page/mike"
+        "pages/page/mike",
+        "pages/reviews/review_post"
     ],
     "subpackages": [
         {

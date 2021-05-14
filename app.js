@@ -18,7 +18,7 @@ App({
                             }
                         })
                     })
-                    updateManager.onUpdateFailed(function () { })
+                    updateManager.onUpdateFailed(function () {})
                 }
             })
         }
@@ -55,7 +55,7 @@ App({
             }
         })
     },
-    ln(key, fnExec = function () { }, params = []) {
+    ln(key, fnExec = function () {}, params = []) {
         var l = require("/services/languageService.js")
         l._t(key, fnExec, params)
     },

@@ -19,7 +19,7 @@
 		</view>
 		<view class="padding-xl" catchtap="goFellow">
 			<ln key="MODAL_FELLOW_OFFICIAL_ACCOUNT_CONTENT"></ln>
-			<video class="bg-white" src="{{urlApi}}/components/com_goexpatsapi/medias/fellowus.mp4" autoplay
+			<video class="bg-white response" src="{{urlApi}}/components/com_goexpatsapi/medias/fellowus.mp4" autoplay
 				show-fullscreen-btn="{{false}}" loop show-progress="{{false}}"
 				show-center-play-btn="{{false}}" show-play-btn="{{false}}"></video>
 			<official-account></official-account>

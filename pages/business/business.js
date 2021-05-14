@@ -11,7 +11,7 @@ Page({
   /**
    * Lifecycle function--Called when page load
    */
-  onLoad: function (options) {
+  onLoad: function () {
     app.navigate2({
       url: '../arts/arts?type=0'
     })
