@@ -1,3 +1,4 @@
+const languageService = require('../services/languageService.js')
 var user = require('../services/user.js')
 var app = getApp()
 
@@ -298,9 +299,9 @@ Component({
 				content: 'Click on the menu "..." on the top right, then click on "share on moment.',
 				showCancel: false,
 				title: 'Explain',
-				success: (result) => { },
-				fail: (res) => { },
-				complete: (res) => { },
+				success: (result) => {},
+				fail: (res) => {},
+				complete: (res) => {},
 			})
 		},
 
@@ -472,85 +473,87 @@ Component({
 			submenuH: 0
 		})
 
-		wx.getSystemInfo({
-			success: function (res) {
-				if (res.platform != 'ios') {
-					that.setData({
-						showShareMoment: true
-					})
-				}
-				var q = wx.createSelectorQuery().in(that)
-				q.select('#fixBMenu').boundingClientRect()
-				q.exec((restRect) => {
-					if (restRect.length > 0 && restRect[0] != null) {
-						var h1 = restRect[0].height
-						var q = wx.createSelectorQuery().in(that)
-						q.select('#mainmenu').boundingClientRect()
-						q.select('#submenu').boundingClientRect()
-						q.exec((restRect) => {
-							var diff = restRect[0].height + h1
-							that.setData({
-								offset: res.windowHeight - diff,
-								height: res.windowHeight - diff,
-								submenuH: restRect[1].height
-							})
-							that.scrollToBottom()
+		app.ln('COMMON_OK', () => {
+			wx.getSystemInfo({
+				success: function (res) {
+					if (res.platform != 'ios') {
+						that.setData({
+							showShareMoment: true
 						})
 					}
-				})
-			},
-		})
-
-		user.getUser(userData => {
-			if (userData.account == 'registered') {
-				var url = userData.userImg
-				var connected = 'connected'
-				that.setData({
-					isAdmin: userData.isAdmin,
-					isOwner: userData.isOwner,
-					hasBanner: userData.hasBanner,
-					accountImg: url,
-					uid: userData.uid,
-					userName: userData.name,
-					connected,
-				})
-			}
-			user.userGetNbNotification(function (nb) {
-				that.setData({
-					nbNotic: parseInt(nb.notification) + parseInt(nb.message) + parseInt(nb.stuff),
-					nbMessage: parseInt(nb.message),
-					nbStuff: parseInt(nb.stuff),
-					nbNotification: parseInt(nb.notification),
-					nbModeration: parseInt(nb.moderation)
-				})
+					var q = wx.createSelectorQuery().in(that)
+					q.select('#fixBMenu').boundingClientRect()
+					q.exec((restRect) => {
+						if (restRect.length > 0 && restRect[0] != null) {
+							var h1 = restRect[0].height
+							var q = wx.createSelectorQuery().in(that)
+							q.select('#mainmenu').boundingClientRect()
+							q.select('#submenu').boundingClientRect()
+							q.exec((restRect) => {
+								var diff = restRect[0].height + h1
+								that.setData({
+									offset: res.windowHeight - diff,
+									height: res.windowHeight - diff,
+									submenuH: restRect[1].height
+								})
+								that.scrollToBottom()
+							})
+						}
+					})
+				},
 			})
 
-			//test if we are in a listing page
-			var pages = getCurrentPages()
-			var route = pages[pages.length - 1].route
-			var options = pages[pages.length - 1].options
-			var opts = ''
-			for (const [key, value] of Object.entries(options)) {
-				opts += key + '=' + value
-			}
-			// opts = opts.substring(0, opts.length - 1)
-			if (opts.length > 0) {
-				route += '?' + opts
-			}
-			that.setData({
-				path: route
-			})
-
-			if (typeof pages[pages.length - 1].options.id != 'undefined' &&
-				(route.includes('places/place') ||
-					route.includes('events/event') ||
-					route.includes('classifieds/classified') ||
-					route.includes('arts/art'))) {
-				that.setData({
-					isListing: true,
-					lid: pages[pages.length - 1].options.id
+			user.getUser(userData => {
+				if (userData.account == 'registered') {
+					var url = userData.userImg
+					var connected = 'connected'
+					that.setData({
+						isAdmin: userData.isAdmin,
+						isOwner: userData.isOwner,
+						hasBanner: userData.hasBanner,
+						accountImg: url,
+						uid: userData.uid,
+						userName: userData.name,
+						connected,
+					})
+				}
+				user.userGetNbNotification(function (nb) {
+					that.setData({
+						nbNotic: parseInt(nb.notification) + parseInt(nb.message) + parseInt(nb.stuff),
+						nbMessage: parseInt(nb.message),
+						nbStuff: parseInt(nb.stuff),
+						nbNotification: parseInt(nb.notification),
+						nbModeration: parseInt(nb.moderation)
+					})
 				})
-			}
+
+				//test if we are in a listing page
+				var pages = getCurrentPages()
+				var route = pages[pages.length - 1].route
+				var options = pages[pages.length - 1].options
+				var opts = ''
+				for (const [key, value] of Object.entries(options)) {
+					opts += key + '=' + value
+				}
+				// opts = opts.substring(0, opts.length - 1)
+				if (opts.length > 0) {
+					route += '?' + opts
+				}
+				that.setData({
+					path: route
+				})
+
+				if (typeof pages[pages.length - 1].options.id != 'undefined' &&
+					(route.includes('places/place') ||
+						route.includes('events/event') ||
+						route.includes('classifieds/classified') ||
+						route.includes('arts/art'))) {
+					that.setData({
+						isListing: true,
+						lid: pages[pages.length - 1].options.id
+					})
+				}
+			})
 		})
 	}
 })
