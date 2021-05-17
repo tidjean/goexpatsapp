@@ -44,7 +44,7 @@
                         </view>
                     </view>
                 </view>
-                    <view wx:else class="cu-list menu-avatar text-left">
+                <view wx:else class="cu-list menu-avatar text-left">
                     <view class="cu-item" wx:for="{{results}}" wx:key="*this" catchtap="selectListing"
                         data-val="{{item}}">
                         <view class="cu-avatar radius margin-left" style="background-image:url({{item.img}});">
@@ -332,21 +332,36 @@
 
         <!-- CLASSIFIED FIELDS -->
         <view wx:if="{{s.type == 'classified'}}">
-            <wux-popup closable visible="{{ displayjr_businesstype }}" title="{{ln.classifiedType}}"
-                bind:close="onClose">
-                <radio-group class="radio-group" bindchange="classifiedRadioChange" class="wux-text--left">
-                    <view wx:for="{{items}}" wx:key="*this" class="checkbox">
-                        <label class="radio">
-                            <radio value="{{item.value}}" checked="{{item.checked}}" class="blue" />{{item.text}}
-                        </label>
+            <view class="cu-modal {{displayjr_businesstype?'show':''}}">
+                <view class="cu-dialog">
+                    <view class="cu-bar bg-white justify-end">
+                        <view class="content">
+                            <ln key="ADDLISTING_CLASSIFIED_TYPE"></ln>
+                        </view>
+                        <view class="action" bindtap="onClose">
+                            <text class="cuIcon-close text-red"></text>
+                        </view>
                     </view>
-                </radio-group>
-                <view wx:if="{{!skip}}" slot="footer" class="popup__button" bindtap="onClose">
-                   <button class="cu-btn round bg-blue">
-                       <ln key="COMMON_OK"></ln>
-                   </button>
+                    <view class="padding-xl">
+                        <radio-group class="radio-group" bindchange="classifiedRadioChange" class="wux-text--left">
+                            <view wx:for="{{items}}" wx:key="*this" class="checkbox">
+                                <label class="radio">
+                                    <radio value="{{item.value}}" checked="{{item.checked}}" class="blue" />
+                                    {{item.text}}
+                                </label>
+                            </view>
+                        </radio-group>
+
+                    </view>
+                    <view class="bg-white justify-end padding">
+                        <view class="content">
+                            <button class="cu-btn round bg-blue margin-top-sm margin-bottom-sm" bindtap="onClose">
+                                <ln key="COMMON_OK"></ln>
+                            </button>
+                        </view>
+                    </view>
                 </view>
-            </wux-popup>
+            </view>
 
             <bulle title1="ADDLISTING_BULLE_CLASSIFIED_TYPE">
                 <view class="cu-form-group" bindtap="showClassifiedTypes">
@@ -370,45 +385,72 @@
                 </view>
             </view>
 
-            <wux-popup closable visible="{{ displayCharity }}" title="{{ln.charity}}" bind:close="onClose">
-                <wux-divider show-text="{{ false }}" />
-
-                <view class="sub-title ">
-                    <ln key="ADDLISTING_HOW_MUCH_CHARITY"></ln>
-                </view>
-                <wux-slider wux-class="percentageSlider" controlled showValue step="5" min="{{minChartiry}}" max="100"
-                    bind:change="charityPercentage" value="{{[s.charity.percentage]}}" />
-                <wux-divider show-text="{{ false }}" />
-
-                <radio-group class="block" bindchange="selectCharity">
-                    <view class="cu-form-group" wx:for="{{charities}}" wx:key="*this" wx:for-item="charity">
-                        <view class="title">{{charity.title}} <view class="cu-tag radius sm bg-red"
-                                catchtap="readmoreCharity" data-url="{{charity.url}}">
-                                <ln key="COMMON_READMORE"></ln>
-                            </view>
+            <view class="cu-modal {{displayCharity?'show':''}}">
+                <view class="cu-dialog">
+                    <view class="cu-bar bg-white justify-end">
+                        <view class="content">
+                            <ln key="ADDLISTING_CHARITY"></ln>
                         </view>
-                        <radio class="blue" value="{{charity.id}}" checked></radio>
+                        <view class="action" bindtap="onClose">
+                            <text class="cuIcon-close text-red"></text>
+                        </view>
                     </view>
-                </radio-group>
-                <wux-divider show-text="{{ false }}" />
-                <view class="text-sm text-blue" bindtap="recommandCharity">
-                    <ln key="ADDLISTING_HOW_MUCH_CHARITY"></ln>
+                    <view class="padding-xl">
+                        <ln key="ADDLISTING_HOW_MUCH_CHARITY"></ln>
+                        <wux-slider wux-class="percentageSlider" controlled showValue step="5" min="{{minChartiry}}"
+                            max="100" bind:change="charityPercentage" value="{{[s.charity.percentage]}}" />
+                        <wux-divider show-text="{{ false }}" />
+                        <radio-group class="block" bindchange="selectCharity">
+                            <view class="cu-form-group" wx:for="{{charities}}" wx:key="*this" wx:for-item="charity">
+                                <view class="title">{{charity.title}} <view class="cu-tag radius sm bg-red"
+                                        catchtap="readmoreCharity" data-url="{{charity.url}}">
+                                        <ln key="COMMON_READMORE"></ln>
+                                    </view>
+                                </view>
+                                <radio class="blue" value="{{charity.id}}" checked></radio>
+                            </view>
+                        </radio-group>
+                        <wux-divider show-text="{{ false }}" />
+                        <view class="text-sm text-blue" bindtap="recommandCharity">
+                            <ln key="ADDLISTING_SUGGEST_CHARITY"></ln>
+                        </view>
+                    </view>
+                    <view class="bg-white justify-end padding">
+                        <view class="content">
+                            <button class="cu-btn round bg-blue" bindtap="onClose">
+                                <ln key="COMMON_OK"></ln>
+                            </button>
+                        </view>
+                    </view>
                 </view>
-                <view slot="footer" class="popup__button" bindtap="onClose">
-                    <ln key="COMMON_OK"></ln>
-                </view>
-            </wux-popup>
+            </view>
 
-            <wux-popup closable visible="{{ displaySwap }}" title="{{ln.categoryExange}}" bind:close="onClose">
-                <wux-checkbox-group name="a" value="{{ s.swap.cids }}" bind:change="selectSwapCategory"
-                    prefixCls="checkboxContainer">
-                    <wux-checkbox color="#4878c0" title="{{category.text}}" wx:for="{{categories}}" wx:key="*this"
-                        wx:for-item="category" value="{{category.value}}" />
-                </wux-checkbox-group>
-                <view slot="footer" class="popup__button" bindtap="onClose">
-                    <ln key="COMMON_OK"></ln>
+            <view class="cu-modal {{displaySwap?'show':''}}">
+                <view class="cu-dialog">
+                    <view class="cu-bar bg-white justify-end">
+                        <view class="content">
+                            <ln key="ADDLISTING_CATEGORY_EXANGE"></ln>
+                        </view>
+                        <view class="action" bindtap="onClose">
+                            <text class="cuIcon-close text-red"></text>
+                        </view>
+                    </view>
+                    <view class="padding-xl">
+                        <checkbox-group name="a" value="{{ s.swap.cids }}" bind:change="selectSwapCategory"
+                            prefixCls="checkboxContainer">
+                            <checkbox color="#4878c0" title="{{category.text}}" wx:for="{{categories}}"
+                                wx:key="*this" wx:for-item="category" value="{{category.value}}" />
+                        </checkbox-group>
+                    </view>
+                    <view class="bg-white justify-end padding">
+                        <view class="content">
+                            <button class="cu-btn round bg-blue" bindtap="notif">
+                                <ln key="COMMON_OK"></ln>
+                            </button>
+                        </view>
+                    </view>
                 </view>
-            </wux-popup>
+            </view>
 
             <bulle title1="ADDLISTING_BULLE_SELLS_INFORMATIONS">
                 <view class="cu-form-group">

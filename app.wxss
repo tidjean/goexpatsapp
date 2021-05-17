@@ -178,10 +178,6 @@ view {
         background: white;
 }
 
-.padding {
-        padding: 0px 15px;
-}
-
 .relative {
         position: relative;
         padding-bottom: 10px;

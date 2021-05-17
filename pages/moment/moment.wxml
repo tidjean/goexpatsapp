@@ -142,9 +142,24 @@
     </view>
 </view>
 
-<wux-popup visible="{{ askSavePerm }}" title="Authorization">
-    <view class="wux-text--left">
-        <ln key="GALLERY_NEED_ALLOW_TO_SAVE"></ln>
+
+<view class="cu-modal {{askSavePerm?'show':''}}">
+    <view class="cu-dialog">
+        <view class="cu-bar bg-white justify-end">
+            <view class="content">
+                <ln key="MOMENT_AUTHORIZATION"></ln>
+            </view>
+            <view class="action" bindtap="onClose">
+                <text class="cuIcon-close text-red"></text>
+            </view>
+        </view>
+        <view class="padding-xl">
+           <ln key="GALLERY_NEED_ALLOW_TO_SAVE"></ln>
+        </view>
+        <view class="bg-white justify-end padding">
+            <view class="content">
+                <button class="cu-btn round bg-blue" bindtap="ShowPermission"><ln key="COMMON_OK"></ln></button>
+            </view>
+        </view>
     </view>
-    <view slot="footer" class="popup__button" bindtap="ShowPermission">OK</view>
-</wux-popup>
+</view>

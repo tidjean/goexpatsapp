@@ -1,13 +1,5 @@
 var app = getApp()
 
-function setReview(data) {
-    app.review = data
-}
-
-function getReview() {
-    return app.review
-}
-
 function postReview(data) {
     var app = getApp()
     var user = require('./user.js')
@@ -97,7 +89,6 @@ function getReviewListing(id, fnExec = function () {}) {
     })
 }
 
-module.exports.setReview = setReview
 module.exports.getReview = getReview
 module.exports.postReview = postReview
 module.exports.getReviewListing = getReviewListing

@@ -52,9 +52,6 @@ Page({
             price: "ADDLISTING_PRICE",
             selectCategory: "ADDLISTING_SELECT_CATEGORY",
             alias: "ADDLISTING_ALIAS",
-            classifiedType: "ADDLISTING_CLASSIFIED_TYPE",
-            categoryExange: "ADDLISTING_CATEGORY_EXANGE",
-            charity: "ADDLISTING_CHARITY",
             environmement: "ADDLISTING_RATING_ENVIRONMENT",
             quality: "ADDLISTING_RATING_QUALITY",
             priceRating: "ADDLISTING_RATING_PRICE",
@@ -259,7 +256,8 @@ Page({
             displayMainTags: false,
             displaySubTags: false,
             showColor: false,
-            showbackground: false
+            showbackground: false,
+            displayContent: false
         })
     },
 
@@ -707,13 +705,18 @@ Page({
                 break;
         }
 
+        var value = that.data.calendar[field]
+        if (value = 'NaN') {
+            value = minDate
+        }
+
         var cal = {
             monthNames: that.data.itemsCalendar.options.monthNames,
             monthNamesShort: that.data.itemsCalendar.options.monthNamesShort,
             dayNames: that.data.itemsCalendar.options.dayNames,
             dayNamesShort: that.data.itemsCalendar.options.dayNamesShort,
             minDate,
-            value: that.data.calendar[field],
+            value: value,
             onChange: (values, displayValues) => {
                 var s = wx.getStorageSync('dataPost')
                 s[field] = displayValues[0];
@@ -873,12 +876,6 @@ Page({
             s
         })
         that.onClose()
-    },
-    onClose() {
-        this.setData({
-            displayContent: false,
-            displayjr_businesstype: false
-        })
     },
     /////////EDITOR END
 
@@ -1125,7 +1122,7 @@ Page({
     /**
      * 生命周期函数--监听页面隐藏
      */
-    onHide: function () { },
+    onHide: function () {},
 
     /**
      * 生命周期函数--监听页面卸载
@@ -1154,5 +1151,5 @@ Page({
     onShareAppMessage: function () {
 
     },
-    onShareTimeline() { }
+    onShareTimeline() {}
 })
