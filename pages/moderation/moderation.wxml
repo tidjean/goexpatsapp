@@ -1,5 +1,6 @@
 <wux-notification id="wux-notification" />
 <cu-custom bgColor="bg-blue" isCustom></cu-custom>
+<loading show="{{showLoading}}"></loading>
 <menu />
 
 <view class="container">

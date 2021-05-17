@@ -40,8 +40,7 @@ Component({
         },
         hideModal() {
             this.setData({
-                modalUser: false,
-                modalGroups: false
+                modalUser: false
             })
         },
         talk() {
@@ -72,36 +71,23 @@ Component({
                 url: '/pages/account/content?content=content&id=' + this.data.user.id
             })
         },
-        editGroups() {
-            this.setData({
-                modalGroups:true
-            })
-        },
-        GroupChange(e) {
-            console.log(e)
+        editGroups(a) {
             var that = this
-            var groupSelected = e.detail.value
-            that.data.user.groups.forEach((v) => {
-                console.log(typeof groupSelected)
-                if (groupSelected.includes(v.id) && v.in == false){
-                    that.selectGroup(v.id, true)
-                    user.saveGroups(that.data.user.id, that.data.user.groups)
-                } else if  (!groupSelected.includes(v.id) && v.in == true) {
-                    that.selectGroup(v.id, false)
-                    user.saveGroups(that.data.user.id, that.data.user.groups)
-                }
-            })
+            var id = a.currentTarget.dataset.group
+            var value = !a.currentTarget.dataset.value
+
+            that.selectGroup(id, value)
+            user.saveGroups(that.data.user.id, that.data.user.groups)
         },
-        selectGroup(id, t){
+        selectGroup(id, t) {
             var that = this
             that.data.user.groups.forEach((v, i) => {
                 if (v.id == id) {
                     that.data.user.groups[i].in = t
                     that.setData({
-                        user:that.data.user
+                        user: that.data.user
                     })
                     if (t && v.parent_id != 1) {
-                        console.log(v.parent_id)
                         return that.selectGroup(v.parent_id, true)
                     } else {
                         return true

@@ -337,7 +337,6 @@ function saveGroups(id, groups) {
         },
         method: "POST"
     })
-    app.refresh()
 }
 module.exports.getUser = getUser
 module.exports.login = login

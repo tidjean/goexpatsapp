@@ -36,37 +36,37 @@
 </view>
 
 <view class="bgMenu" animation="{{animBg}}" catchtap="takeback">
-    <navigator class="content img-style" url="/pages/addListing/addListing?type=place" animation="{{animPlus}}">
+    <navigator class="content img-style" url="/pages/addListing/addListing?type=place" animation="{{animPlace}}">
         <view class="round text-center bg-yellow padding-sm cuIcon-homefill">
         </view>
         <ln key="MEMU_ADD_PLACE"></ln>
     </navigator>
 
-    <navigator class="content img-style" url="/pages/addListing/addListing?type=event" animation="{{animTranspond}}">
+    <navigator class="content img-style" url="/pages/addListing/addListing?type=event" animation="{{animEvent}}">
         <view class="round text-center bg-yellow padding-sm cuIcon-time">
         </view>
         <ln key="MEMU_ADD_EVENT"></ln>
     </navigator>
 
-    <navigator class="content img-style" url="/pages/addListing/addListing?type=classified" animation="{{animInput}}">
+    <navigator class="content img-style" url="/pages/addListing/addListing?type=classified" animation="{{animClassified}}">
         <view class="round text-center bg-red padding-top-sm padding-bottom-sm cuIcon-tagfill">
         </view>
         <ln key="MEMU_ADD_CLASSIFIED"></ln>
     </navigator>
 
-    <navigator class="content img-style" url="/pages/addListing/addListing?type=review" animation="{{animCloud}}">
+    <navigator class="content img-style" url="/pages/addListing/addListing?type=review" animation="{{animReview}}">
         <view class="round text-center bg-green padding-top-sm padding-bottom-sm cuIcon-commentfill">
         </view>
         <ln key="MEMU_ADD_REVIEW"></ln>
     </navigator>
 
-    <navigator class="content img-style" url="/pages/addListing/addListing?type=sell" animation="{{animWrite}}">
+    <navigator class="content img-style" url="/pages/addListing/addListing?type=sell" animation="{{animSell}}">
         <view class="round m-auto text-center bg-red padding-top-sm padding-bottom-sm cuIcon-goodsnewfill">
         </view>
         <ln key="MEMU_ADD_SELL"></ln>
     </navigator>
 
-    <navigator class="content img-style" url="/pages/tickets/addTicket" animation="{{animCollect}}">
+    <navigator class="content img-style" url="/pages/tickets/addTicket" animation="{{animTicket}}">
         <view class="round text-center bg-blue padding-top-sm padding-bottom-sm cuIcon-ticket">
         </view>
         <ln key="MEMU_ADD_TICKET"></ln>
