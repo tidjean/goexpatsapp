@@ -20,7 +20,7 @@ Page({
         loading: true,
         page: 0,
         showAppsB: false,
-        // apps: app.globalData.appGoexpats,
+        apps: app.globalData.appGoexpats,
         displayFellowOfficialAccount: false
     },
     showApps() {
