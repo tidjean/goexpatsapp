@@ -128,14 +128,9 @@
 							</view>
 						</view>
 						<view class="content">
-							<image lazy-load
-								src="https://dev.goexpats.com/components/com_goexpatsapi/mike.jpg"
-								mode="aspectFill"></image>
-							<view class="desc">
-								<ln class="text-content"
-									key="MODAL_FELLOW_OFFICIAL_ACCOUNT_CONTENT">
-								</ln>
-							</view>
+							<video class="bg-white response" src="{{urlApi}}/components/com_goexpatsapi/medias/fellowus.mp4" autoplay
+				show-fullscreen-btn="{{false}}" loop show-progress="{{false}}"
+				show-center-play-btn="{{false}}" show-play-btn="{{false}}"></video>
 						</view>
 					</view>
 				</view>

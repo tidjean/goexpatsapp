@@ -164,7 +164,7 @@
             <wux-accordion title="More tickets ({{place.tickets.length}})" wux-class="accordionNoPadding">
             </wux-accordion>
         </wux-accordion-group> -->
-        <view class="separator"></view>
+        <view wx:if="{{place.tickets.length}}" class="separator"></view>
 
         <view wx:if="{{place.userComming.length > 0}}" bindtap="uncollapseAttending">
             <bulle title1="PLACE_MEMBER_FAN" params1="{{[place.userComming.length]}}"
@@ -182,7 +182,6 @@
             </bulle>
         </view>
 
-        <view class="separator" wx:if="{{place.votes.length > 0}}"></view>
         <bulle wx:if="{{place.votes.length > 0}}" class="cu-list menu text-gray">
             <view wx:for="{{place.votes}}" wx:for-item="vote" wx:key="id" class="padding-left">
                 <ln key="PLACE_VOTE_FOR"></ln>: {{vote.title}}
@@ -199,7 +198,6 @@
                 </view>
             </view>
         </bulle>
-        <view class="separator"></view>
 
         <view class="infos_cont">
             <bulle title1="PLACE_BULLE_NAME" title2="COMMON_CLICK_COPY"

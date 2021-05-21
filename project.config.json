@@ -36,7 +36,7 @@
         "minifyWXSS": true
     },
     "compileType": "miniprogram",
-    "libVersion": "2.16.0",
+    "libVersion": "2.11.2",
     "appid": "wx57d2f234802d3fda",
     "projectname": "TianjinExpatsApp",
     "isGameTourist": false,

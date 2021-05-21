@@ -64,7 +64,7 @@ Page({
         var that = this
         var s = wx.getStorageSync('dataPost')
 
-        if (typeof s.title == 'undefined' && s.title == '' && s.type != 'review') {
+        if ((typeof s.title == 'undefined' || s.title == '') && s.type != 'review') {
             app.modalError("ADDLISTING_ADD_TITLE")
         } else if (s.type == 'classified' && (typeof s.jr_typeclas == 'undefined' || s.jr_typeclas == '')) {
             app.modalError("ADDLISTING_ADD_CLASSIFIED_TYPE")
@@ -706,10 +706,10 @@ Page({
         }
 
         var value = that.data.calendar[field]
-        if (value = 'NaN') {
+        if (value == 'NaN') {
             value = minDate
         }
-
+        
         var cal = {
             monthNames: that.data.itemsCalendar.options.monthNames,
             monthNamesShort: that.data.itemsCalendar.options.monthNamesShort,

@@ -42,7 +42,7 @@
 }
 
 .submenu {
-        background: #ededed;
+        background: white;
 }
 
 .display-menu-item {
@@ -92,7 +92,7 @@
         bottom: 0px;
         width: 100%;
         z-index: 1006;
-        background: #ededed;
+        background: white;
 }
 
 .homeBtn {
@@ -109,7 +109,7 @@
         padding-left: 20px;
         padding-right: 20px;
         padding-bottom: 20px;
-        background: #ededed;
+        background: white;
 }
 
 .display-menu-item image {
@@ -158,7 +158,7 @@
 
 .separator {
         height: 15px;
-        background: #ededed;
+        background: white;
 }
 
 .outBox {
@@ -171,7 +171,7 @@
 }
 
 .addContent {
-        background-color: #ededed;
+        background-color: white;
         text-align: center;
 }
 
@@ -227,7 +227,7 @@
 }
 
 .marketColorSearch {
-        background-color: #ededed !important;
+        background-color: white !important;
 }
 
 .imgSwap {
@@ -241,7 +241,7 @@
 }
 
 .bgMenu {
-        background: #00000090;
+        background: #CCC;
         top: 0;
         right: 0;
         bottom: 41px;

@@ -250,14 +250,13 @@
                     <ln key="ADDLISTING_DAY1"></ln>
                 </wux-divider>
 
-                <view class="cu-form-group">
-                    <input placeholder="{{ln.date}}" disabled value="{{s.jr_eventday}}" bindtap="openCalendar"
-                        data-field="jr_eventday"></input>
+                <view class="cu-form-group" bindtap="openCalendar" data-field="jr_eventday">
+                    <input placeholder="{{ln.date}}" disabled value="{{s.jr_eventday}}"></input>
                     <text class="cuIcon-calendar text-gray"></text>
                 </view>
                 <view class="cu-form-group">
                     <picker mode="time" value="{{s.jr_timestart}}" start="00:00" end="23:00" bindchange="validTime"
-                        data-field="jr_timestart">
+                        data-field="jr_timestart" class="pickerTime">
                         <view class="picker">
                             <ln key="ADDLISTING_TIME_START"></ln>: {{s.jr_timestart}}
                         </view>
@@ -265,7 +264,7 @@
                 </view>
                 <view class="cu-form-group">
                     <picker mode="time" value="{{s.jr_timeend}}" start="00:00" end="23:00" bindchange="validTime"
-                        data-field="jr_timeend">
+                        data-field="jr_timeend" class="pickerTime">
                         <view class="picker">
                             <ln key="ADDLISTING_TIME_END"></ln>: {{s.jr_timeend}}
                         </view>
@@ -281,14 +280,13 @@
                     <wux-divider>
                         <ln key="ADDLISTING_DAY2"></ln>
                     </wux-divider>
-                    <view class="cu-form-group">
-                        <input placeholder="{{ln.dateEvent2}}" disabled value="{{s.jr_day2}}" bindtap="openCalendar"
-                            data-field="jr_day2"></input>
+                    <view class="cu-form-group" bindtap="openCalendar" data-field="jr_day2">
+                        <input placeholder="{{ln.dateEvent2}}" disabled value="{{s.jr_day2}}"></input>
                         <text class="cuIcon-calendar text-gray"></text>
                     </view>
                     <view class="cu-form-group">
                         <picker mode="time" value="{{s.jr_timestart2}}" start="00:00" end="23:00" bindchange="validTime"
-                            data-field="jr_timestart2">
+                            data-field="jr_timestart2" class="pickerTime">
                             <view class="picker">
                                 <ln key="ADDLISTING_TIME_START"></ln>: {{s.jr_timestart2}}
                             </view>
@@ -296,7 +294,7 @@
                     </view>
                     <view class="cu-form-group">
                         <picker mode="time" value="{{s.jr_timeend2}}" start="00:00" end="23:00" bindchange="validTime"
-                            data-field="jr_timeend2">
+                            data-field="jr_timeend2" class="pickerTime">
                             <view class="picker">
                                 <ln key="ADDLISTING_TIME_END"></ln>: {{s.jr_timeend2}}
                             </view>
@@ -305,14 +303,13 @@
                     <wux-divider>
                         <ln key="ADDLISTING_DAY3"></ln>
                     </wux-divider>
-                    <view class="cu-form-group">
-                        <input placeholder="{{ln.dateEvent3}}" disabled value="{{s.jr_day3}}" bindtap="openCalendar"
-                            data-field="jr_day3"></input>
+                    <view class="cu-form-group" bindtap="openCalendar" data-field="jr_day3">
+                        <input placeholder="{{ln.dateEvent3}}" disabled value="{{s.jr_day3}}"></input>
                         <text class="cuIcon-calendar text-gray"></text>
                     </view>
                     <view class="cu-form-group">
                         <picker mode="time" value="{{s.jr_timestart3}}" start="00:00" end="23:59" bindchange="validTime"
-                            data-field="jr_timestart3">
+                            data-field="jr_timestart3" class="pickerTime">
                             <view class="picker">
                                 <ln key="ADDLISTING_TIME_START"></ln>: {{s.jr_timestart3}}
                             </view>
@@ -320,7 +317,7 @@
                     </view>
                     <view class="cu-form-group">
                         <picker mode="time" value="{{s.jr_timeend3}}" start="00:00" end="23:59" bindchange="validTime"
-                            data-field="jr_timeend3">
+                            data-field="jr_timeend3" class="pickerTime">
                             <view class="picker">
                                 <ln key="ADDLISTING_TIME_END"></ln>: {{s.jr_timeend3}}
                             </view>
@@ -438,8 +435,8 @@
                     <view class="padding-xl">
                         <checkbox-group name="a" value="{{ s.swap.cids }}" bind:change="selectSwapCategory"
                             prefixCls="checkboxContainer">
-                            <checkbox color="#4878c0" title="{{category.text}}" wx:for="{{categories}}"
-                                wx:key="*this" wx:for-item="category" value="{{category.value}}" />
+                            <checkbox color="#4878c0" title="{{category.text}}" wx:for="{{categories}}" wx:key="*this"
+                                wx:for-item="category" value="{{category.value}}" />
                         </checkbox-group>
                     </view>
                     <view class="bg-white justify-end padding">
@@ -526,6 +523,5 @@
                 </ln>
             </text>
         </view>
-        <view class="separator"></view>
     </form>
 </view>

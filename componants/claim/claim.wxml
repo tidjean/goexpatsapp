@@ -16,7 +16,7 @@
             </view>
         </view>
         <view class="padding-xl">
-            <textarea wx:if="{{showModal==true}}" class="text-left padding-sm" autofocus placeholder="writeContact"
+            <textarea wx:if="{{showModal==true}}" class="text-left padding-sm" autofocus placeholder="{{ln.CLAIM_WRITE_CONTACT_RAISON}}"
                 bindinput="tapText"></textarea>
         </view>
         <view class="cu-bar bg-white justify-end">

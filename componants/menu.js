@@ -329,30 +329,32 @@ Component({
 				timingFunction: 'ease-out',
 				transformOrigin: '0  50% 0'
 			})
-			var animationTicket = wx.createAnimation({
-				duration: 400,
-				delay: 500,
-				timingFunction: 'ease-out',
-			})
 			var animationEvent = wx.createAnimation({
 				duration: 400,
-				delay: 300,
-				timingFunction: 'ease-out',
-			})
-			var animationClassified = wx.createAnimation({
-				duration: 400,
-				delay: 600,
+				delay: 200,
 				timingFunction: 'ease-out',
 			})
 			var animationReview = wx.createAnimation({
 				duration: 400,
-				delay: 400,
+				delay: 200,
 				timingFunction: 'ease-out',
 				// transformOrigin: '0  50% 0'
 			})
+			var animationTicket = wx.createAnimation({
+				duration: 400,
+				delay: 200,
+				timingFunction: 'ease-out',
+			})
+			
+			var animationClassified = wx.createAnimation({
+				duration: 400,
+				delay: 200,
+				timingFunction: 'ease-out',
+			})
+			
 			var animationSell = wx.createAnimation({
 				duration: 400,
-				delay: 700,
+				delay: 200,
 				timingFunction: 'ease-out',
 			})
 			var animationBg = wx.createAnimation({
@@ -482,7 +484,7 @@ Component({
 						})
 					}
 					var q = wx.createSelectorQuery().in(that)
-					q.select('#fixBMenu').boundingClientRect()
+					q.select('#fixBMenu').boundingClientRect().in(that)
 					q.exec((restRect) => {
 						if (restRect.length > 0 && restRect[0] != null) {
 							var h1 = restRect[0].height

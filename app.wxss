@@ -591,3 +591,8 @@ button.didi.infodidi {
 rich-text {
         word-break: break-all;
 }
+
+.pickerTime::after {
+        content: "\e65f" !important;
+        right: -10rpx !important;
+}

@@ -17,6 +17,7 @@ function getMaxnb_views(fnExec = function () {}) {
 }
 
 function add(a, fnExec = function () {}) {
+    app.loading()
     userService.getUser(function (userData) {
         wx.uploadFile({
             url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=gallery&action=add&code=' + userData.wechatId,
@@ -27,6 +28,7 @@ function add(a, fnExec = function () {}) {
                 'Content-Type': 'multipart/form-data;charset=utf-8'
             },
             success: function (res) {
+                app.loading(false)
                 var r = JSON.parse(res.data)
                 fnExec(r.obj)
             }

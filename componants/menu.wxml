@@ -35,7 +35,7 @@
     </navigator>
 </view>
 
-<view class="bgMenu" animation="{{animBg}}" catchtap="takeback">
+<!-- <view class="bgMenu" animation="{{animBg}}" catchtap="takeback">
     <navigator class="content img-style" url="/pages/addListing/addListing?type=place" animation="{{animPlace}}">
         <view class="round text-center bg-yellow padding-sm cuIcon-homefill">
         </view>
@@ -71,7 +71,7 @@
         </view>
         <ln key="MEMU_ADD_TICKET"></ln>
     </navigator>
-</view>
+</view> -->
 
 <view class="cu-modal {{showAccountPopup?'show':''}}" bindtap="closePop">
     <view class="cu-dialog" catchtap>
@@ -107,14 +107,14 @@
             </view>
             <view class="cu-item text-center">
                 <navigator class="content" url="/pages/addListing/addListing?type=event">
-                    <text class="cuIcon-time text-blue"></text>
+                    <text class="cuIcon-time text-yellow"></text>
                     <ln class="text-gray" key="MEMU_ADD_EVENT"></ln>
                 </navigator>
             </view>
-            <view class="cu-item text-center">
-                <navigator class="content" url="/pages/addListing/addListing?type=classified">
-                    <text class="cuIcon-tagfill text-red"></text>
-                    <ln class="text-gray" key="MEMU_ADD_CLASSIFIED"></ln>
+            <view class="cu-item text-center text-red">
+                <navigator url="/pages/tickets/addTicket">
+                    <text class="cuIcon-ticket text-blue"></text>
+                    <ln class="text-gray" key="MEMU_ADD_TICKET"></ln>
                 </navigator>
             </view>
             <view class="cu-item text-center">
@@ -124,15 +124,15 @@
                 </navigator>
             </view>
             <view class="cu-item text-center">
+                <navigator class="content" url="/pages/addListing/addListing?type=classified">
+                    <text class="cuIcon-tagfill text-red"></text>
+                    <ln class="text-gray" key="MEMU_ADD_CLASSIFIED"></ln>
+                </navigator>
+            </view>
+            <view class="cu-item text-center">
                 <navigator class="content" url="/pages/addListing/addListing?type=sell">
                     <text class="cuIcon-goodsnewfill text-red"></text>
                     <ln class="text-gray" key="MEMU_ADD_SELL"></ln>
-                </navigator>
-            </view>
-            <view class="cu-item text-center text-red">
-                <navigator url="/pages/tickets/addTicket">
-                    <text class="cuIcon-ticket text-blue"></text>
-                    <ln class="text-gray" key="MEMU_ADD_TICKET"></ln>
                 </navigator>
             </view>
         </view>
@@ -159,7 +159,7 @@
             <view class="cuIcon-shop"></view>
             <ln key="MENU_MARKET"></ln>
         </navigator>
-        <view class="action text-gray add-action" bindtap="plus">
+        <view class="action text-gray add-action" bindtap="goAddListing">
             <button class="cu-btn cuIcon-add {{market? 'marketColor':'bg-blue'}} shadow"></button>
             <ln key="COMMON_ADD"></ln>
         </view>

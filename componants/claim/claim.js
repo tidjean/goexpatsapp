@@ -18,7 +18,7 @@ Component({
         login: false,
         text: '',
         ln: {
-            writeContact: "CLAIM_WRITE_CONTACT_RAISON"
+            CLAIM_WRITE_CONTACT_RAISON: "CLAIM_WRITE_CONTACT_RAISON"
         }
     },
 
