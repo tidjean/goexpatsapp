@@ -1,4 +1,4 @@
-<wux-notification id="wux-notification" />
+ 
 <cu-custom isCustom isFull></cu-custom>
 <menu noShare="{{classified.state}}" market="{{classified.jr_typeclas == 'second-hand-sales'}}"></menu>
 

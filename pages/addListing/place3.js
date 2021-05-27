@@ -31,14 +31,14 @@ Page({
         var that = this
         if (typeof this.data.s.id != 'undefined' && this.data.s.id > 0) {
             placeService.edit(() => {
-                that.setData({
-                    notification: true
+                app.navigate2({
+                    url: '/pages/addListing/marketing?type=place&id=' + that.data.s.id
                 })
             })
         } else {
-            placeService.add(() => {
-                that.setData({
-                    notification: true
+            placeService.add(r => {
+                app.navigate2({
+                    url: '/pages/addListing/marketing?type=place&id=' + r.id
                 })
             })
         }

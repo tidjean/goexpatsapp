@@ -1,6 +1,6 @@
 var app = getApp()
 
-function postReview(data) {
+function postReview(data, fnExec = function() {}) {
     var app = getApp()
     var user = require('./user.js')
     app.loading()
@@ -17,7 +17,6 @@ function postReview(data) {
             data,
             method: 'POST',
             success: function (res) {
-                var page = getCurrentPages()[getCurrentPages().length - 1]
                 var returnData = res.data.obj;
 
                 if (res.data.success) {
@@ -45,18 +44,14 @@ function postReview(data) {
                                     }
                                     countUpFinished++
                                     if (countUpFinished == totalCount) {
-                                        page.setData({
-                                            notification: true
-                                        })
+                                        fnExec(returnData.id)
                                     }
                                 }
                             })
                         }
                     } else {
                         app.loading(false)
-                        page.setData({
-                            notification: true
-                        })
+                        fnExec(returnData.id)
                     }
                 } else {
                     app.loading(false)

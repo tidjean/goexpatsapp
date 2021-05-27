@@ -1,0 +1,216 @@
+var app = getApp()
+var user = require('../../services/user.js')
+
+import {
+    $wuxCalendar
+} from '../../dist/index'
+
+Page({
+
+    /**
+     * Page initial data
+     */
+    data: {
+        marketing: app.globalData.marketing,
+        type: '',
+        id: 0,
+        notification: false,
+        showLoading: false,
+        itemsCalendar: {
+            options: {
+                monthNames: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+                monthNamesShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                dayNames: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursay', 'Friday', 'Saturday'],
+                dayNamesShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+            },
+            skip: true
+        },
+    },
+    notif() {
+        var tmplIds = []
+
+        switch (this.data.type) {
+            case "review":
+                tmplIds = [
+                    app.globalData.subscription['accept_comment'],
+                    app.globalData.subscription['reject_comment'],
+                    app.globalData.subscription['message']
+                ]
+                break;
+            case "sell":
+                tmplIds = [app.globalData.subscription['accept'],
+                    app.globalData.subscription['message'],
+                    app.globalData.subscription['charity_sold']
+                ]
+                break
+            default:
+                tmplIds = [
+                    app.globalData.subscription['accept'],
+                    app.globalData.subscription['comment_received'],
+                    app.globalData.subscription['message']
+                ]
+                break;
+        }
+
+        wx.requestSubscribeMessage({
+            tmplIds,
+            complete(r) {
+                console.log(r)
+            }
+        })
+
+        this.setData({
+            notification: false
+        })
+    },
+    addBanner() {
+        app.navigate2({
+            url: "/subpackage/banners/newAd?lid=" + this.data.id
+        })
+    },
+    mike() {
+        app.navigate2({
+            url: "/pages/page/mike"
+        })
+    },
+    moment() {
+        var that = this
+
+        var now = new Date()
+        var minDate = now.setDate(now.getDate() - 1)
+
+        app.showModal({
+            confirmText: 'MODAL_OK',
+            content: 'MARKETING_MODAL1_CONTENT',
+            placeholderText: 'placeholderText',
+            showCancel: false,
+            title: 'MARKETING_MODAL1_TITLE',
+            success: () => {
+                var cal = {
+                    monthNames: that.data.itemsCalendar.options.monthNames,
+                    monthNamesShort: that.data.itemsCalendar.options.monthNamesShort,
+                    dayNames: that.data.itemsCalendar.options.dayNames,
+                    dayNamesShort: that.data.itemsCalendar.options.dayNamesShort,
+                    minDate,
+                    closeOnSelect: false,
+                    onDayClick: (year, month, day) => {
+                        app.loading()
+ 
+                        month = month + 1
+                        if (month < 10) {
+                            month = '0' + month
+                        }
+                        app.callApi({
+                            "url": "object=Listing&action=checkDateMoment&date=" + year + "-" + month + "-" + day + "&lid=" + that.data.id,
+                            success(resPrepaid) {
+                                app.loading(false)
+                                if (resPrepaid.data.success){
+                                    app.showModal({
+                                        confirmText: 'MODAL_OK',
+                                        showCancel: false,
+                                        content: 'MARKETING_MODAL2_CONTENT',
+                                        placeholderText: 'placeholderText',
+                                        title: 'MARKETING_MODAL2_TITLE',
+                                        success: () => {
+                                            resPrepaid.data.obj.prepaid = JSON.parse(resPrepaid.data.obj.prepaid)
+                                            wx.requestPayment({
+                                                timeStamp: resPrepaid.data.obj.prepaid.timeStamp,
+                                                nonceStr: resPrepaid.data.obj.prepaid.nonceStr,
+                                                package: resPrepaid.data.obj.prepaid.package,
+                                                signType: 'MD5',
+                                                paySign: resPrepaid.data.obj.prepaid.paySign,
+                                                success() {
+                                                    app.showModal({
+                                                      confirmColor: 'confirmColor',
+                                                      confirmText: 'MODAL_OK',
+                                                      content: 'MARKETING_THX_BUYING_MOMENT',
+                                                      showCancel: false,
+                                                      title: 'title',
+                                                      success: () => {
+                                                          app.navigate2({
+                                                            url: '/pages/index/index'
+                                                          })
+                                                      },
+                                                    })
+                                                }
+                                            })
+                                        }
+                                    })
+                                } else {
+                                    app.modalError(resPrepaid.data.message)
+                                }
+                            }
+                        })
+                    }
+                }
+                $wuxCalendar().open(cal)
+            },
+        })
+    },
+    /**
+     * Lifecycle function--Called when page load
+     */
+    onLoad: function (options) {
+        var that = this
+
+        this.setData({
+            type: options.type,
+            id: options.id
+        })
+
+        user.getUser(userData => {
+            that.setData({
+                user: userData
+            })
+        })
+    },
+
+    /**
+     * Lifecycle function--Called when page is initially rendered
+     */
+    onReady: function () {
+
+    },
+
+    /**
+     * Lifecycle function--Called when page show
+     */
+    onShow: function () {
+
+    },
+
+    /**
+     * Lifecycle function--Called when page hide
+     */
+    onHide: function () {
+
+    },
+
+    /**
+     * Lifecycle function--Called when page unload
+     */
+    onUnload: function () {
+
+    },
+
+    /**
+     * Page event handler function--Called when user drop down
+     */
+    onPullDownRefresh: function () {
+
+    },
+
+    /**
+     * Called when page reach bottom
+     */
+    onReachBottom: function () {
+
+    },
+
+    /**
+     * Called when user click on the top right corner to share
+     */
+    onShareAppMessage: function () {
+
+    }
+})

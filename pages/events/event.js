@@ -59,11 +59,6 @@ Page({
             currentTab: event.currentTarget.dataset.tab
         })
     },
-    postReview: function () {
-        app.navigate2({
-            url: '../addListing/addListing?review&id=' + this.data.event.id
-        })
-    },
     showPicture: function (e) {
         var urls = [];
         var index = e.currentTarget.dataset.index

@@ -12,8 +12,8 @@ Page({
         ticket: null,
         load: true,
         matrix: false,
-        ln:{
-            addStaff:"TICKET_ADD_STAFF"
+        ln: {
+            addStaff: "TICKET_ADD_STAFF"
         }
     },
     showQr: function () {
@@ -133,8 +133,8 @@ Page({
                     })
                 }
             },
-            fail: function (res) { },
-            complete: function (res) { },
+            fail: function (res) {},
+            complete: function (res) {},
         })
     },
     moderations(e) {
@@ -228,10 +228,12 @@ Page({
                             matrix: true
                         })
                     }
+                    app.loading()
                     app.callApi({
                         url: url,
                         success: function (res) {
                             res.data.obj.nb = 1
+                            app.loading(false)
                             that.setData({
                                 ticket: res.data.obj,
                             })
@@ -301,8 +303,8 @@ Page({
             title: 'Wallet',
             imageUrl: '/pictures/menu/wallet.png',
             path: '/pages/tickets/tikets',
-            success: function (res) { },
-            fail: function (res) { }
+            success: function (res) {},
+            fail: function (res) {}
         }
     },
     onShareTimeline: function () {
@@ -310,8 +312,8 @@ Page({
             title: 'Wallet',
             imageUrl: '/pictures/menu/wallet.png',
             path: '/pages/tickets/tikets',
-            success: function (res) { },
-            fail: function (res) { }
+            success: function (res) {},
+            fail: function (res) {}
         }
     }
 })

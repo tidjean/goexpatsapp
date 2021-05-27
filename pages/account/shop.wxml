@@ -1,4 +1,4 @@
-<wux-notification id="wux-notification" />
+ 
 <cu-custom bgColor="bg-market" isCustom><view slot="content">{{shopName}}</view></cu-custom>
 
 <login display="{{login}}" content="LOGIN_TO_BUY" quit />

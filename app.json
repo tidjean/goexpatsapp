@@ -43,7 +43,8 @@
         "pages/account/notifications",
         "pages/classifieds/sells",
         "pages/page/mike",
-        "pages/reviews/review_post"
+        "pages/reviews/review_post",
+        "pages/addListing/marketing"
     ],
     "subpackages": [
         {

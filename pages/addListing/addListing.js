@@ -93,7 +93,11 @@ Page({
             //clean event information
             if (s.type == 'review') {
                 var s = wx.getStorageSync('dataPost')
-                reviewService.postReview(s)
+                reviewService.postReview(s, id => {
+                    app.navigate2({
+                        url: '/pages/addListing/marketing?type=review&id=' + id
+                    })
+                })
             } else {
                 if (s.type == 'event') {
                     switch (s.jr_multidayevent) {

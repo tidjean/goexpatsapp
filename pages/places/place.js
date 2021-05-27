@@ -193,11 +193,6 @@ Page({
             url: '../' + where + '/' + where
         })
     },
-    postReview: function () {
-        app.navigate2({
-            url: '../addListing/addListing?review&id=' + this.data.place.id + '&review=1'
-        })
-    },
     searchTag: function (event) {
         app.navigate2({
             url: '../places/places?tag=' + event.currentTarget.dataset.value

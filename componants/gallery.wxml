@@ -1,4 +1,4 @@
-<view class="gal" data-url="{{gal.link}}" bindtap="goTo" bindlongtap="adminGal">
+<view wx:if="{{gal}}" class="gal" data-url="{{gal.link}}" bindtap="goTo" bindlongtap="adminGal">
     <view class="bar bg-white text-center">
         {{gal.title}}
     </view>

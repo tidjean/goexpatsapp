@@ -1,4 +1,4 @@
-<wux-notification id="wux-notification" />
+ 
 <cu-custom isCustom bgColor="bg-blue"></cu-custom>
 <menu></menu>
 <login display="{{login}}" content="LOGIN_ACCESS_WALLET" />

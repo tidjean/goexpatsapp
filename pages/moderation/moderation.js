@@ -102,6 +102,42 @@ Page({
             })
         })
     },
+    refoundMoment(e) {
+        var that = this
+        var tid = e.currentTarget.dataset.tid
+        app.loading()
+        app.callApi({
+            url: 'object=listing&action=refoundMoment&tid=' + tid,
+            success(res) {
+                app.loading(false)
+                if (res.data.success) {
+                    that.getModeration()
+                } else {
+                    app.showModal({
+                        title: "MODAL_ERROR",
+                        content: res.data.message,
+                        showCancel: false,
+                        confirmText: "MODAL_OK",
+                        success: function () {
+                            that.getModeration()
+                        }
+                    })
+                }
+            }
+        })
+    },
+    confirmMoment(e) {
+        var that = this
+        var id = e.currentTarget.dataset.id
+        app.loading()
+        app.callApi({
+            url: 'object=listing&action=confirmMoment&id=' + id,
+            success(res) {
+                app.loading(false)
+                that.getModeration()
+            }
+        })
+    },
     /**
      * Lifecycle function--Called when page load
      */

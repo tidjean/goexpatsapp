@@ -1,4 +1,4 @@
-<wux-notification id="wux-notification" />
+ 
 <menu></menu>
 <loading show="{{showLoading}}"></loading>
 

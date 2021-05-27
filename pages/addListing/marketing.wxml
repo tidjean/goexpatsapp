@@ -1,0 +1,90 @@
+<cu-custom bgColor="bg-blue" isCustom>
+    <view slot="content">
+        <ln key="COMMON_SUCCESS"></ln>
+    </view>
+</cu-custom>
+<menu noShare="{{false}}"></menu>
+<wux-calendar id="wux-calendar" />
+
+<view class="separator"></view>
+
+<view class="cu-modal {{notification?'show':''}}">
+    <view class="cu-dialog">
+        <view class="cu-bar bg-white justify-end">
+            <view class="content">
+                <ln key="NOTIFICATION_RECEIVE_NOTIFICATION"></ln>
+            </view>
+        </view>
+        <view class="padding-xl">
+            <ln wx:if="{{user.isModerated}}" key="NOTIFICATION_THX_MODERATED"></ln>
+            <ln wx:else key="NOTIFICATION_THX"></ln>
+
+        </view>
+        <view class="bg-white justify-end padding">
+            <view class="content">
+                <button class="cu-btn round bg-blue response" bindtap="notif">
+                    <ln key="NOTIFICATION_OK"></ln>
+                </button>
+            </view>
+        </view>
+    </view>
+</view>
+
+<view class="container">
+    <loading show="{{showLoading}}"></loading>
+
+    <bulle>
+        <view class="cu-steps">
+            <view class="cu-item text-blue">
+                <text class="num"></text>
+                <ln key="ADDLISTING_MAIN_INFOS"></ln>
+            </view>
+            <view class="cu-item text-blue">
+                <text class="num text-blue"></text>
+                <ln key="ADDLISTING_EXTRA_INFOS"></ln>
+            </view>
+            <view class="cu-item text-blue" wx:if="{{type == 'event'}}">
+                <text class="num"></text>
+                <ln key="ADDLISTING_LOCATION"></ln>
+            </view>
+            <view class="cu-item text-blue">
+                <text class="num"></text>
+                <ln key="ADDLISTING_COMPLETED"></ln>
+            </view>
+        </view>
+    </bulle>
+    <bulle padding>
+        <view class="padding">
+            <ln wx:if="{{user.isModerated}}" key="NOTIFICATION_THX_MODERATED"></ln>
+            <ln wx:else key="NOTIFICATION_THX"></ln>
+        </view>
+    </bulle>
+
+    <view wx:if="{{type != 'review'}}">
+
+        <bulle padding>
+            <view class="padding-bottom">
+                <ln key="MARKETING_SELL_BANNER_TEXT"></ln>
+            </view>
+            <button class="cu-btn bg-blue round response" bindtap="addBanner">
+                <ln key="MARKETING_SELL_BANNER_BUTTON"></ln>
+            </button>
+        </bulle>
+        <bulle padding wx:if="{{marketing}}">
+            <view class="padding-bottom">
+                <ln key="MARKETING_SELL_MOMENT_TEXT"></ln>
+            </view>
+            <button class="cu-btn bg-blue round response" bindtap="moment">
+                <ln key="MARKETING_SELL_MOMENT_BUTTON"></ln>
+            </button>
+        </bulle>
+        <bulle padding>
+            <view class="padding-bottom">
+                <ln key="MARKETING_CONTACT_MIKE_TEXT"></ln>
+            </view>
+            <button class="cu-btn bg-blue round response" bindtap="mike">
+                <ln key="MARKETING_CONTACT_MIKE_BUTTON"></ln>
+            </button>
+        </bulle>
+    </view>
+</view>

@@ -1,4 +1,4 @@
-<wux-notification id="wux-notification" />
+ 
 <cu-custom isCustom isFull></cu-custom>
 <menu noShare="{{place.state}}"></menu>
 <reviewNotification showNoNotification="{{showNoNotification}}" askNotification="{{askNotification}}">

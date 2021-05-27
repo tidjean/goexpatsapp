@@ -1,5 +1,15 @@
 var app = getApp()
 
+function get(id, fnExec = function () { }) {
+    app.callApi({
+        url: 'object=listing&action=get&id=' + id,
+        success: function (res) {
+            app.loading(false)
+            fnExec(res.data.obj)
+        }
+    })
+}
+
 function getModeration(fnExec = function () { }) {
     app.callApi({
         url: 'object=listing&action=getModeration',
@@ -77,6 +87,7 @@ function search(query, fnExec = function () { }) {
     })
 }
 
+module.exports.get = get
 module.exports.getModeration = getModeration
 module.exports.claim = claim
 module.exports.moderateClaim = moderateClaim

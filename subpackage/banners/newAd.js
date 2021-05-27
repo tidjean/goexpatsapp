@@ -207,7 +207,6 @@ Page({
     search(e) {
         var that = this
         listingService.search(e.detail.value, results => {
-            console.log(results)
             var r = results['places'].concat(results['events'])
             that.setData({
                 results: r
@@ -318,6 +317,15 @@ Page({
      */
     onLoad: function (options) {
         var that = this
+
+        if (typeof options.lid != 'undefined'){
+            listingService.get(options.lid, listing => {
+                that.data.a.link = listing
+                that.setData({
+                    a: that.data.a
+                })
+            })
+        }
 
         app.loading()
         var a = {

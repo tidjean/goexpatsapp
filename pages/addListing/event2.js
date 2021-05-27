@@ -54,8 +54,8 @@ Page({
                             }
                         })
                     } else {
-                        that.setData({
-                            notification: true
+                        app.navigate2({
+                            url: '/pages/addListing/marketing?type=event&id=' + s.id
                         })
                     }
                 })
@@ -74,8 +74,8 @@ Page({
                             }
                         })
                     } else {
-                        that.setData({
-                            notification: true
+                        app.navigate2({
+                            url: '/pages/addListing/marketing?type=event&id=' + r.obj.id
                         })
                     }
                 })

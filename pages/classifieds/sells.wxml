@@ -1,4 +1,4 @@
-<wux-notification id="wux-notification" />
+ 
 <cu-custom bgColor="bg-market" isCustom>
 	<view slot="content" bindtap="showApps">
 		{{appTitle}} Market <text class="cuIcon-unfold"></text>

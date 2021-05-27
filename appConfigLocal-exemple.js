@@ -30,8 +30,8 @@ var conf = {
     {
         "appId": "wx9ae6e746c855d2ad",
         "name": "Qingdao"
-    }
-    ]
+    }],
+    marketing:true
 }
 
 module.exports.conf = conf;

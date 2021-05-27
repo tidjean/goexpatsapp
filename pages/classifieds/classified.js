@@ -39,11 +39,6 @@ Page({
 			})
 		}
 	},
-	postReview: function () {
-		app.navigate2({
-			url: '../addListing/addListing?review&id=' + this.data.classified.id
-		})
-	},
 	copyMail: function () {
 		wx.setClipboardData({
 			data: this.data.classified.jr_emailci,

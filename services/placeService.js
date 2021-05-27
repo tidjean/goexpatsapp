@@ -69,11 +69,11 @@ function add(fnExec = function () { }) {
                     var mediaService = require('mediaService.js')
                     mediaService.queueAddImage(res.data.obj.id, 0, 'listing', images, 0, () => {
                         app.loading(false)
-                        fnExec()
+                        fnExec(res.data.obj)
                     })
                 } else {
                     app.loading(false)
-                    fnExec()
+                    fnExec(res.data.obj)
                 }
             } else {
                 app.loading(false)
