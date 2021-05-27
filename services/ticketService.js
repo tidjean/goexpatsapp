@@ -272,8 +272,36 @@ function payOnwer(id, fnExec = function () { }) {
         }
     })
 }
+
+function changeOwner(tid, uid, matrix, fnExec = function (){}){
+    app.loading()
+    app.callApi({
+        url: 'object=ticket&action=changeOwner&tid=' + tid + '&uid=' + uid + '&matrix=' + matrix,
+        success: function (res) {
+            if (res.data.success) {
+                fnExec()
+            } else {
+                app.showModal({
+                    title: "MODAL_ERROR",
+                    content: res.data.message,
+                    showCancel: false,
+                    confirmText: "MODAL_OK",
+                    success: function () {
+                        app.navigate2({
+                            url: '/pages/tickets/tikets',
+                        })
+                    }
+                })
+            }
+        },
+        complete: function () {
+            app.loading(false)
+        },
+    })
+}
 module.exports.buy = buy
 module.exports.claim = claim
 module.exports.create = create
 module.exports.refound = refound
 module.exports.payOnwer = payOnwer
+module.exports.changeOwner = changeOwner

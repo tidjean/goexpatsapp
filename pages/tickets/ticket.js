@@ -1,5 +1,5 @@
 // pages/tickets/ticket.js
-var user = require('../../services/user.js')
+var userService = require('../../services/user.js')
 var ticketService = require('../../services/ticketService.js')
 var app = getApp()
 
@@ -190,6 +190,43 @@ Page({
             that.getTicket()
         })
     },
+    ShowsearchUser() {
+        this.setData({
+            displayUserSearch: true
+        })
+    },
+    searchUser(e) {
+        var that = this
+        userService.search(e.detail.value, results => {
+            that.setData({
+                resultsUser: results
+            })
+        })
+    },
+    selectUser(e) {
+        var that = this
+        var uid = e.currentTarget.dataset.val
+        var matrix = that.data.matrix ? 1 : 0
+        ticketService.changeOwner(that.data.ticket.id, uid, matrix, () => {
+            app.callApi({
+                url: 'object=ticket&action=get&id=' + that.data.ticket.id + '&matrix=' + matrix,
+                success: function (res) {
+                    res.data.obj.nb = 1
+                    app.loading(false)
+                    that.setData({
+                        ticket: res.data.obj,
+                    })
+                    that.onClose()
+                }
+            })
+        })
+    },
+
+    onClose() {
+        this.setData({
+            displayUserSearch: false,
+        })
+    },
     /**
      * 生命周期函数--监听页面加载
      */
@@ -208,7 +245,7 @@ Page({
             })
         })
 
-        user.getUser(function (userData) {
+        userService.getUser(function (userData) {
             that.setData({
                 user: userData
             })
@@ -223,7 +260,7 @@ Page({
                     })
                     var url = 'object=ticket&action=get&id=' + options.id
                     if (typeof options.mid != 'undefined') {
-                        url += 'object=ticket&action=get&id=' + options.mid + '&matrix=1'
+                        url = 'object=ticket&action=get&id=' + options.mid + '&matrix=1'
                         that.setData({
                             matrix: true
                         })

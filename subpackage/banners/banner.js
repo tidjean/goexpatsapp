@@ -224,7 +224,6 @@ Page({
     searchUser(e) {
         var that = this
         userService.search(e.detail.value, results => {
-            console.log(results)
             that.setData({
                 resultsUser: results
             })
@@ -233,7 +232,8 @@ Page({
     selectUser(e) {
         var that = this
         var uid = e.currentTarget.dataset.val
-        that.data.banner.uid = uid
+        console.log(uid)
+        that.data.banner.user_id = uid
         that.setData({
             banner: that.data.banner
         })
