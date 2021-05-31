@@ -119,6 +119,8 @@
 				<art index wx:elif="{{f.ctype == 'article'}}" art="{{f}}"></art>
 				<review index click border wx:elif="{{f.ctype == 'review'}}" art="{{f}}"></review>
 				<event art="{{f}}" wx:elif="{{f.ctype == 'event'}}"></event>
+
+				<!-- fellow official account -->
 				<view wx:elif="{{f.ctype == 'offical-account'}}" class="cu-card article"
 					bindtap="goFellow">
 					<view class="cu-item shadow">
@@ -134,6 +136,22 @@
 						</view>
 					</view>
 				</view>
+
+				<!-- change status -->
+				<view wx:elif="{{f.ctype == 'user-status'}}" class="cu-card case"
+					bindtap="goFellow">
+					<view class="cu-item shadow">
+						<view class="title">
+							<view class="text-cut">
+								<ln key="API_MODERATION_USER_STATUS_MORATED_TITLE"></ln>
+							</view>
+						</view>
+						<view class="content padding">
+							<ln key="API_MODERATION_USER_STATUS_MORATED_CONTENT"></ln>
+						</view>
+					</view>
+				</view>
+
 			</view>
 			<view class="separator"></view>
 

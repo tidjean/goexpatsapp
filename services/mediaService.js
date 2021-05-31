@@ -93,6 +93,7 @@ function queueAddImage(lid, rid, type, images, i, fnExec = function () { }, mode
     if (i < images.length) {
         addMedia(lid, rid, type, images[i], q => {
             q.onProgressUpdate(res => {
+                app.loading(false)
                 if (res.progress == 100) {
                     var j = i + 1
                     wx.showToast({
