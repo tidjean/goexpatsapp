@@ -339,7 +339,7 @@ Page({
         return {
             title: 'Wallet',
             imageUrl: '/pictures/menu/wallet.png',
-            path: '/pages/tickets/tikets',
+            path: '/pages/tickets/tickets',
             success: function (res) {},
             fail: function (res) {}
         }
@@ -348,7 +348,7 @@ Page({
         return {
             title: 'Wallet',
             imageUrl: '/pictures/menu/wallet.png',
-            path: '/pages/tickets/tikets',
+            path: '/pages/tickets/tickets',
             success: function (res) {},
             fail: function (res) {}
         }

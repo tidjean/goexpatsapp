@@ -471,8 +471,8 @@ Total : 515 files,  31331 codes, 3387 comments, 4421 blanks, all 39139 lines
 | [pages/tickets/scan.json](/pages/tickets/scan.json) | JSON | 3 | 0 | 0 | 3 |
 | [pages/tickets/ticket.js](/pages/tickets/ticket.js) | JavaScript | 238 | 28 | 16 | 282 |
 | [pages/tickets/ticket.json](/pages/tickets/ticket.json) | JSON | 5 | 0 | 0 | 5 |
-| [pages/tickets/tikets.js](/pages/tickets/tikets.js) | JavaScript | 166 | 35 | 17 | 218 |
-| [pages/tickets/tikets.json](/pages/tickets/tikets.json) | JSON | 5 | 0 | 0 | 5 |
+| [pages/tickets/tickets.js](/pages/tickets/tickets.js) | JavaScript | 166 | 35 | 17 | 218 |
+| [pages/tickets/tickets.json](/pages/tickets/tickets.json) | JSON | 5 | 0 | 0 | 5 |
 | [pictures/buttons/bwarrow.svg](/pictures/buttons/bwarrow.svg) | XML | 1 | 0 | 0 | 1 |
 | [pictures/buttons/charity_arrow.svg](/pictures/buttons/charity_arrow.svg) | XML | 1 | 0 | 0 | 1 |
 | [pictures/buttons/login.svg](/pictures/buttons/login.svg) | XML | 1 | 0 | 0 | 1 |

@@ -86,5 +86,13 @@
                 <ln key="MARKETING_CONTACT_MIKE_BUTTON"></ln>
             </button>
         </bulle>
+        <bulle padding wx:if="{{type == 'event' || type == 'place'}}">
+            <view class="padding-bottom">
+                <ln key="MARKETING_ADD_TICKET_TITLE"></ln>
+            </view>
+            <button class="cu-btn bg-blue round response" bindtap="mike">
+                <ln key="MARKETING_ADD_TICKET_BUTTON"></ln>
+            </button>
+        </bulle>
     </view>
 </view>

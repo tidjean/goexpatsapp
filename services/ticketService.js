@@ -130,7 +130,7 @@ function claim(mid, claimLeft) {
                                                             confirmText: "MODAL_OK",
                                                             success: function () {
                                                                 app.navigate2({
-                                                                    url: '/pages/tickets/tikets',
+                                                                    url: '/pages/tickets/tickets',
                                                                 })
                                                             }
                                                         })
@@ -141,8 +141,8 @@ function claim(mid, claimLeft) {
                                     })
                                 }
                             },
-                            fail: function (res) { },
-                            complete: function (res) { },
+                            fail: function (res) {},
+                            complete: function (res) {},
                         })
                     }
                 }
@@ -151,7 +151,7 @@ function claim(mid, claimLeft) {
     })
 }
 
-function create(ticket, fnExec) {
+function create(ticket, fnExec = function () {}) {
     app.loading()
     if (ticket.type == 'addpoint') {
         ticket.quantity = -1
@@ -167,17 +167,13 @@ function create(ticket, fnExec) {
                 url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=ticket&action=addPicture&mid=' + res.data.obj.id,
                 filePath: ticket.image[0],
                 name: 'file',
-                success: function (res) {
+                success: function (resP) {
                     app.loading(false)
-                    var data = JSON.parse(res.data)
+                    var data = JSON.parse(resP.data)
                     if (data.success == false) {
-                        app.modalError(res.data.message)
+                        app.modalError(resP.data.message)
                     } else {
-                        var page = getCurrentPages()[getCurrentPages().length - 1]
-                        page.setData({
-                            notification: true,
-                            redirection: '/pages/tickets/tikets'
-                        })
+                        fnExec(res.data.obj)
                     }
                 },
             })
@@ -185,7 +181,7 @@ function create(ticket, fnExec) {
     })
 }
 
-function refound(tid, fnExec = function () { }) {
+function refound(tid, fnExec = function () {}) {
     app.loading()
     app.callApi({
         url: 'object=ticket&action=refound&tid=' + tid,
@@ -200,7 +196,7 @@ function refound(tid, fnExec = function () { }) {
                     confirmText: "MODAL_OK",
                     success: function () {
                         app.navigate2({
-                            url: '/pages/tickets/tikets',
+                            url: '/pages/tickets/tickets',
                         })
                     }
                 })
@@ -212,7 +208,7 @@ function refound(tid, fnExec = function () { }) {
     })
 }
 
-function payOnwer(id, fnExec = function () { }) {
+function payOnwer(id, fnExec = function () {}) {
     app.loading()
     app.callApi({
         url: 'object=ticket&action=prePayOwner&id=' + id,
@@ -255,7 +251,10 @@ function payOnwer(id, fnExec = function () { }) {
                             })
                         }
                     }
-                }, [[], [res.data.price]])
+                }, [
+                    [],
+                    [res.data.price]
+                ])
             } else {
                 app.showModal({
                     title: "MODAL_ERROR",
@@ -264,7 +263,7 @@ function payOnwer(id, fnExec = function () { }) {
                     confirmText: "MODAL_OK",
                     success: function () {
                         app.navigate2({
-                            url: '/pages/tickets/tikets',
+                            url: '/pages/tickets/tickets',
                         })
                     },
                 })
@@ -273,7 +272,7 @@ function payOnwer(id, fnExec = function () { }) {
     })
 }
 
-function changeOwner(tid, uid, matrix, fnExec = function (){}){
+function changeOwner(tid, uid, matrix, fnExec = function () {}) {
     app.loading()
     app.callApi({
         url: 'object=ticket&action=changeOwner&tid=' + tid + '&uid=' + uid + '&matrix=' + matrix,
@@ -288,7 +287,7 @@ function changeOwner(tid, uid, matrix, fnExec = function (){}){
                     confirmText: "MODAL_OK",
                     success: function () {
                         app.navigate2({
-                            url: '/pages/tickets/tikets',
+                            url: '/pages/tickets/tickets',
                         })
                     }
                 })

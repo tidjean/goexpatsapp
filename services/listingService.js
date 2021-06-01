@@ -1,6 +1,7 @@
 var app = getApp()
 
 function get(id, fnExec = function () { }) {
+    app.loading()
     app.callApi({
         url: 'object=listing&action=get&id=' + id,
         success: function (res) {

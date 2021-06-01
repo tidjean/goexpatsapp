@@ -43,7 +43,7 @@ Page({
                                 confirmText: 'MODAL_OK',
                                 success: function () {
                                     app.navigate2({
-                                        url: '/pages/tickets/tikets'
+                                        url: '/pages/tickets/tickets'
                                     })
                                 }
                             })
@@ -55,7 +55,7 @@ Page({
                                 confirmText: "MODAL_OK",
                                 success: function () {
                                     app.navigate2({
-                                        url: '/pages/tickets/tikets'
+                                        url: '/pages/tickets/tickets'
                                     })
                                 },
                             })

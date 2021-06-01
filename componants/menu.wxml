@@ -163,7 +163,7 @@
             <button class="cu-btn cuIcon-add {{market? 'marketColor':'bg-blue'}} shadow"></button>
             <ln key="COMMON_ADD"></ln>
         </view>
-        <navigator open-type="redirect" class="action text-gray" url="/pages/tickets/tikets" wx:if="{{!market}}">
+        <navigator open-type="redirect" class="action text-gray" url="/pages/tickets/tickets" wx:if="{{!market}}">
             <view class="cuIcon-pay">
                 <!-- <view class="cu-tag badge">99</view> -->
             </view>
@@ -341,7 +341,7 @@
                 </navigator>
             </view>
             <view class="cu-item text-center">
-                <navigator open-type="redirect" class="content" url="/pages/tickets/tikets">
+                <navigator open-type="redirect" class="content" url="/pages/tickets/tickets">
                     <text class="cuIcon-pay text-blue"></text>
                     <ln class="text-grey" key="MENU_WALLET"></ln>
                 </navigator>

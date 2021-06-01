@@ -3,6 +3,7 @@ import {
 } from '../../dist/index'
 var user = require('../../services/user.js')
 var ticketService = require('../../services/ticketService.js')
+var listingService = require('../../services/listingService.js')
 var app = getApp()
 
 Page({
@@ -35,7 +36,8 @@ Page({
             point: "TICKET_POINT_GET",
             price: "TICKET_PRICE",
             write: "TICKET_WRITE_HERE"
-        }
+        },
+        displayContent: false
     },
     onChangeType(e) {
         var that = this
@@ -149,6 +151,40 @@ Page({
             }
         })
     },
+    showContent() {
+        this.setData({
+            displayContent: true
+        })
+    },
+    search(e) {
+        var that = this
+        listingService.search(e.detail.value, results => {
+            var r = results['places'].concat(results['events']).concat(results['classifieds']).concat(results['articles'])
+            that.setData({
+                results: r,
+                query: e.detail.value
+            })
+        })
+    },
+    selectListing(e) {
+        var that = this
+        var item = e.currentTarget.dataset.val
+
+        that.setData({
+            listing: item,
+            displayContent: false
+        })
+    },
+    createPlace() {
+        app.navigate2({
+            url: "/pages/addListing/addListing?type=place"
+        })
+    },
+    createEvent() {
+        app.navigate2({
+            url: "/pages/addListing/addListing?type=event"
+        })
+    },
     formSubmit() {
         var that = this
         var ticket = that.data.ticket
@@ -192,21 +228,24 @@ Page({
                         confirmText: "MODAL_OK",
                         showCancel: false
                     })
-                }, [[], [fields.join(', ')]])
+                }, [
+                    [],
+                    [fields.join(', ')]
+                ])
             } else if (ticket.quantity != '' && ticket.quantity != -1 && parseInt(ticket.ticket_qttperuser) > parseInt(ticket.quantity)) {
                 app.modalError("MODAL_QTY_CONNOT_SUP_TOTAL")
             } else {
                 if (ticket.price > 0) {
                     ticket.price = ticket.price / 100
                 }
-                if (typeof ticket.related_entry != 'undefined') {
-                    ticketService.create(ticket)
-                } else {
-                    wx.setStorageSync('ticket', ticket)
+
+                ticket.related_entry = that.data.listing.id
+
+                ticketService.create(ticket, t => {
                     app.navigate2({
-                        url: 'addTicket2',
+                        url: '/pages/addListing/marketing?type=ticket&id=' + t.id
                     })
-                }
+                })
             }
         }
     },
@@ -265,6 +304,16 @@ Page({
             ticket.related_entry = options.lid
             that.setData({
                 ticket
+            })
+            listingService.get(options.lid, obj => {
+                that.setData({
+                    listing:obj,
+                    displayContent:false
+                })
+            })
+        } else {
+            that.setData({
+                displayContent:true
             })
         }
     },

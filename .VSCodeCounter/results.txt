@@ -609,8 +609,8 @@ Files
 | d:\tianjin\pages\tickets\scan.json                           | JSON       |          3 |          0 |          0 |          3 |
 | d:\tianjin\pages\tickets\ticket.js                           | JavaScript |        238 |         28 |         16 |        282 |
 | d:\tianjin\pages\tickets\ticket.json                         | JSON       |          5 |          0 |          0 |          5 |
-| d:\tianjin\pages\tickets\tikets.js                           | JavaScript |        166 |         35 |         17 |        218 |
-| d:\tianjin\pages\tickets\tikets.json                         | JSON       |          5 |          0 |          0 |          5 |
+| d:\tianjin\pages\tickets\tickets.js                           | JavaScript |        166 |         35 |         17 |        218 |
+| d:\tianjin\pages\tickets\tickets.json                         | JSON       |          5 |          0 |          0 |          5 |
 | d:\tianjin\pictures\buttons\bwarrow.svg                      | XML        |          1 |          0 |          0 |          1 |
 | d:\tianjin\pictures\buttons\charity_arrow.svg                | XML        |          1 |          0 |          0 |          1 |
 | d:\tianjin\pictures\buttons\login.svg                        | XML        |          1 |          0 |          0 |          1 |

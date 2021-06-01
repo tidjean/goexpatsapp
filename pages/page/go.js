@@ -21,7 +21,7 @@ Page({
             })
         } else if (typeof options.type != 'undefined' && options.type == 'ticket') {
             wx.redirectTo({
-                url: '/pages/tickets/tikets'
+                url: '/pages/tickets/tickets'
             })
         } else {
             app.callApi({
