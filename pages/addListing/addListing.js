@@ -3,6 +3,7 @@ var classifiedService = require('../../services/classifiedService.js')
 var placeService = require('../../services/placeService.js')
 var reviewService = require('../../services/reviewService.js')
 var listingService = require('../../services/listingService.js')
+var l = require("../../services/languageService.js")
 
 import {
     $wuxCalendar
@@ -866,7 +867,8 @@ Page({
         listingService.search(e.detail.value, results => {
             var r = results['places'].concat(results['events']).concat(results['classifieds']).concat(results['articles'])
             that.setData({
-                results: r
+                results: r,
+                query: e.detail.value
             })
         })
     },
@@ -874,14 +876,32 @@ Page({
         var that = this
         var item = e.currentTarget.dataset.val
         var s = wx.getStorageSync('dataPost')
+
         s.ref = item
+        if (s.type == 'event') {
+            if (item == 'online') {
+                l._t('ADDLISTING_ONLINE_EVENT', str => {
+                    s.ref = {
+                        id:null,
+                        title:str
+                    }
+                    s.jr_eventlocation = 0
+                })
+            } else {
+                s.jr_eventlocation = item.id
+            }
+        }
         wx.setStorageSync('dataPost', s)
         that.setData({
             s
         })
         that.onClose()
     },
-    /////////EDITOR END
+    createPlace() {
+        app.navigate2({
+            url:"/pages/addListing/addListing?type=place"
+        })
+    },
 
     /**
      * 生命周期函数--监听页面加载
@@ -1062,7 +1082,7 @@ Page({
                                 s.jr_timestart = "12:00"
                         }
 
-                        if (s.type == 'review') {
+                        if (s.type == 'review' || s.type == 'event') {
                             that.setData({
                                 displayContent: true
                             })

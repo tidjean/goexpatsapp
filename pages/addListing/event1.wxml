@@ -15,10 +15,6 @@
             </view>
             <view class="cu-item">
                 <text class="num" data-index="3"></text>
-                <ln key="ADDLISTING_LOCATION"></ln>
-            </view>
-            <view class="cu-item">
-                <text class="num" data-index="4"></text>
                 <ln key="ADDLISTING_COMPLETED"></ln>
             </view>
         </view>

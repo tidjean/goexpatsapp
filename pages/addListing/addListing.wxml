@@ -30,7 +30,7 @@
 
         <view class="cu-modal {{displayContent?'show':''}}" style="top:{{CustomBar}}px;">
             <view class="cu-dialog margin-bottom margin-top-xl" catchtap>
-                <view class="cu-bar bg-white">
+                <view class="cu-bar bg-blue">
                     <view class="search-form round">
                         <text class="cuIcon-search"></text>
                         <input type="text" class="text-left" placeholder="Search" confirm-type="search"
@@ -75,6 +75,68 @@
         </view>
     </bulle>
 
+    <bulle title1="Location:" wx:if="{{s.type == 'event'}}">
+
+        <view class="cu-modal {{displayContent?'show':''}}" style="top:{{CustomBar}}px;">
+            <view class="cu-dialog margin-bottom margin-top-xl" catchtap>
+                <view class="cu-bar bg-blue">
+                    <view class="search-form round">
+                        <text class="cuIcon-search"></text>
+                        <input type="text" class="text-left" placeholder="Search" confirm-type="search"
+                            bindconfirm="search"></input>
+                    </view>
+                </view>
+                <view class="cu-list menu text-left">
+                    <view class="cu-item">
+                        <view class="content">
+                            <ln class="text-gray" key="ADDLISTING_CHOOSE_LOCATION_FOR_EVENT"></ln>
+                        </view>
+                    </view>
+                    <view class="cu-item">
+                        <view class="content">
+                            <button class="cu-btn round bg-blue response" bindtap="createPlace">
+                                <ln key="ADDLISTING_CREATE_LOCATION"><text wx:if="{{query}}">:"{{query}}"</text></ln>
+                            </button>
+                        </view>
+                    </view>
+                </view>
+                <view class="cu-list menu-avatar text-left">
+                    <view class="cu-item  solid-right"  catchtap="selectListing" data-val="online">
+                        <view class="cu-avatar radius margin-left cuIcon-service text-red ">
+                        </view>
+                        <view class="content text-gray">
+                            <ln data-action="online" key="ADDLISTING_ONLINE_EVENT"></ln>
+                        </view>
+                    </view>
+                    <view class="cu-item" wx:for="{{results}}" wx:key="*this" catchtap="selectListing"
+                        data-val="{{item}}">
+                        <view class="cu-avatar radius margin-left" style="background-image:url({{item.img}});">
+                        </view>
+                        <view class="content">
+                            <text class="text-gray"> {{item.title}}</text>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="cu-list  menu-avatar text-left" id="place">
+            <view class="cu-item itembutton">
+                <view class="content">
+                    <button bindtap="showContent" class="cu-btn round bg-blue cuIcon-searchlist">
+                        Select a place or
+                        event
+                    </button>
+                </view>
+            </view>
+            <view class="cu-item" wx:if="{{s.ref.title}}">
+                <view class="cu-avatar radius margin-left {{s.ref.id == null? 'cuIcon-service text-red':''}}" style="background-image:url({{s.ref.img}});">
+                </view>
+                <view class="content">
+                    <text class="text-gray">{{s.ref.title}}</text>
+                </view>
+            </view>
+        </view>
+    </bulle>
 
     <form bindsubmit="formSubmit">
         <bulle title1="ADDLISTING_BULLE_TITLE_DESCRIPTION">

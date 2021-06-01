@@ -1,4 +1,5 @@
 var app = getApp()
+var eventService = require('../../services/eventService.js')
 
 Page({
 
@@ -21,10 +22,21 @@ Page({
         s[e.currentTarget.dataset.name] = e.detail.value
         wx.setStorageSync('dataPost', s)
     },
-    validEvent3: function (e) {
-        app.navigate2({
-            url: 'event2'
-        })
+    validEvent3: function () {
+        var s = wx.getStorageSync('dataPost')
+        if (typeof s.id != 'undefined' && s.id > 0) {
+            eventService.edit(() => {
+                app.navigate2({
+                    url: '/pages/addListing/marketing?type=event&id=' + s.id
+                })
+            })
+        } else {
+            eventService.add((r) => {
+                app.navigate2({
+                    url: '/pages/addListing/marketing?type=event&id=' + r.obj.id
+                })
+            })
+        }
     },
     back() {
         wx.navigateBack({
@@ -58,35 +70,35 @@ Page({
     /**
      * Lifecycle function--Called when page is initially rendered
      */
-    onReady: function () { },
+    onReady: function () {},
 
     /**
      * Lifecycle function--Called when page show
      */
-    onShow: function () { },
+    onShow: function () {},
 
     /**
      * Lifecycle function--Called when page hide
      */
-    onHide: function () { },
+    onHide: function () {},
 
     /**
      * Lifecycle function--Called when page unload
      */
-    onUnload: function () { },
+    onUnload: function () {},
 
     /**
      * Page event handler function--Called when user drop down
      */
-    onPullDownRefresh: function () { },
+    onPullDownRefresh: function () {},
 
     /**
      * Called when page reach bottom
      */
-    onReachBottom: function () { },
+    onReachBottom: function () {},
 
     /**
      * Called when user click on the top right corner to share
      */
-    onShareAppMessage: function () { }
+    onShareAppMessage: function () {}
 })
