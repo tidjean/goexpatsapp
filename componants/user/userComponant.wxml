@@ -19,7 +19,7 @@
 				<view class="cu-item text-sm text-center">
 					<text class="ownerName text-back text-xl">{{user.name}}</text>
 				</view>
-				<view class="cu-item" wx:if="{{isAdmin}}">
+				<view class="cu-item autoscrool" wx:if="{{isAdmin}}">
 					<view class="padding-top-sm">
 						<view class="cu-tag round {{(group.in) ? 'bg-yellow':'line-yellow'}} margin-bottom-sm" wx:for="{{user.groups}}" wx:key="id"
 							wx:for-item="group" catchtap="editGroups" data-group="{{group.id}}" data-value="{{group.in}}">{{group.title}}</view>

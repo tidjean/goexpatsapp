@@ -6,6 +6,10 @@
     margin-top: 20px;
 }
 
+.message-text {
+    word-break: break-word;
+}
+
 .message {
     margin-bottom: 20px;
 }

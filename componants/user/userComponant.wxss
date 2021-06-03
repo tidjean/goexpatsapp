@@ -15,3 +15,7 @@
         position: fixed;
         left: calc(50% - 32px);
 }
+
+.autoscrool {
+        overflow: auto;
+}

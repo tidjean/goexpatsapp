@@ -1,5 +1,7 @@
 var messageService = require('../../services/messageService.js')
+var listingService = require('../../services/listingService.js')
 var user = require('../../services/user.js')
+const languageService = require('../../services/languageService.js')
 var app = getApp()
 
 Page({
@@ -12,14 +14,13 @@ Page({
         messages: [],
         message: "",
         doInterval: true,
-        focus: true,
+        displayShare: false,
         showNoNotification: false,
         version: Math.floor((Math.random() * 100) + 1)
     },
     changeMessage(e) {
         this.setData({
-            message: e.detail.value,
-            focus: true
+            message: e.detail.value
         })
     },
     send() {
@@ -31,8 +32,7 @@ Page({
 
         this.setData({
             message: '',
-            messages: this.data.messages,
-            focus: true
+            messages: this.data.messages
         })
 
         wx.requestSubscribeMessage({
@@ -54,13 +54,10 @@ Page({
             }
         })
 
-        that.setData({
-            focus: true
-        })
-
         user.getUser(userData => {
             this.data.messages.push({
                 message,
+                type: 'text',
                 doInterval: false,
                 profile: "sender",
                 user: {
@@ -82,18 +79,64 @@ Page({
         messageService.sendMessage(uid, message, r => {
             that.setData({
                 doInterval: true,
-                focus: true
             })
         })
     },
-    unfocus() {
-        this.setData({
-            focus: false
+    copyMessage(e) {
+        wx.setClipboardData({
+            data: e.currentTarget.dataset.message,
         })
     },
-    infocus() {
+    sendMike() {
+        var that = this
+        that.setData({
+            message: "#mike"
+        })
+        that.send()
+
+        that.setData({
+            message: "MESSAGE_AFTER_SEND_QRCODE"
+        })
+        that.send()
+    },
+    share() {
         this.setData({
-            focus: true
+            displayShare: true
+        })
+    },
+    openImg(e){
+        wx.previewImage({
+          urls: [e.currentTarget.dataset.img],
+        })
+    },
+    closeShare() {
+        this.setData({
+            displayShare: false
+        })
+    },
+    search(e) {
+        var that = this
+        listingService.search(e.detail.value, results => {
+            var r = results['places'].concat(results['events']).concat(results['classifieds']).concat(results['articles'])
+            that.setData({
+                results: r,
+                query: e.detail.value
+            })
+        })
+    },
+    selectListing(e) {
+        var that = this
+        var item = e.currentTarget.dataset.val
+        that.setData({
+            message: "#share-" + item.id,
+            displayShare: false
+        })
+        that.send()
+    },
+    goShare(e) {
+        var lid = e.currentTarget.dataset.id
+        app.navigate2({
+            url: "/pages/page/go?id=" + lid
         })
     },
     /**
@@ -111,15 +154,10 @@ Page({
                 })
             } else {
                 messageService.getConversation(options.uid, messages => {
-                    for (var i = 0; i < messages.length; i++) {
-                        if (messages[i].profile == 'receiver') {
-                            var receiver = messages[i].user.name
-                            break
-                        }
-                    }
                     that.setData({
+                        isAdmin: userData.isAdmin,
                         messages,
-                        receiver,
+                        receiver: messages[0].user,
                         uid: options.uid
                     })
 
@@ -146,7 +184,6 @@ Page({
             }
         })
     },
-
     /**
      * Lifecycle function--Called when page is initially rendered
      */

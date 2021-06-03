@@ -33,7 +33,7 @@ Component({
      * Component methods
      */
     methods: {
-        goTo: function (event) {
+        goTo: function () {
             var that = this
 
             var pages = getCurrentPages()
@@ -84,14 +84,10 @@ Component({
                 }
             })
         },
-        contactSupport() {
-            var messageService = require('../services/messageService.js')
-            messageService.sendMessage(app.globalData.support, "Hello, I would like to create a ad campain.", () => {
-                app.navigate2({
-                    url: '/pages/messages/message?uid=' + app.globalData.support
-                })
+        addBanner() {
+            app.navigate2({
+                url:"subpackage/banners/newAd"
             })
-
         },
     },
     ready: function () {

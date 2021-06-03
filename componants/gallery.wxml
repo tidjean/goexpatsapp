@@ -13,7 +13,7 @@
             <ln key="BANNER_SPONSERED"></ln>
         </view>
 
-        <view class="fr" catchtap="contactSupport">
+        <view class="fr" catchtap="addBanner">
             <ln key="BANNER_CREATE_CAMPAIN"></ln>
         </view>
     </view>
