@@ -16,6 +16,7 @@ Page({
         id: 0,
         notification: false,
         showLoading: false,
+        display_date: false,
         itemsCalendar: {
             options: {
                 monthNames: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
@@ -54,9 +55,6 @@ Page({
 
         wx.requestSubscribeMessage({
             tmplIds,
-            complete(r) {
-                console.log(r)
-            }
         })
 
         this.setData({
@@ -75,10 +73,6 @@ Page({
     },
     moment() {
         var that = this
-
-        var now = new Date()
-        var minDate = now.setDate(now.getDate() - 1)
-
         app.showModal({
             confirmText: 'MODAL_OK',
             content: 'MARKETING_MODAL1_CONTENT',
@@ -86,65 +80,108 @@ Page({
             showCancel: false,
             title: 'MARKETING_MODAL1_TITLE',
             success: () => {
-                var cal = {
-                    monthNames: that.data.itemsCalendar.options.monthNames,
-                    monthNamesShort: that.data.itemsCalendar.options.monthNamesShort,
-                    dayNames: that.data.itemsCalendar.options.dayNames,
-                    dayNamesShort: that.data.itemsCalendar.options.dayNamesShort,
-                    minDate,
-                    closeOnSelect: false,
-                    onDayClick: (year, month, day) => {
-                        app.loading()
- 
-                        month = month + 1
-                        if (month < 10) {
-                            month = '0' + month
-                        }
-                        app.callApi({
-                            "url": "object=Listing&action=checkDateMoment&date=" + year + "-" + month + "-" + day + "&lid=" + that.data.id,
-                            success(resPrepaid) {
-                                app.loading(false)
-                                if (resPrepaid.data.success){
-                                    app.showModal({
-                                        confirmText: 'MODAL_OK',
-                                        showCancel: false,
-                                        content: 'MARKETING_MODAL2_CONTENT',
-                                        placeholderText: 'placeholderText',
-                                        title: 'MARKETING_MODAL2_TITLE',
-                                        success: () => {
-                                            resPrepaid.data.obj.prepaid = JSON.parse(resPrepaid.data.obj.prepaid)
-                                            wx.requestPayment({
-                                                timeStamp: resPrepaid.data.obj.prepaid.timeStamp,
-                                                nonceStr: resPrepaid.data.obj.prepaid.nonceStr,
-                                                package: resPrepaid.data.obj.prepaid.package,
-                                                signType: 'MD5',
-                                                paySign: resPrepaid.data.obj.prepaid.paySign,
-                                                success() {
-                                                    app.showModal({
-                                                      confirmColor: 'confirmColor',
-                                                      confirmText: 'MODAL_OK',
-                                                      content: 'MARKETING_THX_BUYING_MOMENT',
-                                                      showCancel: false,
-                                                      title: 'title',
-                                                      success: () => {
-                                                          app.navigate2({
-                                                            url: '/pages/index/index'
-                                                          })
-                                                      },
-                                                    })
-                                                }
-                                            })
-                                        }
-                                    })
-                                } else {
-                                    app.modalError(resPrepaid.data.message)
-                                }
-                            }
+                app.loading()
+                // SHOW THE MODAL WITH THE 7 NEXT AVAILABE DAYS
+                app.callApi({
+                    url: 'object=Listing&action=check7DaysMoment',
+                    success(res) {
+                        app.loading(false)
+
+                        that.setData({
+                            dates: res.data.obj,
+                            display_date: true,
+                            day7: null
                         })
                     }
-                }
-                $wuxCalendar().open(cal)
+                })
             },
+        })
+    },
+    onClose() {
+        this.setData({
+            display_date: false
+        })
+    },
+    classifiedRadioChange(e) {
+        var value = e.detail.value
+        this.setData({
+            day7: value
+        })
+    },
+    selectDay() {
+        this.onClose()
+        this.prepaid(this.data.day7)
+    },
+    openCalendar() {
+        var that = this
+        var now = new Date()
+        var minDate = now.setDate(now.getDate() - 1)
+        that.setData({
+            display_date: false
+        })
+        var cal = {
+            monthNames: that.data.itemsCalendar.options.monthNames,
+            monthNamesShort: that.data.itemsCalendar.options.monthNamesShort,
+            dayNames: that.data.itemsCalendar.options.dayNames,
+            dayNamesShort: that.data.itemsCalendar.options.dayNamesShort,
+            minDate,
+            closeOnSelect: false,
+            onDayClick: (year, month, day) => {
+                app.loading()
+                month = month + 1
+                if (month < 10) {
+                    month = '0' + month
+                }
+                that.prepaid(year + "-" + month + "-" + day)
+            }
+        }
+        $wuxCalendar().open(cal)
+    },
+    prepaid(date) {
+        var that = this
+
+        app.loading()
+        app.callApi({
+            "url": "object=Listing&action=checkDateMoment&date=" + date + "&lid=" + that.data.id,
+            success(resPrepaid) {
+                app.loading(false)
+                if (resPrepaid.data.success) {
+                    app.loading(false)
+                    app.showModal({
+                        confirmText: 'MODAL_OK',
+                        showCancel: false,
+                        content: 'MARKETING_MODAL2_CONTENT',
+                        placeholderText: 'placeholderText',
+                        title: 'MARKETING_MODAL2_TITLE',
+                        success: () => {
+                            resPrepaid.data.obj.prepaid = JSON.parse(resPrepaid.data.obj.prepaid)
+                            wx.requestPayment({
+                                timeStamp: resPrepaid.data.obj.prepaid.timeStamp,
+                                nonceStr: resPrepaid.data.obj.prepaid.nonceStr,
+                                package: resPrepaid.data.obj.prepaid.package,
+                                signType: 'MD5',
+                                paySign: resPrepaid.data.obj.prepaid.paySign,
+                                success() {
+                                    app.showModal({
+                                        confirmColor: 'confirmColor',
+                                        confirmText: 'MODAL_OK',
+                                        content: 'MARKETING_THX_BUYING_MOMENT',
+                                        showCancel: false,
+                                        title: 'title',
+                                        success: () => {
+                                            app.navigate2({
+                                                url: '/pages/index/index'
+                                            })
+                                        },
+                                    })
+                                }
+                            })
+                        }
+                    })
+                } else {
+                    app.modalError(resPrepaid.data.message)
+                }
+            }
         })
     },
     /**

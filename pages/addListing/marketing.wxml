@@ -77,6 +77,41 @@
             <button class="cu-btn bg-blue round response" bindtap="moment">
                 <ln key="MARKETING_SELL_MOMENT_BUTTON"></ln>
             </button>
+
+            <view class="cu-modal {{display_date?'show':''}}">
+                <view class="cu-dialog">
+                    <view class="cu-bar bg-white justify-end">
+                        <view class="content">
+                            <ln key="MOMENT_SELECT_YOUR_DAY"></ln>
+                        </view>
+                        <view class="action" bindtap="onClose">
+                            <text class="cuIcon-close text-red"></text>
+                        </view>
+                    </view>
+                    <view>
+                        <radio-group class="block" bindchange="classifiedRadioChange">
+                            <view class="cu-list menu text-left">
+                                <view class="cu-item" wx:for="{{dates}}" wx:key="{{index}}">
+                                    <label class="flex justify-between align-center flex-sub">
+                                        <view class="flex-sub">{{item}}</view>
+                                        <radio class="round blue" value="{{item}}"></radio>
+                                    </label>
+                                </view>
+                                <view class="cu-item text-center" bindtap="openCalendar">
+                                    <ln key="MARKETING_MOMENT_MORE_DATES"></ln>
+                                </view>
+                            </view>
+                        </radio-group>
+                    </view>
+                    <view class="bg-white justify-end padding">
+                        <view class="content">
+                            <button class="cu-btn round bg-blue margin-top-sm margin-bottom-sm" bindtap="selectDay" wx:if="{{day7}}">
+                                <ln key="COMMON_OK"></ln>
+                            </button>
+                        </view>
+                    </view>
+                </view>
+            </view>
         </bulle>
         <bulle padding>
             <view class="padding-bottom">
