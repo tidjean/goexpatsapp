@@ -95,7 +95,7 @@ Page({
             if (s.type == 'review') {
                 var s = wx.getStorageSync('dataPost')
                 reviewService.postReview(s, id => {
-                    app.navigate2({
+                    wx.reLaunch({
                         url: '/pages/addListing/marketing?type=review&id=' + id
                     })
                 })
@@ -898,7 +898,7 @@ Page({
         that.onClose()
     },
     createPlace() {
-        app.navigate2({
+        wx.reLaunch({
             url:"/pages/addListing/addListing?type=place"
         })
     },

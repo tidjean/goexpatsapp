@@ -98,15 +98,30 @@ Page({
             message: "MESSAGE_AFTER_SEND_QRCODE"
         })
         that.send()
+
+        wx.getSystemInfo({
+            success: (result) => {
+                if (result.version < '8.0.3') {
+                    that.setData({
+                        message: "MESSAGE_WEIXIN_VERSION_NEED_UPDATE"
+                    })
+                    that.send()
+                    that.setData({
+                        message: "https://www.wechat.com"
+                    })
+                    that.send()
+                }
+            },
+        })
     },
     share() {
         this.setData({
             displayShare: true
         })
     },
-    openImg(e){
+    openImg(e) {
         wx.previewImage({
-          urls: [e.currentTarget.dataset.img],
+            urls: [e.currentTarget.dataset.img],
         })
     },
     closeShare() {

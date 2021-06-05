@@ -18,11 +18,11 @@ Page({
             var s = {}
             s.type = 'sell'
             wx.setStorageSync('dataPost', s)
-            app.navigate2({
+            wx.reLaunch({
                 url: '/pages/addListing/addListing?type=sell'
             })
         } else {
-            app.navigate2({
+            wx.reLaunch({
                 url: '/pages/addListing/addListing?type=classified'
             })
         }

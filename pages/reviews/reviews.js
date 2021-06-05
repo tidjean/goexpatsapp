@@ -17,7 +17,7 @@ Page({
         })
     },
     addReview: function() {
-        app.navigate2({
+        wx.reLaunch({
             url: '/pages/addListing/addListing?type=review'
         })
     },

@@ -176,12 +176,12 @@ Page({
         })
     },
     createPlace() {
-        app.navigate2({
+        wx.reLaunch({
             url: "/pages/addListing/addListing?type=place"
         })
     },
     createEvent() {
-        app.navigate2({
+        wx.reLaunch({
             url: "/pages/addListing/addListing?type=event"
         })
     },
@@ -242,7 +242,7 @@ Page({
                 ticket.related_entry = that.data.listing.id
 
                 ticketService.create(ticket, t => {
-                    app.navigate2({
+                    wx.reLaunch({
                         url: '/pages/addListing/marketing?type=ticket&id=' + t.id
                     })
                 })

@@ -91,7 +91,7 @@
                     <view>
                         <radio-group class="block" bindchange="classifiedRadioChange">
                             <view class="cu-list menu text-left">
-                                <view class="cu-item" wx:for="{{dates}}" wx:key="{{index}}">
+                                <view class="cu-item" wx:for="{{dates}}" wx:key="*this">
                                     <label class="flex justify-between align-center flex-sub">
                                         <view class="flex-sub">{{item}}</view>
                                         <radio class="round blue" value="{{item}}"></radio>

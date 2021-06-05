@@ -31,13 +31,13 @@ Page({
         var that = this
         if (typeof this.data.s.id != 'undefined' && this.data.s.id > 0) {
             placeService.edit(() => {
-                app.navigate2({
+                wx.reLaunch({
                     url: '/pages/addListing/marketing?type=place&id=' + that.data.s.id
                 })
             })
         } else {
             placeService.add(r => {
-                app.navigate2({
+                wx.reLaunch({
                     url: '/pages/addListing/marketing?type=place&id=' + r.id
                 })
             })

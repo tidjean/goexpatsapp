@@ -14,7 +14,8 @@ Page({
             wechat: "ADDLISTING_WECHAT",
             web: "ADDLISTING_WEB",
             back: "COMMON_BACK",
-        }
+        },
+        showButton:true
     },
 
     inputChange(e) {
@@ -23,16 +24,19 @@ Page({
         wx.setStorageSync('dataPost', s)
     },
     validEvent3: function () {
+        this.setData({
+            showButton:false
+        })
         var s = wx.getStorageSync('dataPost')
         if (typeof s.id != 'undefined' && s.id > 0) {
             eventService.edit(() => {
-                app.navigate2({
+                wx.reLaunch({
                     url: '/pages/addListing/marketing?type=event&id=' + s.id
                 })
             })
         } else {
             eventService.add((r) => {
-                app.navigate2({
+                wx.reLaunch({
                     url: '/pages/addListing/marketing?type=event&id=' + r.obj.id
                 })
             })
