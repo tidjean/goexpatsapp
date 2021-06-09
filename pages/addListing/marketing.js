@@ -67,8 +67,9 @@ Page({
         })
     },
     mike() {
-        app.navigate2({
-            url: "/pages/page/mike"
+        wx.previewImage({
+            urls: [app.globalData.urlApi + 'components/com_goexpatsapi/mike.jpg']
+
         })
     },
     moment() {

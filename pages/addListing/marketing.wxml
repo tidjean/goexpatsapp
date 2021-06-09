@@ -43,10 +43,6 @@
                 <text class="num text-blue"></text>
                 <ln key="ADDLISTING_EXTRA_INFOS"></ln>
             </view>
-            <view class="cu-item text-blue" wx:if="{{type == 'event'}}">
-                <text class="num"></text>
-                <ln key="ADDLISTING_LOCATION"></ln>
-            </view>
             <view class="cu-item text-blue">
                 <text class="num"></text>
                 <ln key="ADDLISTING_COMPLETED"></ln>

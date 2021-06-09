@@ -18,6 +18,9 @@ Page({
             case 'ticket':
                 url = '/pages/tickets/ticket?mid=' + e.currentTarget.dataset.id
                 break;
+                case 'banner':
+                    url = '/subpackage/banners/banner?id=' + e.currentTarget.dataset.id
+                break;
             default:
                 url = '../page/go?id=' + e.currentTarget.dataset.id
                 break;

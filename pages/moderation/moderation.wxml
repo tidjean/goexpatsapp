@@ -160,6 +160,12 @@
  							<text class="text-grey">{{art.transaction_id}}</text>
  						</view>
  					</view>
+ 					<view class="cu-item" b>
+ 						<view class="content">
+ 							<text class="cuIcon-time text-grey"></text>
+ 							<text class="text-grey">{{art.date}}</text>
+ 						</view>
+ 					</view>
  					<view class="cu-item text-center">
  						<button class="cu-btn round cuIcon-roundcheck lines-red" bindtap="refoundMoment"
  							data-tid="{{art.transaction_id}}">
@@ -174,7 +180,7 @@
  			</view>
  		</wux-accordion>
  	</wux-accordion-group>
- 	<navigator class="cu-btn round bg-blue margin-top" url="/subpackage/banners/adminBanner">Admin Banners
+ 	<navigator class="cu-btn round bg-blue margin-top" url="/subpackage/banners/adminBanner">Admin Banners ({{entries.banners}})
  	</navigator>
  	<view class="text-center text-gray text-xs margin-top-sm">4.6.3</view>
  </view>

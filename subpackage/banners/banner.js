@@ -298,6 +298,18 @@ Page({
             }
         })
     },
+
+    moderation(e) {
+        var that = this
+        var status = e.currentTarget.dataset.status
+        galleryService.moderate(that.data.banner.id, status, () => {
+            galleryService.getBanner(that.data.banner.id, banner => {
+                this.setData({
+                    banner
+                })
+            })
+        })
+    },
     /**
      * Lifecycle function--Called when page load
      */

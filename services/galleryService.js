@@ -177,6 +177,21 @@ function editBanner(a, fnExec = function () {}) {
     })
 }
 
+function moderate(id, status, fnExec = function(){}) {
+    app.callApi({
+        url: 'object=gallery&action=moderate&id=' + id + '&status=' + status,
+        success: function (res) {
+            if (res.data.success) {
+                app.loading(false)
+                fnExec(res.data.obj)
+            } else {
+                app.loading(false)
+                app.modalError(res.data.message)
+            }
+        }
+    })
+}
+
 module.exports.getMaxnb_views = getMaxnb_views
 module.exports.add = add
 module.exports.buy = buy
@@ -186,3 +201,4 @@ module.exports.getBanner = getBanner
 module.exports.getDisponibilities = getDisponibilities
 module.exports.editBanner = editBanner
 module.exports.edit = edit
+module.exports.moderate = moderate

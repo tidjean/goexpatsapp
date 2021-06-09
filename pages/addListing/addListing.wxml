@@ -147,7 +147,7 @@
                 <view class="title">Full editor</view>
                 <switch class="blue" checked="{{!basicEditor}}" bindchange="editor"></switch>
             </view>
-            <view class="cu-form-group" wx:if="{{basicEditor}}">
+            <view class="cu-form-group" wx:if="{{basicEditor || s.type == 'review'}}">
                 <textarea maxlength="400" placeholder="{{ln.content}}" name="introtext" value='{{s.introtext}}'
                     bindinput="changeDesc">
                 </textarea>

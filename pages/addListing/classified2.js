@@ -14,7 +14,8 @@ Page({
             wechat: "ADDLISTING_WECHAT",
             web: "ADDLISTING_WEB",
             back: "COMMON_BACK"
-        }
+        },
+        showButton:true
     },
     inputChange(e) {
         var that = this
@@ -62,6 +63,9 @@ Page({
     submit: function (e) {
         app.loading()
         var that = this
+        this.setData({
+            showButton:false
+        })
         user.getUser(function (userData) {
             //send the request
             var url = 'object=classified&action=add'

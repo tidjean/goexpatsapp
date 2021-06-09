@@ -898,7 +898,7 @@ Page({
         that.onClose()
     },
     createPlace() {
-        wx.reLaunch({
+        app.navigate2({
             url:"/pages/addListing/addListing?type=place"
         })
     },

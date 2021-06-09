@@ -58,7 +58,6 @@ Component({
         },
         bindGetUserInfo: function (e) {
             app.loading()
-            console.log('nooo')
             app.user = null
             if (e.detail.userInfo) {
                 user.getUser(function (userData) {

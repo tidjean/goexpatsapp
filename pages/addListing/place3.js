@@ -18,7 +18,8 @@ Page({
             email: "ADDLISTING_EMAIL",
             workingHours: "ADDLISTING_WORKING_HOURS",
             back: "COMMON_BACK"
-        }
+        },
+        showButton:true
     },
 
     inputChange(e) {
@@ -29,6 +30,9 @@ Page({
     validPlace3: function () {
         app.loading()
         var that = this
+        this.setData({
+            showButton:false
+        })
         if (typeof this.data.s.id != 'undefined' && this.data.s.id > 0) {
             placeService.edit(() => {
                 wx.reLaunch({
