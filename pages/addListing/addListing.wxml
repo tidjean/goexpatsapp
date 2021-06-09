@@ -273,8 +273,10 @@
                     <view class="separator"></view>
 
                     <view class="cu-form-group">
-                        <input placeholder="{{ln.cnAddress}}" bindinput="inputChange" data-name="jr_localaddress"
-                            value="{{s.jr_localaddress}}"></input>
+                        <textarea placeholder="{{ln.cnAddress}}" bindinput="inputChange" data-name="jr_localaddress"
+                            value="{{s.jr_localaddress}}"></textarea><button class="cu-btn round bg-blue" bindtap="getAddressFromPin">
+                                <text class="cuIcon-location">Get address</text>
+                            </button>
                     </view>
                 </view>
             </bulle>

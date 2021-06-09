@@ -615,28 +615,25 @@ Page({
                         longitude: loc.longitude,
                     }
                     wx.setStorageSync('dataPost', s)
+                },
+            })
+        }
+    },
 
-                    placeService.getAddressFromGeo(s.location, r => {
-                        app.ln('ADDLISTING_OVERRIDE_ADDRESS', str => {
-                            if (typeof s.jr_localaddress != 'undefined' && s.jr_localaddress != '') {
-                                app.showModal({
-                                    cancelText: "MODAL_NO",
-                                    confirmText: "MODAL_OK",
-                                    content: str + ' ' + r.address,
-                                    showCancel: true,
-                                    title: 'Change address?',
-                                    success: (result) => {
-                                        if (result.confirm) {
-                                            s.jr_localaddress = r.address
-                                            s.jr_englishaddress = r.pinyin
-                                            wx.setStorageSync('dataPost', s)
-                                            that.setData({
-                                                s
-                                            })
-                                        }
-                                    },
-                                })
-                            } else {
+    getAddressFromPin() {
+        var that = this
+        var s = wx.getStorageSync('dataPost')
+        placeService.getAddressFromGeo(s.location, r => {
+            app.ln('ADDLISTING_OVERRIDE_ADDRESS', str => {
+                if (typeof s.jr_localaddress != 'undefined' && s.jr_localaddress != '') {
+                    app.showModal({
+                        cancelText: "MODAL_NO",
+                        confirmText: "MODAL_OK",
+                        content: str + ' ' + r.address,
+                        showCancel: true,
+                        title: 'Change address?',
+                        success: (result) => {
+                            if (result.confirm) {
                                 s.jr_localaddress = r.address
                                 s.jr_englishaddress = r.pinyin
                                 wx.setStorageSync('dataPost', s)
@@ -644,14 +641,19 @@ Page({
                                     s
                                 })
                             }
-                        })
+                        },
                     })
-                },
+                } else {
+                    s.jr_localaddress = r.address
+                    s.jr_englishaddress = r.pinyin
+                    wx.setStorageSync('dataPost', s)
+                    that.setData({
+                        s
+                    })
+                }
             })
-        }
+        })
     },
-
-
     //EVENT
     changeDayEventType(e) {
         var value = e.detail.value
@@ -714,7 +716,7 @@ Page({
         if (value == 'NaN') {
             value = minDate
         }
-        
+
         var cal = {
             monthNames: that.data.itemsCalendar.options.monthNames,
             monthNamesShort: that.data.itemsCalendar.options.monthNamesShort,
@@ -882,8 +884,8 @@ Page({
             if (item == 'online') {
                 l._t('ADDLISTING_ONLINE_EVENT', str => {
                     s.ref = {
-                        id:null,
-                        title:str
+                        id: null,
+                        title: str
                     }
                     s.jr_eventlocation = 0
                 })
@@ -899,7 +901,7 @@ Page({
     },
     createPlace() {
         app.navigate2({
-            url:"/pages/addListing/addListing?type=place"
+            url: "/pages/addListing/addListing?type=place"
         })
     },
 
