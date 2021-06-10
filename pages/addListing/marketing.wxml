@@ -33,7 +33,7 @@
 <view class="container">
     <loading show="{{showLoading}}"></loading>
 
-    <bulle>
+    <bulle wx:if="{{form}}">
         <view class="cu-steps">
             <view class="cu-item text-blue">
                 <text class="num"></text>
@@ -49,7 +49,7 @@
             </view>
         </view>
     </bulle>
-    <bulle padding>
+    <bulle padding wx:if="{{form}}">
         <view class="padding">
             <ln wx:if="{{user.isModerated}}" key="NOTIFICATION_THX_MODERATED"></ln>
             <ln wx:else key="NOTIFICATION_THX"></ln>

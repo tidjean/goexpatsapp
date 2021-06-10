@@ -86,10 +86,9 @@
         </swiper>
     </view>
     <view class="sub_contnaire">
-        <view class="title short">
+        <bulle padding class="title short">
             <text>{{classified.title}}</text>
-        </view>
-        <user user="{{classified.userOwner}}"></user>
+        </bulle>
         <view class="separator"></view>
 
         <bulle>
@@ -118,13 +117,17 @@
                     </view>
                 </view>
             </view>
-            <!-- <wux-divider show-text="{{ false }}" /> -->
+            
+            <wux-divider show-text="{{ false }}" />
+            <view class="margin-left">
+                <user user="{{classified.userOwner}}"></user>
+            </view>
+            <wux-divider show-text="{{ false }}" />
             <!-- <review-inline lid="{{classified.id}}" wx:if="{{!classified.reviewed}}" /> -->
 
             <view wx:if="{{classified.jr_typeclas == 'second-hand-sales'}}">
-                <wux-divider show-text="{{ false }}" />
-                <view class="padding">
-                    <navigator wx:if="{{classified.price > 0}}"
+                <view class="">
+                    <navigator wx:if="{{classified.price > 0}}" class="padding-left"
                         url="/pages/messages/message?uid={{classified.userOwner.id}}">
                         <ln key="CLASSIFIED_PRICE"></ln>: ¥{{classified.price}} - <button
                             class="cu-btn cuIcon-message round lines-green">

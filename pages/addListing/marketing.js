@@ -11,6 +11,7 @@ Page({
      * Page initial data
      */
     data: {
+        form: true,
         marketing: app.globalData.marketing,
         type: '',
         id: 0,
@@ -196,6 +197,11 @@ Page({
             id: options.id
         })
 
+         if (options.m == 1) {
+             this.setData({
+                 form:false
+             })
+         }
         user.getUser(userData => {
             that.setData({
                 user: userData

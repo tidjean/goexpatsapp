@@ -12,7 +12,6 @@ Page({
         gal: {},
         user: {},
         markers: [],
-        currentTab: 'infos',
         longTitle: 'short',
         user: {},
         event: null,
@@ -52,11 +51,6 @@ Page({
     gotoPlace: function (event) {
         app.navigate2({
             url: '../places/place?id=' + this.data.event.location.id
-        })
-    },
-    tab: function (event) {
-        this.setData({
-            currentTab: event.currentTarget.dataset.tab
         })
     },
     showPicture: function (e) {
@@ -431,9 +425,9 @@ Page({
             })
         })
     },
-    addTicket() {
+    promote() {
         app.navigate2({
-            url: '/pages/tickets/addTicket?lid=' + this.data.event.id
+            url: '/pages/addListing/marketing?m=1&id=' + this.data.event.id
         })
     },
     /**

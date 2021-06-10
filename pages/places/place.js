@@ -10,7 +10,6 @@ Page({
      * 页面的初始数据
      */
     data: {
-        currentTab: 'infos',
         desc_active: '',
         id: 0,
         infos_active: 'active',
@@ -177,11 +176,6 @@ Page({
         wx.previewImage({
             current: urls[index], // 当前显示图片的http链接
             urls: urls // 需要预览的图片http链接列表 
-        })
-    },
-    tab: function (event) {
-        this.setData({
-            currentTab: event.currentTarget.dataset.tab
         })
     },
     GotoAddress: function (event) {
@@ -530,9 +524,9 @@ Page({
             })
         })
     },
-    addTicket() {
+    promote() {
         app.navigate2({
-            url: '/pages/tickets/addTicket?lid=' + this.data.place.id
+            url: '/pages/addListing/marketing?m=1&id=' + this.data.place.id
         })
     },
     /**

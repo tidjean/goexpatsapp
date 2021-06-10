@@ -1,6 +1,6 @@
-<button class="cu-btn round lines-blue sm" bindtap="showClaim">
+<button class="cu-btn round lines-blue" bindtap="showClaim">
     <text class="cuIcon-shopfill"></text>
-    <ln class="text-xxs" key="CLAIM_OWNERSHIP"></ln>
+    <ln key="CLAIM_OWNERSHIP"></ln>
 </button>
 
 <login display="{{login}}" content="LOGIN_CLAIM" quit />
