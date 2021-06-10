@@ -1,5 +1,6 @@
 <wux-calendar id="wux-calendar" />
 <cu-custom isCustom bgColor="bg-blue"></cu-custom>
+<loading show="{{showLoading}}"></loading>
 
 <view class="container">
     <menu></menu>
@@ -21,7 +22,7 @@
                     <view class="cu-list menu text-left">
                         <view class="cu-item">
                             <view class="content">
-                                <ln class="text-gray" key="ADDTICKET_CREATE_EVENT"></ln>
+                                <ln class="text-gray" key="ADDTICKET_SEARCH_PLACE_EVENT_OR_CREATE"></ln>
                             </view>
                         </view>
                         <view class="cu-item">

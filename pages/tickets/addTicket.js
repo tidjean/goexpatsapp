@@ -235,6 +235,8 @@ Page({
             } else if (ticket.quantity != '' && ticket.quantity != -1 && parseInt(ticket.ticket_qttperuser) > parseInt(ticket.quantity)) {
                 app.modalError("MODAL_QTY_CONNOT_SUP_TOTAL")
             } else {
+                app.loading()
+
                 if (ticket.price > 0) {
                     ticket.price = ticket.price / 100
                 }
@@ -307,13 +309,13 @@ Page({
             })
             listingService.get(options.lid, obj => {
                 that.setData({
-                    listing:obj,
-                    displayContent:false
+                    listing: obj,
+                    displayContent: false
                 })
             })
         } else {
             that.setData({
-                displayContent:true
+                displayContent: true
             })
         }
     },

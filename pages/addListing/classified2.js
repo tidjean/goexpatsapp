@@ -103,8 +103,8 @@ Page({
                                         countUpFinished++
                                         if (countUpFinished == totalCount) {
                                             app.loading(false)
-                                            that.setData({
-                                                notification: true
+                                            wx.reLaunch({
+                                                url: '/pages/addListing/marketing?type=event&id=' + res.data.obj.id
                                             })
                                         }
                                     }
@@ -112,8 +112,8 @@ Page({
                             }
                         } else {
                             app.loading(false)
-                            that.setData({
-                                notification: true
+                            wx.reLaunch({
+                                url: '/pages/addListing/marketing?type=classified&id=' + res.data.obj.id
                             })
                         }
                     } else {
