@@ -10,11 +10,15 @@
     </view>
     <view class="bar2 bg-white text-right ">
         <view class="fl text-grey">
-            <ln key="BANNER_SPONSERED"></ln>
+            <button class="cu-btn line-white sm round text-sm">
+                <ln key="BANNER_SPONSERED" class="text-gray"></ln>
+            </button>
         </view>
 
         <view class="fr" catchtap="addBanner">
-            <ln key="BANNER_CREATE_CAMPAIN"></ln>
+            <button class="cu-btn line-blue sm round text-sm">
+                <ln key="BANNER_CREATE_CAMPAIN"></ln>
+            </button>
         </view>
     </view>
 </view>

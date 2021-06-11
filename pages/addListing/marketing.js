@@ -172,7 +172,7 @@ Page({
                                         title: 'title',
                                         success: () => {
                                             app.navigate2({
-                                                url: '/pages/index/index'
+                                                url: '/pages/addListing/marketing?id=' . that.data.id
                                             })
                                         },
                                     })
