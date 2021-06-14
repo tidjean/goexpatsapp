@@ -86,10 +86,9 @@
         </swiper>
     </view>
     <view class="sub_contnaire">
-        <bulle padding class="title short">
+        <view class="title short">
             <text>{{classified.title}}</text>
-        </bulle>
-        <view class="separator"></view>
+        </view>
 
         <bulle>
             <view class="padding flex text-center text-grey bg-white">

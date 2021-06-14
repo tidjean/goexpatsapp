@@ -35,9 +35,9 @@
          </swiper>
      </view>
      <view class='sub_contnaire'>
-         <bulle padding class="title short">
+         <view class="title short">
              <text>{{place.title}}</text>
-         </bulle>
+         </view>
 
          <bulle>
              <view class="padding flex text-center text-grey bg-white">
@@ -98,17 +98,17 @@
              </view>
              <wux-divider show-text="{{ false }}" />
 
-             <view class="text-center" wx:if="{{place.user_rating > 0}}">
-                 <wux-rater wx-class="startCont" default-value="{{place.user_rating}}" disabled />
+             <view class="text-center" wx:if="{{place.user_rating > 0}}"  bindtap="goreviews">
+                 <wux-rater wx-class="startCont" default-value="{{place.user_rating}}" disabled /> <text class="text-sm padding-left-sm">{{place.user_rating}}/5</text>
                  <view>
-                     {{place.user_rating}}/5
+                     
                  </view>
                  <wux-divider show-text="{{ false }}" />
              </view>
 
              <view class="text-gray">
                  <view wx:if="{{place.jr_telephone || place.jr_wechat}}" class="flex margin-bottom-xs">
-                     <view class="flex-sub text-right">Contact</view>
+                     <view class="flex-sub padding-left">Contact</view>
                      <view class="flex-twice margin-left-sm">
                         <view class="infos" wx:if="{{place.jr_wechat}}" bindtap="copyWechat">
                             <user user="{{place.userOwner}}"></user>
@@ -131,7 +131,7 @@
                 <wux-divider show-text="{{ false }}" />
 
                  <view wx:if="{{place.jr_workinghours}}" class="flex p-xs margin-bottom-sm mb-sm">
-                     <view class="flex-sub text-right">
+                     <view class="flex-sub padding-left">
                          <ln key="PLACE_OPEN_HOURS"></ln>
                      </view>
                      <view class="flex-twice">

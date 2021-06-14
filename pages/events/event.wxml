@@ -37,12 +37,11 @@
              </view>
          </view>
 
-         <bulle padding class="title short margin-bottom ">
-             {{event.title}}
-         </bulle>
+         <view class="title short">
+             <text>{{event.title}}</text>
+         </view>
 
          <bulle>
-
              <view class="padding flex text-center text-grey bg-white">
                  <view class="flex flex-sub flex-direction solid-right">
                      <view class="text-xxl text-red">

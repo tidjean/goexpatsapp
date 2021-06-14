@@ -1,8 +1,10 @@
-<view class="title1">
-    {{t1}}
-</view>
-<view class="title2">
-    {{t2}}
+<view class="bg-white padding-top-sm">
+    <view class="title1">
+        {{t1}}
+    </view>
+    <view class="title2">
+        {{t2}}
+    </view>
 </view>
 <view class="bulle {{padding?'padding':''}}">
     <slot></slot>

@@ -13,7 +13,7 @@
 			</button>
 		</view>
 		<view class="title">
-			<view class="text-cut"><text class='cuIcon-titles text-red'></text>{{art.title}} 
+			<view class="text-cut"><text class='cuIcon-titles text-red'></text>{{art.title}}
 				<navigator wx:if="{{art.jr_typeclas == 'second-hand-sales' && index}}" url="/pages/classifieds/sells" class="cu-tag round bg-red sm">Sale</navigator> 
 				<navigator wx:elif="{{index}}" url="/pages/classifieds/classifieds?type={{art.jr_typeclas}}" class="cu-tag round bg-red sm">{{art.typeName}}</navigator></view>
 		</view>
