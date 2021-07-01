@@ -276,7 +276,6 @@ Page({
                 var q = wx.createSelectorQuery()
                 q.select('#reviewid-' + that.data.reviewShare).boundingClientRect()
                 q.exec((restRect) => {
-                    console.log(restRect)
                     wx.pageScrollTo({
                         scrollTop: restRect[0].top,
                         duration: 0,
@@ -554,7 +553,6 @@ Page({
         })
 
         if (typeof options.reviewShare) {
-            console.log('----', options.reviewShare)
             that.setData({
                 reviewShare: options.reviewShare
             })
@@ -619,7 +617,6 @@ Page({
             }
         }
 
-        console.log(path)
         return {
             title,
             path,

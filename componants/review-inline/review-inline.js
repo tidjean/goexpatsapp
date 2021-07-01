@@ -26,7 +26,6 @@ Component({
      */
     methods: {
         send() {
-            // var url = '/pages/reviews/review_post?id=' + this.data.lid
             var url = '/pages/addListing/addListing?review&id=' + this.data.lid
             if (this.data.review) {
                 url += '&review=1' 
