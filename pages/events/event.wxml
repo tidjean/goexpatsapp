@@ -23,6 +23,7 @@
              </swiper-item>
          </swiper>
      </view>
+     <view class="emptySpace"></view>
      <view class='sub_contnaire'>
          <view class='moderation1' bindtap='moderations' data-state="1"
              wx:if="{{user.isAdmin && (event.state == 0 || event.moderationL2)}}">

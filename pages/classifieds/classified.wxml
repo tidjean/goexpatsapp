@@ -85,6 +85,7 @@
             </swiper-item>
         </swiper>
     </view>
+    <view class="emptySpace"></view>
     <view class="sub_contnaire">
         <view class="title short">
             <text>{{classified.title}}</text>

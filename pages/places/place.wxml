@@ -145,9 +145,6 @@
              </view>
              <wux-divider show-text="{{ false }}" />
 
-             <!-- <review-inline lid="{{place.id}}" review wx:if="{{!place.reviewed}}" />
-            <wux-divider show-text="{{ false }}" /> -->
-
              <view class="text-center " wx:if="{{!place.owner}}">
                  <claim lid="{{place.id}}"></claim>
                  <wux-divider show-text="{{ false }}" />
