@@ -342,6 +342,9 @@ button image {
         padding: 10px 0px;
         text-align: center;
 }
+.showPicture {
+        position: fixed;
+}
 
 .showPicture view {
         height: 450px;
@@ -364,6 +367,12 @@ swiper .art-item {
         margin-bottom: 10px;
 }
 
+.emptySpace {
+        height: 450px;
+        width: 100%;
+        display: block;
+        background: transparent;
+}
 .sub_contnaire {
         background: whitesmoke;
         position: relative;
@@ -420,8 +429,7 @@ swiper .art-item {
         z-index: 9;
         width: 50%;
         display: inline-block;
-        border-top-right-radius: 0px;
-        border-bottom-right-radius: 0px;
+        border-radius: 0px;
         color: white;
         background: #4878c0;
 }
@@ -436,10 +444,9 @@ swiper .art-item {
 
 button.didi {
         background: #ff7f41;
-        width: auto;
+        width: 50%;
         display: inline-block;
-        border-top-left-radius: 0px;
-        border-bottom-left-radius: 0px;
+        border-radius: 0px;
 }
 
 button.didi.infodidi {

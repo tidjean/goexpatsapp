@@ -27,7 +27,7 @@ Component({
      */
     data: {
         art: {},
-        version: Math.floor((Math.random() * 100) + 1)
+        modal:false
     },
 
     /**
@@ -118,16 +118,22 @@ Component({
                 },
             })
         },
-        showPopup() {
-            if (this.data.art.userid > 0) {
-                this.setData({
-                    popVisible: true
-                })
-            }
+        share(){
+            var that = this
+
+            var page = getCurrentPages()[getCurrentPages().length - 1]
+            console.log('++++')
+            console.log(that.data)
+            page.setData({
+                shareReview:that.data.art.id
+            })
+            that.setData({
+                modal:true
+            })
         },
-        c() {
-            this.setData({
-                popVisible: false
+        onClose() {
+            that.setData({
+                modal:false
             })
         }
     },

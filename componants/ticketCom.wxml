@@ -3,7 +3,6 @@
 
     <image show-menu-by-longpress class="ombre" src="{{ticket.image}}" mode="aspectFill"></image>
 
-
     <!-- <view class="ticketCont"> -->
 
     <view class="title">
@@ -32,7 +31,9 @@
         </view>
         <view class="left" wx:if="{{(ticket.left > 0 || ticket.left == 'Unlimited') && !ticket.expired}}">
             {{ticket.left}}
-            <text wx:if="{{ticket.left != 'Unlimited'}}"><ln key="TICKET_LEFT"></ln></text>
+            <text wx:if="{{ticket.left != 'Unlimited'}}">
+                <ln key="TICKET_LEFT"></ln>
+            </text>
         </view>
     </view>
 
@@ -68,8 +69,6 @@
             <image mode="aspectFill" src="../pictures/infos_icons/nocoche.svg"> </image>
         </view>
     </view>
-
-
 </view>
 
 <view class="cu-modal bottom-modal {{showBuyNumber?'show':''}}">

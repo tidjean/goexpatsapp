@@ -3,8 +3,8 @@
 	<view class="image" wx:if="{{art.pictures.length > 0}}">
 		<swiper class="screen-swiper  square-dot" indicator-dots="true" indicator-color="#fff"
 			indicator-active-color="#ccc">
-			<swiper-item wx:for="{{art.pictures}}" wx:for-item="picture" wx:key="*this"
-				catchtap="showPicuresF" data-index="{{index}}">
+			<swiper-item wx:for="{{art.pictures}}" wx:for-item="picture" wx:key="*this" catchtap="showPicuresF"
+				data-index="{{index}}">
 				<image class="imagesR" mode="aspectFill" src="{{picture}}"></image>
 			</swiper-item>
 		</swiper>
@@ -14,8 +14,7 @@
 			<view class="content">
 				<user catchtap user="{{art.user}}"></user>
 				<view wx:if="{{art.rating != 0.0}}">
-					<wux-rater fontSize="15" slot="footer" default-value="{{art.rating_png}}"
-						disabled />
+					<wux-rater fontSize="15" slot="footer" default-value="{{art.rating_png}}" disabled />
 				</view>
 				<view class="text-grey text-content text-xs margin-bottom-sm">
 					{{art.titleListing}}
@@ -31,14 +30,40 @@
 				</view>
 				<view class="margin-top-sm flex justify-between">
 					<view class="text-gray text-df">{{art.date}}</view>
-					<view class="control text-xl" wx:if="{{art.owner || art.isAdmin}}">
+					<view class="control text-xl" >
 						<text class="cuIcon-appreciate margin-right-sm"
-							wx:if="{{art.isAdmin && (art.state == 0 || art.moderationL2)}}"
-							catchtap="validate"></text>
-						<text class="cuIcon-pic margin-right-sm" catchtap="gallery"></text>
-						<text class="cuIcon-edit margin-right-sm" catchtap="edit"></text>
-						<text class="cuIcon-delete" catchtap="delete"></text>
+							wx:if="{{art.isAdmin && (art.state == 0 || art.moderationL2)}}" catchtap="validate"></text>
+						<text class="cuIcon-pic margin-right-sm" catchtap="gallery"
+							wx:if="{{art.owner || art.isAdmin}}"></text>
+						<text class="cuIcon-edit margin-right-sm" catchtap="edit"
+							wx:if="{{art.owner || art.isAdmin}}"></text>
+						<text class="cuIcon-delete" catchtap="delete" wx:if="{{art.owner || art.isAdmin}}"></text>
+						<button class="cu-btn cuIcon-share bg-white padding-sm" catchtap="share"></button>
 					</view>
+				</view>
+			</view>
+		</view>
+	</view>
+</view>
+
+<view class="cu-modal {{modal?'show':''}}" catchtap="hideModal">
+	<view class="cu-dialog" id="dialog-{{user.id}}">
+		<view class="cu-bar bg-white justify-end">
+			<view class="content">
+				<ln key="MODAL_SHARE"></ln>
+			</view>
+			<view class="action" bindtap="hideModal">
+				<text class="cuIcon-close text-red"></text>
+			</view>
+		</view>
+		<view>
+			<view class="cu-list menu card-menu text-left">
+				<view class="cu-item text-sm margin-top">
+					<ln key="MODAL_SHARE_DESC"></ln>
+				</view>
+				
+				<view class="text-center padding">
+					<button class="cu-btn round bg-blue cuIcon-share" open-type="share">Share</button>
 				</view>
 			</view>
 		</view>

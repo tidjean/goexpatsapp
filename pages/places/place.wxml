@@ -34,6 +34,7 @@
              </swiper-item>
          </swiper>
      </view>
+     <view class="emptySpace"></view>
      <view class='sub_contnaire'>
          <view class="title short">
              <text>{{place.title}}</text>
@@ -90,14 +91,6 @@
              </view>
              <wux-divider show-text="{{ false }}" />
 
-             <view class="tags text-center">
-                 <view data-value="{{tag.value}}" wx:for="{{place.tags}}" wx:key="value" wx:for-item="tag"
-                     class="cu-tag  radius margin-bottom-xs" bindtap='searchTag'>
-                     {{tag.text}}
-                 </view>
-             </view>
-             <wux-divider show-text="{{ false }}" />
-
              <view class="text-center" wx:if="{{place.user_rating > 0}}"  bindtap="goreviews">
                  <wux-rater wx-class="startCont" default-value="{{place.user_rating}}" disabled /> <text class="text-sm padding-left-sm">{{place.user_rating}}/5</text>
                  <view>
@@ -105,6 +98,14 @@
                  </view>
                  <wux-divider show-text="{{ false }}" />
              </view>
+
+             <view class="tags text-center">
+                 <view data-value="{{tag.value}}" wx:for="{{place.tags}}" wx:key="value" wx:for-item="tag"
+                     class="cu-tag  radius margin-bottom-xs" bindtap='searchTag'>
+                     {{tag.text}}
+                 </view>
+             </view>
+             <wux-divider show-text="{{ false }}" />
 
              <view class="text-gray">
                  <view wx:if="{{place.jr_telephone || place.jr_wechat}}" class="flex margin-bottom-xs">
@@ -361,7 +362,7 @@
                  <view class="title1">
                      <ln key="PLACE_REVIEWS"></ln>
                  </view>
-                 <review wx:for="{{place.reviews}}" wx:key="id" wx:for-item="review" art="{{review}}"></review>
+                 <review wx:for="{{place.reviews}}" id="reviewid-{{review.id}}" wx:key="id" wx:for-item="review" art="{{review}}"></review>
              </view>
              <view class="separator"></view>
          </view>

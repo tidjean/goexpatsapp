@@ -10,18 +10,16 @@ Page({
      * 页面的初始数据
      */
     data: {
-        desc_active: '',
         id: 0,
-        infos_active: 'active',
         gal: {},
         markers: [],
         place: null,
         user: "",
-        longTitle: 'short',
         load: true,
         collapse: '',
         classColapseAttending: 'close',
-        version: Math.floor((Math.random() * 100) + 1)
+        reviewShare: 0,
+        shareReview: 0
     },
     checkNotification() {
         var that = this
@@ -273,6 +271,19 @@ Page({
                     place: that.data.place
                 })
             })
+
+            if (that.data.reviewShare > 0) {
+                var q = wx.createSelectorQuery()
+                q.select('#reviewid-' + that.data.reviewShare).boundingClientRect()
+                q.exec((restRect) => {
+                    console.log(restRect)
+                    wx.pageScrollTo({
+                        scrollTop: restRect[0].top,
+                        duration: 0,
+                    })
+                })
+            }
+
             that.collapse()
         })
     },
@@ -533,7 +544,6 @@ Page({
      * 生命周期函数--监听页面加载
      */
     onLoad: function (options) {
-        console.log('id:::', options.id)
         var that = this
 
         user.getUser(function (userData) {
@@ -542,6 +552,13 @@ Page({
             })
             that.getPlace(options.id)
         })
+
+        if (typeof options.reviewShare) {
+            console.log('----', options.reviewShare)
+            that.setData({
+                reviewShare: options.reviewShare
+            })
+        }
     },
 
     /**
@@ -585,25 +602,41 @@ Page({
     /**
      * 页面上拉触底事件的处理函数
      */
-    onReachBottom: function () { },
+    onReachBottom: function () {},
     onShareAppMessage: function () {
         var that = this
+        var path = '/pages/places/place?id=' + that.data.place.id
+        var title = that.data.place.title
+        var imageUrl =  that.data.place.pictures[0]
+
+        if (that.data.shareReview > 0) {
+            path += '&reviewShare=' + that.data.shareReview
+            title = 'Review for :' + that.data.place.title
+            for(var i = 0; i < that.data.place.reviews.length; i++) {
+                if (that.data.place.reviews[i].id == that.data.shareReview && that.data.place.reviews[i].pictures.length >0) {
+                    imageUrl = that.data.place.reviews[i].pictures[0]
+                }
+            }
+        }
+
+        console.log(path)
         return {
-            title: that.data.place.title,
-            path: '/pages/places/place?id=' + that.data.place.id,
-            imageUrl: that.data.place.pictures[0],
-            success: function (res) { },
-            fail: function (res) { }
+            title,
+            path,
+            imageUrl,
+            success: function (res) {},
+            fail: function (res) {}
         }
     },
+
     onShareTimeline: function () {
         var that = this
         return {
             title: that.data.place.title,
             path: '/pages/places/place?id=' + that.data.place.id,
             imageUrl: that.data.place.pictures[0],
-            success: function (res) { },
-            fail: function (res) { }
+            success: function (res) {},
+            fail: function (res) {}
         }
     }
 })
