@@ -3,6 +3,20 @@
     padding: 0px;
 }
 
+.showPicture swiper {
+    height: 250px;
+}
+
+.showPicture view {
+    height: 250px;
+}
+
+.emptySpace {
+    height: 250px;
+}
+.title {
+    margin-bottom: 0px;
+}
 .manage button {
     width: 90px;
 }

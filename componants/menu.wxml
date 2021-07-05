@@ -1,4 +1,4 @@
-<view class="actionRigth menu" wx:if="{{!showAccountPopup && !showShareMenu && !displayAdd}}">
+<!-- <view class="actionRigth menu" wx:if="{{!showAccountPopup && !showShareMenu && !displayAdd}}">
     <navigator open-type="redirect" class='margin-top-sm' wx:if="{{nbMessage > 0}}" url="/pages/messages/messages">
         <button class="cu-btn cuIcon-message bg-white shadow black">
             <view class="cu-tag badge">{{nbMessage}}</view>
@@ -7,33 +7,7 @@
             <ln key="MENU_MESSAGES"></ln>
         </view>
     </navigator>
-    <view class='margin-top-sm' wx:if="{{noShare}}" bindtap="share">
-        <button class="cu-btn  cuIcon-share bg-white shadow black"></button>
-        <view class="text-gray text-xs">
-            <ln key="MENU_SHARE"></ln>
-        </view>
-    </view>
-    <navigator open-type="redirect" class='margin-top-sm' wx:if="{{isAdmin}}" url="/pages/moderation/moderation">
-        <button class="cu-btn cuIcon-service bg-white shadow black">
-            <view class="cu-tag badge" wx:if="{{nbModeration > 0}}">{{nbModeration}}</view>
-        </button>
-        <view class="text-gray text-xs">
-            <ln key="MENU_MODERATION"></ln>
-        </view>
-    </navigator>
-    <view class='margin-top-sm' bindtap="showLogin" wx:elif="{{uid == 0 || uid == ''}}">
-        <button class="cu-btn cuIcon-service bg-white shadow"></button>
-        <view class="text-gray text-xs">
-            <ln key="MENU_CONTACTUS"></ln>
-        </view>
-    </view>
-    <navigator class='margin-top-sm' wx:else url="/pages/messages/message?uid={{support}}" bindcomplete="test">
-        <button class="cu-btn cuIcon-service bg-white shadow"></button>
-        <view class="text-gray text-xs">
-            <ln key="MENU_CONTACTUS"></ln>
-        </view>
-    </navigator>
-</view>
+</view> -->
 
 <!-- <view class="bgMenu" animation="{{animBg}}" catchtap="takeback">
     <navigator class="content img-style" url="/pages/addListing/addListing?type=place" animation="{{animPlace}}">
@@ -152,8 +126,11 @@
 <view id="fixBMenu" class="fixBMenu">
     <view class="cu-bar tabbar  bg-white">
         <view class="action text-gray" bindtap="openClose">
-            <view class="cuIcon-list"></view>
-            <ln key="MENU_MENU"></ln>
+            <view class="cuIcon-list">
+                <view class="cu-tag badge" wx:if="{{nbModeration > 0}}">{{nbModeration}}</view>
+            </view>
+            <ln key="MENU_MENU">
+            </ln>
         </view>
         <navigator open-type="reLaunch" class="action text-gray" url="/pages/classifieds/sells">
             <view class="cuIcon-shop"></view>
@@ -261,6 +238,14 @@
                     <image src="../pictures/menu/jobseek.svg"></image>
                     <ln key="MENU_JOBS_SEEKERS"></ln>
                 </view>
+                <navigator open-type="redirect" class='menu-item' wx:if="{{isAdmin}}" url="/pages/moderation/moderation">
+                    <button class="cu-btn cuIcon-service bg-white shadow black">
+                        <view class="cu-tag badge" wx:if="{{nbModeration > 0}}">{{nbModeration}}</view>
+                    </button>
+                    <view class="text-gray text-xs">
+                        <ln key="MENU_MODERATION"></ln>
+                    </view>
+                </navigator>
             </view>
             <view class='line'>
                 <view bindtap="goBusiness" class="menu-item">
@@ -279,6 +264,18 @@
                     <image src="../pictures/menu/lifestyle.svg"></image>
                     <ln key="MENU_LIFESTYLE"></ln>
                 </view>
+                <view class='menu-item' bindtap="showLogin" wx:if="{{uid == 0 || uid == ''}}">
+                    <button class="cu-btn cuIcon-service bg-white shadow"></button>
+                    <view class="text-gray text-xs">
+                        <ln key="MENU_CONTACTUS"></ln>
+                    </view>
+                </view>
+                <navigator class='menu-item' wx:else url="/pages/messages/message?uid={{support}}" bindcomplete="test">
+                    <button class="cu-btn cuIcon-service bg-white shadow"></button>
+                    <view class="text-gray text-xs">
+                        <ln key="MENU_CONTACTUS"></ln>
+                    </view>
+                </navigator>
             </view>
             <view class="separator"></view>
         </view>
@@ -352,43 +349,6 @@
                     <text class="cuIcon-picfill text-yellow"></text>
                     <ln class="text-grey" key="MENU_MY_BANNERS"></ln>
                 </navigator>
-            </view>
-        </view>
-    </view>
-</view>
-
-<view class="cu-modal {{showShareMenu?'show':''}}" bindtap="closePop">
-    <view class="cu-dialog" catchtap>
-        <view class="cu-list menu card-menu margin-top-xl margin-bottom-xl shadow-lg radius">
-            <button class="cu-item arrow btnShare" open-type="share">
-                <view class="content">
-                    <text class="cuIcon-share text-green"></text>
-                    <ln class="text-grey" key="MENU_SHARE_WITH_FRIENDS"></ln>
-                </view>
-            </button>
-            <view class="cu-item arrow" wx:if="{{showShareMoment}}">
-                <view class="content" bindtap="showShareMoment" hover-class="none">
-                    <image src="/pictures/menu/wechatmoment.png"></image>
-                    <ln class="text-grey" key="MENU_SHARE_MOMENTS"></ln>
-                </view>
-            </view>
-            <view class="cu-item arrow" bindtap="getQrcode">
-                <view class="content">
-                    <text class="cuIcon-qrcode"></text>
-                    <ln class="text-grey" key="MENU_GET_QRCODE"></ln>
-                </view>
-            </view>
-            <view class="cu-item arrow" wx:if="{{isListing}}">
-                <navigator class="content" url="/pages/moment/moment?id={{lid}}" hover-class="none">
-                    <text class="cuIcon-pic text-red"></text>
-                    <ln class="text-grey" key="MENU_CREATE_POSTER"></ln>
-                </navigator>
-            </view>
-            <view class="cu-item arrow" bindtap="getLink">
-                <view class="content">
-                    <text class="cuIcon-link text-blue"></text>
-                    <ln class="text-grey" key="MENU_GET_LINK"></ln>
-                </view>
             </view>
         </view>
     </view>

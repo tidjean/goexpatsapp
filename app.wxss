@@ -361,7 +361,7 @@ swiper .art-item {
 
 .title {
         background-color: white;
-        padding: 15px;
+        padding: 20rpx;
         border-top-left-radius: 15px;
         border-top-right-radius: 15px;
         margin-bottom: 10px;

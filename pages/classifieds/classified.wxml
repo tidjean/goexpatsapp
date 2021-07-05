@@ -92,7 +92,7 @@
         </view>
 
         <bulle>
-            <view class="padding flex text-center text-grey bg-white">
+            <view class="flex text-center text-grey bg-white">
                 <view class="flex flex-sub flex-direction solid-right">
                     <view class="text-xxl text-red">
                         <text class="cuIcon-attentionfill margin-lr-xs"></text>
@@ -105,7 +105,7 @@
                     </view>
                 </view>
 
-                <view class="flex flex-sub flex-direction" bindtap="like">
+                <view class="flex flex-sub flex-direction solid-right" bindtap="like">
                     <view class="text-xxl text-yellow">
                         <text class="{{classified.like  ? 'cuIcon-favorfill':'cuIcon-favor'}} margin-lr-xs"></text>
                     </view>
@@ -114,6 +114,18 @@
                     </view>
                     <view>
                         <ln key="COMMON_FAVORITES"></ln>
+                    </view>
+                </view>
+                
+                <view class="flex flex-sub flex-direction" bindtap="share">
+                    <view class="text-xxl text-gray">
+                        <text class="cuIcon-share margin-lr-xs"></text>
+                    </view>
+                    <view class="text-white">
+                        -
+                    </view>
+                    <view>
+                        <ln key="COMMON_SHARE"></ln>
                     </view>
                 </view>
             </view>

@@ -1947,7 +1947,7 @@ button.icon.lg {
 	height: 30px;
 }
 
-.cu-custom .cu-bar .border-custom::after {
+/* .cu-custom .cu-bar .border-custom::after {
 	content: " ";
 	width: 200%;
 	height: 200%;
@@ -1961,9 +1961,9 @@ button.icon.lg {
 	box-sizing: border-box;
 	border: 1rpx solid var(--white);
 	opacity: 0.5;
-}
+} */
 
-.cu-custom .cu-bar .border-custom::before {
+/* .cu-custom .cu-bar .border-custom::before {
 	content: " ";
 	width: 1rpx;
 	height: 110%;
@@ -1978,7 +1978,7 @@ button.icon.lg {
 	box-sizing: border-box;
 	opacity: 0.6;
 	background-color: var(--white);
-}
+} */
 
 .cu-custom .cu-bar .border-custom text {
 	display: block;

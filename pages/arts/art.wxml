@@ -1,120 +1,129 @@
- 
-<cu-custom isCustom isFull></cu-custom>
+ <cu-custom isCustom isFull></cu-custom>
 
-<view class="container cont_article" wx:if="{{article.title}}">
-	<menu></menu>
-	<login display="{{login}}" content="LOGIN_LOGINMANAGEYOURCONTENT" quit />
-	<loading show="{{showLoading}}"></loading>
+ <view class="container" wx:if="{{article.title}}">
+ 	<menu></menu>
+ 	<login display="{{login}}" content="LOGIN_LOGINMANAGEYOURCONTENT" quit />
+ 	<loading show="{{showLoading}}"></loading>
 
-	<!-- <view class="separator"></view>
+ 	<!-- <view class="separator"></view>
 	<bulle> -->
-	<view style="background: white;">
-		<view style="width:100%" wx:if="{{article.pictures.length}}" class="showPicture">
-			<swiper autoplay circular interval="5000" duration="750">
-				<swiper-item wx:for="{{article.pictures}}" wx:for-item="picture" wx:key="*this"
-					bindtap="showPicture" data-index="{{index}}">
-					<view
-						style="background: url({{picture}});background-size: cover;background-repeat: no-repeat;background-position: center; background-color: #f4f4f4;">
-					</view>
-				</swiper-item>
-			</swiper>
-		</view>
-		<view>
-			<view class="title short padding-sm">{{article.title}}</view>
-			<view wx:if="{{article.owner}}" class="manage">
-				<button bindtap="manage">
-					<ln key="COMMON_MANAGE"></ln>
-				</button>
-			</view>
-			<view class="date text-gray padding-left-sm">{{article.date}}</view>
-			<view class="separator"></view>
-			<wux-divider show-text="{{ false }}" />
+ 	<view style="width:100%" wx:if="{{article.pictures.length}}" class="showPicture">
+ 		<swiper autoplay circular interval="5000" duration="750">
+ 			<swiper-item wx:for="{{article.pictures}}" wx:for-item="picture" wx:key="*this" bindtap="showPicture"
+ 				data-index="{{index}}">
+ 				<view
+ 					style="background: url({{picture}});background-size: cover;background-repeat: no-repeat;background-position: center; background-color: #f4f4f4;">
+ 				</view>
+ 			</swiper-item>
+ 		</swiper>
+ 	</view>
+ 	<view class="emptySpace"></view>
 
-			<view class="padding flex text-center text-grey bg-white">
-				<view class="flex flex-sub flex-direction solid-right">
-					<view class="text-xxl text-red">
-						<text class="cuIcon-attentionfill margin-lr-xs"></text>
-					</view>
-					<view>
-						{{visiteTotal}}
-					</view>
-					<view>
-						<ln key="COMMON_VIEWS"></ln>
-					</view>
-				</view>
-				<view class="flex flex-sub flex-direction solid-right" bindtap="goreviews">
-					<view class="text-xxl text-green">
-						<text class="cuIcon-messagefill margin-lr-xs"></text>
-					</view>
-					<view>
-						{{reviewsL}}
-					</view>
-					<view>
-						<ln key="COMMON_COMMENTS"></ln>
-					</view>
-				</view>
+ 	<view class="sub_contnaire">
+ 		<view class="title short padding-sm">{{article.title}}</view>
+ 		<view class="date text-gray padding-left-sm padding-bottom-sm bg-white margin-bottom-sm">{{article.date}}</view>
 
-				<view class="flex flex-sub flex-direction" bindtap="like">
-					<view class="text-xxl text-yellow">
-						<text
-							class="{{article.like  ? 'cuIcon-favorfill':'cuIcon-favor'}} margin-lr-xs"></text>
-					</view>
-					<view>
-						{{article.like ? '(Un)': 'Add'}}
-					</view>
-					<view>
-						<ln key="COMMON_FAVORITES"></ln>
-					</view>
-				</view>
-			</view>
-			<wux-divider show-text="{{ false }}" />
-			<view class="padding-sm">
-				<review-inline lid="{{article.id}}" wx:if="{{!article.reviewed}}" />
-			</view>
-			<view class="text-center "
-				wx:if="{{(classified.owner || user.isAdmin) && classified.sold != 1}}">
-				<view class="cu-btn round lines-blue" bindtap="manage">
-					<text class="cuIcon-settingsfill"></text>
-					<ln class="text-sm" key="COMMON_MANAGE"></ln>
-				</view>
-			</view>
-			<view class="separator"></view>
 
-		</view>
-	</view>
+ 		<bulle class="">
+ 			<view class="flex text-center text-grey bg-white">
+ 				<view class="flex flex-sub flex-direction solid-right">
+ 					<view class="text-xxl text-red">
+ 						<text class="cuIcon-attentionfill margin-lr-xs"></text>
+ 					</view>
+ 					<view>
+ 						{{visiteTotal}}
+ 					</view>
+ 					<view>
+ 						<ln key="COMMON_VIEWS"></ln>
+ 					</view>
+ 				</view>
+ 				<view class="flex flex-sub flex-direction solid-right" bindtap="goreviews">
+ 					<view class="text-xxl text-green">
+ 						<text class="cuIcon-messagefill margin-lr-xs"></text>
+ 					</view>
+ 					<view>
+ 						{{reviewsL}}
+ 					</view>
+ 					<view>
+ 						<ln key="COMMON_COMMENTS"></ln>
+ 					</view>
+ 				</view>
 
-	<view class="desc_summary {{collapse}}">
-		<view class="overlay_desc"></view>
-		<rich-text id="desc" nodes="{{article.introtext}}"></rich-text>
-	</view>
-	<view class="separator"></view>
-	<view class="readmoreBtn">
-		<button class="cu-btn round lines-blue" bindtap='goWechatDesc' wx:if='{{article.readmoreWechat}}'>
-			<ln key="COMMON_READMORE"></ln>
-		</button>
-		<button class="cu-btn round lines-blue" bindtap='uncollapse' wx:elif='{{collapse == "collapse"}}'>
-			<ln key="COMMON_READMORE"></ln>
-		</button>
+ 				<view class="flex flex-sub flex-direction solid-right" bindtap="like">
+ 					<view class="text-xxl text-yellow">
+ 						<text class="{{article.like  ? 'cuIcon-favorfill':'cuIcon-favor'}} margin-lr-xs"></text>
+ 					</view>
+ 					<view>
+ 						{{article.like ? '(Un)': 'Add'}}
+ 					</view>
+ 					<view>
+ 						<ln key="COMMON_FAVORITES"></ln>
+ 					</view>
+ 				</view>
 
-	</view>
-	<view class="separator"></view>
+ 				<view class="flex flex-sub flex-direction" bindtap="share">
+ 					<view class="text-xxl text-gray">
+ 						<text class="cuIcon-share margin-lr-xs"></text>
+ 					</view>
+ 					<view class="text-white">
+ 						-
+ 					</view>
+ 					<view>
+ 						<ln key="COMMON_SHARE"></ln>
+ 					</view>
+ 				</view>
+ 			</view>
+ 			<wux-divider show-text="{{ false }}" />
 
-	<!-- </view> -->
-	<view class="separator"></view>
+ 			<view class="padding-sm">
+ 				<review-inline lid="{{article.id}}" wx:if="{{!article.reviewed}}" />
+ 			</view>
+ 			<wux-divider show-text="{{ false }}" />
 
-	<gallery></gallery>
-	<view class="separator"></view>
+ 			<view class="text-center " wx:if="{{(classified.owner || user.isAdmin) && classified.sold != 1}}">
+ 				<view class="cu-btn round lines-blue" bindtap="manage">
+ 					<text class="cuIcon-settingsfill"></text>
+ 					<ln class="text-sm" key="COMMON_MANAGE"></ln>
+ 				</view>
+ 			</view>
+ 			<view class="separator"></view>
 
-	<view id="reviews">
-		<review art="{{comment}}" wx:for="{{article.comments}}" wx:for-item="comment" wx:key="*this"></review>
-	</view>
+ 		</bulle>
 
-	<view class="separator"></view>
-	<view wx:if="{{article.relatedEntries.length > 0}}">
-		<view class="title1">
-			<ln key="COMMON_RELATED_ENTRIES"></ln>
-		</view>
-		<list wx:for="{{article.relatedEntries}}" wx:key="id" wx:for-item="art" art="{{art}}"></list>
-		<view class="separator"></view>
-	</view>
-</view>
+
+ 		<view class="desc_summary {{collapse}}">
+ 			<view class="overlay_desc"></view>
+ 			<rich-text id="desc" nodes="{{article.introtext}}"></rich-text>
+ 		</view>
+ 		<view class="separator"></view>
+ 		<view class="readmoreBtn">
+ 			<button class="cu-btn round lines-blue" bindtap='goWechatDesc' wx:if='{{article.readmoreWechat}}'>
+ 				<ln key="COMMON_READMORE"></ln>
+ 			</button>
+ 			<button class="cu-btn round lines-blue" bindtap='uncollapse' wx:elif='{{collapse == "collapse"}}'>
+ 				<ln key="COMMON_READMORE"></ln>
+ 			</button>
+
+ 		</view>
+ 		<view class="separator"></view>
+
+ 		<!-- </view> -->
+ 		<view class="separator"></view>
+
+ 		<gallery></gallery>
+ 		<view class="separator"></view>
+
+ 		<view id="reviews">
+ 			<review art="{{comment}}" wx:for="{{article.comments}}" wx:for-item="comment" wx:key="*this"></review>
+ 		</view>
+
+ 		<view class="separator"></view>
+ 		<view wx:if="{{article.relatedEntries.length > 0}}">
+ 			<view class="title1">
+ 				<ln key="COMMON_RELATED_ENTRIES"></ln>
+ 			</view>
+ 			<list wx:for="{{article.relatedEntries}}" wx:key="id" wx:for-item="art" art="{{art}}"></list>
+ 			<view class="separator"></view>
+ 		</view>
+ 	</view>
+ </view>

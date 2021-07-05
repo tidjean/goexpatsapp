@@ -49,7 +49,6 @@ Component({
 		support: app.globalData.support,
 		isListing: false,
 		uid: 0,
-		showShareMoment: false,
 
 		//circle menu
 		isPopping: false,
@@ -234,74 +233,13 @@ Component({
 		},
 		closePop() {
 			this.setData({
-				showShareMenu: false,
 				displayAdd: false,
 				showAccountPopup: false
-			})
-		},
-		share() {
-			if (this.data.noShare) {
-				this.setData({
-					showShareMenu: true
-				})
-			}
-		},
-		getQrcode() {
-			app.loading()
-			app.callApi({
-				url: 'object=poster&action=qrcodeLink&id=' + this.data.lid,
-				method: "POST",
-				data: {
-					path: this.data.path
-				},
-				success: function (res) {
-					app.loading(false)
-					wx.previewImage({
-						urls: [res.data.url],
-					})
-				},
-			})
-		},
-		getLink() {
-			var that = this
-			wx.showModal({
-				cancelText: 'Close',
-				confirmText: 'Copy',
-				content: this.data.path + ' - appId:' + app.globalData.appId,
-				showCancel: true,
-				title: 'Link',
-				success(res) {
-					if (res.confirm) {
-						that.copyLink()
-					}
-				}
-			})
-		},
-		copyLink() {
-			wx.setClipboardData({
-				data: this.data.path + ' - appId:' + app.globalData.appId,
-			})
-			wx.showToast({
-				title: 'Copied.',
-				icon: 'success',
-				duration: 2000
 			})
 		},
 		showLogin() {
 			this.setData({
 				login2: true
-			})
-		},
-		showShareMoment() {
-			wx.showModal({
-				confirmColor: 'confirmColor',
-				confirmText: 'Ok',
-				content: 'Click on the menu "..." on the top right, then click on "share on moment.',
-				showCancel: false,
-				title: 'Explain',
-				success: (result) => {},
-				fail: (res) => {},
-				complete: (res) => {},
 			})
 		},
 
@@ -478,11 +416,6 @@ Component({
 		app.ln('COMMON_OK', () => {
 			wx.getSystemInfo({
 				success: function (res) {
-					if (res.platform != 'ios') {
-						that.setData({
-							showShareMoment: true
-						})
-					}
 					var q = wx.createSelectorQuery().in(that)
 					q.select('#fixBMenu').boundingClientRect().in(that)
 					q.exec((restRect) => {
