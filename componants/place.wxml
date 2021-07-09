@@ -33,6 +33,7 @@
 							<text class="text-red  cuIcon-attentionfill margin-lr-xs"></text> {{art.hits}}
 							<text class="text-blue cuIcon-appreciatefill margin-lr-xs"></text> {{art.likes}}
 							<text class="text-green cuIcon-messagefill margin-lr-xs"></text> {{art.reviews}}
+							<ln key="COMMON_SHARE" class="cuIcon-share cu-btn padding-sm radius" catchtap="share"></ln>
 						</view>
 					</view>
 				</view>
@@ -40,3 +41,4 @@
 		</view>
 	</view>
 </view>
+<shareMenu showShareMenu="{{showShareMenu}}" path="{{path}}" isCard></shareMenu>

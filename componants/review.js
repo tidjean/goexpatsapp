@@ -27,7 +27,7 @@ Component({
      */
     data: {
         art: {},
-        modal:false
+        showShareMenu:false
     },
 
     /**
@@ -120,22 +120,13 @@ Component({
         },
         share(){
             var that = this
-
-            var page = getCurrentPages()[getCurrentPages().length - 1]
-            console.log('++++')
-            console.log(that.data)
-            page.setData({
-                shareReview:that.data.art.id
-            })
+            var path =  '/pages/page/go?id=' + that.data.art.idListing + '&cardId=' + that.data.art.id
+            
             that.setData({
-                modal:true
+                showShareMenu:true,
+                path
             })
         },
-        onClose() {
-            that.setData({
-                modal:false
-            })
-        }
     },
     ready: function () {
         var that = this

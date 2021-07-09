@@ -1,5 +1,5 @@
- <cu-custom isCustom isFull></cu-custom>
- <menu noShare="{{event.state}}"></menu>
+ <cu-custom id="cu-custom" isCustom isFull noShare="{{event.state}}"></cu-custom>
+ <menu></menu>
 
  <reviewNotification showNoNotification="{{showNoNotification}}" askNotification="{{askNotification}}">
  </reviewNotification>
@@ -90,18 +90,18 @@
                          <ln key="COMMON_FAVORITES"></ln>
                      </view>
                  </view>
-                 
-                <view class="flex flex-sub flex-direction" bindtap="share">
-                    <view class="text-xxl text-gray">
-                        <text class="cuIcon-share margin-lr-xs"></text>
-                    </view>
-                    <view class="text-white">
-                        -
-                    </view>
-                    <view>
-                        <ln key="COMMON_SHARE"></ln>
-                    </view>
-                </view>
+
+                 <view class="flex flex-sub flex-direction" bindtap="share">
+                     <view class="text-xxl text-gray">
+                         <text class="cuIcon-share margin-lr-xs"></text>
+                     </view>
+                     <view class="text-white">
+                         -
+                     </view>
+                     <view>
+                         <ln key="COMMON_SHARE"></ln>
+                     </view>
+                 </view>
              </view>
              <wux-divider show-text="{{ false }}" wx:if="{{!event.reviewed}}" />
 

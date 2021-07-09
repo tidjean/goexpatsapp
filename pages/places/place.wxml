@@ -1,5 +1,5 @@
- <cu-custom isCustom isFull></cu-custom>
- <menu noShare="{{place.state}}"></menu>
+ <cu-custom id="cu-custom" isCustom isFull noShare="{{place.state}}"></cu-custom>
+ <menu></menu>
  <reviewNotification showNoNotification="{{showNoNotification}}" askNotification="{{askNotification}}">
  </reviewNotification>
 
@@ -88,7 +88,7 @@
                         <ln key="COMMON_FAVORITES"></ln>
                     </view>
                 </view>
-                <view class="flex flex-sub flex-direction" bindtap="share">
+                <view class="flex flex-sub flex-direction" bindtap="share" wx:if="{{place.state == 1}}">
                     <view class="text-xxl text-gray">
                         <text class="cuIcon-share margin-lr-xs"></text>
                     </view>
@@ -110,13 +110,13 @@
                  <wux-divider show-text="{{ false }}" />
              </view>
 
-             <view class="tags text-center">
+             <view class="tags text-center" wx:if="{{place.tags}}">
                  <view data-value="{{tag.value}}" wx:for="{{place.tags}}" wx:key="value" wx:for-item="tag"
                      class="cu-tag  radius margin-bottom-xs" bindtap='searchTag'>
                      {{tag.text}}
                  </view>
              </view>
-             <wux-divider show-text="{{ false }}" />
+             <wux-divider show-text="{{ false }}"  wx:if="{{place.tags}}"/>
 
              <view class="text-gray">
                  <view wx:if="{{place.jr_telephone || place.jr_wechat}}" class="flex margin-bottom-xs">

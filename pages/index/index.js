@@ -133,17 +133,31 @@ Page({
     /**
      * 用户点击右上角分享
      */
-    onShareAppMessage: function () {
+    shareFn() {
+        var that = this
+        var path = '/pages/index/index'
+        var title = app.globalData.title + ' GoExpats'
+
+        console.log()
+        if (that.data.shareCard != '') {
+            path = that.data.shareCard
+            title = 'Place for :'
+        }
+
+        //reset the sharing card
+        that.setData({
+            shareCard:null
+        })
+
         return {
-            title: app.globalData.title + ' GoExpats',
-            path: '/pages/index/index',
-            success: function (res) { },
-            fail: function (res) { }
+            title,
+            path
         }
     },
+    onShareAppMessage: function () {
+        return this.shareFn()
+    },
     onShareTimeline() {
-        return {
-            title: app.globalData.title + ' GoExpats',
-        }
+        return this.shareFn()
     }
 })

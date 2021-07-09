@@ -201,6 +201,10 @@ Page({
             collapse: ''
         })
     },
+    share() {
+        var cu = this.selectComponent('#cu-custom')
+        cu.share()
+    },
     /**
      * 生命周期函数--监听页面加载
      */

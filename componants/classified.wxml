@@ -1,7 +1,7 @@
 <view class="cu-card article {{isCard?'no-card':''}}" data-id="{{art.id}}" data-type="{{art.catid}}"
 	bindtap="goToClassified">
 	<view class="cu-item shadow">
-		<view  wx:if="{{art.isAdmin && (art.state == 0 || art.moderationL2)}}" class="text-center padding-top">
+		<view wx:if="{{art.isAdmin && (art.state == 0 || art.moderationL2)}}" class="text-center padding-top">
 			<button class="cu-btn round margin-right" catchtap="moderation" data-state="1">
 				<text class="cuIcon-roundcheck text-green"></text>
 			</button>
@@ -14,25 +14,29 @@
 		</view>
 		<view class="title">
 			<view class="text-cut"><text class='cuIcon-titles text-red'></text>{{art.title}}
-				<navigator wx:if="{{art.jr_typeclas == 'second-hand-sales' && index}}" url="/pages/classifieds/sells" class="cu-tag round bg-red sm">Sale</navigator> 
-				<navigator wx:elif="{{index}}" url="/pages/classifieds/classifieds?type={{art.jr_typeclas}}" class="cu-tag round bg-red sm">{{art.typeName}}</navigator></view>
+				<navigator wx:if="{{art.jr_typeclas == 'second-hand-sales' && index}}" url="/pages/classifieds/sells"
+					class="cu-tag round bg-red sm">Sale</navigator>
+				<navigator wx:elif="{{index}}" url="/pages/classifieds/classifieds?type={{art.jr_typeclas}}"
+					class="cu-tag round bg-red sm">{{art.typeName}}</navigator>
+			</view>
 		</view>
 		<view class="content">
 			<image lazy-load src="{{art.img}}" mode="aspectFill"></image>
 			<view class="desc">
-				<view class="text-content"><text wx:if="{{art.sold == 1}}" class="cu-tag round bg-blue sm">SOLD</text> {{art.introtext}}</view>
+				<view class="text-content"><text wx:if="{{art.sold == 1}}" class="cu-tag round bg-blue sm">SOLD</text>
+					{{art.introtext}}</view>
 			</view>
 		</view>
 		<wux-divider show-text="{{ false }}" />
 		<view class="cu-list menu-avatar">
 			<view class="cu-item">
 				<view class="content subCard flex-sub text-left" catchtap>
-					
+
 					<user user="{{art.user}}"></user>
 					<view class="text-gray text-sm flex justify-between">
 						<view class="text-grey">{{art.date}}</view>
 						<view class="text-gray text-sm">
-							<text class="cuIcon-attentionfill margin-lr-xs text-red"></text> {{art.hits}}
+							<text class="cuIcon-attentionfill margin-lr-xs text-red"></text> {{art.hits}}							<ln key="COMMON_SHARE" class="cuIcon-share cu-btn padding-sm radius"></ln>
 							<!-- <text class="cuIcon-messagefill margin-lr-xs text-green"></text> {{art.reviews}} -->
 						</view>
 					</view>

@@ -1,0 +1,66 @@
+<view class="cu-modal {{showShareMenu?'show':'no'}}" bindtap="closePop">
+    <view class="cu-dialog" catchtap>
+        <view class="cu-list menu card-menu margin-top-xl margin-bottom-xl shadow-lg radius">
+            <button class="cu-item arrow btnShare" catchtap="share" wx:if="{{isCard}}">
+                <view class="content">
+                    <text class="cuIcon-share text-green"></text>
+                    <ln class="text-grey" key="MENU_SHARE_WITH_FRIENDS"></ln>
+                </view>
+            </button>
+            <button class="cu-item arrow btnShare" open-type="share" wx:else="{{isCard}}">
+                <view class="content">
+                    <text class="cuIcon-share text-green"></text>
+                    <ln class="text-grey" key="MENU_SHARE_WITH_FRIENDS"></ln>
+                </view>
+            </button>
+            <view class="cu-item arrow" wx:if="{{showShareMoment}}">
+                <view class="content" bindtap="showShareMoment" hover-class="none">
+                    <image src="/pictures/menu/wechatmoment.png"></image>
+                    <ln class="text-grey" key="MENU_SHARE_MOMENTS"></ln>
+                </view>
+            </view>
+            <view class="cu-item arrow" bindtap="getQrcode">
+                <view class="content">
+                    <text class="cuIcon-qrcode"></text>
+                    <ln class="text-grey" key="MENU_GET_QRCODE"></ln>
+                </view>
+            </view>
+            <view class="cu-item arrow" wx:if="{{isListing}}">
+                <navigator class="content" url="/pages/moment/moment?id={{lid}}" hover-class="none">
+                    <text class="cuIcon-pic text-red"></text>
+                    <ln class="text-grey" key="MENU_CREATE_POSTER"></ln>
+                </navigator>
+            </view>
+            <view class="cu-item arrow" bindtap="getLink">
+                <view class="content">
+                    <text class="cuIcon-link text-blue"></text>
+                    <ln class="text-grey" key="MENU_GET_LINK"></ln>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>
+
+<view class="cu-modal {{modalShare?'show':''}}" catchtap="closePop">
+    <view class="cu-dialog" id="dialog-{{user.id}}">
+        <view class="cu-bar bg-white justify-end">
+            <view class="content">
+                <ln key="MODAL_SHARE"></ln>
+            </view>
+            <view class="action" bindtap="closePop">
+                <text class="cuIcon-close text-red"></text>
+            </view>
+        </view>
+        <view>
+            <view class="cu-list menu card-menu text-left">
+                <view class="cu-item text-sm margin-top">
+                    <ln key="MODAL_SHARE_DESC"></ln>
+                </view>
+
+                <view class="text-center padding">
+                    <button class="cu-btn round bg-blue cuIcon-share" open-type="share">Share</button>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

@@ -10,7 +10,10 @@ Component({
     properties: {
         art: Object,
         vote: Object,
-        noaction: Boolean,
+        noaction:{
+            type:Boolean,
+            default:false
+        },
         index: {
             type: Boolean,
             value: false
@@ -23,7 +26,7 @@ Component({
     data: {
         art: {},
         vote: {},
-        noaction: false
+        showShareMenu:false
     },
 
     /**
@@ -117,6 +120,15 @@ Component({
             app.navigate2({
                 url: '/pages/messages/message?uid=' + this.data.art.userid
             })
-        }
+        },
+        share(){
+            var that = this
+            var path =  '/pages/page/go?id=' + that.data.art.id
+            
+            that.setData({
+                showShareMenu:true,
+                path
+            })
+        },
     }
 })

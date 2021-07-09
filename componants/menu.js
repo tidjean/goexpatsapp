@@ -18,10 +18,6 @@ Component({
 		animationData: Object,
 		isAdmin: Boolean,
 		connected: String,
-		noShare: {
-			type: Number,
-			value: 1
-		},
 		market: {
 			type: Boolean,
 			value: false

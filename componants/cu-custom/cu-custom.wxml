@@ -4,7 +4,7 @@
                 <view class="action border-custom" wx:if="{{isCustom}}"
                         style="width:{{Custom.width}}px;height:{{Custom.height}}px;margin-left:calc(750rpx - {{Custom.right}}px)">
                         <text class="cuIcon-back" bindtap="BackPage"></text>
-                        <text class="cuIcon-share" bindtap="share"></text>
+                        <text class="cuIcon-share" bindtap="share" wx:if="{{noShare}}"></text>
                         <text class="cuIcon-homefill" bindtap="toHome"></text>
                 </view>
                 <view class="content" style="top:{{StatusBar}}px">
@@ -14,40 +14,4 @@
         </view>
 </view>
 
-
-<view class="cu-modal {{showShareMenu?'show':''}}" bindtap="closePop">
-        <view class="cu-dialog" catchtap>
-                <view class="cu-list menu card-menu margin-top-xl margin-bottom-xl shadow-lg radius">
-                        <button class="cu-item arrow btnShare" open-type="share">
-                                <view class="content">
-                                        <text class="cuIcon-share text-green"></text>
-                                        <ln class="text-grey" key="MENU_SHARE_WITH_FRIENDS"></ln>
-                                </view>
-                        </button>
-                        <view class="cu-item arrow" wx:if="{{showShareMoment}}">
-                                <view class="content" bindtap="showShareMoment" hover-class="none">
-                                        <image src="/pictures/menu/wechatmoment.png"></image>
-                                        <ln class="text-grey" key="MENU_SHARE_MOMENTS"></ln>
-                                </view>
-                        </view>
-                        <view class="cu-item arrow" bindtap="getQrcode">
-                                <view class="content">
-                                        <text class="cuIcon-qrcode"></text>
-                                        <ln class="text-grey" key="MENU_GET_QRCODE"></ln>
-                                </view>
-                        </view>
-                        <view class="cu-item arrow" wx:if="{{isListing}}">
-                                <navigator class="content" url="/pages/moment/moment?id={{lid}}" hover-class="none">
-                                        <text class="cuIcon-pic text-red"></text>
-                                        <ln class="text-grey" key="MENU_CREATE_POSTER"></ln>
-                                </navigator>
-                        </view>
-                        <view class="cu-item arrow" bindtap="getLink">
-                                <view class="content">
-                                        <text class="cuIcon-link text-blue"></text>
-                                        <ln class="text-grey" key="MENU_GET_LINK"></ln>
-                                </view>
-                        </view>
-                </view>
-        </view>
-</view>
+<shareMenu showShareMenu="{{showShareMenu}}" path="{{path}}"></shareMenu>

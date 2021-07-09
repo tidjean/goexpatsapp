@@ -52,6 +52,9 @@ Page({
                             urlR = '/pages/index/index';
                             break;
                     }
+                    if (typeof options.cardId != 'undefined') {
+                        urlR += '&reviewShare=' + options.cardId
+                    }
                     wx.redirectTo({
                         url: urlR
                     })

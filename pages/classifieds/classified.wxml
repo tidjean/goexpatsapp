@@ -1,6 +1,6 @@
  
-<cu-custom isCustom isFull></cu-custom>
-<menu noShare="{{classified.state}}" market="{{classified.jr_typeclas == 'second-hand-sales'}}"></menu>
+<cu-custom id="cu-custom" isCustom isFull noShare="{{classified.state}}"></cu-custom>
+<menu market="{{classified.jr_typeclas == 'second-hand-sales'}}"></menu>
 
 <reviewNotification showNoNotification="{{showNoNotification}}" askNotification="{{askNotification}}">
 </reviewNotification>

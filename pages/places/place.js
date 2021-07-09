@@ -19,7 +19,7 @@ Page({
         collapse: '',
         classColapseAttending: 'close',
         reviewShare: 0,
-        shareReview: 0
+        shareCard: 0
     },
     checkNotification() {
         var that = this
@@ -539,6 +539,10 @@ Page({
             url: '/pages/addListing/marketing?m=1&id=' + this.data.place.id
         })
     },
+    share() {
+        var cu = this.selectComponent('#cu-custom')
+        cu.share()
+    },
     /**
      * 生命周期函数--监听页面加载
      */
@@ -552,7 +556,7 @@ Page({
             that.getPlace(options.id)
         })
 
-        if (typeof options.reviewShare) {
+        if (typeof options.reviewShare != 'undefined') {
             that.setData({
                 reviewShare: options.reviewShare
             })
@@ -601,39 +605,32 @@ Page({
      * 页面上拉触底事件的处理函数
      */
     onReachBottom: function () {},
-    onShareAppMessage: function () {
+    shareFn() {
         var that = this
         var path = '/pages/places/place?id=' + that.data.place.id
         var title = that.data.place.title
         var imageUrl =  that.data.place.pictures[0]
 
-        if (that.data.shareReview > 0) {
-            path += '&reviewShare=' + that.data.shareReview
+        if (that.data.shareCard != '') {
+            path = that.data.shareCard
             title = 'Review for :' + that.data.place.title
-            for(var i = 0; i < that.data.place.reviews.length; i++) {
-                if (that.data.place.reviews[i].id == that.data.shareReview && that.data.place.reviews[i].pictures.length >0) {
-                    imageUrl = that.data.place.reviews[i].pictures[0]
-                }
-            }
         }
+
+        //reset the sharing card
+        that.setData({
+            shareCard:null
+        })
 
         return {
             title,
             path,
-            imageUrl,
-            success: function (res) {},
-            fail: function (res) {}
+            imageUrl
         }
     },
-
+    onShareAppMessage: function () {
+        return this.shareFn()
+    },
     onShareTimeline: function () {
-        var that = this
-        return {
-            title: that.data.place.title,
-            path: '/pages/places/place?id=' + that.data.place.id,
-            imageUrl: that.data.place.pictures[0],
-            success: function (res) {},
-            fail: function (res) {}
-        }
+        return this.shareFn()
     }
 })

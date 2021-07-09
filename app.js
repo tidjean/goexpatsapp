@@ -179,7 +179,24 @@ App({
             },
         })
     },
+    getPath() {
+        var pages = getCurrentPages()
+        var page = pages[pages.length -1]
+        var path = page.route
 
+        if (Object.keys(page.options).length > 0) {
+            path += "&" 
+            var options = Object.entries(page.options)
+            console.log(options)
+            for(var i = 0 ; i < options.length; i++) {
+                path += options[i][0] + '=' + options[i][1]
+                if (i < options.length - 1){
+                    path += '&'
+                }
+            }
+        }
+        return path
+    },
     globalData: {
         session: "",
         askUser: false,

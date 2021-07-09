@@ -731,6 +731,9 @@ radio.white[checked] .wx-radio-input {
 .cu-btn.round[class*="line"]::after {
 	border-radius: 1000rpx;
 }
+.cu-btn.radius[class*="line"]::after {
+	border-radius: 15px;
+}
 
 .cu-btn[class*="lines"]::after {
 	border: 6rpx solid currentColor;

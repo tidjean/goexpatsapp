@@ -5,7 +5,8 @@ Component({
 	 */
 	options: {
 		addGlobalClass: true,
-		multipleSlots: true
+		multipleSlots: true,
+
 	},
 	/**
 	 * 组件的对外属性
@@ -31,6 +32,10 @@ Component({
 			type: String,
 			default: ''
 		},
+		noShare: {
+			type: Number,
+			value: 1
+		},
 	},
 	/**
 	 * 组件的初始数据
@@ -39,7 +44,7 @@ Component({
 		StatusBar: app.globalData.StatusBar,
 		CustomBar: app.globalData.CustomBar,
 		Custom: app.globalData.Custom,
-		showShareMoment: false,
+		showShareMenu:false
 	},
 	/**
 	 * 组件的方法列表
@@ -64,13 +69,6 @@ Component({
 				url: '/pages/index/index',
 			})
 		},
-		closePop() {
-			this.setData({
-				showShareMenu: false,
-				displayAdd: false,
-				showAccountPopup: false
-			})
-		},
 		share() {
 			if (this.data.noShare) {
 				this.setData({
@@ -78,65 +76,18 @@ Component({
 				})
 			}
 		},
-		showShareMoment() {
-			wx.showModal({
-				confirmColor: 'confirmColor',
-				confirmText: 'Ok',
-				content: 'Click on the menu "..." on the top right, then click on "share on moment.',
-				showCancel: false,
-				title: 'Explain',
-			})
-		},
-
-		getQrcode() {
-			app.loading()
-			app.callApi({
-				url: 'object=poster&action=qrcodeLink&id=' + this.data.lid,
-				method: "POST",
-				data: {
-					path: this.data.path
-				},
-				success: function (res) {
-					app.loading(false)
-					wx.previewImage({
-						urls: [res.data.url],
-					})
-				},
-			})
-		},
-		getLink() {
-			var that = this
-			wx.showModal({
-				cancelText: 'Close',
-				confirmText: 'Copy',
-				content: this.data.path + ' - appId:' + app.globalData.appId,
-				showCancel: true,
-				title: 'Link',
-				success(res) {
-					if (res.confirm) {
-						that.copyLink()
-					}
-				}
-			})
-		},
-		copyLink() {
-			wx.setClipboardData({
-				data: this.data.path + ' - appId:' + app.globalData.appId,
-			})
-			wx.showToast({
-				title: 'Copied.',
-				icon: 'success',
-				duration: 2000
-			})
-		},
+		
 	},
 	ready() {
 		var that = this
 
+		var path = app.getPath()
+
 		this.setData({
 			StatusBar: app.globalData.StatusBar,
 			CustomBar: app.globalData.CustomBar,
-			Custom: app.globalData.Custom
+			Custom: app.globalData.Custom,
+			path
 		})
 		wx.getSystemInfo({
 			success: function (res) {

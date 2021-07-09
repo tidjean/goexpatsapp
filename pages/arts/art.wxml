@@ -1,4 +1,4 @@
- <cu-custom isCustom isFull></cu-custom>
+ <cu-custom id="cu-custom" isCustom isFull></cu-custom>
 
  <view class="container" wx:if="{{article.title}}">
  	<menu></menu>
@@ -24,7 +24,7 @@
  		<view class="date text-gray padding-left-sm padding-bottom-sm bg-white margin-bottom-sm">{{article.date}}</view>
 
 
- 		<bulle class="">
+ 		<bulle>
  			<view class="flex text-center text-grey bg-white">
  				<view class="flex flex-sub flex-direction solid-right">
  					<view class="text-xxl text-red">

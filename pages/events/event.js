@@ -1,5 +1,4 @@
 var user = require('../../services/user.js')
-var eventService = require('../../services/eventService.js')
 var app = getApp()
 
 Page({
@@ -19,6 +18,10 @@ Page({
         classColapseAttending: 'close',
         load: true,
         version: Math.floor((Math.random() * 100) + 1)
+    },
+    share() {
+        var cu = this.selectComponent('#cu-custom')
+        cu.share()
     },
     checkNotification() {
         var that = this
