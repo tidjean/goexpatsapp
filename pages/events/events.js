@@ -97,20 +97,34 @@ Page({
     /**
      * 用户点击右上角分享
      */
-    onShareAppMessage: function() {
+    shareFn() {
+        var that = this
+		var path = '/pages/events/events'
+		var title = 'Events'
+		var imageUrl =  '';
+
+        if (typeof that.data.shareCard == 'object') {
+            path = that.data.shareCard.path
+            title = that.data.shareCard.title
+            imageUrl = that.data.shareCard.image
+        } 
+
+        //reset the sharing card
+        that.setData({
+            shareCard:null
+        })
+
         return {
-            title: 'Events',
-            path: '/pages/events/events',
-            success: function(res) {},
-            fail: function(res) {}
+            title,
+            path,
+            imageUrl
         }
+    },
+
+    onShareAppMessage: function() {
+        return this.shareFn()
     }, 
     onShareTimeline: function() {
-        return {
-            title: 'Events',
-            path: '/pages/events/events',
-            success: function(res) {},
-            fail: function(res) {}
-        }
+        return this.shareFn()
     }
 })

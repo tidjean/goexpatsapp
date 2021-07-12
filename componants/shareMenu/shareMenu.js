@@ -13,12 +13,12 @@ Component({
             type: Number,
             value: 1
         },
-        isCard: {
-            type: Boolean,
-            value: false
-        },
-        card: String,
-        path: String
+        card: {
+            type: Object,
+            default: {
+                isCard: false
+            }
+        }
     },
 
     /**
@@ -41,7 +41,9 @@ Component({
             })
             var page = getCurrentPages()[getCurrentPages().length - 1]
             page.setData({
-                shareCard: that.data.path
+                shareCard: {
+                    path: that.data.card.path,
+                }
             })
         },
         showShareMoment() {
@@ -60,7 +62,7 @@ Component({
                 url: 'object=poster&action=qrcodeLink',
                 method: "POST",
                 data: {
-                    path: that.data.path
+                    path: that.data.card.path
                 },
                 success: function (res) {
                     app.loading(false)
@@ -72,7 +74,7 @@ Component({
         },
         getLink() {
             var that = this
-            var path = that.data.path
+            var path = that.data.card.path
             wx.showModal({
                 cancelText: 'Close',
                 confirmText: 'Copy',
@@ -88,7 +90,7 @@ Component({
         },
         copyLink() {
             wx.setClipboardData({
-                data: this.data.path + ' - appId:' + app.globalData.appId,
+                data: this.data.card.path + ' - appId:' + app.globalData.appId,
             })
             wx.showToast({
                 title: 'Copied.',
@@ -101,7 +103,11 @@ Component({
 
             var page = getCurrentPages()[getCurrentPages().length - 1]
             page.setData({
-                shareCard: that.data.path
+                shareCard: {
+                    path: that.data.card.path,
+                    title: that.data.card.title,
+                    image: that.data.card.img
+                }
             })
 
             this.setData({

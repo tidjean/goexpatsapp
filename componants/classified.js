@@ -20,8 +20,13 @@ Component({
     data: {
         art: {},
         noaction: false,
-        popVisible: false,
-        version: Math.floor((Math.random() * 100) + 1)
+        showShareMenu: false,
+        card: {
+            isCard: true,
+            path: '',
+            title: '',
+            type: 'classified'
+        }
     },
 
     /**
@@ -34,18 +39,6 @@ Component({
                     url: '../classifieds/classified?id=' + event.currentTarget.dataset.id
                 })
             }
-        },
-        showPopup() {
-            if (this.data.art.userid > 0) {
-                this.setData({
-                    popVisible: true
-                })
-            }
-        },
-        c(e) {
-            this.setData({
-                popVisible: false
-            })
         },
         showFullImage() {
             wx.previewImage({
@@ -68,6 +61,18 @@ Component({
             app.navigate2({
                 url: '/pages/messages/message?uid=' + this.data.art.userid
             })
-        }
+        },
+        share() {
+            var that = this
+            var path = '/pages/page/go?id=' + that.data.art.id
+            that.data.card.path = path
+            that.data.card.title = that.data.art.title
+            that.data.card.img = that.data.art.pictures[0]
+
+            that.setData({
+                showShareMenu: true,
+                card: that.data.card
+            })
+        },
     }
 })

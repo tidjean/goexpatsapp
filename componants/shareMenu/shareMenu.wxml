@@ -1,13 +1,13 @@
 <view class="cu-modal {{showShareMenu?'show':'no'}}" bindtap="closePop">
     <view class="cu-dialog" catchtap>
         <view class="cu-list menu card-menu margin-top-xl margin-bottom-xl shadow-lg radius">
-            <button class="cu-item arrow btnShare" catchtap="share" wx:if="{{isCard}}">
+            <button class="cu-item arrow btnShare" catchtap="share" wx:if="{{card.isCard}}">
                 <view class="content">
                     <text class="cuIcon-share text-green"></text>
                     <ln class="text-grey" key="MENU_SHARE_WITH_FRIENDS"></ln>
                 </view>
             </button>
-            <button class="cu-item arrow btnShare" open-type="share" wx:else="{{isCard}}">
+            <button class="cu-item arrow btnShare" open-type="share" wx:else="{{card.isCard}}">
                 <view class="content">
                     <text class="cuIcon-share text-green"></text>
                     <ln class="text-grey" key="MENU_SHARE_WITH_FRIENDS"></ln>

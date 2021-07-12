@@ -19,7 +19,14 @@ Component({
      */
     data: {
         art: {},
-        noaction: false
+        noaction: false,
+        showShareMenu: false,
+        card: {
+            isCard: true,
+            path: '',
+            title: '',
+            type: 'event'
+        }
     },
 
     /**
@@ -61,6 +68,18 @@ Component({
             app.navigate2({
                 url: '/pages/messages/message?uid=' +  this.data.art.userid
             })
-        }
+        },
+        share() {
+            var that = this
+            var path = '/pages/page/go?id=' + that.data.art.id
+            that.data.card.path = path
+            that.data.card.title = that.data.art.title
+            that.data.card.img = that.data.art.pictures[0]
+
+            that.setData({
+                showShareMenu: true,
+                card: that.data.card
+            })
+        },
     }
 })

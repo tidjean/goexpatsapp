@@ -266,36 +266,32 @@ Page({
 			})
 		}
 	},
+	shareFn() {
+		var that = this
+		var path = '/pages/places/places?tag=' + this.data.lastTag
+		var title = 'Places (' + this.data.lastTagText + ')'
+		var imageUrl =  '';
+
+        if (typeof that.data.shareCard == 'object') {
+            path = that.data.shareCard.path
+            title = that.data.shareCard.title
+            imageUrl = that.data.shareCard.image
+        } 
+        //reset the sharing card
+        that.setData({
+            shareCard:null
+        })
+
+        return {
+            title,
+            path,
+            imageUrl
+        }
+    },
 	onShareAppMessage: function () {
-		var c = this.data.lastTag;
-		if (this.data.lastTag > 0) {
-			this.data.mainTags.forEach(function (e) {
-				if (e.id == c) {
-					name = e.name;
-				}
-			})
-		}
-		return {
-			title: 'Places (' + this.data.lastTagText + ')',
-			path: '/pages/places/places?tag=' + this.data.lastTag,
-			success: function (res) {},
-			fail: function (res) {}
-		}
+		return this.shareFn()
 	},
 	onShareTimeline() {
-		var c = this.data.lastTag;
-		if (this.data.lastTag > 0) {
-			this.data.mainTags.forEach(function (e) {
-				if (e.id == c) {
-					name = e.name;
-				}
-			})
-		}
-		return {
-			title: 'Places (' + this.data.lastTagText + ')',
-			path: '/pages/places/places?tag=' + this.data.lastTag,
-			success: function (res) {},
-			fail: function (res) {}
-		}
+		return this.shareFn()
 	}
 })

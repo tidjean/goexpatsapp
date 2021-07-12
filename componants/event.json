@@ -1,4 +1,6 @@
 {
     "component": true,
-    "usingComponents": {}
+    "usingComponents": {
+        "shareMenu": "/componants/shareMenu/shareMenu"
+    }
 }

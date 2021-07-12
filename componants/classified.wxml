@@ -36,7 +36,8 @@
 					<view class="text-gray text-sm flex justify-between">
 						<view class="text-grey">{{art.date}}</view>
 						<view class="text-gray text-sm">
-							<text class="cuIcon-attentionfill margin-lr-xs text-red"></text> {{art.hits}}							<ln key="COMMON_SHARE" class="cuIcon-share cu-btn padding-sm radius"></ln>
+							<text class="cuIcon-attentionfill margin-lr-xs text-red"></text> {{art.hits}}							
+							<ln key="COMMON_SHARE" catchtap="share" class="cuIcon-share cu-btn padding-sm radius"></ln>
 							<!-- <text class="cuIcon-messagefill margin-lr-xs text-green"></text> {{art.reviews}} -->
 						</view>
 					</view>
@@ -45,3 +46,4 @@
 		</view>
 	</view>
 </view>
+<shareMenu showShareMenu="{{showShareMenu}}" card="{{card}}"></shareMenu>

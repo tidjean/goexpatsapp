@@ -137,13 +137,14 @@ Page({
         var that = this
         var path = '/pages/index/index'
         var title = app.globalData.title + ' GoExpats'
+        var imageUrl =  '';
 
-        console.log()
-        if (that.data.shareCard != '') {
-            path = that.data.shareCard
-            title = 'Place for :'
-        }
-
+        console.log(typeof that.data.shareCard, that.data.shareCard)
+        if (typeof that.data.shareCard == 'object') {
+            path = that.data.shareCard.path
+            title = that.data.shareCard.title
+            imageUrl = that.data.shareCard.image
+        } 
         //reset the sharing card
         that.setData({
             shareCard:null
@@ -151,7 +152,8 @@ Page({
 
         return {
             title,
-            path
+            path,
+            imageUrl
         }
     },
     onShareAppMessage: function () {

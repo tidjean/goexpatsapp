@@ -27,7 +27,12 @@ Component({
      */
     data: {
         art: {},
-        showShareMenu:false
+        showShareMenu:false,
+        card:{
+            isCard: true,
+            path: '',
+            type: 'review'
+        }
     },
 
     /**
@@ -121,10 +126,14 @@ Component({
         share(){
             var that = this
             var path =  '/pages/page/go?id=' + that.data.art.idListing + '&cardId=' + that.data.art.id
-            
+            console.log()
+            that.data.card.path = path
+            that.data.card.title = 'Review'
+            that.data.card.img = that.data.art.pictures[0]
+
             that.setData({
                 showShareMenu:true,
-                path
+                card: that.data.card
             })
         },
     },

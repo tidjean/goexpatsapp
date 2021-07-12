@@ -36,7 +36,7 @@
 						</text>
 						{{art.title}}
 					</view>
-					<ln key="COMMON_SHARE" class="cuIcon-share cu-btn padding-sm radius fr text-gray"></ln>
+					<ln key="COMMON_SHARE" catchtap="share" class="cuIcon-share cu-btn padding-sm radius fr text-gray"></ln>
 					<view class="text-gray text-sm justify-between">
 						<view>{{art.date}}</view>
 						<view>{{art.date2}}</view>
@@ -46,3 +46,4 @@
 		</view>
 	</view>
 </view>
+<shareMenu showShareMenu="{{showShareMenu}}" card="{{card}}"></shareMenu>

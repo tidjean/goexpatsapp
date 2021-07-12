@@ -49,4 +49,4 @@
 	</view>
 </view>
 
-<shareMenu showShareMenu="{{showShareMenu}}" path="{{path}}" isCard></shareMenu>
+<shareMenu showShareMenu="{{showShareMenu}}" card="{{card}}"></shareMenu>

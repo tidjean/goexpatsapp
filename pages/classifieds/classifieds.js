@@ -157,18 +157,33 @@ Page({
     /**
      * 用户点击右上角分享
      */
-    onShareAppMessage: function () {
+    shareFn() {
+        var that = this
+		var path = 'pages/classifieds/classifieds'
+		var title = 'Classifieds - ' + this.data.title
+		var imageUrl =  '';
+
+        if (typeof that.data.shareCard == 'object') {
+            path = that.data.shareCard.path
+            title = that.data.shareCard.title
+            imageUrl = that.data.shareCard.image
+        } 
+
+        //reset the sharing card
+        that.setData({
+            shareCard:null
+        })
+
         return {
-            title: 'Classifieds - ' + this.data.title,
-            success: function (res) {},
-            fail: function (res) {}
+            title,
+            path,
+            imageUrl
         }
     },
+    onShareAppMessage: function () {
+        return this.shareFn()
+    },
     onShareTimeline: function () {
-        return {
-            title: 'Classifieds - ' + this.data.title,
-            success: function (res) {},
-            fail: function (res) {}
-        }
+        return this.shareFn()
     }
 })

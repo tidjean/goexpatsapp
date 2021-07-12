@@ -10,9 +10,9 @@ Component({
     properties: {
         art: Object,
         vote: Object,
-        noaction:{
-            type:Boolean,
-            default:false
+        noaction: {
+            type: Boolean,
+            default: false
         },
         index: {
             type: Boolean,
@@ -26,7 +26,13 @@ Component({
     data: {
         art: {},
         vote: {},
-        showShareMenu:false
+        showShareMenu: false,
+        card: {
+            isCard: true,
+            path: '',
+            title: '',
+            type: 'place'
+        }
     },
 
     /**
@@ -84,7 +90,7 @@ Component({
                             if (res.data.success) {
                                 app.showModal({
                                     title: 'MODAL_THANK_YOU',
-                                    content:'MODAL_THANK_YOU_FOR_YOUR_VOTE',
+                                    content: 'MODAL_THANK_YOU_FOR_YOUR_VOTE',
                                     confirmText: 'MODAL_OK',
                                     showCancel: false,
                                     complete: function () {
@@ -121,13 +127,16 @@ Component({
                 url: '/pages/messages/message?uid=' + this.data.art.userid
             })
         },
-        share(){
+        share() {
             var that = this
-            var path =  '/pages/page/go?id=' + that.data.art.id
-            
+            var path = '/pages/page/go?id=' + that.data.art.id
+            that.data.card.path = path
+            that.data.card.title = that.data.art.title
+            that.data.card.img = that.data.art.pictures[0]
+
             that.setData({
-                showShareMenu:true,
-                path
+                showShareMenu: true,
+                card: that.data.card
             })
         },
     }
