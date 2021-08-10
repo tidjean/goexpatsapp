@@ -731,6 +731,7 @@ radio.white[checked] .wx-radio-input {
 .cu-btn.round[class*="line"]::after {
 	border-radius: 1000rpx;
 }
+
 .cu-btn.radius[class*="line"]::after {
 	border-radius: 15px;
 }
@@ -1247,8 +1248,8 @@ button.icon.lg {
 }
 
 .cu-list>.cu-item {
-	transition: all .6s ease-in-out 0s;
-	transform: translateX(0rpx)
+	/* transition: all .6s ease-in-out 0s;
+	transform: translateX(0rpx) */
 }
 
 .cu-list>.cu-item.move-cur {
@@ -3953,4 +3954,12 @@ scroll-view.cu-steps .cu-item {
 .line-white,
 .lines-white {
 	color: var(--white);
+}
+
+.text-line-through {
+	text-decoration: line-through;
+}
+
+.display-inline-block {
+	display: inline-block;
 }

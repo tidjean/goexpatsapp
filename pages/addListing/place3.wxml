@@ -4,7 +4,6 @@
 <loading show="{{showLoading}}"></loading>
 
 <view class="container">
-        <view class="separator"></view>
         <bulle>
                 <view class="cu-steps">
                         <view class="cu-item text-blue">
@@ -54,7 +53,7 @@
                 </view>
         </bulle>
 
-        <view class="btn-area text-center"  wx:if="{{showButton}}">
+        <view class="btn-area text-center padding-lr"  wx:if="{{showButton}}">
                 <button bindtap='validPlace3' class="cu-btn round bg-blue response">
                         <ln wx:if="{{s.id}}" key="ADDLISTING_EDIT_PLACE"></ln>
                         <ln wx:else key="ADDLISTING_ADD_PLACE"></ln>

@@ -8,7 +8,6 @@
 </view>
 <view class="container" wx:else>
     <login display="{{login}}" content="LOGIN_LOGINMANAGEYOURCONTENT" />
-    <view class="separator"></view>
 
     <bulle wx:if="{{s.type != 'review'}}">
         <view class="cu-steps">
@@ -80,28 +79,21 @@
         <view class="cu-modal {{displayContent?'show':''}}" style="top:{{CustomBar}}px;">
             <view class="cu-dialog margin-bottom margin-top-xl" catchtap>
                 <view class="cu-bar bg-blue">
-                    <view class="search-form round">
-                        <text class="cuIcon-search"></text>
-                        <input type="text" class="text-left" placeholder="Search" confirm-type="search"
-                            bindconfirm="search"></input>
-                    </view>
+                    <ln class="text-white padding-left" key="ADDLISTING_CHOOSE_LOCATION_FOR_EVENT"></ln>
                 </view>
                 <view class="cu-list menu text-left">
                     <view class="cu-item">
                         <view class="content">
-                            <ln class="text-gray" key="ADDLISTING_CHOOSE_LOCATION_FOR_EVENT"></ln>
-                        </view>
-                    </view>
-                    <view class="cu-item">
-                        <view class="content">
-                            <button class="cu-btn round bg-blue response" bindtap="createPlace">
-                                <ln key="ADDLISTING_CREATE_LOCATION"><text wx:if="{{query}}">:"{{query}}"</text></ln>
-                            </button>
+                            <view class="search-form round">
+                                <text class="cuIcon-search"></text>
+                                <input type="text" class="text-left" placeholder="Search a place for your event" confirm-type="searchPlace"
+                                    bindconfirm="searchPlace"></input>
+                            </view>
                         </view>
                     </view>
                 </view>
                 <view class="cu-list menu-avatar text-left">
-                    <view class="cu-item  solid-right"  catchtap="selectListing" data-val="online">
+                    <view class="cu-item  solid-right" catchtap="selectListing" data-val="online">
                         <view class="cu-avatar radius margin-left cuIcon-service text-red ">
                         </view>
                         <view class="content text-gray">
@@ -117,6 +109,15 @@
                         </view>
                     </view>
                 </view>
+                <view class="cu-list menu text-left">
+                    <view class="cu-item">
+                        <view class="content">
+                            <button class="cu-btn round bg-blue response" bindtap="createPlace">
+                                <ln key="ADDLISTING_CREATE_LOCATION"><text wx:if="{{query}}">:"{{query}}"</text></ln>
+                            </button>
+                        </view>
+                    </view>
+                </view>
             </view>
         </view>
         <view class="cu-list  menu-avatar text-left" id="place">
@@ -129,7 +130,8 @@
                 </view>
             </view>
             <view class="cu-item" wx:if="{{s.ref.title}}">
-                <view class="cu-avatar radius margin-left {{s.ref.id == null? 'cuIcon-service text-red':''}}" style="background-image:url({{s.ref.img}});">
+                <view class="cu-avatar radius margin-left {{s.ref.id == null? 'cuIcon-service text-red':''}}"
+                    style="background-image:url({{s.ref.img}});">
                 </view>
                 <view class="content">
                     <text class="text-gray">{{s.ref.title}}</text>
@@ -274,9 +276,10 @@
 
                     <view class="cu-form-group">
                         <textarea placeholder="{{ln.cnAddress}}" bindinput="inputChange" data-name="jr_localaddress"
-                            value="{{s.jr_localaddress}}"></textarea><button class="cu-btn round bg-blue" bindtap="getAddressFromPin">
-                                <text class="cuIcon-location">Get address</text>
-                            </button>
+                            value="{{s.jr_localaddress}}"></textarea><button class="cu-btn round bg-blue"
+                            bindtap="getAddressFromPin">
+                            <text class="cuIcon-location">Get address</text>
+                        </button>
                     </view>
                 </view>
             </bulle>
@@ -573,7 +576,7 @@
             <view class="separator"></view>
         </view>
 
-        <view class="btn-area text-center">
+        <view class="btn-area text-center padding-lr">
             <button form-type='submit' class="cu-btn round bg-blue response" wx:if="{{s.type != 'review'}}">
                 <ln key="COMMON_NEXT"></ln> 1/2
             </button>

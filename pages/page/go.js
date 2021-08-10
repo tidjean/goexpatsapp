@@ -1,4 +1,5 @@
 var app = getApp()
+var user = require('../../services/user.js')
 
 Page({
 
@@ -14,59 +15,60 @@ Page({
      */
     onLoad: function (options) {
         app.loading()
-
-        if (options.id == -1) {
-            wx.redirectTo({
-                url: 'pages/index/index',
-            })
-        } else if (typeof options.type != 'undefined' && options.type == 'ticket') {
-            wx.redirectTo({
-                url: '/pages/tickets/tickets'
-            })
-        } else {
-            app.callApi({
-                url: 'object=content&action=getRedirect&id=' + options.id,
-                success: function (res) {
-                    var returnData = res.data.obj;
-                    var urlR = '';
-                    if (typeof options.wv != 'undefined' && options.wv == 1 && returnData.readmoreWechat != '') {
-                        var url = encodeURIComponent(returnData.readmoreWechat)
-                        app.navigate2({
-                            url: '../page/iframe?url=' + url + '&title=' + returnData.title
+        user.getUser(userData => {
+            if (options.id == -1) {
+                wx.redirectTo({
+                    url: 'pages/index/index',
+                })
+            } else if (typeof options.type != 'undefined' && options.type == 'ticket') {
+                wx.redirectTo({
+                    url: '/pages/tickets/tickets'
+                })
+            } else {
+                app.callApi({
+                    url: 'object=content&action=getRedirect&id=' + options.id,
+                    success: function (res) {
+                        var returnData = res.data.obj;
+                        var urlR = '';
+                        if (typeof options.wv != 'undefined' && options.wv == 1 && returnData.readmoreWechat != '') {
+                            var url = encodeURIComponent(returnData.readmoreWechat)
+                            app.navigate2({
+                                url: '../page/iframe?url=' + url + '&title=' + returnData.title
+                            })
+                        }
+                        switch (returnData.type) {
+                            case 'directory':
+                                urlR = '/pages/places/place?id=' + returnData.id
+                                break;
+                            case 'events':
+                                urlR = '/pages/events/event?id=' + returnData.id
+                                break;
+                            case 'classifieds':
+                                urlR = '/pages/classifieds/classified?id=' + returnData.id
+                                break;
+                            case 'article':
+                                urlR = '/pages/arts/art?id=' + returnData.id
+                                break;
+                            default:
+                                urlR = '/pages/index/index';
+                                break;
+                        }
+                        if (typeof options.cardId != 'undefined') {
+                            urlR += '&cardId=' + options.cardId
+                        }
+                        wx.redirectTo({
+                            url: urlR
                         })
-                    }
-                    switch (returnData.type) {
-                        case 'directory':
-                            urlR = '/pages/places/place?id=' + returnData.id
-                            break;
-                        case 'events':
-                            urlR = '/pages/events/event?id=' + returnData.id
-                            break;
-                        case 'classifieds':
-                            urlR = '/pages/classifieds/classified?id=' + returnData.id
-                            break;
-                        case 'article':
-                            urlR = '/pages/arts/art?id=' + returnData.id
-                            break;
-                        default:
-                            urlR = '/pages/index/index';
-                            break;
-                    }
-                    if (typeof options.cardId != 'undefined') {
-                        urlR += '&reviewShare=' + options.cardId
-                    }
-                    wx.redirectTo({
-                        url: urlR
-                    })
-                },
-                fail: function (res) {
-                    wx.redirectTo({
-                        url: '../account/account'
-                    })
-                },
-                complete: function (res) {},
-            })
-        }
+                    },
+                    fail: function () {
+                        wx.redirectTo({
+                            url: '../account/account'
+                        })
+                    },
+                    complete: function (res) {},
+                })
+            }
+        })
     },
 
     /**

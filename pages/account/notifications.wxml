@@ -17,7 +17,7 @@
 <view class="container">
 	<view class="separator"></view>
 	<view wx:for="{{notifications}}" wx:key="id" wx:for-item="art" bindtap="goNotificaion" data-id="{{art.lid}}"
-		data-type="{{art.type}}">
+		data-type="{{art.type}}" class="padding-lr">
 		<view><ln key="{{art.title}}"></ln> <view wx:if="{{art.status < 2}}" class="cu-tag round bg-red sm">new</view>
 		</view>
 		<view class="text-sm text-gray"> {{art.date}}</view>

@@ -1,5 +1,5 @@
 <!--  -->
-<view class="cu-modal {{display?'show':''}}">
+<view class="cu-modal {{showModal?'show':''}}">
     <view class="cu-dialog">
         <view class="cu-bar bg-white justify-end">
             <view class="content">

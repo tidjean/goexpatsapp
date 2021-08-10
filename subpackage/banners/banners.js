@@ -36,7 +36,12 @@ Page({
      * Lifecycle function--Called when page show
      */
     onShow: function () {
-
+        var that = this
+        galleryService.getBanners(banners => {
+            that.setData({
+                banners,
+            })
+        })
     },
 
     /**

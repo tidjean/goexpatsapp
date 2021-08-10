@@ -132,7 +132,7 @@
                          <text class="cuIcon-recharge text-yellow"></text> {{event.price}}
                      </view>
                  </view>
-                 <view class="cu-item">
+                 <view class="cu-item" wx:if="{{!event.owner}}">
                      <view class="content text-center">
                          <claim lid="{{event.id}}"></claim>
                      </view>
@@ -143,10 +143,16 @@
                              <text class="cuIcon-settingsfill"></text>
                              <ln key="COMMON_MANAGE"></ln>
                          </button>
-                         <button class="cu-btn round lines-blue" bindtap="promote">
-                             <text class="cuIcon-ticket"></text>
-                             <ln key="PLACE_OFFER_PROMO"></ln>
+                         <button class="cu-btn round lines-blue margin-right-sm" bindtap="promote">
+                             <text class="cuIcon-attentionfill"></text>
+                             <ln key="PLACE_ADVERTISE"></ln>
                          </button>
+                         <navigator url="/pages/tickets/addTicket?lid={{event.id}}" class="display-inline-block">
+                             <button class="cu-btn round lines-blue">
+                                 <text class="cuIcon-ticket"></text>
+                                 <ln key="PLACE_OFFER_PROMO"></ln>
+                             </button>
+                         </navigator>
                      </view>
                  </view>
              </view>
@@ -168,7 +174,7 @@
              </view>
          </bulle>
 
-         <ticket wx:for="{{event.tickets}}" wx:key="ticket.id" wx:for-item="ticket" ticket="{{ticket}}"></ticket>
+         <ticket wx:for="{{event.tickets}}" wx:key="id" wx:for-item="ticket" ticket="{{ticket}}"></ticket>
 
          <view class="separator"></view>
 
@@ -205,7 +211,7 @@
                  </view>
              </bulle>
 
-             <bulle title1="EVENT_BOOKING_INFOS" title2="COMMON_CLICK_OPEN_MAP"
+             <bulle title1="EVENT_BOOKING_INFOS"
                  wx:if="{{event.location.name || event.contact_name || event.contact_tel || event.contact_email || event.contact_wechat || event.contact_web}}">
 
                  <view class="cu-list menu text-gray">
@@ -259,7 +265,7 @@
                  </view>
              </bulle>
 
-             <bulle title1="COMMON_BULLE_MAP" title2="COMMON_CLICK_OPEN_MAP"
+             <bulle title1="COMMON_BULLE_MAP"
                  wx:if="{{event.location.jr_longitude && event.location.jr_latitude}}" bindtap='showmap'>
                  <view class="mapLive">
                      <map style="width:100%;" longitude="{{event.location.jr_longitude}}"
@@ -295,7 +301,7 @@
              <view class="separator"></view>
 
              <view id="reviews">
-                 <review art="{{comment}}" wx:for="{{event.comments}}" wx:for-item="comment" wx:key="*this"></review>
+                 <review art="{{comment}}" wx:for="{{event.comments}}"  id="reviewid-{{comment.id}}" wx:for-item="comment" wx:key="*this"></review>
              </view>
              <view class="separator"></view>
 

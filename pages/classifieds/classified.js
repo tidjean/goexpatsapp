@@ -10,6 +10,8 @@ Page({
 	 */
 	data: {
 		classified: null,
+		cardId: 0,
+		shareCard: 0
 	},
 	checkNotification() {
 		var that = this
@@ -91,7 +93,7 @@ Page({
 			content: "MODAL_DELETE_CONTENT",
 			showCancel: true,
 			cancelText: "MODAL_NO",
-			            confirmText: "MODAL_YES",
+			confirmText: "MODAL_YES",
 			success: function (res) {
 				app.callApi({
 					url: 'object=content&action=remove&id=' + that.data.classified.id,
@@ -142,6 +144,21 @@ Page({
 			let i = 0
 			numDH()
 
+			//GO TO COMMENT POSITION AFTER SHARE
+			setTimeout(() => {
+				if (that.data.cardId > 0) {
+					var q = wx.createSelectorQuery()
+					q.select('#reviewid-' + that.data.cardId).boundingClientRect()
+					q.exec((restRect) => {
+						wx.pageScrollTo({
+							scrollTop: restRect[0].top,
+							duration: 0,
+						})
+					})
+				}
+			}, 500);
+
+			//Define function
 			function numDH() {
 				if (i < 200) {
 					setTimeout(function () {
@@ -344,9 +361,9 @@ Page({
 		})
 	},
 	share() {
-        var cu = this.selectComponent('#cu-custom')
-        cu.share()
-    },
+		var cu = this.selectComponent('#cu-custom')
+		cu.share()
+	},
 	/**
 	 * 生命周期函数--监听页面加载
 	 */
@@ -357,6 +374,12 @@ Page({
 		that.setData({
 			urlApi: app.globalData.urlApi
 		})
+
+		if (typeof options.cardId != 'undefined') {
+			that.setData({
+				cardId: options.cardId
+			})
+		}
 
 		user.getUser(function (userData) {
 			that.setData({
@@ -407,11 +430,10 @@ Page({
 
 	},
 
-	/**
-	 * 用户点击右上角分享
-	 */
-	onShareAppMessage: function () {
+	shareFn() {
+		var that = this
 		var title = this.data.classified.title
+		var path = ''
 
 		if (this.data.classified.jr_typeclas == 'second-hand-sales') {
 			if (this.data.classified.isCharity) {
@@ -420,24 +442,31 @@ Page({
 				title = "Sale: \"" + title + "\""
 			}
 		}
+		var imageUrl = that.data.classified.pictures[0]
+
+		if (that.data.shareCard != '') {
+			path = that.data.shareCard
+			title = 'Comment for :' + that.data.classified.title
+		}
+
+		//reset the sharing card
+		that.setData({
+			shareCard: null
+		})
+
 		return {
 			title,
-			imageUrl: this.data.classified.pictures[0],
-			success: function (res) { },
-			fail: function (res) { }
+			path,
+			imageUrl
 		}
 	},
+	/**
+	 * 用户点击右上角分享
+	 */
+	onShareAppMessage: function () {
+		return this.shareFn()
+	},
 	onShareTimeline: function () {
-		var title = this.data.classified.title
-
-		if (this.data.classified.jr_typeclas == 'second-hand-sales') {
-			title = "Charity sale: \"" + title + "\""
-		}
-		return {
-			title,
-			imageUrl: this.data.classified.pictures[0],
-			success: function (res) { },
-			fail: function (res) { }
-		}
+		return this.shareFn()
 	}
 })

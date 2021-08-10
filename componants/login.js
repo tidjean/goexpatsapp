@@ -6,7 +6,10 @@ Component({
      * Component properties
      */
     properties: {
-        display: Boolean,
+        display: {
+            type: Boolean,
+            // observer: displayObserver
+        },
         content: {
             type: String
         },
@@ -17,15 +20,42 @@ Component({
      * Component initial data
      */
     data: {
-        display: true,
         content: "LOGIN_LOGINMANAGEYOURCONTENT",
         canIUseGetUserProfile: false,
+        showModal: false
     },
 
     /**
      * Component methods
      */
     observers: {
+        display(key) {
+            if (key) {
+                var that = this
+                user.getUser(userData => {
+                    if (userData.account == 'blacklisted') {
+                        that.setData({
+                            showModal: false
+                        })
+                        app.showModal({
+                            confirmText: 'MODAL_OK',
+                            content: 'MODAL_ACCOUNT_BLACLISTED',
+                            showCancel: false,
+                            title: 'MODAL_ERROR',
+                            success: () => {
+                                wx.previewImage({
+                                    urls: [app.globalData.urlApi + 'components/com_goexpatsapi/dist/pictures/mike_' + app.globalData.subDomain + '.png']
+                                })
+                            },
+                        })
+                    } else {
+                        that.setData({
+                            showModal: true
+                        })
+                    }
+                })
+            }
+        }
         // 'content': function (key) {
         //     var that = this
         //     var app = getApp()
@@ -42,18 +72,11 @@ Component({
             wx.getUserProfile({
                 desc: 'User infos',
                 success(d) {
-                    console.log(d)
                     user.getUser(function (userData) {
                         d.userInfo.code = userData.code
                         user.createAccount(d.userInfo)
                     })
                 },
-                fail(d) {
-                    console.log('error', d)
-                },
-                complete(d) {
-                    console.log('error', d)
-                }
             })
         },
         bindGetUserInfo: function (e) {
@@ -119,6 +142,7 @@ Component({
         }
     },
     ready() {
+        var that = this
         if (wx.getUserProfile) {
             this.setData({
                 canIUseGetUserProfile: true

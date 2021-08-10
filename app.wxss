@@ -361,10 +361,10 @@ swiper .art-item {
 
 .title {
         background-color: white;
-        padding: 20rpx;
-        border-top-left-radius: 15px;
-        border-top-right-radius: 15px;
+        padding: 25px;
         margin-bottom: 10px;
+        border-top-left-radius: 25px;
+        border-top-right-radius: 25px;
 }
 
 .emptySpace {
@@ -394,14 +394,6 @@ swiper .art-item {
         border-radius: 70px;
         vertical-align: top;
 }
-
-/* 
-.bulle .content {
-        padding-left: 5px;
-        width: calc(100% - 76px);
-        display: inline-block;
-        font-size: 12px;
-} */
 
 .bulle .titleAndReview text {
         font-size: 24px;

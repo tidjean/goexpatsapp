@@ -95,8 +95,8 @@ Page({
                                     url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=add&listing_id=' + res.data.obj.id + '&user_id=' + userData.uid + '&type=' + type,
                                     filePath: images[i],
                                     name: 'file',
-                                    success: function (res) {
-                                        var data = JSON.parse(res.data)
+                                    success: function (resImg) {
+                                        var data = JSON.parse(resImg.data)
                                         if (data.success == false) {
                                             app.modalError(data.message)
                                         }
@@ -104,7 +104,7 @@ Page({
                                         if (countUpFinished == totalCount) {
                                             app.loading(false)
                                             wx.reLaunch({
-                                                url: '/pages/addListing/marketing?type=event&id=' + res.data.obj.id
+                                                url: '/pages/addListing/marketing?type=classified&id=' + res.data.obj.id
                                             })
                                         }
                                     }

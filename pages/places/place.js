@@ -18,7 +18,7 @@ Page({
         load: true,
         collapse: '',
         classColapseAttending: 'close',
-        reviewShare: 0,
+        cardId: 0,
         shareCard: 0
     },
     checkNotification() {
@@ -190,11 +190,6 @@ Page({
             url: '../places/places?tag=' + event.currentTarget.dataset.value
         })
     },
-    goDesc: function () {
-        app.navigate2({
-            url: '../page/description?id=' + this.data.place.contentid
-        })
-    },
     goWechatDesc: function () {
         var url = encodeURIComponent(this.data.place.readmoreWechat)
         app.navigate2({
@@ -270,18 +265,20 @@ Page({
                 that.setData({
                     place: that.data.place
                 })
+                setTimeout(() => {
+                    if (that.data.cardId > 0) {
+                        var q = wx.createSelectorQuery()
+                        q.select('#reviewid-' + that.data.cardId).boundingClientRect()
+                        q.exec((restRect) => {
+                            wx.pageScrollTo({
+                                scrollTop: restRect[0].top,
+                                duration: 0,
+                            })
+                        })
+                    }
+                }, 500);
             })
 
-            if (that.data.reviewShare > 0) {
-                var q = wx.createSelectorQuery()
-                q.select('#reviewid-' + that.data.reviewShare).boundingClientRect()
-                q.exec((restRect) => {
-                    wx.pageScrollTo({
-                        scrollTop: restRect[0].top,
-                        duration: 0,
-                    })
-                })
-            }
 
             that.collapse()
         })
@@ -549,16 +546,16 @@ Page({
     onLoad: function (options) {
         var that = this
 
-        user.getUser(function (userData) {
+        user.getUser(userData =>  {
             that.setData({
                 user: userData
             })
             that.getPlace(options.id)
         })
 
-        if (typeof options.reviewShare != 'undefined') {
+        if (typeof options.cardId != 'undefined') {
             that.setData({
-                reviewShare: options.reviewShare
+                cardId: options.cardId
             })
         }
     },

@@ -16,7 +16,10 @@ Component({
         card: {
             type: Object,
             default: {
-                isCard: false
+                path: app.getPath(),
+                isCard: false,
+                isListing: false,
+                lid: 0,
             }
         }
     },
@@ -118,6 +121,17 @@ Component({
     ready() {
         var that = this
 
+        if (that.data.card == null) {
+            that.data.card = {
+                path: app.getPath(),
+                isCard: false
+            }
+            that.setData({
+                card: that.data.card
+
+            })
+        }
+
         wx.getSystemInfo({
             success: function (res) {
                 if (res.platform != 'ios') {
@@ -127,5 +141,23 @@ Component({
                 }
             }
         })
+
+        if (!that.data.card.isCard) {
+            //test if we are in a listing page
+            var pages = getCurrentPages()
+            var route = pages[pages.length - 1].route
+
+            if (typeof pages[pages.length - 1].options.id != 'undefined' &&
+                (route.includes('places/place') ||
+                    route.includes('events/event') ||
+                    route.includes('classifieds/classified') ||
+                    route.includes('arts/art'))) {
+                that.data.card.isListing = true
+                that.data.card.lid = pages[pages.length - 1].options.id
+                that.setData({
+                    card: that.data.card
+                })
+            }
+        }
     }
 })

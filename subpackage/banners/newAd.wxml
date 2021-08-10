@@ -13,7 +13,7 @@
             <button class="cu-btn bg-blue shadow" bindtap="ShowsearchUser"><text class="cuIcon-search"></text></button>
             <view class="cu-modal {{displayUserSearch?'show':''}}" style="top:{{CustomBar}}px;" bindtap="onClose">
                 <view class="cu-dialog margin-bottom margin-top-xl" catchtap>
-                    <view class="cu-bar search bg-white">
+                    <view class="cu-bar search bg-blue">
                         <view class="search-form round">
                             <text class="cuIcon-search"></text>
                             <input type="text" class="text-left" placeholder="Search user" confirm-type="search"
@@ -31,25 +31,21 @@
                         </view>
                         <view wx:if="{{!results || results.length == 0}}" class="cu-item">
                             <view class="content">
-                                <text class="text-gray"> <ln key="COMMON_NO_RESUTLS"></ln></text>
+                                <text class="text-gray">
+                                    <ln key="COMMON_NO_RESUTLS"></ln>
+                                </text>
                             </view>
                         </view>
                     </view>
                 </view>
             </view>
         </view>
-        <view class="cu-form-group" wx:if="{{isAdmin}}">
+        <!-- <view class="cu-form-group" wx:if="{{isAdmin}}">
             <view class="title">Special banner</view>
             <switch class="red" checked="{{ a.special }}" bindchange="specialSwitch"></switch>
-        </view>
+        </view> -->
         <view class="cu-form-group">
             <input placeholder='Add title' data-name='title' value="{{a.title}}" bindinput="change"></input>
-        </view>
-        <view class="cu-form-group">
-            <input placeholder='AppID' data-name='appid' value="{{a.appid}}" bindinput="change"></input>
-        </view>
-        <view class="cu-form-group" wx:if="{{a.appid != '' && a.appid != null}}">
-            <input placeholder='App link' data-name='applink' value="{{a.applink}}" bindinput="change"></input>
         </view>
     </bulle>
 
@@ -111,7 +107,7 @@
         </view>
     </bulle>
 
-    <bulle title1="Link to:" wx:if="{{a.appid == '' || a.appid == null}}">
+    <bulle title1="Link to:">
 
         <view class="cu-modal {{displayContent?'show':''}}" style="top:{{CustomBar}}px;" bindtap="onClose">
             <view class="cu-dialog margin-bottom margin-top-xl" catchtap>
@@ -136,20 +132,44 @@
                     </view>
                     <view wx:if="{{!results || results.length == 0}}" class="cu-item">
                         <view class="content">
-                            <text class="text-gray"> <ln key="COMMON_NO_RESUTLS"></ln></text>
+                            <text class="text-gray">
+                                <ln key="COMMON_NO_RESUTLS"></ln>
+                            </text>
                         </view>
                     </view>
                 </view>
             </view>
         </view>
-        <view class="cu-list  menu-avatar text-left">
+        
+        <!-- External article -->
+        <view class="cu-form-group"
+            wx:if="{{!a.link && (a.appid == '' || a.appid == null)}}">
+            <input placeholder='External Article' data-name='article' value="{{a.article}}" bindinput="change"></input>
+            <navigator url="/pages/page/iframe?url=https://tianjin.goexpats.com">
+                <text class="cuIcon-warn text-yellow" bindtap="showModalArticleFn"></text>
+            </navigator>
+        </view>
+
+        <!-- APPID -->
+        <view class="cu-form-group" wx:if="{{!a.link && !a.article}}">
+            <input placeholder='AppID' data-name='appid' value="{{a.appid}}" bindinput="change"></input>
+            <navigator url="/pages/page/iframe?url=https://tianjin.goexpats.com">
+                <text class="cuIcon-warn text-yellow"></text>
+            </navigator>
+        </view>
+        <view class="cu-form-group" wx:if="{{a.appid != '' && a.appid != null}}">
+            <input placeholder='App link' data-name='applink' value="{{a.applink}}" bindinput="change"></input>
+        </view>
+
+        <!-- LINK listing -->
+        <view class="cu-list  menu-avatar text-left" wx:if="{{(a.appid == '' || a.appid == null) && !a.article}}">
             <view class="cu-item itembutton">
-                <view class="content">
-                    <button bindtap="showContent" class="cu-btn round lines-blue cuIcon-searchlist">
+                <!-- <view class="content"> -->
+                    <button bindtap="showContent" class="margin-tb cu-btn round lines-blue cuIcon-searchlist response margin">
                         Select a place or
-                        event
+                        event .
                     </button>
-                </view>
+                <!-- </view> -->
             </view>
             <view class="cu-item solid-top" wx:if="{{a.link.title}}">
                 <view class="cu-avatar radius margin-left" style="background-image:url({{a.link.img}});">
@@ -158,12 +178,6 @@
                     <text class="text-gray">{{a.link.title}}</text>
                 </view>
             </view>
-            <!-- <view class="cu-item">
-                Or
-            </view>
-            <view class="cu-item">
-                <input placeholder='AppID' data-name='title' value="{{a.appid}}" bindinput="change"></input>
-            </view> -->
         </view>
     </bulle>
 

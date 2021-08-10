@@ -43,7 +43,6 @@ Component({
 		login: false,
 		login2: false,
 		support: app.globalData.support,
-		isListing: false,
 		uid: 0,
 
 		//circle menu
@@ -151,15 +150,31 @@ Component({
 		},
 		goMyaccount: function () {
 			var that = this
-			if (that.data.uid > 0) {
-				this.setData({
-					showAccountPopup: !this.data.showAccountPopup
-				})
-			} else {
-				that.setData({
-					login: true
-				})
-			}
+			app.user = {}
+			that.setData(
+				{
+					userLoading:true
+				}
+			)
+			user.login(userData => {
+				that.setData(
+					{
+						userLoading:false
+					}
+				)
+				if (userData.account == 'blacklisted'){
+
+				}
+				else if (userData.uid > 1) {
+					this.setData({
+						showAccountPopup: !this.data.showAccountPopup
+					})
+				} else {
+					that.setData({
+						login: true
+					})
+				}
+			})
 		},
 		search: function (event) {
 			this.openClose()
@@ -457,33 +472,6 @@ Component({
 						nbModeration: parseInt(nb.moderation)
 					})
 				})
-
-				//test if we are in a listing page
-				var pages = getCurrentPages()
-				var route = pages[pages.length - 1].route
-				var options = pages[pages.length - 1].options
-				var opts = ''
-				for (const [key, value] of Object.entries(options)) {
-					opts += key + '=' + value
-				}
-				// opts = opts.substring(0, opts.length - 1)
-				if (opts.length > 0) {
-					route += '?' + opts
-				}
-				that.setData({
-					path: route
-				})
-
-				if (typeof pages[pages.length - 1].options.id != 'undefined' &&
-					(route.includes('places/place') ||
-						route.includes('events/event') ||
-						route.includes('classifieds/classified') ||
-						route.includes('arts/art'))) {
-					that.setData({
-						isListing: true,
-						lid: pages[pages.length - 1].options.id
-					})
-				}
 			})
 		})
 	}

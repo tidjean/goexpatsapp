@@ -874,6 +874,16 @@ Page({
             })
         })
     },
+    searchPlace(e) {
+        var that = this
+        listingService.search(e.detail.value, results => {
+            var r = results['places']
+            that.setData({
+                results: r,
+                query: e.detail.value
+            })
+        })
+    },
     selectListing(e) {
         var that = this
         var item = e.currentTarget.dataset.val

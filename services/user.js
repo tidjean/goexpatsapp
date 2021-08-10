@@ -1,6 +1,6 @@
 var app = getApp()
 
-function login(fnExec) {
+function login(fnExec = function () {}) {
     app.globalData.askUser = true
     var session = ''
     if (app.globalData.session == '') {
@@ -17,7 +17,7 @@ function login(fnExec) {
                 isHighAccuracy: true,
                 complete: function (resLocation) {
                     var data = {
-                        code: code,
+                        code,
                         location: resLocation
                     }
                     //get info from api
@@ -27,29 +27,40 @@ function login(fnExec) {
                         data: data,
                         success: function (res2) {
                             var tmp = []
-                            tmp = res2.data.obj
-                            tmp.location = resLocation
-                            tmp.session = session
-                            app.user = tmp
-                            app.globalData.askUser = false
+                            if (res2.data.obj.account == 'blacklist') {
+                                app.user = {
+                                    account: 'blacklisted',
+                                    uid: 1,
+                                    wechatId: res2.data.obj.wechatId,
+                                    code,
+                                    session: session,
+                                    location: resLocation,
+                                    nickName: '',
+                                    isAdmin: false
+                                }
 
-                            if (tmp.account == 'blacklist') {
                                 app.showModal({
                                     confirmText: 'MODAL_OK',
                                     content: 'MODAL_ACCOUNT_BLACLISTED',
                                     showCancel: false,
                                     title: 'MODAL_ERROR',
                                     success: () => {
-                                        app.navigate2({
-                                            url: '/pages/page/mike',
+                                        wx.previewImage({
+                                            urls: [app.globalData.urlApi + 'components/com_goexpatsapi/dist/pictures/mike_' + app.globalData.subDomain + '.png']
                                         })
+                                        fnExec(app.user)
                                     },
                                 })
-                            }
-
-                            if (typeof fnExec == 'function') {
+                                app.globalData.askUser = false
+                            } else {
+                                tmp = res2.data.obj
+                                tmp.location = resLocation
+                                tmp.session = session
+                                app.user = tmp
+                                app.globalData.askUser = false
                                 fnExec(app.user)
                             }
+
                         },
                         fail: function () {
                             app.user = {
@@ -98,7 +109,7 @@ function makeSession(length = 16) {
     return text
 }
 
-function getUser(fnExec = function () { }) {
+function getUser(fnExec = function () {}) {
     var app = getApp()
     var user = app.user
 
@@ -117,7 +128,7 @@ function getUser(fnExec = function () { }) {
     }
 }
 
-function getHongbao(uid, openId) { }
+function getHongbao(uid, openId) {}
 
 function createAccount(userData) {
     // getUser(function (userData) {
@@ -194,7 +205,7 @@ function getUnreadNotification() {
     // }
 }
 
-function getShop(uid, fnExec = function () { }) {
+function getShop(uid, fnExec = function () {}) {
     app.callApi({
         url: 'object=classified&action=getShop&uid=' + uid,
         success: function (res) {
@@ -207,7 +218,7 @@ function getShop(uid, fnExec = function () { }) {
     })
 }
 
-function userGetNbNotification(fnExec = function () { }) {
+function userGetNbNotification(fnExec = function () {}) {
     getUser(userData => {
         if (userData.account == 'registered') {
             app.callApi({
@@ -229,7 +240,7 @@ function userGetNbNotification(fnExec = function () { }) {
     })
 }
 
-function getNotification(fnExec = function () { }) {
+function getNotification(fnExec = function () {}) {
     app.callApi({
         url: 'object=user&action=getNotification',
         success: function (res) {
@@ -242,7 +253,7 @@ function getNotification(fnExec = function () { }) {
     })
 }
 
-function getCOntactClassfied(fnExec = function () { }) {
+function getCOntactClassfied(fnExec = function () {}) {
     app.callApi({
         url: 'object=user&action=getCOntactClassfied',
         success: function (res) {
@@ -252,7 +263,7 @@ function getCOntactClassfied(fnExec = function () { }) {
     })
 }
 
-function getMyStuff(fnExec = function () { }) {
+function getMyStuff(fnExec = function () {}) {
     app.callApi({
         url: 'object=classified&action=getMyStuff',
         success: function (res) {
@@ -262,7 +273,7 @@ function getMyStuff(fnExec = function () { }) {
     })
 }
 
-function getAmountMoney(fnExec = function () { }) {
+function getAmountMoney(fnExec = function () {}) {
     app.callApi({
         url: 'object=wallet&action=getAmountAvailable',
         success: function (res) {
@@ -272,7 +283,7 @@ function getAmountMoney(fnExec = function () { }) {
     })
 }
 
-function withdraw(fnExec = function () { }) {
+function withdraw(fnExec = function () {}) {
     app.loading()
     app.callApi({
         url: 'object=wallet&action=withdraw',
@@ -305,7 +316,7 @@ function withdraw(fnExec = function () { }) {
 }
 
 
-function search(query, fnExec = function () { }) {
+function search(query, fnExec = function () {}) {
     app.loading()
     app.callApi({
         url: 'object=user&action=search&q=' + query,
@@ -318,7 +329,7 @@ function search(query, fnExec = function () { }) {
     })
 }
 
-function getContent(id, fnExec = function () { }) {
+function getContent(id, fnExec = function () {}) {
     app.loading()
     app.callApi({
         url: 'object=user&action=getContent&id=' + id,

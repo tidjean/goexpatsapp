@@ -78,53 +78,54 @@
                  </view>
 
                  <view class="flex flex-sub flex-direction solid-right" bindtap="like">
-                    <view class="text-xxl text-yellow">
-                        <text class="{{place.like  ? 'cuIcon-favorfill':'cuIcon-favor'}} margin-lr-xs"></text>
-                    </view>
-                    <view>
-                        {{place.like ? '(Un)': 'Add'}}
-                    </view>
-                    <view>
-                        <ln key="COMMON_FAVORITES"></ln>
-                    </view>
-                </view>
-                <view class="flex flex-sub flex-direction" bindtap="share" wx:if="{{place.state == 1}}">
-                    <view class="text-xxl text-gray">
-                        <text class="cuIcon-share margin-lr-xs"></text>
-                    </view>
-                    <view class="text-white">
-                        -
-                    </view>
-                    <view>
-                        <ln key="COMMON_SHARE"></ln>
-                    </view>
-                </view>
+                     <view class="text-xxl text-yellow">
+                         <text class="{{place.like  ? 'cuIcon-favorfill':'cuIcon-favor'}} margin-lr-xs"></text>
+                     </view>
+                     <view>
+                         {{place.like ? '(Un)': 'Add'}}
+                     </view>
+                     <view>
+                         <ln key="COMMON_FAVORITES"></ln>
+                     </view>
+                 </view>
+                 <view class="flex flex-sub flex-direction" bindtap="share" wx:if="{{place.state == 1}}">
+                     <view class="text-xxl text-gray">
+                         <text class="cuIcon-share margin-lr-xs"></text>
+                     </view>
+                     <view class="text-white">
+                         -
+                     </view>
+                     <view>
+                         <ln key="COMMON_SHARE"></ln>
+                     </view>
+                 </view>
              </view>
              <wux-divider show-text="{{ false }}" />
 
-             <view class="text-center" wx:if="{{place.user_rating > 0}}"  bindtap="goreviews">
-                 <wux-rater wx-class="startCont" default-value="{{place.user_rating}}" disabled /> <text class="text-sm padding-left-sm">{{place.user_rating}}/5</text>
+             <view class="text-center" wx:if="{{place.user_rating > 0}}" bindtap="goreviews">
+                 <wux-rater wx-class="startCont" default-value="{{place.user_rating}}" disabled /> <text
+                     class="text-sm padding-left-sm">{{place.user_rating}}/5</text>
                  <view>
-                     
+
                  </view>
                  <wux-divider show-text="{{ false }}" />
              </view>
 
-             <view class="tags text-center" wx:if="{{place.tags}}">
+             <view class="tags padding-lr" wx:if="{{place.tags}}">
                  <view data-value="{{tag.value}}" wx:for="{{place.tags}}" wx:key="value" wx:for-item="tag"
-                     class="cu-tag  radius margin-bottom-xs" bindtap='searchTag'>
+                     class="cu-tag radius margin-bottom-xs" bindtap='searchTag'>
                      {{tag.text}}
                  </view>
              </view>
-             <wux-divider show-text="{{ false }}"  wx:if="{{place.tags}}"/>
+             <wux-divider show-text="{{ false }}" wx:if="{{place.tags}}" />
 
              <view class="text-gray">
-                 <view wx:if="{{place.jr_telephone || place.jr_wechat}}" class="flex margin-bottom-xs">
+                 <view class="flex margin-bottom-xs">
                      <view class="flex-sub padding-left">Contact</view>
                      <view class="flex-twice margin-left-sm">
-                        <view class="infos" wx:if="{{place.jr_wechat}}" bindtap="copyWechat">
-                            <user user="{{place.userOwner}}"></user>
-                        </view>
+                         <view class="infos">
+                             <user user="{{place.userOwner}}"></user>
+                         </view>
                          <view class="infos" wx:if="{{place.created_by > 0}}" bindtap="talk">
                              <text class="cuIcon-message margin-lr-xs text-green"></text>
                              <ln key="PLACE_START_TALK"></ln>
@@ -136,10 +137,10 @@
                          <view class="infos" wx:if="{{place.jr_wechat}}" bindtap="copyWechat">
                              <text class="cuIcon-weixin margin-lr-xs text-green"></text>
                              {{place.jr_wechat}}
-                            </view>
+                         </view>
                      </view>
                  </view>
-                <wux-divider show-text="{{ false }}"  wx:if="{{place.jr_telephone || place.jr_wechat}}"/>
+                 <wux-divider show-text="{{ false }}"/>
 
                  <view wx:if="{{place.jr_workinghours}}" class="flex p-xs margin-bottom-sm mb-sm">
                      <view class="flex-sub padding-left">
@@ -153,7 +154,7 @@
                      </view>
                  </view>
              </view>
-             <wux-divider show-text="{{ false }}" wx:if="{{place.jr_workinghours}}"/>
+             <wux-divider show-text="{{ false }}" wx:if="{{place.jr_workinghours}}" />
 
              <view class="text-center " wx:if="{{!place.owner}}">
                  <claim lid="{{place.id}}"></claim>
@@ -315,7 +316,7 @@
              </bulle>
 
              <view class="map_cont " wx:if="{{place.jr_longitude != '' && place.jr_latitude != ''}}">
-                 <bulle title1="COMMON_BULLE_MAP" title2="COMMON_CLICK_OPEN_MAP">
+                 <bulle title1="COMMON_BULLE_MAP">
                      <view class="mapLive ">
                          <map style="width:100%; " longitude="{{place.jr_longitude}}" latitude="{{place.jr_latitude}}"
                              markers="{{markers}}">
@@ -369,7 +370,10 @@
                  <view class="title1">
                      <ln key="PLACE_REVIEWS"></ln>
                  </view>
-                 <review wx:for="{{place.reviews}}" id="reviewid-{{review.id}}" wx:key="id" wx:for-item="review" art="{{review}}"></review>
+                 <view class="padding-lr">
+                     <review wx:for="{{place.reviews}}" id="reviewid-{{review.id}}" wx:key="id" wx:for-item="review"
+                         art="{{review}}"></review>
+                 </view>
              </view>
              <view class="separator"></view>
          </view>

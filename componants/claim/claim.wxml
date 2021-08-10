@@ -1,29 +1,17 @@
-<button class="cu-btn round lines-blue" bindtap="showClaim">
-    <text class="cuIcon-shopfill"></text>
-    <ln key="CLAIM_OWNERSHIP"></ln>
-</button>
+<view>
+    <button class="cu-btn round lines-blue" bindtap="showClaim">
+        <ln class="cuIcon-shopfill" key="CLAIM_OWNERSHIP"></ln>
+    </button>
+    <login display="{{login}}" content="LOGIN_CLAIM" quit />
 
-<login display="{{login}}" content="LOGIN_CLAIM" quit />
-
-<view class="cu-modal {{showModal==true?'show':''}}">
-    <view class="cu-dialog">
-        <view class="cu-bar bg-white justify-end">
-            <view class="content">
-                <ln key="CLAIM_OWNERSHIP"></ln>
-            </view>
-            <view class="action" bindtap="hideModal">
-                <text class="cuIcon-close text-red"></text>
-            </view>
+    <modal showModal="{{showModal}}" title="CLAIM_OWNERSHIP">
+        <view slot="content">
+            <textarea wx:if="{{showModal==true}}" class="text-left padding-sm" autofocus catchtap
+                placeholder="{{ln.CLAIM_WRITE_CONTACT_RAISON}}" bindinput="tapText"></textarea>
         </view>
-        <view class="padding-xl">
-            <textarea wx:if="{{showModal==true}}" class="text-left padding-sm" autofocus placeholder="{{ln.CLAIM_WRITE_CONTACT_RAISON}}"
-                bindinput="tapText"></textarea>
+        <view slot="footer">
+            <button class="cu-btn line-red text-red" catchtap="hideModal">Cancel</button>
+            <button class="cu-btn bg-blue margin-left" catchtap="claim">Ok</button>
         </view>
-        <view class="cu-bar bg-white justify-end">
-            <view class="action">
-                <button class="cu-btn line-red text-red" bindtap="hideModal">Cancel</button>
-                <button class="cu-btn bg-blue margin-left" bindtap="claim">Ok</button>
-            </view>
-        </view>
-    </view>
+    </modal>
 </view>

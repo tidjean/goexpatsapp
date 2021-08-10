@@ -25,8 +25,8 @@
                     <ln class="text-grey" key="MENU_GET_QRCODE"></ln>
                 </view>
             </view>
-            <view class="cu-item arrow" wx:if="{{isListing}}">
-                <navigator class="content" url="/pages/moment/moment?id={{lid}}" hover-class="none">
+            <view class="cu-item arrow" wx:if="{{card.isListing}}">
+                <navigator class="content" url="/pages/moment/moment?id={{card.lid}}" hover-class="none">
                     <text class="cuIcon-pic text-red"></text>
                     <ln class="text-grey" key="MENU_CREATE_POSTER"></ln>
                 </navigator>

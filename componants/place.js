@@ -31,7 +31,9 @@ Component({
             isCard: true,
             path: '',
             title: '',
-            type: 'place'
+            type: 'place',
+            isListing:true,
+            lid:0
         }
     },
 
@@ -133,6 +135,7 @@ Component({
             that.data.card.path = path
             that.data.card.title = that.data.art.title
             that.data.card.img = that.data.art.pictures[0]
+            that.data.card.lid = that.data.art.id
 
             that.setData({
                 showShareMenu: true,

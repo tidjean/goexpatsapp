@@ -27,11 +27,6 @@ Page({
                 dayNames: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursay', 'Friday', 'Saturday'],
                 dayNamesShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
             },
-            valueTime: '',
-            times: [
-                ['00', '01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', ],
-                ['00', '15', '30', '45'],
-            ],
         },
     },
     change(e) {
@@ -310,7 +305,6 @@ Page({
                 url: '/pages/messages/message?uid=' + app.globalData.support
             })
         })
-
     },
     /**
      * Lifecycle function--Called when page load
@@ -318,7 +312,7 @@ Page({
     onLoad: function (options) {
         var that = this
 
-        if (typeof options.lid != 'undefined'){
+        if (typeof options.lid != 'undefined') {
             listingService.get(options.lid, listing => {
                 that.data.a.link = listing
                 that.setData({
@@ -350,7 +344,6 @@ Page({
                 app.loading(false)
             } else {
                 userService.getContent(userData.uid, rEntries => {
-                    console.log(rEntries)
                     var r = rEntries.entries['places'].concat(rEntries.entries['events'])
                     if (r.length == 0) {
                         app.modalError("MODAL_NO_CONTENT")

@@ -6,8 +6,6 @@
 <menu noShare="{{false}}"></menu>
 <wux-calendar id="wux-calendar" />
 
-<view class="separator"></view>
-
 <view class="cu-modal {{notification?'show':''}}">
     <view class="cu-dialog">
         <view class="cu-bar bg-white justify-end">
@@ -33,6 +31,7 @@
 <view class="container">
     <loading show="{{showLoading}}"></loading>
 
+    <!-- STEPS -->
     <bulle wx:if="{{form}}">
         <view class="cu-steps">
             <view class="cu-item text-blue">
@@ -49,81 +48,137 @@
             </view>
         </view>
     </bulle>
+
+    <!-- MODERATION -->
     <bulle padding wx:if="{{form}}">
-        <view class="padding">
-            <ln wx:if="{{user.isModerated}}" key="NOTIFICATION_THX_MODERATED"></ln>
-            <ln wx:else key="NOTIFICATION_THX"></ln>
-        </view>
+        <ln wx:if="{{user.isModerated}}" key="NOTIFICATION_THX_MODERATED"></ln>
+        <ln wx:else key="NOTIFICATION_THX"></ln>
     </bulle>
 
     <view wx:if="{{type != 'review'}}">
-
-        <bulle padding>
-            <view class="padding-bottom">
-                <ln key="MARKETING_SELL_BANNER_TEXT"></ln>
+        <view class="round-marketing bg-blue padding margin shadow hSpec">
+            <ln key="MARKETING_GET_BANNER" class="text-lg"></ln>
+            <view>
+                <ln key="MARKETING_GET_BANNER_DESC1" class="text-sm"></ln>
             </view>
-            <button class="cu-btn bg-blue round response" bindtap="addBanner">
-                <ln key="MARKETING_SELL_BANNER_BUTTON"></ln>
-            </button>
-        </bulle>
-        <bulle padding wx:if="{{marketing}}">
-            <view class="padding-bottom">
-                <ln key="MARKETING_SELL_MOMENT_TEXT"></ln>
+            <view>
+                <ln key="MARKETING_GET_BANNER_DESC2" class="text-sm"></ln>
             </view>
-            <button class="cu-btn bg-blue round response" bindtap="moment">
-                <ln key="MARKETING_SELL_MOMENT_BUTTON"></ln>
+            <view>
+                <ln key="MARKETING_GET_BANNER_DESC3" class="text-sm"></ln>
+            </view>
+            <view class="margin-tb">
+                <text class="text-xxl"> 0.195</text> RMB/view
+            </view>
+            <button class="cu-btn bg-white text-blue round" class="button-find-out" bindtap="findOutMore">
+                <ln key="MARKETING_FIND_OUT_MORE"></ln>
             </button>
+            <image class="imageCup" src="/pictures/marketingCup2.png"></image>
+        </view>
 
-            <view class="cu-modal {{display_date?'show':''}}">
-                <view class="cu-dialog">
-                    <view class="cu-bar bg-white justify-end">
-                        <view class="content">
-                            <ln key="MOMENT_SELECT_YOUR_DAY"></ln>
-                        </view>
-                        <view class="action" bindtap="onClose">
-                            <text class="cuIcon-close text-red"></text>
+        <view>
+            <view class="flex margin">
+                <view class="round-marketing flex-sub bg-white padding-sm margin-xs radius">
+                    <view class="margin text-xl">
+                        <ln key="MARKETING_STARTER"></ln>
+                    </view>
+                    <view class="margin">
+                        <ln key="MARKETING_1000_BANNER_VIEW"></ln>
+                    </view>
+                    <view class="margin-xl text-center">
+                        <text class="text-xxl text-bold">195</text>
+                        <text>RMB</text>
+                        <view class="text-white">
+                            l
                         </view>
                     </view>
-                    <view>
-                        <radio-group class="block" bindchange="classifiedRadioChange">
-                            <view class="cu-list menu text-left">
-                                <view class="cu-item" wx:for="{{dates}}" wx:key="*this">
-                                    <label class="flex justify-between align-center flex-sub">
-                                        <view class="flex-sub">{{item}}</view>
-                                        <radio class="round blue" value="{{item}}"></radio>
-                                    </label>
-                                </view>
-                                <view class="cu-item text-center" bindtap="openCalendar">
-                                    <ln key="MARKETING_MOMENT_MORE_DATES"></ln>
-                                </view>
-                            </view>
-                        </radio-group>
-                    </view>
-                    <view class="bg-white justify-end padding">
-                        <view class="content">
-                            <button class="cu-btn round bg-blue margin-top-sm margin-bottom-sm" bindtap="selectDay" wx:if="{{day7}}">
-                                <ln key="COMMON_OK"></ln>
-                            </button>
+                    <view class="margin text-left">
+                        <view>
+                            <ln key="MARKETING_FREE_DESIGN" class="cuIcon-title text-white"></ln>
                         </view>
+                        <view>
+                            <ln key="MARKETING_100_MONEY_BACK" class="cuIcon-title"></ln>
+                        </view>
+                    </view>
+                    <view class="text-center margin">
+                        <button class="cu-btn round bg-gray text-blue" bindtap="starter">
+                            <ln key="MARKETING_GO_WITH_THIS"></ln>
+                        </button>
+                    </view>
+                </view>
+
+                <view class="round-marketing flex-sub bg-white padding-sm margin-xs radius proBulle">
+                    <view class="redRound bg-red">
+                        <ln key="MARKETING_BEST_DEAL"></ln>
+                    </view>
+                    <view class="margin text-xl">
+                        <ln key="MARKETING_PRO"></ln>
+                    </view>
+                    <view class="margin">
+                        <ln key="MARKETING_3000_BANNER_VIEW"></ln>
+                    </view>
+                    <view class="margin-tb-xl margin-lr">
+                        <view class="text-left">
+                            <text class="text-xxl text-bold">585</text>
+                            <text>RMB</text>
+                        </view>
+                        <view class="text-right">
+                            <text class="text-gray text-line-through">1085RMB</text>
+                        </view>
+                    </view>
+                    <view class="margin text-left">
+                        <view>
+                            <ln key="MARKETING_FREE_DESIGN" class="cuIcon-title"></ln>
+                        </view>
+                        <view>
+                            <ln key="MARKETING_100_MONEY_BACK" class="cuIcon-title"></ln>
+                        </view>
+                    </view>
+                    <view class="text-center margin">
+                        <button class="cu-btn round bg-gray text-blue" bindtap="pro">
+                            <ln key="MARKETING_GO_WITH_THIS"></ln>
+                        </button>
                     </view>
                 </view>
             </view>
-        </bulle>
-        <bulle padding>
-            <view class="padding-bottom">
-                <ln key="MARKETING_CONTACT_MIKE_TEXT"></ln>
+
+            <view class="flex  bg-blue padding margin-bottom">
+                <view class="flex-twice">
+                    <ln key="MARKETING_MORE_THAN_BANNER"></ln>
+                </view>
+                <view class="flex-sub">
+                    <button class="cu-btn round bg-gray text-blue" bindtap="mike">
+                        <ln key="MARKETING_CONTACTUS"></ln>
+                    </button>
+                </view>
             </view>
-            <button class="cu-btn bg-blue round response" bindtap="mike">
-                <ln key="MARKETING_CONTACT_MIKE_BUTTON"></ln>
-            </button>
-        </bulle>
-        <bulle padding wx:if="{{type == 'event' || type == 'place'}}">
-            <view class="padding-bottom">
-                <ln key="MARKETING_ADD_TICKET_TITLE"></ln>
-            </view>
-            <button class="cu-btn bg-blue round response" bindtap="mike">
-                <ln key="MARKETING_ADD_TICKET_BUTTON"></ln>
-            </button>
-        </bulle>
+
+            <bulle padding bindtap="later">
+                <ln key="MARKETING_LATER"></ln>
+            </bulle>
+        </view>
     </view>
+
+    <!-- //MODALE choise content -->
+    <modal showModal="{{showModalContent}}" title="MARKETING_YOUR_CONTENT" noFooter noClose>
+        <view slot="content">
+            <view class="cu-list menu-avatar text-left">
+                <view class="cu-item" wx:for="{{results}}" wx:key="*this" catchtap="selectListing"
+                        data-val="{{item}}">
+                        <view class="cu-avatar radius margin-left" style="background-image:url({{item.img}});">
+                        </view>
+                        <view class="content">
+                            <text class="text-gray"> {{item.title}}</text>
+                        </view>
+                    </view>
+                <view wx:if="{{!results || results.length == 0}}" class="cu-item">
+                    <view class="content">
+                        <text class="text-gray">
+                            <ln key="COMMON_NO_RESUTLS"></ln>
+                        </text>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </modal>
 </view>

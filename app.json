@@ -6,7 +6,6 @@
         "pages/events/events",
         "pages/events/event",
         "pages/reviews/reviews",
-        "pages/page/description",
         "pages/classifieds/classifieds",
         "pages/classifieds/classified",
         "pages/account/account",
@@ -15,10 +14,8 @@
         "pages/tickets/tickets",
         "pages/addListing/addListing",
         "pages/moment/moment",
-        "pages/page/article",
         "pages/arts/arts",
         "pages/arts/art",
-        "pages/page/edit",
         "pages/report/report",
         "pages/howto/howto",
         "pages/lifestyle/lifestyle",
@@ -40,7 +37,6 @@
         "pages/account/content",
         "pages/account/notifications",
         "pages/classifieds/sells",
-        "pages/page/mike",
         "pages/addListing/marketing"
     ],
     "subpackages": [
@@ -89,6 +85,7 @@
         "wux-divider": "/dist/divider/index",
         "wux-input-number": "/dist/input-number/index",
         "wux-popup": "/dist/popup/index",
-        "cu-custom": "/componants/cu-custom/cu-custom"
+        "cu-custom": "/componants/cu-custom/cu-custom",
+        "modal": "/componants/modals/modal"
     }
 }

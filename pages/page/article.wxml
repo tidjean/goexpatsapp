@@ -1,5 +1,0 @@
- 
-<login display="{{login}}" content="LOGIN_LOGINMANAGEYOURCONTENT" quit />
-<web-view wx:if="{{user.uid > 0}}"
-        src="{{urlApi}}index.php?option=com_goexpatsapi&object=content&action=getArticle&uid={{user.uid}}&oid={{user.wechatId}}&article={{id}}">
-</web-view>

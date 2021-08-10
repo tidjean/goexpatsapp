@@ -1,5 +1,7 @@
 var app = getApp()
 var user = require('../../services/user.js')
+var galleryService = require('../../services/galleryService')
+var userService = require('../../services/user.js')
 
 import {
     $wuxCalendar
@@ -18,6 +20,7 @@ Page({
         notification: false,
         showLoading: false,
         display_date: false,
+        showModalContent:false,
         itemsCalendar: {
             options: {
                 monthNames: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
@@ -65,38 +68,6 @@ Page({
     addBanner() {
         app.navigate2({
             url: "/subpackage/banners/newAd?lid=" + this.data.id
-        })
-    },
-    mike() {
-        wx.previewImage({
-            urls: [app.globalData.urlApi + 'components/com_goexpatsapi/mike.jpg']
-
-        })
-    },
-    moment() {
-        var that = this
-        app.showModal({
-            confirmText: 'MODAL_OK',
-            content: 'MARKETING_MODAL1_CONTENT',
-            placeholderText: 'placeholderText',
-            showCancel: false,
-            title: 'MARKETING_MODAL1_TITLE',
-            success: () => {
-                app.loading()
-                // SHOW THE MODAL WITH THE 7 NEXT AVAILABE DAYS
-                app.callApi({
-                    url: 'object=Listing&action=check7DaysMoment',
-                    success(res) {
-                        app.loading(false)
-
-                        that.setData({
-                            dates: res.data.obj,
-                            display_date: true,
-                            day7: null
-                        })
-                    }
-                })
-            },
         })
     },
     onClose() {
@@ -172,7 +143,7 @@ Page({
                                         title: 'title',
                                         success: () => {
                                             app.navigate2({
-                                                url: '/pages/addListing/marketing?id=' . that.data.id
+                                                url: '/pages/addListing/marketing?id='.that.data.id
                                             })
                                         },
                                     })
@@ -186,6 +157,91 @@ Page({
             }
         })
     },
+    starter() {
+        var that = this
+        var gallery = {
+            uid: that.data.user.uid,
+            special: false,
+            linkId: that.data.id,
+            nb_views: 0,
+            package: 1000
+        }
+        galleryService.initAdd(gallery, (r) => {
+            if (!that.data.isAdmin) {
+                galleryService.buy(r.pid, () => {
+                    wx.reLaunch({
+                        url: '/subpackage/banners/banner?id=' + r.aid
+                    })
+                })
+            } else {
+                wx.reLaunch({
+                    url: '/subpackage/banners/banner?id=' + r.aid
+                })
+            }
+        })
+    },
+    pro() {
+        var that = this
+        var gallery = {
+            uid: that.data.user.uid,
+            special: false,
+            linkId: that.data.id,
+            nb_views: 0,
+            package: 1000
+        }
+
+        galleryService.initAdd(gallery, (r) => {
+            if (!that.data.isAdmin) {
+                app.showModal({
+                    confirmText: 'MODAL_OK',
+                    content: 'BANNER_ADD_MIKE_TO_SEND_CONTENT',
+                    placeholderText: 'placeholderText',
+                    showCancel: false,
+                    title: 'BANNER_MODAL_MIKE',
+                    success: () => {
+                        wx.previewImage({
+                            urls: [app.globalData.urlApi + 'components/com_goexpatsapi/dist/pictures/mike_' + app.globalData.subDomain + '.png'],
+                            success() {
+                                wx.reLaunch({
+                                    url: '/subpackage/banners/banner?id=' + r.aid
+                                })
+                            }
+                        })
+                    }
+                })
+            } else {
+                wx.reLaunch({
+                    url: '/subpackage/banners/banner?id=' + r.aid
+                })
+            }
+        })
+    },
+    mike() {
+        wx.previewImage({
+            urls: [app.globalData.urlApi + 'components/com_goexpatsapi/dist/pictures/mike_' + app.globalData.subDomain + '.png'],
+        })
+    },
+    findOutMore() {
+        var domaine = app.globalData.subDomain
+        app.navigate2({
+            url: '../page/iframe?url=https://' + domaine + '.goexpats.com/marketing',
+        })
+    },
+    later() {
+        var that = this
+        app.navigate2({
+            url: "/pages/page/go?id=" + that.data.id
+        })
+    },
+    selectListing(e) {
+        var that = this
+        var element = e.currentTarget.dataset.val
+        that.setData({
+            type: element.type,
+            id: element.id,
+            showModalContent:false
+        })
+    },
     /**
      * Lifecycle function--Called when page load
      */
@@ -197,15 +253,37 @@ Page({
             id: options.id
         })
 
-         if (options.m == 1) {
-             this.setData({
-                 form:false
-             })
-         }
+        if (options.m == 1) {
+            this.setData({
+                form: false
+            })
+        }
         user.getUser(userData => {
             that.setData({
                 user: userData
             })
+
+            if (typeof options.id == 'undefined') {
+                userService.getContent(userData.uid, rEntries => {
+                    var r = []
+                    // rEntries.entries['places'].concat(rEntries.entries['events'])
+                    for (var i = 0; i < rEntries.entries['places'].length; i++) {
+                        rEntries.entries['places'][i].type = 'place'
+                        r.push(rEntries.entries['places'][i])
+                    }
+                    for (var i = 0; i < rEntries.entries['events'].length; i++) {
+                        rEntries.entries['events'][i].type = 'event'
+                        r.push(rEntries.entries['events'][i])
+                    }
+                    if (r.length == 0) {
+                        app.modalError("MODAL_NO_CONTENT")
+                    }
+                    that.setData({
+                        results: r,
+                        showModalContent: true
+                    })
+                })
+            }
         })
     },
 

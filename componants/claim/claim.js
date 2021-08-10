@@ -33,7 +33,6 @@ Component({
         },
         showClaim() {
             var that = this
-
             user.getUser(function (userData) {
                 if (userData.uid < 2) {
                     that.setData({
@@ -54,6 +53,7 @@ Component({
         claim() {
             var that = this
             if (that.data.text == '') {
+                var app = getApp()
                 app.showModal({
                     confirmText: "MODAL_OK",
                     content: 'MODAL_WRITE_CONTACT_TO_CLAIM',

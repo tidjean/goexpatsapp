@@ -11,12 +11,6 @@ Page({
         article: {},
         collapse: ''
     },
-    edit: function () {
-        var that = this
-        app.navigate2({
-            url: '../page/edit?id=' + that.data.article.id
-        })
-    },
     delete: function () {
         var that = this
         app.showModal({
@@ -101,11 +95,6 @@ Page({
         wx.previewImage({
             current: urls[index], // 当前显示图片的http链接
             urls: urls // 需要预览的图片http链接列表 
-        })
-    },
-    goDesc: function () {
-        app.navigate2({
-            url: '../page/description?id=' + this.data.place.contentid
         })
     },
     goWechatDesc: function () {

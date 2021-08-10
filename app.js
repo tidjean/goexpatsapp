@@ -69,6 +69,22 @@ App({
         if (typeof app.globalData.urlApi == 'undefined') {
             base = jConf.conf.urlApi
         }
+
+        //reload user if blacklisted
+        var successFn = function () {}
+        if (typeof data.success == 'function') {
+            successFn = data.success
+        }
+        var success2 = function (data) {
+            if (data.data.user == 'reload') {
+                app.user = {}
+                user.login(app.refresh())
+            } else {
+                successFn(data)
+            }
+        }
+        data.success = success2
+
         if (data.url == 'object=content&action=getLanguage&ln=en') {
             data.url = base + 'index.php?option=com_goexpatsapi&' + data.url + '&session=' + app.globalData.session
             wx.request(data)
@@ -181,21 +197,22 @@ App({
     },
     getPath() {
         var pages = getCurrentPages()
-        var page = pages[pages.length -1]
-        var path = page.route
+        if (pages.length > 0) {
+            var page = pages[pages.length - 1]
+            var path = page.route
 
-        if (Object.keys(page.options).length > 0) {
-            path += "&" 
-            var options = Object.entries(page.options)
-            console.log(options)
-            for(var i = 0 ; i < options.length; i++) {
-                path += options[i][0] + '=' + options[i][1]
-                if (i < options.length - 1){
-                    path += '&'
+            if (Object.keys(page.options).length > 0) {
+                path += "&"
+                var options = Object.entries(page.options)
+                for (var i = 0; i < options.length; i++) {
+                    path += options[i][0] + '=' + options[i][1]
+                    if (i < options.length - 1) {
+                        path += '&'
+                    }
                 }
             }
+            return path
         }
-        return path
     },
     globalData: {
         session: "",

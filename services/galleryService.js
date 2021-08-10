@@ -36,6 +36,19 @@ function add(a, fnExec = function () {}) {
     })
 }
 
+function initAdd(a, fnExec = function () {}) {
+    app.loading()
+    app.callApi({
+        url: 'object=gallery&action=add',
+        data: a,
+        method: 'POST',
+        success: (result) => {
+            app.loading(false)
+            fnExec(result.data.obj)
+        },
+    })
+}
+
 function edit(a, fnExec = function () {}) {
     app.loading()
 
@@ -177,7 +190,7 @@ function editBanner(a, fnExec = function () {}) {
     })
 }
 
-function moderate(id, status, fnExec = function(){}) {
+function moderate(id, status, fnExec = function () {}) {
     app.callApi({
         url: 'object=gallery&action=moderate&id=' + id + '&status=' + status,
         success: function (res) {
@@ -192,6 +205,65 @@ function moderate(id, status, fnExec = function(){}) {
     })
 }
 
+function editPeriod(pid, start, end, fnExec = function () {}) {
+    app.loading()
+    app.callApi({
+        url: 'object=gallery&action=editPeriod&id=' + pid,
+        method: "POST",
+        data: {
+            start,
+            end
+        },
+        success: function (res) {
+            app.loading(false)
+            if (res.data.success) {
+                app.loading(false)
+                fnExec(res.data.obj)
+            } else {
+                app.loading(false)
+                app.modalError(res.data.message)
+            }
+        }
+    })
+}
+
+function renew(pid, packageBanner, fnExec = function () {}) {
+    app.loading()
+    app.callApi({
+        url: 'object=gallery&action=renew&id=' + pid,
+        method: 'POST',
+        data: {
+            package: packageBanner
+        },
+        success: function (res) {
+            app.loading(false)
+            if (res.data.success) {
+                app.loading(false)
+                fnExec(res.data.obj)
+            } else {
+                app.loading(false)
+                app.modalError(res.data.message)
+            }
+        }
+    })
+}
+
+function refund(pid, fnExec = function () {}) {
+    app.loading()
+    app.callApi({
+        url: 'object=gallery&action=refund&id=' + pid,
+        success: function (res) {
+            app.loading(false)
+            if (res.data.success) {
+                app.loading(false)
+                fnExec(res.data.obj)
+            } else {
+                app.loading(false)
+                app.modalError(res.data.message)
+            }
+        }
+    })
+}
 module.exports.getMaxnb_views = getMaxnb_views
 module.exports.add = add
 module.exports.buy = buy
@@ -202,3 +274,7 @@ module.exports.getDisponibilities = getDisponibilities
 module.exports.editBanner = editBanner
 module.exports.edit = edit
 module.exports.moderate = moderate
+module.exports.initAdd = initAdd
+module.exports.editPeriod = editPeriod
+module.exports.renew = renew
+module.exports.refund = refund

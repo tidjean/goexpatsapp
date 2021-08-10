@@ -96,22 +96,32 @@ Page({
     /**
      * Called when user click on the top right corner to share
      */
-    onShareAppMessage: function () {
+    shareFn() {
         var that = this
+        var path = '/pages/search/search?q=' + that.data.query
+        var title = "Search : " + that.data.query
+        var imageUrl = ''
+
+        if (typeof that.data.shareCard == 'object') {
+            path = that.data.shareCard.path
+            title = that.data.shareCard.title
+            imageUrl = that.data.shareCard.image
+        }
+        //reset the sharing card
+        that.setData({
+            shareCard: null
+        })
+
         return {
-            title: "Search : " + that.data.query,
-            path: '/pages/search/search?q=' + that.data.query,
-            success: function (res) { },
-            fail: function (res) { }
+            title,
+            path,
+            imageUrl
         }
     },
+    onShareAppMessage: function () {
+        return this.shareFn()
+    },
     onShareTimeline: function () {
-        var that = this
-        return {
-            title: "Search : " + that.data.query,
-            path: '/pages/search/search?q=' + that.data.query,
-            success: function (res) { },
-            fail: function (res) { }
-        }
+        return this.shareFn()
     }
 })

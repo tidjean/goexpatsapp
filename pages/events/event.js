@@ -17,7 +17,8 @@ Page({
         counterDone: true,
         classColapseAttending: 'close',
         load: true,
-        version: Math.floor((Math.random() * 100) + 1)
+        cardId: 0,
+        shareCard: 0
     },
     share() {
         var cu = this.selectComponent('#cu-custom')
@@ -127,11 +128,6 @@ Page({
             url: '../' + where + '/' + where
         })
     },
-    goDesc: function () {
-        app.navigate2({
-            url: '../page/description?id=' + this.data.place.contentid
-        })
-    },
     goWechatDesc: function () {
         var url = encodeURIComponent(this.data.event.readmoreWechat)
         app.navigate2({
@@ -213,6 +209,20 @@ Page({
 
                     let i = 0
                     numDH()
+
+                    //GO TO COMMENT POSITION AFTER SHARE
+                    setTimeout(() => {
+                        if (that.data.cardId > 0) {
+                            var q = wx.createSelectorQuery()
+                            q.select('#reviewid-' + that.data.cardId).boundingClientRect()
+                            q.exec((restRect) => {
+                                wx.pageScrollTo({
+                                    scrollTop: restRect[0].top,
+                                    duration: 0,
+                                })
+                            })
+                        }
+                    }, 500);
 
                     function numDH() {
                         if (i < 200 && that.data.counterDone) {
@@ -440,6 +450,12 @@ Page({
         console.log('id:::', options.id)
         var that = this
 
+        if (typeof options.cardId != 'undefined') {
+            that.setData({
+                cardId: options.cardId
+            })
+        }
+
         that.setData({
             urlApi: app.globalData.urlApi
         })
@@ -497,24 +513,35 @@ Page({
     onReachBottom: function () {
 
     },
+    shareFn() {
+        var that = this
+        var path = '/pages/events/event?id=' + that.data.event.id
+        var title = that.data.event.title
+        var imageUrl = that.data.event.pictures[0]
 
+        if (that.data.shareCard != '') {
+            path = that.data.shareCard
+            title = 'Comment for :' + that.data.event.title
+        }
+
+        //reset the sharing card
+        that.setData({
+            shareCard: null
+        })
+
+        return {
+            title,
+            path,
+            imageUrl
+        }
+    },
     /**
      * 用户点击右上角分享
      */
     onShareAppMessage: function () {
-        return {
-            title: this.data.event.title,
-            path: '/pages/events/event?id=' + this.data.event.id,
-            imageUrl: this.data.event.pictures[0],
-        }
+        return this.shareFn()
     },
     onShareTimeline: function () {
-        return {
-            title: this.data.event.title,
-            path: '/pages/events/event?id=' + this.data.event.id,
-            imageUrl: this.data.event.pictures[0],
-            success: function (res) { },
-            fail: function (res) { }
-        }
+        return this.shareFn()
     }
 })

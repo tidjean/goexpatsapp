@@ -2,7 +2,6 @@
 <cu-custom bgColor="bg-blue" isCustom></cu-custom>
 
 <view class="container">
-    <view class="separator"></view>
     <bulle>
         <view class="cu-steps">
             <view class="cu-item text-blue">
@@ -48,7 +47,7 @@
             </view>
         </bulle>
 
-        <view class="btn-area text-center" wx:if="{{showButton}}">
+        <view class="btn-area text-center padding-lr" wx:if="{{showButton}}">
             <button form-type='submit' class="cu-btn round bg-blue response">
                 <ln key="COMMON_NEXT"></ln>
             </button>

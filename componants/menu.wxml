@@ -1,4 +1,4 @@
-<!-- <view class="actionRigth menu" wx:if="{{!showAccountPopup && !showShareMenu && !displayAdd}}">
+<view class="actionRigth menu" wx:if="{{!showAccountPopup && !showShareMenu && !displayAdd}}">
     <navigator open-type="redirect" class='margin-top-sm' wx:if="{{nbMessage > 0}}" url="/pages/messages/messages">
         <button class="cu-btn cuIcon-message bg-white shadow black">
             <view class="cu-tag badge">{{nbMessage}}</view>
@@ -7,7 +7,7 @@
             <ln key="MENU_MESSAGES"></ln>
         </view>
     </navigator>
-</view> -->
+</view>
 
 <!-- <view class="bgMenu" animation="{{animBg}}" catchtap="takeback">
     <navigator class="content img-style" url="/pages/addListing/addListing?type=place" animation="{{animPlace}}">
@@ -111,7 +111,7 @@
             </view>
         </view>
 
-        <view class="cu-list menu card-menu margin-top-xl margin-bottom-xl shadow-lg radius" wx:if="{{isAdmin}}">
+        <view class="cu-list menu card-menu margin-top-xl margin-bottom-xl shadow-lg radius">
             <view class="cu-item arrow">
                 <navigator class="content" url="/subpackage/banners/newAd">
                     <text class="cuIcon-picfill text-orange"></text>
@@ -166,13 +166,19 @@
         </view>
 
         <view class="action text-gray" bindtap="goMyaccount" wx:if="{{uid > 0}}">
-            <view class="cu-avatar round" style="background-image:url({{accountImg}});">
+            <view class="cu-avatar round cuIcon-loading" wx:if="{{userLoading}}">
+
+            </view>
+            <view class="cu-avatar round" style="background-image:url({{accountImg}});" wx:else>
                 <view class="cu-tag badge" wx:if="{{nbNotic > 0}}">{{nbNotic}}</view>
             </view>
             <ln key="MENU_ACCOUNT"></ln>
         </view>
         <view class="action text-gray" bindtap="goMyaccount" wx:else>
-            <view>
+            <view class="cu-avatar round cuIcon-loading" wx:if="{{userLoading}}">
+
+            </view>
+            <view wx:else>
                 <image mode="aspectFill" class="imgAccount" src="{{accountImg}}"> </image>
             </view>
             <ln key="MENU_ACCOUNT"></ln>
@@ -345,7 +351,7 @@
             </view>
             <view class="cu-item text-center" wx:if="{{hasBanner || isAdmin}}">
                 <view class="cu-tag menu-tag round bg-red sm">NEW!</view>
-                <navigator open-type="redirect" class="content" url="/subpackage/banners/banners">
+                <navigator open-type="redirect" class="content" url="/pages/addListing/marketing">
                     <text class="cuIcon-picfill text-yellow"></text>
                     <ln class="text-grey" key="MENU_MY_BANNERS"></ln>
                 </navigator>

@@ -20,8 +20,8 @@
 		<view class="padding-xl" catchtap="goFellow">
 			<ln key="MODAL_FELLOW_OFFICIAL_ACCOUNT_CONTENT"></ln>
 			<video class="bg-white response" src="{{urlApi}}/components/com_goexpatsapi/medias/fellowus.mp4" autoplay
-				show-fullscreen-btn="{{false}}" loop show-progress="{{false}}"
-				show-center-play-btn="{{false}}" show-play-btn="{{false}}"></video>
+				show-fullscreen-btn="{{false}}" loop show-progress="{{false}}" show-center-play-btn="{{false}}"
+				show-play-btn="{{false}}"></video>
 			<official-account></official-account>
 		</view>
 		<view class="bg-white justify-end padding">
@@ -38,8 +38,7 @@
 <view class="cu-modal {{showAppsB?'show':''}}" bindtap="onClose">
 	<view class="cu-dialog" catchtap>
 		<view class="cu-list menu text-left">
-			<view class="cu-item arrow" wx:for="{{apps}}" wx:key="appId" bindtap="gotoApp"
-				data-appId="{{item.appId}}">
+			<view class="cu-item arrow" wx:for="{{apps}}" wx:key="appId" bindtap="gotoApp" data-appId="{{item.appId}}">
 				<view class="content">
 					<text class="cuIcon-apps text-blue"></text>
 					<text class="text-gray">{{item.name}} GoExpats</text>
@@ -75,7 +74,7 @@
 
 		<view class="cont">
 			<!-- COUPON -->
-			<view wx:if='{{coupons.length > 0}}'>
+			<view wx:if='{{coupons.length > 0}}' class="margin-bottom">
 				<view class="title">
 					<ln key="HOME_COUPONS"></ln>
 					<ln class="more" bindtap='goTickets' key="HOME_MORE"></ln>
@@ -83,11 +82,10 @@
 				<view>
 					<!-- <ticket wx:for="{{coupons}}" wx:key="id" wx:for-item="ticket" ticket='{{ticket}}'>
 					</ticket> -->
-					<swiper class="card-swiper round-dot" indicator-dots="true" circular="true"
-						autoplay="true" interval="5000" duration="500" bindchange="cardSwiper"
-						indicator-color="#8799a3" indicator-active-color="#0081ff">
-						<swiper-item wx:for="{{coupons}}" wx:key="index"
-							class="{{cardCur==index?'cur':''}}">
+					<swiper class="card-swiper round-dot" indicator-dots="true" circular="true" autoplay="true"
+						interval="5000" duration="500" bindchange="cardSwiper" indicator-color="#8799a3"
+						indicator-active-color="#0081ff">
+						<swiper-item wx:for="{{coupons}}" wx:key="index" class="{{cardCur==index?'cur':''}}">
 							<view class="swiper-item">
 								<ticket ticket='{{item}}'>
 								</ticket>
@@ -96,23 +94,16 @@
 					</swiper>
 				</view>
 			</view>
-			<view class="separator"></view>
 
-			<view class="">
-				<gallery></gallery>
-			</view>
-			<view class="separator"></view>
+			<gallery></gallery>
 
 			<!-- FEED -->
-			<view class="cu-bar bg-white solid-bottom">
+			<!-- <view class="cu-bar bg-white solid-bottom" wx:if='{{coupons.length > 0}}'>
 				<view class='action'>
 					<text class='cuIcon-titles text-orange '></text>
 					<ln key="HOME_FEED"></ln>
 				</view>
-				<!-- <navigator class='action' url="/pages/events/events">
-					More >
-				</navigator> -->
-			</view>
+			</view> -->
 			<view wx:for="{{feed}}" wx:key="*this" wx:for-item="f">
 				<place index wx:if="{{f.ctype == 'place'}}" art="{{f}}"></place>
 				<classified index wx:elif="{{f.ctype == 'classified'}}" art="{{f}}"></classified>
@@ -121,8 +112,7 @@
 				<event art="{{f}}" wx:elif="{{f.ctype == 'event'}}"></event>
 
 				<!-- fellow official account -->
-				<view wx:elif="{{f.ctype == 'offical-account'}}" class="cu-card article"
-					bindtap="goFellow">
+				<view wx:elif="{{f.ctype == 'offical-account'}}" class="cu-card article" bindtap="goFellow">
 					<view class="cu-item shadow">
 						<view class="title">
 							<view class="text-cut">
@@ -130,16 +120,16 @@
 							</view>
 						</view>
 						<view class="content">
-							<video class="bg-white response" src="{{urlApi}}/components/com_goexpatsapi/medias/fellowus.mp4" autoplay
-				show-fullscreen-btn="{{false}}" loop show-progress="{{false}}"
-				show-center-play-btn="{{false}}" show-play-btn="{{false}}"></video>
+							<video class="bg-white response"
+								src="{{urlApi}}/components/com_goexpatsapi/medias/fellowus.mp4" autoplay
+								show-fullscreen-btn="{{false}}" loop show-progress="{{false}}"
+								show-center-play-btn="{{false}}" show-play-btn="{{false}}"></video>
 						</view>
 					</view>
 				</view>
 
 				<!-- change status -->
-				<view wx:elif="{{f.ctype == 'user-status'}}" class="cu-card case"
-					bindtap="goFellow">
+				<view wx:elif="{{f.ctype == 'user-status'}}" class="cu-card case" bindtap="goFellow">
 					<view class="cu-item shadow">
 						<view class="title">
 							<view class="text-cut">

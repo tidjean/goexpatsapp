@@ -139,7 +139,6 @@ Page({
         var title = app.globalData.title + ' GoExpats'
         var imageUrl =  '';
 
-        console.log(typeof that.data.shareCard, that.data.shareCard)
         if (typeof that.data.shareCard == 'object') {
             path = that.data.shareCard.path
             title = that.data.shareCard.title

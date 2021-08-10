@@ -22,8 +22,8 @@
 				<input value="{{user.name}}" name="name" placeholder="Name" />
 			</view>
 			<view class="cu-form-group">
-				<input wx:if="{{user.change}}" value="{{user.username}}" name="username" bindtap='showEditName' />
-				<input wx:else value="{{user.username}}" name="username" />
+				<!-- <input wx:if="{{user.change}}" value="{{user.username}}" name="username" bindtap='showEditName' /> -->
+				<input value="{{user.username}}" name="username" disabled="{{true}}"/>
 			</view>
 			<view class="cu-form-group">
 				<input value="{{user.email}}" name="email" />

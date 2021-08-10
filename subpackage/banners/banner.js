@@ -1,10 +1,13 @@
 var galleryService = require('../../services/galleryService')
 var userService = require('../../services/user.js')
 var listingService = require('../../services/listingService.js')
+import {
+    $wuxCalendar
+} from '../../dist/index'
+import * as echarts from '../../subpackage/banners/ec-canvas/echarts'
 
 var app = getApp()
 
-import * as echarts from '../../subpackage/banners/ec-canvas/echarts'
 
 let chart
 Page({
@@ -13,13 +16,25 @@ Page({
      * Page initial data
      */
     data: {
-        ec: {}
+        ec: {},
+        periodIndex: 0,
+        calendar: {},
+        showMarketing: false,
+        itemsCalendar: {
+            options: {
+                monthNames: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+                monthNamesShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                dayNames: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursay', 'Friday', 'Saturday'],
+                dayNamesShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+            },
+            valueTime: ''
+        },
     },
 
     initChart(canvas, width, height, dpr) {
         var that = this
-        var m = that.data.banner.data[that.data.currentMonth]
 
+        var m = that.data.banner.periods[that.data.periodIndex].data[that.data.currentMonth]
         chart = echarts.init(canvas, null, {
             width: width,
             height: height,
@@ -27,39 +42,72 @@ Page({
         });
         canvas.setChart(chart);
 
+        var series = [{
+            name: 'NB views',
+            type: 'line',
+            smooth: true,
+            data: m.views.values,
+            // lineStyle: {
+            //     color: '#39b54a'
+            // }
+        }]
+        if (that.data.isAdmin) {
+            series.push({
+                name: 'NB clicks',
+                type: 'line',
+                smooth: true,
+                data: m.clicks.values,
+                // lineStyle: {
+                //     color: '#e54d42'
+                // }
+            })
+            series.push({
+                name: 'Est Views',
+                type: 'line',
+                smooth: true,
+                data: m.realViews.values,
+                // lineStyle: {
+                //     color: '#cccc'
+                // }
+            })
+            series.push({
+                name: 'Est Clicks',
+                type: 'line',
+                smooth: true,
+                data: m.realClicks.values,
+                // lineStyle: {
+                //     color: '#cccc'
+                // }
+            })
+        }
+
         var option = {
             title: {
                 text: m.title,
-                left: 'center'
-            },
-            color: ["#37A2DA"],
-            grid: {
-                containLabel: true
             },
             tooltip: {
-                show: true,
                 trigger: 'axis'
+            },
+            legend: {
+                data: ['Views', 'Clicks']
+            },
+            toolbox: {
+                show: true,
+                feature: {
+                    saveAsImage: {
+                        show: true
+                    }
+                }
             },
             xAxis: {
                 type: 'category',
                 boundaryGap: false,
-                data: m.xAxis
+                data: m.views.xAxis
             },
             yAxis: {
-                x: 'center',
-                type: 'value',
-                splitLine: {
-                    lineStyle: {
-                        type: 'dashed'
-                    }
-                }
+                type: 'value'
             },
-            series: [{
-                name: 'NB views',
-                type: 'line',
-                smooth: true,
-                data: m.values
-            }]
+            series
         };
 
         chart.setOption(option)
@@ -68,13 +116,34 @@ Page({
     next() {
         var that = this
         var c = that.data.currentMonth
-        if (c < that.data.banner.data.length - 1) {
+        if (c < that.data.banner.periods[that.data.periodIndex].data.length - 1) {
             c = c + 1
         } else {
             c = 0
         }
 
-        var m = that.data.banner.data[c]
+        var m = that.data.banner.periods[that.data.periodIndex].data[c]
+
+        var series = [{
+            name: 'NB views',
+            type: 'line',
+            smooth: true,
+            data: m.views.values,
+            lineStyle: {
+                color: '#39b54a'
+            }
+        }]
+        if (that.data.isAdmin) {
+            series.push({
+                name: 'NB clicks',
+                type: 'line',
+                smooth: true,
+                data: m.clicks.values,
+                lineStyle: {
+                    color: '#e54d42'
+                }
+            })
+        }
 
         chart.setOption({
             title: {
@@ -84,14 +153,9 @@ Page({
             xAxis: {
                 type: 'category',
                 boundaryGap: false,
-                data: m.xAxis
+                data: m.views.xAxis
             },
-            series: [{
-                name: 'NB views',
-                type: 'line',
-                smooth: true,
-                data: m.values
-            }]
+            series
         })
         that.setData({
             currentMonth: c,
@@ -100,16 +164,34 @@ Page({
     previous() {
         var that = this
         var c = that.data.currentMonth
-        console.log(c)
         if (c > 0) {
             c = c - 1
         } else {
-            c = that.data.banner.data.length - 1
+            c = that.data.banner.periods[that.data.periodIndex].data.length - 1
         }
-        console.log(c)
 
-        var m = that.data.banner.data[c]
+        var m = that.data.banner.periods[that.data.periodIndex].data[c]
 
+        var series = [{
+            name: 'NB views',
+            type: 'line',
+            smooth: true,
+            data: m.views.values,
+            lineStyle: {
+                color: '#39b54a'
+            }
+        }]
+        if (that.data.isAdmin) {
+            series.push({
+                name: 'NB clicks',
+                type: 'line',
+                smooth: true,
+                data: m.clicks.values,
+                lineStyle: {
+                    color: '#e54d42'
+                }
+            })
+        }
         chart.setOption({
             title: {
                 text: m.title,
@@ -118,14 +200,9 @@ Page({
             xAxis: {
                 type: 'category',
                 boundaryGap: false,
-                data: m.xAxix
+                data: m.views.xAxis
             },
-            series: [{
-                name: 'NB views',
-                type: 'line',
-                smooth: true,
-                data: m.values
-            }]
+            series
         })
         that.setData({
             currentMonth: c,
@@ -232,7 +309,6 @@ Page({
     selectUser(e) {
         var that = this
         var uid = e.currentTarget.dataset.val
-        console.log(uid)
         that.data.banner.user_id = uid
         that.setData({
             banner: that.data.banner
@@ -253,7 +329,6 @@ Page({
     search(e) {
         var that = this
         listingService.search(e.detail.value, results => {
-            console.log(results)
             var r = results['places'].concat(results['events'])
             that.setData({
                 results: r
@@ -277,25 +352,18 @@ Page({
         that.setData({
             banner: that.data.banner
         })
+        that.confirmEdit()
     },
     confirmEdit() {
         var that = this
         that.data.banner.linkId = (typeof that.data.banner.link == 'undefined') ? '' : that.data.banner.link.id
 
         galleryService.edit(that.data.banner, (r) => {
-            if (!that.data.isAdmin) {
-                galleryService.getBanner(options.id, banner => {
-                    this.setData({
-                        banner,
-                    })
+            galleryService.getBanner(that.data.banner.id, banner => {
+                this.setData({
+                    banner,
                 })
-            } else {
-                galleryService.getBanner(that.data.banner.id, banner => {
-                    this.setData({
-                        banner,
-                    })
-                })
-            }
+            })
         })
     },
 
@@ -310,6 +378,195 @@ Page({
             })
         })
     },
+    definePeriod() {
+        var that = this
+        app.showModal({
+            confirmText: 'MODAL_OK',
+            content: 'BANNER_SELECT_START',
+            showCancel: false,
+            title: 'BANNER_DATE',
+            success: () => {
+                that.openCalendar({
+                    currentTarget: {
+                        dataset: {
+                            field: 'start'
+                        }
+                    }
+                })
+            },
+        })
+    },
+    openCalendar: function (e) {
+        var that = this
+        var field = e.currentTarget.dataset.field
+
+        switch (field) {
+            case 'start':
+                var now = new Date()
+                var minDate = now.setDate(now.getDate() - 1)
+                break;
+            case 'end':
+                if (typeof that.data.calendar.start == 'undefined') {
+                    app.modalError("MODAL_DEFINE_START_END")
+                    return
+                }
+                var d = new Date(that.data.banner.periods[that.data.periodIndex].start)
+                minDate = d.setDate(d.getDate() - 1)
+                break;
+            default:
+                break;
+        }
+
+        var cal = {
+            monthNames: that.data.itemsCalendar.options.monthNames,
+            monthNamesShort: that.data.itemsCalendar.options.monthNamesShort,
+            dayNames: that.data.itemsCalendar.options.dayNames,
+            dayNamesShort: that.data.itemsCalendar.options.dayNamesShort,
+            minDate,
+            value: that.data.calendar[field],
+            onChange: (values, displayValues) => {
+                that.data.banner.periods[that.data.periodIndex][field] = displayValues[0];
+                that.data.calendar[field] = values
+                that.setData({
+                    banner: that.data.banner,
+                    calendar: that.data.calendar
+                })
+                if (field == 'start') {
+                    if (that.data.banner.periods[that.data.periodIndex].end == '1970-01-01') {
+                        that.data.banner.periods[that.data.periodIndex].end = ''
+                        that.setData({
+                            banner: that.data.banner
+                        })
+                    }
+                    app.showModal({
+                        confirmText: 'MODAL_OK',
+                        content: 'BANNER_SELECT_END',
+                        showCancel: false,
+                        title: 'BANNER_DATE',
+                        success: () => {
+                            that.openCalendar({
+                                currentTarget: {
+                                    dataset: {
+                                        field: 'end'
+                                    }
+                                }
+                            })
+                        },
+                    })
+                } else {
+                    //save the period
+                    var p = that.data.banner.periods[that.data.periodIndex]
+                    galleryService.editPeriod(p.id, p.start, p.end)
+                }
+            }
+        }
+        $wuxCalendar().open(cal)
+    },
+    selectPeriod(e) {
+        var that = this
+        var newIndex = e.detail.value
+        that.setData({
+            periodIndex: newIndex,
+            currentMonth: 0
+        })
+
+        var m = that.data.banner.periods[that.data.periodIndex].data[0]
+
+        var series = [{
+            name: 'NB views',
+            type: 'line',
+            smooth: true,
+            data: m.views.values,
+            lineStyle: {
+                color: '#39b54a'
+            }
+        }]
+        if (that.data.isAdmin) {
+            series.push({
+                name: 'NB clicks',
+                type: 'line',
+                smooth: true,
+                data: m.clicks.values,
+                lineStyle: {
+                    color: '#e54d42'
+                }
+            })
+        }
+
+        chart.setOption({
+            title: {
+                text: m.title,
+                left: 'center'
+            },
+            xAxis: {
+                type: 'category',
+                boundaryGap: false,
+                data: m.views.xAxis
+            },
+            series
+        })
+    },
+    review() {
+        this.setData({
+            showMarketing: true
+        })
+    },
+    starter() {
+        var that = this
+        var pid = that.data.banner.periods[that.data.periodIndex].id
+        galleryService.renew(pid, 1000, (pidNew) => {
+            galleryService.buy(pidNew, () => {
+                setTimeout(() => {
+                    galleryService.getBanner(that.data.banner.id, banner => {
+                        that.setData({
+                            banner,
+                            periodIndex: banner.periods.length - 1
+                        })
+                    })
+                }, 1000);
+            })
+        })
+    },
+    pro() {
+        var that = this
+        var pid = that.data.banner.periods[that.data.periodIndex].id
+        galleryService.renew(pid, 3000, (pidNew) => {
+            galleryService.buy(pidNew, () => {
+                setTimeout(() => {
+                    galleryService.getBanner(that.data.banner.id, banner => {
+                        that.setData({
+                            banner,
+                            periodIndex: banner.periods.length - 1
+                        })
+                        app.showModal({
+                            confirmText: 'MODAL_OK',
+                            content: 'BANNER_ADD_MIKE_TO_SEND_CONTENT',
+                            placeholderText: 'placeholderText',
+                            showCancel: false,
+                            title: 'BANNER_MODAL_MIKE',
+                            success: () => {
+                                wx.previewImage({
+                                    urls: [app.globalData.urlApi + 'components/com_goexpatsapi/dist/pictures/mike_' + app.globalData.subDomain + '.png']
+                                })
+                            }
+                        })
+                    })
+                }, 1000);
+            })
+        })
+    },
+    refund() {
+        var that = this
+        var pid = that.data.banner.periods[that.data.periodIndex].id
+
+        galleryService.refund(pid, () => {
+            galleryService.getBanner(that.data.banner.id, banner => {
+                that.setData({
+                    banner,
+                })
+            })
+        })
+    },
     /**
      * Lifecycle function--Called when page load
      */
@@ -317,9 +574,11 @@ Page({
         var that = this
         userService.getUser(userData => {
             galleryService.getBanner(options.id, banner => {
-                this.setData({
+                that.setData({
                     isAdmin: userData.isAdmin,
+                    // isAdmin: false,
                     banner,
+                    periodIndex: banner.periods.length - 1,
                     currentMonth: 0,
                     ec: {
                         onInit: that.initChart
