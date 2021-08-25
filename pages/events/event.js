@@ -520,8 +520,9 @@ Page({
         var imageUrl = that.data.event.pictures[0]
 
         if (that.data.shareCard != '') {
-            path = that.data.shareCard
+            path = that.data.shareCard.path
             title = 'Comment for :' + that.data.event.title
+            imageUrl =  that.data.shareCard.image
         }
 
         //reset the sharing card

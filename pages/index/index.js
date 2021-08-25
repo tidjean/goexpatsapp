@@ -21,7 +21,17 @@ Page({
         page: 0,
         showAppsB: false,
         apps: app.globalData.appGoexpats,
-        displayFellowOfficialAccount: false
+        displayFellowOfficialAccount: false,
+
+        //language
+        ln: {
+            search: 'COMMON_SEARCH',
+        }
+    },
+    search: function (event) {
+        wx.redirectTo({
+            url: '/pages/search/search?q=' + event.detail.value,
+        })
     },
     showApps() {
         this.setData({
@@ -86,6 +96,18 @@ Page({
             }
         } else {
             user.getUser(function (userData) {
+
+                var l = require("../../services/languageService.js")
+                Object.entries(that.data.ln).map(item => {
+                    l._t(item[1], r => {
+                        var ln = that.data.ln
+                        ln[item[0]] = r
+                        that.setData({
+                            ln
+                        })
+                    })
+                })
+
                 app.callApi({
                     url: 'object=ticket&action=getFeedTicket&id=' + userData.uid,
                     success: function (res) {
@@ -109,15 +131,15 @@ Page({
 
                 that.getFeed()
 
-                // app.callApi({
-                //     url: 'object=feed&action=get2',
-                //     success: function (res) {
-                //         that.setData({
-                //             events: res.data.obj
-                //         })
-                //         app.loading(false)
-                //     }
-                // })
+                app.callApi({
+                    url: 'object=feed&action=get2',
+                    success: function (res) {
+                        that.setData({
+                            events: res.data.obj
+                        })
+                        app.loading(false)
+                    }
+                })
             })
         }
     },
@@ -137,16 +159,16 @@ Page({
         var that = this
         var path = '/pages/index/index'
         var title = app.globalData.title + ' GoExpats'
-        var imageUrl =  '';
+        var imageUrl = '';
 
         if (typeof that.data.shareCard == 'object') {
             path = that.data.shareCard.path
             title = that.data.shareCard.title
             imageUrl = that.data.shareCard.image
-        } 
+        }
         //reset the sharing card
         that.setData({
-            shareCard:null
+            shareCard: null
         })
 
         return {

@@ -58,7 +58,8 @@ Page({
             priceRating: "ADDLISTING_RATING_PRICE",
             service: "ADDLISTING_RATING_SERVICE",
             expatready: "ADDLISTING_RATING_EXPATREADY",
-            rating: "ADDLISTING_RATING"
+            rating: "ADDLISTING_RATING",
+            ADD_LISTING_SEARCH_PLACEHOLDER: "ADD_LISTING_SEARCH_PLACEHOLDER"
         }
     },
     formSubmit: function (e) {
@@ -479,22 +480,23 @@ Page({
         })
     },
     goTAndC() {
-        var domaine = app.globalData.subDomain
+        var urlApi = app.globalData.urlApi
         app.navigate2({
-            url: '/pages/page/iframe?url=https://' + domaine + '.goexpats.com/terms-and-conditions',
+            url: '/pages/page/iframe?url=' + urlApi + '/terms-and-conditions',
         })
+
     },
     readmoreCharity(e) {
         var url = e.currentTarget.dataset.url
-        var domaine = app.globalData.subDomain
+        var urlApi = app.globalData.urlApi
         app.navigate2({
-            url: '/pages/page/iframe?url=https://' + domaine + '.goexpats.com/' + url,
+            url: '/pages/page/iframe?url=' + urlApi + '/' + url,
         })
     },
     recommandCharity() {
-        var domaine = app.globalData.subDomain
+        var urlApi = app.globalData.urlApi
         app.navigate2({
-            url: '/pages/page/iframe?url=https://' + domaine + '.goexpats.com/introduce-charity',
+            url: '/pages/page/iframe?url=' + urlApi + '/introduce-charity',
         })
     },
 

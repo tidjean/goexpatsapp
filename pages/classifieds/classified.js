@@ -445,8 +445,9 @@ Page({
 		var imageUrl = that.data.classified.pictures[0]
 
 		if (that.data.shareCard != '') {
-			path = that.data.shareCard
+			path = that.data.shareCard.path
 			title = 'Comment for :' + that.data.classified.title
+			imageUrl =  that.data.shareCard.image
 		}
 
 		//reset the sharing card

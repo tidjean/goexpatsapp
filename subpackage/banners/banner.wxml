@@ -13,13 +13,13 @@
 <view class="separator"></view>
 <view class="container">
     <bulle wx:if="{{isAdmin }}" class="text-center">
-        <view class="cu-btn round margin-right" bindtap="moderation" data-status="1" wx:if="{{banner.status < 0}}">
+        <view class="cu-btn round margin-right" bindtap="moderation" data-status="1" wx:if="{{banner.status == 0}}">
             <text class="cuIcon-roundcheck text-green"></text>
         </view>
-        <view class="cu-btn round margin-right" bindtap="moderation" data-status="-1" wx:if="{{banner.status < 0}}">
+        <view class="cu-btn round margin-right" bindtap="moderation" data-status="-1" wx:if="{{banner.status == 0}}">
             <text class="cuIcon-roundclose text-red"></text>
         </view>
-        <view class="cu-btn round" bindtap="moderation" data-status="-1">
+        <view class="cu-btn round" bindtap="delete" wx:if="{{banner.status >= 0}}">
             <text class="cuIcon-delete text-red"></text>
         </view>
     </bulle>
@@ -47,7 +47,7 @@
         </view>
     </bulle>
 
-    <view class="bg-white margin-bottom" wx:if="{{banner.status > 0}}">
+    <view class="bg-white margin-bottom" wx:if="{{banner.status > 0 || banner.status == -2}}">
         <view class="charCont">
             <ec-canvas id="mychart-dom-line" canvas-id="mychart-line" ec="{{ ec }}"></ec-canvas>
         </view>
@@ -94,12 +94,13 @@
                     </view>
                 </view>
             </view>
-            <view class="cu-item" wx:if="{{banner.periods[periodIndex].status == 9}}">
+            <view class="cu-item" wx:if="{{banner.periods[periodIndex].status == 9 || (banner.periods[periodIndex].status == 2 && periodIndex == (banner.periods.length - 1))}}">
                 <button class="margin-left  cu-btn round bg-blue cuIcon-refresh"
                     wx:if="{{periodIndex == (banner.periods.length - 1)}}">
                     <ln key="BANNER_RENEW" bindtap="review" class="padding-left-xs"></ln>
                 </button>
-                <button class="margin-left  cu-btn round bg-blue cuIcon-refund">
+                <button class="margin-left  cu-btn round bg-blue cuIcon-refund"
+                    wx:if="{{banner.periods[periodIndex].status == 9}}">
                     <ln key="BANNER_REFUND" bindtap="refund" class="padding-left-xs"></ln>
                 </button>
 
@@ -177,17 +178,17 @@
             <input placeholder='Edit title' data-name='title' value="{{banner.title}}" bindconfirm="change"
                 bindblur="change"></input>
         </view>
-        <view class="cu-form-group">
+        <view class="cu-form-group" wx:if="{{isAdmin}}">
             <input placeholder='External Article' data-name='article' value="{{banner.article}}"
                 bindinput="change"></input>
             <navigator url="/pages/page/iframe?url=https://tianjin.goexpats.com">
-                <text class="cuIcon-warn text-yellow" bindtap="showModalArticleFn"></text>
+                <text class="cuIcon-question text-blue" bindtap="showModalArticleFn"></text>
             </navigator>
         </view>
         <view class="cu-form-group" wx:if="{{isAdmin}}">
             <input placeholder='AppID' data-name='appid' value="{{banner.appid}}" bindblur="change"></input>
             <navigator url="/pages/page/iframe?url=https://tianjin.goexpats.com">
-                <text class="cuIcon-warn text-yellow"></text>
+                <text class="cuIcon-question text-blue"></text>
             </navigator>
         </view>
         <view class="cu-form-group" wx:if="{{isAdmin && banner.appid != '' && banner.appid != null}}">

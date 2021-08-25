@@ -1,3 +1,4 @@
+const { approvedMedia } = require('../../services/mediaService.js');
 var user = require('../../services/user.js')
 var app = getApp()
 
@@ -30,6 +31,12 @@ Page({
         }
         app.navigate2({
             url
+        })
+    },
+    redirectSupport() {
+        var that = this
+        app.navigate2({
+            url:"/pages/messages/message?uid=" + that.data.support
         })
     },
     /**

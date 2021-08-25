@@ -3,24 +3,12 @@
 
 <cu-custom bgColor="bg-blue" isCustom></cu-custom>
 
-<scroll-view scroll-y class="scrollPage">
-	<view class="UCenter-bg">
-		<view class="avatar">
-			<image wx:if="{{user.userImg != ''}}" src='{{user.userImg}}' mode="scaleToFit"></image>
-			<image wx:if="{{user.userImg == ''}}" src='{{user.avatarUrl}}' bindtap='chooseAvatar' mode="scaleToFit">
-			</image>
-			<view>{{user.name}}</view>
-		</view>
-	</view>
-</scroll-view>
-
-<view class="loading" wx:if="{{ !user }}">
+<view class="loading" wx:if="{{ !entries }}">
 	<view class="separator"></view>
 	<image src="/pictures/loading.svg"></image>
 </view>
 
-<view class="container">
-	<view class="separator"></view>
+<view class="container" wx:else>
 
 	<wux-accordion-group accordion>
 		<wux-accordion title="Places ({{entries.places.length}})">

@@ -113,7 +113,7 @@
 
         <view class="cu-list menu card-menu margin-top-xl margin-bottom-xl shadow-lg radius">
             <view class="cu-item arrow">
-                <navigator class="content" url="/subpackage/banners/newAd">
+                <navigator class="content" url="/pages/addListing/marketing">
                     <text class="cuIcon-picfill text-orange"></text>
                     <ln class="text-gray" key="MEMU_ADD_BANNER"></ln>
                     <ln class="cu-tag badge sellNew margin-left-sm" key="COMMON_NEW">!</ln>
@@ -166,9 +166,7 @@
         </view>
 
         <view class="action text-gray" bindtap="goMyaccount" wx:if="{{uid > 0}}">
-            <view class="cu-avatar round cuIcon-loading" wx:if="{{userLoading}}">
-
-            </view>
+            <view class="cu-avatar bg-white cu-load loading" wx:if="{{userLoading}}"></view>
             <view class="cu-avatar round" style="background-image:url({{accountImg}});" wx:else>
                 <view class="cu-tag badge" wx:if="{{nbNotic > 0}}">{{nbNotic}}</view>
             </view>
@@ -211,38 +209,34 @@
         <view class='menu text-gray'>
             <view class='line'>
                 <view bindtap="goPlaces" class="menu-item">
-                    <image src="../pictures/menu/places.svg"></image>
+                    <view class="icon-places text-yellow"></view>
                     <ln key="MENU_PLACES"></ln>
                 </view>
                 <view bindtap="goEvents" class="menu-item">
-                    <image src="../pictures/menu/events.svg"></image>
+                    <view class="icon-events text-yellow"></view>
                     <ln key="MENU_EVENTS"></ln>
                 </view>
                 <view bindtap="goReviews" class="menu-item">
-                    <image src="../pictures/menu/reviews.svg"></image>
+                    <view class="icon-reviews text-green"></view>
                     <ln key="MENU_REVIEWS"></ln>
                 </view>
                 <view bindtap="goGroup" class="menu-item">
-                    <image src="../pictures/menu/groups.svg"></image>
+                    <view class="icon-groups text-green"></view>
                     <ln key="MENU_GROUPS"></ln>
                 </view>
             </view>
             <view class='line'>
-                <view bindtap="goJobs" class="menu-item">
-                    <image src="../pictures/menu/joboff.svg"></image>
-                    <ln key="MENU_JOBS_OFFERT"></ln>
-                </view>
                 <view bindtap="goPersonales" class="menu-item">
-                    <image src="../pictures/menu/personals.svg"></image>
+                    <view class="icon-personals text-red"></view>
                     <ln key="MENU_PERSONNALS"></ln>
                 </view>
                 <view bindtap="goRoomate" class="menu-item">
-                    <image src="../pictures/menu/roommate.svg"></image>
+                    <view class="icon-roommate text-red"></view>
                     <ln key="MENU_ROOMATE"></ln>
                 </view>
-                <view bindtap="goJobSeeker" class="menu-item">
-                    <image src="../pictures/menu/jobseek.svg"></image>
-                    <ln key="MENU_JOBS_SEEKERS"></ln>
+                <view class="menu-item">
+                </view>
+                <view class="menu-item">
                 </view>
                 <navigator open-type="redirect" class='menu-item' wx:if="{{isAdmin}}" url="/pages/moderation/moderation">
                     <button class="cu-btn cuIcon-service bg-white shadow black">
@@ -255,19 +249,19 @@
             </view>
             <view class='line'>
                 <view bindtap="goBusiness" class="menu-item">
-                    <image src="../pictures/menu/business.svg"></image>
+                    <view class="icon-business icon text-purple"></view>
                     <ln key="MENU_BUSINESS"></ln>
                 </view>
                 <view bindtap="goHowto" class="menu-item">
-                    <image src="../pictures/menu/howto.svg"></image>
+                    <view class="icon-howto icon text-purple"></view>
                     <ln key="MENU_HOwTO"></ln>
                 </view>
                 <view bindtap="goWhat" class="menu-item">
-                    <image src="../pictures/menu/whatsup.svg"></image>
+                    <view class="icon-whatsup icon text-purple"></view>
                     <ln key="MENU_WHATSUP"></ln>
                 </view>
                 <view bindtap="goLifestyle" class="menu-item">
-                    <image src="../pictures/menu/lifestyle.svg"></image>
+                    <view class="icon-lifestyle icon text-purple"></view>
                     <ln key="MENU_LIFESTYLE"></ln>
                 </view>
                 <view class='menu-item' bindtap="showLogin" wx:if="{{uid == 0 || uid == ''}}">
@@ -351,7 +345,7 @@
             </view>
             <view class="cu-item text-center" wx:if="{{hasBanner || isAdmin}}">
                 <view class="cu-tag menu-tag round bg-red sm">NEW!</view>
-                <navigator open-type="redirect" class="content" url="/pages/addListing/marketing">
+                <navigator open-type="redirect" class="content" url="/subpackage/banners/banners">
                     <text class="cuIcon-picfill text-yellow"></text>
                     <ln class="text-grey" key="MENU_MY_BANNERS"></ln>
                 </navigator>

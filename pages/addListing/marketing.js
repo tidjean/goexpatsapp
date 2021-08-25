@@ -20,7 +20,7 @@ Page({
         notification: false,
         showLoading: false,
         display_date: false,
-        showModalContent:false,
+        showModalContent: false,
         itemsCalendar: {
             options: {
                 monthNames: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
@@ -187,27 +187,29 @@ Page({
             special: false,
             linkId: that.data.id,
             nb_views: 0,
-            package: 1000
+            package: 3000
         }
 
         galleryService.initAdd(gallery, (r) => {
             if (!that.data.isAdmin) {
-                app.showModal({
-                    confirmText: 'MODAL_OK',
-                    content: 'BANNER_ADD_MIKE_TO_SEND_CONTENT',
-                    placeholderText: 'placeholderText',
-                    showCancel: false,
-                    title: 'BANNER_MODAL_MIKE',
-                    success: () => {
-                        wx.previewImage({
-                            urls: [app.globalData.urlApi + 'components/com_goexpatsapi/dist/pictures/mike_' + app.globalData.subDomain + '.png'],
-                            success() {
-                                wx.reLaunch({
-                                    url: '/subpackage/banners/banner?id=' + r.aid
-                                })
-                            }
-                        })
-                    }
+                galleryService.buy(r.pid, () => {
+                    app.showModal({
+                        confirmText: 'MODAL_OK',
+                        content: 'BANNER_ADD_MIKE_TO_SEND_CONTENT',
+                        placeholderText: 'placeholderText',
+                        showCancel: false,
+                        title: 'BANNER_MODAL_MIKE',
+                        success: () => {
+                            wx.previewImage({
+                                urls: [app.globalData.urlApi + 'components/com_goexpatsapi/dist/pictures/mike_' + app.globalData.subDomain + '.png'],
+                                success() {
+                                    wx.reLaunch({
+                                        url: '/subpackage/banners/banner?id=' + r.aid
+                                    })
+                                }
+                            })
+                        }
+                    })
                 })
             } else {
                 wx.reLaunch({
@@ -222,10 +224,10 @@ Page({
         })
     },
     findOutMore() {
-        var domaine = app.globalData.subDomain
+        var urlApi = app.globalData.urlApi
         app.navigate2({
-            url: '../page/iframe?url=https://' + domaine + '.goexpats.com/marketing',
-        })
+				url: '/pages/page/iframe?url=' + urlApi + '/marketing',
+			})
     },
     later() {
         var that = this
@@ -239,7 +241,7 @@ Page({
         that.setData({
             type: element.type,
             id: element.id,
-            showModalContent:false
+            showModalContent: false
         })
     },
     /**

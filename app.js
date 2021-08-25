@@ -1,6 +1,20 @@
 //app.js
 App({
     onLaunch: function () {
+        wx.loadFontFace({
+          family: 'peterIcones',
+          source: 'source',
+          desc: {
+            style: 'style',
+            variant: 'variant',
+            weight: 'weight',
+          },
+          global: true,
+          scopes: [],
+          success: (result) => {},
+          fail: (result) => {},
+          complete: (result) => {},
+        })
         if (wx.canIUse('getUpdateManager')) {
             const updateManager = wx.getUpdateManager()
             updateManager.onCheckForUpdate(function (res) {

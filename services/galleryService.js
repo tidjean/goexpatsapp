@@ -264,6 +264,20 @@ function refund(pid, fnExec = function () {}) {
         }
     })
 }
+function deleteBanner(id,  fnExec = function () {}) {
+    app.callApi({
+        url: 'object=gallery&action=delete&id=' + id ,
+        success: function (res) {
+            if (res.data.success) {
+                app.loading(false)
+                fnExec(res.data.obj)
+            } else {
+                app.loading(false)
+                app.modalError(res.data.message)
+            }
+        }
+    })
+}
 module.exports.getMaxnb_views = getMaxnb_views
 module.exports.add = add
 module.exports.buy = buy
@@ -274,6 +288,7 @@ module.exports.getDisponibilities = getDisponibilities
 module.exports.editBanner = editBanner
 module.exports.edit = edit
 module.exports.moderate = moderate
+module.exports.delete = deleteBanner
 module.exports.initAdd = initAdd
 module.exports.editPeriod = editPeriod
 module.exports.renew = renew

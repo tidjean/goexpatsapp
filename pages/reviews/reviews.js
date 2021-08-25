@@ -88,7 +88,6 @@ Page({
         var imageUrl = ''
 
         if (typeof that.data.shareCard == 'object') {
-            console.log('----------', that.data.shareCard)
             path = that.data.shareCard.path
             title = that.data.shareCard.title
             imageUrl = that.data.shareCard.image

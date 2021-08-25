@@ -40,7 +40,7 @@
                     <view class="flex-sub">
                         <view>
                             <view class="cu-tag bg-red round margin-bottom-xs" bindtap="selectTagIcone"
-                                data-id="{{tags[tagIndex].value}}">All</view>
+                            data-id="{{tags[tagIndex].value}}" data-text="{{tags[tagIndex].text}}">All</view>
                         </view>
                         <view class="separator"></view>
 

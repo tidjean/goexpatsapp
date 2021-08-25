@@ -172,8 +172,10 @@
              </view>
          </bulle>
          <!-- end first bull -->
+         <view class="padding-lr">
+             <ticket wx:for="{{place.tickets}}" wx:key="id" wx:for-item="ticket" ticket="{{ticket}}"></ticket>
+         </view>
 
-         <ticket wx:for="{{place.tickets}}" wx:key="id" wx:for-item="ticket" ticket="{{ticket}}"></ticket>
          <!-- <ticket ticket="{{place.ticket}}" wx:if="{{place.ticket != null}}"></ticket>
         <wux-accordion-group accordion wx:if="{{place.tickets.length > 0}}">
             <wux-accordion title="More tickets ({{place.tickets.length}})" wux-class="accordionNoPadding">

@@ -8,7 +8,6 @@
 
 .block_list {
     width: 100%;
-    margin-bottom: 10px;
 }
 
 .cont {
@@ -35,4 +34,44 @@
 
 .cu-load.loadingFeed::after {
     content: "Loading ...";
+}
+
+.menu {
+    width: 100%;
+    overflow: scroll;
+}
+
+.menu swiper {
+    height: 80px;
+    min-height: initial;
+}
+
+.menu-item {
+    padding-left: 10px;
+    padding-right: 10px;
+    text-align: center;
+    align-items: center;
+}
+
+.menu-item .icon {
+    margin: auto;
+}
+
+.menu-item image {
+    width: 25px;
+    height: 25px;
+    display: block;
+    margin: auto;
+}
+
+.menu-item .icon {
+    font-size: 25px;
+}
+
+swiper.swiper.square-dot .wx-swiper-dot {
+    background-color: var(--blue) !important;
+}
+
+.events .cu-item.shadow {
+    margin: 0px !important;
 }

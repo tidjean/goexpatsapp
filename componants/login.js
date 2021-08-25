@@ -122,10 +122,10 @@ Component({
             }
         },
         goTAndC() {
-            var domaine = app.globalData.subDomain
-            app.navigate2({
-                url: '/pages/page/iframe?url=https://' + domaine + '.goexpats.com/terms-and-conditions',
-            })
+            var urlApi = app.globalData.urlApi
+			wx.redirectTo({
+				url: '/pages/page/iframe?url=' + urlApi + '/terms-and-conditions',
+			})
         },
         translate(key = this.data.content) {
             var app = getApp()

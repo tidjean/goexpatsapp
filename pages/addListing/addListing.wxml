@@ -79,17 +79,10 @@
         <view class="cu-modal {{displayContent?'show':''}}" style="top:{{CustomBar}}px;">
             <view class="cu-dialog margin-bottom margin-top-xl" catchtap>
                 <view class="cu-bar bg-blue">
-                    <ln class="text-white padding-left" key="ADDLISTING_CHOOSE_LOCATION_FOR_EVENT"></ln>
-                </view>
-                <view class="cu-list menu text-left">
-                    <view class="cu-item">
-                        <view class="content">
-                            <view class="search-form round">
-                                <text class="cuIcon-search"></text>
-                                <input type="text" class="text-left" placeholder="Search a place for your event" confirm-type="searchPlace"
-                                    bindconfirm="searchPlace"></input>
-                            </view>
-                        </view>
+                    <view class="search-form round">
+                        <text class="cuIcon-search"></text>
+                        <input type="text" class="text-left" placeholder="{{ln.ADD_LISTING_SEARCH_PLACEHOLDER}}"
+                            confirm-type="searchPlace" bindconfirm="searchPlace"></input>
                     </view>
                 </view>
                 <view class="cu-list menu-avatar text-left">

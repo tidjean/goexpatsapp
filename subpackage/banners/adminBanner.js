@@ -38,7 +38,12 @@ Page({
      * Lifecycle function--Called when page show
      */
     onShow: function () {
-
+        var that = this
+        galleryService.getAdminBanners(banners => {
+            that.setData({
+                banners
+            })
+        })
     },
 
     /**

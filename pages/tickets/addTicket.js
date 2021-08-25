@@ -252,17 +252,15 @@ Page({
         }
     },
     goTAndC() {
-        var domaine = app.globalData.subDomain
+        var urlApi = app.globalData.urlApi
         app.navigate2({
-            url: '/pages/page/iframe?url=https://' + domaine + '.goexpats.com/tickets-terms',
+            url: '/pages/page/iframe?url=' + urlApi + '/tickets-terms',
         })
     },
     /**
      * Lifecycle function--Called when page load
      */
     onLoad: function (options) {
-        var that = this
-
         var that = this
 
         //get the translation

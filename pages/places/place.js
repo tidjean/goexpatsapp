@@ -609,8 +609,9 @@ Page({
         var imageUrl =  that.data.place.pictures[0]
 
         if (that.data.shareCard != '') {
-            path = that.data.shareCard
-            title = 'Review for :' + that.data.place.title
+            path = that.data.shareCard.path
+            title = 'Review for : ' + that.data.place.title
+            imageUrl =  that.data.shareCard.image
         }
 
         //reset the sharing card

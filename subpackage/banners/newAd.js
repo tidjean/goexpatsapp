@@ -17,7 +17,6 @@ Page({
         CustomBar: app.globalData.CustomBar,
         a: {},
         isAdmin: false,
-        maxnb_views: 300,
         calendar: {},
         content: [],
         itemsCalendar: {
@@ -84,11 +83,12 @@ Page({
                     calendar: that.data.calendar
                 })
                 if (typeof a.start != 'undefined' && typeof a.end != 'undefined') {
-                    galleryService.getMaxnb_views(max => {
-                        that.setData({
-                            maxnb_views: max
-                        })
-                    })
+                    // galleryService.getMaxnb_views(max => {
+                    //     that.setData({
+                    //         maxnb_views: max
+                    //     })
+                    // })
+                  
                     galleryService.getDisponibilities(a.start, a.end, dispo => {
                         chart.setOption({
                             xAxis: {
@@ -166,8 +166,8 @@ Page({
             }
         })
     },
-    charitynb_views(e) {
-        this.data.a.nb_views = e.detail.value[0]
+    changePackage(e) {
+        this.data.a.package = e.detail.value[0]
         this.setData({
             a: this.data.a
         })
@@ -323,7 +323,7 @@ Page({
 
         app.loading()
         var a = {
-            nb_views: 10
+            package: 100
         }
 
         that.setData({

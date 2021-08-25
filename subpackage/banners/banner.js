@@ -378,6 +378,16 @@ Page({
             })
         })
     },
+    delete() {
+        var that = this
+        galleryService.delete(that.data.banner.id, () => {
+            galleryService.getBanner(that.data.banner.id, banner => {
+                this.setData({
+                    banner
+                })
+            })
+        })
+    },
     definePeriod() {
         var that = this
         app.showModal({

@@ -52,7 +52,51 @@
 </view>
 <view wx:else>
 	<view class="container container-index">
-		<!-- <view class="cont">
+		<view class="cu-bar search bg-blue">
+			<view class="search-form round">
+				<text class="cuIcon-search"></text>
+				<input type="text" placeholder="{{ln.search}}" confirm-type="search" bindconfirm="search"></input>
+			</view>
+		</view>
+		<view class="separator"></view>
+
+		<view class="menu margin-bottom padding bg-white text-gray flex">
+			<navigator open-type="redirect" class="menu-item" url="/pages/places/places" hover-class="none">
+				<view class="icon-places icon text-yellow"></view>
+				<ln key="MENU_PLACES"></ln>
+			</navigator>
+			<view bindtap="goEvents" class="menu-item">
+				<view class="icon-events icon text-yellow"></view>
+				<ln key="MENU_EVENTS"></ln>
+			</view>
+			<navigator open-type="redirect" class="menu-item" url="/pages/account/content?content=favorite"
+				hover-class="none">
+				<text class="cuIcon-favorfill text-yellow icon"></text>
+				<view>
+					<ln class="" key="MENU_MY_FAVOTRIES_SHORT"></ln>
+				</view>
+			</navigator>
+			<navigator open-type="redirect" class="menu-item" url="/pages/arts/arts?type=2" hover-class="none">
+				<view class="icon-whatsup icon text-purple"></view>
+				<ln key="MENU_WHATSUP"></ln>
+			</navigator>
+			<navigator open-type="redirect" class="menu-item" url="/pages/arts/arts?type=3" hover-class="none">
+				<view class="icon-lifestyle icon text-purple"></view>
+				<ln key="MENU_LIFESTYLE"></ln>
+			</navigator>
+			<navigator open-type="redirect" class="menu-item"
+				url="/pages/classifieds/classifieds?friendship-language-sports-partner" hover-class="none">
+				<view class="icon-personals icon text-red"></view>
+				<ln key="MENU_PERSONNALS"></ln>
+			</navigator>
+			<navigator open-type="redirect" class="menu-item" url="/pages/classifieds/classifieds?type=roomate"
+				hover-class="none">
+				<view class="icon-roommate icon text-red"></view>
+				<ln key="MENU_ROOMATE"></ln>
+			</navigator>
+		</view>
+
+		<view class="cont">
 			<view wx:if="{{events.length > 0}}">
 				<view class="block_list">
 					<view class="cu-bar bg-white solid-bottom">
@@ -63,21 +107,22 @@
 							More >
 						</navigator>
 					</view>
-					<view class="art-list-index">
-						<event wx:for="{{events}}" wx:key="id" wx:for-item="art" art="{{art}}"
-							showImage="{{index < 3}}"></event>
+					<view class="events">
+						<event wx:for="{{events}}" wx:key="id" wx:for-item="art" art="{{art}}" showImage="{{false}}">
+						</event>
 					</view>
 				</view>
 				<view class="separator"></view>
 			</view>
-		</view> -->
 
-		<view class="cont">
 			<!-- COUPON -->
 			<view wx:if='{{coupons.length > 0}}' class="margin-bottom">
-				<view class="title">
-					<ln key="HOME_COUPONS"></ln>
-					<ln class="more" bindtap='goTickets' key="HOME_MORE"></ln>
+				<view class="cu-bar bg-white solid-bottom">
+					<view class='action'>
+						<text class='cuIcon-titles text-red'></text>
+						<ln key="HOME_COUPONS"></ln>
+					</view>
+					<ln class="action" bindtap='goTickets' key="HOME_MORE"></ln>
 				</view>
 				<view>
 					<!-- <ticket wx:for="{{coupons}}" wx:key="id" wx:for-item="ticket" ticket='{{ticket}}'>
@@ -98,12 +143,12 @@
 			<gallery></gallery>
 
 			<!-- FEED -->
-			<!-- <view class="cu-bar bg-white solid-bottom" wx:if='{{coupons.length > 0}}'>
+			<view class="cu-bar bg-white solid-bottom" wx:if='{{coupons.length > 0}}'>
 				<view class='action'>
 					<text class='cuIcon-titles text-orange '></text>
 					<ln key="HOME_FEED"></ln>
 				</view>
-			</view> -->
+			</view>
 			<view wx:for="{{feed}}" wx:key="*this" wx:for-item="f">
 				<place index wx:if="{{f.ctype == 'place'}}" art="{{f}}"></place>
 				<classified index wx:elif="{{f.ctype == 'classified'}}" art="{{f}}"></classified>

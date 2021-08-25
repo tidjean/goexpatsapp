@@ -1,4 +1,3 @@
-const languageService = require('../services/languageService.js')
 var user = require('../services/user.js')
 var app = getApp()
 
@@ -66,9 +65,9 @@ Component({
 	 */
 	methods: { // Inside All the methods
 		goGroup: function () {
-			var domaine = app.globalData.subDomain
+			var urlApi = app.globalData.urlApi
 			wx.redirectTo({
-				url: '../page/iframe?url=https://' + domaine + '.goexpats.com/wechat-groups',
+				url: '../page/iframe?url=' + urlApi + '/wechat-groups',
 			})
 		},
 		goPlaces: function (event) {
@@ -106,31 +105,31 @@ Component({
 				url: '../classifieds/classifieds?type=friendship-language-sports-partner'
 			})
 		},
-		goRoomate: function (event) {
+		goRoomate: function () {
 			this.openClose()
 			wx.redirectTo({
 				url: '../classifieds/classifieds?type=roomate'
 			})
 		},
-		goJobSeeker: function (event) {
+		goJobSeeker: function () {
 			this.openClose()
 			wx.redirectTo({
 				url: '../classifieds/classifieds?type=looking-for-a-job'
 			})
 		},
-		goBusiness: function (event) {
+		goBusiness: function () {
 			this.openClose()
 			wx.redirectTo({
 				url: '../arts/arts?type=0'
 			})
 		},
-		goWhat: function (event) {
+		goWhat: function () {
 			this.openClose()
 			wx.redirectTo({
 				url: '../arts/arts?type=2'
 			})
 		},
-		goHowto: function (event) {
+		goHowto: function () {
 			this.openClose()
 			wx.redirectTo({
 				url: '../arts/arts?type=1'
@@ -142,7 +141,7 @@ Component({
 				url: '../inquiries/inquiries'
 			})
 		},
-		goLifestyle: function (event) {
+		goLifestyle: function () {
 			this.openClose()
 			wx.redirectTo({
 				url: '../arts/arts?type=3'
@@ -474,5 +473,13 @@ Component({
 				})
 			})
 		})
+
+		//animation loading account menu
+		var a = wx.createAnimation({
+			duration: 4000,
+			timingFunction: 'ease-in-out',
+			delay: 0,
+		})
+		a.rotate(90000)
 	}
 })

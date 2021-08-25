@@ -141,6 +141,7 @@ Page({
 	},
 	selectTagIcone: function (event) {
 		var that = this
+		console.log('---', event)
 		this.setData({
 			DrawerModalL: false,
 			lastTag: event.currentTarget.dataset.id,

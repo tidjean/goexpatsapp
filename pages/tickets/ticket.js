@@ -338,7 +338,6 @@ Page({
     onShareAppMessage: function () {
         return {
             title: 'Wallet',
-            imageUrl: '/pictures/menu/wallet.png',
             path: '/pages/tickets/tickets',
             success: function (res) {},
             fail: function (res) {}
@@ -347,7 +346,6 @@ Page({
     onShareTimeline: function () {
         return {
             title: 'Wallet',
-            imageUrl: '/pictures/menu/wallet.png',
             path: '/pages/tickets/tickets',
             success: function (res) {},
             fail: function (res) {}

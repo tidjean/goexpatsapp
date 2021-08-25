@@ -3,7 +3,7 @@
 	<view class="image" wx:if="{{art.pictures.length > 0}}">
 		<swiper class="screen-swiper  square-dot" indicator-dots="true" indicator-color="#fff"
 			indicator-active-color="#ccc">
-			<swiper-item wx:for="{{art.pictures}}" wx:for-item="picture" wx:key="*this" catchtap="showPicuresF"
+			<swiper-item wx:for="{{art.pictures}}" wx:for-item="picture" wx:key="*this"
 				data-index="{{index}}">
 				<image class="imagesR" mode="aspectFill" src="{{picture}}"></image>
 			</swiper-item>
@@ -39,7 +39,7 @@
 							wx:if="{{art.owner || art.isAdmin}}"></text>
 						<text class="cuIcon-delete" catchtap="delete" wx:if="{{art.owner || art.isAdmin}}"></text>
 
-						<button class="cu-btn cuIcon-share margin-left-sm radius text-xl text-gray" catchtap="share">
+						<button class="cu-btn cuIcon-share margin-left-sm radius buttonShare text-gray" catchtap="share">
 							<ln key="COMMON_SHARE"></ln>
 						</button>
 					</view>

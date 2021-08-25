@@ -1090,24 +1090,9 @@ button.icon.lg {
 	animation: cuIcon-spin 2s infinite linear;
 }
 
-.cu-load.loading::after {
-	content: "加载中...";
-}
-
-.cu-load.over::before {
-	content: "\e64a";
-}
-
-.cu-load.over::after {
-	content: "没有更多了";
-}
 
 .cu-load.erro::before {
 	content: "\e658";
-}
-
-.cu-load.erro::after {
-	content: "加载失败";
 }
 
 .cu-load.load-icon::before {
@@ -2578,7 +2563,7 @@ swiper[class*="-dot"] .wx-swiper-dots {
 }
 
 swiper.square-dot .wx-swiper-dot {
-	background-color: var(--white);
+	/* background-color: var(--white); */
 	opacity: 0.4;
 	width: 10rpx;
 	height: 10rpx;

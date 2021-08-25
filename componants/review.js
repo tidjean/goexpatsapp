@@ -39,17 +39,6 @@ Component({
      * Component methods
      */
     methods: {
-        showPicuresF: function (e) {
-            var index = e.currentTarget.dataset.index
-            var urls = []
-            this.data.art.pictures_original.forEach(function (e, i) {
-                urls.push(e)
-            })
-            wx.previewImage({
-                current: urls[index], // 当前显示图片的http链接
-                urls: urls // 需要预览的图片http链接列表 
-            })
-        },
         click: function () {
             if (this.data.click) {
                 app.navigate2({

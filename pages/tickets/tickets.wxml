@@ -37,12 +37,12 @@
     </view>
 
     <view class="header">
-        <image class="fond1" mode="top" src="../../pictures/menu/fondwallet1.svg"></image>
+        <image class="fond1" mode="top" src="../../pictures/fondwallet1.svg"></image>
         <view class="text-white money" wx:if="{{amount >= 0}}" bindtap="withdraw">
             <text class="text-xl text-yellow">¥{{amount}}</text> -
             <text class="text-sm text-gray" key="TICKET_CLICK_WITHDRAW"></text>
         </view>
-        <image class="fond2" mode="top" src="../../pictures/menu/fondwallet2.svg"></image>
+        <image class="fond2" mode="top" src="../../pictures//fondwallet2.svg"></image>
         <view class="subHeader">
             <view class="tabs flex-wrp">
                 <view class="flex-item tab {{voucherClass}}" data-tab="voucher" bindtap="tab">
@@ -95,7 +95,6 @@
                 </view>
             </view>
         </view>
-        <!-- <image class="subShadow" src="../../pictures/menu/ticketbuttom.svg" /> -->
     </view>
     <view class="separator"></view>
 

@@ -70,7 +70,7 @@
             <view class="margin-tb">
                 <text class="text-xxl"> 0.195</text> RMB/view
             </view>
-            <button class="cu-btn bg-white text-blue round" class="button-find-out" bindtap="findOutMore">
+            <button class="cu-btn bg-white text-blue round button-find-out" bindtap="findOutMore">
                 <ln key="MARKETING_FIND_OUT_MORE"></ln>
             </button>
             <image class="imageCup" src="/pictures/marketingCup2.png"></image>

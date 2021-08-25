@@ -66,9 +66,9 @@
     </view>
     <view class="separator"></view>
 
-    <bulle title1="Choose your visibility (number of views per day)" wx:if="{{a.start && a.end}}" padding>
-        <wux-slider wux-class="nb_viewsSlider" controlled showValue step="10" min="10" max="{{maxnb_views}}"
-            bind:change="charitynb_views" value="{{[a.nb_views]}}" />
+    <bulle title1="Choose the package (Total views)" padding>
+        <wux-slider wux-class="nb_viewsSlider" controlled showValue step="100" min="100" max="100000"
+            bind:change="changePackage" value="{{[a.package]}}" />
     </bulle>
 
     <bulle title1="Banner:">
