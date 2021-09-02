@@ -86,7 +86,7 @@ Component({
         },
         addBanner() {
             app.navigate2({
-                url: "/pages/addListing/marketing"
+                url: "/pages/addListing/marketing?m=1"
             })
         },
     },

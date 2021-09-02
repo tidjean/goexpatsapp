@@ -74,7 +74,7 @@
         </view>
     </bulle>
 
-    <bulle title1="Location:" wx:if="{{s.type == 'event'}}">
+    <bulle title1="ADDLISTING_EVENT_LOCATION" wx:if="{{s.type == 'event'}}">
 
         <view class="cu-modal {{displayContent?'show':''}}" style="top:{{CustomBar}}px;">
             <view class="cu-dialog margin-bottom margin-top-xl" catchtap>
@@ -117,8 +117,7 @@
             <view class="cu-item itembutton">
                 <view class="content">
                     <button bindtap="showContent" class="cu-btn round bg-blue cuIcon-searchlist">
-                        Select a place or
-                        event
+                        <ln key="ADDLISTING_EVENT_SELECT_PLACE"></ln>
                     </button>
                 </view>
             </view>

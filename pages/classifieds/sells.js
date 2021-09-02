@@ -149,7 +149,7 @@ Page({
     /**
      * 生命周期函数--监听页面显示
      */
-    onShow: function () {},
+    onShow: function () { },
 
     /**
      * 生命周期函数--监听页面隐藏
@@ -187,16 +187,12 @@ Page({
      */
     onShareAppMessage: function () {
         return {
-            title: 'Classifieds - ' + this.data.title,
-            success: function (res) {},
-            fail: function (res) {}
+            title: this.data.appTitle + ' market'
         }
     },
     onShareTimeline: function () {
         return {
-            title: 'Classifieds - ' + this.data.title,
-            success: function (res) {},
-            fail: function (res) {}
+            title: this.data.appTitle + ' market'
         }
     }
 })

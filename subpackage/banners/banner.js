@@ -254,32 +254,42 @@ Page({
             sourceType: ['album'],
             success(res) {
                 var check = app.checkVideoExtension(res.tempFilePath)
-                if (check) {
-                    app.loading()
-                    var a = {}
-                    a.bid = that.data.banner.id
-                    a.media = res.tempFilePath
-                    a.mediaType = 'video'
-                    galleryService.editBanner(a, () => {
-                        galleryService.getBanner(that.data.banner.id, banner => {
-                            that.setData({
-                                banner,
-                                currentMonth: 0,
-                                ec: {
-                                    onInit: that.initChart
-                                }
-                            })
-                            app.loading(false)
-                        })
-                    })
-                } else {
-                    wx.showModal({
-                        title: 'Incorrect format',
-                        content: 'Please select an image (mp4).',
-                        showCancel: false,
-                        confirmText: "OK",
-                    })
-                }
+                wx.getFileInfo({
+                    filePath: res.tempFilePath,
+                    success: (result) => {
+                        console.log(result)
+                        if (result.size > 1500000) {
+                            app.modalError("BANNER_VIDEO_TOO_BIG")
+                        } else {
+                            if (check) {
+                                app.loading()
+                                var a = {}
+                                a.bid = that.data.banner.id
+                                a.media = res.tempFilePath
+                                a.mediaType = 'video'
+                                galleryService.editBanner(a, () => {
+                                    galleryService.getBanner(that.data.banner.id, banner => {
+                                        that.setData({
+                                            banner,
+                                            currentMonth: 0,
+                                            ec: {
+                                                onInit: that.initChart
+                                            }
+                                        })
+                                        app.loading(false)
+                                    })
+                                })
+                            } else {
+                                wx.showModal({
+                                    title: 'Incorrect format',
+                                    content: 'Please select an image (mp4).',
+                                    showCancel: false,
+                                    confirmText: "OK",
+                                })
+                            }
+                        }
+                    }
+                })
             }
         })
     },
@@ -313,6 +323,7 @@ Page({
         that.setData({
             banner: that.data.banner
         })
+        that.confirmEdit()
         that.onClose()
     },
     onClose() {
@@ -342,6 +353,7 @@ Page({
         that.setData({
             banner: that.data.banner
         })
+        that.confirmEdit()
         that.onClose()
     },
     change(e) {

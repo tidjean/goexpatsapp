@@ -869,7 +869,7 @@ Page({
     search(e) {
         var that = this
         listingService.search(e.detail.value, results => {
-            var r = results['places'].concat(results['events']).concat(results['classifieds']).concat(results['articles'])
+            var r = results['places'].concat(results['events'])
             that.setData({
                 results: r,
                 query: e.detail.value

@@ -11,6 +11,7 @@ Page({
     data: {
         appTitle: app.globalData.title,
         urlApi: app.globalData.urlApi,
+        base: app.globalData.subDomain,
         feed: {},
         reviews: [],
         places: [],

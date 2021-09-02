@@ -8,8 +8,7 @@
     <view class="separator"></view>
 
     <form bindsubmit="formSubmit">
-        <bulle title1="BLABAl:">
-
+        <bulle title1="ADDTICKET_LISTING_TITLE">
             <view class="cu-modal {{displayContent?'show':''}}" style="top:{{CustomBar}}px;">
                 <view class="cu-dialog margin-bottom margin-top-xl" catchtap>
                     <view class="cu-bar bg-blue">
@@ -135,12 +134,13 @@
         <bulle title1="TICKET_BULLE_CONDITIONS">
             <textarea rows="3" class="padding" placeholder="{{ln.write}}" data-field="conditions" bindinput="onChange"
                 wx:if="{{!calendar}}" />
-            </bulle>
+        </bulle>
 
         <bulle title1="TICKET_BULLE_PICTURE">
             <view class="cu-form-group">
                 <view class="grid col-4 grid-square flex-sub">
-                    <view class="bg-img" wx:for="{{imgList}}" wx:key="index" bindtap="ViewImage" data-url="{{imgList[index]}}">
+                    <view class="bg-img" wx:for="{{imgList}}" wx:key="index" bindtap="ViewImage"
+                        data-url="{{imgList[index]}}">
                         <image src='{{imgList[index]}}' mode='aspectFill'></image>
                         <view class="cu-tag bg-red" catchtap="DelImg" data-index="{{index}}">
                             <text class="cuIcon-close"></text>

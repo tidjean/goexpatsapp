@@ -6,6 +6,10 @@
     background: whitesmoke;
 }
 
+.official-black {
+    background-color: var(--black) !important;
+}
+
 .block_list {
     width: 100%;
 }
@@ -38,33 +42,23 @@
 
 .menu {
     width: 100%;
-    overflow: scroll;
-}
-
-.menu swiper {
-    height: 80px;
-    min-height: initial;
+    /* overflow: scroll; */
+    white-space: nowrap;
+    /* height: 50px; */
 }
 
 .menu-item {
+    display: inline-block;
+    float: none;
     padding-left: 10px;
     padding-right: 10px;
     text-align: center;
     align-items: center;
+    font-size: 12px;
 }
 
 .menu-item .icon {
     margin: auto;
-}
-
-.menu-item image {
-    width: 25px;
-    height: 25px;
-    display: block;
-    margin: auto;
-}
-
-.menu-item .icon {
     font-size: 25px;
 }
 
