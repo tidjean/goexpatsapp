@@ -15,7 +15,7 @@ Page({
      */
     onLoad: function (options) {
         wx.setNavigationBarTitle({
-            title: app.globalData.title + ' GoExpats',
+            title: app.globalData.appGoexpats[app.globalData.currentIndexApi].name + ' GoExpats',
         })
 
         var url = decodeURIComponent(options.url)
@@ -73,17 +73,17 @@ Page({
     onShareAppMessage: function () {
         return {
             title: this.data.title,
-            path: '/pages/page/iframe?url=' + encodeURIComponent(this.data.url) + "&title=" + this.data.title,
-            success: function (res) {},
-            fail: function (res) {}
+            path: '/pages/page/iframe?url=' + encodeURIComponent(this.data.url) + "&title=" + this.data.title + '&api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api,
+            success: function (res) { },
+            fail: function (res) { }
         }
     },
     onShareTimeline: function () {
         return {
             title: this.data.title,
-            path: '/pages/page/iframe?url=' + encodeURIComponent(this.data.url) + "&title=" + this.data.title,
-            success: function (res) {},
-            fail: function (res) {}
+            path: '/pages/page/iframe?url=' + encodeURIComponent(this.data.url) + "&title=" + this.data.title + '&api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api,
+            success: function (res) { },
+            fail: function (res) { }
         }
     }
 })

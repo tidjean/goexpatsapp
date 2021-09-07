@@ -141,8 +141,8 @@ function claim(mid, claimLeft) {
                                     })
                                 }
                             },
-                            fail: function (res) {},
-                            complete: function (res) {},
+                            fail: function (res) { },
+                            complete: function (res) { },
                         })
                     }
                 }
@@ -151,7 +151,7 @@ function claim(mid, claimLeft) {
     })
 }
 
-function create(ticket, fnExec = function () {}) {
+function create(ticket, fnExec = function () { }) {
     app.loading()
     if (ticket.type == 'addpoint') {
         ticket.quantity = -1
@@ -164,7 +164,7 @@ function create(ticket, fnExec = function () {}) {
         method: 'POST',
         success(res) {
             wx.uploadFile({
-                url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=ticket&action=addPicture&mid=' + res.data.obj.id,
+                url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=ticket&action=addPicture&mid=' + res.data.obj.id + '&api=' + app.globalData.currentAPI,
                 filePath: ticket.image[0],
                 name: 'file',
                 success: function (resP) {
@@ -181,7 +181,7 @@ function create(ticket, fnExec = function () {}) {
     })
 }
 
-function refound(tid, fnExec = function () {}) {
+function refound(tid, fnExec = function () { }) {
     app.loading()
     app.callApi({
         url: 'object=ticket&action=refound&tid=' + tid,
@@ -208,7 +208,7 @@ function refound(tid, fnExec = function () {}) {
     })
 }
 
-function payOnwer(id, fnExec = function () {}) {
+function payOnwer(id, fnExec = function () { }) {
     app.loading()
     app.callApi({
         url: 'object=ticket&action=prePayOwner&id=' + id,
@@ -272,7 +272,7 @@ function payOnwer(id, fnExec = function () {}) {
     })
 }
 
-function changeOwner(tid, uid, matrix, fnExec = function () {}) {
+function changeOwner(tid, uid, matrix, fnExec = function () { }) {
     app.loading()
     app.callApi({
         url: 'object=ticket&action=changeOwner&tid=' + tid + '&uid=' + uid + '&matrix=' + matrix,

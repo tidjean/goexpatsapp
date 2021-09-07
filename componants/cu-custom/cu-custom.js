@@ -44,7 +44,8 @@ Component({
 		StatusBar: app.globalData.StatusBar,
 		CustomBar: app.globalData.CustomBar,
 		Custom: app.globalData.Custom,
-		showShareMenu:false
+		showShareMenu: false,
+		noHome: true
 	},
 	/**
 	 * 组件的方法列表
@@ -76,7 +77,7 @@ Component({
 				})
 			}
 		},
-		
+
 	},
 	ready() {
 		var that = this

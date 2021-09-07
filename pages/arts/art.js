@@ -256,6 +256,7 @@ Page({
      */
     onShareAppMessage: function () {
         return {
+            path: app.getPath(),
             title: this.data.article.title,
             imageUrl: this.data.article.pictures[0],
             success: function (res) { },
@@ -264,6 +265,7 @@ Page({
     },
     onShareTimeline: function () {
         return {
+            path: app.getPath(),
             title: this.data.article.title,
             imageUrl: this.data.article.pictures[0],
             success: function (res) { },

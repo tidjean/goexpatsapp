@@ -568,7 +568,7 @@ Page({
                             title: 'BANNER_MODAL_MIKE',
                             success: () => {
                                 wx.previewImage({
-                                    urls: [app.globalData.urlApi + 'components/com_goexpatsapi/dist/pictures/mike_' + app.globalData.subDomain + '.png']
+                                    urls: [app.globalData.urlApi + 'components/com_goexpatsapi/dist/pictures/mike_' + app.globalData.appGoexpats[app.globalData.currentIndexApi].name + '.png']
                                 })
                             }
                         })

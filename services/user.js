@@ -1,6 +1,6 @@
 var app = getApp()
 
-function login(fnExec = function () {}) {
+function login(fnExec = function () { }) {
     app.globalData.askUser = true
     var session = ''
     if (app.globalData.session == '') {
@@ -16,18 +16,71 @@ function login(fnExec = function () {}) {
                 type: 'gcj02',
                 isHighAccuracy: true,
                 complete: function (resLocation) {
+
+                    if (typeof app.globalData.currentAPI == 'undefined' || app.globalData.currentAPI == 'none') {
+                        var placeService = require('./placeService.js')
+                        placeService.getAddressFromGeo(resLocation, r => {
+                            if (app.globalData.development) {
+                                app.globalData.currentAPI = 'dev'
+                                wx.showModal({
+                                    confirmText: 'OK',
+                                    content: r.province,
+                                    showCancel: false,
+                                    title: 'Province:'
+                                })
+                            } else {
+                                switch (r.province) {
+                                    case '天津':
+                                        app.globalData.currentAPI = 'tianjin'
+                                        break;
+                                    case '':
+                                        app.globalData.currentAPI = 'xian'
+                                        break;
+                                    case '':
+                                        app.globalData.currentAPI = 'qingdao'
+                                        break;
+                                    case '':
+                                        app.globalData.currentAPI = 'nanning'
+                                        break;
+                                    default:
+                                        app.globalData.currentAPI = 'none'
+                                        var path = app.getPath()
+                                        if (path != '/pages/index/index') {
+                                            wx.redirectTo({
+                                                url: '/pages/index/index',
+                                            })
+                                        }
+                                        break;
+                                }
+                            }
+                        })
+                    }
+
                     var data = {
                         code,
                         location: resLocation
                     }
                     //get info from api
                     wx.request({
-                        url: app.globalData.urlApi + 'index.php?option=com_goexpatsapi&object=user&action=get&session=' + session,
+                        url: app.globalData.urlApi + 'index.php?option=com_goexpatsapi&object=user&action=get&session=' + session + '&api=' + app.globalData.currentAPI,
                         method: 'POST',
                         data: data,
                         success: function (res2) {
                             var tmp = []
-                            if (res2.data.obj.account == 'blacklist') {
+
+                            if (typeof res2.data == 'string') {
+                                app.user = {
+                                    nickName: 'nouser',
+                                    wechatId: 'undefFined',
+                                    account: 'noPermission1',
+                                    session: '',
+                                    uid: 1,
+                                    location: {},
+                                    isAdmin: false
+                                }
+                                app.globalData.askUser = false
+                                fnExec(app.user)
+                            } else if (res2.data.obj.account == 'blacklist') {
                                 app.user = {
                                     account: 'blacklisted',
                                     uid: 1,
@@ -46,7 +99,7 @@ function login(fnExec = function () {}) {
                                     title: 'MODAL_ERROR',
                                     success: () => {
                                         wx.previewImage({
-                                            urls: [app.globalData.urlApi + 'components/com_goexpatsapi/dist/pictures/mike_' + app.globalData.subDomain + '.png']
+                                            urls: [app.globalData.urlApi + 'components/com_goexpatsapi/dist/pictures/mike_' + app.globalData.appGoexpats[app.globalData.currentIndexApi].name + '.png']
                                         })
                                         fnExec(app.user)
                                     },
@@ -109,7 +162,7 @@ function makeSession(length = 16) {
     return text
 }
 
-function getUser(fnExec = function () {}) {
+function getUser(fnExec = function () { }) {
     var app = getApp()
     var user = app.user
 
@@ -128,7 +181,7 @@ function getUser(fnExec = function () {}) {
     }
 }
 
-function getHongbao(uid, openId) {}
+function getHongbao(uid, openId) { }
 
 function createAccount(userData) {
     // getUser(function (userData) {
@@ -188,13 +241,11 @@ function getUnreadNotification() {
     //                         onClick(data) {
     //                             app.navigate2({
     //                                 url: '../page/go?id=' + data.lid,
-    //                                 complete: (r) => console.log(r)
     //                             })
     //                         },
     //                     })
     //                     closeNotification.then(() => {
     //                         getUnreadNotification()
-    //                         console.log('success')
     //                     })
     //                 } else {
     //                     app.globalData.getNotification = false
@@ -205,7 +256,7 @@ function getUnreadNotification() {
     // }
 }
 
-function getShop(uid, fnExec = function () {}) {
+function getShop(uid, fnExec = function () { }) {
     app.callApi({
         url: 'object=classified&action=getShop&uid=' + uid,
         success: function (res) {
@@ -218,7 +269,7 @@ function getShop(uid, fnExec = function () {}) {
     })
 }
 
-function userGetNbNotification(fnExec = function () {}) {
+function userGetNbNotification(fnExec = function () { }) {
     getUser(userData => {
         if (userData.account == 'registered') {
             app.callApi({
@@ -240,7 +291,7 @@ function userGetNbNotification(fnExec = function () {}) {
     })
 }
 
-function getNotification(fnExec = function () {}) {
+function getNotification(fnExec = function () { }) {
     app.callApi({
         url: 'object=user&action=getNotification',
         success: function (res) {
@@ -253,7 +304,7 @@ function getNotification(fnExec = function () {}) {
     })
 }
 
-function getCOntactClassfied(fnExec = function () {}) {
+function getCOntactClassfied(fnExec = function () { }) {
     app.callApi({
         url: 'object=user&action=getCOntactClassfied',
         success: function (res) {
@@ -263,7 +314,7 @@ function getCOntactClassfied(fnExec = function () {}) {
     })
 }
 
-function getMyStuff(fnExec = function () {}) {
+function getMyStuff(fnExec = function () { }) {
     app.callApi({
         url: 'object=classified&action=getMyStuff',
         success: function (res) {
@@ -273,7 +324,7 @@ function getMyStuff(fnExec = function () {}) {
     })
 }
 
-function getAmountMoney(fnExec = function () {}) {
+function getAmountMoney(fnExec = function () { }) {
     app.callApi({
         url: 'object=wallet&action=getAmountAvailable',
         success: function (res) {
@@ -283,7 +334,7 @@ function getAmountMoney(fnExec = function () {}) {
     })
 }
 
-function withdraw(fnExec = function () {}) {
+function withdraw(fnExec = function () { }) {
     app.loading()
     app.callApi({
         url: 'object=wallet&action=withdraw',
@@ -316,7 +367,7 @@ function withdraw(fnExec = function () {}) {
 }
 
 
-function search(query, fnExec = function () {}) {
+function search(query, fnExec = function () { }) {
     app.loading()
     app.callApi({
         url: 'object=user&action=search&q=' + query,
@@ -329,7 +380,7 @@ function search(query, fnExec = function () {}) {
     })
 }
 
-function getContent(id, fnExec = function () {}) {
+function getContent(id, fnExec = function () { }) {
     app.loading()
     app.callApi({
         url: 'object=user&action=getContent&id=' + id,

@@ -19,7 +19,7 @@ Page({
         categories: [],
         DrawerModalR: false,
         moreProduct: true,
-        appTitle: app.globalData.title,
+        appTitle: '',
         apps: app.globalData.appGoexpats
     },
     showApps() {
@@ -131,6 +131,17 @@ Page({
         var that = this
         app.loading()
 
+        if (app.globalData.currentIndexApi >= 0) {
+            that.setData({
+                appTitle: app.globalData.appGoexpats[app.globalData.currentIndexApi].name,
+            })
+        }
+        if (app.globalData.currentAPI == 'dev') {
+            that.setData({
+                appTitle: 'Dev'
+            })
+        }
+
         that.getClassified()
         classifiedService.getCategories(categories => {
             that.setData({
@@ -187,12 +198,14 @@ Page({
      */
     onShareAppMessage: function () {
         return {
-            title: this.data.appTitle + ' market'
+            title: this.data.appTitle + ' market',
+            path: app.getPath()
         }
     },
     onShareTimeline: function () {
         return {
-            title: this.data.appTitle + ' market'
+            title: this.data.appTitle + ' market',
+            path: app.getPath()
         }
     }
 })

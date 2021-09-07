@@ -16,7 +16,7 @@ Page({
     /**
      * 生命周期函数--监听页面加载
      */
-    onLoad: function(options) {
+    onLoad: function (options) {
         var that = this
 
         app.loading()
@@ -26,7 +26,7 @@ Page({
 
         app.callApi({
             url: 'object=content&action=' + that.data.typeArt[that.data.typeIndex] + '&page=0',
-            success: function(res) {
+            success: function (res) {
                 var arts3 = [];
                 var arts = [];
                 for (var i = 0; i < res.data.obj.length; i++) {
@@ -48,48 +48,48 @@ Page({
     /**
      * 生命周期函数--监听页面初次渲染完成
      */
-    onReady: function() {
+    onReady: function () {
 
     },
 
     /**
      * 生命周期函数--监听页面显示
      */
-    onShow: function() {
+    onShow: function () {
 
     },
 
     /**
      * 生命周期函数--监听页面隐藏
      */
-    onHide: function() {
+    onHide: function () {
 
     },
 
     /**
      * 生命周期函数--监听页面卸载
      */
-    onUnload: function() {
+    onUnload: function () {
 
     },
 
     /**
      * 页面相关事件处理函数--监听用户下拉动作
      */
-    onPullDownRefresh: function() {
+    onPullDownRefresh: function () {
 
     },
 
     /**
      * 页面上拉触底事件的处理函数
      */
-    onReachBottom: function(event) {
+    onReachBottom: function (event) {
         var that = this
         app.loading()
         app.callApi({
             url: 'object=content&action=' + that.data.typeArt[that.data.typeIndex] + '&page=' +
                 that.data.page,
-            success: function(res) {
+            success: function (res) {
                 that.setData({
                     page: that.data.page + 1,
                 })
@@ -107,6 +107,11 @@ Page({
     /**
      * 用户点击右上角分享
      */
-    onShareAppMessage: function() {},
-    onShareTimeline: function() {}
+    onShareAppMessage: function () {
+        console.log(app.getPath())
+        return {
+            path: app.getPath()
+        }
+    },
+    onShareTimeline: function () { }
 })

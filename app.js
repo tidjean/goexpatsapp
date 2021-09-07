@@ -1,20 +1,6 @@
 //app.js
 App({
     onLaunch: function () {
-        wx.loadFontFace({
-          family: 'peterIcones',
-          source: 'source',
-          desc: {
-            style: 'style',
-            variant: 'variant',
-            weight: 'weight',
-          },
-          global: true,
-          scopes: [],
-          success: (result) => {},
-          fail: (result) => {},
-          complete: (result) => {},
-        })
         if (wx.canIUse('getUpdateManager')) {
             const updateManager = wx.getUpdateManager()
             updateManager.onCheckForUpdate(function (res) {
@@ -32,7 +18,7 @@ App({
                             }
                         })
                     })
-                    updateManager.onUpdateFailed(function () {})
+                    updateManager.onUpdateFailed(function () { })
                 }
             })
         }
@@ -49,12 +35,51 @@ App({
         }
 
         wx.setNavigationBarTitle({
-            title: this.globalData.title + 'GoExpats',
+            title: 'GoExpats',
         })
 
+        //clear the cache
         var d = wx.getStorageSync('fellowPopup') || 0
+        var api = wx.getStorageSync('api') || 'none'
         wx.clearStorageSync()
         wx.setStorageSync('fellowPopup', d)
+        wx.setStorageSync('api', api)
+        this.globalData.currentAPI = api.api
+        this.globalData.currentIndexApi = api.index
+
+        //check if share to force to link to the API
+        var l = wx.getLaunchOptionsSync()
+        if (typeof l.query.api != 'undefined') {
+            wx.clearStorageSync('ln')
+
+            var api = l.query.api
+
+            //get api index
+            if (api == 'dev') {
+                api = 'tianjin'
+            }
+
+            var api2 = {
+                api,
+                index: 0
+            }
+            this.globalData.appGoexpats.forEach((element, index) => {
+                if (element.api == api) {
+                    this.globalData.currentIndexApi = index
+                    api2.index = index
+                }
+            });
+            wx.setStorageSync('api', api2)
+        }
+        //check if it's a link to the old app
+        else if (l.scene != '1001') {
+            this.globalData.currentIndexApi = 0
+            var api2 = {
+                api: "tianjin",
+                index: 0
+            }
+            wx.setStorageSync('api', api2)
+        }
 
         wx.getSystemInfo({
             success: e => {
@@ -69,7 +94,9 @@ App({
             }
         })
     },
-    ln(key, fnExec = function () {}, params = []) {
+
+
+    ln(key, fnExec = function () { }, params = []) {
         var l = require("/services/languageService.js")
         l._t(key, fnExec, params)
     },
@@ -84,8 +111,12 @@ App({
             base = jConf.conf.urlApi
         }
 
+        if (typeof app.globalData.currentAPI == 'undefined') {
+            app.globalData.currentAPI = 'none'
+        }
+
         //reload user if blacklisted
-        var successFn = function () {}
+        var successFn = function () { }
         if (typeof data.success == 'function') {
             successFn = data.success
         }
@@ -100,11 +131,11 @@ App({
         data.success = success2
 
         if (data.url == 'object=content&action=getLanguage&ln=en') {
-            data.url = base + 'index.php?option=com_goexpatsapi&' + data.url + '&session=' + app.globalData.session
+            data.url = base + 'index.php?option=com_goexpatsapi&' + data.url + '&session=' + app.globalData.session + '&api=' + app.globalData.currentAPI
             wx.request(data)
         } else
             user.getUser(function (userData) {
-                data.url = base + 'index.php?option=com_goexpatsapi&' + data.url + '&code=' + userData.wechatId + '&session=' + app.globalData.session
+                data.url = base + 'index.php?option=com_goexpatsapi&' + data.url + '&code=' + userData.wechatId + '&session=' + app.globalData.session + '&api=' + app.globalData.currentAPI
                 wx.request(data)
             })
     },
@@ -157,6 +188,7 @@ App({
                 url = url + key + "=" + page.options[key] + "&"
             }
         }
+        this.loading(false)
         wx.redirectTo({
             url
         })
@@ -211,22 +243,72 @@ App({
     },
     getPath() {
         var pages = getCurrentPages()
+        var app = getApp()
         if (pages.length > 0) {
             var page = pages[pages.length - 1]
             var path = page.route
 
+            var hasAPI = false
             if (Object.keys(page.options).length > 0) {
-                path += "&"
+                path += "?"
                 var options = Object.entries(page.options)
                 for (var i = 0; i < options.length; i++) {
                     path += options[i][0] + '=' + options[i][1]
                     if (i < options.length - 1) {
                         path += '&'
                     }
+                    if (options[i][0] == 'api') {
+                        hasAPI = true
+                    }
                 }
+                //add the api if needed
+                if (!hasAPI) {
+                    path += '&api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api
+                }
+            } else {
+                //add the api
+                path += '?api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api
             }
             return path
         }
+    },
+    changeAPI(api, path = null) {
+        var app = getApp()
+        app.loading()
+        app.globalData.currentAPI = api
+        app.globalData.askedLn = false
+
+        wx.clearStorageSync('ln')
+
+        //get api index
+        if (api == 'dev') {
+            api = 'tianjin'
+        }
+
+        var api2 = {
+            api,
+            index: 0
+        }
+        app.globalData.appGoexpats.forEach((element, index) => {
+            if (element.api == api) {
+                app.globalData.currentIndexApi = index
+                api2.index = index
+            }
+        });
+        wx.setStorageSync('api', api2)
+
+        //reload user
+        app.user = {}
+        var user = require('/services/user.js')
+        user.login(userData => {
+            if (path) {
+                wx.reLaunch({
+                  url: path,
+                })
+            } else {
+                app.refresh()
+            }
+        })
     },
     globalData: {
         session: "",

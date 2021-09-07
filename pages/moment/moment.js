@@ -11,22 +11,22 @@ Page({
         picture1: '',
         showFull: false,
         miniatures: [{
-                url: app.globalData.urlApi + 'components/com_goexpatsapi/phpqrcode/simple/thumb.jpg',
-                name: 'Simple QR'
-            },
-            {
-                url: app.globalData.urlApi + 'components/com_goexpatsapi/phpqrcode/blsquare/thumb.jpg',
-                name: 'Square Text'
-            },
+            url: app.globalData.urlApi + 'components/com_goexpatsapi/phpqrcode/simple/thumb.jpg',
+            name: 'Simple QR'
+        },
+        {
+            url: app.globalData.urlApi + 'components/com_goexpatsapi/phpqrcode/blsquare/thumb.jpg',
+            name: 'Square Text'
+        },
 
-            {
-                url: app.globalData.urlApi + 'components/com_goexpatsapi/phpqrcode/bubble/thumb.jpg',
-                name: 'Info Bubble'
-            },
-            {
-                url: app.globalData.urlApi + 'components/com_goexpatsapi/phpqrcode/insert/thumb.jpg',
-                name: 'Insert Text'
-            },
+        {
+            url: app.globalData.urlApi + 'components/com_goexpatsapi/phpqrcode/bubble/thumb.jpg',
+            name: 'Info Bubble'
+        },
+        {
+            url: app.globalData.urlApi + 'components/com_goexpatsapi/phpqrcode/insert/thumb.jpg',
+            name: 'Insert Text'
+        },
         ],
         defaultPoster: '',
         urlApi: app.globalData.urlApi,
@@ -65,7 +65,7 @@ Page({
                 form: true
             })
         }
-        
+
         app.callApi({
             url: 'object=poster&action=poster1&style=' + that.data.style + '&id=' + that.data.id,
             success: function (res) {
@@ -129,7 +129,7 @@ Page({
             success: function (res) {
                 that.setData({
                     showFull: true,
-                    picture1: res.data.obj.url 
+                    picture1: res.data.obj.url
                 })
                 app.loading(false)
                 wx.pageScrollTo({
@@ -208,7 +208,7 @@ Page({
 
     showPicture: function () {
         var urls = [
-            app.globalData.urlApi + "qrcode/poster/new/" + this.data.demoImage
+            this.data.qrcode
         ]
         wx.previewImage({
             current: '', // 当前显示图片的http链接
@@ -261,7 +261,7 @@ Page({
 
         //get the qrcode
         that.setData({
-            qrcode: app.globalData.urlApi + 'index.php?option=com_goexpatsapi&object=poster&action=qrcode&id=' + options.id
+            qrcode: app.globalData.urlApi + 'index.php?option=com_goexpatsapi&object=poster&action=qrcode&id=' + options.id + '&api=' + app.globalData.currentAPI
         })
     },
 

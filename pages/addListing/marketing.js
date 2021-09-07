@@ -44,8 +44,8 @@ Page({
                 break;
             case "sell":
                 tmplIds = [app.globalData.subscription['accept'],
-                    app.globalData.subscription['message'],
-                    app.globalData.subscription['charity_sold']
+                app.globalData.subscription['message'],
+                app.globalData.subscription['charity_sold']
                 ]
                 break
             default:
@@ -201,7 +201,7 @@ Page({
                         title: 'BANNER_MODAL_MIKE',
                         success: () => {
                             wx.previewImage({
-                                urls: [app.globalData.urlApi + 'components/com_goexpatsapi/dist/pictures/mike_' + app.globalData.subDomain + '.png'],
+                                urls: [app.globalData.urlApi + 'components/com_goexpatsapi/dist/pictures/mike_' + app.globalData.appGoexpats[app.globalData.currentIndexApi].name + '.png'],
                                 success() {
                                     wx.reLaunch({
                                         url: '/subpackage/banners/banner?id=' + r.aid
@@ -220,14 +220,14 @@ Page({
     },
     mike() {
         wx.previewImage({
-            urls: [app.globalData.urlApi + 'components/com_goexpatsapi/dist/pictures/mike_' + app.globalData.subDomain + '.png'],
+            urls: [app.globalData.urlApi + 'components/com_goexpatsapi/dist/pictures/mike_' + app.globalData.appGoexpats[app.globalData.currentIndexApi].name + '.png'],
         })
     },
     findOutMore() {
         var urlApi = app.globalData.urlApi
         app.navigate2({
-				url: '/pages/page/iframe?url=' + urlApi + '/marketing',
-			})
+            url: '/pages/page/iframe?url=' + urlApi + '/marketing',
+        })
     },
     later() {
         var that = this

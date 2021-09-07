@@ -18,7 +18,7 @@ Page({
             success: function (res) {
                 var tempFilePaths = res.tempFilePaths
                 wx.uploadFile({
-                    url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=user&action=uploadImage&code=' + that.data.user.wechatId,
+                    url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=user&action=uploadImage&code=' + that.data.user.wechatId + '&api=' + app.globalData.currentAPI,
                     filePath: tempFilePaths[0],
                     name: 'file',
                     formData: {
@@ -27,11 +27,9 @@ Page({
                     data: {
                         code: that.data.user.wechatId,
                     },
-                    complete: function (res) {
+                    complete: function () {
                         user.login(function () {
-                            wx.redirectTo({
-                                url: '/pages/account/editProfile',
-                            })
+                            app.refresh()
                         })
                     }
                 })

@@ -98,7 +98,7 @@ Page({
      */
     shareFn() {
         var that = this
-        var path = '/pages/search/search?q=' + that.data.query
+        var path = '/pages/search/search?q=' + that.data.query + '&api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api
         var title = "Search : " + that.data.query
         var imageUrl = ''
 

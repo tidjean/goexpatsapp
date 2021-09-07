@@ -1,17 +1,13 @@
 var user = require('../../services/user.js')
 var app = getApp()
-import {
-    $wuxNotification
-} from '../../dist/index'
-
 
 //index.js
 var app = getApp()
 Page({
     data: {
-        appTitle: app.globalData.title,
+        appTitle: '',
         urlApi: app.globalData.urlApi,
-        base: app.globalData.subDomain,
+        base: '',
         feed: {},
         reviews: [],
         places: [],
@@ -40,17 +36,16 @@ Page({
         })
     },
     gotoApp(e) {
-        var appId = e.currentTarget.dataset.appid
-        wx.navigateToMiniProgram({
-            appId,
-            path: '/pages/index/index'
-        })
+        var api = e.currentTarget.dataset.api
+        app.changeAPI(api)
     },
     onClose() {
-        this.setData({
-            showAppsB: false,
-            displayFellowOfficialAccount: false
-        })
+        if (!this.data.forceApp) {
+            this.setData({
+                showAppsB: false,
+                displayFellowOfficialAccount: false
+            })
+        }
     },
     getFeed() {
         var that = this
@@ -82,6 +77,14 @@ Page({
     onLoad: function (options) {
         var that = this
 
+        if (typeof app.globalData.currentAPI == 'undefined' || app.globalData.currentAPI == 'none') {
+            that.setData({
+                forceApp: true,
+                loading: false
+            })
+            that.showApps()
+        }
+
         //if it's a scan
         if (typeof options.scene != 'undefined') {
             var scene = decodeURIComponent(options.scene)
@@ -107,6 +110,10 @@ Page({
                             ln
                         })
                     })
+                })
+
+                that.setData({
+                    user: userData
                 })
 
                 app.callApi({
@@ -141,6 +148,19 @@ Page({
                         app.loading(false)
                     }
                 })
+
+                if (app.globalData.currentIndexApi >= 0) {
+                    that.setData({
+                        appTitle: app.globalData.appGoexpats[app.globalData.currentIndexApi].name,
+                        base: app.globalData.appGoexpats[app.globalData.currentIndexApi].api,
+                        officialAccount: app.globalData.appGoexpats[app.globalData.currentIndexApi].officialAccount
+                    })
+                    if (app.globalData.currentAPI == 'dev') {
+                        that.setData({
+                            appTitle: 'Dev'
+                        })
+                    }
+                }
             })
         }
     },
@@ -158,8 +178,8 @@ Page({
      */
     shareFn() {
         var that = this
-        var path = '/pages/index/index'
-        var title = app.globalData.title + ' GoExpats'
+        var path = '/pages/index/index?api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api
+        var title = app.globalData.appGoexpats[app.globalData.currentIndexApi].name + ' GoExpats'
         var imageUrl = '';
 
         if (typeof that.data.shareCard == 'object') {
@@ -172,6 +192,7 @@ Page({
             shareCard: null
         })
 
+        console.log(path)
         return {
             title,
             path,

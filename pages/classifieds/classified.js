@@ -433,7 +433,7 @@ Page({
 	shareFn() {
 		var that = this
 		var title = this.data.classified.title
-		var path = ''
+		var path = app.getPath()
 
 		if (this.data.classified.jr_typeclas == 'second-hand-sales') {
 			if (this.data.classified.isCharity) {

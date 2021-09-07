@@ -20,7 +20,7 @@ function add(a, fnExec = function () {}) {
     app.loading()
     userService.getUser(function (userData) {
         wx.uploadFile({
-            url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=gallery&action=add&code=' + userData.wechatId,
+            url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=gallery&action=add&code=' + userData.wechatId + '&api=' + app.globalData.currentAPI,
             filePath: a.media, //文件临时路径
             name: 'file',
             formData: a,
@@ -174,7 +174,7 @@ function editBanner(a, fnExec = function () {}) {
     app.loading()
     userService.getUser(function (userData) {
         wx.uploadFile({
-            url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=gallery&action=editMedia&code=' + userData.wechatId,
+            url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=gallery&action=editMedia&code=' + userData.wechatId + '&api=' + app.globalData.currentAPI,
             filePath: a.media, //文件临时路径
             name: 'file',
             formData: a,

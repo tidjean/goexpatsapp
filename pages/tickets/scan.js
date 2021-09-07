@@ -10,6 +10,7 @@ Page({
 
     },
     scan() {
+        console.log('scanned')
         wx.scanCode({
             onlyFromCamera: true,
             success: function (res) {
@@ -21,10 +22,15 @@ Page({
                         confirmText: "MODAL_OK",
                     })
                 } else {
-                    wx.redirectTo({
-                        url: '/' + res.path,
-                        complete: function (res) { },
-                    })
+                    if (res.path.indexOf('&api=')) {
+                        var pos = res.path.indexOf('&api=')
+                        var api = res.path.slice(pos, 5)
+                        app.changeAPI(api, res.path)
+                    } else {
+                        app.navigate2({
+                            url: '/' + res.path
+                        })
+                    }
                 }
             }
         })
@@ -110,6 +116,9 @@ Page({
      * Called when user click on the top right corner to share
      */
     onShareAppMessage: function () {
-
+        return {
+            title: "Scan",
+            path: app.getPath()
+        }
     }
 })

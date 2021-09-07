@@ -133,8 +133,8 @@ Page({
                     })
                 }
             },
-            fail: function (res) {},
-            complete: function (res) {},
+            fail: function (res) { },
+            complete: function (res) { },
         })
     },
     moderations(e) {
@@ -338,17 +338,13 @@ Page({
     onShareAppMessage: function () {
         return {
             title: 'Wallet',
-            path: '/pages/tickets/tickets',
-            success: function (res) {},
-            fail: function (res) {}
+            path: '/pages/tickets/tickets' + '?api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api,
         }
     },
     onShareTimeline: function () {
         return {
             title: 'Wallet',
-            path: '/pages/tickets/tickets',
-            success: function (res) {},
-            fail: function (res) {}
+            path: '/pages/tickets/tickets' + '?api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api,
         }
     }
 })

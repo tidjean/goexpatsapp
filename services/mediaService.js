@@ -41,7 +41,7 @@ function addMedia(lid, rid, type, image, fnExec = function () { }, moderation = 
     //send to the server
     user.getUser(function (userData) {
         var upload1 = wx.uploadFile({
-            url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=add&listing_id=' + lid + '&review_id=' + rid + '&type=' + type + '&code=' + userData.wechatId + '&moderation=' + moderation,
+            url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=add&listing_id=' + lid + '&review_id=' + rid + '&type=' + type + '&code=' + userData.wechatId + '&moderation=' + moderation + '&api=' + app.globalData.currentAPI,
             filePath: image,
             name: 'file',
             success: function (res) {
@@ -60,7 +60,7 @@ function addMediaTmp(lid, rid, type, image, fnExec = function () { }, moderation
     //send to the server
     user.getUser(function (userData) {
         var upload1 = wx.uploadFile({
-            url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=addTmp&listing_id=' + lid + '&review_id=' + rid + '&type=' + type + '&code=' + userData.wechatId + '&moderation=' + moderation,
+            url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=addTmp&listing_id=' + lid + '&review_id=' + rid + '&type=' + type + '&code=' + userData.wechatId + '&moderation=' + moderation + '&api=' + app.globalData.currentAPI,
             filePath: image,
             name: 'file',
             success: function (res) {

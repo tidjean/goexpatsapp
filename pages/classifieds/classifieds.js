@@ -159,19 +159,19 @@ Page({
      */
     shareFn() {
         var that = this
-		var path = 'pages/classifieds/classifieds'
-		var title = 'Classifieds - ' + this.data.title
-		var imageUrl =  '';
+        var path = app.getPath()
+        var title = 'Classifieds - ' + this.data.title
+        var imageUrl = '';
 
         if (typeof that.data.shareCard == 'object') {
             path = that.data.shareCard.path
             title = that.data.shareCard.title
             imageUrl = that.data.shareCard.image
-        } 
+        }
 
         //reset the sharing card
         that.setData({
-            shareCard:null
+            shareCard: null
         })
 
         return {

@@ -44,7 +44,7 @@ Component({
                             title: 'MODAL_ERROR',
                             success: () => {
                                 wx.previewImage({
-                                    urls: [app.globalData.urlApi + 'components/com_goexpatsapi/dist/pictures/mike_' + app.globalData.subDomain + '.png']
+                                    urls: [app.globalData.urlApi + 'components/com_goexpatsapi/dist/pictures/mike_' + app.globalData.appGoexpats[app.globalData.currentIndexApi].name + '.png']
                                 })
                             },
                         })
@@ -123,9 +123,9 @@ Component({
         },
         goTAndC() {
             var urlApi = app.globalData.urlApi
-			wx.redirectTo({
-				url: '/pages/page/iframe?url=' + urlApi + '/terms-and-conditions',
-			})
+            wx.redirectTo({
+                url: '/pages/page/iframe?url=' + urlApi + '/terms-and-conditions',
+            })
         },
         translate(key = this.data.content) {
             var app = getApp()

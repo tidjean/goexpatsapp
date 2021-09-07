@@ -24,7 +24,7 @@ Page({
     /**
      * Lifecycle function--Called when page load
      */
-    onLoad: function (options) {
+    onLoad: function () {
         var that = this
         messageService.getConversations(conversations => {
             that.setData({

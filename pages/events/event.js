@@ -515,7 +515,7 @@ Page({
     },
     shareFn() {
         var that = this
-        var path = '/pages/events/event?id=' + that.data.event.id
+        var path = app.getPath()
         var title = that.data.event.title
         var imageUrl = that.data.event.pictures[0]
 

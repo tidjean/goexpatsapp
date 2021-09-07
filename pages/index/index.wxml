@@ -11,6 +11,8 @@
 </view>
 <view wx:else>
     <view class="container container-index">
+        <loading show="{{showLoading}}"></loading>
+
         <view class="cu-bar search bg-blue">
             <view class="search-form round">
                 <text class="cuIcon-search"></text>
@@ -84,7 +86,7 @@
                 </view>
                 <view class="content">
                     <view class="text-grey">
-                        <text class="text-cut">Tianjin GoExpats</text>
+                        <text class="text-cut">{{officialAccount}}</text>
                     </view>
                     <view class="text-gray text-sm flex">
                         <text><text class="cuIcon-safe text-green  margin-right-xs"></text>Fellow us!</text>
@@ -225,13 +227,19 @@
     <view class="cu-modal {{showAppsB?'show':''}}" bindtap="onClose">
         <view class="cu-dialog" catchtap>
             <view class="cu-list menu text-left">
-                <view class="cu-item arrow" wx:for="{{apps}}" wx:key="appId" bindtap="gotoApp"
-                    data-appId="{{item.appId}}">
+                <view class="cu-item arrow" bindtap="gotoApp" data-api="dev" wx:if="{{1 || user.isAdmin}}">
+                    <view class="content">
+                        <text class="cuIcon-apps text-blue"></text>
+                        <text class="text-gray">Dev GoExpats</text>
+                    </view>
+                </view>
+                <view class="cu-item arrow" wx:for="{{apps}}" wx:key="appId" bindtap="gotoApp" data-api="{{item.api}}">
                     <view class="content">
                         <text class="cuIcon-apps text-blue"></text>
                         <text class="text-gray">{{item.name}} GoExpats</text>
                     </view>
                 </view>
+
             </view>
         </view>
     </view>

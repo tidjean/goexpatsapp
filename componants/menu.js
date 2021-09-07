@@ -43,6 +43,7 @@ Component({
 		login2: false,
 		support: app.globalData.support,
 		uid: 0,
+		dev: false,
 
 		//circle menu
 		isPopping: false,
@@ -67,22 +68,22 @@ Component({
 		goGroup: function () {
 			var urlApi = app.globalData.urlApi
 			wx.redirectTo({
-				url: '../page/iframe?url=' + urlApi + '/wechat-groups',
+				url: '../page/iframe?url=' + urlApi + '/wechat-groups-' + app.globalData.currentAPI,
 			})
 		},
-		goPlaces: function (event) {
+		goPlaces: function () {
 			this.openClose()
 			wx.redirectTo({
 				url: '../places/places'
 			})
 		},
-		goEvents: function (event) {
+		goEvents: function () {
 			this.openClose()
 			wx.redirectTo({
 				url: '../events/events'
 			})
 		},
-		goReviews: function (event) {
+		goReviews: function () {
 			this.openClose()
 			wx.redirectTo({
 				url: '../reviews/reviews'
@@ -93,13 +94,13 @@ Component({
 				displayAdd: true
 			})
 		},
-		goJobs: function (event) {
+		goJobs: function () {
 			this.openClose()
 			wx.redirectTo({
 				url: '../classifieds/classifieds?type=job-offer'
 			})
 		},
-		goPersonales: function (event) {
+		goPersonales: function () {
 			this.openClose()
 			wx.redirectTo({
 				url: '../classifieds/classifieds?type=friendship-language-sports-partner'
@@ -152,16 +153,16 @@ Component({
 			app.user = {}
 			that.setData(
 				{
-					userLoading:true
+					userLoading: true
 				}
 			)
 			user.login(userData => {
 				that.setData(
 					{
-						userLoading:false
+						userLoading: false
 					}
 				)
-				if (userData.account == 'blacklisted'){
+				if (userData.account == 'blacklisted') {
 
 				}
 				else if (userData.uid > 1) {
@@ -293,13 +294,13 @@ Component({
 				delay: 200,
 				timingFunction: 'ease-out',
 			})
-			
+
 			var animationClassified = wx.createAnimation({
 				duration: 400,
 				delay: 200,
 				timingFunction: 'ease-out',
 			})
-			
+
 			var animationSell = wx.createAnimation({
 				duration: 400,
 				delay: 200,
@@ -407,6 +408,13 @@ Component({
 			})
 		})
 
+
+		//test if the app is dev
+		if (app.globalData.currentAPI == 'dev') {
+			that.setData({
+				dev: true
+			})
+		}
 		var base = app.globalData.urlApi
 		var imagePath = app.globalData.imagePath
 		if (typeof app.globalData.urlApi == 'undefined') {

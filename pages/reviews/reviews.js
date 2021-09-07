@@ -84,7 +84,7 @@ Page({
         var that = this
 
         var title = 'Reviews'
-        var path = '/pages/reviews/reviews'
+        var path = app.getPath()
         var imageUrl = ''
 
         if (typeof that.data.shareCard == 'object') {

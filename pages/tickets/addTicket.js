@@ -365,12 +365,14 @@ Page({
      */
     onShareAppMessage: function () {
         return {
-            title: "Add a ticket"
+            title: "Add a ticket",
+            path: app.getPath()
         }
     },
     onShareTimeline() {
         return {
-            title: "Add a ticket"
+            title: "Add a ticket",
+            path: app.getPath()
         }
     }
 })

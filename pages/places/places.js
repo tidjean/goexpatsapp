@@ -269,7 +269,7 @@ Page({
 	},
 	shareFn() {
 		var that = this
-		var path = '/pages/places/places?tag=' + this.data.lastTag
+		var path = '/pages/places/places?tag=' + this.data.lastTag + '&api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api
 		var title = 'Places (' + this.data.lastTagText + ')'
 		var imageUrl =  '';
 

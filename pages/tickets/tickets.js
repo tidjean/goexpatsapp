@@ -18,7 +18,6 @@ Page({
         load: true,
         login: false,
         urlApi: app.globalData.urlApi,
-        imagePath: app.globalData.imagePath,
         displayMenu: false
     },
     tab: function (event) {
@@ -60,9 +59,16 @@ Page({
                 if (typeof res.path == 'undefined') {
                     app.modalError('TICKET_SCAN_GOEXPAT_CODE')
                 } else {
-                    app.navigate2({
-                        url: '/' + res.path
-                    })
+                    if (res.path.indexOf('&api=')) {
+                        var pos = res.path.indexOf('&api=')
+                        var api = res.path.substring(pos + 5)
+                        console.log(pos, res.path, api)
+                        app.changeAPI(api, '/' + res.path)
+                    } else {
+                        app.navigate2({
+                            url: '/' + res.path
+                        })
+                    }
                 }
             }
         })
@@ -209,6 +215,16 @@ Page({
     /**
      * 用户点击右上角分享
      */
-    onShareAppMessage() { },
-    onShareTimeline() { }
+    onShareAppMessage() {
+        return {
+            title: 'Wallet',
+            path: app.getPath(),
+        }
+    },
+    onShareTimeline() {
+        return {
+            title: 'Wallet',
+            path: app.getPath(),
+        }
+    }
 })

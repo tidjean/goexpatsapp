@@ -8,12 +8,12 @@ Page({
         eventsSecond: [],
         gal: {}
     },
-    goto: function(event) {
+    goto: function (event) {
         app.navigate2({
             url: '../events/event?id=' + event.currentTarget.dataset.id
         })
     },
-    setEvents: function(events) {
+    setEvents: function (events) {
         var first = [];
         var second = [];
         var end = 3;
@@ -31,7 +31,7 @@ Page({
             eventsSecond: second
         })
     },
-    addEvent: function() {
+    addEvent: function () {
         wx.reLaunch({
             url: '/pages/addListing/addListing?type=event'
         })
@@ -39,13 +39,13 @@ Page({
     /**
      * 生命周期函数--监听页面加载
      */
-    onLoad: function(options) {
+    onLoad: function (options) {
         var that = this
         app.loading()
 
         app.callApi({
             url: 'object=event&action=getAll',
-            success: function(res) {
+            success: function (res) {
                 that.setEvents(res.data.obj)
                 app.loading(false)
             }
@@ -55,42 +55,42 @@ Page({
     /**
      * 生命周期函数--监听页面初次渲染完成
      */
-    onReady: function() {
+    onReady: function () {
 
     },
 
     /**
      * 生命周期函数--监听页面显示
      */
-    onShow: function() {
+    onShow: function () {
 
     },
 
     /**
      * 生命周期函数--监听页面隐藏
      */
-    onHide: function() {
+    onHide: function () {
 
     },
 
     /**
      * 生命周期函数--监听页面卸载
      */
-    onUnload: function() {
+    onUnload: function () {
 
     },
 
     /**
      * 页面相关事件处理函数--监听用户下拉动作
      */
-    onPullDownRefresh: function() {
+    onPullDownRefresh: function () {
 
     },
 
     /**
      * 页面上拉触底事件的处理函数
      */
-    onReachBottom: function() {
+    onReachBottom: function () {
 
     },
 
@@ -99,19 +99,19 @@ Page({
      */
     shareFn() {
         var that = this
-		var path = '/pages/events/events'
-		var title = 'Events'
-		var imageUrl =  '';
+        var path = app.getPath()
+        var title = 'Events'
+        var imageUrl = '';
 
         if (typeof that.data.shareCard == 'object') {
             path = that.data.shareCard.path
             title = that.data.shareCard.title
             imageUrl = that.data.shareCard.image
-        } 
+        }
 
         //reset the sharing card
         that.setData({
-            shareCard:null
+            shareCard: null
         })
 
         return {
@@ -121,10 +121,10 @@ Page({
         }
     },
 
-    onShareAppMessage: function() {
+    onShareAppMessage: function () {
         return this.shareFn()
-    }, 
-    onShareTimeline: function() {
+    },
+    onShareTimeline: function () {
         return this.shareFn()
     }
 })

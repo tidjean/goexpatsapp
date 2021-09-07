@@ -137,7 +137,7 @@
             <ln key="MENU_MARKET"></ln>
         </navigator>
         <view class="action text-gray add-action" bindtap="goAddListing">
-            <button class="cu-btn cuIcon-add {{market? 'marketColor':'bg-blue'}} shadow"></button>
+            <button class="cu-btn cuIcon-add {{dev?'bg-red':market? 'marketColor':'bg-blue'}} shadow"></button>
             <ln key="COMMON_ADD"></ln>
         </view>
         <navigator open-type="redirect" class="action text-gray" url="/pages/tickets/tickets" wx:if="{{!market}}">
@@ -173,9 +173,7 @@
             <ln key="MENU_ACCOUNT"></ln>
         </view>
         <view class="action text-gray" bindtap="goMyaccount" wx:else>
-            <view class="cu-avatar round cuIcon-loading" wx:if="{{userLoading}}">
-
-            </view>
+            <view class="cu-avatar round cuIcon-loading" wx:if="{{userLoading}}"></view>
             <view wx:else>
                 <image mode="aspectFill" class="imgAccount" src="{{accountImg}}"> </image>
             </view>

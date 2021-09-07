@@ -604,7 +604,7 @@ Page({
     onReachBottom: function () {},
     shareFn() {
         var that = this
-        var path = '/pages/places/place?id=' + that.data.place.id
+        var path = app.getPath()
         var title = that.data.place.title
         var imageUrl =  that.data.place.pictures[0]
 
