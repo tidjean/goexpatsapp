@@ -1,62 +1,12 @@
 {
     "pages": [
-        "pages/index/index",
-        "pages/places/places",
-        "pages/places/place",
-        "pages/events/events",
-        "pages/events/event",
-        "pages/reviews/reviews",
-        "pages/classifieds/classifieds",
-        "pages/classifieds/classified",
-        "pages/account/account",
-        "pages/page/iframe",
-        "pages/tickets/ticket",
-        "pages/tickets/tickets",
-        "pages/addListing/addListing",
-        "pages/moment/moment",
-        "pages/arts/arts",
-        "pages/arts/art",
-        "pages/report/report",
-        "pages/howto/howto",
-        "pages/lifestyle/lifestyle",
-        "pages/community/community",
-        "pages/page/go",
-        "pages/gallery/gallery",
-        "pages/addListing/place3",
-        "pages/addListing/event1",
-        "pages/addListing/classified2",
-        "pages/moderation/moderation",
-        "pages/tickets/scan",
-        "pages/tickets/addUser",
-        "pages/tickets/addTicket",
-        "pages/account/shop",
-        "pages/messages/messages",
-        "pages/messages/message",
-        "pages/classifieds/swap",
-        "pages/account/editProfile",
-        "pages/account/content",
-        "pages/account/notifications",
-        "pages/classifieds/sells",
-        "pages/addListing/marketing"
-    ],
-    "subpackages": [
-        {
-            "name": "graph",
-            "root": "subpackage/banners",
-            "pages": [
-                "newAd",
-                "banners",
-                "banner",
-                "adminBanner"
-            ]
-        }
+        "pages/index/index"
     ],
     "window": {
         "backgroundTextStyle": "light",
         "navigationBarBackgroundColor": "#4878c0",
         "navigationBarTitleText": "GoExpats",
-        "navigationBarTextStyle": "white",
-        "navigationStyle": "custom"
+        "navigationBarTextStyle": "white"
     },
     "permission": {
         "scope.userLocation": {
@@ -64,28 +14,5 @@
         }
     },
     "sitemapLocation": "sitemap.json",
-    "usingComponents": {
-        "login": "./componants/login",
-        "ln": "./componants/ln/ln",
-        "notification": "/componants/getNotification",
-        "loading": "/componants/loading/loading",
-        "bulle": "/componants/bulle/bulle",
-        "place": "/componants/place",
-        "art": "/componants/art",
-        "event": "/componants/event",
-        "classified": "/componants/classified",
-        "gallery": "/componants/gallery",
-        "list": "/componants/listing",
-        "user": "/componants/user/userComponant",
-        "menu": "/componants/menu",
-        "review": "/componants/review",
-        "wux-accordion": "/dist/accordion/index",
-        "wux-accordion-group": "/dist/accordion-group/index",
-        "wux-calendar": "/dist/calendar/index",
-        "wux-divider": "/dist/divider/index",
-        "wux-input-number": "/dist/input-number/index",
-        "wux-popup": "/dist/popup/index",
-        "cu-custom": "/componants/cu-custom/cu-custom",
-        "modal": "/componants/modals/modal"
-    }
+    "usingComponents": {}
 }

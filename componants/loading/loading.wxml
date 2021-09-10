@@ -1,8 +1,0 @@
-<view wx:if="{{show}}">
-    <view class='cu-load load-modal' catchtap>
-        <!-- <view class='cuIcon-emojifill text-blue'></view> -->
-        <image src='/pictures/loader2.svg' class='png' mode='aspectFit'></image>
-        <view class='gray-text'>Loading...</view>
-    </view>
-    <view class="background" catchtap></view>
-</view>

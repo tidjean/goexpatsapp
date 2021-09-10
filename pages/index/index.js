@@ -1,187 +1,24 @@
-var user = require('../../services/user.js')
-var app = getApp()
-import {
-    $wuxNotification
-} from '../../dist/index'
 
-
-//index.js
-var app = getApp()
 Page({
-    data: {
-        appTitle: app.globalData.title,
-        urlApi: app.globalData.urlApi,
-        base: app.globalData.subDomain,
-        feed: {},
-        reviews: [],
-        places: [],
-        events: [],
-        articles: [],
-        coupons: [],
-        loading: true,
-        page: 0,
-        showAppsB: false,
-        apps: app.globalData.appGoexpats,
-        displayFellowOfficialAccount: false,
+    data: {},
 
-        //language
-        ln: {
-            search: 'COMMON_SEARCH',
-        }
-    },
-    search: function (event) {
-        wx.redirectTo({
-            url: '/pages/search/search?q=' + event.detail.value,
-        })
-    },
-    showApps() {
-        this.setData({
-            showAppsB: true
-        })
-    },
-    gotoApp(e) {
-        var appId = e.currentTarget.dataset.appid
+    redirecteMe() {
+        var app = getApp()
+        console.log(app.globalData.redirectionPath)
         wx.navigateToMiniProgram({
-            appId,
-            path: '/pages/index/index'
+            appId: 'wx57d2f234802d3fda',
+            path: app.globalData.redirectionPath,
         })
     },
-    onClose() {
-        this.setData({
-            showAppsB: false,
-            displayFellowOfficialAccount: false
-        })
-    },
-    getFeed() {
-        var that = this
-        app.callApi({
-            url: 'object=feed&action=get&page=' + that.data.page,
-            success: function (res) {
-                that.data.feed = {
-                    ...that.data.feed,
-                    ...res.data.obj
-                }
-                that.setData({
-                    feed: that.data.feed,
-                    loading: false
-                })
-                app.loading(false)
-            }
-        })
-    },
-    cardSwiper(e) {
-        this.setData({
-            cardCur: e.detail.current
-        })
-    },
-    goFellow() {
-        app.navigate2({
-            url: '/pages/page/iframe?url=' + app.globalData.urlApi + 'follow-us'
-        })
-    },
-    onLoad: function (options) {
-        var that = this
+    onLoad: function () {
 
-        //if it's a scan
-        if (typeof options.scene != 'undefined') {
-            var scene = decodeURIComponent(options.scene)
-            scene = scene.split('TT')
-            if (scene[0] == 'scan') {
-                wx.redirectTo({
-                    url: '../tickets/scan?id=' + scene[1],
-                })
-            } else if (scene[0] == 'adduser') {
-                wx.redirectTo({
-                    url: '../tickets/addUser?id=' + scene[1],
-                })
-            }
-        } else {
-            user.getUser(function (userData) {
-
-                var l = require("../../services/languageService.js")
-                Object.entries(that.data.ln).map(item => {
-                    l._t(item[1], r => {
-                        var ln = that.data.ln
-                        ln[item[0]] = r
-                        that.setData({
-                            ln
-                        })
-                    })
-                })
-
-                app.callApi({
-                    url: 'object=ticket&action=getFeedTicket&id=' + userData.uid,
-                    success: function (res) {
-                        that.setData({
-                            coupons: res.data.obj
-                        })
-
-                        if (!userData.fellowOfficialAccount) {
-                            var n = Date.now()
-                            var d = n - 604800000
-                            var d2 = wx.getStorageSync('fellowPopup') || 0
-                            if (d2 < d) {
-                                wx.setStorageSync('fellowPopup', n)
-                                that.setData({
-                                    displayFellowOfficialAccount: true
-                                })
-                            }
-                        }
-                    }
-                })
-
-                that.getFeed()
-
-                app.callApi({
-                    url: 'object=feed&action=get2',
-                    success: function (res) {
-                        that.setData({
-                            events: res.data.obj
-                        })
-                        app.loading(false)
-                    }
-                })
-            })
-        }
     },
     onReady: function () {
-        // user.getUnreadNotification()
     },
-    onReachBottom() {
-        this.setData({
-            page: this.data.page + 1
-        })
-        this.getFeed()
-    },
+    onReachBottom() { },
     /**
      * 用户点击右上角分享
      */
-    shareFn() {
-        var that = this
-        var path = '/pages/index/index'
-        var title = app.globalData.title + ' GoExpats'
-        var imageUrl = '';
 
-        if (typeof that.data.shareCard == 'object') {
-            path = that.data.shareCard.path
-            title = that.data.shareCard.title
-            imageUrl = that.data.shareCard.image
-        }
-        //reset the sharing card
-        that.setData({
-            shareCard: null
-        })
-
-        return {
-            title,
-            path,
-            imageUrl
-        }
-    },
-    onShareAppMessage: function () {
-        return this.shareFn()
-    },
-    onShareTimeline() {
-        return this.shareFn()
-    }
+    onShareAppMessage: function () { },
 })

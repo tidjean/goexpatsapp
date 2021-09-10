@@ -1,4 +1,0 @@
-/* pages/jobs/jobs.wxss */
-.container {
-    background: whitesmoke;
-}

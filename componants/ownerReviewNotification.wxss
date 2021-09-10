@@ -1,8 +1,0 @@
-@import "/main.wxss";
-
-.notificationSettings {
-    font-size: 12px;
-    line-height: 1.5em;
-    z-index: 1000;
-    position: fixed;
-}
