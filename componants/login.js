@@ -117,7 +117,7 @@ Component({
                 }
             } else {
                 this.setData({
-                    display: false
+                    showModal: false
                 })
             }
         },

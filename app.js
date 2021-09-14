@@ -39,10 +39,8 @@ App({
         })
 
         //clear the cache
-        var d = wx.getStorageSync('fellowPopup') || 0
         var api = wx.getStorageSync('api') || 'none'
         wx.clearStorageSync()
-        wx.setStorageSync('fellowPopup', d)
         wx.setStorageSync('api', api)
         this.globalData.currentAPI = api.api
         this.globalData.currentIndexApi = api.index

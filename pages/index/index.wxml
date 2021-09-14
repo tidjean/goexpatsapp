@@ -195,34 +195,6 @@
         </view>
     </view>
 
-    <!-- fellow official account cu-modal -->
-    <view class="cu-modal {{displayFellowOfficialAccount?'show':''}}" bindtap="onClose">
-        <view class="cu-dialog" catchtap>
-            <view class="cu-bar bg-white justify-end">
-                <view class="content">
-                    <ln key="MODAL_FELLOW_OFFICIAL_ACCOUNT_TITLE"></ln>
-                </view>
-                <view class="action" catchtap="onClose">
-                    <text class="cuIcon-close text-red"></text>
-                </view>
-            </view>
-            <view class="padding-xl" catchtap="goFellow">
-                <ln key="MODAL_FELLOW_OFFICIAL_ACCOUNT_CONTENT"></ln>
-                <video class="bg-white response" src="{{urlApi}}/components/com_goexpatsapi/medias/fellowus.mp4"
-                    autoplay show-fullscreen-btn="{{false}}" loop show-progress="{{false}}"
-                    show-center-play-btn="{{false}}" show-play-btn="{{false}}"></video>
-                <official-account></official-account>
-            </view>
-            <view class="bg-white justify-end padding">
-                <view class="content">
-                    <button class="cu-btn round bg-blue margin-top-sm margin-bottom-sm" catchtap="goFellow">
-                        <ln key="MODAL_FELLOW_OFFICIAL_ACCOUNT_OK"></ln>
-                    </button>
-                </view>
-            </view>
-        </view>
-    </view>
-
     <!-- MODAL OTHER APPS -->
     <view class="cu-modal {{showAppsB?'show':''}}" bindtap="onClose">
         <view class="cu-dialog" catchtap>
@@ -233,7 +205,7 @@
                         <text class="text-gray">Dev GoExpats</text>
                     </view>
                 </view>
-                <view class="cu-item arrow" wx:for="{{apps}}" wx:key="appId" bindtap="gotoApp" data-api="{{item.api}}">
+                <view class="cu-item arrow" wx:for="{{apps}}" wx:key="api" bindtap="gotoApp" data-api="{{item.api}}">
                     <view class="content">
                         <text class="cuIcon-apps text-blue"></text>
                         <text class="text-gray">{{item.name}} GoExpats</text>

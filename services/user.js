@@ -30,16 +30,16 @@ function login(fnExec = function () { }) {
                                 })
                             } else {
                                 switch (r.province) {
-                                    case '天津':
+                                    case '天津市':
                                         app.globalData.currentAPI = 'tianjin'
                                         break;
-                                    case '':
+                                    case '陕西':
                                         app.globalData.currentAPI = 'xian'
                                         break;
-                                    case '':
+                                    case '青岛市':
                                         app.globalData.currentAPI = 'qingdao'
                                         break;
-                                    case '':
+                                    case '广西壮族自治区 ':
                                         app.globalData.currentAPI = 'nanning'
                                         break;
                                     default:

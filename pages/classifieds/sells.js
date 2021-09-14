@@ -28,11 +28,8 @@ Page({
         })
     },
     gotoApp(e) {
-        var appId = e.currentTarget.dataset.appid
-        wx.navigateToMiniProgram({
-            appId,
-            path: '/pages/classifieds/sells',
-        })
+        var api = e.currentTarget.dataset.api
+        app.changeAPI(api)
     },
     onClose() {
         this.setData({

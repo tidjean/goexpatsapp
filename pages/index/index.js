@@ -18,7 +18,6 @@ Page({
         page: 0,
         showAppsB: false,
         apps: app.globalData.appGoexpats,
-        displayFellowOfficialAccount: false,
 
         //language
         ln: {
@@ -42,8 +41,7 @@ Page({
     onClose() {
         if (!this.data.forceApp) {
             this.setData({
-                showAppsB: false,
-                displayFellowOfficialAccount: false
+                showAppsB: false
             })
         }
     },
@@ -122,18 +120,6 @@ Page({
                         that.setData({
                             coupons: res.data.obj
                         })
-
-                        if (!userData.fellowOfficialAccount) {
-                            var n = Date.now()
-                            var d = n - 604800000
-                            var d2 = wx.getStorageSync('fellowPopup') || 0
-                            if (d2 < d) {
-                                wx.setStorageSync('fellowPopup', n)
-                                that.setData({
-                                    displayFellowOfficialAccount: true
-                                })
-                            }
-                        }
                     }
                 })
 

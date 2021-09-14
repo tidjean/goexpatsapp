@@ -140,7 +140,7 @@
                          </view>
                      </view>
                  </view>
-                 <wux-divider show-text="{{ false }}"/>
+                 <wux-divider show-text="{{ false }}" />
 
                  <view wx:if="{{place.jr_workinghours}}" class="flex p-xs margin-bottom-sm mb-sm">
                      <view class="flex-sub padding-left">
@@ -160,24 +160,24 @@
                  <claim lid="{{place.id}}"></claim>
                  <wux-divider show-text="{{ false }}" />
              </view>
-            <view class="cu-item" wx:if="{{event.owner || user.isAdmin}}">
-                <view class="content text-center">
-                    <button class="cu-btn round lines-blue margin-right-sm" bindtap="manage">
-                        <text class="cuIcon-settingsfill"></text>
-                        <ln key="COMMON_MANAGE"></ln>
-                    </button>
-                    <button class="cu-btn round lines-blue margin-right-sm" bindtap="promote">
-                        <text class="cuIcon-attentionfill"></text>
-                        <ln key="PLACE_ADVERTISE"></ln>
-                    </button>
-                    <navigator url="/pages/tickets/addTicket?lid={{event.id}}" class="display-inline-block">
-                        <button class="cu-btn round lines-blue">
-                            <text class="cuIcon-ticket"></text>
-                            <ln key="PLACE_OFFER_PROMO"></ln>
-                        </button>
-                    </navigator>
-                </view>
-            </view>
+             <view class="cu-item" wx:if="{{event.owner || user.isAdmin}}">
+                 <view class="content text-center">
+                     <button class="cu-btn round lines-blue margin-right-sm" bindtap="manage">
+                         <text class="cuIcon-settingsfill"></text>
+                         <ln key="COMMON_MANAGE"></ln>
+                     </button>
+                     <button class="cu-btn round lines-blue margin-right-sm" bindtap="promote">
+                         <text class="cuIcon-attentionfill"></text>
+                         <ln key="PLACE_ADVERTISE"></ln>
+                     </button>
+                     <navigator url="/pages/tickets/addTicket?lid={{place.id}}" class="display-inline-block">
+                         <button class="cu-btn round lines-blue">
+                             <text class="cuIcon-ticket"></text>
+                             <ln key="PLACE_OFFER_PROMO"></ln>
+                         </button>
+                     </navigator>
+                 </view>
+             </view>
          </bulle>
          <!-- end first bull -->
          <view class="padding-lr">
