@@ -89,7 +89,7 @@
                         <text class="text-cut">{{officialAccount}}</text>
                     </view>
                     <view class="text-gray text-sm flex">
-                        <text><text class="cuIcon-safe text-green  margin-right-xs"></text>Fellow us!</text>
+                        <ln key="HOME_FELLOW_US"><text class="cuIcon-safe text-green  margin-right-xs"></text></ln>
                     </view>
                 </view>
             </view>
