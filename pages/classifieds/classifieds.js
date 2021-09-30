@@ -66,6 +66,9 @@ Page({
      */
     onLoad: function (options) {
         var that = this
+
+        app.onLoad(options)
+
         app.loading()
 
         var title = ""

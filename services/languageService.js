@@ -27,6 +27,7 @@ function _t(key, fnExec = function () { }, params = []) {
         } else {
                 if (typeof key == "string") {
                         var str = ''
+                        key = key.toUpperCase()
                         if (ln18.hasOwnProperty(key)) {
                                 var str = ln18[key]
                         } else {

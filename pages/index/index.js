@@ -7,6 +7,7 @@ Page({
     data: {
         appTitle: '',
         urlApi: app.globalData.urlApi,
+        currentAPI: 'none',
         base: '',
         feed: {},
         reviews: [],
@@ -69,31 +70,39 @@ Page({
     },
     goFellow() {
         app.navigate2({
-            url: '/pages/page/iframe?url=' + app.globalData.urlApi + 'follow-us'
+            url: '/pages/page/iframe?url=' + app.globalData.urlApi + 'follow-us-' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api
         })
     },
     onLoad: function (options) {
         var that = this
+        app.onLoad(options)
 
-        if (typeof app.globalData.currentAPI == 'undefined' || app.globalData.currentAPI == 'none') {
+        if (typeof app.globalData.currentIndexApi == 'undefined' || app.globalData.currentIndexApi == 'none') {
             that.setData({
                 forceApp: true,
-                loading: false
+                loading: false,
             })
             that.showApps()
+        } else {
+            that.setData({
+                currentAPI: app.globalData.appGoexpats[app.globalData.currentIndexApi].api
+            })
         }
 
         //if it's a scan
         if (typeof options.scene != 'undefined') {
             var scene = decodeURIComponent(options.scene)
             scene = scene.split('TT')
+            var tmp = scene[1].split('--')
+            var path = tmp[0]
+            var api = tmp[1]
             if (scene[0] == 'scan') {
                 wx.redirectTo({
-                    url: '../tickets/scan?id=' + scene[1],
+                    url: '../tickets/scan?id=' + path + '&api=' + api,
                 })
             } else if (scene[0] == 'adduser') {
                 wx.redirectTo({
-                    url: '../tickets/addUser?id=' + scene[1],
+                    url: '../tickets/addUser?id=' + path + '&api=' + api,
                 })
             }
         } else {
@@ -141,7 +150,7 @@ Page({
                         base: app.globalData.appGoexpats[app.globalData.currentIndexApi].api,
                         officialAccount: app.globalData.appGoexpats[app.globalData.currentIndexApi].officialAccount
                     })
-                    if (app.globalData.currentAPI == 'dev') {
+                    if (app.globalData.appGoexpats[app.globalData.currentIndexApi].api == 'dev') {
                         that.setData({
                             appTitle: 'Dev'
                         })
@@ -178,7 +187,6 @@ Page({
             shareCard: null
         })
 
-        console.log(path)
         return {
             title,
             path,

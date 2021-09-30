@@ -68,7 +68,7 @@ Component({
 		goGroup: function () {
 			var urlApi = app.globalData.urlApi
 			wx.redirectTo({
-				url: '../page/iframe?url=' + urlApi + '/wechat-groups-' + app.globalData.currentAPI,
+				url: '../page/iframe?url=' + urlApi + '/wechat-groups-' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api,
 			})
 		},
 		goPlaces: function () {
@@ -410,7 +410,7 @@ Component({
 
 
 		//test if the app is dev
-		if (app.globalData.currentAPI == 'dev') {
+		if (typeof app.globalData.currentIndexApi != 'undefined' && app.globalData.appGoexpats[app.globalData.currentIndexApi].api == 'dev') {
 			that.setData({
 				dev: true
 			})

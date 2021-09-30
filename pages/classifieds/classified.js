@@ -216,31 +216,10 @@ Page({
 	},
 	manage() {
 		var that = this
-		var action = ['Manage Pictures', 'Edit', 'Remove']
-		if (!that.data.classified.isCharity && that.data.classified.jr_typeclas == 'second-hand-sales') {
-			action.push('Sold')
-		}
-		wx.showActionSheet({
-			itemList: action,
-			success: function (res) {
-				switch (res.tapIndex) {
-					case 0:
-						app.navigate2({
-							url: '/pages/gallery/gallery?id=' + that.data.classified.id,
-						})
-						break;
-					case 1:
-						that.edit()
-						break;
-					case 2:
-						that.delete()
-						break;
-					case 3:
-						that.sold()
-						break;
-				}
-			}
+		that.setData({
+			showManageModal: true
 		})
+
 	},
 	like() {
 		var that = this
@@ -370,6 +349,8 @@ Page({
 	onLoad: function (options) {
 		console.log('id:::', options.id)
 
+		app.onLoad(options)
+
 		var that = this
 		that.setData({
 			urlApi: app.globalData.urlApi
@@ -447,7 +428,7 @@ Page({
 		if (that.data.shareCard != '') {
 			path = that.data.shareCard.path
 			title = 'Comment for :' + that.data.classified.title
-			imageUrl =  that.data.shareCard.image
+			imageUrl = that.data.shareCard.image
 		}
 
 		//reset the sharing card

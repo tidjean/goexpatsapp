@@ -330,26 +330,8 @@ Page({
 
     manage() {
         var that = this
-        wx.showActionSheet({
-            itemList: ['Manage Pictures', 'Edit', 'Remove', 'Clear attending list'],
-            success: function (res) {
-                switch (res.tapIndex) {
-                    case 0:
-                        app.navigate2({
-                            url: '/pages/gallery/gallery?id=' + that.data.event.id,
-                        })
-                        break;
-                    case 1:
-                        that.edit()
-                        break;
-                    case 2:
-                        that.delete()
-                        break;
-                    case 3:
-                        that.clearListComming()
-                        break;
-                }
-            }
+        that.setData({
+            showManageModal:true
         })
     },
 
@@ -448,6 +430,9 @@ Page({
      */
     onLoad: function (options) {
         console.log('id:::', options.id)
+
+        app.onLoad(options)
+
         var that = this
 
         if (typeof options.cardId != 'undefined') {

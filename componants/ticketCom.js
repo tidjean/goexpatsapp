@@ -9,7 +9,8 @@ Component({
     properties: {
         ticket: Object,
         login: Boolean,
-        showBuyNumber: Boolean
+        showBuyNumber: Boolean,
+        home: Boolean
     },
 
     /**

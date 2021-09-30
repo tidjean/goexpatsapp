@@ -92,7 +92,7 @@ Page({
 
                                 //send to the server
                                 uploadTask[i] = wx.uploadFile({
-                                    url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=add&listing_id=' + res.data.obj.id + '&user_id=' + userData.uid + '&type=' + type + '&api=' + app.globalData.currentAPI,
+                                    url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=add&listing_id=' + res.data.obj.id + '&user_id=' + userData.uid + '&type=' + type + '&api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api,
                                     filePath: images[i],
                                     name: 'file',
                                     success: function (resImg) {

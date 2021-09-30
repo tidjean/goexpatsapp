@@ -32,8 +32,8 @@ Component({
             path: '',
             title: '',
             type: 'place',
-            isListing:true,
-            lid:0
+            isListing: true,
+            lid: 0
         }
     },
 
@@ -131,7 +131,7 @@ Component({
         },
         share() {
             var that = this
-            var path = '/pages/page/go?id=' + that.data.art.id
+            var path = '/pages/page/go?id=' + that.data.art.id + '&api=' + app.getApi()
             that.data.card.path = path
             that.data.card.title = that.data.art.title
             that.data.card.img = that.data.art.pictures[0]

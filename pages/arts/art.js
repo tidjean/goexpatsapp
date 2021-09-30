@@ -105,25 +105,8 @@ Page({
     },
     manage() {
         var that = this
-        app.ln(['COMMON_MANAGE_PICTURES', 'COMMON_EDIT', 'COMMON_REMOVE'], strs => {
-            wx.showActionSheet({
-                itemList: strs,
-                success: function (res) {
-                    switch (res.tapIndex) {
-                        case 0:
-                            app.navigate2({
-                                url: '/pages/gallery/gallery?id=' + that.data.article.id,
-                            })
-                            break;
-                        case 1:
-                            that.edit()
-                            break;
-                        case 2:
-                            that.delete()
-                            break;
-                    }
-                }
-            })
+        that.setData({
+            showManageModal:true
         })
     },
     goreviews() {
@@ -199,7 +182,10 @@ Page({
      */
     onLoad: function (options) {
         var that = this
-        app.loading
+
+        app.onLoad(options)
+
+        app.loading()
         console.log('id:::', options.id)
 
         user.getUser(function (userData) {

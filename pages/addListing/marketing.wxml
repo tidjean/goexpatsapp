@@ -55,7 +55,7 @@
         <ln wx:else key="NOTIFICATION_THX"></ln>
     </bulle>
 
-    <view wx:if="{{type != 'review'}}">
+    <view wx:if="{{type != 'review' && type != 'classified'}}">
         <view class="round-marketing bg-blue padding margin shadow hSpec">
             <ln key="MARKETING_GET_BANNER" class="text-lg"></ln>
             <view>
@@ -163,14 +163,13 @@
     <modal showModal="{{showModalContent}}" title="MARKETING_YOUR_CONTENT" noFooter noClose>
         <view slot="content">
             <view class="cu-list menu-avatar text-left">
-                <view class="cu-item" wx:for="{{results}}" wx:key="*this" catchtap="selectListing"
-                        data-val="{{item}}">
-                        <view class="cu-avatar radius margin-left" style="background-image:url({{item.img}});">
-                        </view>
-                        <view class="content">
-                            <text class="text-gray"> {{item.title}}</text>
-                        </view>
+                <view class="cu-item" wx:for="{{results}}" wx:key="*this" catchtap="selectListing" data-val="{{item}}">
+                    <view class="cu-avatar radius margin-left" style="background-image:url({{item.img}});">
                     </view>
+                    <view class="content">
+                        <text class="text-gray"> {{item.title}}</text>
+                    </view>
+                </view>
                 <view wx:if="{{!results || results.length == 0}}" class="cu-item">
                     <view class="content">
                         <text class="text-gray">

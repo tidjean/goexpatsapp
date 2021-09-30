@@ -261,7 +261,7 @@ Page({
 
         //get the qrcode
         that.setData({
-            qrcode: app.globalData.urlApi + 'index.php?option=com_goexpatsapi&object=poster&action=qrcode&id=' + options.id + '&api=' + app.globalData.currentAPI
+            qrcode: app.globalData.urlApi + 'index.php?option=com_goexpatsapi&object=poster&action=qrcode&id=' + options.id + '&api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api
         })
     },
 

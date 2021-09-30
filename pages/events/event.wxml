@@ -308,3 +308,36 @@
          </view>
      </view>
  </view>
+
+ 
+ <!-- MODALS -->
+ <modal showModal="{{showManageModal}}" title="LISTING_MANAGE">
+    <view slot="content">
+        <view class="cu-list menu text-left" >
+            <navigator catchtap class="cu-item arrow" url="/pages/gallery/gallery?id={{event.id}}">
+                <view class="content">
+                    <text class="cuIcon-pic text-blue"></text>
+                    <ln class="text-gray" key="COMMON_MANAGE_PICTURES"></ln>
+                </view>
+            </navigator>
+            <view class="cu-item arrow" catchtap="edit">
+                <view class="content">
+                    <text class="cuIcon-edit text-blue"></text>
+                    <ln class="text-gray" key="COMMON_EDIT"></ln>
+                </view>
+            </view>
+            <view class="cu-item arrow" catchtap="delete">
+                <view class="content">
+                    <text class="cuIcon-delete text-blue"></text>
+                    <ln class="text-gray" key="COMMON_REMOVE"></ln>
+                </view>
+            </view>
+            <view class="cu-item arrow" catchtap="clearListComming">
+                <view class="content">
+                    <text class="cuIcon-friend text-blue"></text>
+                    <ln class="text-gray" key="LISTING_CLEAR_FAN_LIST"></ln>
+                </view>
+            </view>
+        </view>
+    </view>
+</modal>

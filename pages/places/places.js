@@ -141,7 +141,6 @@ Page({
 	},
 	selectTagIcone: function (event) {
 		var that = this
-		console.log('---', event)
 		this.setData({
 			DrawerModalL: false,
 			lastTag: event.currentTarget.dataset.id,
@@ -160,7 +159,7 @@ Page({
 			tagIndex: e.currentTarget.dataset.index
 		})
 	},
-	onReachBottom: function (event) {},
+	onReachBottom: function (event) { },
 	showCatory() {
 		this.setData({
 			DrawerModalL: true
@@ -172,6 +171,8 @@ Page({
 		})
 	},
 	onLoad: function (options) {
+
+        app.onLoad(options)
 
 		var that = this
 
@@ -271,24 +272,24 @@ Page({
 		var that = this
 		var path = '/pages/places/places?tag=' + this.data.lastTag + '&api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api
 		var title = 'Places (' + this.data.lastTagText + ')'
-		var imageUrl =  '';
+		var imageUrl = '';
 
-        if (typeof that.data.shareCard == 'object') {
-            path = that.data.shareCard.path
-            title = that.data.shareCard.title
-            imageUrl = that.data.shareCard.image
-        } 
-        //reset the sharing card
-        that.setData({
-            shareCard:null
-        })
+		if (typeof that.data.shareCard == 'object') {
+			path = that.data.shareCard.path
+			title = that.data.shareCard.title
+			imageUrl = that.data.shareCard.image
+		}
+		//reset the sharing card
+		that.setData({
+			shareCard: null
+		})
 
-        return {
-            title,
-            path,
-            imageUrl
-        }
-    },
+		return {
+			title,
+			path,
+			imageUrl
+		}
+	},
 	onShareAppMessage: function () {
 		return this.shareFn()
 	},

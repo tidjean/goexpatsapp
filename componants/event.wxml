@@ -11,11 +11,13 @@
 				<text class="cuIcon-message text-green"></text>
 			</button>
 		</view>
+
 		<view class="image1" wx:if="{{showImage}}">
 			<!-- <image catchtap="showFullImage" class="imageEvent" src="{{art.img}}" mode="aspectFill"></image> -->
 			<swiper class="screen-swiper  square-dot" indicator-dots="true" indicator-color="#fff"
 				indicator-active-color="#ccc">
-				<swiper-item wx:for="{{art.pictures}}" wx:for-item="picture2" wx:key="*this" data-index="{{index}}">
+				<swiper-item wx:for="{{art.pictures}}" wx:for-item="picture2" wx:key="*this"
+					data-index="{{index}}">
 					<image lazy-load class="imagesR" mode="aspectFill" src="{{picture2}}"></image>
 				</swiper-item>
 			</swiper>
@@ -36,7 +38,8 @@
 						</text>
 						{{art.title}}
 					</view>
-					<ln key="COMMON_SHARE" catchtap="share" class="cuIcon-share cu-btn padding-sm radius fr text-gray"></ln>
+					<ln key="COMMON_SHARE" catchtap="share"
+						class="cuIcon-share cu-btn padding-sm radius fr text-gray"></ln>
 					<view class="text-gray text-sm justify-between">
 						<view>{{art.date}}</view>
 						<view>{{art.date2}}</view>

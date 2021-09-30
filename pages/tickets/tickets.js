@@ -62,7 +62,6 @@ Page({
                     if (res.path.indexOf('&api=')) {
                         var pos = res.path.indexOf('&api=')
                         var api = res.path.substring(pos + 5)
-                        console.log(pos, res.path, api)
                         app.changeAPI(api, '/' + res.path)
                     } else {
                         app.navigate2({
@@ -70,6 +69,9 @@ Page({
                         })
                     }
                 }
+            },
+            complete(res) {
+                console.log(res)
             }
         })
     },
@@ -136,6 +138,8 @@ Page({
      * 生命周期函数--监听页面加载
      */
     onLoad: function (options) {
+        app.onLoad(options)
+
         var that = this
         app.loading()
         if (typeof options.currentTab != 'undefined' && options.currentTab != '') {

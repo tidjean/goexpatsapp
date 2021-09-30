@@ -19,7 +19,8 @@ Page({
         collapse: '',
         classColapseAttending: 'close',
         cardId: 0,
-        shareCard: 0
+        shareCard: 0,
+        showManageModal:false
     },
     checkNotification() {
         var that = this
@@ -376,26 +377,8 @@ Page({
     },
     manage() {
         var that = this
-        wx.showActionSheet({
-            itemList: ['Manage Pictures', 'Edit', 'Remove', 'Clear fan list'],
-            success: function (res) {
-                switch (res.tapIndex) {
-                    case 0:
-                        app.navigate2({
-                            url: '/pages/gallery/gallery?id=' + that.data.place.id,
-                        })
-                        break;
-                    case 1:
-                        that.edit()
-                        break;
-                    case 2:
-                        that.delete()
-                        break;
-                    case 3:
-                        that.clearListComming()
-                        break;
-                }
-            }
+        that.setData({
+            showManageModal:true
         })
     },
 
@@ -546,6 +529,8 @@ Page({
     onLoad: function (options) {
         var that = this
 
+        app.onLoad(options)
+        
         user.getUser(userData =>  {
             that.setData({
                 user: userData

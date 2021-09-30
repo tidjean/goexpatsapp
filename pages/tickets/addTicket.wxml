@@ -82,14 +82,14 @@
                             <radio class="round" value="discount" checked="{{item.checked}}" class="discount"></radio>
                         </label>
                     </view>
-                    <view class="cu-item">
+                    <!-- <view class="cu-item">
                         <label class="flex justify-between align-center flex-sub">
                             <view class="flex-sub">
                                 <ln key="TICKET_CREATE_FIDELITY"></ln>
                             </view>
                             <radio class="round" value="addpoint" checked="{{item.checked}}" class="addpoint"></radio>
                         </label>
-                    </view>
+                    </view> -->
                     <view class="cu-item">
                         <label class="flex justify-between align-center flex-sub">
                             <view class="flex-sub">

@@ -923,6 +923,8 @@ Page({
     onLoad: function (options) {
         var that = this
 
+        app.onLoad(options)
+
         //get the translation
         var l = require("../../services/languageService.js")
         Object.entries(that.data.ln).map(item => {

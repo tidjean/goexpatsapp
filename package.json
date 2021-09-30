@@ -1,6 +1,6 @@
 {
-    "name": "tianjinexpatwechat",
-    "version": "1.0.0",
+    "name": "GoExpats+",
+    "version": "5.0.0",
     "description": "Documentation : http://open.wechat.com/cgi-bin/newreadtemplate?t=overseas_open/docs/mini-programs/development/brief-tutorial#development_brief-tutorial",
     "main": "app.js",
     "dependencies": {

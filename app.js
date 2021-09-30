@@ -18,7 +18,7 @@ App({
                             }
                         })
                     })
-                    updateManager.onUpdateFailed(function () { })
+                    updateManager.onUpdateFailed(function () {})
                 }
             })
         }
@@ -33,16 +33,20 @@ App({
             ...this.globalData,
             ...jConf.conf
         }
+        this.globalData.appGoexpats.push({
+            api: "dev",
+            name: "Dev",
+            officialAccount: "Dev GoExpasts+"
+        })
 
         wx.setNavigationBarTitle({
             title: 'GoExpats',
         })
 
         //clear the cache
-        var api = wx.getStorageSync('api') || 'none'
+        var api = wx.getStorageSync('api')
         wx.clearStorageSync()
         wx.setStorageSync('api', api)
-        this.globalData.currentAPI = api.api
         this.globalData.currentIndexApi = api.index
 
         //check if share to force to link to the API
@@ -67,8 +71,10 @@ App({
                     api2.index = index
                 }
             });
+            console.log(api2)
             wx.setStorageSync('api', api2)
         }
+
         //check if it's a link to the old app
         else if (l.scene != '1001') {
             this.globalData.currentIndexApi = 0
@@ -94,7 +100,7 @@ App({
     },
 
 
-    ln(key, fnExec = function () { }, params = []) {
+    ln(key, fnExec = function () {}, params = []) {
         var l = require("/services/languageService.js")
         l._t(key, fnExec, params)
     },
@@ -109,12 +115,12 @@ App({
             base = jConf.conf.urlApi
         }
 
-        if (typeof app.globalData.currentAPI == 'undefined') {
-            app.globalData.currentAPI = 'none'
-        }
+        // if (typeof app.globalData.currentIndexApi == 'undefined') {
+        //     app.globalData.currentIndexApi].api = 'none'
+        // }
 
         //reload user if blacklisted
-        var successFn = function () { }
+        var successFn = function () {}
         if (typeof data.success == 'function') {
             successFn = data.success
         }
@@ -129,11 +135,16 @@ App({
         data.success = success2
 
         if (data.url == 'object=content&action=getLanguage&ln=en') {
-            data.url = base + 'index.php?option=com_goexpatsapi&' + data.url + '&session=' + app.globalData.session + '&api=' + app.globalData.currentAPI
+            data.url = base + 'index.php?option=com_goexpatsapi&' + data.url + '&session=' + app.globalData.session
             wx.request(data)
         } else
             user.getUser(function (userData) {
-                data.url = base + 'index.php?option=com_goexpatsapi&' + data.url + '&code=' + userData.wechatId + '&session=' + app.globalData.session + '&api=' + app.globalData.currentAPI
+
+                var api = 'none'
+                if (typeof app.globalData.currentIndexApi != 'undefined') {
+                    api = app.globalData.appGoexpats[app.globalData.currentIndexApi].api
+                }
+                data.url = base + 'index.php?option=com_goexpatsapi&' + data.url + '&code=' + userData.wechatId + '&session=' + app.globalData.session + '&api=' + api
                 wx.request(data)
             })
     },
@@ -225,21 +236,27 @@ App({
 
     modalError(content, redirect = false) {
         this.loading(false)
-        this.showModal({
-            title: "COMMON_ERROR",
-            content: content,
-            showCancel: false,
-            confirmText: 'MODAL_OK',
-            success: function () {
-                if (redirect) {
-                    wx.redirectTo({
-                        url: '../index/index',
-                    })
-                }
-            },
-        })
+        if (content != 'no api') {
+            this.showModal({
+                title: "COMMON_ERROR",
+                content: content,
+                showCancel: false,
+                confirmText: 'MODAL_OK',
+                success: function () {
+                    if (redirect) {
+                        wx.redirectTo({
+                            url: '../index/index',
+                        })
+                    }
+                },
+            })
+        } else if (redirect) {
+            wx.redirectTo({
+                url: '../index/index',
+            })
+        }
     },
-    getPath() {
+    getPath(apiForce = false) {
         var pages = getCurrentPages()
         var app = getApp()
         if (pages.length > 0) {
@@ -247,6 +264,12 @@ App({
             var path = page.route
 
             var hasAPI = false
+
+            var api = app.getApi()
+            if (!apiForce) {
+                api = apiForce
+            }
+
             if (Object.keys(page.options).length > 0) {
                 path += "?"
                 var options = Object.entries(page.options)
@@ -261,11 +284,11 @@ App({
                 }
                 //add the api if needed
                 if (!hasAPI) {
-                    path += '&api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api
+                    path += '&api=' + api
                 }
             } else {
                 //add the api
-                path += '?api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api
+                path += '?api=' + api
             }
             return path
         }
@@ -273,15 +296,9 @@ App({
     changeAPI(api, path = null) {
         var app = getApp()
         app.loading()
-        app.globalData.currentAPI = api
         app.globalData.askedLn = false
 
         wx.clearStorageSync('ln')
-
-        //get api index
-        if (api == 'dev') {
-            api = 'tianjin'
-        }
 
         var api2 = {
             api,
@@ -293,6 +310,7 @@ App({
                 api2.index = index
             }
         });
+
         wx.setStorageSync('api', api2)
 
         //reload user
@@ -300,13 +318,37 @@ App({
         var user = require('/services/user.js')
         user.login(userData => {
             if (path) {
+                if (path.substring(0, 1) != '/') {
+                    path = '/' + path
+                }
                 wx.reLaunch({
-                  url: path,
+                    url: path,
                 })
             } else {
                 app.refresh()
             }
         })
+    },
+    getApi() {
+        var app = getApp()
+        var api = 'none'
+        if (typeof app.globalData.currentIndexApi != 'undefined' && app.globalData.currentIndexApi != 'none') {
+            api = app.globalData.appGoexpats[app.globalData.currentIndexApi].api
+        }
+        return api
+    },
+
+    onLoad(options) {
+        var app = getApp()
+        if (typeof options.api != 'undefined') {
+            if (typeof app.globalData.currentIndexApi == 'undefined' ||
+                app.globalData.currentIndexApi == 'none' ||
+                app.globalData.appGoexpats[app.globalData.currentIndexApi].api != options.api) {
+                var path = app.getPath(options.api)
+
+                app.changeAPI(options.api, path)
+            }
+        }
     },
     globalData: {
         session: "",

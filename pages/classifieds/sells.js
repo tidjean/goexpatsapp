@@ -126,6 +126,9 @@ Page({
      */
     onLoad: function (options) {
         var that = this
+
+        app.onLoad(options)
+
         app.loading()
 
         if (app.globalData.currentIndexApi >= 0) {
@@ -133,7 +136,7 @@ Page({
                 appTitle: app.globalData.appGoexpats[app.globalData.currentIndexApi].name,
             })
         }
-        if (app.globalData.currentAPI == 'dev') {
+        if (app.globalData.appGoexpats[app.globalData.currentIndexApi].api == 'dev') {
             that.setData({
                 appTitle: 'Dev'
             })

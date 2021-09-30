@@ -41,7 +41,7 @@
 
              <view class="padding-sm">
                  <user user="{{ticket.contact.owner}}"></user>
-                 <button class="cu-btn bg-blue shadow margin-top" bindtap="ShowsearchUser" wx:if="{{isAdmin && ticket.claim == 'buy'}}"><text
+                 <button class="cu-btn bg-blue shadow margin-top" bindtap="ShowsearchUser" wx:if="{{isAdmin}}"><text
                          class="cuIcon-search"> Change User</text></button>
                  <view class="cu-modal {{displayUserSearch?'show':''}}" style="top:{{CustomBar}}px;" bindtap="onClose">
                      <view class="cu-dialog margin-bottom margin-top-xl" catchtap>

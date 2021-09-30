@@ -164,7 +164,7 @@ function create(ticket, fnExec = function () { }) {
         method: 'POST',
         success(res) {
             wx.uploadFile({
-                url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=ticket&action=addPicture&mid=' + res.data.obj.id + '&api=' + app.globalData.currentAPI,
+                url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=ticket&action=addPicture&mid=' + res.data.obj.id + '&api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api,
                 filePath: ticket.image[0],
                 name: 'file',
                 success: function (resP) {

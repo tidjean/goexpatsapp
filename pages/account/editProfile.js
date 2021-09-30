@@ -18,7 +18,7 @@ Page({
             success: function (res) {
                 var tempFilePaths = res.tempFilePaths
                 wx.uploadFile({
-                    url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=user&action=uploadImage&code=' + that.data.user.wechatId + '&api=' + app.globalData.currentAPI,
+                    url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=user&action=uploadImage&code=' + that.data.user.wechatId + '&api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api,
                     filePath: tempFilePaths[0],
                     name: 'file',
                     formData: {

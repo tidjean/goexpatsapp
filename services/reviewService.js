@@ -33,7 +33,7 @@ function postReview(data, fnExec = function() {}) {
 
                             //send to the server
                             uploadTask[i] = wx.uploadFile({
-                                url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=add&listing_id=' + returnData.return.id + '&review_id=' + returnData.id + '&user_id=' + userData.uid + '&type=review&i=' + i + '&api=' + app.globalData.currentAPI,
+                                url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=add&listing_id=' + returnData.return.id + '&review_id=' + returnData.id + '&user_id=' + userData.uid + '&type=review&i=' + i + '&api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api,
                                 filePath: images[i],
                                 name: 'file',
                                 success: function (res) {

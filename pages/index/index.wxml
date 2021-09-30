@@ -21,14 +21,12 @@
         </view>
         <view class="separator"></view>
 
-
-
         <scroll-view scroll-x class="menu margin-bottom bg-white text-gray padding-tb-sm">
             <navigator open-type="redirect" class="menu-item" url="/pages/places/places" hover-class="none">
                 <view class="peterIcon-places icon text-yellow"></view>
                 <ln key="MENU_PLACES"></ln>
             </navigator>
-            <navigator open-type="redirect" class="menu-item" url="/pages/arts/arts?type=2" hover-class="none">
+            <navigator open-type="redirect" class="menu-item" url="/pages/events/events" hover-class="none">
                 <view class="peterIcon-events icon text-yellow"></view>
                 <ln key="MENU_EVENTS"></ln>
             </navigator>
@@ -41,16 +39,18 @@
                 <view class="cuIcon-favorfill text-yellow icon"></view>
                 <ln class="" key="MENU_MY_FAVOTRIES_SHORT"></ln>
             </navigator>
-            <navigator open-type="redirect" class="menu-item" url="/pages/arts/arts?type=2" hover-class="none">
+            <navigator open-type="redirect" class="menu-item" url="/pages/reviews/reviews" hover-class="none">
                 <view class="peterIcon-reviews text-green icon"></view>
                 <ln key="MENU_REVIEWS"></ln>
             </navigator>
-            <navigator open-type="redirect" class="menu-item" url="/pages/arts/arts?type=2" hover-class="none">
+            <navigator open-type="redirect" class="menu-item"
+                url="/pages/page/iframe?url=https://tianjin.goexpats.com/wechat-groups-{{currentAPI}}"
+                hover-class="none">
                 <view class="peterIcon-groups text-green icon"></view>
                 <ln key="MENU_GROUPS"></ln>
             </navigator>
 
-            <navigator open-type="redirect" class="menu-item" url="/pages/arts/arts?type=2" hover-class="none">
+            <navigator open-type="redirect" class="menu-item" url="/pages/arts/arts?type=1" hover-class="none">
                 <view class="peterIcon-howto icon text-purple"></view>
                 <ln key="MENU_HOwTO"></ln>
             </navigator>
@@ -62,13 +62,13 @@
                 <view class="peterIcon-lifestyle icon text-purple"></view>
                 <ln key="MENU_LIFESTYLE"></ln>
             </navigator>
-            <navigator open-type="redirect" class="menu-item" url="/pages/arts/arts?type=3" hover-class="none">
+            <navigator open-type="redirect" class="menu-item" url="/pages/arts/arts?type=0" hover-class="none">
                 <view class="peterIcon-business icon text-purple"></view>
                 <ln key="MENU_BUSINESS"></ln>
             </navigator>
 
             <navigator open-type="redirect" class="menu-item"
-                url="/pages/classifieds/classifieds?friendship-language-sports-partner" hover-class="none">
+                url="/pages/classifieds/classifieds?type=friendship-language-sports-partner" hover-class="none">
                 <view class="peterIcon-personals icon text-red"></view>
                 <ln key="MENU_PERSONNALS"></ln>
             </navigator>
@@ -86,10 +86,11 @@
                 </view>
                 <view class="content">
                     <view class="text-grey">
-                        <text class="text-cut">{{officialAccount}}</text>
+                        <ln key="HOME_OFFICIAL_ACCOUNT_NAME_{{base}}"></ln>
                     </view>
                     <view class="text-gray text-sm flex">
-                        <ln key="HOME_FELLOW_US"><text class="cuIcon-safe text-green  margin-right-xs"></text></ln>
+                        <ln key="HOME_FELLOW_US_{{base}}"><text class="cuIcon-safe text-green  margin-right-xs"></text>
+                        </ln>
                     </view>
                 </view>
             </view>
@@ -127,12 +128,12 @@
                 <view>
                     <!-- <ticket wx:for="{{coupons}}" wx:key="id" wx:for-item="ticket" ticket='{{ticket}}'>
 					</ticket> -->
-                    <swiper class="card-swiper round-dot" indicator-dots="true" circular="true" autoplay="true"
+                    <swiper class="card-swiper round-dot" indicator-dots="true" circular="true" autoplayf="true"
                         interval="5000" duration="500" bindchange="cardSwiper" indicator-color="#8799a3"
                         indicator-active-color="#0081ff">
                         <swiper-item wx:for="{{coupons}}" wx:key="index" class="{{cardCur==index?'cur':''}}">
                             <view class="swiper-item">
-                                <ticket ticket='{{item}}'>
+                                <ticket ticket='{{item}}' home>
                                 </ticket>
                             </view>
                         </swiper-item>
@@ -143,7 +144,7 @@
             <gallery></gallery>
 
             <!-- FEED -->
-            <view class="cu-bar bg-white solid-bottom" wx:if='{{coupons.length > 0}}'>
+            <view class="cu-bar bg-white solid-bottom margin-top" wx:if='{{coupons.length > 0}}'>
                 <view class='action'>
                     <text class='cuIcon-titles text-orange '></text>
                     <ln key="HOME_FEED"></ln>
@@ -199,19 +200,12 @@
     <view class="cu-modal {{showAppsB?'show':''}}" bindtap="onClose">
         <view class="cu-dialog" catchtap>
             <view class="cu-list menu text-left">
-                <view class="cu-item arrow" bindtap="gotoApp" data-api="dev" wx:if="{{1 || user.isAdmin}}">
-                    <view class="content">
-                        <text class="cuIcon-apps text-blue"></text>
-                        <text class="text-gray">Dev GoExpats</text>
-                    </view>
-                </view>
-                <view class="cu-item arrow" wx:for="{{apps}}" wx:key="api" bindtap="gotoApp" data-api="{{item.api}}">
+                <view class="cu-item arrow" wx:for="{{apps}}" wx:key="api" bindtap="gotoApp" data-api="{{item.api}}" wx:if="{{item.api != 'dev' || user.isAdmin}}">
                     <view class="content">
                         <text class="cuIcon-apps text-blue"></text>
                         <text class="text-gray">{{item.name}} GoExpats</text>
                     </view>
                 </view>
-
             </view>
         </view>
     </view>

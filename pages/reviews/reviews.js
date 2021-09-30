@@ -13,7 +13,7 @@ Page({
     },
     goto: function (event) {
         app.navigate2({
-            url: '../places/place?id=' + event.currentTarget.dataset.id
+            url: '/pages/page/go?id=' + event.currentTarget.dataset.id
         })
     },
     addReview: function () {
@@ -25,6 +25,8 @@ Page({
      * 生命周期函数--监听页面加载
      */
     onLoad: function (options) {
+        app.onLoad(options)
+
         var that = this
         app.loading()
 

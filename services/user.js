@@ -1,6 +1,6 @@
 var app = getApp()
 
-function login(fnExec = function () {}) {
+function login(fnExec = function () { }) {
     app.globalData.askUser = true
     var session = ''
     if (app.globalData.session == '') {
@@ -16,12 +16,11 @@ function login(fnExec = function () {}) {
                 type: 'gcj02',
                 isHighAccuracy: true,
                 complete: function (resLocation) {
-
-                    if (typeof app.globalData.currentAPI == 'undefined' || app.globalData.currentAPI == 'none') {
+                    if (typeof app.globalData.currentIndexApi == 'undefined' || app.globalData.currentIndexApi == 'none') {
                         var placeService = require('./placeService.js')
                         placeService.getAddressFromGeo(resLocation, r => {
                             if (app.globalData.development) {
-                                app.globalData.currentAPI = 'dev'
+                                app.globalData.appGoexpats[app.globalData.currentIndexApi].api = 'dev'
                                 wx.showModal({
                                     confirmText: 'OK',
                                     content: r.province,
@@ -31,31 +30,30 @@ function login(fnExec = function () {}) {
                             } else {
                                 switch (r.province) {
                                     case '天津市':
-                                        app.globalData.currentAPI = 'tianjin'
+                                        app.changeAPI('tianjin', app.getPath())
                                         break;
-                                    case '陕西':
-                                        app.globalData.currentAPI = 'xian'
-                                        app.refresh()
+                                    case '陕西省':
+                                        app.changeAPI('xian', app.getPath())
                                         break;
-                                    case '青岛市':
-                                        app.globalData.currentAPI = 'qingdao'
-                                        app.refresh()
+                                    case '山东省':
+                                        app.changeAPI('qingdao', app.getPath())
                                         break;
-                                    case '广西壮族自治区 ':
-                                        app.globalData.currentAPI = 'nanning'
-                                        app.refresh()
+                                    case '广西壮族自治区':
+                                        app.changeAPI('nanning', app.getPath())
+                                        break;
+                                    case '湖南省':
+                                        app.changeAPI('changsha', app.getPath())
                                         break;
                                     default:
-                                        app.globalData.currentAPI = 'none'
+                                        app.globalData.currentIndexApi = 'none'
                                         var path = app.getPath()
-                                        if (path != '/pages/index/index') {
+                                        if (!path.includes('pages/index/index')) {
                                             wx.redirectTo({
                                                 url: '/pages/index/index',
                                             })
                                         }
                                         break;
                                 }
-                                app.changeAPI(app.globalData.currentAPI, app.getPath())
                             }
                         })
                     }
@@ -65,14 +63,18 @@ function login(fnExec = function () {}) {
                         location: resLocation
                     }
                     //get info from api
+                    var api = 'none'
+                    if (typeof app.globalData.currentIndexApi != 'undefined') {
+                        api = app.globalData.appGoexpats[app.globalData.currentIndexApi].api
+                    }
                     wx.request({
-                        url: app.globalData.urlApi + 'index.php?option=com_goexpatsapi&object=user&action=get&session=' + session + '&api=' + app.globalData.currentAPI,
+                        url: app.globalData.urlApi + 'index.php?option=com_goexpatsapi&object=user&action=get&session=' + session + '&api=' + api,
                         method: 'POST',
                         data: data,
                         success: function (res2) {
                             var tmp = []
 
-                            if (typeof res2.data == 'string') {
+                            if (typeof res2.data == 'string' || res2.data.success == false) {
                                 app.user = {
                                     nickName: 'nouser',
                                     wechatId: 'undefFined',
@@ -84,7 +86,7 @@ function login(fnExec = function () {}) {
                                 }
                                 app.globalData.askUser = false
                                 fnExec(app.user)
-                            } else if (res2.data.obj.account == 'blacklist') {
+                            } else if (typeof res2.data.obj != 'undefined' && res2.data.obj.account == 'blacklist') {
                                 app.user = {
                                     account: 'blacklisted',
                                     uid: 1,
@@ -166,7 +168,7 @@ function makeSession(length = 16) {
     return text
 }
 
-function getUser(fnExec = function () {}) {
+function getUser(fnExec = function () { }) {
     var app = getApp()
     var user = app.user
 
@@ -185,49 +187,52 @@ function getUser(fnExec = function () {}) {
     }
 }
 
-function getHongbao(uid, openId) {}
+function getHongbao(uid, openId) { }
 
 function createAccount(userData) {
-    // getUser(function (userData) {
-    var data = {
-        code: userData.code,
-        alias: userData.nickName,
-        img: userData.avatarUrl
-    }
-    app.loading()
-    app.callApi({
-        url: 'object=user&action=create',
-        method: 'POST',
-        data: data,
-        success: function (res) {
-            app.loading(false)
-            if (res.data.success == true) {
-                wx.showToast({
-                    title: 'Success!',
-                    icon: 'success',
-                    duration: 2000,
-                    success: function () {
-                        app.user = null
-                        var page = getCurrentPages()[getCurrentPages().length - 1]
-                        var url = '/' + page.route + '?'
-                        for (var o in page.options) {
-                            url += o + '=' + page.options[o] + '&'
-                        }
-
-                        wx.redirectTo({
-                            url,
-                        })
-                    }
-                })
-            } else {
-                app.modalError(res.data.message)
+    wx.login({
+        success: function (resL) {
+            var code = resL.code
+            var data = {
+                code: code,
+                alias: userData.nickName,
+                img: userData.avatarUrl
             }
-        },
-        fail: function () {
-            app.loading(false)
+            app.loading()
+            app.callApi({
+                url: 'object=user&action=create',
+                method: 'POST',
+                data: data,
+                success: function (res) {
+                    app.loading(false)
+                    if (res.data.success == true) {
+                        wx.showToast({
+                            title: 'Success!',
+                            icon: 'success',
+                            duration: 2000,
+                            success: function () {
+                                app.user = null
+                                var page = getCurrentPages()[getCurrentPages().length - 1]
+                                var url = '/' + page.route + '?'
+                                for (var o in page.options) {
+                                    url += o + '=' + page.options[o] + '&'
+                                }
+
+                                wx.redirectTo({
+                                    url,
+                                })
+                            }
+                        })
+                    } else {
+                        app.modalError(res.data.message + '55555')
+                    }
+                },
+                fail: function () {
+                    app.loading(false)
+                }
+            })
         }
     })
-    // })
 }
 
 function getUnreadNotification() {
@@ -260,7 +265,7 @@ function getUnreadNotification() {
     // }
 }
 
-function getShop(uid, fnExec = function () {}) {
+function getShop(uid, fnExec = function () { }) {
     app.callApi({
         url: 'object=classified&action=getShop&uid=' + uid,
         success: function (res) {
@@ -273,7 +278,7 @@ function getShop(uid, fnExec = function () {}) {
     })
 }
 
-function userGetNbNotification(fnExec = function () {}) {
+function userGetNbNotification(fnExec = function () { }) {
     getUser(userData => {
         if (userData.account == 'registered') {
             app.callApi({
@@ -295,7 +300,7 @@ function userGetNbNotification(fnExec = function () {}) {
     })
 }
 
-function getNotification(fnExec = function () {}) {
+function getNotification(fnExec = function () { }) {
     app.callApi({
         url: 'object=user&action=getNotification',
         success: function (res) {
@@ -308,7 +313,7 @@ function getNotification(fnExec = function () {}) {
     })
 }
 
-function getCOntactClassfied(fnExec = function () {}) {
+function getCOntactClassfied(fnExec = function () { }) {
     app.callApi({
         url: 'object=user&action=getCOntactClassfied',
         success: function (res) {
@@ -318,7 +323,7 @@ function getCOntactClassfied(fnExec = function () {}) {
     })
 }
 
-function getMyStuff(fnExec = function () {}) {
+function getMyStuff(fnExec = function () { }) {
     app.callApi({
         url: 'object=classified&action=getMyStuff',
         success: function (res) {
@@ -328,7 +333,7 @@ function getMyStuff(fnExec = function () {}) {
     })
 }
 
-function getAmountMoney(fnExec = function () {}) {
+function getAmountMoney(fnExec = function () { }) {
     app.callApi({
         url: 'object=wallet&action=getAmountAvailable',
         success: function (res) {
@@ -338,7 +343,7 @@ function getAmountMoney(fnExec = function () {}) {
     })
 }
 
-function withdraw(fnExec = function () {}) {
+function withdraw(fnExec = function () { }) {
     app.loading()
     app.callApi({
         url: 'object=wallet&action=withdraw',
@@ -371,7 +376,7 @@ function withdraw(fnExec = function () {}) {
 }
 
 
-function search(query, fnExec = function () {}) {
+function search(query, fnExec = function () { }) {
     app.loading()
     app.callApi({
         url: 'object=user&action=search&q=' + query,
@@ -384,7 +389,7 @@ function search(query, fnExec = function () {}) {
     })
 }
 
-function getContent(id, fnExec = function () {}) {
+function getContent(id, fnExec = function () { }) {
     app.loading()
     app.callApi({
         url: 'object=user&action=getContent&id=' + id,

@@ -31,6 +31,8 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad: function (options) {
+        app.onLoad(options)
+
         this.setData({
             query: options.q
         })
