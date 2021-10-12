@@ -56,6 +56,10 @@ App({
 
             var api = l.query.api
 
+            if (api == 'false') {
+                api = 'tianjin'
+            }
+
             //get api index
             if (api == 'dev') {
                 api = 'tianjin'
@@ -71,7 +75,6 @@ App({
                     api2.index = index
                 }
             });
-            console.log(api2)
             wx.setStorageSync('api', api2)
         }
 
@@ -266,7 +269,7 @@ App({
             var hasAPI = false
 
             var api = app.getApi()
-            if (!apiForce) {
+            if (apiForce) {
                 api = apiForce
             }
 
@@ -274,12 +277,15 @@ App({
                 path += "?"
                 var options = Object.entries(page.options)
                 for (var i = 0; i < options.length; i++) {
+                    if (options[i][0] == 'api') {
+                        hasAPI = true
+                        if (options[i][1] == 'false'){
+                            options[i][1] = 'tianjin'
+                        }
+                    }
                     path += options[i][0] + '=' + options[i][1]
                     if (i < options.length - 1) {
                         path += '&'
-                    }
-                    if (options[i][0] == 'api') {
-                        hasAPI = true
                     }
                 }
                 //add the api if needed
@@ -344,6 +350,10 @@ App({
             if (typeof app.globalData.currentIndexApi == 'undefined' ||
                 app.globalData.currentIndexApi == 'none' ||
                 app.globalData.appGoexpats[app.globalData.currentIndexApi].api != options.api) {
+                if (options.api == 'false') {
+                    options.api = 'tianjin'
+                }
+
                 var path = app.getPath(options.api)
 
                 app.changeAPI(options.api, path)

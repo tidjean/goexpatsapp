@@ -1,3 +1,4 @@
+var app = getApp()
 var listingService = require('../../services/listingService.js')
 
 Page({

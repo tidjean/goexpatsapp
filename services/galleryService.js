@@ -18,12 +18,24 @@ function getMaxnb_views(fnExec = function () {}) {
 
 function add(a, fnExec = function () {}) {
     app.loading()
+    app.callApi({
+        url: 'object=gallery&action=add',
+        method: "POST",
+        data: a,
+        success(res) {
+            app.loading(false)
+            fnExec(res.obj)
+        }
+    })
+}
+
+function previewFile(media, fnExec = function () {}) {
+    app.loading()
     userService.getUser(function (userData) {
         wx.uploadFile({
-            url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=gallery&action=add&code=' + userData.wechatId + '&api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api,
-            filePath: a.media, //文件临时路径
+            url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=gallery&action=previewFile&code=' + userData.wechatId + '&api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api,
+            filePath: media, //文件临时路径
             name: 'file',
-            formData: a,
             header: {
                 'Content-Type': 'multipart/form-data;charset=utf-8'
             },
@@ -264,9 +276,10 @@ function refund(pid, fnExec = function () {}) {
         }
     })
 }
-function deleteBanner(id,  fnExec = function () {}) {
+
+function deleteBanner(id, fnExec = function () {}) {
     app.callApi({
-        url: 'object=gallery&action=delete&id=' + id ,
+        url: 'object=gallery&action=delete&id=' + id,
         success: function (res) {
             if (res.data.success) {
                 app.loading(false)
@@ -293,3 +306,4 @@ module.exports.initAdd = initAdd
 module.exports.editPeriod = editPeriod
 module.exports.renew = renew
 module.exports.refund = refund
+module.exports.previewFile = previewFile

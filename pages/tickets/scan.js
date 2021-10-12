@@ -10,7 +10,6 @@ Page({
 
     },
     scan() {
-        console.log('scanned')
         wx.scanCode({
             onlyFromCamera: true,
             success: function (res) {

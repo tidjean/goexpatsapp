@@ -154,7 +154,7 @@
                 <place index wx:if="{{f.ctype == 'place'}}" art="{{f}}"></place>
                 <classified index wx:elif="{{f.ctype == 'classified'}}" art="{{f}}"></classified>
                 <art index wx:elif="{{f.ctype == 'article'}}" art="{{f}}"></art>
-                <review index click border wx:elif="{{f.ctype == 'review'}}" art="{{f}}"></review>
+                <review index="{{true}}" click border wx:elif="{{f.ctype == 'review'}}" art="{{f}}"></review>
                 <event art="{{f}}" wx:elif="{{f.ctype == 'event'}}"></event>
                 <view wx:if="{{false}}"></view>
 

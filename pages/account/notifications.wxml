@@ -18,10 +18,10 @@
 	<view class="separator"></view>
 	<view wx:for="{{notifications}}" wx:key="id" wx:for-item="art" bindtap="goNotificaion" data-id="{{art.lid}}"
 		data-type="{{art.type}}" class="padding-lr">
-		<view><ln key="{{art.title}}"></ln> <view wx:if="{{art.status < 2}}" class="cu-tag round bg-red sm margin-left-sm">new</view>
+		<view>{{art.title}}<view wx:if="{{art.status < 2}}" class="cu-tag round bg-red sm margin-left-sm">new</view>
 		</view>
 		<view class="text-sm text-gray"> {{art.date}}</view>
-		<view><ln key="{{art.message}}"></ln></view>
+		<view>{{art.message}}"</view>
 		<view wx:if="{{art.support}}" catchtap="redirectSupport">
 			<text class="cuIcon-messagefill text-green text-sm"></text>
 			<ln key="NOTIFICATION_CHAT_DIRECT"></ln>

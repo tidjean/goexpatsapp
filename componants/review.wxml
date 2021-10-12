@@ -4,7 +4,7 @@
 		<swiper class="screen-swiper  square-dot" indicator-dots="true" indicator-color="#fff"
 			indicator-active-color="#ccc">
 			<swiper-item wx:for="{{art.pictures}}" wx:for-item="picture" wx:key="*this"
-				data-index="{{index}}">
+				data-index="{{index}}" catchtap="showPicture">
 				<image class="imagesR" mode="aspectFill" src="{{picture}}"></image>
 			</swiper-item>
 		</swiper>

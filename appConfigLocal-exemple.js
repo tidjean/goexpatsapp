@@ -1,6 +1,6 @@
 var conf = {
     "appId": "wx57d2f234802d3fda",
-    "urlApi": "https://tianjin.goexpats.com/",
+    "urlApi": "https://dev.goexpats.com/",
     "imagePath": "images/",
     "subDomain": "tianjin",
     "title": "Tianjin",

@@ -253,7 +253,7 @@
                 </view>
                 <view bindtap="goHowto" class="menu-item">
                     <view class="peterIcon-howto icon text-purple"></view>
-                    <ln key="MENU_HOwTO"></ln>
+                    <ln key="MENU_HOWTO"></ln>
                 </view>
                 <view bindtap="goWhat" class="menu-item">
                     <view class="peterIcon-whatsup icon text-purple"></view>

@@ -163,7 +163,6 @@ Page({
                     app.callApi({
                         url: 'object=content&action=remove&id=' + that.data.event.id,
                         success: function (res) {
-                            console.log('res', res)
                             app.ln("MODAL_SUCCESS", str => {
                                 wx.showToast({
                                     title: str,

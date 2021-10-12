@@ -119,11 +119,12 @@ Page({
             success(res) {
                 var check = app.checkImageExtension(res.tempFilePaths[0])
                 if (check) {
-                    that.data.a.media = res.tempFilePaths[0]
-                    that.data.a.mediaType = 'image'
-                    that.data.a.media = res.tempFilePaths[0]
-                    that.setData({
-                        a: that.data.a
+                    galleryService.previewFile(res.tempFilePaths[0], r => {
+                        that.data.a.media = r.path
+                        that.data.a.mediaType = 'image'
+                        that.setData({
+                            a: that.data.a
+                        })
                     })
                     that.onClose()
                 } else {
@@ -147,11 +148,15 @@ Page({
             compressed: false,
             sourceType: ['album'],
             success(res) {
-                console.log(res)
                 var check = app.checkVideoExtension(res.tempFilePath)
                 if (check) {
-                    that.data.a.media = res.tempFilePath
-                    that.data.a.mediaType = 'video'
+                    galleryService.previewFile(res.tempFilePath, r => {
+                        that.data.a.media = r.path
+                        that.data.a.mediaType = 'video'
+                        that.setData({
+                            a: that.data.a
+                        })
+                    })
                 } else {
                     wx.showModal({
                         title: 'Incorrect format',
@@ -160,9 +165,6 @@ Page({
                         confirmText: "OK",
                     })
                 }
-                that.setData({
-                    a: that.data.a
-                })
             }
         })
     },

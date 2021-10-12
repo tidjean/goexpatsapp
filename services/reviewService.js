@@ -1,8 +1,9 @@
 var app = getApp()
 
-function postReview(data, fnExec = function() {}) {
+function postReview(data, fnExec = function () {}) {
     var app = getApp()
     var user = require('./user.js')
+
     app.loading()
 
     if (typeof data.rid && data.rid > 0) {

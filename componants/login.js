@@ -44,7 +44,7 @@ Component({
                             title: 'MODAL_ERROR',
                             success: () => {
                                 wx.previewImage({
-                                    urls: [app.globalData.urlApi + 'components/com_goexpatsapi/dist/pictures/mike_' + app.globalData.appGoexpats[app.globalData.currentIndexApi].name + '.png']
+                                    urls: [app.globalData.urlApi + 'components/com_goexpatsapi/dist/pictures/mike_' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api + '.png']
                                 })
                             },
                         })
@@ -142,7 +142,7 @@ Component({
         }
     },
     ready() {
-        var that = this
+
         if (wx.getUserProfile) {
             this.setData({
                 canIUseGetUserProfile: true

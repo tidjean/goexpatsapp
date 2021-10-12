@@ -15,7 +15,7 @@ Page({
             web: "ADDLISTING_WEB",
             back: "COMMON_BACK",
         },
-        showButton:true
+        showButton: true
     },
 
     inputChange(e) {
@@ -25,22 +25,32 @@ Page({
     },
     validEvent3: function () {
         this.setData({
-            showButton:false
+            showButton: false
         })
-        var s = wx.getStorageSync('dataPost')
-        if (typeof s.id != 'undefined' && s.id > 0) {
-            eventService.edit(() => {
-                wx.reLaunch({
-                    url: '/pages/addListing/marketing?type=event&id=' + s.id
-                })
-            })
-        } else {
-            eventService.add((r) => {
-                wx.reLaunch({
-                    url: '/pages/addListing/marketing?type=event&id=' + r.obj.id
-                })
-            })
-        }
+        var tmplIds = [app.globalData.subscription['accept'],
+            app.globalData.subscription['rejected'],
+            app.globalData.subscription['message']
+        ]
+
+        wx.requestSubscribeMessage({
+            tmplIds,
+            complete: function () {
+                var s = wx.getStorageSync('dataPost')
+                if (typeof s.id != 'undefined' && s.id > 0) {
+                    eventService.edit(() => {
+                        wx.reLaunch({
+                            url: '/pages/addListing/marketing?type=event&id=' + s.id
+                        })
+                    })
+                } else {
+                    eventService.add((r) => {
+                        wx.reLaunch({
+                            url: '/pages/addListing/marketing?type=event&id=' + r.obj.id
+                        })
+                    })
+                }
+            }
+        })
     },
     back() {
         wx.navigateBack({

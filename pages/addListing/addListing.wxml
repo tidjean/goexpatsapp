@@ -543,15 +543,11 @@
 
         <view wx:if="{{s.type == 'review'}}">
             <!-- REVIEW -->
-            <bulle wx:if="{{s.isReview || s.ref.isReview}}" title1="ADDLISTING_RATING">
-                <!-- <wux-cell-group>
-                    <wux-cell class="text-center" hover-class="none"> -->
+            <bulle wx:if="{{s.isReview}}" title1="ADDLISTING_RATING">
                 <view class="text-center">
                     <wux-rater slot="footer" max="5" allow-touch-move allow-clear value="{{ s.rating }}"
                         data-name="quality" bind:change="bindchangeStars" class="margin-auto" controlled />
                 </view>
-                <!-- </wux-cell> -->
-                <!-- </wux-cell-group> -->
             </bulle>
 
             <bulle title1="ADDLISTING_ALIAS_TITLE">
@@ -572,7 +568,7 @@
             <button form-type='submit' class="cu-btn round bg-blue response" wx:if="{{s.type != 'review'}}">
                 <ln key="COMMON_NEXT"></ln> 1/2
             </button>
-            <button form-type='submit' class="cu-btn round bg-blue response" wx:else>
+            <button form-type='submit' bindtap="postReview" class="cu-btn round bg-blue response" wx:else>
                 <ln key="ADDLISTING_POST_REVIEW"></ln>
             </button>
         </view>

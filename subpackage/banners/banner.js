@@ -257,7 +257,6 @@ Page({
                 wx.getFileInfo({
                     filePath: res.tempFilePath,
                     success: (result) => {
-                        console.log(result)
                         if (result.size > 1500000) {
                             app.modalError("BANNER_VIDEO_TOO_BIG")
                         } else {

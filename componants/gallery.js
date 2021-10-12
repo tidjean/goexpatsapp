@@ -54,7 +54,6 @@ Component({
                 }
                 wx.navigateToMiniProgram(p)
             } else {
-                console.log(this.data.gal.link)
                 app.navigate2({
                     url: this.data.gal.link
                 })
@@ -105,15 +104,6 @@ Component({
                     })
                 }
             })
-        } else {
-            // var gal = {
-            //     title: that.data.title,
-            //     media: that.data.media
-            // }
-            // console.log('gal,', gal)
-            // that.setData({
-            //     gal
-            // })
         }
     }
 })

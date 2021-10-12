@@ -69,9 +69,6 @@ Page({
                         })
                     }
                 }
-            },
-            complete(res) {
-                console.log(res)
             }
         })
     },

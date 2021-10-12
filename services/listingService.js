@@ -1,6 +1,7 @@
 var app = getApp()
+var user = require('../services/user.js')
 
-function get(id, fnExec = function () { }) {
+function get(id, fnExec = function () {}) {
     app.loading()
     app.callApi({
         url: 'object=listing&action=get&id=' + id,
@@ -11,7 +12,7 @@ function get(id, fnExec = function () { }) {
     })
 }
 
-function getModeration(fnExec = function () { }) {
+function getModeration(fnExec = function () {}) {
     app.callApi({
         url: 'object=listing&action=getModeration',
         success: function (res) {
@@ -23,29 +24,44 @@ function getModeration(fnExec = function () { }) {
 
 function claim(lid, text) {
     app.loading()
-    app.callApi({
-        url: 'object=content&action=claim&id=' + lid,
-        method: 'POST',
-        data: {
-            text: text
-        },
-        success: function (res) {
-            app.loading(false)
-            if (res.data.success) {
-                app.showModal({
-                    title: 'MODAL_SUCCESS',
-                    content: "MODAL_CLAIM_SUBMITTED",
-                    showCancel: false,
-                    confirmText: "MODAL_OK"
-                })
-            } else {
-                app.modalError(res.data.message)
-            }
+    user.getUser(userData => {
+        if (userData.account != 'registered'){
+            app.modalError('CLAIM_NEED_LOGIN')
         }
+        app.callApi({
+            url: 'object=content&action=claim&id=' + lid,
+            method: 'POST',
+            data: {
+                text: text
+            },
+            success: function (res) {
+                app.loading(false)
+
+                var tmplIds = [
+                    app.globalData.subscription['accept'],
+                    app.globalData.subscription['rejected'],
+                ]
+                wx.requestSubscribeMessage({
+                    tmplIds,
+                    complete: function () {
+                        if (res.data.success) {
+                            app.showModal({
+                                title: 'MODAL_SUCCESS',
+                                content: "MODAL_CLAIM_SUBMITTED",
+                                showCancel: false,
+                                confirmText: "MODAL_OK"
+                            })
+                        } else {
+                            app.modalError(res.data.message)
+                        }
+                    }
+                })
+            }
+        })
     })
 }
 
-function moderateClaim(claimId, status, fnExec = function () { }) {
+function moderateClaim(claimId, status, fnExec = function () {}) {
     app.loading()
     app.callApi({
         url: 'object=content&action=moderateClaim&id=' + claimId + "&status=" + status,
@@ -60,7 +76,7 @@ function moderateClaim(claimId, status, fnExec = function () { }) {
     })
 }
 
-function moderation(id, state, fnExec = function () { }) {
+function moderation(id, state, fnExec = function () {}) {
     app.loading()
     app.callApi({
         url: 'object=listing&action=changeState&id=' + id + '&state=' + state,
@@ -75,7 +91,7 @@ function moderation(id, state, fnExec = function () { }) {
     })
 }
 
-function search(query, fnExec = function () { }) {
+function search(query, fnExec = function () {}) {
     app.loading()
     app.callApi({
         url: 'object=content&action=search&q=' + query,

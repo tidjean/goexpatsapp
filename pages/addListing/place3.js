@@ -19,7 +19,7 @@ Page({
             workingHours: "ADDLISTING_WORKING_HOURS",
             back: "COMMON_BACK"
         },
-        showButton:true
+        showButton: true
     },
 
     inputChange(e) {
@@ -28,24 +28,37 @@ Page({
         wx.setStorageSync('dataPost', s)
     },
     validPlace3: function () {
-        app.loading()
         var that = this
+        
         this.setData({
-            showButton:false
+            showButton: false
         })
-        if (typeof this.data.s.id != 'undefined' && this.data.s.id > 0) {
-            placeService.edit(() => {
-                wx.reLaunch({
-                    url: '/pages/addListing/marketing?type=place&id=' + that.data.s.id
-                })
-            })
-        } else {
-            placeService.add(r => {
-                wx.reLaunch({
-                    url: '/pages/addListing/marketing?type=place&id=' + r.id
-                })
-            })
-        }
+
+        var tmplIds = [app.globalData.subscription['accept'],
+            app.globalData.subscription['rejected'],
+            app.globalData.subscription['message']
+        ]
+
+        wx.requestSubscribeMessage({
+            tmplIds,
+            complete: function () {
+                app.loading()
+
+                if (typeof that.data.s.id != 'undefined' && that.data.s.id > 0) {
+                    placeService.edit(() => {
+                        wx.reLaunch({
+                            url: '/pages/addListing/marketing?type=place&id=' + that.data.s.id
+                        })
+                    })
+                } else {
+                    placeService.add(r => {
+                        wx.reLaunch({
+                            url: '/pages/addListing/marketing?type=place&id=' + r.id
+                        })
+                    })
+                }
+            }
+        })
     },
     back() {
         wx.navigateBack({

@@ -27,8 +27,8 @@ Component({
      */
     data: {
         art: {},
-        showShareMenu:false,
-        card:{
+        showShareMenu: false,
+        card: {
             isCard: true,
             path: '',
             type: 'review'
@@ -39,6 +39,17 @@ Component({
      * Component methods
      */
     methods: {
+        showPicture(e) {
+            var that = this
+            if (!that.data.index){
+                var index = e.currentTarget.dataset.index
+                wx.previewImage({
+                    urls: that.data.art.pictures,
+                    current:  that.data.art.pictures[index],
+                    showmenu: true,
+                })
+            }
+        },
         click: function () {
             if (this.data.click) {
                 app.navigate2({
@@ -66,7 +77,7 @@ Component({
                 content: 'MODAL_ARE_YOU_SURE',
                 showCancel: true,
                 cancelText: "MODAL_NO",
-                            confirmText: "MODAL_YES",
+                confirmText: "MODAL_YES",
                 confirmColor: '',
                 success: function (res) {
                     if (res.confirm) {
@@ -112,15 +123,15 @@ Component({
                 },
             })
         },
-        share(){
+        share() {
             var that = this
-            var path =  '/pages/page/go?id=' + that.data.art.idListing + '&cardId=' + that.data.art.id + '&api=' + app.getApi()
+            var path = '/pages/page/go?id=' + that.data.art.idListing + '&cardId=' + that.data.art.id + '&api=' + app.getApi()
             that.data.card.path = path
             that.data.card.title = 'Review: ' + that.data.art.titleListing
             that.data.card.img = that.data.art.pictures[0]
 
             that.setData({
-                showShareMenu:true,
+                showShareMenu: true,
                 card: that.data.card
             })
         },

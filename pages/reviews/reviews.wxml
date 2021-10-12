@@ -11,6 +11,6 @@
     <gallery></gallery>
 
     <view class="art-list">
-        <review wx:for="{{reviews}}" wx:key="*this" wx:for-item="review" art="{{review}}" data-id="{{review.idListing}}" bindtap="goto"></review>
+        <review wx:for="{{reviews}}" wx:key="*this" wx:for-item="review" art="{{review}}" data-id="{{review.idListing}}" bindtap="goto" index="{{true}}"></review>
     </view>
 </view>

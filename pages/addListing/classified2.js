@@ -15,10 +15,9 @@ Page({
             web: "ADDLISTING_WEB",
             back: "COMMON_BACK"
         },
-        showButton:true
+        showButton: true
     },
     inputChange(e) {
-        var that = this
         var s = wx.getStorageSync('dataPost')
         s[e.currentTarget.dataset.name] = e.detail.value
         wx.setStorageSync('dataPost', s)
@@ -35,7 +34,7 @@ Page({
             l._t(item[1], r => {
                 var ln = that.data.ln
                 ln[item[0]] = r
-                this.setData({
+                that.setData({
                     ln
                 })
             })
@@ -63,66 +62,76 @@ Page({
     submit: function (e) {
         app.loading()
         var that = this
-        this.setData({
-            showButton:false
+        that.setData({
+            showButton: false
         })
         user.getUser(function (userData) {
             //send the request
             var url = 'object=classified&action=add'
             var s = wx.getStorageSync("dataPost")
 
-            app.callApi({
-                url: url,
-                data: s,
-                method: 'POST',
-                success: function (res) {
-                    if (res.data.success) {
-                        //upload the images if there is some
-                        var images = wx.getStorageSync('images')
+            var tmplIds = [app.globalData.subscription['accept'],
+                app.globalData.subscription['rejected'],
+                app.globalData.subscription['message']
+            ]
 
-                        if (images.length > 0) {
-                            wx.removeStorageSync('images')
-                            var type = '';
-                            type = 'listing';
+            wx.requestSubscribeMessage({
+                tmplIds,
+                complete: function () {
+                    app.callApi({
+                        url: url,
+                        data: s,
+                        method: 'POST',
+                        success: function (res) {
+                            if (res.data.success) {
+                                //upload the images if there is some
+                                var images = wx.getStorageSync('images')
 
-                            var uploadTask = [];
-                            var countUpFinished = 0
-                            var totalCount = images.length
-                            for (var i = 0; i < images.length; i++) {
+                                if (images.length > 0) {
+                                    wx.removeStorageSync('images')
+                                    var type = '';
+                                    type = 'listing';
 
-                                //send to the server
-                                uploadTask[i] = wx.uploadFile({
-                                    url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=add&listing_id=' + res.data.obj.id + '&user_id=' + userData.uid + '&type=' + type + '&api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api,
-                                    filePath: images[i],
-                                    name: 'file',
-                                    success: function (resImg) {
-                                        var data = JSON.parse(resImg.data)
-                                        if (data.success == false) {
-                                            app.modalError(data.message)
-                                        }
-                                        countUpFinished++
-                                        if (countUpFinished == totalCount) {
-                                            app.loading(false)
-                                            wx.reLaunch({
-                                                url: '/pages/addListing/marketing?type=classified&id=' + res.data.obj.id
-                                            })
-                                        }
+                                    var uploadTask = [];
+                                    var countUpFinished = 0
+                                    var totalCount = images.length
+                                    for (var i = 0; i < images.length; i++) {
+
+                                        //send to the server
+                                        uploadTask[i] = wx.uploadFile({
+                                            url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=add&listing_id=' + res.data.obj.id + '&user_id=' + userData.uid + '&type=' + type + '&api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api,
+                                            filePath: images[i],
+                                            name: 'file',
+                                            success: function (resImg) {
+                                                var data = JSON.parse(resImg.data)
+                                                if (data.success == false) {
+                                                    app.modalError(data.message)
+                                                }
+                                                countUpFinished++
+                                                if (countUpFinished == totalCount) {
+                                                    app.loading(false)
+                                                    wx.reLaunch({
+                                                        url: '/pages/addListing/marketing?type=classified&id=' + res.data.obj.id
+                                                    })
+                                                }
+                                            }
+                                        })
                                     }
-                                })
+                                } else {
+                                    app.loading(false)
+                                    wx.reLaunch({
+                                        url: '/pages/addListing/marketing?type=classified&id=' + res.data.obj.id
+                                    })
+                                }
+                            } else {
+                                app.loading(false)
+                                app.modalError(res.data.message)
                             }
-                        } else {
-                            app.loading(false)
-                            wx.reLaunch({
-                                url: '/pages/addListing/marketing?type=classified&id=' + res.data.obj.id
-                            })
-                        }
-                    } else {
-                        app.loading(false)
-                        app.modalError(res.data.message)
-                    }
-                },
-                fail: function (res) { },
-                complete: function (res) { },
+                        },
+                        fail: function (res) {},
+                        complete: function (res) {},
+                    })
+                }
             })
         })
     },

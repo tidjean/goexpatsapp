@@ -26,7 +26,7 @@ Component({
      * Component methods
      */
     methods: {
-        goTicket: function() {
+        goTicket: function () {
             var that = this
             if (that.data.ticket.id > 0) {
                 if (that.data.ticket.claim == false) {
@@ -40,22 +40,26 @@ Component({
                 }
             }
         },
-        showQr: function() {
+        showQr: function () {
             var that = this
-            user.getUser(function(userData) {
+            user.getUser(function (userData) {
                 if (userData.account == 'registered') {
                     switch (that.data.ticket.claim) {
                         case "buy":
-                            var max = that.data.ticket.left
-                            if (that.data.ticket.left == 'Unlimited') {
-                                max = 9999
-                            }
-                            if (that.data.ticket.left > 0 || that.data.ticket.left == 'Unlimited') {
-                                that.setData({
-                                    max,
-                                    nbTicket: 1,
-                                    showBuyNumber: true
-                                })
+                            if (that.data.home) {
+                                that.goTicket()
+                            } else {
+                                var max = that.data.ticket.left
+                                if (that.data.ticket.left == 'Unlimited') {
+                                    max = 9999
+                                }
+                                if (that.data.ticket.left > 0 || that.data.ticket.left == 'Unlimited') {
+                                    that.setData({
+                                        max,
+                                        nbTicket: 1,
+                                        showBuyNumber: true
+                                    })
+                                }
                             }
                             break;
                         case "claim":
@@ -78,26 +82,27 @@ Component({
                 }
             })
         },
-        onChangeNbTicket: function(e) {
+        onChangeNbTicket: function (e) {
             this.setData({
                 nbTicket: e.detail.value,
             })
         },
-        onClosePopupTicket: function(){
+        onClosePopupTicket: function () {
             this.setData({
                 showBuyNumber: false
             })
         },
-        buy: function() {
+        buy: function () {
             var ticket = require('../services/ticketService.js')
             var that = this
+
             if (typeof that.data.nbTicket == 'undefined') {
                 that.setData({
                     nbTicket: 1
                 })
             }
 
-            ticket.buy(that.data.ticket.id, that.data.nbTicket, function() {})
+            ticket.buy(that.data.ticket.id, that.data.nbTicket, function () {})
         }
     }
 })

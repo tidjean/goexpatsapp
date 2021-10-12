@@ -24,6 +24,9 @@
                 <view class="cu-item self" wx:if="{{m.profile == 'sender'}}">
                     <view class="main" bindtap="copyMessage" data-message="{{m.message}}">
                         <view class="content bg-green shadow" wx:if="{{m.type == 'text'}}">
+                            <text class="message-text">{{m.message}}</text>
+                        </view>
+                        <view class="content bg-green shadow" bindtap="copyMessage" wx:elif="{{m.type == 'translate'}}">
                             <ln key="{{m.message}}" class="message-text"></ln>
                         </view>
                         <view class="content bg-green shadow" wx:elif="{{m.type == 'share'}}" catchtap="goShare"

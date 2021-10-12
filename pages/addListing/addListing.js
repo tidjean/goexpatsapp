@@ -136,7 +136,18 @@ Page({
             }
         }
     },
-
+    postReview(){
+        var tmplIds = [
+            app.globalData.subscription['accept_comment'],
+            app.globalData.subscription['reject_comment'],
+            app.globalData.subscription['message']
+        ]
+        wx.requestSubscribeMessage({
+            tmplIds,
+            complete: function (r) {
+            }
+        })
+    },
     afterFirstStep: function (val) {
         switch (val) {
             case 'place':
@@ -945,9 +956,14 @@ Page({
             })
             if (userData.account == 'registered') {
                 if (typeof options.review != 'undefined') {
+                    that.setData({
+                        isReview: options.review,
+
+                    })
                     if (typeof options.rid != 'undefined') {
                         reviewService.getReview(options.rid, res => {
                             var s = res.data.obj
+                            s.rid = options.rid
                             wx.setStorageSync('dataPost', s)
                             that.setData({
                                 s,
@@ -1073,10 +1089,14 @@ Page({
                     })
                 } else {
                     var s = {}
-
                     if (typeof userData.location == 'undefined' || userData.location.errMsg != 'getLocation:ok') {
-                        lat = app.globalData.center.lat
-                        long = app.globalData.center.long
+                        if (app.globalData.appGoexpats[app.globalData.currentIndexApi].api == 'dev'){
+                            lat = app.globalData.appGoexpats[0].center.lat
+                            long = app.globalData.appGoexpats[0].center.long
+                        } else {
+                            lat = app.globalData.appGoexpats[app.globalData.currentIndexApi].center.lat
+                            long = app.globalData.appGoexpats[app.globalData.currentIndexApi].center.long
+                        }
                     } else {
                         lat = userData.location.latitude
                         long = userData.location.longitude

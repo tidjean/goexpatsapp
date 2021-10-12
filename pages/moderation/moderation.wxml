@@ -160,7 +160,7 @@
  							<text class="text-grey">{{art.transaction_id}}</text>
  						</view>
  					</view>
- 					<view class="cu-item" b>
+ 					<view class="cu-item">
  						<view class="content">
  							<text class="cuIcon-time text-grey"></text>
  							<text class="text-grey">{{art.date}}</text>
@@ -182,5 +182,5 @@
  	</wux-accordion-group>
  	<navigator class="cu-btn round bg-blue margin-top margin-lr" url="/subpackage/banners/adminBanner">Admin Banners ({{entries.banners}})
  	</navigator>
- 	<view class="text-center text-gray text-xs margin-top-sm">5.0.6</view>
+ 	<view class="text-center text-gray text-xs margin-top-sm">5.0.10</view>
  </view>
