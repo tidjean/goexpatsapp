@@ -762,9 +762,11 @@ Page({
         const that = this
         wx.createSelectorQuery().select('#editor').context(function (res) {
             that.editorCtx = res.context
-            that.editorCtx.setContents({
-                html: that.data.s.introtext
-            })
+            if (typeof that.data.s != 'undefined'){
+                that.editorCtx.setContents({
+                    html: that.data.s.introtext
+                })
+            }
         }).exec()
     },
 
@@ -955,7 +957,11 @@ Page({
                 user: userData
             })
             if (userData.account == 'registered') {
+                console.log(options, typeof options.review)
                 if (typeof options.review != 'undefined') {
+                    if (options.review != 1 && options.review != 0){
+                        options.review = 0
+                    }
                     that.setData({
                         isReview: options.review,
 
@@ -1188,7 +1194,7 @@ Page({
      * 生命周期函数--监听页面卸载
      */
     onUnload: function () {
-        user.login()
+        // user.login()
     },
 
     /**

@@ -377,7 +377,7 @@
              <view  id="reviews"  class="separator"></view>
 
              <view wx:if="{{ place.reviews.length > 0}}">
-                 <view class="title1">
+                 <view class="cu-bar bg-white padding-left text-grey margin-bottom-sm">
                      <ln key="PLACE_REVIEWS"></ln>
                  </view>
                  <view class="padding-lr">

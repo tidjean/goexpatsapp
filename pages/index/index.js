@@ -18,6 +18,7 @@ Page({
         loading: true,
         page: 0,
         showAppsB: false,
+        loadingFeed: true,
         apps: app.globalData.appGoexpats,
 
         //language
@@ -48,6 +49,9 @@ Page({
     },
     getFeed() {
         var that = this
+        that.setData({
+            loadingFeed: true
+        })
         app.callApi({
             url: 'object=feed&action=get&page=' + that.data.page,
             success: function (res) {
@@ -57,7 +61,8 @@ Page({
                 }
                 that.setData({
                     feed: that.data.feed,
-                    loading: false
+                    loading: false,
+                    loadingFeed: false
                 })
                 app.loading(false)
             }
@@ -107,7 +112,6 @@ Page({
             }
         } else {
             user.getUser(function (userData) {
-
                 var l = require("../../services/languageService.js")
                 Object.entries(that.data.ln).map(item => {
                     l._t(item[1], r => {
@@ -120,27 +124,26 @@ Page({
                 })
 
                 that.setData({
-                    user: userData
+                    user: userData,
+                    loading: false
                 })
-
-                app.callApi({
-                    url: 'object=ticket&action=getFeedTicket&id=' + userData.uid,
-                    success: function (res) {
-                        that.setData({
-                            coupons: res.data.obj
-                        })
-                    }
-                })
-
-                that.getFeed()
 
                 app.callApi({
                     url: 'object=feed&action=get2',
                     success: function (res) {
                         that.setData({
-                            events: res.data.obj
+                            events: res.data.obj,
+                            loading: false
                         })
-                        app.loading(false)
+                        that.getFeed()
+                        app.callApi({
+                            url: 'object=ticket&action=getFeedTicket&id=' + userData.uid,
+                            success: function (res) {
+                                that.setData({
+                                    coupons: res.data.obj
+                                })
+                            }
+                        })
                     }
                 })
 
@@ -163,10 +166,12 @@ Page({
         // user.getUnreadNotification()
     },
     onReachBottom() {
-        this.setData({
-            page: this.data.page + 1
-        })
-        this.getFeed()
+        if (Object.keys(this.data.feed).length > 0 && this.data.loadingFeed == false) {
+            this.setData({
+                page: this.data.page + 1
+            })
+            this.getFeed()
+        }
     },
     /**
      * 用户点击右上角分享

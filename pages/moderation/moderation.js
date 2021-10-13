@@ -10,7 +10,7 @@ Page({
      * Page initial data
      */
     data: {
-
+        version: app.globalData.version
     },
     copyClipboard(e) {
         wx.setClipboardData({

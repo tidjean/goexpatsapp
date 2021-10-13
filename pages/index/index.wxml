@@ -11,7 +11,6 @@
 </view>
 <view wx:else>
     <view class="container container-index">
-        <loading show="{{showLoading}}"></loading>
 
         <view class="cu-bar search bg-blue">
             <view class="search-form round">
@@ -52,7 +51,7 @@
 
             <navigator open-type="redirect" class="menu-item" url="/pages/arts/arts?type=1" hover-class="none">
                 <view class="peterIcon-howto icon text-purple"></view>
-                <ln key="MENU_HOwTO"></ln>
+                <ln key="MENU_HOWTO"></ln>
             </navigator>
             <navigator open-type="redirect" class="menu-item" url="/pages/arts/arts?type=2" hover-class="none">
                 <view class="peterIcon-whatsup icon text-purple"></view>

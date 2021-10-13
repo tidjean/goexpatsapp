@@ -53,5 +53,8 @@
 				</view>
 			</view>
 		</bulle>
+		<view class="text-center text-gray text-xs margin-top-sm">{{version}}</view>
 	</form>
+
+
 </scroll-view>

@@ -6,7 +6,9 @@ Page({
     /**
      * Page initial data
      */
-    data: {},
+    data: {
+        version: app.globalData.version
+    },
     chooseAvatar: function () {
         var that = this
         app.loading()
@@ -109,11 +111,9 @@ Page({
      */
     onLoad: function () {
         var that = this
-        var version = Math.floor((Math.random() * 10000) + 1)
         user.getUser(function (userData) {
             that.setData({
-                user: userData,
-                version
+                user: userData
             })
         })
     },

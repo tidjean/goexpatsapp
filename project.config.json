@@ -1,5 +1,5 @@
 {
-    "description": "Tianjin GoExpats App。",
+    "description": "GoExpats+ App。",
     "setting": {
         "urlCheck": true,
         "es6": true,
@@ -18,9 +18,9 @@
         "checkSiteMap": true,
         "uploadWithSourceMap": true,
         "compileHotReLoad": true,
-        "useMultiFrameRuntime": false,
-        "useApiHook": false,
-        "useApiHostProcess": false,
+        "useMultiFrameRuntime": true,
+        "useApiHook": true,
+        "useApiHostProcess": true,
         "babelSetting": {
             "ignore": [],
             "disablePlugins": [],

@@ -10,7 +10,7 @@ App({
                             title: 'New version',
                             content: 'Update the app to get the last functionalities',
                             showCancel: false,
-                            confirmText: "MODAL_OK",
+                            confirmText: "OK",
                             success: function (res) {
                                 if (res.confirm) {
                                     updateManager.applyUpdate()
@@ -51,6 +51,7 @@ App({
 
         //check if share to force to link to the API
         var l = wx.getLaunchOptionsSync()
+        console.log(l)
         if (typeof l.query.api != 'undefined') {
             wx.clearStorageSync('ln')
 

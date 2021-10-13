@@ -1,5 +1,4 @@
-
-function getLn(key, fnExec = function () { }) {
+function getLn(key, fnExec = function () {}) {
         var app = getApp()
         if (!app.globalData.askLn && !app.globalData.askedLn) {
                 app.globalData.askLn = true
@@ -17,7 +16,7 @@ function getLn(key, fnExec = function () { }) {
         }
 }
 
-function _t(key, fnExec = function () { }, params = []) {
+function _t(key, fnExec = function () {}, params = []) {
         var ln18 = wx.getStorageSync('ln') || null
         if (ln18 == null) {
                 setTimeout(() => {
@@ -27,7 +26,9 @@ function _t(key, fnExec = function () { }, params = []) {
         } else {
                 if (typeof key == "string") {
                         var str = ''
-                        key = key.toUpperCase()
+                        if (/[A-Z]/.test(key[1])) {
+                                key = key.toUpperCase()
+                        }
                         if (ln18.hasOwnProperty(key)) {
                                 var str = ln18[key]
                         } else {
@@ -62,7 +63,7 @@ function _t(key, fnExec = function () { }, params = []) {
                                         }
                                         ret[i] = str
                                 } else {
-                                        ret[i] = ''// key[i]
+                                        ret[i] = '' // key[i]
                                 }
                         }
                         fnExec(ret)

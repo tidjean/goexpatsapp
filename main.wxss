@@ -3948,3 +3948,8 @@ scroll-view.cu-steps .cu-item {
 .display-inline-block {
 	display: inline-block;
 }
+
+.margin-auto {
+	margin-left: auto;
+	margin-right: auto;
+}

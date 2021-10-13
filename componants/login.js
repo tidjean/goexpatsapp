@@ -13,7 +13,10 @@ Component({
         content: {
             type: String
         },
-        quit: Boolean
+        quit: {
+            value:Boolean,
+            default: false
+        }
     },
 
     /**
@@ -44,7 +47,10 @@ Component({
                             title: 'MODAL_ERROR',
                             success: () => {
                                 wx.previewImage({
-                                    urls: [app.globalData.urlApi + 'components/com_goexpatsapi/dist/pictures/mike_' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api + '.png']
+                                    urls: [app.globalData.urlApi + 'components/com_goexpatsapi/dist/pictures/mike_' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api + '.png'],
+                                    complete(){
+                                        that.onClose()
+                                    }
                                 })
                             },
                         })
@@ -104,7 +110,7 @@ Component({
             }
         },
         onClose: function () {
-            if (!this.data.quit) {
+            if (this.data.quit) {
                 var pages = getCurrentPages()
                 if (pages.length > 1) {
                     wx.navigateBack({

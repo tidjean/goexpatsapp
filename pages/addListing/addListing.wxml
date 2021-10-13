@@ -7,7 +7,7 @@
     <image src="/pictures/loading.svg"></image>
 </view>
 <view class="container" wx:else>
-    <login display="{{login}}" content="LOGIN_LOGINMANAGEYOURCONTENT" />
+    <login display="{{login}}" content="LOGIN_LOGINMANAGEYOURCONTENT" quit/>
 
     <bulle wx:if="{{s.type != 'review'}}">
         <view class="cu-steps">
@@ -543,7 +543,7 @@
 
         <view wx:if="{{s.type == 'review'}}">
             <!-- REVIEW -->
-            <bulle wx:if="{{s.isReview}}" title1="ADDLISTING_RATING">
+            <bulle wx:if="{{s.isReview || isReview}}" title1="ADDLISTING_RATING">
                 <view class="text-center">
                     <wux-rater slot="footer" max="5" allow-touch-move allow-clear value="{{ s.rating }}"
                         data-name="quality" bind:change="bindchangeStars" class="margin-auto" controlled />

@@ -48,6 +48,11 @@ Component({
                     current:  that.data.art.pictures[index],
                     showmenu: true,
                 })
+            } else {
+                //go to the listing if we dont open the pictures
+                app.navigate2({
+                    url: '/pages/page/go?id=' + this.data.art.idListing,
+                })
             }
         },
         click: function () {

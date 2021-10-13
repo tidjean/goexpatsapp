@@ -153,9 +153,12 @@
                 </view>
             </view>
 
-            <bulle padding bindtap="later">
+            <view class="cu-bar bg-white padding-left" bindtap="later">
                 <ln key="MARKETING_LATER"></ln>
-            </bulle>
+                <view class="action">
+                      <text class="cuIcon-right"></text>
+                  </view>
+            </view>
         </view>
     </view>
 

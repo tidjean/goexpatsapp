@@ -186,9 +186,9 @@
 
 .actionRigth {
         position: fixed;
-        right: 10px;
+        right: 12px;
         width: 50px;
-        bottom: 70px;
+        bottom: 135px;
         text-align: center;
 }
 
