@@ -23,7 +23,7 @@
         <view class="bg-white justify-end padding">
             <view class="content">
                 <view class="flex flex-sub flex-direction solid-right margin-sm">
-                    <navigator url="/pages/messages/message?uid={{classified.swap.match.user.id}}"
+                    <navigator url="/subpackage/messages/message?uid={{classified.swap.match.user.id}}"
                         class="cu-btn round light sm line-green cuIcon-message margin-right-xs">Discuss</navigator>
                 </view>
                 <view class="flex flex-sub flex-direction solid-right margin-sm" bindtap="swapAction" data-action="confirm">
@@ -43,7 +43,7 @@
     <view slot="footer" class="popupfooter">
         <view class="padding flex text-center text-grey bg-white">
             <view class="flex flex-sub flex-direction solid-right margin-sm">
-                <navigator url="/pages/messages/message?uid={{classified.swap.match.user.id}}"
+                <navigator url="/subpackage/messages/message?uid={{classified.swap.match.user.id}}"
                     class="cu-btn round light sm line-green cuIcon-message margin-right-xs">Discuss</navigator>
             </view>
             <view class="flex flex-sub flex-direction solid-right margin-sm" bindtap="swapAction" data-action="confirm">
@@ -140,13 +140,13 @@
             <view wx:if="{{classified.jr_typeclas == 'second-hand-sales'}}">
                 <view class="">
                     <navigator wx:if="{{classified.price > 0}}" class="padding-left"
-                        url="/pages/messages/message?uid={{classified.userOwner.id}}">
+                        url="/subpackage/messages/message?uid={{classified.userOwner.id}}">
                         <ln key="CLASSIFIED_PRICE"></ln>: ¥{{classified.price}} - <button
                             class="cu-btn cuIcon-message round lines-green">
                             <ln key="COMMON_CHAT"></ln>
                         </button>
                     </navigator>
-                    <navigator wx:else url="/pages/messages/message?uid={{classified.userOwner.id}}">
+                    <navigator wx:else url="/subpackage/messages/message?uid={{classified.userOwner.id}}">
                         <ln key="CLASSIFIED_PRICE_NEGOCIATE"></ln>: <button
                             class="cu-btn cuIcon-message round lines-green">
                             <ln key="COMMON_CHAT"></ln>
@@ -275,7 +275,7 @@
  <modal showModal="{{showManageModal}}" title="LISTING_MANAGE">
     <view slot="content">
         <view class="cu-list menu text-left" >
-            <navigator catchtap class="cu-item arrow" url="/pages/gallery/gallery?id={{classified.id}}">
+            <navigator catchtap class="cu-item arrow" url="/subpackage/gallery/gallery?id={{classified.id}}">
                 <view class="content">
                     <text class="cuIcon-pic text-blue"></text>
                     <ln class="text-gray" key="COMMON_MANAGE_PICTURES"></ln>

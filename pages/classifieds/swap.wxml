@@ -42,7 +42,7 @@
         <view slot="footer" class="popupfooter">
             <view class="padding flex text-center text-grey bg-white">
                 <view class="flex flex-sub flex-direction solid-right margin-sm">
-                    <navigator url="/pages/messages/message?uid={{match.user.id}}"
+                    <navigator url="/subpackage/messages/message?uid={{match.user.id}}"
                         class="cu-btn round light sm line-green cuIcon-message margin-right-xs">Discuss</navigator>
                 </view>
                 <view class="flex flex-sub flex-direction solid-right margin-sm" bindtap="swapAction" data-action="confirm">

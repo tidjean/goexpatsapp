@@ -133,7 +133,7 @@
  <modal showModal="{{showManageModal}}" title="LISTING_MANAGE">
     <view slot="content">
         <view class="cu-list menu text-left" >
-            <navigator catchtap class="cu-item arrow" url="/pages/gallery/gallery?id={{art.id}}">
+            <navigator catchtap class="cu-item arrow" url="/subpackage/gallery/gallery?id={{art.id}}">
                 <view class="content">
                     <text class="cuIcon-pic text-blue"></text>
                     <ln class="text-gray" key="COMMON_MANAGE_PICTURES"></ln>

@@ -1,0 +1,186 @@
+ <cu-custom bgColor="bg-blue" isCustom></cu-custom>
+ <loading show="{{showLoading}}"></loading>
+ <menu />
+
+ <view class="container">
+
+ 	<wux-accordion-group title="Moderation:" accordion>
+ 		<wux-accordion title="Users">
+			 <view class="cu-bar search bg-blue">
+ 				<view class="search-form round">
+ 					<text class="cuIcon-search"></text>
+ 					<input type="text" class="text-left" placeholder="Search user" confirm-type="search"
+ 						bindconfirm="searchUser"></input>
+ 				</view>
+ 			</view>
+ 			<view wx:for="{{users}}" wx:for-item="user" class="margin-bottom">
+ 				<user user="{{user}}"></user>
+ 			</view>
+
+ 		</wux-accordion>
+ 		<wux-accordion title="Places ({{entries.places.length}})">
+ 			<place wx:for="{{entries.places}}" wx:key="id" wx:for-item="art" art="{{art}}" data-id="{{art.id}}">
+ 			</place>
+ 		</wux-accordion>
+ 		<wux-accordion title="Events ({{entries.events.length}})">
+ 			<event wx:for="{{entries.events}}" wx:key="id" wx:for-item="art" art="{{art}}" data-id="{{art.id}}">
+ 			</event>
+ 		</wux-accordion>
+ 		<wux-accordion title="Articles ({{entries.articles.length}})">
+ 			<art wx:for="{{entries.articles}}" wx:key="id" wx:for-item="art" art="{{art}}"></art>
+ 		</wux-accordion>
+ 		<wux-accordion title="Classifieds ({{entries.classifieds.length}})">
+ 			<classified wx:for="{{entries.classifieds}}" wx:key="id" wx:for-item="art" art="{{art}}"
+ 				data-id="{{art.id}}"></classified>
+ 		</wux-accordion>
+
+ 		<wux-accordion title="Reviews ({{entries.reviews.length}})">
+ 			<view wx:for="{{entries.reviews}}" wx:key="id" wx:for-item="art">
+ 				<review click art="{{art}}"></review>
+ 			</view>
+ 		</wux-accordion>
+
+ 		<wux-accordion title="Tickets ({{entries.ticket.length + entries.ticketsToPay.length}})">
+ 			<view wx:for="{{entries.ticket}}" wx:key="id" wx:for-item="art">
+ 				<ticket ticket="{{art}}" />
+ 			</view>
+ 			<wux-divider> UNPAID </wux-divider>
+ 			<view wx:for="{{entries.ticketsToPay}}" wx:key="id" wx:for-item="art">
+ 				<ticket ticket="{{art}}" />
+ 			</view>
+ 		</wux-accordion>
+
+ 		<wux-accordion title="Charities ({{entries.charities.length}})">
+ 			<view wx:for="{{entries.charities}}" wx:key="id" wx:for-item="art">
+ 				<view class="cu-list menu margin-bottom">
+ 					<navigator class="cu-item arrow" url="/pages/classifieds/classified?id={{art.id}}">
+ 						<view class="content">
+ 							<text class="cuIcon-news text-grey"></text>
+ 							<text class="text-grey">{{art.title}}</text>
+ 						</view>
+ 					</navigator>
+ 					<navigator class="cu-item arrow" url="/subpackage/messages/message?uid={{art.seller.uid}}">
+ 						<view class="content">
+ 							<text class="cuIcon-message text-grey"></text>
+ 							<text class="text-grey">Chat with the seller
+ 								"{{art.seller.name}}"</text>
+ 						</view>
+ 					</navigator>
+ 					<view class="cu-item">
+ 						<view class="content">
+ 							<text class="cuIcon-pay text-grey"></text>
+ 							<text class="text-grey">Charity: {{art.charityTitle}}</text>
+ 						</view>
+ 					</view>
+ 					<view class="cu-item arrow" bindtap="copyClipboard" data-infos="{{art.transactionId}}">
+ 						<view class="content">
+ 							<text class="cuIcon-recharge text-grey"></text>
+ 							<text class="text-grey">{{art.transactionId}}</text>
+ 						</view>
+ 					</view>
+ 					<view class="cu-item arrow" bindtap="copyClipboard" data-infos="{{art.infos}}">
+ 						<view class="content">
+ 							<text class="cuIcon-copy text-grey"></text>
+ 							<text class="text-grey">{{art.infos}}</text>
+ 						</view>
+ 					</view>
+ 					<view class="cu-item arrow">
+ 						<view class="content">
+ 							<button class="cu-btn round lines-red margin-right" bindtap="cancelCharity"
+ 								data-id="{{art.id}}">Cancel</button>
+ 							<button class="cu-btn round lines-green" bindtap="valideCharity"
+ 								data-id="{{art.id}}">Done</button>
+ 						</view>
+ 					</view>
+ 				</view>
+ 			</view>
+ 		</wux-accordion>
+
+ 		<wux-accordion title="Claims ({{entries.claim.length}})">
+ 			<view wx:for="{{entries.claim}}" wx:key="id" wx:for-item="art" class="cu-card">
+ 				<view class="cu-list menu margin-top">
+ 					<navigator url="/pages/page/go?id={{art.listing_id}}" class="cu-item arrow">
+ 						{{art.title}}
+ 					</navigator>
+ 					<navigator url="/subpackage/messages/message?uid={{art.user_id}}" class="cu-item arrow">
+ 						{{art.user.name}}
+ 					</navigator>
+ 					<view class="cu-item">
+ 						{{art.claim_text}}
+ 					</view>
+ 					<view class="cu-item text-center">
+ 						<button class="cu-btn round cuIcon-roundcheck lines-red" bindtap="cancelClaim"
+ 							data-id="{{art.claim_id}}">Cancel</button>
+ 						<button class="cu-btn round cuIcon-roundclose lines-green" bindtap="confirmClaim"
+ 							data-id="{{art.claim_id}}">
+ 							<ln key="COMMON_OK"></ln>
+ 						</button>
+ 						<button class="cu-btn round cuIcon-roundclose lines-white"
+ 							data-id="{{art.claim_id}}">.</button>
+ 					</view>
+ 				</view>
+ 			</view>
+ 		</wux-accordion>
+
+ 		<wux-accordion title="Medias ({{entries.media.length}})">
+ 			<view class="cu-card article no-card solids-bottom" wx:for="{{entries.media}}" wx:key="*this">
+ 				<view class="cu-item shadow">
+ 					<view class="content">
+ 						<view class="desc">
+ 							<view class="padding-bottom-sm">
+ 								<image class="imageMedia" src="{{item.url}}"></image>
+ 							</view>
+ 							<view>
+ 								<button class="cu-btn round lines-red cuIcon-talk margin-right" bindtap="deletedMedia"
+ 									data-mid="{{item.id}}">Delete</button>
+ 								<button wx:if="{{item.status != -3}}" class="cu-btn round lines-green cuIcon-price"
+ 									bindtap="approvedMedia" data-mid="{{item.id}}">Validate</button>
+ 							</view>
+ 						</view>
+ 					</view>
+ 				</view>
+ 			</view>
+ 		</wux-accordion>
+
+ 		<wux-accordion title="Moments ({{entries.moments.length}})">
+ 			<view class="solids-bottom" wx:for="{{entries.moments}}" wx:key="id" wx:for-item="art">
+ 				<view class="cu-list menu margin-top">
+ 					<navigator url="/pages/page/go?id={{art.lid}}" class="cu-item arrow">
+ 						Go to listing : {{art.listing.title}}
+ 					</navigator>
+ 					<navigator url="/subpackage/messages/message?uid={{art.user_id}}" class="cu-item arrow">
+ 						<view class="content">
+ 							<text class="cuIcon-message text-green"></text>
+ 							<text class="text-grey"> Chat with :{{art.user.name}}</text>
+ 						</view>
+ 					</navigator>
+ 					<view class="cu-item arrow" bindtap="copyClipboard" data-infos="{{art.transaction_id}}">
+ 						<view class="content">
+ 							<text class="cuIcon-recharge text-grey"></text>
+ 							<text class="text-grey">{{art.transaction_id}}</text>
+ 						</view>
+ 					</view>
+ 					<view class="cu-item">
+ 						<view class="content">
+ 							<text class="cuIcon-time text-grey"></text>
+ 							<text class="text-grey">{{art.date}}</text>
+ 						</view>
+ 					</view>
+ 					<view class="cu-item text-center">
+ 						<button class="cu-btn round cuIcon-roundcheck lines-red" bindtap="refoundMoment"
+ 							data-tid="{{art.transaction_id}}">
+ 							Refound
+ 						</button>
+ 						<button class="cu-btn round cuIcon-roundclose lines-green" bindtap="confirmMoment"
+ 							data-id="{{art.id}}">
+ 							<ln key="COMMON_OK"></ln>
+ 						</button>
+ 					</view>
+ 				</view>
+ 			</view>
+ 		</wux-accordion>
+ 	</wux-accordion-group>
+ 	<navigator class="cu-btn round bg-blue margin-top margin-lr" url="/subpackage/banners/adminBanner">Admin Banners ({{entries.banners}})
+ 	</navigator>
+ 	<view class="text-center text-gray text-xs margin-top-sm">{{version}}</view>
+ </view>

@@ -147,7 +147,7 @@
                              <text class="cuIcon-attentionfill"></text>
                              <ln key="PLACE_ADVERTISE"></ln>
                          </button>
-                         <navigator url="/pages/tickets/addTicket?lid={{event.id}}" class="display-inline-block">
+                         <navigator url="/subpackage/tickets/addTicket?lid={{event.id}}" class="display-inline-block">
                              <button class="cu-btn round lines-blue">
                                  <text class="cuIcon-ticket"></text>
                                  <ln key="PLACE_OFFER_PROMO"></ln>
@@ -314,7 +314,7 @@
  <modal showModal="{{showManageModal}}" title="LISTING_MANAGE">
     <view slot="content">
         <view class="cu-list menu text-left" >
-            <navigator catchtap class="cu-item arrow" url="/pages/gallery/gallery?id={{event.id}}">
+            <navigator catchtap class="cu-item arrow" url="/subpackage/gallery/gallery?id={{event.id}}">
                 <view class="content">
                     <text class="cuIcon-pic text-blue"></text>
                     <ln class="text-gray" key="COMMON_MANAGE_PICTURES"></ln>

@@ -120,7 +120,7 @@ function claim(mid, claimLeft) {
                                                     app.loading(false)
                                                     if (res.data.success) {
                                                         app.navigate2({
-                                                            url: '/pages/tickets/ticket?id=' + res.data.obj.id,
+                                                            url: '/subpackage/tickets/ticket?id=' + res.data.obj.id,
                                                         })
                                                     } else {
                                                         app.showModal({
@@ -130,7 +130,7 @@ function claim(mid, claimLeft) {
                                                             confirmText: "MODAL_OK",
                                                             success: function () {
                                                                 app.navigate2({
-                                                                    url: '/pages/tickets/tickets',
+                                                                    url: '/subpackage/tickets/tickets',
                                                                 })
                                                             }
                                                         })
@@ -196,7 +196,7 @@ function refound(tid, fnExec = function () { }) {
                     confirmText: "MODAL_OK",
                     success: function () {
                         app.navigate2({
-                            url: '/pages/tickets/tickets',
+                            url: '/subpackage/tickets/tickets',
                         })
                     }
                 })
@@ -263,7 +263,7 @@ function payOnwer(id, fnExec = function () { }) {
                     confirmText: "MODAL_OK",
                     success: function () {
                         app.navigate2({
-                            url: '/pages/tickets/tickets',
+                            url: '/subpackage/tickets/tickets',
                         })
                     },
                 })
@@ -287,7 +287,7 @@ function changeOwner(tid, uid, matrix, fnExec = function () { }) {
                     confirmText: "MODAL_OK",
                     success: function () {
                         app.navigate2({
-                            url: '/pages/tickets/tickets',
+                            url: '/subpackage/tickets/tickets',
                         })
                     }
                 })

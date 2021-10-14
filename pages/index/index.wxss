@@ -70,3 +70,12 @@ swiper.swiper.square-dot .wx-swiper-dot {
 .events .cu-item.shadow {
     margin: 0px !important;
 }
+
+.eventLoading {
+    width:20px;
+    height: 20px;
+    display: inline-block;
+    position: relative;
+    top: 3px;
+    padding-right:5px;
+}

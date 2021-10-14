@@ -35,7 +35,7 @@
         "showES6CompileOption": false
     },
     "compileType": "miniprogram",
-    "libVersion": "2.19.2",
+    "libVersion": "2.20.0",
     "appid": "wx57d2f234802d3fda",
     "projectname": "TianjinExpatsApp",
     "isGameTourist": false,

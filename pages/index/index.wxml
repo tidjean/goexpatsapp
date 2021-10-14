@@ -33,12 +33,12 @@
                 <view class="cuIcon-shop icon text-red"></view>
                 Market
             </navigator>
-            <navigator open-type="redirect" class="menu-item" url="/pages/account/content?content=favorite"
+            <navigator open-type="redirect" class="menu-item" url="/subpackage/account/content?content=favorite"
                 hover-class="none">
                 <view class="cuIcon-favorfill text-yellow icon"></view>
                 <ln class="" key="MENU_MY_FAVOTRIES_SHORT"></ln>
             </navigator>
-            <navigator open-type="redirect" class="menu-item" url="/pages/reviews/reviews" hover-class="none">
+            <navigator open-type="redirect" class="menu-item" url="/subpackage/reviews/reviews" hover-class="none">
                 <view class="peterIcon-reviews text-green icon"></view>
                 <ln key="MENU_REVIEWS"></ln>
             </navigator>
@@ -97,7 +97,7 @@
         <view class="separator"></view>
 
         <view class="cont">
-            <view wx:if="{{events.length > 0}}">
+            <view wx:if="{{events.length > 0 || eventLoading}}">
                 <view class="block_list">
                     <view class="cu-bar bg-white solid-bottom">
                         <view class='action'>
@@ -108,6 +108,10 @@
                         </navigator>
                     </view>
                     <view class="events">
+                        <view class="cu-load bg-grey loadingFeed" wx:if="{{eventLoading}}">
+                            <image src='/pictures/loader2.svg' class='eventLoading' mode='aspectFit'></image>
+                        </view>
+
                         <event wx:for="{{events}}" wx:key="id" wx:for-item="art" art="{{art}}" showImage="{{false}}">
                         </event>
                     </view>
@@ -143,7 +147,7 @@
             <gallery></gallery>
 
             <!-- FEED -->
-            <view class="cu-bar bg-white solid-bottom margin-top" wx:if='{{coupons.length > 0}}'>
+            <view class="cu-bar bg-white solid-bottom margin-top" >
                 <view class='action'>
                     <text class='cuIcon-titles text-orange '></text>
                     <ln key="HOME_FEED"></ln>
@@ -191,7 +195,9 @@
             </view>
             <view class="separator"></view>
 
-            <view class="cu-load bg-grey loadingFeed"></view>
+            <view class="cu-load bg-grey loadingFeed">
+                <image src='/pictures/loader2.svg' class='eventLoading' mode='aspectFit'></image>
+            </view>
         </view>
     </view>
 
@@ -199,7 +205,8 @@
     <view class="cu-modal {{showAppsB?'show':''}}" bindtap="onClose">
         <view class="cu-dialog" catchtap>
             <view class="cu-list menu text-left">
-                <view class="cu-item arrow" wx:for="{{apps}}" wx:key="api" bindtap="gotoApp" data-api="{{item.api}}" wx:if="{{item.api != 'dev' || user.isAdmin}}">
+                <view class="cu-item arrow" wx:for="{{apps}}" wx:key="api" bindtap="gotoApp" data-api="{{item.api}}"
+                    wx:if="{{item.api != 'dev' || user.isAdmin}}">
                     <view class="content">
                         <text class="cuIcon-apps text-blue"></text>
                         <text class="text-gray">{{item.name}} GoExpats</text>

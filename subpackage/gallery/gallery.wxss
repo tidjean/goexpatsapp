@@ -1,0 +1,14 @@
+/* subpackage/gallery.wxss */
+view {
+    text-align: center;
+}
+
+.image {
+    width: 75px;
+    height: 75px;
+    border-radius: 5px;
+}
+
+.v-center {
+    align-items: center;
+}

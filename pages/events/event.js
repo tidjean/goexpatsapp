@@ -421,7 +421,7 @@ Page({
     },
     promote() {
         app.navigate2({
-            url: '/pages/addListing/marketing?m=1&id=' + this.data.event.id
+            url: '/subpackage/addListing/marketing?m=1&id=' + this.data.event.id
         })
     },
     /**

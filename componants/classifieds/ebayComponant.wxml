@@ -57,7 +57,7 @@
                     <ln key="CLASSIFIED_SOLD"></ln>
                 </view>
                 <navigator wx:elif="{{logged}}" class="action margin-0 flex-sub text-green "
-                    url="/pages/messages/message?uid={{art.user.id}}">
+                    url="/subpackage/messages/message?uid={{art.user.id}}">
                     <text class="cuIcon-message"></text>
                     <ln key="COMMON_CHAT"></ln>
                 </navigator>
@@ -65,7 +65,7 @@
                     <text class="cuIcon-message"></text>
                     <ln key="COMMON_CHAT"></ln>
                 </view>
-                <navigator wx:if="{{art.isOwner}}" url="/pages/addListing/addListing?id={{art.id}}"
+                <navigator wx:if="{{art.isOwner}}" url="/subpackage/addListing/addListing?id={{art.id}}"
                     class="action margin-0 flex-sub text-blue">
                     <text class="cuIcon-edit"></text>
                     <ln key="COMMON_EDIT"></ln>

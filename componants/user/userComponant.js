@@ -49,7 +49,7 @@ Component({
                 var logged = (userData.account == 'registered') ? true : false
                 if (logged) {
                     app.navigate2({
-                        url: '/pages/messages/message?uid=' + that.data.user.id
+                        url: '/subpackage/messages/message?uid=' + that.data.user.id
                     })
                 } else {
                     this.setData({
@@ -62,13 +62,13 @@ Component({
             var that = this
             if (that.data.user.hasShop) {
                 app.navigate2({
-                    url: '/pages/account/shop?id=' + that.data.user.id
+                    url: '/subpackage/account/shop?id=' + that.data.user.id
                 })
             }
         },
         content() {
             app.navigate2({
-                url: '/pages/account/content?content=content&id=' + this.data.user.id
+                url: '/subpackage/account/content?content=content&id=' + this.data.user.id
             })
         },
         editGroups(a) {

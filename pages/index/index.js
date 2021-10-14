@@ -19,6 +19,7 @@ Page({
         page: 0,
         showAppsB: false,
         loadingFeed: true,
+        eventLoading:true,
         apps: app.globalData.appGoexpats,
 
         //language
@@ -133,6 +134,7 @@ Page({
                     success: function (res) {
                         that.setData({
                             events: res.data.obj,
+                            eventLoading: false,
                             loading: false
                         })
                         that.getFeed()

@@ -26,7 +26,7 @@ Component({
      */
     methods: {
         send() {
-            var url = '/pages/addListing/addListing?review&id=' + this.data.lid
+            var url = '/subpackage/addListing/addListing?review&id=' + this.data.lid
             if (this.data.review) {
                 url += '&review=1' 
             }

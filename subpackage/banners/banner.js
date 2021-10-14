@@ -297,7 +297,7 @@ Page({
         var messageService = require('../../services/messageService.js')
         messageService.sendMessage(app.globalData.support, "Hello, I would like to know more about design service for a banner", () => {
             app.navigate2({
-                url: '/pages/messages/message?uid=' + app.globalData.support
+                url: '/subpackage/messages/message?uid=' + app.globalData.support
             })
         })
     },

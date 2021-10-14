@@ -65,13 +65,13 @@ Component({
         gallery() {
             var that = this
             app.navigate2({
-                url: '/pages/gallery/gallery?id=' + this.data.art.idListing + '&rid=' + that.data.art.id,
+                url: '/subpackage/gallery/gallery?id=' + this.data.art.idListing + '&rid=' + that.data.art.id,
             })
         },
         edit() {
             var that = this
             app.navigate2({
-                url: '/pages/addListing/addListing?review=' + that.data.art.isReview + '&rid=' + that.data.art.id,
+                url: '/subpackage/addListing/addListing?review=' + that.data.art.isReview + '&rid=' + that.data.art.id,
             })
         },
 

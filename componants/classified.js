@@ -61,7 +61,7 @@ Component({
         },
         chat() {
             app.navigate2({
-                url: '/pages/messages/message?uid=' + this.data.art.userid
+                url: '/subpackage/messages/message?uid=' + this.data.art.userid
             })
         },
         share() {
