@@ -71,7 +71,7 @@ Component({
 			})
 		},
 		share() {
-			if (this.data.noShare) {
+			if (this.data.noShare == 1) {
 				this.setData({
 					showShareMenu: true
 				})

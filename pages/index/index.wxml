@@ -147,7 +147,7 @@
             <gallery></gallery>
 
             <!-- FEED -->
-            <view class="cu-bar bg-white solid-bottom margin-top" >
+            <view class="cu-bar bg-white solid-bottom margin-top">
                 <view class='action'>
                     <text class='cuIcon-titles text-orange '></text>
                     <ln key="HOME_FEED"></ln>

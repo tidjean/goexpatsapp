@@ -8,7 +8,7 @@ Page({
 
     /**
      * Page initial data
-     */
+     */ 
     data: {
         version: app.globalData.version
     },
@@ -141,15 +141,18 @@ Page({
     /**
      * Lifecycle function--Called when page load
      */
-    onLoad: function () {
-        this.getModeration()
+    onLoad: function (options) {
+        if (typeof options.api != 'undefined') {
+            app.changeAPI(options.api, 'subpackage/moderation/moderation')
+        } else {
+            this.getModeration()
+        }
     },
 
     /**
      * Lifecycle function--Called when page is initially rendered
      */
     onReady: function () {
-
     },
 
     /**

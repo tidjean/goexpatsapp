@@ -1,2 +1,1 @@
-<!--pages/page/iframe.wxml-->
-<text>pages/page/iframe.wxml</text>
+<web-view wx:if="{{url != ''}}" src="{{url}}"></web-view>

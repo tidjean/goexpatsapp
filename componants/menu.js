@@ -17,6 +17,7 @@ Component({
 		animationData: Object,
 		isAdmin: Boolean,
 		connected: String,
+		showModalModeration:false,
 		market: {
 			type: Boolean,
 			value: false
@@ -151,21 +152,16 @@ Component({
 		goMyaccount: function () {
 			var that = this
 			app.user = {}
-			that.setData(
-				{
-					userLoading: true
-				}
-			)
+			that.setData({
+				userLoading: true
+			})
 			user.login(userData => {
-				that.setData(
-					{
-						userLoading: false
-					}
-				)
+				that.setData({
+					userLoading: false
+				})
 				if (userData.account == 'blacklisted') {
 
-				}
-				else if (userData.uid > 1) {
+				} else if (userData.uid > 1) {
 					this.setData({
 						showAccountPopup: !this.data.showAccountPopup
 					})
@@ -245,7 +241,13 @@ Component({
 		closePop() {
 			this.setData({
 				displayAdd: false,
-				showAccountPopup: false
+				showAccountPopup: false,
+				showModalModeration:false
+			})
+		},
+		openModeration() {
+			this.setData({
+				showModalModeration:true
 			})
 		},
 		showLogin() {
@@ -471,12 +473,20 @@ Component({
 					})
 				}
 				user.userGetNbNotification(function (nb) {
+					var moderation = [];
+					Object.keys(nb.moderation).map(key => {
+						moderation.push({
+							db: key,
+							nb: nb.moderation[key]
+						})
+					});
 					that.setData({
 						nbNotic: parseInt(nb.notification) + parseInt(nb.message) + parseInt(nb.stuff),
 						nbMessage: parseInt(nb.message),
 						nbStuff: parseInt(nb.stuff),
 						nbNotification: parseInt(nb.notification),
-						nbModeration: parseInt(nb.moderation)
+						nbModeration: parseInt(nb.moderationTotal),
+						moderation
 					})
 				})
 			})

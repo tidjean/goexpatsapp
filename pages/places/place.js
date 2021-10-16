@@ -206,7 +206,7 @@ Page({
                 id: id
             })
 
-            if (that.data.place.state == 0) {
+            if (that.data.place.state != 1) {
                 wx.hideShareMenu()
             }
 

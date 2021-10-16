@@ -123,7 +123,7 @@ Page({
 			that.setData({
 				classified
 			})
-			if (that.data.classified.state == 0) {
+			if (that.data.classified.state != 1) {
 				wx.hideShareMenu({})
 			}
 			if (typeof that.data.classified.swap == 'object' && typeof that.data.classified.swap.match == 'object' && that.data.classified.swap.match.Mstatus == 1) {

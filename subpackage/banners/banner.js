@@ -46,10 +46,7 @@ Page({
             name: 'NB views',
             type: 'line',
             smooth: true,
-            data: m.views.values,
-            // lineStyle: {
-            //     color: '#39b54a'
-            // }
+            data: m.views.values
         }]
         if (that.data.isAdmin) {
             series.push({
@@ -57,27 +54,18 @@ Page({
                 type: 'line',
                 smooth: true,
                 data: m.clicks.values,
-                // lineStyle: {
-                //     color: '#e54d42'
-                // }
             })
             series.push({
                 name: 'Est Views',
                 type: 'line',
                 smooth: true,
                 data: m.realViews.values,
-                // lineStyle: {
-                //     color: '#cccc'
-                // }
             })
             series.push({
                 name: 'Est Clicks',
                 type: 'line',
                 smooth: true,
                 data: m.realClicks.values,
-                // lineStyle: {
-                //     color: '#cccc'
-                // }
             })
         }
 
@@ -128,20 +116,26 @@ Page({
             name: 'NB views',
             type: 'line',
             smooth: true,
-            data: m.views.values,
-            lineStyle: {
-                color: '#39b54a'
-            }
+            data: m.views.values
         }]
         if (that.data.isAdmin) {
             series.push({
                 name: 'NB clicks',
                 type: 'line',
                 smooth: true,
-                data: m.clicks.values,
-                lineStyle: {
-                    color: '#e54d42'
-                }
+                data: m.clicks.values
+            })
+            series.push({
+                name: 'Est Views',
+                type: 'line',
+                smooth: true,
+                data: m.realViews.values,
+            })
+            series.push({
+                name: 'Est Clicks',
+                type: 'line',
+                smooth: true,
+                data: m.realClicks.values,
             })
         }
 
@@ -176,22 +170,29 @@ Page({
             name: 'NB views',
             type: 'line',
             smooth: true,
-            data: m.views.values,
-            lineStyle: {
-                color: '#39b54a'
-            }
+            data: m.views.values
         }]
         if (that.data.isAdmin) {
             series.push({
                 name: 'NB clicks',
                 type: 'line',
                 smooth: true,
-                data: m.clicks.values,
-                lineStyle: {
-                    color: '#e54d42'
-                }
+                data: m.clicks.values
+            })
+            series.push({
+                name: 'Est Views',
+                type: 'line',
+                smooth: true,
+                data: m.realViews.values,
+            })
+            series.push({
+                name: 'Est Clicks',
+                type: 'line',
+                smooth: true,
+                data: m.realClicks.values,
             })
         }
+        console.log(series)
         chart.setOption({
             title: {
                 text: m.title,
@@ -497,20 +498,14 @@ Page({
             name: 'NB views',
             type: 'line',
             smooth: true,
-            data: m.views.values,
-            lineStyle: {
-                color: '#39b54a'
-            }
+            data: m.views.values
         }]
         if (that.data.isAdmin) {
             series.push({
                 name: 'NB clicks',
                 type: 'line',
                 smooth: true,
-                data: m.clicks.values,
-                lineStyle: {
-                    color: '#e54d42'
-                }
+                data: m.clicks.values
             })
         }
 

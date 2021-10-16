@@ -76,12 +76,12 @@
             </view>
             <view class="cu-item" wx:if="{{isAdmin}}">
                 <view class="content">
-                    <text>Total clicks: </text>{{banner.periods[periodIndex].totalRealViews}}
+                    <text>Est views: </text>{{banner.periods[periodIndex].totalRealViews}}
                 </view>
             </view>
             <view class="cu-item" wx:if="{{isAdmin}}">
                 <view class="content">
-                    <text>Total clicks: </text>{{banner.periods[periodIndex].totalRealClicks}}
+                    <text>Est clicks: </text>{{banner.periods[periodIndex].totalRealClicks}}
                 </view>
             </view>
             <view class="cu-item" wx:if="{{banner.periods[periodIndex].package > 0}}">Total spent:

@@ -1,12 +1,12 @@
 <view class="actionRigth menu" wx:if="{{!showAccountPopup && !showShareMenu && !displayAdd}}">
-    <navigator open-type="redirect" class='' wx:if="{{isAdmin}}" url="/pages/moderation/moderation">
+    <view wx:if="{{isAdmin}}" catchtap="openModeration">
         <button class="cu-btn cuIcon-service bg-white shadow black">
             <view class="cu-tag badge" wx:if="{{nbModeration > 0}}">{{nbModeration}}</view>
         </button>
         <view class="text-gray text-xs">
             <ln key="MENU_MODERATION"></ln>
         </view>
-    </navigator>
+    </view>
     <navigator open-type="redirect" class='margin-top-sm' wx:if="{{nbMessage > 0}}" url="/subpackage/messages/messages">
         <button class="cu-btn cuIcon-message bg-white shadow black">
             <view class="cu-tag badge">{{nbMessage}}</view>
@@ -347,3 +347,17 @@
         </view>
     </view>
 </view>
+
+<modal showModal="{{showModalModeration}}">
+    <view slot="content">
+        <view class="cu-list menu text-left" >
+            <navigator catchtap class="cu-item arrow" wx:for="{{moderation}}" wx:key="db" url="/subpackage/moderation/moderation?api={{item.db}}">
+                <view class="content">
+                    <!-- <text class="cuIcon-pic text-blue"></text> -->
+                    <text class="text-gray">Moderation {{item.db}}</text>
+                    <view class="cu-tag bg-red radius margin-left" wx:if="{{item.nb > 0}}">{{item.nb}}</view>
+                </view>
+            </navigator>
+        </view>
+    </view>
+</modal>

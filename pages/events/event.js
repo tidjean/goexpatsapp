@@ -200,7 +200,7 @@ Page({
                         markers: markers,
                     })
 
-                    if (that.data.event.state == 0) {
+                    if (that.data.event.state != 1) {
                         wx.hideShareMenu({})
                     }
 
