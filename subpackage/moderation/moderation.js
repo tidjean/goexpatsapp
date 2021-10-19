@@ -142,11 +142,12 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad: function (options) {
-        if (typeof options.api != 'undefined') {
-            app.changeAPI(options.api, 'subpackage/moderation/moderation')
-        } else {
-            this.getModeration()
-        }
+        app.onLoad(options)
+        // if (typeof options.api != 'undefined') {
+        //     app.changeAPI(options.api, '/subpackage/moderation/moderation')
+        // } else {
+        //     this.getModeration()
+        // }
     },
 
     /**

@@ -65,7 +65,7 @@ Component({
                         fail: function () {
                             if (that.data.sell) {
                                 wx.redirectTo({
-                                    url: '../classifieds/sells',
+                                    url: '/pages/classifieds/sells',
                                 })
                             } else {
                                 wx.redirectTo({
@@ -80,7 +80,7 @@ Component({
         onClose: function () {
             if (this.data.sell) {
                 wx.redirectTo({
-                    url: '../classifieds/sells',
+                    url: '/pages/classifieds/sells',
                 })
             } else {
                 wx.redirectTo({

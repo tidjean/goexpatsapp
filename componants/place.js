@@ -44,7 +44,7 @@ Component({
         goto: function (event) {
             if (!this.data.noaction) {
                 app.navigate2({
-                    url: '../places/place?id=' + event.currentTarget.dataset.id
+                    url: '/pages/places/place?id=' + event.currentTarget.dataset.id
                 })
             }
         },
@@ -97,7 +97,7 @@ Component({
                                     showCancel: false,
                                     complete: function () {
                                         app.navigate2({
-                                            url: '../places/place?id=' + event.currentTarget.dataset.id
+                                            url: '/pages/places/place?id=' + event.currentTarget.dataset.id
                                         })
                                     },
                                 })

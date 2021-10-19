@@ -188,7 +188,7 @@ Page({
     },
     searchTag: function (event) {
         app.navigate2({
-            url: '../places/places?tag=' + event.currentTarget.dataset.value
+            url: '/pages/places/places?tag=' + event.currentTarget.dataset.value
         })
     },
     goWechatDesc: function () {
@@ -287,7 +287,7 @@ Page({
     edit: function () {
         var that = this
         app.navigate2({
-            url: '../addListing/addListing?id=' + that.data.place.contentid
+            url: '/subpackage/addListing/addListing?id=' + that.data.place.contentid
         })
     },
     didi: function () {

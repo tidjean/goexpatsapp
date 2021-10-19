@@ -31,11 +31,11 @@ Component({
             if (that.data.ticket.id > 0) {
                 if (that.data.ticket.claim == false) {
                     app.navigate2({
-                        url: '../tickets/ticket?id=' + that.data.ticket.id,
+                        url: '/subpackage/tickets/ticket?id=' + that.data.ticket.id,
                     })
                 } else {
                     app.navigate2({
-                        url: '../tickets/ticket?mid=' + that.data.ticket.id,
+                        url: '/subpackage/tickets/ticket?mid=' + that.data.ticket.id,
                     })
                 }
             }

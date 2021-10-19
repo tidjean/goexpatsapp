@@ -264,7 +264,7 @@ Page({
 	callouttap(e) {
 		if (!this.data.DrawerModalL) {
 			app.navigate2({
-				url: '../places/place?id=' + e.markerId,
+				url: '/pages/places/place?id=' + e.markerId,
 			})
 		}
 	},

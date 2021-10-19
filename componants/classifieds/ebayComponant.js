@@ -31,7 +31,7 @@ Component({
         goToClassified: function (event) { // Article's details
             if (!this.data.noaction) {
                 app.navigate2({
-                    url: '../classifieds/classified?id=' + event.currentTarget.dataset.id
+                    url: '/pages/classifieds/classified?id=' + event.currentTarget.dataset.id
                 })
             }
         },

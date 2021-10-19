@@ -69,25 +69,25 @@ Component({
 		goGroup: function () {
 			var urlApi = app.globalData.urlApi
 			wx.redirectTo({
-				url: '../page/iframe?url=' + urlApi + '/wechat-groups-' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api,
+				url: '/pages/page/iframe?url=' + urlApi + '/wechat-groups-' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api,
 			})
 		},
 		goPlaces: function () {
 			this.openClose()
 			wx.redirectTo({
-				url: '../places/places'
+				url: '/pages/places/places'
 			})
 		},
 		goEvents: function () {
 			this.openClose()
 			wx.redirectTo({
-				url: '../events/events'
+				url: '/pages/events/events'
 			})
 		},
 		goReviews: function () {
 			this.openClose()
 			wx.redirectTo({
-				url: '../reviews/reviews'
+				url: '/pages/reviews/reviews'
 			})
 		},
 		goAddListing: function () {
@@ -98,43 +98,43 @@ Component({
 		goJobs: function () {
 			this.openClose()
 			wx.redirectTo({
-				url: '../classifieds/classifieds?type=job-offer'
+				url: '/pages/classifieds/classifieds?type=job-offer'
 			})
 		},
 		goPersonales: function () {
 			this.openClose()
 			wx.redirectTo({
-				url: '../classifieds/classifieds?type=friendship-language-sports-partner'
+				url: '/pages/classifieds/classifieds?type=friendship-language-sports-partner'
 			})
 		},
 		goRoomate: function () {
 			this.openClose()
 			wx.redirectTo({
-				url: '../classifieds/classifieds?type=roomate'
+				url: '/pages/classifieds/classifieds?type=roomate'
 			})
 		},
 		goJobSeeker: function () {
 			this.openClose()
 			wx.redirectTo({
-				url: '../classifieds/classifieds?type=looking-for-a-job'
+				url: '/pages/classifieds/classifieds?type=looking-for-a-job'
 			})
 		},
 		goBusiness: function () {
 			this.openClose()
 			wx.redirectTo({
-				url: '../arts/arts?type=0'
+				url: '/pages/arts/arts?type=0'
 			})
 		},
 		goWhat: function () {
 			this.openClose()
 			wx.redirectTo({
-				url: '../arts/arts?type=2'
+				url: '/pages/arts/arts?type=2'
 			})
 		},
 		goHowto: function () {
 			this.openClose()
 			wx.redirectTo({
-				url: '../arts/arts?type=1'
+				url: '/pages/arts/arts?type=1'
 			})
 		},
 		goInquiries: function () {
@@ -146,7 +146,7 @@ Component({
 		goLifestyle: function () {
 			this.openClose()
 			wx.redirectTo({
-				url: '../arts/arts?type=3'
+				url: '/pages/arts/arts?type=3'
 			})
 		},
 		goMyaccount: function () {
@@ -175,7 +175,7 @@ Component({
 		search: function (event) {
 			this.openClose()
 			wx.redirectTo({
-				url: '/pages/search/search?q=' + event.detail.value,
+				url: '/subpackage/search/search?q=' + event.detail.value,
 			})
 		},
 		slide(e) {

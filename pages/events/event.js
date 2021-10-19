@@ -52,9 +52,9 @@ Page({
             })
         }
     },
-    gotoPlace: function (event) {
+    gotoPlace: function () {
         app.navigate2({
-            url: '../places/place?id=' + this.data.event.location.id
+            url: '/pages/places/place?id=' + this.data.event.location.id
         })
     },
     showPicture: function (e) {
@@ -147,7 +147,7 @@ Page({
     edit: function () {
         var that = this
         app.navigate2({
-            url: '../addListing/addListing?id=' + that.data.event.id
+            url: '/subpackage/addListing/addListing?id=' + that.data.event.id
         })
     },
     delete: function () {

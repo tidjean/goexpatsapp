@@ -14,7 +14,7 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad: function (options) {
-        app.onLoad(options)
+        app.onLoad(options) 
         app.loading()
         user.getUser(userData => {
             if (options.id == -1) {

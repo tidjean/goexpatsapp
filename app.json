@@ -42,6 +42,7 @@
                         "moment/moment",
                         "reviews/reviews",
                         "reviews/review_post",
+                        "search/search",
                         "tickets/addUser",
                         "tickets/addTicket",
                         "tickets/scan",

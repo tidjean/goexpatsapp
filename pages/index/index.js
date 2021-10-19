@@ -29,7 +29,7 @@ Page({
     },
     search: function (event) {
         wx.redirectTo({
-            url: '/pages/search/search?q=' + event.detail.value,
+            url: '/subpackage/search/search?q=' + event.detail.value,
         })
     },
     showApps() {
@@ -104,11 +104,11 @@ Page({
             var api = tmp[1]
             if (scene[0] == 'scan') {
                 wx.redirectTo({
-                    url: '../tickets/scan?id=' + path + '&api=' + api,
+                    url: '/subpackage/tickets/scan?id=' + path + '&api=' + api,
                 })
             } else if (scene[0] == 'adduser') {
                 wx.redirectTo({
-                    url: '../tickets/addUser?id=' + path + '&api=' + api,
+                    url: '/subpackage/tickets/addUser?id=' + path + '&api=' + api,
                 })
             }
         } else {

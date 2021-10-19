@@ -38,7 +38,7 @@ Component({
         gotoEvent: function (event) {
             if (!this.data.noaction) {
                 app.navigate2({
-                    url: '../events/event?id=' + event.currentTarget.dataset.id
+                    url: '/pages/events/event?id=' + event.currentTarget.dataset.id
                 })
             }
         },

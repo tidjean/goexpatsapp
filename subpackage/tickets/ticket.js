@@ -25,12 +25,12 @@ Page({
     },
     goPlace: function (event) {
         app.navigate2({
-            url: '../places/place?id=' + event.currentTarget.dataset.id
+            url: '/pages/places/place?id=' + event.currentTarget.dataset.id
         })
     },
     goEvent: function (event) {
         app.navigate2({
-            url: '../events/event?id=' + event.currentTarget.dataset.id
+            url: '/pages/events/event?id=' + event.currentTarget.dataset.id
         })
     },
     addUser() {
@@ -74,7 +74,7 @@ Page({
         var ticket = require('../../services/ticketService.js')
         ticket.buy(that.data.ticket.id, that.data.ticket.nb, function () {
             app.navigate2({
-                url: '../tickets/ticket?id=' + that.data.ticket.id
+                url: '/subpackage/tickets/ticket?id=' + that.data.ticket.id
             })
         })
     },

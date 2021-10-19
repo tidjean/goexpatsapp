@@ -347,7 +347,7 @@ App({
 
     onLoad(options) {
         var app = getApp()
-        if (typeof options.api != 'undefined') {
+        if (typeof options != 'undefined' && typeof options.api != 'undefined') {
             if (typeof app.globalData.currentIndexApi == 'undefined' ||
                 app.globalData.currentIndexApi == 'none' ||
                 app.globalData.appGoexpats[app.globalData.currentIndexApi].api != options.api) {
@@ -356,7 +356,6 @@ App({
                 }
 
                 var path = app.getPath(options.api)
-
                 app.changeAPI(options.api, path)
             }
         }

@@ -13,7 +13,7 @@ Page({
    */
   onLoad: function () {
     app.navigate2({
-      url: '../arts/arts?type=0'
+      url: '/pages/arts/arts?type=0'
     })
   },
 

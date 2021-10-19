@@ -101,7 +101,7 @@ Page({
                         success: (result) => {
                             if (result.confirm) {
                                 wx.redirectTo({
-                                    url: '../addListing/addListing?type=sell'
+                                    url: '/subpackage/addListing/addListing?type=sell'
                                 })
                             }
                         },

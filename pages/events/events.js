@@ -10,7 +10,7 @@ Page({
     },
     goto: function (event) {
         app.navigate2({
-            url: '../events/event?id=' + event.currentTarget.dataset.id
+            url: '/pages/events/event?id=' + event.currentTarget.dataset.id
         })
     },
     setEvents: function (events) {

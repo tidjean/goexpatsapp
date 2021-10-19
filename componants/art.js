@@ -25,7 +25,7 @@ Component({
   methods: {
     goToArt: function (event) {
       app.navigate2({
-        url: '../arts/art?id=' + event.currentTarget.dataset.id
+        url: '/pages/arts/art?id=' + event.currentTarget.dataset.id
       })
     },
     showPicuresF: function (e) {

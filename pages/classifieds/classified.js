@@ -82,7 +82,7 @@ Page({
 	},
 	edit: function () {
 		app.navigate2({
-			url: '../addListing/addListing?id=' + this.data.classified.id,
+			url: '/subpackage/addListing/addListing?id=' + this.data.classified.id,
 		})
 	},
 
