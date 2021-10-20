@@ -294,7 +294,7 @@ Page({
 	},
 	talk(e) {
 		app.navigate2({
-			url: '../messages/message?uid=' + e.currentTarget.dataset.uid,
+			url: '/subpackage/messages/message?uid=' + e.currentTarget.dataset.uid,
 		})
 	},
 	onClose() {
@@ -322,7 +322,7 @@ Page({
 				break;
 			case 'discuss':
 				app.navigate2({
-					url: '../messages/message?uid=' + this.data.classified.swap.match.user.id,
+					url: '/subpackage/messages/message?uid=' + this.data.classified.swap.match.user.id,
 				})
 				break;
 

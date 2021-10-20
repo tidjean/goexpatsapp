@@ -87,7 +87,7 @@ Component({
 		goReviews: function () {
 			this.openClose()
 			wx.redirectTo({
-				url: '/pages/reviews/reviews'
+				url: '/subpackage/reviews/reviews'
 			})
 		},
 		goAddListing: function () {
@@ -140,7 +140,7 @@ Component({
 		goInquiries: function () {
 			this.openClose()
 			wx.redirectTo({
-				url: '../inquiries/inquiries'
+				url: '/pages/inquiries/inquiries'
 			})
 		},
 		goLifestyle: function () {
@@ -474,6 +474,7 @@ Component({
 				}
 				user.userGetNbNotification(function (nb) {
 					var moderation = [];
+					console.log(typeof nb, nb)
 					Object.keys(nb.moderation).map(key => {
 						moderation.push({
 							db: key,

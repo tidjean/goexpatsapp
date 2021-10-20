@@ -459,7 +459,7 @@ button.didi.infodidi {
         height: 35px;
         position: fixed;
         right: 15px;
-        bottom: 250px;
+        top: 150px;
         z-index: 9;
 }
 
@@ -468,7 +468,7 @@ button.didi.infodidi {
         height: 35px;
         position: fixed;
         right: 15px;
-        bottom: 200px;
+        top: 200px;
         z-index: 9;
 }
 

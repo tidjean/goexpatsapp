@@ -150,7 +150,7 @@
             <view class="cu-bar bg-white solid-bottom margin-top">
                 <view class='action'>
                     <text class='cuIcon-titles text-orange '></text>
-                    <ln key="HOME_FEED"></ln>
+                    <ln key="HOME_FEED" params="{{[appTitle]}}"></ln>
                 </view>
             </view>
             <view wx:for="{{feed}}" wx:key="*this" wx:for-item="f">

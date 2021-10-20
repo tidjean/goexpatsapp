@@ -108,7 +108,7 @@ Page({
     },
     goAccount() {
         app.navigate2({
-            url: '../account/account',
+            url: '/subpackage/account/account',
         })
     },
     showMenu() {

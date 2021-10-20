@@ -1,7 +1,5 @@
 {
         "usingComponents": {
-                "menu": "../../componants/menu",
-                "classified": "../../componants/classified",
-                "gallery": "../../componants/gallery"
+                "gallery": "/componants/gallery"
         }
 }

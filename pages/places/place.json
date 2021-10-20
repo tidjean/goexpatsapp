@@ -1,9 +1,9 @@
 {
     "usingComponents": {
-        "review-inline": "../../componants/review-inline/review-inline",
-        "ticket": "../../componants/ticketCom",
-        "reviewNotification": "../../componants/ownerReviewNotification",
-        "claim": "../../componants/claim/claim",
+        "review-inline": "/componants/review-inline/review-inline",
+        "ticket": "/componants/ticketCom",
+        "reviewNotification": "/componants/ownerReviewNotification",
+        "claim": "/componants/claim/claim",
         "wux-rater": "../../dist/rater/index"
     }
 }

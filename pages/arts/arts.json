@@ -1,7 +1,3 @@
 {
-    "usingComponents": {
-        "menu": "../../componants/menu",
-        "art": "../../componants/art",
-        "gallery": "../../componants/gallery"
-    }
+    "usingComponents": {}
 }

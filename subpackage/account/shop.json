@@ -1,6 +1,5 @@
 {
   "usingComponents": {
-    "menu": "../../componants/menu",
-    "listRdm": "../../componants/classifieds/classifiedsListRandom"
+    "listRdm": "/componants/classifieds/classifiedsListRandom"
   }
 }

@@ -372,7 +372,7 @@ Page({
     },
     moment: function () {
         app.navigate2({
-            url: '../moment/moment?id=' + this.data.place.id
+            url: '/subpackage/moment/moment?id=' + this.data.place.id
         })
     },
     manage() {
@@ -501,7 +501,7 @@ Page({
     },
     talk() {
         app.navigate2({
-            url: '../messages/message?uid=' + this.data.place.created_by,
+            url: '/subpackage/messages/message?uid=' + this.data.place.created_by,
         })
     },
     goreviews() {
