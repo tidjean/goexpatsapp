@@ -184,6 +184,7 @@ Page({
         var title = app.globalData.appGoexpats[app.globalData.currentIndexApi].name + ' GoExpats'
         var imageUrl = '';
 
+        console.log('index:' , that.data.shareCard)
         if (typeof that.data.shareCard == 'object') {
             path = that.data.shareCard.path
             title = that.data.shareCard.title
@@ -194,6 +195,7 @@ Page({
             shareCard: null
         })
 
+        console.log('indexPage', path, title, imageUrl)
         return {
             title,
             path,

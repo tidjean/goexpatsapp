@@ -84,20 +84,11 @@ Component({
 
 		var path = app.getPath()
 
-		this.setData({
+		that.setData({
 			StatusBar: app.globalData.StatusBar,
 			CustomBar: app.globalData.CustomBar,
 			Custom: app.globalData.Custom,
 			path
-		})
-		wx.getSystemInfo({
-			success: function (res) {
-				if (res.platform != 'ios') {
-					that.setData({
-						showShareMoment: true
-					})
-				}
-			}
 		})
 	}
 })

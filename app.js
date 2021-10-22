@@ -1,6 +1,6 @@
 //app.js
 App({
-    onLaunch: function () {
+    onLaunch: function (l) {
         if (wx.canIUse('getUpdateManager')) {
             const updateManager = wx.getUpdateManager()
             updateManager.onCheckForUpdate(function (res) {
@@ -50,10 +50,26 @@ App({
         this.globalData.currentIndexApi = api.index
 
         //check if share to force to link to the API
-        var l = wx.getLaunchOptionsSync()
-        console.log(l)
+        this.testApi(l)
+
+        wx.getSystemInfo({
+            success: e => {
+                this.globalData.StatusBar = e.statusBarHeight
+                let capsule = wx.getMenuButtonBoundingClientRect()
+                if (capsule) {
+                    this.globalData.Custom = capsule
+                    this.globalData.CustomBar = capsule.bottom + capsule.top - e.statusBarHeight
+                } else {
+                    this.globalData.CustomBar = e.statusBarHeight + 50
+                }
+            }
+        })
+    },
+    onShow(l) {
+        this.testApi(l)
+    },
+    testApi(l) {
         if (typeof l.query.api != 'undefined') {
-            wx.clearStorageSync('ln')
 
             var api = l.query.api
 
@@ -88,21 +104,34 @@ App({
             }
             wx.setStorageSync('api', api2)
         }
-
-        wx.getSystemInfo({
-            success: e => {
-                this.globalData.StatusBar = e.statusBarHeight
-                let capsule = wx.getMenuButtonBoundingClientRect()
-                if (capsule) {
-                    this.globalData.Custom = capsule
-                    this.globalData.CustomBar = capsule.bottom + capsule.top - e.statusBarHeight
-                } else {
-                    this.globalData.CustomBar = e.statusBarHeight + 50
-                }
-            }
-        })
     },
 
+    onPageNotFound(res) {
+        var url = ''
+        switch (res.path) {
+            case 'subpackage/reviews/review_post':
+                url = '/subpackage/addListing/addListing?review&id=' + res.query.id
+                break;
+            case 'pages/howto/howto':
+                url = '/pages/arts/arts?type=1'
+                break;
+            case 'pages/howto/lifestyle':
+                url = '/pages/arts/arts?type=3'
+                break;
+            case 'pages/howto/community':
+                url = '/pages/arts/arts?type=2'
+                break;
+            case 'pages/howto/business':
+                url = '/pages/arts/arts?type=0'
+                break;
+            default:
+                url = '/pages/index/index'
+                break;
+        }
+        wx.reLaunch({
+            url
+        })
+    },
 
     ln(key, fnExec = function () {}, params = []) {
         var l = require("/services/languageService.js")
@@ -280,7 +309,7 @@ App({
                 for (var i = 0; i < options.length; i++) {
                     if (options[i][0] == 'api') {
                         hasAPI = true
-                        if (options[i][1] == 'false'){
+                        if (options[i][1] == 'false') {
                             options[i][1] = 'tianjin'
                         }
                     }
@@ -305,8 +334,6 @@ App({
         app.loading()
         app.globalData.askedLn = false
 
-        wx.clearStorageSync('ln')
-
         var api2 = {
             api,
             index: 0
@@ -323,7 +350,7 @@ App({
         //reload user
         app.user = {}
         var user = require('/services/user.js')
-        user.login(userData => {
+        user.login(() => {
             if (path) {
                 if (path.substring(0, 1) != '/') {
                     path = '/' + path
@@ -346,19 +373,19 @@ App({
     },
 
     onLoad(options) {
-        var app = getApp()
-        if (typeof options != 'undefined' && typeof options.api != 'undefined') {
-            if (typeof app.globalData.currentIndexApi == 'undefined' ||
-                app.globalData.currentIndexApi == 'none' ||
-                app.globalData.appGoexpats[app.globalData.currentIndexApi].api != options.api) {
-                if (options.api == 'false') {
-                    options.api = 'tianjin'
-                }
+        // var app = getApp()
+        // if (typeof options != 'undefined' && typeof options.api != 'undefined') {
+        //     if (typeof app.globalData.currentIndexApi == 'undefined' ||
+        //         app.globalData.currentIndexApi == 'none' ||
+        //         app.globalData.appGoexpats[app.globalData.currentIndexApi].api != options.api) {
+        //         if (options.api == 'false') {
+        //             options.api = 'tianjin'
+        //         }
 
-                var path = app.getPath(options.api)
-                app.changeAPI(options.api, path)
-            }
-        }
+        //         var path = app.getPath(options.api)
+        //         app.changeAPI(options.api, path)
+        //     }
+        // }
     },
     globalData: {
         session: "",

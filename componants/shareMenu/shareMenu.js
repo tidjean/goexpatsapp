@@ -28,7 +28,6 @@ Component({
      * Component initial data
      */
     data: {
-        showShareMoment: false,
         modalShare: false
     },
 
@@ -41,12 +40,6 @@ Component({
             that.setData({
                 showShareMenu: false,
                 modalShare: false
-            })
-            var page = getCurrentPages()[getCurrentPages().length - 1]
-            page.setData({
-                shareCard: {
-                    path: that.data.card.path,
-                }
             })
         },
         showShareMoment() {
@@ -131,16 +124,6 @@ Component({
 
             })
         }
-
-        wx.getSystemInfo({
-            success: function (res) {
-                if (res.platform != 'ios') {
-                    that.setData({
-                        showShareMoment: true
-                    })
-                }
-            }
-        })
 
         if (!that.data.card.isCard) {
             //test if we are in a listing page

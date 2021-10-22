@@ -143,11 +143,6 @@ Page({
      */
     onLoad: function (options) {
         app.onLoad(options)
-        // if (typeof options.api != 'undefined') {
-        //     app.changeAPI(options.api, '/subpackage/moderation/moderation')
-        // } else {
-        //     this.getModeration()
-        // }
     },
 
     /**

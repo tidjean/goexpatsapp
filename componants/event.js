@@ -79,6 +79,7 @@ Component({
             that.data.card.img = that.data.art.pictures[0]
             that.data.card.lid = that.data.art.id
 
+            console.log('eventComp', that.data.card)
             that.setData({
                 showShareMenu: true,
                 card: that.data.card

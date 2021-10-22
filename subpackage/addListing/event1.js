@@ -28,7 +28,7 @@ Page({
             showButton: false
         })
         var tmplIds = [app.globalData.subscription['accept'],
-            app.globalData.subscription['rejected'],
+            app.globalData.subscription['reject'],
             app.globalData.subscription['message']
         ]
 

@@ -71,7 +71,7 @@ Page({
             var s = wx.getStorageSync("dataPost")
 
             var tmplIds = [app.globalData.subscription['accept'],
-                app.globalData.subscription['rejected'],
+                app.globalData.subscription['reject'],
                 app.globalData.subscription['message']
             ]
 

@@ -11,9 +11,6 @@
                 "pages/page/iframe",
                 "pages/arts/arts",
                 "pages/arts/art",
-                "pages/howto/howto",
-                "pages/lifestyle/lifestyle",
-                "pages/community/community",
                 "pages/page/go",
                 "pages/classifieds/sells"
         ],
@@ -41,7 +38,6 @@
                         "moderation/moderation",
                         "moment/moment",
                         "reviews/reviews",
-                        "reviews/review_post",
                         "search/search",
                         "tickets/addUser",
                         "tickets/addTicket",

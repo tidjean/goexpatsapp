@@ -17,7 +17,7 @@ Component({
 		animationData: Object,
 		isAdmin: Boolean,
 		connected: String,
-		showModalModeration:false,
+		showModalModeration: false,
 		market: {
 			type: Boolean,
 			value: false
@@ -242,12 +242,12 @@ Component({
 			this.setData({
 				displayAdd: false,
 				showAccountPopup: false,
-				showModalModeration:false
+				showModalModeration: false
 			})
 		},
 		openModeration() {
 			this.setData({
-				showModalModeration:true
+				showModalModeration: true
 			})
 		},
 		showLogin() {
@@ -474,13 +474,14 @@ Component({
 				}
 				user.userGetNbNotification(function (nb) {
 					var moderation = [];
-					console.log(typeof nb, nb)
-					Object.keys(nb.moderation).map(key => {
-						moderation.push({
-							db: key,
-							nb: nb.moderation[key]
-						})
-					});
+					if (typeof nb.moderation == 'object') {
+						Object.keys(nb.moderation).map(key => {
+							moderation.push({
+								db: key,
+								nb: nb.moderation[key]
+							})
+						});
+					}
 					that.setData({
 						nbNotic: parseInt(nb.notification) + parseInt(nb.message) + parseInt(nb.stuff),
 						nbMessage: parseInt(nb.message),

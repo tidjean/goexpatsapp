@@ -29,20 +29,21 @@ Page({
     },
     validPlace3: function () {
         var that = this
-        
         this.setData({
             showButton: false
         })
 
-        var tmplIds = [app.globalData.subscription['accept'],
-            app.globalData.subscription['rejected'],
+        var tmplIds = [
+            app.globalData.subscription['accept'],
+            app.globalData.subscription['reject'],
             app.globalData.subscription['message']
         ]
+        console.log('temp;ates', tmplIds)
+
 
         wx.requestSubscribeMessage({
             tmplIds,
             complete: function () {
-                app.loading()
 
                 if (typeof that.data.s.id != 'undefined' && that.data.s.id > 0) {
                     placeService.edit(() => {

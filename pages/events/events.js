@@ -116,6 +116,8 @@ Page({
         that.setData({
             shareCard: null
         })
+        
+        console.log(path, title, imageUrl)
 
         return {
             title,

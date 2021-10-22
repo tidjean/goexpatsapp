@@ -39,7 +39,7 @@ function claim(lid, text) {
 
                 var tmplIds = [
                     app.globalData.subscription['accept'],
-                    app.globalData.subscription['rejected'],
+                    app.globalData.subscription['reject'],
                 ]
                 wx.requestSubscribeMessage({
                     tmplIds,

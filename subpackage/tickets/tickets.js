@@ -56,6 +56,7 @@ Page({
         wx.scanCode({
             onlyFromCamera: true,
             success: function (res) {
+                console.log(res)
                 if (typeof res.path == 'undefined') {
                     app.modalError('TICKET_SCAN_GOEXPAT_CODE')
                 } else {

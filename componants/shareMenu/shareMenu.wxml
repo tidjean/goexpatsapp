@@ -13,7 +13,7 @@
                     <ln class="text-grey" key="MENU_SHARE_WITH_FRIENDS"></ln>
                 </view>
             </button>
-            <view class="cu-item arrow" wx:if="{{showShareMoment}}">
+            <view class="cu-item arrow">
                 <view class="content" bindtap="showShareMoment" hover-class="none">
                     <image src="/pictures/menu/wechatmoment.png"></image>
                     <ln class="text-grey" key="MENU_SHARE_MOMENTS"></ln>
