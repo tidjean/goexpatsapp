@@ -9,21 +9,28 @@
 
 .calendar {
     position: absolute;
-    left: 30rpx;
-    width: 101rpx;
-    height: 120rpx;
-    background: #4878c0;
-    text-align: center;
+    left: 0rpx !important;
+    vertical-align: top;
+    width: 22%;
+    border-style: none;
+    border-width: 1px;
+    border-color: rgba(192, 200, 209, 0.19);
+    padding: 2px;
+    height: auto;
+    box-sizing: border-box;
 }
 
 .dayMonth {
-    color: white;
+    text-align: center;
+    white-space: normal;
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
 
 }
 
-.dayIcon {
-    color: white;
-    font-size: 24px;
+.menu-avatar .content {
+    width: calc(100% - 78px) !important;
 }
 
 .imageEvent {
