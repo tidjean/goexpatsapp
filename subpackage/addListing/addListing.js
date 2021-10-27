@@ -902,6 +902,7 @@ Page({
     selectListing(e) {
         var that = this
         var item = e.currentTarget.dataset.val
+        console.log(item)
         var s = wx.getStorageSync('dataPost')
 
         s.ref = item
@@ -917,7 +918,8 @@ Page({
             } else {
                 s.jr_eventlocation = item.id
             }
-        }
+        } 
+        
         wx.setStorageSync('dataPost', s)
         that.setData({
             s
@@ -964,7 +966,6 @@ Page({
                     }
                     that.setData({
                         isReview: options.review,
-
                     })
                     if (typeof options.rid != 'undefined') {
                         reviewService.getReview(options.rid, res => {

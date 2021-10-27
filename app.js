@@ -373,19 +373,19 @@ App({
     },
 
     onLoad(options) {
-        // var app = getApp()
-        // if (typeof options != 'undefined' && typeof options.api != 'undefined') {
-        //     if (typeof app.globalData.currentIndexApi == 'undefined' ||
-        //         app.globalData.currentIndexApi == 'none' ||
-        //         app.globalData.appGoexpats[app.globalData.currentIndexApi].api != options.api) {
-        //         if (options.api == 'false') {
-        //             options.api = 'tianjin'
-        //         }
+        var app = getApp()
+        if (typeof options != 'undefined' && typeof options.api != 'undefined') {
+            if (typeof app.globalData.currentIndexApi == 'undefined' ||
+                app.globalData.currentIndexApi == 'none' ||
+                app.globalData.appGoexpats[app.globalData.currentIndexApi].api != options.api) {
+                if (options.api == 'false') {
+                    options.api = 'tianjin'
+                }
 
-        //         var path = app.getPath(options.api)
-        //         app.changeAPI(options.api, path)
-        //     }
-        // }
+                var path = app.getPath(options.api)
+                app.changeAPI(options.api, path)
+            }
+        }
     },
     globalData: {
         session: "",

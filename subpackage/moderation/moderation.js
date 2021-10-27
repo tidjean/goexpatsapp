@@ -8,7 +8,7 @@ Page({
 
     /**
      * Page initial data
-     */ 
+     */
     data: {
         version: app.globalData.version
     },
@@ -148,8 +148,7 @@ Page({
     /**
      * Lifecycle function--Called when page is initially rendered
      */
-    onReady: function () {
-    },
+    onReady: function () {},
 
     /**
      * Lifecycle function--Called when page show

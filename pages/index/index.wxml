@@ -5,6 +5,7 @@
     </view>
 </cu-custom>
 <menu></menu>
+<loading show="{{showLoading}}"></loading>
 
 <view wx:if="{{loading}}" class="loading">
     <image src="/pictures/loading.svg"></image>

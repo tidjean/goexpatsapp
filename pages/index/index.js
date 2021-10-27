@@ -9,7 +9,7 @@ Page({
         urlApi: app.globalData.urlApi,
         currentAPI: 'none',
         base: '',
-        feed: {},
+        feed: [],
         reviews: [],
         places: [],
         events: [],
@@ -19,7 +19,7 @@ Page({
         page: 0,
         showAppsB: false,
         loadingFeed: true,
-        eventLoading:true,
+        eventLoading: true,
         apps: app.globalData.appGoexpats,
 
         //language
@@ -38,6 +38,7 @@ Page({
         })
     },
     gotoApp(e) {
+        app.loading()
         var api = e.currentTarget.dataset.api
         app.changeAPI(api)
     },
@@ -56,12 +57,11 @@ Page({
         app.callApi({
             url: 'object=feed&action=get&page=' + that.data.page,
             success: function (res) {
-                that.data.feed = {
-                    ...that.data.feed,
-                    ...res.data.obj
-                }
+                console.log(res.data.obj, that.data.feed)
+                var feed = that.data.feed.concat(res.data.obj)
+
                 that.setData({
-                    feed: that.data.feed,
+                    feed,
                     loading: false,
                     loadingFeed: false
                 })
@@ -184,7 +184,6 @@ Page({
         var title = app.globalData.appGoexpats[app.globalData.currentIndexApi].name + ' GoExpats'
         var imageUrl = '';
 
-        console.log('index:' , that.data.shareCard)
         if (typeof that.data.shareCard == 'object') {
             path = that.data.shareCard.path
             title = that.data.shareCard.title
@@ -195,7 +194,6 @@ Page({
             shareCard: null
         })
 
-        console.log('indexPage', path, title, imageUrl)
         return {
             title,
             path,
