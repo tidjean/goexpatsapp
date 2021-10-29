@@ -17,10 +17,13 @@ Component({
 		animationData: Object,
 		isAdmin: Boolean,
 		connected: String,
-		showModalModeration: false,
+		showModalModeration: {
+			type: Boolean,
+			default: false
+		},
 		market: {
 			type: Boolean,
-			value: false
+			default: false
 		},
 	},
 

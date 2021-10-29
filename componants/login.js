@@ -14,7 +14,7 @@ Component({
             type: String
         },
         quit: {
-            value:Boolean,
+            type:Boolean,
             default: false
         }
     },
