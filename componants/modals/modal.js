@@ -20,6 +20,10 @@ Component({
             type:Boolean,
             default:false
         },
+        noPadding: {
+            type: Boolean,
+            default: false
+        },
         title: String,
     },
 

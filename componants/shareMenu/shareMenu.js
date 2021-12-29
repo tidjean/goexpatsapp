@@ -43,12 +43,11 @@ Component({
             })
         },
         showShareMoment() {
-            wx.showModal({
-                confirmColor: 'confirmColor',
-                confirmText: 'Ok',
-                content: 'Click on the menu "..." on the top right, then click on "share on moment.',
+            app.showModal({
+                title: 'MODAL_SHARE_MOMENT_TITLE',
+                content: 'MODAL_SHARE_MOMENT_CONTENT',
                 showCancel: false,
-                title: 'Explain',
+                confirmText: "MODAL_OK"
             })
         },
         getQrcode() {

@@ -7,7 +7,7 @@
     <image src="/pictures/loading.svg"></image>
 </view>
 <view class="container" wx:else>
-    <login display="{{login}}" content="LOGIN_LOGINMANAGEYOURCONTENT" quit/>
+    <login display="{{login}}" content="LOGIN_LOGINMANAGEYOURCONTENT" quit />
 
     <bulle wx:if="{{s.type != 'review'}}">
         <view class="cu-steps">
@@ -314,20 +314,14 @@
                     <text class="cuIcon-calendar text-gray"></text>
                 </view>
                 <view class="cu-form-group">
-                    <picker mode="time" value="{{s.jr_timestart}}" start="00:00" end="23:00" bindchange="validTime"
-                        data-field="jr_timestart" class="pickerTime">
-                        <view class="picker">
-                            <ln key="ADDLISTING_TIME_START"></ln>: {{s.jr_timestart}}
-                        </view>
-                    </picker>
+                    <input type="text" value="{{s.jr_timestart}}" placeholder="Start time, HH:MM (ex 23:59)"
+                        data-field="jr_timestart" bindinput="validTime"></input>
+                    <text class="cuIcon-time text-gray"></text>
                 </view>
                 <view class="cu-form-group">
-                    <picker mode="time" value="{{s.jr_timeend}}" start="00:00" end="23:00" bindchange="validTime"
-                        data-field="jr_timeend" class="pickerTime">
-                        <view class="picker">
-                            <ln key="ADDLISTING_TIME_END"></ln>: {{s.jr_timeend}}
-                        </view>
-                    </picker>
+                    <input type="text" value="{{s.jr_timeend}}" placeholder="End time, HH:MM (ex 23:59)"
+                        data-field="jr_timeend" bindinput="validTime"></input>
+                    <text class="cuIcon-time text-gray"></text>
                 </view>
                 <view class="cu-form-group" wx:if="{{s.jr_multidayevent == 'repeat'}}">
                     <input placeholder="{{ln.dateEnd}}" disabled value="{{s.jr_repeatingdays}}" bindtap="openCalendar"
@@ -344,20 +338,14 @@
                         <text class="cuIcon-calendar text-gray"></text>
                     </view>
                     <view class="cu-form-group">
-                        <picker mode="time" value="{{s.jr_timestart2}}" start="00:00" end="23:00" bindchange="validTime"
-                            data-field="jr_timestart2" class="pickerTime">
-                            <view class="picker">
-                                <ln key="ADDLISTING_TIME_START"></ln>: {{s.jr_timestart2}}
-                            </view>
-                        </picker>
+                        <input type="text" value="{{s.jr_timestart2}}" placeholder="Start time, HH:MM (ex 23:59)"
+                            data-field="jr_timestart2" bindinput="validTime"></input>
+                        <text class="cuIcon-time text-gray"></text>
                     </view>
                     <view class="cu-form-group">
-                        <picker mode="time" value="{{s.jr_timeend2}}" start="00:00" end="23:00" bindchange="validTime"
-                            data-field="jr_timeend2" class="pickerTime">
-                            <view class="picker">
-                                <ln key="ADDLISTING_TIME_END"></ln>: {{s.jr_timeend2}}
-                            </view>
-                        </picker>
+                        <input type="text" value="{{s.jr_timeend2}}" placeholder="End time, HH:MM (ex 23:59)"
+                            data-field="jr_timeend2" bindinput="validTime"></input>
+                        <text class="cuIcon-time text-gray"></text>
                     </view>
                     <wux-divider>
                         <ln key="ADDLISTING_DAY3"></ln>
@@ -367,20 +355,14 @@
                         <text class="cuIcon-calendar text-gray"></text>
                     </view>
                     <view class="cu-form-group">
-                        <picker mode="time" value="{{s.jr_timestart3}}" start="00:00" end="23:59" bindchange="validTime"
-                            data-field="jr_timestart3" class="pickerTime">
-                            <view class="picker">
-                                <ln key="ADDLISTING_TIME_START"></ln>: {{s.jr_timestart3}}
-                            </view>
-                        </picker>
+                        <input type="text" value="{{s.jr_timestart3}}" placeholder="Start time, HH:MM (ex 23:59)"
+                        data-field="jr_timestart3" bindinput="validTime"></input>
+                    <text class="cuIcon-time text-gray"></text>
                     </view>
                     <view class="cu-form-group">
-                        <picker mode="time" value="{{s.jr_timeend3}}" start="00:00" end="23:59" bindchange="validTime"
-                            data-field="jr_timeend3" class="pickerTime">
-                            <view class="picker">
-                                <ln key="ADDLISTING_TIME_END"></ln>: {{s.jr_timeend3}}
-                            </view>
-                        </picker>
+                        <input type="text" value="{{s.jr_timeend3}}" placeholder="End time, HH:MM (ex 23:59)"
+                        data-field="jr_timeend3" bindinput="validTime"></input>
+                    <text class="cuIcon-time text-gray"></text>
                     </view>
                 </view>
             </bulle>

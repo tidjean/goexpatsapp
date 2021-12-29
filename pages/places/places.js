@@ -194,9 +194,16 @@ Page({
 			if (typeof options.tag != 'undefined' && options.tag != '') {
 				that.setData({
 					lastTag: options.tag,
-					lastTagText: options.tag,
-
 				})
+				tags.forEach(t => {
+					t.subTags.forEach(t2 => {
+						if (t2.value == options.tag) {
+							that.setData({
+								lastTagText: t2.text,
+							})
+						}
+					});
+				});
 			} else {
 				that.setData({
 					lastTagText: tags[0].text,

@@ -1,15 +1,17 @@
 var app = getApp()
 
-function login(fnExec = function () { }) {
+function login(fnExec = function () {}) {
     app.globalData.askUser = true
     var session = ''
-    if (app.globalData.session == '') {
-        app.globalData.session = makeSession()
-    }
-    session = app.globalData.session
-
+    
     wx.login({
         success: function (resL) {
+
+            if (app.globalData.session == '') {
+                app.globalData.session = resL.code
+            }
+            session = app.globalData.session
+
             var code = resL.code
             wx.getLocation({
                 altitude: true,
@@ -85,7 +87,7 @@ function login(fnExec = function () { }) {
                                     isAdmin: false
                                 }
                                 app.globalData.askUser = false
-                                fnExec(app.user)
+                                checkUser(app.user, fnExec)
                             } else if (typeof res2.data.obj != 'undefined' && res2.data.obj.account == 'blacklist') {
                                 app.user = {
                                     account: 'blacklisted',
@@ -107,7 +109,7 @@ function login(fnExec = function () { }) {
                                         wx.previewImage({
                                             urls: [app.globalData.urlApi + 'components/com_goexpatsapi/dist/pictures/mike_' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api + '.png']
                                         })
-                                        fnExec(app.user)
+                                        checkUser(app.user, fnExec)
                                     },
                                 })
                                 app.globalData.askUser = false
@@ -117,7 +119,7 @@ function login(fnExec = function () { }) {
                                 tmp.session = session
                                 app.user = tmp
                                 app.globalData.askUser = false
-                                fnExec(app.user)
+                                checkUser(app.user, fnExec)
                             }
 
                         },
@@ -132,7 +134,7 @@ function login(fnExec = function () { }) {
                                 isAdmin: false
                             }
                             app.globalData.askUser = false
-                            fnExec(app.user)
+                            checkUser(app.user, fnExec)
                         }
                     })
                 },
@@ -149,13 +151,54 @@ function login(fnExec = function () { }) {
                 isAdmin: false
             }
             app.globalData.askUser = false
-            fnExec(app.user)
+            checkUser(app.user, fnExec)
 
             wx.showToast({
                 title: 'finished',
             })
         }
     })
+}
+
+function checkUser(userData, fnExec = function () {}) {
+    //dont check the user anymore
+    app.globalData.askUserFirst  = false
+
+    //get the user in the cache
+    var user = wx.getStorageSync('user')
+
+    //test the difference bettwen the two object
+    var fields = [
+        'uid',
+        'email',
+        'fellowOfficialAccount',
+        'hasBanner',
+        'isAdmin',
+        'isModerated',
+        'isOwner',
+        'name',
+        'userImg',
+        'username',
+        'wechatId'
+    ]
+
+    var testSame = true
+    fields.forEach(e => {
+        // console.log(e, userData[e], user[e])
+        if (userData[e] !== user[e]) {
+            testSame = false
+            console.log('Not same', e, userData[e], user[e])
+        }
+    });
+
+    if (testSame) {
+        fnExec(user)
+    } else {
+        wx.setStorageSync('user', userData)
+        app.user = userData
+        app.refresh()
+    }
+
 }
 
 function makeSession(length = 16) {
@@ -168,10 +211,16 @@ function makeSession(length = 16) {
     return text
 }
 
-function getUser(fnExec = function () { }) {
+function getUser(fnExec = function () {}) {
     var app = getApp()
     var user = app.user
 
+    if (user == null) {
+        user = wx.getStorageSync('user') || null
+        if (user != null) {
+            app.user = user
+        }
+    }
     if (user == null) {
         if (app.globalData.askUser) {
             setTimeout(function () {
@@ -180,14 +229,17 @@ function getUser(fnExec = function () { }) {
         } else {
             login(fnExec)
         }
-        return user
     } else {
         fnExec(app.user)
-        return user
+    }
+
+    //ask to check the user information asynchronisly
+    if (app.globalData.askUserFirst && !app.globalData.askUser) {
+        login(function (){})
     }
 }
 
-function getHongbao(uid, openId) { }
+function getHongbao(uid, openId) {}
 
 function createAccount(userData) {
     wx.login({
@@ -224,7 +276,7 @@ function createAccount(userData) {
                             }
                         })
                     } else {
-                        app.modalError(res.data.message + '55555')
+                        app.modalError(res.data.message)
                     }
                 },
                 fail: function () {
@@ -265,7 +317,7 @@ function getUnreadNotification() {
     // }
 }
 
-function getShop(uid, fnExec = function () { }) {
+function getShop(uid, fnExec = function () {}) {
     app.callApi({
         url: 'object=classified&action=getShop&uid=' + uid,
         success: function (res) {
@@ -278,7 +330,7 @@ function getShop(uid, fnExec = function () { }) {
     })
 }
 
-function userGetNbNotification(fnExec = function () { }) {
+function userGetNbNotification(fnExec = function () {}) {
     getUser(userData => {
         if (userData.account == 'registered') {
             app.callApi({
@@ -300,7 +352,7 @@ function userGetNbNotification(fnExec = function () { }) {
     })
 }
 
-function getNotification(fnExec = function () { }) {
+function getNotification(fnExec = function () {}) {
     app.callApi({
         url: 'object=user&action=getNotification',
         success: function (res) {
@@ -313,7 +365,7 @@ function getNotification(fnExec = function () { }) {
     })
 }
 
-function getCOntactClassfied(fnExec = function () { }) {
+function getCOntactClassfied(fnExec = function () {}) {
     app.callApi({
         url: 'object=user&action=getCOntactClassfied',
         success: function (res) {
@@ -323,7 +375,7 @@ function getCOntactClassfied(fnExec = function () { }) {
     })
 }
 
-function getMyStuff(fnExec = function () { }) {
+function getMyStuff(fnExec = function () {}) {
     app.callApi({
         url: 'object=classified&action=getMyStuff',
         success: function (res) {
@@ -333,7 +385,7 @@ function getMyStuff(fnExec = function () { }) {
     })
 }
 
-function getAmountMoney(fnExec = function () { }) {
+function getAmountMoney(fnExec = function () {}) {
     app.callApi({
         url: 'object=wallet&action=getAmountAvailable',
         success: function (res) {
@@ -343,7 +395,7 @@ function getAmountMoney(fnExec = function () { }) {
     })
 }
 
-function withdraw(fnExec = function () { }) {
+function withdraw(fnExec = function () {}) {
     app.loading()
     app.callApi({
         url: 'object=wallet&action=withdraw',
@@ -376,7 +428,7 @@ function withdraw(fnExec = function () { }) {
 }
 
 
-function search(query, fnExec = function () { }) {
+function search(query, fnExec = function () {}) {
     app.loading()
     app.callApi({
         url: 'object=user&action=search&q=' + query,
@@ -389,7 +441,7 @@ function search(query, fnExec = function () { }) {
     })
 }
 
-function getContent(id, fnExec = function () { }) {
+function getContent(id, fnExec = function () {}) {
     app.loading()
     app.callApi({
         url: 'object=user&action=getContent&id=' + id,

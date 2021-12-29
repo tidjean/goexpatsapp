@@ -1,52 +1,72 @@
 //app.js
 App({
     onLaunch: function (l) {
+
+        //update
         if (wx.canIUse('getUpdateManager')) {
             const updateManager = wx.getUpdateManager()
-            updateManager.onCheckForUpdate(function (res) {
-                if (res.hasUpdate) {
-                    updateManager.onUpdateReady(function () {
-                        wx.showModal({
-                            title: 'New version',
-                            content: 'Update the app to get the last functionalities',
-                            showCancel: false,
-                            confirmText: "OK",
-                            success: function (res) {
-                                if (res.confirm) {
-                                    updateManager.applyUpdate()
+            if (typeof updateManager != 'undefined') {
+                updateManager.onCheckForUpdate(function (res) {
+                    if (res.hasUpdate) {
+                        updateManager.onUpdateReady(function () {
+                            wx.showModal({
+                                title: 'New version',
+                                content: 'Update the app to get the last functionalities',
+                                showCancel: false,
+                                confirmText: "OK",
+                                success: function (res) {
+                                    if (res.confirm) {
+                                        updateManager.applyUpdate()
+                                    }
                                 }
-                            }
+                            })
                         })
-                    })
-                    updateManager.onUpdateFailed(function () {})
-                }
-            })
+                        updateManager.onUpdateFailed(function () {})
+                    }
+                })
+            }
         }
+
+        //load the cloud
+        wx.cloud.init({
+            env: 'cloud1-5g21jdhja55d9a7c'
+        })
 
         wx.loadFontFace({
             family: 'Varela Round',
             source: 'url("https://tianjin.goexpats.com/components/com_goexpatsapi/ticketfont.ttf")'
         })
 
+        //load the configuration variable
         var jConf = require('/appConfigLocal.js')
-        this.globalData = {
-            ...this.globalData,
-            ...jConf.conf
-        }
+        this.globalData = Object.assign(this.globalData, jConf.conf);
+
         this.globalData.appGoexpats.push({
             api: "dev",
             name: "Dev",
             officialAccount: "Dev GoExpasts+"
         })
 
+
+        //set the navigation default title
         wx.setNavigationBarTitle({
             title: 'GoExpats',
         })
 
+        //ask to check the user information asynchronisly
+        this.globalData.askUserFirst = true
+
         //clear the cache
         var api = wx.getStorageSync('api')
+        var ln = wx.getStorageSync('ln')
+        var ln_hash = wx.getStorageSync('ln_hash')
+        var user = wx.getStorageSync('user')
         wx.clearStorageSync()
         wx.setStorageSync('api', api)
+        wx.setStorageSync('ln', ln)
+        wx.setStorageSync('ln_hash', ln_hash)
+        wx.setStorageSync('user', user)
+
         this.globalData.currentIndexApi = api.index
 
         //check if share to force to link to the API
@@ -66,11 +86,15 @@ App({
         })
     },
     onShow(l) {
+        //ask to check the user information asynchronisly
+        this.globalData.askUserFirst = true
+
         this.testApi(l)
     },
     testApi(l) {
+        console.log(l)
+        var api = wx.getStorageSync('api') || null
         if (typeof l.query.api != 'undefined') {
-
             var api = l.query.api
 
             if (api == 'false') {
@@ -86,6 +110,7 @@ App({
                 api,
                 index: 0
             }
+
             this.globalData.appGoexpats.forEach((element, index) => {
                 if (element.api == api) {
                     this.globalData.currentIndexApi = index
@@ -96,7 +121,7 @@ App({
         }
 
         //check if it's a link to the old app
-        else if (l.scene != '1001') {
+        else if (l.scene != '1001' && l.scene != '1089' && l.scene != '1027') {
             this.globalData.currentIndexApi = 0
             var api2 = {
                 api: "tianjin",
@@ -227,7 +252,9 @@ App({
 
         for (let key in page.options) {
             if (page.options.hasOwnProperty(key)) {
-                url = url + key + "=" + page.options[key] + "&"
+                if (key != 'api') {
+                    url = url + key + "=" + page.options[key] + "&"
+                }
             }
         }
         this.loading(false)
@@ -386,6 +413,20 @@ App({
                 app.changeAPI(options.api, path)
             }
         }
+        if (typeof app.globalData.StatusBar == 'undefined' || this.globalData.StatusBar == 0) {
+            wx.getSystemInfo({
+                success: e => {
+                    this.globalData.StatusBar = e.statusBarHeight
+                    let capsule = wx.getMenuButtonBoundingClientRect()
+                    if (capsule) {
+                        this.globalData.Custom = capsule
+                        this.globalData.CustomBar = capsule.bottom + capsule.top - e.statusBarHeight
+                    } else {
+                        this.globalData.CustomBar = e.statusBarHeight + 50
+                    }
+                }
+            })
+        }
     },
     globalData: {
         session: "",
@@ -393,5 +434,6 @@ App({
         askLn: false,
         askedLn: false,
         getNotification: false,
+        askUserFirst: true
     }
 })

@@ -65,13 +65,17 @@ function add(fnExec = function () { }) {
                 var images = wx.getStorageSync('images')
                 wx.removeStorageSync('images')
 
+                console.log('----')
                 if (images.length) {
-                    var mediaService = require('mediaService.js')
-                    mediaService.queueAddImage(res.data.obj.id, 0, 'listing', images, 0, () => {
-                        app.loading(false)
-                        fnExec(res.data.obj)
-                    })
-                } else {
+                console.log('----')
+                var mediaService = require('mediaService.js')
+                mediaService.queueAddImage(res.data.obj.id, 0, 'listing', images, 0, () => {
+                    app.loading(false)
+                    console.log(res.data.obj, fnExec)
+                    fnExec(res.data.obj)
+                })
+            } else {
+                    console.log('----1xxx')
                     app.loading(false)
                     fnExec(res.data.obj)
                 }

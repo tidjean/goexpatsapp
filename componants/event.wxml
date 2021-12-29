@@ -45,15 +45,6 @@
 						</view>
 					</view>
 				</view>
-
-				<!-- <view class="calendar">
-					<view class="dayMonth">
-						{{art.dateIcone.month}}
-					</view>
-					<view class="dayIcon">
-						{{art.dateIcone.day}}
-					</view>
-				</view> -->
 				<view class="content padding-left">
 					<view class="text-grey ">
 						<text class="number" wx:if="{{number > 0}}">{{number}}

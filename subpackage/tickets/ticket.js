@@ -208,17 +208,8 @@ Page({
         var uid = e.currentTarget.dataset.val
         var matrix = that.data.matrix ? 1 : 0
         ticketService.changeOwner(that.data.ticket.id, uid, matrix, () => {
-            app.callApi({
-                url: 'object=ticket&action=get&id=' + that.data.ticket.id + '&matrix=' + matrix,
-                success: function (res) {
-                    res.data.obj.nb = 1
-                    app.loading(false)
-                    that.setData({
-                        ticket: res.data.obj,
-                    })
-                    that.onClose()
-                }
-            })
+            that.getTicket()
+            that.onClose()            
         })
     },
 

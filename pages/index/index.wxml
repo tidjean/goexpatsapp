@@ -207,7 +207,7 @@
         <view class="cu-dialog" catchtap>
             <view class="cu-list menu text-left">
                 <view class="cu-item arrow" wx:for="{{apps}}" wx:key="api" bindtap="gotoApp" data-api="{{item.api}}"
-                    wx:if="{{item.api != 'dev' || user.isAdmin}}">
+                    wx:if="{{(item.api != 'dev' && item.api != 'changsha') || user.isAdmin || (item.api == 'changsha' && user.uid == 27986)}}">
                     <view class="content">
                         <text class="cuIcon-apps text-blue"></text>
                         <text class="text-gray">{{item.name}} GoExpats</text>

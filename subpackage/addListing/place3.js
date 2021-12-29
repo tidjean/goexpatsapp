@@ -38,9 +38,7 @@ Page({
             app.globalData.subscription['reject'],
             app.globalData.subscription['message']
         ]
-        console.log('temp;ates', tmplIds)
-
-
+        
         wx.requestSubscribeMessage({
             tmplIds,
             complete: function () {

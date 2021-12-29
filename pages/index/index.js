@@ -57,7 +57,6 @@ Page({
         app.callApi({
             url: 'object=feed&action=get&page=' + that.data.page,
             success: function (res) {
-                console.log(res.data.obj, that.data.feed)
                 var feed = that.data.feed.concat(res.data.obj)
 
                 that.setData({

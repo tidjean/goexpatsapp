@@ -58,7 +58,11 @@ function addMedia(lid, rid, type, image, fnExec = function () { }, moderation = 
 
 function addMediaTmp(lid, rid, type, image, fnExec = function () { }, moderation = 0) {
     //send to the server
+    console.log(app.globalData.currentIndexApi)
+    console.log(wx.getStorageSync('api'))
     user.getUser(function (userData) {
+        console.log(app.globalData.currentIndexApi)
+        console.log(wx.getStorageSync('api'))
         var upload1 = wx.uploadFile({
             url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=addTmp&listing_id=' + lid + '&review_id=' + rid + '&type=' + type + '&code=' + userData.wechatId + '&moderation=' + moderation + '&api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api,
             filePath: image,
@@ -81,7 +85,6 @@ function addMediaTmp(lid, rid, type, image, fnExec = function () { }, moderation
                     mask: true
                 })
             }
-
         })
     })
 }

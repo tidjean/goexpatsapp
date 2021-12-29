@@ -25,7 +25,7 @@ function getModeration(fnExec = function () {}) {
 function claim(lid, text) {
     app.loading()
     user.getUser(userData => {
-        if (userData.account != 'registered'){
+        if (userData.account != 'registered') {
             app.modalError('CLAIM_NEED_LOGIN')
         }
         app.callApi({
@@ -37,25 +37,29 @@ function claim(lid, text) {
             success: function (res) {
                 app.loading(false)
 
-                var tmplIds = [
-                    app.globalData.subscription['accept'],
-                    app.globalData.subscription['reject'],
-                ]
-                wx.requestSubscribeMessage({
-                    tmplIds,
-                    complete: function () {
-                        if (res.data.success) {
-                            app.showModal({
-                                title: 'MODAL_SUCCESS',
-                                content: "MODAL_CLAIM_SUBMITTED",
-                                showCancel: false,
-                                confirmText: "MODAL_OK"
-                            })
-                        } else {
-                            app.modalError(res.data.message)
+                if (res.data.success) {
+                    var tmplIds = [
+                        app.globalData.subscription['accept'],
+                        app.globalData.subscription['reject'],
+                    ]
+                    wx.requestSubscribeMessage({
+                        tmplIds,
+                        complete: function () {
+                            if (res.data.success) {
+                                app.showModal({
+                                    title: 'MODAL_SUCCESS',
+                                    content: "MODAL_CLAIM_SUBMITTED",
+                                    showCancel: false,
+                                    confirmText: "MODAL_OK"
+                                })
+                            } else {
+                                app.modalError(res.data.message)
+                            }
                         }
-                    }
-                })
+                    })
+                } else {
+                    app.modalError(res.data.message)
+                }
             }
         })
     })

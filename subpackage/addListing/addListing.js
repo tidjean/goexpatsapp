@@ -84,6 +84,8 @@ Page({
             app.modalError("ADDLISTING_ADD_LOCATION")
         } else if (s.type == 'event' && typeof s.jr_eventday == 'undefined') {
             app.modalError("ADDLISTING_ADD_DATE")
+        } else if (s.type == 'event' && (typeof s.jr_timestart == 'undefined' || s.jr_timestart == '')) {
+            app.modalError("ADDLISTING_ADD_TIME")
         } else if (that.data.user.account != 'registered' && e.detail.value.alias == '') {
             app.modalError("ADDLISTING_ADD_SPEUDO")
         } else if (s.type == 'review' && (typeof s.introtext == 'undefined' || s.introtext == '')) {
@@ -136,7 +138,7 @@ Page({
             }
         }
     },
-    postReview(){
+    postReview() {
         var tmplIds = [
             app.globalData.subscription['accept_comment'],
             app.globalData.subscription['reject_comment'],
@@ -144,8 +146,7 @@ Page({
         ]
         wx.requestSubscribeMessage({
             tmplIds,
-            complete: function (r) {
-            }
+            complete: function (r) {}
         })
     },
     afterFirstStep: function (val) {
@@ -762,7 +763,7 @@ Page({
         const that = this
         wx.createSelectorQuery().select('#editor').context(function (res) {
             that.editorCtx = res.context
-            if (typeof that.data.s != 'undefined'){
+            if (typeof that.data.s != 'undefined') {
                 that.editorCtx.setContents({
                     html: that.data.s.introtext
                 })
@@ -849,6 +850,7 @@ Page({
             success: function (images) {
                 var mediaService = require('../../services/mediaService.js')
                 var s = wx.getStorageSync('dataPost')
+
                 var lid = 0
                 var rid = 0
                 var type = 'listing'
@@ -902,7 +904,6 @@ Page({
     selectListing(e) {
         var that = this
         var item = e.currentTarget.dataset.val
-        console.log(item)
         var s = wx.getStorageSync('dataPost')
 
         s.ref = item
@@ -918,8 +919,8 @@ Page({
             } else {
                 s.jr_eventlocation = item.id
             }
-        } 
-        
+        }
+
         wx.setStorageSync('dataPost', s)
         that.setData({
             s
@@ -959,9 +960,8 @@ Page({
                 user: userData
             })
             if (userData.account == 'registered') {
-                console.log(options, typeof options.review)
                 if (typeof options.review != 'undefined') {
-                    if (options.review != 1 && options.review != 0){
+                    if (options.review != 1 && options.review != 0) {
                         options.review = 0
                     }
                     that.setData({
@@ -1097,7 +1097,7 @@ Page({
                 } else {
                     var s = {}
                     if (typeof userData.location == 'undefined' || userData.location.errMsg != 'getLocation:ok') {
-                        if (app.globalData.appGoexpats[app.globalData.currentIndexApi].api == 'dev'){
+                        if (app.globalData.appGoexpats[app.globalData.currentIndexApi].api == 'dev') {
                             lat = app.globalData.appGoexpats[0].center.lat
                             long = app.globalData.appGoexpats[0].center.long
                         } else {
@@ -1121,8 +1121,7 @@ Page({
                         s.type = options.type
 
                         if (s.type == 'event') {
-                            s.jr_multidayevent = 'no',
-                                s.jr_timestart = "12:00"
+                            s.jr_multidayevent = 'no'
                         }
 
                         if (s.type == 'review' || s.type == 'event') {
