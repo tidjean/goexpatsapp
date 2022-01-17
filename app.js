@@ -1,32 +1,6 @@
 //app.js
 App({
     onLaunch: function (l) {
-
-        //update
-        if (wx.canIUse('getUpdateManager')) {
-            const updateManager = wx.getUpdateManager()
-            if (typeof updateManager != 'undefined') {
-                updateManager.onCheckForUpdate(function (res) {
-                    if (res.hasUpdate) {
-                        updateManager.onUpdateReady(function () {
-                            wx.showModal({
-                                title: 'New version',
-                                content: 'Update the app to get the last functionalities',
-                                showCancel: false,
-                                confirmText: "OK",
-                                success: function (res) {
-                                    if (res.confirm) {
-                                        updateManager.applyUpdate()
-                                    }
-                                }
-                            })
-                        })
-                        updateManager.onUpdateFailed(function () {})
-                    }
-                })
-            }
-        }
-
         //load the cloud
         wx.cloud.init({
             env: 'cloud1-5g21jdhja55d9a7c'
@@ -92,6 +66,33 @@ App({
         this.testApi(l)
     },
     testApi(l) {
+        var app = this
+
+        //update
+        if (wx.canIUse('getUpdateManager')) {
+            const updateManager = wx.getUpdateManager()
+            if (typeof updateManager != 'undefined') {
+                updateManager.onCheckForUpdate(function (res) {
+                    if (res.hasUpdate) {
+                        updateManager.onUpdateReady(function () {
+                            wx.showModal({
+                                title: 'New version',
+                                content: 'Update the app to get the last functionalities',
+                                showCancel: false,
+                                confirmText: "OK",
+                                success: function (res) {
+                                    if (res.confirm) {
+                                        updateManager.applyUpdate()
+                                    }
+                                }
+                            })
+                        })
+                        updateManager.onUpdateFailed(function () {})
+                    }
+                })
+            }
+        }
+
         console.log(l)
         var api = wx.getStorageSync('api') || null
         if (typeof l.query.api != 'undefined') {
@@ -121,8 +122,8 @@ App({
         }
 
         //check if it's a link to the old app
-        else if (l.scene != '1001' && l.scene != '1089' && l.scene != '1027') {
-            this.globalData.currentIndexApi = 0
+        else if (app.globalData.isChoosingImage != true, l.scene != '1001' && l.scene != '1089' && l.scene != '1027') {
+            app.globalData.currentIndexApi = 0
             var api2 = {
                 api: "tianjin",
                 index: 0
@@ -413,20 +414,22 @@ App({
                 app.changeAPI(options.api, path)
             }
         }
-        if (typeof app.globalData.StatusBar == 'undefined' || this.globalData.StatusBar == 0) {
-            wx.getSystemInfo({
-                success: e => {
-                    this.globalData.StatusBar = e.statusBarHeight
-                    let capsule = wx.getMenuButtonBoundingClientRect()
-                    if (capsule) {
-                        this.globalData.Custom = capsule
-                        this.globalData.CustomBar = capsule.bottom + capsule.top - e.statusBarHeight
-                    } else {
-                        this.globalData.CustomBar = e.statusBarHeight + 50
+        setTimeout(() => {
+            if (typeof app.globalData.StatusBar == 'undefined' || this.globalData.StatusBar == 0) {
+                wx.getSystemInfo({
+                    success: e => {
+                        this.globalData.StatusBar = e.statusBarHeight
+                        let capsule = wx.getMenuButtonBoundingClientRect()
+                        if (capsule) {
+                            this.globalData.Custom = capsule
+                            this.globalData.CustomBar = capsule.bottom + capsule.top - e.statusBarHeight
+                        } else {
+                            this.globalData.CustomBar = e.statusBarHeight + 50
+                        }
                     }
-                }
-            })
-        }
+                })
+            }
+        }, 500);
     },
     globalData: {
         session: "",

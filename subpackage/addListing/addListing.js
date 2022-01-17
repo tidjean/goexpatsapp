@@ -229,11 +229,13 @@ Page({
     //add picture to the librairie
     addPicture: function () {
         var that = this
+        app.globalData.isChoosingImage = true
         wx.chooseImage({
             count: 9 - that.data.images.length,
             sizeType: ['original', 'compressed'],
             sourceType: ['album', 'camera'],
             success(res) {
+                app.globalData.isChoosingImage = false
                 for (var i = 0; i < res.tempFilePaths.length; i++) {
                     var check = app.checkImageExtension(res.tempFilePaths[i])
                     if (check) {
@@ -845,9 +847,11 @@ Page({
     },
     insertImage() {
         const that = this
+        app.globalData.isChoosingImage = true
         wx.chooseImage({
             count: 1,
             success: function (images) {
+                app.globalData.isChoosingImage = false
                 var mediaService = require('../../services/mediaService.js')
                 var s = wx.getStorageSync('dataPost')
 

@@ -211,11 +211,13 @@ Page({
     },
     addPicture() {
         var that = this
+        app.globalData.isChoosingImage = true
         wx.chooseImage({
             count: 1,
             sizeType: ['original', 'compressed'],
             sourceType: ['album'],
             success(res) {
+                app.globalData.isChoosingImage = false
                 var check = app.checkImageExtension(res.tempFilePaths[0])
                 if (check) {
                     app.loading()
@@ -250,10 +252,14 @@ Page({
 
     addVideo() {
         var that = this
+        app.globalData.isChoosingImage = true
+
         wx.chooseVideo({
             compressed: false,
             sourceType: ['album'],
             success(res) {
+                app.globalData.isChoosingImage = false
+
                 var check = app.checkVideoExtension(res.tempFilePath)
                 wx.getFileInfo({
                     filePath: res.tempFilePath,

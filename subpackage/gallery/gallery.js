@@ -107,12 +107,15 @@ Page({
         that.setData({
             pictures: {}
         })
+        app.globalData.isChoosingImage = true
 
         wx.chooseImage({
             count: 9,
             sizeType: ['original', 'compressed'],
             sourceType: ['album', 'camera'],
             success(res) {
+                app.globalData.isChoosingImage = false
+
                 user.getUser(function (userData) {
                     //send to the server
                     var mediaService = require('../../services/mediaService.js')

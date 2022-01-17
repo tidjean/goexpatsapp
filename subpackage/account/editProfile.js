@@ -12,12 +12,14 @@ Page({
     chooseAvatar: function () {
         var that = this
         app.loading()
+        app.globalData.isChoosingImage = true
 
         wx.chooseImage({
             count: 1,
             sizeType: ['original', 'compressed'],
             sourceType: ['album', 'camera'],
             success: function (res) {
+                app.globalData.isChoosingImage = false
                 var tempFilePaths = res.tempFilePaths
                 wx.uploadFile({
                     url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=user&action=uploadImage&code=' + that.data.user.wechatId + '&api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api,

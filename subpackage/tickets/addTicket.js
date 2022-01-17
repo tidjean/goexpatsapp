@@ -128,11 +128,15 @@ Page({
     },
     addPicture() {
         var that = this
+        app.globalData.isChoosingImage = true
+
         wx.chooseImage({
             count: 1,
             sizeType: ['original', 'compressed'],
             sourceType: ['album', 'camera'],
             success(res) {
+                app.globalData.isChoosingImage = false
+
                 var check = app.checkImageExtension(res.tempFilePaths[0])
                 if (check) {
                     var ticket = that.data.ticket

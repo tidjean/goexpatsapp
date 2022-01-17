@@ -3,8 +3,9 @@
         <view slot="content" class="bg-white round">
             <user user="{{receiver}}"></user>
         </view>
-
     </cu-custom>
+
+    <loading show="{{showLoading}}"></loading>
 
     <login display="{{login}}" content="LOGIN_CHAT" />
 
@@ -35,7 +36,8 @@
                             </view>
                             <text class="text-white padding-left">{{m.share.title}}</text>
                         </view>
-                        <image wx:elif="{{m.type == 'image'}}" src="{{m.message}}" class="radius" mode="widthFix" catchtap="openImg" data-img="{{m.message}}">
+                        <image wx:elif="{{m.type == 'image'}}" src="{{m.message}}" class="radius" mode="widthFix"
+                            catchtap="openImg" data-img="{{m.message}}">
                         </image>
                     </view>
                     <view class="cu-avatar radius" style="background-image:url({{m.user.userImg}});"></view>
@@ -55,7 +57,8 @@
                             </view>
                             <text class="text-white padding-left">{{m.share.title}}</text>
                         </view>
-                        <image wx:elif="{{m.type == 'image'}}" src="{{m.message}}" class="radius" mode="widthFix" catchtap="openImg" data-img="{{m.message}}">
+                        <image wx:elif="{{m.type == 'image'}}" src="{{m.message}}" class="radius" mode="widthFix"
+                            catchtap="openImg" data-img="{{m.message}}">
                         </image>
                     </view>
                     <view class="date ">{{m.date_sent}}</view>
