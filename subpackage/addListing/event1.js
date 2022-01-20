@@ -1,5 +1,5 @@
 var app = getApp()
-var eventService = require('../../services/eventService.js')
+var eventService = require('../services/eventService.js')
 
 Page({
 

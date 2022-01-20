@@ -1,9 +1,9 @@
-<view class="cu-card dynamic {{border?'margin':'marginT'}} {{art.pictures.length > 0 ? 'roundcorner':''}}"
+<view class="cu-card dynamic {{border?'margin':'marginT'}} {{art.medias.length > 0 ? 'roundcorner':''}}"
 	bindtap="click">
-	<view class="image" wx:if="{{art.pictures.length > 0}}">
+	<view class="image" wx:if="{{art.medias.length > 0}}">
 		<swiper class="screen-swiper  square-dot" indicator-dots="true" indicator-color="#fff"
 			indicator-active-color="#ccc">
-			<swiper-item wx:for="{{art.pictures}}" wx:for-item="picture" wx:key="*this"
+			<swiper-item wx:for="{{art.medias}}" wx:for-item="picture" wx:key="*this"
 				data-index="{{index}}" catchtap="showPicture">
 				<image class="imagesR" mode="aspectFill" src="{{picture}}"></image>
 			</swiper-item>

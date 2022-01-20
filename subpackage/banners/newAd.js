@@ -4,7 +4,7 @@ import {
 import * as echarts from '../../subpackage/banners/ec-canvas/echarts'
 
 var app = getApp()
-var galleryService = require('../../services/galleryService')
+var galleryService = require('../services/galleryService')
 var listingService = require('../../services/listingService.js')
 var userService = require('../../services/user.js')
 let chart
@@ -27,6 +27,8 @@ Page({
                 dayNamesShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
             },
         },
+        cities: app.globalData.appGoexpats,
+        citiesSelected: []
     },
     change(e) {
         var that = this
@@ -88,7 +90,7 @@ Page({
                     //         maxnb_views: max
                     //     })
                     // })
-                  
+
                     galleryService.getDisponibilities(a.start, a.end, dispo => {
                         chart.setOption({
                             xAxis: {
@@ -307,7 +309,7 @@ Page({
         return chart;
     },
     hireDesigner() {
-        var messageService = require('../../services/messageService.js')
+        var messageService = require('../services/messageService.js')
         messageService.sendMessage(app.globalData.support, "Hello, I would like to know more about design service for a banner", () => {
             app.navigate2({
                 url: '/subpackage/messages/message?uid=' + app.globalData.support

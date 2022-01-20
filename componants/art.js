@@ -31,7 +31,7 @@ Component({
     showPicuresF: function (e) {
         var index = e.currentTarget.dataset.index
         var urls = []
-        this.data.art.pictures.forEach(function (e, i) {
+        this.data.art.medias.forEach(function (e, i) {
             // http simple, not https
             urls.push(e)
         })

@@ -1,12 +1,12 @@
 // events.js
-var user = require('../../services/user.js')
 var app = getApp()
 
 Page({
     data: {
         eventsFirst: [],
         eventsSecond: [],
-        gal: {}
+        gal: {},
+        api: app.globalData.appGoexpats[app.globalData.currentIndexApi].name
     },
     goto: function (event) {
         app.navigate2({

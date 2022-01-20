@@ -167,7 +167,7 @@
         <view slot="content">
             <view class="cu-list menu-avatar text-left">
                 <view class="cu-item" wx:for="{{results}}" wx:key="*this" catchtap="selectListing" data-val="{{item}}">
-                    <view class="cu-avatar radius margin-left" style="background-image:url({{item.img}});">
+                    <view class="cu-avatar radius margin-left" style="background-image:url({{item.medias[0]}});">
                     </view>
                     <view class="content">
                         <text class="text-gray"> {{item.title}}</text>

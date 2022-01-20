@@ -1,10 +1,6 @@
 // subpackage/account/account.js
 var user = require('../../services/user.js')
 
-import {
-    $wuxNotification
-} from '../../dist/index'
-
 var app = getApp()
 
 Page({

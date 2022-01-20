@@ -1,8 +1,6 @@
 var app = getApp()
-var user = require('user.js')
 
 function getClassified(id, fnExec = function () { }) {
-    var that = this
     app.callApi({
         url: 'object=classified&action=get&id=' + id,
         success: function (res) {
@@ -25,13 +23,11 @@ function getCategories(fnExec = function () { }) {
         app.callApi({
             url: 'object=classified&action=getCategories',
             success: function (res) {
-                app.loading(false)
                 wx.setStorageSync('categoriesSell', res.data.obj)
                 fnExec(res.data.obj)
             }
         })
     } else {
-        app.loading(false)
         fnExec(categoriesSell)
     }
 }
@@ -243,6 +239,63 @@ function cancelCharity(id, fnExec = function () { }) {
     })
 }
 
+
+function add(fnExec = function () {}) {
+    app.loading()
+    //send the request
+    var url = 'object=classified&action=add';
+    var s = wx.getStorageSync("dataPost")
+
+    app.callApi({
+        url: url,
+        data: s,
+        method: 'POST',
+        success: function (res) {
+            if (res.data.success) {
+                //upload the images if there is some
+                var medias = wx.getStorageSync('medias')
+                wx.removeStorageSync('medias')
+                console.log('media', medias)
+                if (medias.length) {
+                    var mediaService = require('./mediaService.js')
+                    mediaService.queueAddMedia(res.data.obj.id, 0, 'listing', medias, 0, () => {
+                        app.loading(false)
+                        fnExec(res.data.obj)
+                    })
+                } else {
+                    app.loading(false)
+                    fnExec(res.data.obj)
+                }
+            } else {
+                app.loading(false)
+                app.modalError(res.data.message)
+            }
+        }
+    })
+}
+
+function edit(fnExec = function () {}) {
+    app.loading()
+    //send the request
+    var url = 'object=classified&action=edit';
+    var s = wx.getStorageSync("dataPost")
+
+    app.callApi({
+        url: url,
+        data: s,
+        method: 'POST',
+        success: function (res) {
+            if (res.data.success) {
+                app.loading(false)
+                fnExec()
+            } else {
+                app.loading(false)
+                app.modalError(res.data.message)
+            }
+        }
+    })
+}
+
 module.exports.getClassified = getClassified
 module.exports.getCategories = getCategories
 module.exports.getCharities = getCharities
@@ -255,3 +308,5 @@ module.exports.changeSwapActionStatus = changeSwapActionStatus
 module.exports.getClassifiedType = getClassifiedType
 module.exports.validateCharity = validateCharity
 module.exports.cancelCharity = cancelCharity
+module.exports.add = add
+module.exports.edit = edit

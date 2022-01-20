@@ -2,7 +2,7 @@ var app = getApp()
 
 function postReview(data, fnExec = function () {}) {
     var app = getApp()
-    var user = require('./user.js')
+    var user = require('../../services/user.js')
 
     app.loading()
 
@@ -23,8 +23,8 @@ function postReview(data, fnExec = function () {}) {
                 if (res.data.success) {
 
                     //upload the images if there is some
-                    var images = wx.getStorageSync('images')
-                    wx.removeStorageSync('images')
+                    var images = wx.getStorageSync('medias')
+                    wx.removeStorageSync('medias')
 
                     if (images.length) {
                         var uploadTask = [];

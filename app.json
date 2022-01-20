@@ -46,6 +46,7 @@
                         "tickets/tickets"
                 ]
         }],
+        "lazyCodeLoading": "requiredComponents",
         "window": {
                 "backgroundTextStyle": "light",
                 "navigationBarBackgroundColor": "#4878c0",

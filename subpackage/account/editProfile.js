@@ -78,7 +78,7 @@ Page({
             name: e.detail.value.name,
             username: e.detail.value.username,
             code: that.data.user.wechatId,
-            img: that.data.img
+            img: that.data.medias[0]
         }
 
         app.callApi({

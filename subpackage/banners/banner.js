@@ -1,4 +1,4 @@
-var galleryService = require('../../services/galleryService')
+var galleryService = require('../services/galleryService')
 var userService = require('../../services/user.js')
 var listingService = require('../../services/listingService.js')
 import {
@@ -8,8 +8,8 @@ import * as echarts from '../../subpackage/banners/ec-canvas/echarts'
 
 var app = getApp()
 
-
 let chart
+
 Page({
 
     /**
@@ -29,6 +29,7 @@ Page({
             },
             valueTime: ''
         },
+        cities: app.globalData.appGoexpats,
     },
 
     initChart(canvas, width, height, dpr) {
@@ -192,7 +193,6 @@ Page({
                 data: m.realClicks.values,
             })
         }
-        console.log(series)
         chart.setOption({
             title: {
                 text: m.title,
@@ -301,7 +301,7 @@ Page({
     },
 
     hireDesigner() {
-        var messageService = require('../../services/messageService.js')
+        var messageService = require('../services/messageService.js')
         messageService.sendMessage(app.globalData.support, "Hello, I would like to know more about design service for a banner", () => {
             app.navigate2({
                 url: '/subpackage/messages/message?uid=' + app.globalData.support
@@ -336,6 +336,7 @@ Page({
         this.setData({
             displayContent: false,
             displayUserSearch: false,
+            displayModalCity: false
         })
     },
     showContent() {
@@ -589,6 +590,18 @@ Page({
             })
         })
     },
+    openCity() {
+        this.setData({
+            displayModalCity: true
+        })
+    },
+    checkboxCity(e) {
+        this.data.banner.cities = e.detail.value
+        this.setData({
+            banner: this.data.banner
+        })
+        galleryService.changeCities(this.data.banner.id, e.detail.value)
+    },
     /**
      * Lifecycle function--Called when page load
      */
@@ -596,12 +609,21 @@ Page({
         var that = this
         userService.getUser(userData => {
             galleryService.getBanner(options.id, banner => {
+
+                // check the cities box
+                that.data.cities.forEach((city, i) => {
+                    if (banner.cities.includes(city.api) !== false) {
+                        that.data.cities[i]['checked'] = true
+                    }
+                });
+
                 that.setData({
                     isAdmin: userData.isAdmin,
-                    // isAdmin: false,
+                    nationnal: that.data.nationnal,
                     banner,
                     periodIndex: banner.periods.length - 1,
                     currentMonth: 0,
+                    cities: that.data.cities,
                     ec: {
                         onInit: that.initChart
                     }

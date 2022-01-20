@@ -1,4 +1,4 @@
-var messageService = require('../../services/messageService.js')
+var messageService = require('../services/messageService.js')
 var listingService = require('../../services/listingService.js')
 var user = require('../../services/user.js')
 const languageService = require('../../services/languageService.js')
@@ -121,7 +121,7 @@ Page({
     },
     openImg(e) {
         wx.previewImage({
-            urls: [e.currentTarget.dataset.img],
+            urls: [e.currentTarget.dataset.medias[0]],
         })
     },
     closeShare() {

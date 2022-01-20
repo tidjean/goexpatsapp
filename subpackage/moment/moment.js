@@ -71,7 +71,7 @@ Page({
             success: function (res) {
                 that.setData({
                     inputs: res.data.obj.inputs,
-                    pictures: res.data.obj.pictures,
+                    pictures: res.data.obj.medias,
                     image: 0,
                     form: true
                 })
@@ -118,7 +118,7 @@ Page({
         data.price = e.detail.value.input3
         data.time = e.detail.value.input8
         data.qrcode = that.data.id
-        data.image = that.data.pictures[that.data.image]
+        data.image = that.data.medias[that.data.image]
         data.description = e.detail.value.input2
         data.selectedColor = that.data.color
 

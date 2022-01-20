@@ -1,7 +1,7 @@
 var user = require('../../services/user.js')
 var classifiedService = require('../../services/classifiedService.js')
 var placeService = require('../../services/placeService.js')
-var reviewService = require('../../services/reviewService.js')
+var reviewService = require('../services/reviewService.js')
 var listingService = require('../../services/listingService.js')
 var l = require("../../services/languageService.js")
 
@@ -19,7 +19,7 @@ Page({
         CustomBar: app.globalData.CustomBar,
         basicEditor: false,
         user: {},
-        images: [],
+        medias: [],
         dataPost: {},
         action: 'main',
         items: null,
@@ -38,7 +38,7 @@ Page({
         },
         rpxRatio: 1,
         forceCharity: false,
-
+        api: app.globalData.appGoexpats[app.globalData.currentIndexApi].name,
         ln: {
             title: "ADDLISTING_TITLE",
             content: "ADDLISTING_CONTENT",
@@ -76,7 +76,7 @@ Page({
             app.modalError("ADDLISTING_ADD_CATEGORY")
         } else if (s.type == 'sell' && typeof s.charity != 'undefined' && s.charity.activated && (typeof s.jr_classifiedprice == 'undefined' || s.jr_classifiedprice == '')) {
             app.modalError("ADDLISTING_ADD_PRICE")
-        } else if (s.type == 'sell' && that.data.images.length == 0 && !that.data.edit) {
+        } else if (s.type == 'sell' && that.data.medias.length == 0 && !that.data.edit) {
             app.modalError("ADDLISTING_ADD_IMAGE")
         } else if (s.type == 'place' && typeof s.jr_businesstype == 'undefined') {
             app.modalError("ADDLISTING_ADD_MAIN_TAG")
@@ -227,44 +227,53 @@ Page({
     },
 
     //add picture to the librairie
-    addPicture: function () {
+    addMedia: function () {
         var that = this
         app.globalData.isChoosingImage = true
-        wx.chooseImage({
-            count: 9 - that.data.images.length,
+        wx.chooseMedia({
+            count: 9 - that.data.medias.length,
+            mediaType: ['image', 'video'],
             sizeType: ['original', 'compressed'],
             sourceType: ['album', 'camera'],
             success(res) {
+                console.log(res)
                 app.globalData.isChoosingImage = false
-                for (var i = 0; i < res.tempFilePaths.length; i++) {
-                    var check = app.checkImageExtension(res.tempFilePaths[i])
-                    if (check) {
-                        that.data.images.push(res.tempFilePaths[i])
-                    } else {
-                        app.modalError("ADDLISTING_SELECT_IMAGE")
+                res.tempFiles.forEach(file => {
+                    var media = {
+                        type: res.type,
+                        src:file.tempFilePath
                     }
-                }
+                    that.data.medias.push(media)
+                    
+                });
+                // for (var i = 0; i < res.tempFilePaths.length; i++) {
+                //     var check = app.checkImageExtension(res.tempFilePaths[i])
+                //     if (check) {
+                //     } else {
+                //         app.modalError("ADDLISTING_SELECT_IMAGE")
+                //     }
+                // }
                 that.setData({
-                    images: that.data.images
+                    medias: that.data.medias
                 })
-                wx.setStorageSync('images', that.data.images)
+                wx.setStorageSync('medias', that.data.medias)
             }
         })
     },
     DelImg(e) {
         var that = this
-        var tmp = that.data.images;
+        var tmp = that.data.medias;
         tmp.splice(e.currentTarget.dataset.i, 1)
         that.setData({
-            images: tmp
+            medias: tmp
         })
-        wx.setStorageSync('images', that.data.images)
+        wx.setStorageSync('medias', that.data.medias)
     },
     ViewImage(e) {
         var that = this
         wx.previewImage({
-            current: that.data.images[e.currentTarget.dataset.i],
-            urls: that.data.images,
+            current: that.data.medias[e.currentTarget.dataset.i],
+            urls: that.data.medias,
         })
     },
     onClose() {
@@ -861,7 +870,7 @@ Page({
                 if (s.id > 0) {
                     lid = s.id
                 }
-                mediaService.addMediaTmp(lid, rid, type, images.tempFilePaths[0], (r) => {
+                mediaService.addMediaTmp(lid, rid, type, images.tempFilePaths[0], 'photo', (r) => {
                     app.loading(false)
                     that.editorCtx.insertImage({
                         src: r.url,
@@ -1030,7 +1039,8 @@ Page({
                                             mainTags: tags
                                         })
                                         for (var i = 0; i < tags.length; i++) {
-                                            if (s.jr_businesstype == tags[i].value) {
+                                            if (s.tags.find(t => t.value === tags[i].value)) {
+                                                s.jr_businesstype = tags[i].value
                                                 that.setData({
                                                     mainTagsPlace: tags[i].text,
                                                     subTags: tags[i].subTags,
@@ -1038,7 +1048,7 @@ Page({
                                             }
                                         }
                                         for (var j = 0; j < that.data.subTags.length; j++) {
-                                            if (s.jr_keywords.includes(that.data.subTags[j].value)) {
+                                            if (s.tags.find(t => t.value === that.data.subTags[j].value)) {
                                                 that.data.subTags[j].checked = true
                                             }
                                         }

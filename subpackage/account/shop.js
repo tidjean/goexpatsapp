@@ -1,6 +1,6 @@
-var user = require('../../services/user.js')
 var classifiedService = require('../../services/classifiedService.js')
-var messageService = require('../../services/messageService.js')
+var user = require('../../services/user.js')
+var messageService = require('../services/messageService.js')
 var app = getApp()
 
 
@@ -10,7 +10,7 @@ Page({
      * Page initial data
      */
     data: {
-        shopName: "my shop",
+        shopName: "My shop",
         products: {},
         matches: {},
         purchases: {},

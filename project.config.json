@@ -43,6 +43,15 @@
     "isGameTourist": false,
     "simulatorType": "wechat",
     "simulatorPluginLibVersion": {},
+    "packOptions": {
+        "ignore": [
+            {
+                "type": "folder",
+                "value": "/minitest"
+            }
+        ],
+        "include": []
+    },
     "condition": {
         "plugin": {
             "list": []

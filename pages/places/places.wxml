@@ -1,6 +1,6 @@
  
 <cu-custom bgColor="bg-blue" isCustom>
-    <view slot="content">City guide</view>
+    <view slot="content">{{api}}'s' Places</view>
 </cu-custom>
 
 <view class="container">
@@ -39,7 +39,7 @@
                     </view>
                     <view class="flex-sub">
                         <view>
-                            <view class="cu-tag bg-red round margin-bottom-xs" bindtap="selectTagIcone"
+                            <view class="cu-tag bg-red round margin-bottom-xs padding text-lg margin-top" bindtap="selectTagIcone"
                             data-id="{{tags[tagIndex].value}}" data-text="{{tags[tagIndex].text}}">All</view>
                         </view>
                         <view class="separator"></view>
@@ -56,12 +56,12 @@
         </view>
 
     </view>
-    <view class="title">{{lastTagText}}</view>
     <view>
         <map id="map" controls="{{controls}}" bindcontroltap="controltap" markers="{{markers}}"
             bindcallouttap="callouttap" show-location style="width: 100%; height: 275px;"
             include-points='{{points}}'></map>
     </view>
+    <view class="titleGo margin-top">{{lastTagText}}</view>
 
     <view>
         <bulle wx:if="{{vote.id> 0 }}"> You can vote for your favorite place in the category:

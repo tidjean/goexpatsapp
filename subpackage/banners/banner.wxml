@@ -170,10 +170,26 @@
                 </view>
             </view>
         </view>
-        <!-- <view class="cu-form-group" wx:if="{{isAdmin}}">
+        <!-- <view class="cu-form-group" wx:if="{{isAdmin}}"> 
             <view class="title">Special banner</view>
             <switch class="red" checked="{{ banner.special }}" bindchange="specialSwitch"></switch>
         </view> -->
+        <view class="cu-form-group" > 
+            <input placeholder='Cities / Nationnal wide' value="{{banner.cities}}" bindtap="openCity"></input>
+            <modal showModal="{{displayModalCity}}" title="BANNER_CITY">
+                <view slot="content">
+                    <checkbox-group bindchange="checkboxCity" catchtap>
+                        <view class="cu-form-group"  wx:for="{{cities}}">
+                            <view class="title">{{item.name}}</view>
+                            <checkbox class="blue" value="{{item.api}}" checked="{{item.checked}}"/>
+                        </view>
+                      </checkbox-group>
+                </view>
+                <view slot="footer">
+                    <button class="cu-btn bg-blue margin-left" catchtap="onClose">Ok</button>
+                </view>
+            </modal>
+        </view>
         <view class="cu-form-group">
             <input placeholder='Edit title' data-name='title' value="{{banner.title}}" bindconfirm="change"
                 bindblur="change"></input>
@@ -211,7 +227,7 @@
                     <view class="cu-list menu-avatar text-left">
                         <view class="cu-item" wx:for="{{results}}" wx:key="*this" catchtap="selectListing"
                             data-val="{{item}}">
-                            <view class="cu-avatar radius margin-left" style="background-image:url({{item.img}});">
+                            <view class="cu-avatar radius margin-left" style="background-image:url({{item.medias[0]}});">
                             </view>
                             <view class="content">
                                 <text class="text-gray"> {{item.title}}</text>
@@ -236,7 +252,7 @@
                 <!-- </view> -->
             </view>
             <view class="cu-item solid-top" wx:if="{{banner.link.title}}">
-                <view class="cu-avatar radius" style="background-image:url({{banner.link.img}});">
+                <view class="cu-avatar radius" style="background-image:url({{banner.link.medias[0]}});">
                 </view>
                 <view class="content">
                     <text class="text-grey">{{banner.link.title}}</text>

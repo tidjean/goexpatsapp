@@ -89,7 +89,7 @@ Page({
     showPicture: function (e) {
         var index = e.currentTarget.dataset.index
         var urls = [];
-        this.data.article.pictures.forEach(function (e, i) {
+        this.data.article.medias.forEach(function (e, i) {
             urls.push(e)
         })
         wx.previewImage({
@@ -106,7 +106,7 @@ Page({
     manage() {
         var that = this
         that.setData({
-            showManageModal:true
+            showManageModal: true
         })
     },
     goreviews() {
@@ -158,11 +158,13 @@ Page({
         var q = wx.createSelectorQuery()
         q.select('#desc').boundingClientRect()
         q.exec((restRect) => {
-            var h = restRect[0].height
-            if (h > 800) {
-                that.setData({
-                    collapse: 'collapse'
-                })
+            if (restRect != null) {
+                var h = restRect[0].height
+                if (h > 800) {
+                    that.setData({
+                        collapse: 'collapse'
+                    })
+                }
             }
         })
     },
@@ -244,18 +246,18 @@ Page({
         return {
             path: app.getPath(),
             title: this.data.article.title,
-            imageUrl: this.data.article.pictures[0],
-            success: function (res) { },
-            fail: function (res) { }
+            imageUrl: this.data.article.medias[0],
+            success: function (res) {},
+            fail: function (res) {}
         }
     },
     onShareTimeline: function () {
         return {
             path: app.getPath(),
             title: this.data.article.title,
-            imageUrl: this.data.article.pictures[0],
-            success: function (res) { },
-            fail: function (res) { }
+            imageUrl: this.data.article.medias[0],
+            success: function (res) {},
+            fail: function (res) {}
         }
     }
 })

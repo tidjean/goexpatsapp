@@ -158,6 +158,9 @@ Component({
 			that.setData({
 				userLoading: true
 			})
+			this.setData({
+				showAccountPopup: !this.data.showAccountPopup
+			})
 			user.login(userData => {
 				that.setData({
 					userLoading: false
@@ -165,9 +168,7 @@ Component({
 				if (userData.account == 'blacklisted') {
 
 				} else if (userData.uid > 1) {
-					this.setData({
-						showAccountPopup: !this.data.showAccountPopup
-					})
+					
 				} else {
 					that.setData({
 						login: true

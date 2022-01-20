@@ -1,4 +1,4 @@
-var listingService = require('./listingService.js')
+var listingService = require('../../services/listingService.js')
 var app = getApp()
 
 function claim(lid) {
@@ -18,12 +18,12 @@ function add(fnExec = function () { }) {
         success: function (res) {
             if (res.data.success) {
                 //upload the images if there is some
-                var images = wx.getStorageSync('images')
-                wx.removeStorageSync('images')
+                var images = wx.getStorageSync('medias')
+                wx.removeStorageSync('medias')
 
                 if (images.length) {
-                    var mediaService = require('mediaService.js')
-                    mediaService.queueAddImage(res.data.obj.id, 0, 'listing', images, 0, () => {
+                    var mediaService = require('../../services/mediaService.js')
+                    mediaService.queueAddMedia(res.data.obj.id, 0, 'listing', images, 0, () => {
                         app.loading(false)
                         fnExec(res.data)
                     })

@@ -24,13 +24,14 @@ Page({
 		longitude: 0,
 		next: true,
 		user: {},
+		api: app.globalData.appGoexpats[app.globalData.currentIndexApi].name
 	},
 	setPlaces: function (places) {
-		var first = [];
-		var second = [];
-		var end = 3;
+		var first = []
+		var second = []
+		var end = 3
 		if (places.length < 3) {
-			end = places.length;
+			end = places.length
 		}
 		for (var i = 0; i < end; i++) {
 			first.push(places[i])
@@ -59,20 +60,20 @@ Page({
 	},
 	search: function (name) {
 		var that = this
-		var url = 'object=place&action=getAll';
+		var url = 'object=place&action=getAll'
+
+		var listing_ids = [] //list of the ids to not double the markers
 
 		if (name != '' && name != undefined) {
-			url = url + '&name=' + name;
+			url = url + '&name=' + name
 		} else {
-			url = url + '&tag=' + that.data.lastTag + '&page=' + that.data.page;
+			url = url + '&tag=' + that.data.lastTag + '&page=' + that.data.page
 		}
 
 		app.loading()
 		app.callApi({
 			url: url,
 			success: function (res) {
-				var cats = [];
-				var place_img = 0
 				that.setData({
 					vote: res.data.options.votes
 				})
@@ -81,9 +82,20 @@ Page({
 					markers: [],
 					points: []
 				})
+
 				res.data.obj.forEach(function (entry) { // Add marker for each 20 places
-					place_img = place_img + 1;
-					that.setMarker(entry.jr_longitude, entry.jr_latitude, entry.img, entry.id, entry.title)
+					if (typeof entry.jr_longitude != 'undefined' && typeof entry.jr_latitude != 'undefined') {
+						var src = null;
+						entry.medias.forEach(element => {
+							if (element.type == 'photo') {
+								src = element.src
+							}
+						});
+						if (src !== null) {
+							that.setMarker(entry.jr_longitude, entry.jr_latitude, src, entry.id, entry.title)
+							listing_ids.push(entry.id)
+						}
+					}
 				})
 
 				//set the scrolling off if result less than 20
@@ -107,6 +119,25 @@ Page({
 					duration: 500,
 				})
 				app.loading(false)
+
+				//get all others markers
+				var dataMarker = {}
+				if (name != '' && name != undefined) {
+					dataMarker.name = name
+				} else {
+					dataMarker.tag = that.data.lastTag
+				}
+				placeService.getMarkers(dataMarker, res => {
+					res.forEach(function (entry) {
+						if (typeof entry.jr_longitude != 'undefined' && typeof entry.jr_latitude != 'undefined' && !listing_ids.includes(entry.content_id_use)) {
+							that.setMarker(entry.jr_longitude, entry.jr_latitude, '', entry.content_id_use, '')
+						}
+					})
+					that.setData({
+						markers: that.data.markers,
+						points: that.data.points,
+					})
+				})
 			}
 		})
 	},
@@ -159,7 +190,7 @@ Page({
 			tagIndex: e.currentTarget.dataset.index
 		})
 	},
-	onReachBottom: function (event) { },
+	onReachBottom: function (event) {},
 	showCatory() {
 		this.setData({
 			DrawerModalL: true
@@ -172,7 +203,7 @@ Page({
 	},
 	onLoad: function (options) {
 
-        app.onLoad(options)
+		app.onLoad(options)
 
 		var that = this
 
@@ -196,14 +227,16 @@ Page({
 					lastTag: options.tag,
 				})
 				tags.forEach(t => {
-					t.subTags.forEach(t2 => {
-						if (t2.value == options.tag) {
-							that.setData({
-								lastTagText: t2.text,
-							})
-						}
-					});
-				});
+					if (t.subTags.length > 0) {
+						t.subTags.forEach(t2 => {
+							if (t2.value == options.tag) {
+								that.setData({
+									lastTagText: t2.text,
+								})
+							}
+						})
+					}
+				})
 			} else {
 				that.setData({
 					lastTagText: tags[0].text,
@@ -279,7 +312,7 @@ Page({
 		var that = this
 		var path = '/pages/places/places?tag=' + this.data.lastTag + '&api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api
 		var title = 'Places (' + this.data.lastTagText + ')'
-		var imageUrl = '';
+		var imageUrl = ''
 
 		if (typeof that.data.shareCard == 'object') {
 			path = that.data.shareCard.path

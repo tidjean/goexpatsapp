@@ -8,7 +8,7 @@ Page({
      * Page initial data
      */
     data: {
-        pictures: [],
+        medias: [],
         lid: 0
     },
     order(e) {
@@ -16,43 +16,43 @@ Page({
         var order = e.currentTarget.dataset.order
         var id = e.currentTarget.dataset.id
         var newOrder = e.detail.value
-        var picture1, picture2;
+        var media1, media2;
 
-        for (var i = 0; i < that.data.pictures.length; i++) {
-            if (that.data.pictures[i].order == newOrder) {
-                that.data.pictures[i].order = order;
-                picture1 = that.data.pictures[i]
+        for (var i = 0; i < that.data.medias.length; i++) {
+            if (that.data.medias[i].order == newOrder) {
+                that.data.medias[i].order = order;
+                media1 = that.data.medias[i]
             }
         }
-        for (var i = 0; i < that.data.pictures.length; i++) {
-            if (that.data.pictures[i].id == id) {
-                that.data.pictures[i].order = newOrder;
-                picture2 = that.data.pictures[i];
+        for (var i = 0; i < that.data.medias.length; i++) {
+            if (that.data.medias[i].id == id) {
+                that.data.medias[i].order = newOrder;
+                media2 = that.data.medias[i];
             }
         }
         app.loading()
 
-        //set the pictures list empty
+        //set the medias list empty
         that.setData({
-            pictures: {}
+            medias: {}
         })
 
         //send the request to switch the order
         app.callApi({
             url: 'object=media&action=changeOrder',
             data: {
-                pictures: [picture1, picture2]
+                medias: [media1, media2]
             },
             method: 'POST',
             success: function (res) {
-                that.getPictures()
+                that.getmedias()
             },
             complete: function (res) {
                 app.loading(false)
             },
         })
     },
-    getPictures() {
+    getmedias() {
         var that = this
 
         app.loading()
@@ -61,7 +61,7 @@ Page({
             url: 'object=content&action=getGallery&id=' + that.data.lid + '&rid=' + that.data.rid,
             success: function (res) {
                 that.setData({
-                    pictures: res.data.obj
+                    medias: res.data.obj
                 })
             },
             complete: function (res) {
@@ -72,25 +72,25 @@ Page({
     preview(e) {
         var that = this
         var urls = [];
-        for (var i = 0; i < that.data.pictures.length; i++) {
-            urls.push(that.data.pictures[i].url)
+        for (var i = 0; i < that.data.medias.length; i++) {
+            urls.push(that.data.medias[i].url)
         }
         wx.previewImage({
             current: urls[e.currentTarget.dataset.index],
             urls: urls,
         })
     },
-    deletePicture(e) {
+    deletemedia(e) {
         var that = this
         var id = e.currentTarget.dataset.id
 
-        //set the pictures list empty
+        //set the medias list empty
         that.setData({
-            pictures: {}
+            medias: {}
         })
 
         mediaService.deletedMedia(id, function () {
-            that.getPictures()
+            that.getmedias()
         })
     },
     back() {
@@ -98,32 +98,39 @@ Page({
             delta: 1,
         })
     },
-    uploadPictures() {
+    uploadmedias() {
         var that = this
-        var uploadTask = [];
 
-
-        //set the pictures list empty
+        //set the medias list empty
         that.setData({
-            pictures: {}
+            medias: {}
         })
         app.globalData.isChoosingImage = true
 
-        wx.chooseImage({
+        wx.chooseMedia({
             count: 9,
             sizeType: ['original', 'compressed'],
+            mediaType: ['image', 'video'],
             sourceType: ['album', 'camera'],
             success(res) {
                 app.globalData.isChoosingImage = false
 
-                user.getUser(function (userData) {
-                    //send to the server
-                    var mediaService = require('../../services/mediaService.js')
-                    mediaService.queueAddImage(that.data.lid, that.data.rid, 'listing', res.tempFilePaths, 0, () => {
+                var medias = []
+                res.tempFiles.forEach(file => {
+                    medias.push({
+                        type: res.type,
+                        src: file.tempFilePath
+                    })
+                });
+                
+                //send to the server
+                var mediaService = require('../../services/mediaService.js')
+                mediaService.queueAddMedia(that.data.lid, that.data.rid, 'listing', medias, 0, () => {
+                    setTimeout(() => {
                         app.loading(false)
-                        that.getPictures()
-                    }, 1)
-                })
+                        that.getmedias()
+                    }, 1000);
+                }, 1)
             }
         })
     },
@@ -141,7 +148,7 @@ Page({
             lid: options.id,
             rid: options.rid
         })
-        this.getPictures()
+        this.getmedias()
     },
 
     /**

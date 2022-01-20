@@ -11,7 +11,8 @@ Page({
         classifieds: [],
         typeC: '',
         title: '',
-        charityOnly: false
+        charityOnly: false,
+        api: app.globalData.appGoexpats[app.globalData.currentIndexApi].name
     },
     addClassified: function () {
         if (this.data.ebay) {

@@ -71,44 +71,17 @@
             bind:change="changePackage" value="{{[a.package]}}" />
     </bulle>
 
-    <bulle title1="Banner:">
-        <view class="contentCropper {{displayCropper?'show':''}}">
-            <cropper id='cropper' class='stage'></cropper>
-            <view class="buttonCropper">
-                <button class="cu-btn round lines-white" bindtap="validateCropper">Validate</button>
+    
+    <bulle title1="Choose a city" padding>
+        <checkbox-group bindchange="checkboxCity" catchtap>
+            <view class="cu-form-group"  wx:for="{{cities}}">
+                <view class="title">{{item.name}}</view>
+                <checkbox class="blue" value="{{item.api}}"/>
             </view>
-        </view>
-
-
-        <view class="cu-list grid col-3 no-border">
-            <view class="cu-item" bindtap='addPicture'>
-                <view class="cuIcon-picfill text-red iconUpload">
-                </view>
-                <text>Upload a banner</text>
-            </view>
-
-            <view class="cu-item" bindtap='addVideo'>
-                <view class="cuIcon-videofill text-green iconUpload">
-                </view>
-                <text>Upload a video</text>
-            </view>
-
-            <wux-divider show-text="{{ false }}" />
-            <view class="cu-item" bindtap="hireDesigner">
-                <view class="cuIcon-servicefill text-purple iconUpload">
-                </view>
-                <text>Hire a designer</text>
-            </view>
-            <!-- <view class="cu-item">
-                <view class="cuIcon-evaluate_fill text-yellow iconUpload">
-                </view>
-                <text>Use a template (free)</text>
-            </view> -->
-        </view>
+          </checkbox-group>
     </bulle>
 
     <bulle title1="Link to:">
-
         <view class="cu-modal {{displayContent?'show':''}}" style="top:{{CustomBar}}px;" bindtap="onClose">
             <view class="cu-dialog margin-bottom margin-top-xl" catchtap>
                 <view class="cu-bar bg-white">
@@ -124,7 +97,7 @@
                 <view class="cu-list menu-avatar text-left">
                     <view class="cu-item" wx:for="{{results}}" wx:key="*this" catchtap="selectListing"
                         data-val="{{item}}">
-                        <view class="cu-avatar radius margin-left" style="background-image:url({{item.img}});">
+                        <view class="cu-avatar radius margin-left" style="background-image:url({{item.medias[0]}});">
                         </view>
                         <view class="content">
                             <text class="text-gray"> {{item.title}}</text>
@@ -172,7 +145,7 @@
                 <!-- </view> -->
             </view>
             <view class="cu-item solid-top" wx:if="{{a.link.title}}">
-                <view class="cu-avatar radius margin-left" style="background-image:url({{a.link.img}});">
+                <view class="cu-avatar radius margin-left" style="background-image:url({{a.link.medias[0]}});">
                 </view>
                 <view class="content">
                     <text class="text-gray">{{a.link.title}}</text>

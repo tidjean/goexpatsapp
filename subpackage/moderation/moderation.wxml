@@ -4,7 +4,7 @@
 
  <view class="container">
 
- 	<wux-accordion-group title="Moderation:" accordion>
+ 	<wux-accordion-group title="Moderation of {{api}}" accordion>
  		<wux-accordion title="Users">
 			 <view class="cu-bar search bg-blue">
  				<view class="search-form round">
@@ -180,7 +180,5 @@
  			</view>
  		</wux-accordion>
  	</wux-accordion-group>
- 	<navigator class="cu-btn round bg-blue margin-top margin-lr" url="/subpackage/banners/adminBanner">Admin Banners ({{entries.banners}})
- 	</navigator>
  	<view class="text-center text-gray text-xs margin-top-sm">{{version}}</view>
  </view>

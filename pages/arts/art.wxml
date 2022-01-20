@@ -7,9 +7,9 @@
 
  	<!-- <view class="separator"></view>
 	<bulle> -->
- 	<view style="width:100%" wx:if="{{article.pictures.length}}" class="showPicture">
+ 	<view style="width:100%" wx:if="{{article.medias.length}}" class="showPicture">
  		<swiper autoplay circular interval="5000" duration="750">
- 			<swiper-item wx:for="{{article.pictures}}" wx:for-item="picture" wx:key="*this" bindtap="showPicture"
+ 			<swiper-item wx:for="{{article.medias}}" wx:for-item="picture" wx:key="*this" bindtap="showPicture"
  				data-index="{{index}}">
  				<view
  					style="background: url({{picture}});background-size: cover;background-repeat: no-repeat;background-position: center; background-color: #f4f4f4;">
@@ -20,10 +20,9 @@
  	<view class="emptySpace"></view>
 
  	<view class="sub_contnaire">
- 		<view class="title short padding-sm">{{article.title}}</view>
+ 		<view class="titleGo padding-sm">{{article.title}}</view>
  		<view class="date text-gray padding-left-sm padding-bottom-sm bg-white margin-bottom-sm">{{article.date}}
  		</view>
-
 
  		<bulle>
  			<view class="flex text-center text-grey bg-white">
@@ -91,11 +90,12 @@
 
  		</bulle>
 
-
- 		<view class="desc_summary {{collapse}}">
- 			<view class="overlay_desc"></view>
- 			<rich-text id="desc" nodes="{{article.introtext}}"></rich-text>
- 		</view>
+ 		<bulle padding>
+ 			<view class="desc_summary {{collapse}}">
+ 				<view class="overlay_desc"></view>
+ 				<rich-text id="desc" nodes="{{article.introtext}}"></rich-text>
+ 			</view>
+ 		</bulle>
  		<view class="separator"></view>
  		<view class="readmoreBtn">
  			<button class="cu-btn round lines-blue" bindtap='goWechatDesc' wx:if='{{article.readmoreWechat}}'>

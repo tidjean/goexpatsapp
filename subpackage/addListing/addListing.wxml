@@ -1,4 +1,6 @@
-<cu-custom bgColor="bg-blue" isCustom></cu-custom>
+<cu-custom bgColor="bg-blue" isCustom>
+    <view slot="content">{{api}}</view>
+</cu-custom>
 <notification display="{{notification}}" review />
 <loading show="{{showLoading}}"></loading>
 
@@ -46,7 +48,7 @@
                 <view wx:else class="cu-list menu-avatar text-left">
                     <view class="cu-item" wx:for="{{results}}" wx:key="*this" catchtap="selectListing"
                         data-val="{{item}}">
-                        <view class="cu-avatar radius margin-left" style="background-image:url({{item.img}});">
+                        <view class="cu-avatar radius margin-left" style="background-image:url({{item.medias[0]}});">
                         </view>
                         <view class="content">
                             <text class="text-gray"> {{item.title}}</text>
@@ -65,7 +67,7 @@
                 </view>
             </view> -->
             <view class="cu-item" wx:if="{{s.ref.title}}">
-                <view class="cu-avatar radius margin-left" style="background-image:url({{s.ref.img}});">
+                <view class="cu-avatar radius margin-left" style="background-image:url({{s.ref.medias[0]}});">
                 </view>
                 <view class="content">
                     <text class="text-gray">{{s.ref.title}}</text>
@@ -95,7 +97,7 @@
                     </view>
                     <view class="cu-item" wx:for="{{results}}" wx:key="*this" catchtap="selectListing"
                         data-val="{{item}}">
-                        <view class="cu-avatar radius margin-left" style="background-image:url({{item.img}});">
+                        <view class="cu-avatar radius margin-left" style="background-image:url({{item.medias[0]}});">
                         </view>
                         <view class="content">
                             <text class="text-gray"> {{item.title}}</text>
@@ -123,7 +125,7 @@
             </view>
             <view class="cu-item" wx:if="{{s.ref.title}}">
                 <view class="cu-avatar radius margin-left {{s.ref.id == null? 'cuIcon-service text-red':''}}"
-                    style="background-image:url({{s.ref.img}});">
+                    style="background-image:url({{s.ref.medias[0]}});">
                 </view>
                 <view class="content">
                     <text class="text-gray">{{s.ref.title}}</text>
@@ -179,14 +181,16 @@
         <view wx:if="{{!(s.contentid > 0 || s.id > 0)}}">
             <bulle title1="COMMON_9_PICTURES" padding>
                 <view class="grid col-3 grid-square flex-sub">
-                    <view class="bg-img" wx:for="{{images}}" wx:key="{{index}}" bindtap="ViewImage"
-                        data-i="{{images[index]}}">
-                        <image src='{{images[index]}}' mode='aspectFill'></image>
+                    <view class="bg-img" wx:for="{{medias}}" wx:key="{{index}}" bindtap="ViewImage"
+                        data-i="{{item}}">
+                        <image src='{{item.src}}' mode='aspectFill' wx:if="{{item['type'] == 'image'}}"></image>
+                        <video style="width:107px;height: 107px;" src="{{item.src}}" show-progress="{{false}}"  wx:else></video>
+			
                         <view class="cu-tag bg-red" catchtap="DelImg" data-i="{{index}}">
                             <text class="cuIcon-close"></text>
                         </view>
                     </view>
-                    <view class="solids" bindtap="addPicture" wx:if="{{images.length < 9}}">
+                    <view class="solids" bindtap="addMedia" wx:if="{{medias.length < 9}}">
                         <text class="cuIcon-cameraadd"></text>
                     </view>
                 </view>
@@ -195,16 +199,8 @@
 
         <!-- PLACE FIELDS-->
         <view wx:if="{{s.type == 'place'}}">
-            <view class="cu-modal {{displayMainTags?'show':''}}" style="top:{{CustomBar}}px;" bindtap="onClose">
-                <view class="cu-dialog margin-bottom margin-top-xl" catchtap>
-                    <view class="cu-bar bg-white text-left justify-end">
-                        <view class="content text-left">
-                            <ln key="ADDLISTING_MAIN_CATEGORIES"></ln>
-                        </view>
-                        <view class="action" bindtap="onClose">
-                            <text class="cuIcon-close text-red"></text>
-                        </view>
-                    </view>
+            <modal showModal="{{displayMainTags}}" title="ADDLISTING_MAIN_CATEGORIES">
+                <view slot="content">
                     <radio-group class="block" bindchange="checkboxChangeMainTag">
                         <view class="cu-list menu text-left">
                             <view class="cu-item" wx:for="{{mainTags}}" wx:key="*this">
@@ -216,15 +212,13 @@
                             </view>
                         </view>
                     </radio-group>
-                    <view class="cu-bar bg-white justify-end">
-                        <view class="action">
-                            <button class="cu-btn line-red text-red" bindtap="onClose">
-                                <ln key="COMMON_CLOSE"></ln>
-                            </button>
-                        </view>
-                    </view>
                 </view>
-            </view>
+                <view slot="footer">
+                    <button class="cu-btn line-red text-red" bindtap="onClose">
+                        <ln key="COMMON_CLOSE"></ln>
+                    </button>
+                </view>
+            </modal>
 
             <bulle title1="ADDLISTING_BULLE_TAGS">
                 <view class="cu-form-group" bindtap="showMainTagPlace">
@@ -356,13 +350,13 @@
                     </view>
                     <view class="cu-form-group">
                         <input type="text" value="{{s.jr_timestart3}}" placeholder="Start time, HH:MM (ex 23:59)"
-                        data-field="jr_timestart3" bindinput="validTime"></input>
-                    <text class="cuIcon-time text-gray"></text>
+                            data-field="jr_timestart3" bindinput="validTime"></input>
+                        <text class="cuIcon-time text-gray"></text>
                     </view>
                     <view class="cu-form-group">
                         <input type="text" value="{{s.jr_timeend3}}" placeholder="End time, HH:MM (ex 23:59)"
-                        data-field="jr_timeend3" bindinput="validTime"></input>
-                    <text class="cuIcon-time text-gray"></text>
+                            data-field="jr_timeend3" bindinput="validTime"></input>
+                        <text class="cuIcon-time text-gray"></text>
                     </view>
                 </view>
             </bulle>

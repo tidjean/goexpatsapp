@@ -348,7 +348,7 @@
     </view>
 </view>
 
-<modal showModal="{{showModalModeration}}">
+<modal showModal="{{showModalModeration}}" title="Moderation" noFooter>
     <view slot="content">
         <view class="cu-list menu text-left" >
             <navigator catchtap class="cu-item arrow" wx:for="{{moderation}}" wx:key="db" url="/subpackage/moderation/moderation?api={{item.db}}">
@@ -357,6 +357,10 @@
                     <text class="text-gray">Moderation {{item.db}}</text>
                     <view class="cu-tag bg-red radius margin-left" wx:if="{{item.nb > 0}}">{{item.nb}}</view>
                 </view>
+            </navigator>
+            <navigator catchtap class="cu-item arrow" url="/subpackage/banners/adminBanner">
+                <text class="text-gray">Admin Banner</text>
+                <view class="cu-tag bg-red radius margin-left" wx:if="{{banner > 0}}">{{banner}}</view>
             </navigator>
         </view>
     </view>

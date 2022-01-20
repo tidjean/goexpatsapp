@@ -101,7 +101,7 @@ Component({
                 shareCard: {
                     path: that.data.card.path,
                     title: that.data.card.title,
-                    image: that.data.card.img
+                    image: that.data.card.medias[0]
                 }
             })
 

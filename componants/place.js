@@ -51,7 +51,7 @@ Component({
         showPicuresF: function (e) {
             var index = e.currentTarget.dataset.index
             var urls = []
-            this.data.art.pictures.forEach(function (e, i) {
+            this.data.art.medias.forEach(function (e, i) {
                 // http simple, not https
                 urls.push(e)
             })
@@ -134,7 +134,7 @@ Component({
             var path = '/pages/page/go?id=' + that.data.art.id + '&api=' + app.getApi()
             that.data.card.path = path
             that.data.card.title = that.data.art.title
-            that.data.card.img = that.data.art.pictures[0]
+            that.data.card.medias[0] = that.data.art.medias[0]
             that.data.card.lid = that.data.art.id
 
             that.setData({

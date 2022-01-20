@@ -15,13 +15,13 @@
                     <view class="cu-item shadow">
                         <navigator url="/pages/classifieds/classified?id={{item.id}}" class="content">
                             <view class="matcheItem">
-                                <image mode="aspectFill" src="{{item.myItem.img}}"></image>
+                                <image mode="aspectFill" src="{{item.myItem.medias[0]}}"></image>
                                 <view class="title">
                                     <view class="text-cut">{{item.myItem.title}}</view>
                                 </view>
                             </view>
                             <view class="matcheItem">
-                                <image mode="aspectFill" src="{{item.otherItem.img}}"></image>
+                                <image mode="aspectFill" src="{{item.otherItem.medias[0]}}"></image>
                                 <view class="title">
                                     <view class="text-cut">{{item.otherItem.title}}</view>
                                 </view>
@@ -50,7 +50,7 @@
                         <view class="title">
                             <view class="text-cut">{{item.title}}</view>
                             <view class="content">
-                                <image src="{{item.img}}" mode="aspectFill"></image>
+                                <image src="{{item.medias[0]}}" mode="aspectFill"></image>
                                 <view class="desc">
                                     <view class="text-content">{{item.charity.percentage}}% <ln key="SHOP_GIVEN_CHARITY"></ln>:
                                         "{{item.charity.title}}"</view>
@@ -81,7 +81,7 @@
                         <view class="title">
                             <view class="text-cut">{{item.title}}</view>
                             <view class="content">
-                                <image src="{{item.img}}" mode="aspectFill"></image>
+                                <image src="{{item.medias[0]}}" mode="aspectFill"></image>
                                 <view class="desc">
                                     <view class="text-content">{{item.charity.percentage}}% <ln key="SHOP_GIVEN_CHARITY"></ln>:
                                         "{{item.charity.title}}"</view>

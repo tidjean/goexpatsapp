@@ -1,7 +1,7 @@
 <view class="cu-card article no-card" bindtap="goTo">
     <view class="cu-item shadow">
         <view class="content">
-            <image src="{{art.img}}" mode="aspectFill"></image>
+            <image src="{{art.medias[0]}}" mode="aspectFill"></image>
             <view class="desc">
                 <view class="text-content">{{art.title}}</view>
                 <view>

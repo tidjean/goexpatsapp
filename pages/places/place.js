@@ -168,13 +168,16 @@ Page({
     },
     showPicture: function (e) {
         var index = e.currentTarget.dataset.index
-        var urls = [];
-        this.data.place.pictures.forEach(function (e, i) {
-            urls.push(e)
+        var medias = [];
+        this.data.place.medias.forEach(function (e, i) {
+            medias.push({
+                url:e.src,
+                type:e.type == 'photo'? 'image':'video',
+            })
         })
-        wx.previewImage({
-            current: urls[index], // 当前显示图片的http链接
-            urls: urls // 需要预览的图片http链接列表 
+        wx.previewMedia({
+          sources: medias,
+          current: index
         })
     },
     GotoAddress: function (event) {
@@ -483,7 +486,7 @@ Page({
         var q = wx.createSelectorQuery()
         q.select('#desc').boundingClientRect()
         q.exec((restRect) => {
-            if (typeof restRect != 'undefined' && restRect.length > 0) {
+            if (typeof restRect != 'undefined' && typeof restRect[0] != 'undefined' && typeof restRect[0].height != 'undefined' && restRect.length > 0) {
                 var h = restRect[0].height
                 if (h > 200) {
                     that.setData({
@@ -591,7 +594,7 @@ Page({
         var that = this
         var path = app.getPath()
         var title = that.data.place.title
-        var imageUrl =  that.data.place.pictures[0]
+        var imageUrl =  that.data.place.medias[0]
 
         if (that.data.shareCard != '') {
             path = that.data.shareCard.path

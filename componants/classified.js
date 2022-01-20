@@ -44,7 +44,7 @@ Component({
         },
         showFullImage() {
             wx.previewImage({
-                urls: [this.data.art.img] // 需要预览的图片http链接列表 
+                urls: [this.data.art.medias[0]] // 需要预览的图片http链接列表 
             })
         },
         moderation(e) {
@@ -69,7 +69,7 @@ Component({
             var path = '/pages/page/go?id=' + that.data.art.id + '&api=' + app.getApi()
             that.data.card.path = path
             that.data.card.title = that.data.art.title
-            that.data.card.img = that.data.art.pictures[0]
+            that.data.card.medias[0] = that.data.art.medias[0]
             that.data.card.lid = that.data.art.id
 
             that.setData({

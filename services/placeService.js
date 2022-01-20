@@ -1,7 +1,7 @@
 var app = getApp()
-var user = require('user.js')
+var user = require('./user.js')
 
-function getPlace(id, fnExec = function () { }) {
+function getPlace(id, fnExec = function () {}) {
     app.callApi({
         url: 'object=place&action=get&id=' + id,
         success: function (res) {
@@ -14,7 +14,7 @@ function getPlace(id, fnExec = function () { }) {
     })
 }
 
-function getReviews(id, fnExec = function () { }) {
+function getReviews(id, fnExec = function () {}) {
     app.callApi({
         url: 'object=place&action=getReviews&id=' + id,
         success: function (res) {
@@ -27,7 +27,7 @@ function getReviews(id, fnExec = function () { }) {
     })
 }
 
-function getTags(fnExec = function () { }) {
+function getTags(fnExec = function () {}) {
     app.callApi({
         url: 'object=place&action=getAllTags',
         success: function (res) {
@@ -36,7 +36,7 @@ function getTags(fnExec = function () { }) {
     })
 }
 
-function getAddressFromGeo(location, fnExec = function () { }) {
+function getAddressFromGeo(location, fnExec = function () {}) {
     app.callApi({
         url: 'object=place&action=getAddress&lat=' + location.latitude + '&long=' + location.longitude,
         success: function (res) {
@@ -49,7 +49,7 @@ function getAddressFromGeo(location, fnExec = function () { }) {
     })
 }
 
-function add(fnExec = function () { }) {
+function add(fnExec = function () {}) {
     app.loading()
     //send the request
     var url = 'object=place&action=add';
@@ -62,20 +62,16 @@ function add(fnExec = function () { }) {
         success: function (res) {
             if (res.data.success) {
                 //upload the images if there is some
-                var images = wx.getStorageSync('images')
-                wx.removeStorageSync('images')
-
-                console.log('----')
-                if (images.length) {
-                console.log('----')
-                var mediaService = require('mediaService.js')
-                mediaService.queueAddImage(res.data.obj.id, 0, 'listing', images, 0, () => {
-                    app.loading(false)
-                    console.log(res.data.obj, fnExec)
-                    fnExec(res.data.obj)
-                })
-            } else {
-                    console.log('----1xxx')
+                var medias = wx.getStorageSync('medias')
+                wx.removeStorageSync('medias')
+                console.log('media', medias)
+                if (medias.length) {
+                    var mediaService = require('./mediaService.js')
+                    mediaService.queueAddMedia(res.data.obj.id, 0, 'listing', medias, 0, () => {
+                        app.loading(false)
+                        fnExec(res.data.obj)
+                    })
+                } else {
                     app.loading(false)
                     fnExec(res.data.obj)
                 }
@@ -88,7 +84,7 @@ function add(fnExec = function () { }) {
 }
 
 
-function edit(fnExec = function () { }) {
+function edit(fnExec = function () {}) {
     app.loading()
     //send the request
     var url = 'object=place&action=edit';
@@ -109,9 +105,27 @@ function edit(fnExec = function () { }) {
         }
     })
 }
+
+function getMarkers(dataMarker, fnExec = function () {}) {
+    app.callApi({
+        url: 'object=place&action=getMarkers',
+        data: dataMarker,
+        method: 'POST',
+        success: function (res) {
+            if (res.data.success) {
+                app.loading(false)
+                fnExec(res.data.obj)
+            } else {
+                app.loading(false)
+                app.modalError(res.data.message)
+            }
+        }
+    })
+}
 module.exports.getPlace = getPlace
 module.exports.getReviews = getReviews
 module.exports.getTags = getTags
 module.exports.getAddressFromGeo = getAddressFromGeo
 module.exports.add = add
 module.exports.edit = edit
+module.exports.getMarkers = getMarkers

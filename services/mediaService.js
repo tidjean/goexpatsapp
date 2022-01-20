@@ -1,7 +1,7 @@
 var app = getApp()
-var user = require('user.js')
+var user = require('./user.js')
 
-function deletedMedia(mid, fnExec = function () { }) {
+function deletedMedia(mid, fnExec = function () {}) {
     app.loading()
     app.callApi({
         url: 'object=media&action=delete&id=' + mid,
@@ -19,7 +19,7 @@ function deletedMedia(mid, fnExec = function () { }) {
     })
 }
 
-function approvedMedia(mid, fnExec = function () { }) {
+function approvedMedia(mid, fnExec = function () {}) {
     app.loading()
     app.callApi({
         url: 'object=media&action=approved&id=' + mid,
@@ -37,12 +37,20 @@ function approvedMedia(mid, fnExec = function () { }) {
     })
 }
 
-function addMedia(lid, rid, type, image, fnExec = function () { }, moderation = 0) {
+function addMedia(lid, rid, type, image, mediatype, fnExec = function () {}, moderation = 0) {
     //send to the server
     user.getUser(function (userData) {
+        var data = {
+            listing_id: lid,
+            review_id: rid,
+            type,
+            moderation,
+            mediatype
+        }
         var upload1 = wx.uploadFile({
-            url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=add&listing_id=' + lid + '&review_id=' + rid + '&type=' + type + '&code=' + userData.wechatId + '&moderation=' + moderation + '&api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api,
+            url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=add&' + '&code=' + userData.wechatId + '&api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api,
             filePath: image,
+            formData: data,
             name: 'file',
             success: function (res) {
                 var data = JSON.parse(res.data)
@@ -55,16 +63,19 @@ function addMedia(lid, rid, type, image, fnExec = function () { }, moderation = 
     })
 }
 
-
-function addMediaTmp(lid, rid, type, image, fnExec = function () { }, moderation = 0) {
+function addMediaTmp(lid, rid, type, image, mediatype, fnExec = function () {}, moderation = 0) {
     //send to the server
-    console.log(app.globalData.currentIndexApi)
-    console.log(wx.getStorageSync('api'))
     user.getUser(function (userData) {
-        console.log(app.globalData.currentIndexApi)
-        console.log(wx.getStorageSync('api'))
+        var data = {
+            listing_id:lid,
+            review_id: rid,
+            type,
+            moderation, 
+            mediatype
+        }
         var upload1 = wx.uploadFile({
-            url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=addTmp&listing_id=' + lid + '&review_id=' + rid + '&type=' + type + '&code=' + userData.wechatId + '&moderation=' + moderation + '&api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api,
+            url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=addTmp&code=' + userData.wechatId + '&api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api,
+            formData: data,
             filePath: image,
             name: 'file',
             success: function (res) {
@@ -89,12 +100,12 @@ function addMediaTmp(lid, rid, type, image, fnExec = function () { }, moderation
     })
 }
 
-function queueAddImage(lid, rid, type, images, i, fnExec = function () { }, moderation = 0) {
+function queueAddMedia(lid, rid, type, images, i, fnExec = function () {}, moderation = 0) {
     if (i == 0) {
         app.loading()
     }
     if (i < images.length) {
-        addMedia(lid, rid, type, images[i], q => {
+        addMedia(lid, rid, type, images[i].src, images[i].type, q => {
             q.onProgressUpdate(res => {
                 app.loading(false)
                 if (res.progress == 100) {
@@ -105,7 +116,7 @@ function queueAddImage(lid, rid, type, images, i, fnExec = function () { }, mode
                         duration: 5000,
                         mask: true
                     })
-                    queueAddImage(lid, rid, type, images, j, fnExec, moderation)
+                    queueAddMedia(lid, rid, type, images, j, fnExec, moderation)
                 } else {
                     var c = i + 1
                     wx.showToast({
@@ -128,4 +139,4 @@ module.exports.deletedMedia = deletedMedia
 module.exports.approvedMedia = approvedMedia
 module.exports.addMedia = addMedia
 module.exports.addMediaTmp = addMediaTmp
-module.exports.queueAddImage = queueAddImage
+module.exports.queueAddMedia = queueAddMedia

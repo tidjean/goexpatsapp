@@ -155,11 +155,11 @@
                 </view>
             </view>
             <view wx:for="{{feed}}" wx:key="*this" wx:for-item="f">
-                <place index wx:if="{{f.ctype == 'place'}}" art="{{f}}"></place>
-                <classified index wx:elif="{{f.ctype == 'classified'}}" art="{{f}}"></classified>
-                <art index wx:elif="{{f.ctype == 'article'}}" art="{{f}}"></art>
+                <place index wx:if="{{f.ctype == 'places'}}" art="{{f}}"></place>
+                <classified index wx:elif="{{f.ctype == 'classifieds'}}" art="{{f}}"></classified>
+                <art index wx:elif="{{f.ctype == 'articles'}}" art="{{f}}"></art>
                 <review index="{{true}}" click border wx:elif="{{f.ctype == 'review'}}" art="{{f}}"></review>
-                <event art="{{f}}" wx:elif="{{f.ctype == 'event'}}"></event>
+                <event art="{{f}}" wx:elif="{{f.ctype == 'events'}}"></event>
                 <view wx:if="{{false}}"></view>
 
                 <!-- fellow official account -->

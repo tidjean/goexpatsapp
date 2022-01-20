@@ -15,13 +15,6 @@ App({
         var jConf = require('/appConfigLocal.js')
         this.globalData = Object.assign(this.globalData, jConf.conf);
 
-        this.globalData.appGoexpats.push({
-            api: "dev",
-            name: "Dev",
-            officialAccount: "Dev GoExpasts+"
-        })
-
-
         //set the navigation default title
         wx.setNavigationBarTitle({
             title: 'GoExpats',
@@ -235,7 +228,7 @@ App({
             })
         }
         wx.removeStorageSync('dataPost')
-        wx.removeStorageSync('images')
+        wx.removeStorageSync('medias')
     },
     navigate2(fx) {
         var pages = getCurrentPages()
@@ -375,21 +368,7 @@ App({
 
         wx.setStorageSync('api', api2)
 
-        //reload user
-        app.user = {}
-        var user = require('/services/user.js')
-        user.login(() => {
-            if (path) {
-                if (path.substring(0, 1) != '/') {
-                    path = '/' + path
-                }
-                wx.reLaunch({
-                    url: path,
-                })
-            } else {
-                app.refresh()
-            }
-        })
+        app.refresh()
     },
     getApi() {
         var app = getApp()

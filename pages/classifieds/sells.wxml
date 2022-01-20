@@ -3,6 +3,8 @@
  		{{appTitle}} Market <text class="cuIcon-unfold"></text>
  	</view>
  </cu-custom>
+<loading show="{{showLoading}}"></loading>
+
 
  <view class="cu-modal {{showAppsB?'show':''}}" bindtap="onClose">
  	<view class="cu-dialog" catchtap>
@@ -48,7 +50,7 @@
  			<view class="cu-list menu text-left">
  				<view class="cu-item arrow">
  					<view class="content">
- 						"COMMON_ALL": "All",
+ 						<!-- <ln key="COMMON_ALL"></ln>, -->
  						<view bindtap="selectCategory" data-category="">
  							<ln key="COMMON_ALL"></ln>
  						</view>

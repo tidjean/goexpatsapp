@@ -1,5 +1,5 @@
 var app = getApp()
-var user = require('user.js')
+var user = require('./user.js')
 
 function buy(mid, nb, fnRet) {
     app.loading()

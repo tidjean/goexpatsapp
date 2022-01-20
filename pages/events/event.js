@@ -11,7 +11,6 @@ Page({
         gal: {},
         user: {},
         markers: [],
-        longTitle: 'short',
         user: {},
         event: null,
         counterDone: true,
@@ -58,14 +57,17 @@ Page({
         })
     },
     showPicture: function (e) {
-        var urls = [];
         var index = e.currentTarget.dataset.index
-        this.data.event.pictures.forEach(function (e, i) {
-            urls.push(e)
+        var medias = [];
+        this.data.event.medias.forEach(function (e, i) {
+            medias.push({
+                url: e.src,
+                type: e.type == 'photo' ? 'image' : 'video',
+            })
         })
-        wx.previewImage({
-            current: urls[index], // 当前显示图片的http链接
-            urls: urls // 需要预览的图片http链接列表 
+        wx.previewMedia({
+            sources: medias,
+            current: index
         })
     },
     makecall: function () {
@@ -330,7 +332,7 @@ Page({
     manage() {
         var that = this
         that.setData({
-            showManageModal:true
+            showManageModal: true
         })
     },
 
@@ -501,12 +503,12 @@ Page({
         var that = this
         var path = app.getPath()
         var title = that.data.event.title
-        var imageUrl = that.data.event.pictures[0]
+        var imageUrl = that.data.event.medias[0]
 
         if (that.data.shareCard != '') {
             path = that.data.shareCard.path
             title = 'Comment for :' + that.data.event.title
-            imageUrl =  that.data.shareCard.image
+            imageUrl = that.data.shareCard.image
         }
 
         //reset the sharing card

@@ -44,8 +44,8 @@ Component({
             if (!that.data.index){
                 var index = e.currentTarget.dataset.index
                 wx.previewImage({
-                    urls: that.data.art.pictures,
-                    current:  that.data.art.pictures[index],
+                    urls: that.data.art.medias,
+                    current:  that.data.art.medias[index],
                     showmenu: true,
                 })
             } else {
@@ -133,7 +133,7 @@ Component({
             var path = '/pages/page/go?id=' + that.data.art.idListing + '&cardId=' + that.data.art.id + '&api=' + app.getApi()
             that.data.card.path = path
             that.data.card.title = 'Review: ' + that.data.art.titleListing
-            that.data.card.img = that.data.art.pictures[0]
+            that.data.card.medias[0] = that.data.art.medias[0]
 
             that.setData({
                 showShareMenu: true,

@@ -1,5 +1,5 @@
 var app = getApp()
-var userService = require('./user.js')
+var userService = require('../../services/user.js')
 
 function getMaxnb_views(fnExec = function () {}) {
     app.callApi({
@@ -291,6 +291,23 @@ function deleteBanner(id, fnExec = function () {}) {
         }
     })
 }
+
+function changeCities(id, cities, fnExec = function() {}) {
+    app.callApi({
+        url: 'object=gallery&action=changeCities&id=' + id,
+        method:'POST',
+        data:{cities},
+        success: function (res) {
+            if (res.data.success) {
+                app.loading(false)
+                fnExec(res.data.obj)
+            } else {
+                app.loading(false)
+                app.modalError(res.data.message)
+            }
+        }
+    })
+}
 module.exports.getMaxnb_views = getMaxnb_views
 module.exports.add = add
 module.exports.buy = buy
@@ -307,3 +324,4 @@ module.exports.editPeriod = editPeriod
 module.exports.renew = renew
 module.exports.refund = refund
 module.exports.previewFile = previewFile
+module.exports.changeCities = changeCities

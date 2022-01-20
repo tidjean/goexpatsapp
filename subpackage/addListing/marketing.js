@@ -1,6 +1,5 @@
 var app = getApp()
-var user = require('../../services/user.js')
-var galleryService = require('../../services/galleryService')
+var galleryService = require('../services/galleryService.js')
 var userService = require('../../services/user.js')
 
 import {
@@ -260,7 +259,7 @@ Page({
                 form: false
             })
         }
-        user.getUser(userData => {
+        userService.getUser(userData => {
             that.setData({
                 user: userData
             })

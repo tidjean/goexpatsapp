@@ -32,7 +32,7 @@
                         </view>
                         <view class="content bg-green shadow" wx:elif="{{m.type == 'share'}}" catchtap="goShare"
                             data-id="{{m.share.id}}">
-                            <view class="cu-avatar radius margin-left" style="background-image:url({{m.share.img}});">
+                            <view class="cu-avatar radius margin-left" style="background-image:url({{m.share.medias[0]}});">
                             </view>
                             <text class="text-white padding-left">{{m.share.title}}</text>
                         </view>
@@ -53,7 +53,7 @@
                         </view>
                         <view class="content bg-green shadow" wx:elif="{{m.type == 'share'}}" catchtap="goShare"
                             data-id="{{m.share.id}}">
-                            <view class="cu-avatar radius margin-left" style="background-image:url({{m.share.img}});">
+                            <view class="cu-avatar radius margin-left" style="background-image:url({{m.share.medias[0]}});">
                             </view>
                             <text class="text-white padding-left">{{m.share.title}}</text>
                         </view>
@@ -90,7 +90,7 @@
             </view>
             <view wx:else class="cu-list menu-avatar text-left">
                 <view class="cu-item" wx:for="{{results}}" wx:key="*this" catchtap="selectListing" data-val="{{item}}">
-                    <view class="cu-avatar radius margin-left" style="background-image:url({{item.img}});">
+                    <view class="cu-avatar radius margin-left" style="background-image:url({{item.medias[0]}});">
                     </view>
                     <view class="content">
                         <text class="text-gray"> {{item.title}}</text>

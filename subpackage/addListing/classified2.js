@@ -1,4 +1,5 @@
 var user = require('../../services/user.js')
+var classifiedService = require('../../services/classifiedService.js')
 var app = getApp()
 
 Page({
@@ -65,75 +66,19 @@ Page({
         that.setData({
             showButton: false
         })
-        user.getUser(function (userData) {
-            //send the request
-            var url = 'object=classified&action=add'
-            var s = wx.getStorageSync("dataPost")
-
-            var tmplIds = [app.globalData.subscription['accept'],
-                app.globalData.subscription['reject'],
-                app.globalData.subscription['message']
-            ]
-
-            wx.requestSubscribeMessage({
-                tmplIds,
-                complete: function () {
-                    app.callApi({
-                        url: url,
-                        data: s,
-                        method: 'POST',
-                        success: function (res) {
-                            if (res.data.success) {
-                                //upload the images if there is some
-                                var images = wx.getStorageSync('images')
-
-                                if (images.length > 0) {
-                                    wx.removeStorageSync('images')
-                                    var type = '';
-                                    type = 'listing';
-
-                                    var uploadTask = [];
-                                    var countUpFinished = 0
-                                    var totalCount = images.length
-                                    for (var i = 0; i < images.length; i++) {
-
-                                        //send to the server
-                                        uploadTask[i] = wx.uploadFile({
-                                            url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=add&listing_id=' + res.data.obj.id + '&user_id=' + userData.uid + '&type=' + type + '&api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api,
-                                            filePath: images[i],
-                                            name: 'file',
-                                            success: function (resImg) {
-                                                var data = JSON.parse(resImg.data)
-                                                if (data.success == false) {
-                                                    app.modalError(data.message)
-                                                }
-                                                countUpFinished++
-                                                if (countUpFinished == totalCount) {
-                                                    app.loading(false)
-                                                    wx.reLaunch({
-                                                        url: '/subpackage/addListing/marketing?type=classified&id=' + res.data.obj.id
-                                                    })
-                                                }
-                                            }
-                                        })
-                                    }
-                                } else {
-                                    app.loading(false)
-                                    wx.reLaunch({
-                                        url: '/subpackage/addListing/marketing?type=classified&id=' + res.data.obj.id
-                                    })
-                                }
-                            } else {
-                                app.loading(false)
-                                app.modalError(res.data.message)
-                            }
-                        },
-                        fail: function (res) {},
-                        complete: function (res) {},
-                    })
-                }
+        if (typeof that.data.s.id != 'undefined' && that.data.s.id > 0) {
+            classifiedService.edit(() => {
+                wx.reLaunch({
+                    url: '/subpackage/addListing/marketing?type=classified&id=' + that.data.s.id
+                })
             })
-        })
+        } else {
+            classifiedService.add(r => {
+                wx.reLaunch({
+                    url: '/subpackage/addListing/marketing?type=classified&id=' + r.id
+                })
+            })
+        }
     },
     back() {
         wx.navigateBack({

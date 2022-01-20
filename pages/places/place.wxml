@@ -23,20 +23,23 @@
              <text class="cuIcon-roundclose text-red"></text>
          </view>
      </view>
-     <view style="width:100%" wx:if="{{place.pictures.length}}" class="showPicture">
+     <view style="width:100%" wx:if="{{place.medias.length}}" class="showPicture">
          <swiper autoplay class="cover_picture_swiper  screen-swiper square-dot" autoplay circular interval="8000"
              duration="750" indicator-dots="true" easing-function="easeInOutCubic">
-             <swiper-item wx:for="{{place.pictures}}" wx:key='$index' wx:for-item="picture" bindtap="showPicture"
+             <swiper-item wx:for="{{place.medias}}" wx:key='$index' wx:for-item="media" bindtap="showPicture"
                  data-index="{{index}}">
                  <view
-                     style="background: url({{picture}});background-size: cover;background-repeat: no-repeat;background-position: center; background-color: #f4f4f4;">
+                     style="background: url({{media.src}});background-size: cover;background-repeat: no-repeat;background-position: center; background-color: #f4f4f4;"
+                     wx:if="{{media.type == 'photo'}}">
                  </view>
+                 <video src="{{media.src}}" wx:else class="videoSwiper" autoplay muted loop
+                 show-progress="{{false}}" show-center-play-btn="{{false}}" show-play-btn="{{false}}" show-fullscreen-btn="{{false}}"></video>
              </swiper-item>
          </swiper>
      </view>
      <view class="emptySpace"></view>
      <view class='sub_contnaire'>
-         <view class="title short">
+         <view class="titleGo">
              <text>{{place.title}}</text>
          </view>
 
@@ -391,7 +394,7 @@
  </view>
 
  <!-- MODALS -->
- <modal showModal="{{showManageModal}}" title="LISTING_MANAGE" noPadding noFooter>
+ <modal showModal="{{showManageModal}}" title="LISTING_MANAGE" noFooter>
      <view slot="content">
          <view class="cu-list menu text-left">
              <navigator catchtap class="cu-item arrow" url="/subpackage/gallery/gallery?id={{place.id}}">

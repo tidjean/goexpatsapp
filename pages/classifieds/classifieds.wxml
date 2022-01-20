@@ -1,6 +1,6 @@
  
 <cu-custom bgColor="bg-blue" isCustom>
-	<view slot="content">{{title}}</view>
+	<view slot="content">{{api}}'s {{title}}</view>
 </cu-custom>
 
 <view class="container">

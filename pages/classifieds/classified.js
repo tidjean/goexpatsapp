@@ -197,16 +197,19 @@ Page({
 		})
 	},
 	showPicture: function (e) {
-		var urls = [];
 		var index = e.currentTarget.dataset.index
 
-		this.data.classified.pictures.forEach(function (e, i) {
-			urls.push(e)
-		})
-		wx.previewImage({
-			current: urls[index], // 当前显示图片的http链接
-			urls: urls // 需要预览的图片http链接列表 
-		})
+		var medias = [];
+        this.data.classified.medias.forEach(function (e, i) {
+            medias.push({
+                url:e.src,
+                type:e.type == 'photo'? 'image':'video',
+            })
+        })
+        wx.previewMedia({
+          sources: medias,
+          current: index
+        })
 	},
 	goWechatDesc: function () {
 		var url = encodeURIComponent(this.data.classified.readmoreWechat)
@@ -423,7 +426,7 @@ Page({
 				title = "Sale: \"" + title + "\""
 			}
 		}
-		var imageUrl = that.data.classified.pictures[0]
+		var imageUrl = that.data.classified.medias[0]
 
 		if (that.data.shareCard != '') {
 			path = that.data.shareCard.path
