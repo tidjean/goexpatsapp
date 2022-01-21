@@ -24,7 +24,7 @@ Component({
             type: Boolean,
             default: false
         },
-        title: String,
+        title: String
     },
 
     /**

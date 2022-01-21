@@ -1,18 +1,9 @@
  <menu></menu>
 
- <cu-custom bgColor="bg-blue" isCustom></cu-custom>
+ <cu-custom bgColor="bg-blue" isCustom>
+	<view slot="content">Notifications</view>
+ </cu-custom>
 
- <scroll-view scroll-y class="scrollPage">
- 	<view class="UCenter-bg">
- 		<view class="avatar">
- 			<image wx:if="{{user.userImg != ''}}" src='{{user.userImg}}' mode="scaleToFit"></image>
- 			<image wx:if="{{user.userImg == ''}}" src='{{user.avatarUrl}}' bindtap='chooseAvatar' mode="scaleToFit">
- 			</image>
- 			<view>{{user.name}}</view>
- 		</view>
- 	</view>
-
- </scroll-view>
  <view class="container">
  	<view class="separator"></view>
  	<view wx:for="{{notifications}}" wx:key="id" wx:for-item="art" bindtap="goNotificaion" data-id="{{art.lid}}"

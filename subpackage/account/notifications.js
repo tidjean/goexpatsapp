@@ -26,7 +26,7 @@ Page({
                 url = '/subpackage/account/editProfile'
                 break;
             default:
-                url = '../page/go?id=' + e.currentTarget.dataset.id
+                url = '../../pages/page/go?id=' + e.currentTarget.dataset.id
                 break;
         }
         app.navigate2({

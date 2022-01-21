@@ -48,7 +48,7 @@
                 <view wx:else class="cu-list menu-avatar text-left">
                     <view class="cu-item" wx:for="{{results}}" wx:key="*this" catchtap="selectListing"
                         data-val="{{item}}">
-                        <view class="cu-avatar radius margin-left" style="background-image:url({{item.medias[0]}});">
+                        <view class="cu-avatar radius margin-left" style="background-image:url({{item.medias[0].src}});">
                         </view>
                         <view class="content">
                             <text class="text-gray"> {{item.title}}</text>
@@ -67,7 +67,7 @@
                 </view>
             </view> -->
             <view class="cu-item" wx:if="{{s.ref.title}}">
-                <view class="cu-avatar radius margin-left" style="background-image:url({{s.ref.medias[0]}});">
+                <view class="cu-avatar radius margin-left" style="background-image:url({{s.ref.medias[0].src}});">
                 </view>
                 <view class="content">
                     <text class="text-gray">{{s.ref.title}}</text>
@@ -97,7 +97,7 @@
                     </view>
                     <view class="cu-item" wx:for="{{results}}" wx:key="*this" catchtap="selectListing"
                         data-val="{{item}}">
-                        <view class="cu-avatar radius margin-left" style="background-image:url({{item.medias[0]}});">
+                        <view class="cu-avatar radius margin-left" style="background-image:url({{item.medias[0].src}});">
                         </view>
                         <view class="content">
                             <text class="text-gray"> {{item.title}}</text>
@@ -125,7 +125,7 @@
             </view>
             <view class="cu-item" wx:if="{{s.ref.title}}">
                 <view class="cu-avatar radius margin-left {{s.ref.id == null? 'cuIcon-service text-red':''}}"
-                    style="background-image:url({{s.ref.medias[0]}});">
+                    style="background-image:url({{s.ref.medias[0].src}});">
                 </view>
                 <view class="content">
                     <text class="text-gray">{{s.ref.title}}</text>

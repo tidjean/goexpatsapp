@@ -52,6 +52,7 @@
         font-size: 20rpx;
         height: 32rpx;
 }
+
 .cu-list.menu-avatar.comment>.cu-item {
         padding: 30rpx;
 }
@@ -61,6 +62,18 @@
 }
 
 .buttonShare {
-        font-size:10px !important;
+        font-size: 10px !important;
         padding: 5px !important;
+}
+
+.delButton {
+        position: absolute;
+        top: -10px;
+        left: 10px;
+}
+
+.agreeBtn {
+        position: absolute;
+        top: 10px;
+        left: 40px;
 }

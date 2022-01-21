@@ -3,9 +3,12 @@
 	<view class="image" wx:if="{{art.medias.length > 0}}">
 		<swiper class="screen-swiper  square-dot" indicator-dots="true" indicator-color="#fff"
 			indicator-active-color="#ccc">
-			<swiper-item wx:for="{{art.medias}}" wx:for-item="picture" wx:key="*this"
-				data-index="{{index}}" catchtap="showPicture">
-				<image class="imagesR" mode="aspectFill" src="{{picture}}"></image>
+			<swiper-item wx:for="{{art.medias}}" wx:for-item="media" wx:key="*this" data-index="{{index}}"
+				catchtap="showPicture">
+				<image class="imagesR" mode="aspectFill" src="{{media.src}}" wx:if="{{media.type == 'photo'}}"></image>
+				<video class="imagesR" src="{{media.src}}" autoplay muted loop show-progress="{{false}}"
+					show-center-play-btn="{{false}}" show-play-btn="{{false}}" show-fullscreen-btn="{{false}}"
+					wx:else></video>
 			</swiper-item>
 		</swiper>
 	</view>
@@ -19,18 +22,28 @@
 				<view class="text-grey text-content text-xs margin-bottom-sm">
 					{{art.titleListing}}
 				</view>
-				<view class="text-gray text-content text-df">
-					{{art.titleReview}}
-				</view>
-				<view class="bg-grey padding-sm radius margin-top-sm  text-sm" wx:if="{{art.comment}}">
-					<view class="flex">
+				<view class="padding-sm round margin-top-sm" wx:if="{{art.comment}}">
+					<view class="flex bg-grey padding">
 						<rich-text nodes="{{art.comment}}">
 						</rich-text>
 					</view>
 				</view>
+				<view class="padding-sm text-sm text-right" style="position: relative;" wx:for="{{art.replies}}" wx:key="id">
+					<user catchtap user="{{item.user}}" class="bg-white"></user>
+					<text class="padding-sm text-right">{{item.text}}</text>
+					<text class="round text-red cuIcon-delete " wx:if="{{item.canDel}}" catchtap="deleteReply" data-id="{{item.id}}" data-index="{{index}}"></text>
+					<view class="text-xl text-left">
+						<view class="round bg-green cuIcon-roundcheck " wx:if="{{item.status == 0 && art.isAdmin}}" catchtap="moderationReply" data-id="{{item.id}}"></view>
+					</view>
+				</view>
+				<view class="lines-blue padding-sm text-sm">
+					<view class="cu-form-group bg-gray">
+						<input placeholder="Reply here"  class="padding-right text-right text-white" text-left catchtap bindconfirm="reply" value="{{replyValue}}"></input>
+					</view>
+				</view>
 				<view class="margin-top-sm flex justify-between">
 					<view class="text-gray text-df">{{art.date}}</view>
-					<view class="control text-xl" >
+					<view class="control text-xl">
 						<text class="cuIcon-appreciate margin-right-sm"
 							wx:if="{{art.isAdmin && (art.state == 0 || art.moderationL2)}}" catchtap="validate"></text>
 						<text class="cuIcon-pic margin-right-sm" catchtap="gallery"
@@ -39,7 +52,8 @@
 							wx:if="{{art.owner || art.isAdmin}}"></text>
 						<text class="cuIcon-delete" catchtap="delete" wx:if="{{art.owner || art.isAdmin}}"></text>
 
-						<button class="cu-btn cuIcon-share margin-left-sm radius buttonShare text-gray" catchtap="share">
+						<button class="cu-btn cuIcon-share margin-left-sm radius buttonShare text-gray"
+							catchtap="share">
 							<ln key="COMMON_SHARE"></ln>
 						</button>
 					</view>

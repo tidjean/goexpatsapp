@@ -1,7 +1,10 @@
 <view class="mainContainer" bindtap="goToClassified" data-id="{{art.id}}" data-type="{{art.catid}}">
     <login catchtap display="{{login}}" content="LOGIN_CHAT" quit />
-    <image mode="aspectFill" class="imageProduct {{sclass}}" lazy-load width="100%" height="150px" src="{{art.medias[0]}}">
+    <image mode="aspectFill" class="imageProduct {{sclass}}" lazy-load width="100%" height="150px"
+        src="{{art.medias[0].src}}" wx:if="{{art.medias[0].type == 'photo'}}">
     </image>
+        <video class="imageProduct {{sclass}}" src="{{art.medias[0].src}}" autoplay muted loop show-progress="{{false}}"
+            show-center-play-btn="{{false}}" show-play-btn="{{false}}" show-fullscreen-btn="{{false}}" wx:else></video>
 
     <view class="bannerBlack"></view>
 

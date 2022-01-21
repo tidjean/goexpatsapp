@@ -1,7 +1,7 @@
 var user = require('../../services/user.js')
 var classifiedService = require('../../services/classifiedService.js')
 var placeService = require('../../services/placeService.js')
-var reviewService = require('../services/reviewService.js')
+var reviewService = require('../../services/reviewService.js')
 var listingService = require('../../services/listingService.js')
 var l = require("../../services/languageService.js")
 

@@ -1,5 +1,6 @@
 // componants/review.js
 var user = require('../services/user.js')
+var reviewService = require('../services/reviewService')
 var app = getApp()
 
 Component({
@@ -40,12 +41,13 @@ Component({
      */
     methods: {
         showPicture(e) {
+            console.log('ppppppppppppppp')
             var that = this
-            if (!that.data.index){
+            if (!that.data.index) {
                 var index = e.currentTarget.dataset.index
                 wx.previewImage({
                     urls: that.data.art.medias,
-                    current:  that.data.art.medias[index],
+                    current: that.data.art.medias[index],
                     showmenu: true,
                 })
             } else {
@@ -140,7 +142,65 @@ Component({
                 card: that.data.card
             })
         },
+        reply(e) {
+            var that = this
+            var reply = e.detail.value
+
+            //add the reply on the app
+            user.getUser(function (userData) {
+
+                if (userData.account != 'registered') {
+                    app.showModal({
+                        confirmText: 'MODAL_OK',
+                        content: 'LOGIN_TO_REPLY',
+                        showCancel: false,
+                        title: 'LOGIN_MODAL_TITLE',
+                    })
+                } else {
+                    //send the reply to the api
+                    reviewService.reply(that.data.art.id, reply, id => {
+                        that.data.art.replies.push({
+                            user: userData,
+                            text: reply,
+                            canDel: true,
+                            id
+                        })
+                        that.setData({
+                            art: that.data.art,
+                            replyValue: ''
+                        })
+                    })
+                }
+            })
+        },
+        deleteReply(e) {
+            var that = this
+            var id = e.currentTarget.dataset.id
+            var index = e.currentTarget.dataset.index
+
+            //del from api
+            reviewService.deleteReply(id)
+
+            //del from app
+            that.data.art.replies.splice(index, 1)
+            that.setData({
+                art: that.data.art
+            })
+        },
+        moderationReply(e) {
+            var id = e.currentTarget.dataset.id
+            reviewService.moderationReply(id, () => {
+                var pages = getCurrentPages()
+                var page = pages[pages.length - 1]
+                if (page.route.includes('moderation')) {
+                    page.getModeration()
+                } else {
+                    app.refresh()
+                }
+            })
+        }
     },
+
     ready: function () {
         var that = this
         user.getUser(function (userData) {
