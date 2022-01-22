@@ -3,36 +3,48 @@ function getLn(key, fnExec = function () {}) {
 	if (!app.globalData.askLn && !app.globalData.askedLn) {
 		app.globalData.askLn = true
 
-		wx.cloud.downloadFile({
-			fileID: 'cloud://cloud1-5g21jdhja55d9a7c.636c-cloud1-5g21jdhja55d9a7c-1305447904/en.json', // File ID
-			success: resFile => {
-				const fs = wx.getFileSystemManager()
-				fs.readFile({
-					filePath: resFile.tempFilePath,
-					encoding: 'utf8',
-					position: 0,
-					success(res) {
-						wx.setStorageSync('ln', JSON.parse(res.data))
-						wx.setStorageSync('ln_hash', app.globalData.ln_hash)
-						app.globalData.askLn = false
-						app.globalData.askedLn = true
-						_t(key, fnExec)
-					},
-				})
-			},
-			fail(res) {
-				console.log(res)
-				app.callApi({
-					url: 'object=content&action=getLanguage&ln=en',
-					success: function (res) {
-						wx.setStorageSync('ln', res.data.obj)
-						app.globalData.askLn = false
-						app.globalData.askedLn = true
-						_t(key, fnExec)
-					},
-				})
-			}
-		})
+		if (!app.globalData.development) {
+console.log('a------------')
+			wx.cloud.downloadFile({
+				fileID: 'cloud://cloud1-5g21jdhja55d9a7c.636c-cloud1-5g21jdhja55d9a7c-1305447904/en.json', // File ID
+				success: resFile => {
+					const fs = wx.getFileSystemManager()
+					fs.readFile({
+						filePath: resFile.tempFilePath,
+						encoding: 'utf8',
+						position: 0,
+						success(res) {
+							wx.setStorageSync('ln', JSON.parse(res.data))
+							wx.setStorageSync('ln_hash', app.globalData.ln_hash)
+							app.globalData.askLn = false
+							app.globalData.askedLn = true
+							_t(key, fnExec)
+						},
+					})
+				},
+				fail() {
+					app.callApi({
+						url: 'object=content&action=getLanguage&ln=en',
+						success: function (res) {
+							wx.setStorageSync('ln', res.data.obj)
+							app.globalData.askLn = false
+							app.globalData.askedLn = true
+							_t(key, fnExec)
+						},
+					})
+				}
+			})
+		} else {
+			app.callApi({
+				url: 'object=content&action=getLanguage&ln=en',
+				success: function (res) {
+					wx.setStorageSync('ln', res.data.obj)
+					app.globalData.askLn = false
+					app.globalData.askedLn = true
+					_t(key, fnExec)
+				},
+			})
+		}
 
 
 	} else {

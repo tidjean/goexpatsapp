@@ -206,12 +206,20 @@
     <view class="cu-modal {{showAppsB?'show':''}}" bindtap="onClose">
         <view class="cu-dialog" catchtap>
             <view class="cu-list menu text-left">
-                <view class="cu-item arrow" wx:for="{{apps}}" wx:key="api" bindtap="gotoApp" data-api="{{item.api}}"
-                    wx:if="{{(item.api != 'dev' && item.api != 'changsha') || user.isAdmin || (item.api == 'changsha' && user.uid == 27986)}}">
+                <view class="cu-item text-grey text-center title response">
+                    Current city: {{appTitle}}
+                </view>
+                <view class="cu-item arrow" wx:for="{{apps}}" wx:key="api" bindtap="gotoApp" data-api="{{item.api}}">
                     <view class="content">
                         <text class="cuIcon-apps text-blue"></text>
                         <text class="text-gray">{{item.name}} GoExpats</text>
                     </view>
+                </view>
+                <view class="cu-item arrow">
+                    <ln class="text-grey" key="CITY_FAVORITE" params="{{[user.cityDisplay]}}"></ln>
+                    <navigator url="/subpackage/account/editProfile" class="padding-left">
+                        <ln class="text-right text-blue text-sm" key="CITY_FAVORITE_CHANGE"></ln>
+                    </navigator>
                 </view>
             </view>
         </view>

@@ -179,7 +179,9 @@ function checkUser(userData, fnExec = function () {}) {
         'name',
         'userImg',
         'username',
-        'wechatId'
+        'wechatId',
+        'city',
+        'cityDisplay'
     ]
 
     var testSame = true
@@ -461,6 +463,35 @@ function saveGroups(id, groups) {
         method: "POST"
     })
 }
+
+function save(data) {
+    app.callApi({
+        url: 'object=user&action=save',
+        method: 'POST',
+        data: data,
+        success: function (res) {
+            app.loading(false)
+
+            if (res.data.success == true) {
+                wx.showToast({
+                    title: 'Saved!',
+                    icon: 'success',
+                    duration: 2000
+                })
+                user.login(function () {
+                    wx.redirectTo({
+                        url: '/subpackage/account/account'
+                    })
+                })
+            } else {
+                app.modalError(res.data.message)
+            }
+        },
+        fail: function () {
+            app.loading(false)
+        }
+    })
+}
 module.exports.getUser = getUser
 module.exports.login = login
 module.exports.createAccount = createAccount
@@ -475,3 +506,4 @@ module.exports.withdraw = withdraw
 module.exports.search = search
 module.exports.getContent = getContent
 module.exports.saveGroups = saveGroups
+module.exports.save = save

@@ -25,12 +25,12 @@ App({
 
         //clear the cache
         var api = wx.getStorageSync('api')
-        var ln = wx.getStorageSync('ln')
+        // var ln = wx.getStorageSync('ln')
         var ln_hash = wx.getStorageSync('ln_hash')
         var user = wx.getStorageSync('user')
         wx.clearStorageSync()
         wx.setStorageSync('api', api)
-        wx.setStorageSync('ln', ln)
+        // wx.setStorageSync('ln', ln)
         wx.setStorageSync('ln_hash', ln_hash)
         wx.setStorageSync('user', user)
 

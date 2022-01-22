@@ -7,7 +7,8 @@ Page({
      * Page initial data
      */
     data: {
-        version: app.globalData.version
+        version: app.globalData.version,
+        apps: app.globalData.appGoexpats
     },
     chooseAvatar: function () {
         var that = this
@@ -38,7 +39,7 @@ Page({
                     }
                 })
             },
-            fail: function (res) { },
+            fail: function (res) {},
             complete: function (res) {
                 app.loading(false)
             },
@@ -76,36 +77,43 @@ Page({
             password: e.detail.value.password,
             email: e.detail.value.email,
             name: e.detail.value.name,
-            username: e.detail.value.username,
-            code: that.data.user.wechatId,
-            img: that.data.medias[0]
+            code: that.data.user.wechatId
         }
 
-        app.callApi({
-            url: 'object=user&action=save',
-            method: 'POST',
-            data: data,
-            success: function (res) {
-                app.loading(false)
-
-                if (res.data.success == true) {
-                    wx.showToast({
-                        title: 'Saved!',
-                        icon: 'success',
-                        duration: 2000
-                    })
-                    user.login(function () {
-                        wx.redirectTo({
-                            url: '/subpackage/account/account'
-                        })
-                    })
-                } else {
-                    app.modalError(res.data.message)
-                }
-            },
-            fail: function () {
-                app.loading(false)
-            }
+        user.save(data)
+    },
+    showModalCities() {
+        this.setData({
+            showModalCitiesV: true
+        })
+    },
+    onClose() {
+        this.setData({
+            showModalCitiesV: false
+        })
+    },
+    ChangeCity(e) {
+        this.setData({
+            city: e.detail.value
+        })
+    },
+    submitCity() {
+        var that = this
+        var data = {
+            id: that.data.user.uid,
+            city: that.data.city
+        }
+        that.data.user.cityDisplay = that.data.city.charAt(0).toUpperCase() + that.data.city.slice(1)
+        user.save(data, () => {
+            that.setData({
+                user: that.data.user,
+                showModalCitiesV: false
+            })
+            wx.showToast({
+                title: 'City changed',
+                duration: 2000,
+                mask: false,
+            })
         })
     },
     /**

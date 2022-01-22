@@ -22,11 +22,11 @@
 				<input value="{{user.name}}" name="name" placeholder="Name" />
 			</view>
 			<view class="cu-form-group">
-				<!-- <input wx:if="{{user.change}}" value="{{user.username}}" name="username" bindtap='showEditName' /> -->
-				<input value="{{user.username}}" name="username" disabled="{{true}}"/>
-			</view>
-			<view class="cu-form-group">
 				<input value="{{user.email}}" name="email" />
+			</view>
+			<view class="cu-form-group arrow" bindtap="showModalCities">
+				<view class="title" style="color:#555;">Your city: {{user.cityDisplay}}</view>
+				<text class="cuIcon-right text-gray"></text>
 			</view>
 			<view class="cu-form-group">
 				<input password name="password" placeholder="*******" />
@@ -55,6 +55,25 @@
 		</bulle>
 		<view class="text-center text-gray text-xs margin-top-sm">{{version}}</view>
 	</form>
-
-
 </scroll-view>
+
+<modal showModal="{{showModalCitiesV}}" noClose>
+	<view slot="content">
+		<radio-group class="block" bindchange="ChangeCity">
+			<view class="cu-list menu text-left">
+				<view class="cu-item" wx:for="{{apps}}" wx:key="*this">
+					<label class="flex justify-between align-center flex-sub">
+						<view class="flex-sub">{{item.name}}</view>
+						<radio class="round" value="{{item.api}}" checked="{{(item.api == user.city)}}"
+							color="#4878c0" class="blue"></radio>
+					</label>
+				</view>
+			</view>
+		</radio-group>
+	</view>
+	<view slot="footer">
+		<button class="cu-btn line-blue text-red" bindtap="submitCity">
+			<ln key="COMMON_OK"></ln>
+		</button>
+	</view>
+</modal>

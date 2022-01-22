@@ -3,9 +3,9 @@ var conf = {
     "urlApi": "https://dev.goexpats.com/",
     "ln_hash": "sad9887adfd452svc",
     "imagePath": "images/",
-    "development": false,
+    "development": true,
     "support": 7972,
-    "version": "5.2.10",
+    "version": "5.3.0",
     "subscription": {
         "accept": "uEtZ4sTG1piGmC5LoDESjNQ5Ap2PcKKyPJG1lvn8YJM",
         "reject": "6g2nuqtmnbXNQ4kJGtKVuVKM8NV2mjsmZ9yaBz-xI7g",

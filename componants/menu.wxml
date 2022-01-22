@@ -163,7 +163,7 @@
             </view>
             <ln key="MENU_MYSTUFF"></ln>
         </navigator>
-        <view class="action text-gray" bindtap="goMyaccount" wx:else>
+        <view class="action text-gray" bindtap="goMyaccount" bindlongtap="refreshAccount" wx:else>
             <view class="cuIcon-goods">
             </view>
             <ln key="MENU_MYSTUFF"></ln>

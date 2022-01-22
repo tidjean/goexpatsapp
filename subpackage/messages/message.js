@@ -98,21 +98,6 @@ Page({
             message: "MESSAGE_AFTER_SEND_QRCODE"
         })
         that.send()
-
-        // wx.getSystemInfo({
-        //     success: (result) => {
-        //         if (result.version < '8.0.3') {
-        //             that.setData({
-        //                 message: "MESSAGE_WEIXIN_VERSION_NEED_UPDATE"
-        //             })
-        //             that.send()
-        //             that.setData({
-        //                 message: "https://www.wechat.com"
-        //             })
-        //             that.send()
-        //         }
-        //     },
-        // })
     },
     share() {
         this.setData({

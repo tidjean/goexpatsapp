@@ -153,20 +153,22 @@ Component({
 			})
 		},
 		goMyaccount: function () {
+			this.setData({
+				showAccountPopup: !this.data.showAccountPopup
+			})
+		},
+		refreshAccount(){
 			var that = this
 			app.user = {}
 			that.setData({
 				userLoading: true
-			})
-			this.setData({
-				showAccountPopup: !this.data.showAccountPopup
 			})
 			user.login(userData => {
 				that.setData({
 					userLoading: false
 				})
 				if (userData.account == 'blacklisted') {
-
+	
 				} else if (userData.uid > 1) {
 					
 				} else {

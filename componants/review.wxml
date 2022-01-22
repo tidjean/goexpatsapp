@@ -16,29 +16,35 @@
 		<view class="cu-item">
 			<view class="content">
 				<user catchtap user="{{art.user}}"></user>
-				<view wx:if="{{art.rating != 0.0}}">
-					<wux-rater fontSize="15" slot="footer" default-value="{{art.rating_png}}" disabled />
-				</view>
-				<view class="text-grey text-content text-xs margin-bottom-sm">
-					{{art.titleListing}}
-				</view>
-				<view class="padding-sm round margin-top-sm" wx:if="{{art.comment}}">
-					<view class="flex bg-grey padding">
+				<wux-divider show-text="{{ false }}" />
+
+					<view class="text-grey text-content margin-top-sm">
+						{{art.titleListing}}
+					</view>
+					<view wx:if="{{art.rating != 0.0}}">
+						<wux-rater fontSize="15" slot="footer" default-value="{{art.rating_png}}" disabled />
+					</view>
+					<wux-divider show-text="{{ false }}" />
+
+				<view class="padding-lr-sm round text-grey" wx:if="{{art.comment}}">
+					<view class="flex padding">
 						<rich-text nodes="{{art.comment}}">
 						</rich-text>
 					</view>
 				</view>
-				<view class="padding-sm text-sm text-right" style="position: relative;" wx:for="{{art.replies}}" wx:key="id">
-					<user catchtap user="{{item.user}}" class="bg-white"></user>
-					<text class="padding-sm text-right">{{item.text}}</text>
-					<text class="round text-red cuIcon-delete " wx:if="{{item.canDel}}" catchtap="deleteReply" data-id="{{item.id}}" data-index="{{index}}"></text>
+				<view class="padding-left text-sm margin-left-xl" style="position: relative;" wx:for="{{art.replies}}" wx:key="id">
+					<view class="margin-top-sm padding-sm repliesRound bg-gray ">
+						<user catchtap user="{{item.user}}" class="bg-white"></user>
+						{{item.text}}
+						<text class="text-red cuIcon-delete " wx:if="{{item.canDel}}" catchtap="deleteReply" data-id="{{item.id}}" data-index="{{index}}"></text>
+					</view>
 					<view class="text-xl text-left">
 						<view class="round bg-green cuIcon-roundcheck " wx:if="{{item.status == 0 && art.isAdmin}}" catchtap="moderationReply" data-id="{{item.id}}"></view>
 					</view>
 				</view>
 				<view class="lines-blue padding-sm text-sm">
 					<view class="cu-form-group bg-gray">
-						<input placeholder="Reply here"  class="padding-right text-right text-white" text-left catchtap bindconfirm="reply" value="{{replyValue}}"></input>
+						<input placeholder="Reply here" catchtap bindconfirm="reply" value="{{replyValue}}"></input>
 					</view>
 				</view>
 				<view class="margin-top-sm flex justify-between">

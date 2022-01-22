@@ -21,8 +21,9 @@
 				</view>
 				<view class="cu-item autoscrool" wx:if="{{isAdmin}}">
 					<view class="padding-top-sm">
-						<view class="cu-tag round {{(group.in) ? 'bg-yellow':'line-yellow'}} margin-bottom-sm" wx:for="{{user.groups}}" wx:key="id"
-							wx:for-item="group" catchtap="editGroups" data-group="{{group.id}}" data-value="{{group.in}}">{{group.title}}</view>
+						<view class="cu-tag round {{(group.in) ? 'bg-yellow':'line-yellow'}} margin-bottom-sm"
+							wx:for="{{user.groups}}" wx:key="id" wx:for-item="group" catchtap="editGroups"
+							data-group="{{group.id}}" data-value="{{group.in}}">{{group.title}}</view>
 					</view>
 				</view>
 				<view class="cu-item" wx:if="{{user.charity > 0}}">
