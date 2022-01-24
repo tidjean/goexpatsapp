@@ -6,7 +6,7 @@ Page({
         eventsFirst: [],
         eventsSecond: [],
         gal: {},
-        api: app.globalData.appGoexpats[app.globalData.currentIndexApi].name
+        api: ''
     },
     goto: function (event) {
         app.navigate2({
@@ -52,6 +52,9 @@ Page({
                 that.setEvents(res.data.obj)
                 app.loading(false)
             }
+        })
+        that.setData({
+            api: app.globalData.appGoexpats[app.globalData.currentIndexApi].name
         })
     },
 
@@ -116,7 +119,7 @@ Page({
         that.setData({
             shareCard: null
         })
-        
+
         console.log(path, title, imageUrl)
 
         return {

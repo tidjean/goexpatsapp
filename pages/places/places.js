@@ -24,7 +24,7 @@ Page({
 		longitude: 0,
 		next: true,
 		user: {},
-		api: app.globalData.appGoexpats[app.globalData.currentIndexApi].name
+		api: ''
 	},
 	setPlaces: function (places) {
 		var first = []
@@ -212,7 +212,8 @@ Page({
 
 		user.getUser(function (userData) {
 			that.setData({
-				user: userData
+				user: userData,
+				api: app.globalData.appGoexpats[app.globalData.currentIndexApi].name
 			})
 		})
 
@@ -281,7 +282,7 @@ Page({
 		}
 
 		if (latitude != 0 && longitude != 0 && isFloat(latitude) && isFloat(longitude)) {
-			that.data.markers.push({
+			var tmp = {
 				id: id,
 				title: title,
 				iconPath: img,
@@ -289,22 +290,18 @@ Page({
 				longitude: longitude,
 				width: 25,
 				height: 25,
-				callout: {
+			}
+			if (title != '') {
+				tmp.callout =  {
 					content: title,
 					padding: 15,
 					display: "BYCLICK"
-				},
-			})
+				}
+			}
+			that.data.markers.push(tmp)
 			that.data.points.push({
 				latitude: latitude,
 				longitude: longitude
-			})
-		}
-	},
-	callouttap(e) {
-		if (!this.data.DrawerModalL) {
-			app.navigate2({
-				url: '/pages/places/place?id=' + e.markerId,
 			})
 		}
 	},

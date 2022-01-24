@@ -57,7 +57,7 @@
 	</form>
 </scroll-view>
 
-<modal showModal="{{showModalCitiesV}}" noClose>
+<modal showModal="{{showModalCitiesV}}" noClose title="Cities">
 	<view slot="content">
 		<radio-group class="block" bindchange="ChangeCity">
 			<view class="cu-list menu text-left">

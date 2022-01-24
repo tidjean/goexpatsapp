@@ -153,8 +153,17 @@ Component({
 			})
 		},
 		goMyaccount: function () {
-			this.setData({
-				showAccountPopup: !this.data.showAccountPopup
+			var that = this
+			user.getUser(userData => {
+				if (userData.account == 'registered'){
+					that.setData({
+						showAccountPopup: !this.data.showAccountPopup
+					})
+				} else {
+					that.setData({
+						login: true
+					})
+				}
 			})
 		},
 		refreshAccount(){
@@ -418,7 +427,7 @@ Component({
 
 
 		//test if the app is dev
-		if (typeof app.globalData.currentIndexApi != 'undefined' && app.globalData.appGoexpats[app.globalData.currentIndexApi].api == 'dev') {
+		if (typeof app.globalData.currentIndexApi != 'undefined' && typeof app.globalData.appGoexpats[app.globalData.currentIndexApi] != 'undefined' && typeof app.globalData.appGoexpats[app.globalData.currentIndexApi].api != 'undefined' && app.globalData.appGoexpats[app.globalData.currentIndexApi].api == 'dev') {
 			that.setData({
 				dev: true
 			})
@@ -493,7 +502,9 @@ Component({
 						nbMessage: parseInt(nb.message),
 						nbStuff: parseInt(nb.stuff),
 						nbNotification: parseInt(nb.notification),
-						nbModeration: parseInt(nb.moderationTotal),
+						nbmoderationBanner: parseInt(nb.moderationBanner),
+						nbBanner: parseInt(nb.banner),
+						nbModerationTotal: parseInt(nb.moderationTotal),
 						moderation
 					})
 				})

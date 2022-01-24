@@ -6,62 +6,6 @@ App({
             env: 'cloud1-5g21jdhja55d9a7c'
         })
 
-        wx.loadFontFace({
-            family: 'Varela Round',
-            source: 'url("https://tianjin.goexpats.com/components/com_goexpatsapi/ticketfont.ttf")'
-        })
-
-        //load the configuration variable
-        var jConf = require('/appConfigLocal.js')
-        this.globalData = Object.assign(this.globalData, jConf.conf);
-
-        //set the navigation default title
-        wx.setNavigationBarTitle({
-            title: 'GoExpats',
-        })
-
-        //ask to check the user information asynchronisly
-        this.globalData.askUserFirst = true
-
-        //clear the cache
-        var api = wx.getStorageSync('api')
-        // var ln = wx.getStorageSync('ln')
-        var ln_hash = wx.getStorageSync('ln_hash')
-        var user = wx.getStorageSync('user')
-        wx.clearStorageSync()
-        wx.setStorageSync('api', api)
-        // wx.setStorageSync('ln', ln)
-        wx.setStorageSync('ln_hash', ln_hash)
-        wx.setStorageSync('user', user)
-
-        this.globalData.currentIndexApi = api.index
-
-        //check if share to force to link to the API
-        this.testApi(l)
-
-        wx.getSystemInfo({
-            success: e => {
-                this.globalData.StatusBar = e.statusBarHeight
-                let capsule = wx.getMenuButtonBoundingClientRect()
-                if (capsule) {
-                    this.globalData.Custom = capsule
-                    this.globalData.CustomBar = capsule.bottom + capsule.top - e.statusBarHeight
-                } else {
-                    this.globalData.CustomBar = e.statusBarHeight + 50
-                }
-            }
-        })
-    },
-    onShow(l) {
-        //ask to check the user information asynchronisly
-        this.globalData.askUserFirst = true
-
-        this.testApi(l)
-    },
-    testApi(l) {
-        var app = this
-
-        //update
         if (wx.canIUse('getUpdateManager')) {
             const updateManager = wx.getUpdateManager()
             if (typeof updateManager != 'undefined') {
@@ -85,42 +29,89 @@ App({
                 })
             }
         }
-
-        console.log(l)
-        var api = wx.getStorageSync('api') || null
-        if (typeof l.query.api != 'undefined') {
-            var api = l.query.api
-
-            if (api == 'false') {
-                api = 'tianjin'
+        
+        wx.getSystemInfo({
+            success: e => {
+                this.globalData.StatusBar = e.statusBarHeight
+                let capsule = wx.getMenuButtonBoundingClientRect()
+                if (capsule) {
+                    this.globalData.Custom = capsule
+                    this.globalData.CustomBar = capsule.bottom + capsule.top - e.statusBarHeight
+                } else {
+                    this.globalData.CustomBar = e.statusBarHeight + 50
+                }
             }
+        })
 
-            //get api index
-            if (api == 'dev') {
-                api = 'tianjin'
-            }
+        wx.loadFontFace({
+            family: 'Varela Round',
+            source: 'url("https://tianjin.goexpats.com/components/com_goexpatsapi/ticketfont.ttf")'
+        })
 
+        //load the configuration variable
+        var jConf = require('/appConfigLocal.js')
+        this.globalData = Object.assign(this.globalData, jConf.conf)
+
+        //set the navigation default title
+        wx.setNavigationBarTitle({
+            title: 'GoExpats',
+        })
+
+        //ask to check the user information asynchronisly
+        this.globalData.askUserFirst = true
+
+        //clear the cache
+        var keysKeep = ['api', 'ln_hash', 'user', 'askAgain']
+        var valuesKeep = {}
+        keysKeep.forEach(element => {
+            valuesKeep[element] = wx.getStorageSync(element) || null
+        })
+        wx.clearStorageSync()
+        keysKeep.forEach(element => {
+            wx.setStorageSync(element, valuesKeep[element])
+        })
+
+        if (valuesKeep['api'] || null){
+            this.globalData.currentIndexApi = valuesKeep['api'].index
+        }
+
+        //check if share to force to link to the API
+        this.testApi(l)
+
+        
+
+        wx.request({
+            url: this.globalData.urlApi + 'index.php?option=com_goexpatsapi&&object=content&action=getLanguageHash&ln=en',
+            success: function (res) {
+                if (res.data.obj.hash != wx.getStorageSync('ln_hash')) {
+                    wx.setStorageSync('ln_hash', res.data.obj.hash)
+                    wx.setStorageSync('ln', null)
+                }
+            },
+        })
+    },
+    onShow(l) {
+        //ask to check the user information asynchronisly
+        this.globalData.askUserFirst = true
+
+        this.testApi(l)
+    },
+    testApi(l) {
+        var app = this
+
+        var user = wx.getStorageSync('user') || {}
+
+        if (typeof user.city != undefined && l.path == 'pages/index/index') {
             var api2 = {
-                api,
+                api: user.city,
                 index: 0
             }
-
             this.globalData.appGoexpats.forEach((element, index) => {
-                if (element.api == api) {
+                if (element.api == user.city) {
                     this.globalData.currentIndexApi = index
                     api2.index = index
                 }
-            });
-            wx.setStorageSync('api', api2)
-        }
-
-        //check if it's a link to the old app
-        else if (app.globalData.isChoosingImage != true, l.scene != '1001' && l.scene != '1089' && l.scene != '1027') {
-            app.globalData.currentIndexApi = 0
-            var api2 = {
-                api: "tianjin",
-                index: 0
-            }
+            })
             wx.setStorageSync('api', api2)
         }
     },
@@ -193,7 +184,7 @@ App({
             user.getUser(function (userData) {
 
                 var api = 'none'
-                if (typeof app.globalData.currentIndexApi != 'undefined') {
+                if (typeof app.globalData.currentIndexApi != 'undefined' && typeof app.globalData.appGoexpats[app.globalData.currentIndexApi] != 'undefined' && typeof app.globalData.appGoexpats[app.globalData.currentIndexApi].api != 'undefined') {
                     api = app.globalData.appGoexpats[app.globalData.currentIndexApi].api
                 }
                 data.url = base + 'index.php?option=com_goexpatsapi&' + data.url + '&code=' + userData.wechatId + '&session=' + app.globalData.session + '&api=' + api
@@ -364,7 +355,7 @@ App({
                 app.globalData.currentIndexApi = index
                 api2.index = index
             }
-        });
+        })
 
         wx.setStorageSync('api', api2)
 
@@ -408,7 +399,7 @@ App({
                     }
                 })
             }
-        }, 500);
+        }, 500)
     },
     globalData: {
         session: "",

@@ -38,7 +38,7 @@ Page({
         },
         rpxRatio: 1,
         forceCharity: false,
-        api: app.globalData.appGoexpats[app.globalData.currentIndexApi].name,
+        api: '',
         ln: {
             title: "ADDLISTING_TITLE",
             content: "ADDLISTING_CONTENT",
@@ -236,15 +236,14 @@ Page({
             sizeType: ['original', 'compressed'],
             sourceType: ['album', 'camera'],
             success(res) {
-                console.log(res)
                 app.globalData.isChoosingImage = false
                 res.tempFiles.forEach(file => {
                     var media = {
                         type: res.type,
-                        src:file.tempFilePath
+                        src: file.tempFilePath
                     }
                     that.data.medias.push(media)
-                    
+
                 });
                 // for (var i = 0; i < res.tempFilePaths.length; i++) {
                 //     var check = app.checkImageExtension(res.tempFilePaths[i])
@@ -295,6 +294,7 @@ Page({
      */
     showCategories() {
         classifiedService.getCategories(categories => {
+            app.loading(false)
             this.setData({
                 displayCategories: true,
                 categories
@@ -541,6 +541,7 @@ Page({
 
         var s = wx.getStorageSync('dataPost')
         s.jr_businesstype = e.detail.value;
+        s.jr_keywords = [];
         wx.setStorageSync('dataPost', s)
         that.setData({
             s,
@@ -1035,6 +1036,8 @@ Page({
                                 } else if (options.type == 'place' || s.type == 'place') {
 
                                     placeService.getTags(tags => {
+                                        var s = wx.getStorageSync('dataPost')
+
                                         that.setData({
                                             mainTags: tags
                                         })
@@ -1047,14 +1050,17 @@ Page({
                                                 })
                                             }
                                         }
+                                        s.jr_keywords = []
                                         for (var j = 0; j < that.data.subTags.length; j++) {
                                             if (s.tags.find(t => t.value === that.data.subTags[j].value)) {
                                                 that.data.subTags[j].checked = true
+                                                s.jr_keywords.push(that.data.subTags[j].value)
                                             }
                                         }
                                         that.setData({
                                             subTags: that.data.subTags,
                                         })
+                                        wx.setStorageSync('dataPost', s)
                                     })
 
                                     if (s.jr_status.includes('physical-store')) {
@@ -1093,7 +1099,6 @@ Page({
                                         that.data.calendar.jr_repeatingdays = [d4.getTime()]
                                     }
                                 }
-
                                 that.setData({
                                     s,
                                     calendar: that.data.calendar,
@@ -1172,6 +1177,10 @@ Page({
                     loading: false
                 })
             }
+
+            that.setData({
+                api: app.globalData.appGoexpats[app.globalData.currentIndexApi].name
+            })
         })
 
         wx.getSystemInfo({

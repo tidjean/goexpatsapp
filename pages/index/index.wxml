@@ -132,9 +132,9 @@
                 <view>
                     <!-- <ticket wx:for="{{coupons}}" wx:key="id" wx:for-item="ticket" ticket='{{ticket}}'>
 					</ticket> -->
-                    <swiper class="card-swiper round-dot" indicator-dots="true" circular="true" autoplayf="true"
-                        interval="5000" duration="500" bindchange="cardSwiper" indicator-color="#8799a3"
-                        indicator-active-color="#0081ff">
+                    <swiper class="card-swiper round-dot" indicator-dots circular autoplay="true" interval="5000"
+                        duration="500" bindchange="cardSwiper" indicator-color="#8799a3"
+                        indicator-active-color="#0081ff" snap-to-edge>
                         <swiper-item wx:for="{{coupons}}" wx:key="index" class="{{cardCur==index?'cur':''}}">
                             <view class="swiper-item">
                                 <ticket ticket='{{item}}' home>
@@ -206,22 +206,52 @@
     <view class="cu-modal {{showAppsB?'show':''}}" bindtap="onClose">
         <view class="cu-dialog" catchtap>
             <view class="cu-list menu text-left">
-                <view class="cu-item text-grey text-center title response">
-                    Current city: {{appTitle}}
-                </view>
                 <view class="cu-item arrow" wx:for="{{apps}}" wx:key="api" bindtap="gotoApp" data-api="{{item.api}}">
                     <view class="content">
-                        <text class="cuIcon-apps text-blue"></text>
+                        <text class="cuIcon-location text-blue"></text>
                         <text class="text-gray">{{item.name}} GoExpats</text>
                     </view>
                 </view>
-                <view class="cu-item arrow">
-                    <ln class="text-grey" key="CITY_FAVORITE" params="{{[user.cityDisplay]}}"></ln>
+                <!-- <view class="cu-item">
                     <navigator url="/subpackage/account/editProfile" class="padding-left">
                         <ln class="text-right text-blue text-sm" key="CITY_FAVORITE_CHANGE"></ln>
                     </navigator>
-                </view>
+                </view> -->
             </view>
         </view>
     </view>
+
+    <modal showModal="{{showMovingModal}}" title="CITY_CHANGE_DEFAULT_CITY" catchtap noClose>
+        <view slot="content">
+            <image src="/pictures/moving.png" style="width: 150px;height: 152px;" ></image>
+            <view class="text-left margin-top-sm">
+                <ln class="text-lg" key="CITY_FAVORITE" params="{{[user.cityDisplay]}}"></ln>
+            </view>
+            <view class="text-left margin-bottom">
+                <ln class="text-lg" key="CITY_MOVE_TO" params="{{[newCity]}}"></ln>
+            </view>
+
+            <checkbox-group bindchange="DontAskCity" catchtap>
+                <view class="text-sm margin-top" style="background:#f8f8f8;" class="cu-form-group bg-gray">
+                    <view class="text-sm text-grey">
+                        <ln key="CITY_DONT_ASK_AGAIN"></ln>
+                    </view>
+                    <checkbox catchtap value="yes" class="blue"/>
+                </view>
+            </checkbox-group>
+
+            <view class="text-left text-sm text-gray">
+                <ln key="CITY_CHANGE_PROFILE"></ln>
+            </view>
+        </view>
+
+        <view slot="footer">
+            <button class="cu-btn line-red text-red margin-right" bindtap="NoVisiting">
+                <ln key="CITY_NO_VISITING"></ln>
+            </button>
+            <button class="cu-btn line-blue text-red margin-right" bindtap="yesMoving">
+                <ln key="CITY_YES_MOVING"></ln>
+            </button>
+        </view>
+    </modal>
 </view>

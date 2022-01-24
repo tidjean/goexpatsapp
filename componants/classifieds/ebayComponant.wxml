@@ -1,5 +1,5 @@
 <view class="mainContainer" bindtap="goToClassified" data-id="{{art.id}}" data-type="{{art.catid}}">
-    <login catchtap display="{{login}}" content="LOGIN_CHAT" quit />
+    <!-- <login catchtap display="{{login}}" content="LOGIN_CHAT" quit /> -->
     <image mode="aspectFill" class="imageProduct {{sclass}}" lazy-load width="100%" height="150px"
         src="{{art.medias[0].src}}" wx:if="{{art.medias[0].type == 'photo'}}">
     </image>
@@ -32,6 +32,7 @@
     </view>
     <view wx:if="{{art.sold != 1}}" class="cuIcon-unfold more" catchtap="showDescription"></view>
 
+<!--     
     <view class="cu-modal {{modalDesc?'show':''}}" catchtap="hideModal">
 
         <view class="cu-dialog">
@@ -72,14 +73,14 @@
                     class="action margin-0 flex-sub text-blue">
                     <text class="cuIcon-edit"></text>
                     <ln key="COMMON_EDIT"></ln>
-                </navigator>
+                </navigator> -->
                 <!-- <view class="action margin-0 flex-sub text-blue solid-left" wx:if="{{art.isCharity}}" bindtap="buy">
                     <text class="cuIcon-recharge"></text>Buy</view> -->
-                <navigator class="action margin-0 flex-sub text-red solid-left"
+                <!-- <navigator class="action margin-0 flex-sub text-red solid-left"
                     url="/pages/classifieds/classified?id={{art.id}}"><text class="cuIcon-info"></text>
                     <ln key="CLASSIFIED_DETAILS"></ln>
                 </navigator>
             </view>
         </view>
-    </view>
+    </view> -->
 </view>

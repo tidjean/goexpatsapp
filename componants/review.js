@@ -161,7 +161,7 @@ Component({
                     reviewService.reply(that.data.art.id, reply, id => {
                         that.data.art.replies.push({
                             user: userData,
-                            text: reply,
+                            text: 'Under moderation',
                             canDel: true,
                             id
                         })

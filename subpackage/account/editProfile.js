@@ -80,7 +80,18 @@ Page({
             code: that.data.user.wechatId
         }
 
-        user.save(data)
+        user.save(data, () => {
+            wx.showToast({
+                title: 'Saved!',
+                icon: 'success',
+                duration: 2000
+            })
+            user.login(function (userData) {
+                that.setData({
+                    user: userData
+                })
+            })
+        })
     },
     showModalCities() {
         this.setData({
@@ -99,22 +110,29 @@ Page({
     },
     submitCity() {
         var that = this
-        var data = {
-            id: that.data.user.uid,
-            city: that.data.city
-        }
-        that.data.user.cityDisplay = that.data.city.charAt(0).toUpperCase() + that.data.city.slice(1)
-        user.save(data, () => {
+
+        if (that.data.city != that.data.user.city) {
+            var data = {
+                id: that.data.user.uid,
+                city: that.data.city
+            }
+            that.data.user.cityDisplay = that.data.city.charAt(0).toUpperCase() + that.data.city.slice(1)
+            user.save(data, () => {
+                that.setData({
+                    user: that.data.user,
+                    showModalCitiesV: false
+                })
+                wx.showToast({
+                    title: 'City changed',
+                    duration: 2000,
+                    mask: false,
+                })
+            })
+        } else {
             that.setData({
-                user: that.data.user,
                 showModalCitiesV: false
             })
-            wx.showToast({
-                title: 'City changed',
-                duration: 2000,
-                mask: false,
-            })
-        })
+        }
     },
     /**
      * Lifecycle function--Called when page load
@@ -123,7 +141,8 @@ Page({
         var that = this
         user.getUser(function (userData) {
             that.setData({
-                user: userData
+                user: userData,
+                city: userData.city
             })
         })
     },

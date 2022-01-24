@@ -1,7 +1,7 @@
 <view class="actionRigth menu" wx:if="{{!showAccountPopup && !showShareMenu && !displayAdd}}">
     <view wx:if="{{isAdmin}}" catchtap="openModeration">
         <button class="cu-btn cuIcon-service bg-white shadow black">
-            <view class="cu-tag badge" wx:if="{{nbModeration > 0}}">{{nbModeration}}</view>
+            <view class="cu-tag badge" wx:if="{{nbmoderationBanner > 0}}">{{nbmoderationBanner}}</view>
         </button>
         <view class="text-gray text-xs">
             <ln key="MENU_MODERATION"></ln>
@@ -351,16 +351,15 @@
 <modal showModal="{{showModalModeration}}" title="Moderation" noFooter>
     <view slot="content">
         <view class="cu-list menu text-left" >
-            <navigator catchtap class="cu-item arrow" wx:for="{{moderation}}" wx:key="db" url="/subpackage/moderation/moderation?api={{item.db}}">
+            <navigator catchtap class="cu-item arrow" url="/subpackage/moderation/moderation">
                 <view class="content">
-                    <!-- <text class="cuIcon-pic text-blue"></text> -->
-                    <text class="text-gray">Moderation {{item.db}}</text>
-                    <view class="cu-tag bg-red radius margin-left" wx:if="{{item.nb > 0}}">{{item.nb}}</view>
+                    <text class="text-gray">Moderation content</text>
+                    <view class="cu-tag bg-red radius margin-left" wx:if="{{nbModerationTotal > 0}}">{{nbModerationTotal}}</view>
                 </view>
             </navigator>
             <navigator catchtap class="cu-item arrow" url="/subpackage/banners/adminBanner">
                 <text class="text-gray">Admin Banner</text>
-                <view class="cu-tag bg-red radius margin-left" wx:if="{{banner > 0}}">{{banner}}</view>
+                <view class="cu-tag bg-red radius margin-left" wx:if="{{nbBanner > 0}}">{{nbBanner}}</view>
             </navigator>
         </view>
     </view>

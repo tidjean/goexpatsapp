@@ -1,9 +1,8 @@
 var conf = {
     "appId": "wx57d2f234802d3fda",
-    "urlApi": "https://dev.goexpats.com/",
-    "ln_hash": "sad9887adfd452svc",
+    "urlApi": "https://tianjin.goexpats.com/",
     "imagePath": "images/",
-    "development": true,
+    "development": false,
     "support": 7972,
     "version": "5.3.0",
     "subscription": {

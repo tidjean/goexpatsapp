@@ -21,7 +21,7 @@
 					<view class="text-grey text-content margin-top-sm">
 						{{art.titleListing}}
 					</view>
-					<view wx:if="{{art.rating != 0.0}}">
+					<view wx:if="{{art.rating && art.rating != 0.0}}">
 						<wux-rater fontSize="15" slot="footer" default-value="{{art.rating_png}}" disabled />
 					</view>
 					<wux-divider show-text="{{ false }}" />
@@ -50,6 +50,7 @@
 				<view class="margin-top-sm flex justify-between">
 					<view class="text-gray text-df">{{art.date}}</view>
 					<view class="control text-xl">
+						<text class="text-sm text-grey padding-right" wx:if="{{art.isAdmin && (art.state == 0 || art.moderationL2)}}">{{art.city}}</text>
 						<text class="cuIcon-appreciate margin-right-sm"
 							wx:if="{{art.isAdmin && (art.state == 0 || art.moderationL2)}}" catchtap="validate"></text>
 						<text class="cuIcon-pic margin-right-sm" catchtap="gallery"

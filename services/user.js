@@ -6,7 +6,9 @@ function login(fnExec = function () {}) {
     
     wx.login({
         success: function (resL) {
-
+            var that = this
+            
+            var cityLocation = ''
             if (app.globalData.session == '') {
                 app.globalData.session = resL.code
             }
@@ -32,19 +34,19 @@ function login(fnExec = function () {}) {
                             } else {
                                 switch (r.province) {
                                     case '天津市':
-                                        app.changeAPI('tianjin', app.getPath())
+                                        cityLocation = 'tianjin'
                                         break;
                                     case '陕西省':
-                                        app.changeAPI('xian', app.getPath())
+                                        cityLocation = 'xian'
                                         break;
                                     case '山东省':
-                                        app.changeAPI('qingdao', app.getPath())
+                                        cityLocation = 'qingdao'
                                         break;
                                     case '广西壮族自治区':
-                                        app.changeAPI('nanning', app.getPath())
+                                        cityLocation = 'nanning'
                                         break;
                                     case '湖南省':
-                                        app.changeAPI('changsha', app.getPath())
+                                        cityLocation = 'changsha'
                                         break;
                                     default:
                                         app.globalData.currentIndexApi = 'none'
@@ -56,6 +58,9 @@ function login(fnExec = function () {}) {
                                         }
                                         break;
                                 }
+
+                                app.user = {}
+                                app.changeAPI(cityLocation, app.getPath())
                             }
                         })
                     }
@@ -162,7 +167,7 @@ function login(fnExec = function () {}) {
 
 function checkUser(userData, fnExec = function () {}) {
     //dont check the user anymore
-    app.globalData.askUserFirst  = false
+    app.globalData.askUserFirst = false
 
     //get the user in the cache
     var user = wx.getStorageSync('user')
@@ -185,13 +190,16 @@ function checkUser(userData, fnExec = function () {}) {
     ]
 
     var testSame = true
-    fields.forEach(e => {
-        // console.log(e, userData[e], user[e])
-        if (userData[e] !== user[e]) {
-            testSame = false
-            console.log('Not same', e, userData[e], user[e])
-        }
-    });
+    if (user === null) {
+        testSame = false
+    } else {
+        fields.forEach(e => {
+            if (userData[e] !== user[e]) {
+                testSame = false
+                console.log('Not same', e, userData[e], user[e])
+            }
+        });
+    }
 
     if (testSame) {
         fnExec(user)
@@ -200,7 +208,6 @@ function checkUser(userData, fnExec = function () {}) {
         app.user = userData
         app.refresh()
     }
-
 }
 
 function makeSession(length = 16) {
@@ -237,7 +244,7 @@ function getUser(fnExec = function () {}) {
 
     //ask to check the user information asynchronisly
     if (app.globalData.askUserFirst && !app.globalData.askUser) {
-        login(function (){})
+        login(function () {})
     }
 }
 
@@ -266,14 +273,17 @@ function createAccount(userData) {
                             duration: 2000,
                             success: function () {
                                 app.user = null
-                                var page = getCurrentPages()[getCurrentPages().length - 1]
-                                var url = '/' + page.route + '?'
-                                for (var o in page.options) {
-                                    url += o + '=' + page.options[o] + '&'
-                                }
+                                app.user = {}
+                                login(() => {
+                                    var page = getCurrentPages()[getCurrentPages().length - 1]
+                                    var url = '/' + page.route + '?'
+                                    for (var o in page.options) {
+                                        url += o + '=' + page.options[o] + '&'
+                                    }
 
-                                wx.redirectTo({
-                                    url,
+                                    wx.redirectTo({
+                                        url,
+                                    })
                                 })
                             }
                         })
@@ -464,7 +474,7 @@ function saveGroups(id, groups) {
     })
 }
 
-function save(data) {
+function save(data, fnExec = function () {}) {
     app.callApi({
         url: 'object=user&action=save',
         method: 'POST',
@@ -473,16 +483,7 @@ function save(data) {
             app.loading(false)
 
             if (res.data.success == true) {
-                wx.showToast({
-                    title: 'Saved!',
-                    icon: 'success',
-                    duration: 2000
-                })
-                user.login(function () {
-                    wx.redirectTo({
-                        url: '/subpackage/account/account'
-                    })
-                })
+                fnExec(res.data)
             } else {
                 app.modalError(res.data.message)
             }

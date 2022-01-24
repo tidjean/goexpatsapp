@@ -20,6 +20,7 @@ Page({
         showAppsB: false,
         loadingFeed: true,
         eventLoading: true,
+        askagain: false,
         apps: app.globalData.appGoexpats,
 
         //language
@@ -38,9 +39,57 @@ Page({
         })
     },
     gotoApp(e) {
-        app.loading()
+        var that = this
         var api = e.currentTarget.dataset.api
-        app.changeAPI(api)
+        var showMOdalMoving = !wx.getStorageSync('askAgain') || false
+        if (that.data.user.account == 'registered' && api != that.data.user.city) {
+            if (showMOdalMoving) {
+                that.setData({
+                    newCity: e.currentTarget.dataset.api,
+                    showMovingModal: true,
+                    showAppsB: false
+                })
+            } else {
+                app.changeAPI(api)
+            }
+        } else {
+            app.changeAPI(api)
+        }
+    },
+    yesMoving() {
+        var that = this
+        if (this.data.askagain) {
+            wx.setStorageSync('askAgain', true)
+        }
+
+        var data = {
+            id: that.data.user.uid,
+            city: that.data.newCity
+        }
+        user.save(data, () => {
+            wx.showToast({
+                title: 'City changed',
+                duration: 2000,
+                mask: false,
+            })
+            app.user.city = that.data.newCity
+            app.user.cityDisplay = that.data.newCity
+
+            wx.setStorageSync('user', app.user)
+            app.loading()
+            app.changeAPI(that.data.newCity)
+        })
+    },
+    NoVisiting() {
+        if (this.data.askagain) {
+            wx.setStorageSync('askAgain', true)
+        }
+        app.changeAPI(this.data.newCity)
+    },
+    DontAskCity(e) {
+        this.setData({
+            askagain: (e.detail.value.length > 0) ? 1 : 0
+        })
     },
     onClose() {
         if (!this.data.forceApp) {

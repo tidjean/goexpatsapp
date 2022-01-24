@@ -11,7 +11,7 @@ Page({
      */
     data: {
         version: app.globalData.version,
-        api: app.globalData.appGoexpats[app.globalData.currentIndexApi].name
+        api: ''
     },
     copyClipboard(e) {
         wx.setClipboardData({
@@ -144,6 +144,9 @@ Page({
      */
     onLoad: function (options) {
         app.onLoad(options)
+        this.setData({
+            api: app.globalData.appGoexpats[app.globalData.currentIndexApi].name
+        })
     },
 
     /**

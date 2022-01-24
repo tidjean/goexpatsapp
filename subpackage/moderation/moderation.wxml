@@ -98,7 +98,7 @@
 
  		<wux-accordion title="Claims ({{entries.claim.length}})">
  			<view wx:for="{{entries.claim}}" wx:key="id" wx:for-item="art" class="cu-card">
- 				<view class="cu-list menu margin-top">
+ 				<view class="cu-list menu margin-tb">
  					<navigator url="/pages/page/go?id={{art.listing_id}}" class="cu-item arrow">
  						{{art.title}}
  					</navigator>
@@ -107,6 +107,9 @@
  					</navigator>
  					<view class="cu-item">
  						{{art.claim_text}}
+ 					</view>
+ 					<view class="cu-item">
+ 						{{art.jr_city}}
  					</view>
  					<view class="cu-item text-center">
  						<button class="cu-btn round cuIcon-roundcheck lines-red" bindtap="cancelClaim"

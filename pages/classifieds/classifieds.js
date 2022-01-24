@@ -12,7 +12,7 @@ Page({
         typeC: '',
         title: '',
         charityOnly: false,
-        api: app.globalData.appGoexpats[app.globalData.currentIndexApi].name
+        api:''
     },
     addClassified: function () {
         if (this.data.ebay) {
@@ -95,7 +95,8 @@ Page({
         that.setData({
             typeC: options.type,
             title: title,
-            ebay
+            ebay,
+            api: app.globalData.appGoexpats[app.globalData.currentIndexApi].name
         })
         that.getClassified()
     },

@@ -36,7 +36,9 @@
                  </view>
              </view>
              <view class="title">
-                 {{ticket.listing.title}} - {{ticket.title}}
+                 {{ticket.listing.title}} - {{ticket.title}} <text
+                     class="text-sm text-grey" wx:if="{{user.isAdmin && ticket.publish == 0}}"> - {{ticket.city}}</text>
+
              </view>
 
              <view class="padding-sm">
