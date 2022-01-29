@@ -22,6 +22,12 @@
         <view class="separator"></view>
 
         <scroll-view scroll-x class="menu margin-bottom bg-white text-gray padding-tb-sm">
+            
+            <navigator open-type="redirect" class="menu-item" url="/subpackage/account/content?content=favorite"
+                hover-class="none">
+                <view class="cuIcon-favorfill text-yellow icon"></view>
+                <ln class="" key="MENU_MY_FAVOTRIES_SHORT"></ln>
+            </navigator>
             <navigator open-type="redirect" class="menu-item" url="/pages/places/places" hover-class="none">
                 <view class="peterIcon-places icon text-yellow"></view>
                 <ln key="MENU_PLACES"></ln>
@@ -30,42 +36,28 @@
                 <view class="peterIcon-events icon text-yellow"></view>
                 <ln key="MENU_EVENTS"></ln>
             </navigator>
-            <navigator open-type="reLaunch" class="menu-item" url="/pages/classifieds/sells">
-                <view class="cuIcon-shop icon text-red"></view>
-                Market
-            </navigator>
-            <navigator open-type="redirect" class="menu-item" url="/subpackage/account/content?content=favorite"
-                hover-class="none">
-                <view class="cuIcon-favorfill text-yellow icon"></view>
-                <ln class="" key="MENU_MY_FAVOTRIES_SHORT"></ln>
-            </navigator>
-            <navigator open-type="redirect" class="menu-item" url="/subpackage/reviews/reviews" hover-class="none">
-                <view class="peterIcon-reviews text-green icon"></view>
-                <ln key="MENU_REVIEWS"></ln>
-            </navigator>
             <navigator open-type="redirect" class="menu-item"
                 url="/pages/page/iframe?url=https://tianjin.goexpats.com/wechat-groups-{{currentAPI}}"
                 hover-class="none">
                 <view class="peterIcon-groups text-green icon"></view>
                 <ln key="MENU_GROUPS"></ln>
             </navigator>
+            <navigator open-type="redirect" class="menu-item" url="/pages/arts/arts">
+                <view class="cuIcon-text icon text-purple">
+                    <view class="cu-tag menu-tag round bg-red sm" style="top: -9px;left:-5px;">9</view>
+                </view>
+                    <ln key="MENU_ARTICLES"></ln>
+            </navigator>
+            <navigator open-type="reLaunch" class="menu-item" url="/pages/classifieds/sells">
+                <view class="cuIcon-shop icon text-red"></view>
+                Market
+            </navigator>
 
-            <navigator open-type="redirect" class="menu-item" url="/pages/arts/arts?type=1" hover-class="none">
-                <view class="peterIcon-howto icon text-purple"></view>
-                <ln key="MENU_HOWTO"></ln>
+            <navigator open-type="redirect" class="menu-item" url="/subpackage/reviews/reviews" hover-class="none">
+                <view class="peterIcon-reviews text-green icon"></view>
+                <ln key="MENU_REVIEWS"></ln>
             </navigator>
-            <navigator open-type="redirect" class="menu-item" url="/pages/arts/arts?type=2" hover-class="none">
-                <view class="peterIcon-whatsup icon text-purple"></view>
-                <ln key="whats"></ln>
-            </navigator>
-            <navigator open-type="redirect" class="menu-item" url="/pages/arts/arts?type=3" hover-class="none">
-                <view class="peterIcon-lifestyle icon text-purple"></view>
-                <ln key="MENU_LIFESTYLE"></ln>
-            </navigator>
-            <navigator open-type="redirect" class="menu-item" url="/pages/arts/arts?type=0" hover-class="none">
-                <view class="peterIcon-business icon text-purple"></view>
-                <ln key="MENU_BUSINESS"></ln>
-            </navigator>
+
 
             <navigator open-type="redirect" class="menu-item"
                 url="/pages/classifieds/classifieds?type=friendship-language-sports-partner" hover-class="none">
@@ -223,7 +215,7 @@
 
     <modal showModal="{{showMovingModal}}" title="CITY_CHANGE_DEFAULT_CITY" catchtap noClose>
         <view slot="content">
-            <image src="/pictures/moving.png" style="width: 150px;height: 152px;" ></image>
+            <image src="/pictures/moving.png" style="width: 150px;height: 152px;"></image>
             <view class="text-left margin-top-sm">
                 <ln class="text-lg" key="CITY_FAVORITE" params="{{[user.cityDisplay]}}"></ln>
             </view>
@@ -236,7 +228,7 @@
                     <view class="text-sm text-grey">
                         <ln key="CITY_DONT_ASK_AGAIN"></ln>
                     </view>
-                    <checkbox catchtap value="yes" class="blue"/>
+                    <checkbox catchtap value="yes" class="blue" />
                 </view>
             </checkbox-group>
 

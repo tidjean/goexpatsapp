@@ -62,7 +62,7 @@
 
         <!-- Periods list -->
         <view class="cu-list menu text-grey">
-            <view class="cu-item">From: {{banner.periods[periodIndex].start}} To: {{banner.periods[periodIndex].end}}
+            <view class="cu-item" bindtap="definePeriod">From: {{banner.periods[periodIndex].start}} To: {{banner.periods[periodIndex].end}}
             </view>
             <view class="cu-item">
                 <view class="content">
@@ -81,11 +81,23 @@
             </view>
             <view class="cu-item" wx:if="{{isAdmin}}">
                 <view class="content">
-                    <text>Est clicks: </text>{{banner.periods[periodIndex].totalRealClicks}}
+                    <text>Unique views: </text>{{banner.periods[periodIndex].uniq}}
+                </view>
+            </view>
+            <view class="cu-item" wx:if="{{isAdmin}}">
+                <view class="content">
+                    <text>Average view per user: </text>{{banner.periods[periodIndex].averageViews}}
                 </view>
             </view>
             <view class="cu-item" wx:if="{{banner.periods[periodIndex].package > 0}}">Total spent:
                 ¥{{banner.periods[periodIndex].totalSpent}}</view>
+            <view class="cu-item">
+                <view class="cu-form-group" wx:if="{{isAdmin}}">
+                    <view class="title">Package:</view>
+                    <input placeholder='Package' data-name='package' class="text-gray bg-gray" value="{{banner.periods[periodIndex].package}}" bindconfirm="change"
+                        bindblur="change"></input>
+                </view>
+            </view>
             <view class="cu-item">
                 <view class="content">
                     <text>Status: </text>
@@ -94,7 +106,8 @@
                     </view>
                 </view>
             </view>
-            <view class="cu-item" wx:if="{{banner.periods[periodIndex].status == 9 || (banner.periods[periodIndex].status == 2 && periodIndex == (banner.periods.length - 1))}}">
+            <view class="cu-item"
+                wx:if="{{banner.periods[periodIndex].status == 9 || (banner.periods[periodIndex].status == 2 && periodIndex == (banner.periods.length - 1))}}">
                 <button class="margin-left  cu-btn round bg-blue cuIcon-refresh"
                     wx:if="{{periodIndex == (banner.periods.length - 1)}}">
                     <ln key="BANNER_RENEW" bindtap="review" class="padding-left-xs"></ln>
@@ -174,16 +187,16 @@
             <view class="title">Special banner</view>
             <switch class="red" checked="{{ banner.special }}" bindchange="specialSwitch"></switch>
         </view> -->
-        <view class="cu-form-group" > 
+        <view class="cu-form-group">
             <input placeholder='Cities / Nationnal wide' value="{{banner.cities}}" bindtap="openCity"></input>
             <modal showModal="{{displayModalCity}}" title="BANNER_CITY">
                 <view slot="content">
                     <checkbox-group bindchange="checkboxCity" catchtap>
-                        <view class="cu-form-group"  wx:for="{{cities}}">
+                        <view class="cu-form-group" wx:for="{{cities}}">
                             <view class="title">{{item.name}}</view>
-                            <checkbox class="blue" value="{{item.api}}" checked="{{item.checked}}"/>
+                            <checkbox class="blue" value="{{item.api}}" checked="{{item.checked}}" />
                         </view>
-                      </checkbox-group>
+                    </checkbox-group>
                 </view>
                 <view slot="footer">
                     <button class="cu-btn bg-blue margin-left" catchtap="onClose">Ok</button>
@@ -227,7 +240,8 @@
                     <view class="cu-list menu-avatar text-left">
                         <view class="cu-item" wx:for="{{results}}" wx:key="*this" catchtap="selectListing"
                             data-val="{{item}}">
-                            <view class="cu-avatar radius margin-left" style="background-image:url({{item.medias[0]}});">
+                            <view class="cu-avatar radius margin-left"
+                                style="background-image:url({{item.medias[0]}});">
                             </view>
                             <view class="content">
                                 <text class="text-gray"> {{item.title}}</text>

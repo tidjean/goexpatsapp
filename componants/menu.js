@@ -122,34 +122,10 @@ Component({
 				url: '/pages/classifieds/classifieds?type=looking-for-a-job'
 			})
 		},
-		goBusiness: function () {
-			this.openClose()
-			wx.redirectTo({
-				url: '/pages/arts/arts?type=0'
-			})
-		},
-		goWhat: function () {
-			this.openClose()
-			wx.redirectTo({
-				url: '/pages/arts/arts?type=2'
-			})
-		},
-		goHowto: function () {
-			this.openClose()
-			wx.redirectTo({
-				url: '/pages/arts/arts?type=1'
-			})
-		},
 		goInquiries: function () {
 			this.openClose()
 			wx.redirectTo({
 				url: '/pages/inquiries/inquiries'
-			})
-		},
-		goLifestyle: function () {
-			this.openClose()
-			wx.redirectTo({
-				url: '/pages/arts/arts?type=3'
 			})
 		},
 		goMyaccount: function () {

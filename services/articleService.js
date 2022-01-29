@@ -1,0 +1,116 @@
+// const { add } = require("./placeService")
+
+var app = getApp()
+
+function getReference(url, fnExec = () => {}) {
+    app.loading()
+    app.callApi({
+        url: 'object=article&action=getReference',
+        data: {
+            url
+        },
+        method: 'POST',
+        success: function (res) {
+            app.loading(false)
+            if (res.data.success) {
+                app.loading(false)
+                fnExec(res.data.obj)
+            } else {
+                app.loading(false)
+                app.modalError(res.data.message)
+            }
+        }
+    })
+}
+
+function add(data, fnExec = ()=>{}){
+    app.loading()
+    var url = 'object=article&action=add'
+    console.log(data.id)
+    if (typeof data.id != 'undefined'){
+        url = 'object=article&action=edit'
+    }
+    app.callApi({
+        url,
+        data: data,
+        method: 'POST',
+        success: function (res) {
+            if (res.data.success) {
+                //upload the images if there is some
+                var medias = wx.getStorageSync('medias')
+                wx.removeStorageSync('medias')
+                if (medias.length) {
+                    var mediaService = require('./mediaService.js')
+                    mediaService.queueAddMedia(res.data.obj.id, 0, 'listing', medias, 0, () => {
+                        app.loading(false)
+                        fnExec(res.data.obj)
+                    })
+                } else {
+                    app.loading(false)
+                    fnExec(res.data.obj)
+                }
+            } else {
+                app.loading(false)
+                app.modalError(res.data.message)
+            }
+        }
+    })
+}
+
+function getMainTags(fnExec = ()=>{}){
+    app.loading()
+    app.callApi({
+        url: 'object=article&action=getMainTags',
+        success: function (res) {
+            app.loading(false)
+            if (res.data.success) {
+                app.loading(false)
+                fnExec(res.data.obj)
+            } else {
+                app.loading(false)
+                app.modalError(res.data.message)
+            }
+        }
+    })
+}
+
+function getAllTags(fnExec = () => {}){
+    app.loading()
+    app.callApi({
+        url: 'object=tag&action=getAll',
+        success: function (res) {
+            app.loading(false)
+            if (res.data.success) {
+                app.loading(false)
+                fnExec(res.data.obj)
+            } else {
+                app.loading(false)
+                app.modalError(res.data.message)
+            }
+        }
+    })
+} 
+function createTag(tag, fnExec = () => {}){
+    app.loading()
+    app.callApi({
+        url: 'object=tag&action=createTag',
+        method: 'POST',
+        data:{tag},
+        success: function (res) {
+            app.loading(false)
+            if (res.data.success) {
+                app.loading(false)
+                fnExec(res.data.obj)
+            } else {
+                app.loading(false)
+                app.modalError(res.data.message)
+            }
+        }
+    })
+} 
+
+module.exports.getReference = getReference
+module.exports.add = add
+module.exports.getMainTags = getMainTags
+module.exports.getAllTags = getAllTags
+module.exports.createTag = createTag

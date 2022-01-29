@@ -118,7 +118,7 @@ Page({
         data.price = e.detail.value.input3
         data.time = e.detail.value.input8
         data.qrcode = that.data.id
-        data.image = that.data.medias[that.data.image]
+        data.image = that.data.pictures[that.data.image]
         data.description = e.detail.value.input2
         data.selectedColor = that.data.color
 
@@ -127,6 +127,7 @@ Page({
             method: 'POST',
             data: data,
             success: function (res) {
+                console.log('----',res)
                 that.setData({
                     showFull: true,
                     picture1: res.data.obj.url

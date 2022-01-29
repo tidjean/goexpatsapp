@@ -20,9 +20,7 @@ Component({
     /**
      * Component initial data
      */
-    data: {
-        modalDesc: false
-    },
+    data: {},
 
     /**
      * Component methods
@@ -35,31 +33,6 @@ Component({
                 })
             }
         },
-        showDescription() {
-            this.setData({
-                modalDesc: true
-            })
-        },
-        hideModal() {
-            this.setData({
-                modalDesc: false
-            })
-        },
-        sold() {
-            classifiedService.sold(this.data.art.id, this.data.art.isCharity, res => {
-                app.refresh()
-            })
-        },
-        buy() {
-            this.hideModal()
-            classifiedService.buy(this.data.art.id)
-        },
-        noTalk() {
-            this.hideModal()
-            this.setData({
-                login: true
-            })
-        }
     },
     ready: function () {
         var that = this

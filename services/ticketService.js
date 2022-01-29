@@ -141,8 +141,8 @@ function claim(mid, claimLeft) {
                                     })
                                 }
                             },
-                            fail: function (res) { },
-                            complete: function (res) { },
+                            fail: function (res) {},
+                            complete: function (res) {},
                         })
                     }
                 }
@@ -151,13 +151,71 @@ function claim(mid, claimLeft) {
     })
 }
 
-function create(ticket, fnExec = function () { }) {
+function save(ticket, fnExec = function () {}) {
+    app.loading()
+    if (ticket.type == 'addpoint') {
+        ticket.quantity = -1
+    }
+
+    var action = (ticket.id > 0) ? 'edit' : 'create'
+    app.callApi({
+        url: 'object=ticket&action=' + action,
+        data: {
+            ticket
+        },
+        method: 'POST',
+        success(res) {
+            console.log(ticket, typeof ticket.image[0]);
+            if (action == 'create' || (typeof ticket.image != 'undefined' && typeof ticket.image[0] != 'string')) {
+                wx.uploadFile({
+                    url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=ticket&action=addPicture&mid=' + res.data.obj.id + '&api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api,
+                    filePath: ticket.image[0],
+                    name: 'file',
+                    success: function (resP) {
+                        app.loading(false)
+                        var data = JSON.parse(resP.data)
+                        if (data.success == false) {
+                            app.modalError(resP.data.message)
+                        } else {
+                            fnExec(res.data.obj)
+                        }
+                    },
+                })
+            } else {
+                app.loading(false)
+                if (res.data.success == false) {
+                    app.modalError(resP.data.message)
+                } else {
+                    fnExec(res.data.obj)
+                }
+            }
+        }
+    })
+}
+
+function get(id, matrix = false, fnExec = () => {}) {
+
+    app.loading()
+    var url = 'object=ticket&action=get&id=' + id
+    if (matrix) {
+        url += '&matrix=1'
+    }
+    app.callApi({
+        url: url,
+        success: function (res) {
+            app.loading(false)
+            fnExec(res.data.obj)
+        }
+    })
+}
+
+function edit(ticket, fnExec = function () {}) {
     app.loading()
     if (ticket.type == 'addpoint') {
         ticket.quantity = -1
     }
     app.callApi({
-        url: 'object=ticket&action=add',
+        url: 'object=ticket&action=edit',
         data: {
             ticket
         },
@@ -181,7 +239,7 @@ function create(ticket, fnExec = function () { }) {
     })
 }
 
-function refound(tid, fnExec = function () { }) {
+function refound(tid, fnExec = function () {}) {
     app.loading()
     app.callApi({
         url: 'object=ticket&action=refound&tid=' + tid,
@@ -208,7 +266,7 @@ function refound(tid, fnExec = function () { }) {
     })
 }
 
-function payOnwer(id, fnExec = function () { }) {
+function payOnwer(id, fnExec = function () {}) {
     app.loading()
     app.callApi({
         url: 'object=ticket&action=prePayOwner&id=' + id,
@@ -272,7 +330,7 @@ function payOnwer(id, fnExec = function () { }) {
     })
 }
 
-function changeOwner(tid, uid, matrix, fnExec = function () { }) {
+function changeOwner(tid, uid, matrix, fnExec = function () {}) {
     app.loading()
     app.callApi({
         url: 'object=ticket&action=changeOwner&tid=' + tid + '&uid=' + uid + '&matrix=' + matrix,
@@ -300,7 +358,9 @@ function changeOwner(tid, uid, matrix, fnExec = function () { }) {
 }
 module.exports.buy = buy
 module.exports.claim = claim
-module.exports.create = create
+module.exports.save = save
 module.exports.refound = refound
 module.exports.payOnwer = payOnwer
 module.exports.changeOwner = changeOwner
+module.exports.get = get
+module.exports.edit = edit

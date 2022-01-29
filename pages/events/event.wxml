@@ -324,12 +324,12 @@
                      <ln class="text-gray" key="COMMON_MANAGE_PICTURES"></ln>
                  </view>
              </navigator>
-             <view class="cu-item arrow" catchtap="edit">
+             <navigator class="cu-item arrow" url="/subpackage/addListing/addListing?id={{event.id}}">
                  <view class="content">
                      <text class="cuIcon-edit text-blue"></text>
                      <ln class="text-gray" key="COMMON_EDIT"></ln>
                  </view>
-             </view>
+             </navigator>
              <view class="cu-item arrow" catchtap="delete">
                  <view class="content">
                      <text class="cuIcon-delete text-blue"></text>

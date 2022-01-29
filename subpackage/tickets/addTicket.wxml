@@ -71,7 +71,7 @@
             </view>
         </bulle>
 
-        <bulle title1="TICKET_BULLE_TYPE">
+        <bulle title1="TICKET_BULLE_TYPE" wx:if="{{ticket.id < 0}}">
             <radio-group class="block" bindchange="onChangeType">
                 <view class="cu-list menu text-left">
                     <view class="cu-item">
@@ -109,7 +109,7 @@
 
         <bulle title1="TICKET_BULLE_INFORMATION">
             <view class="cu-form-group">
-                <input placeholder="{{ln.title}}" data-field="title" bindinput="onChange"></input>
+                <input placeholder="{{ln.title}}" data-field="title" value="{{ticket.title}}" bindinput="onChange"></input>
             </view>
             <view class="cu-form-group" bindtap="openCalendar">
                 <input placeholder="{{ln.expireDate}}" disabled value="{{ticket.expire}}"
@@ -117,22 +117,22 @@
                 <text class="cuIcon-calendar text-gray"></text>
             </view>
             <view class="cu-form-group">
-                <input placeholder="{{ln.qtyUser}}" data-field="ticket_qttperuser" bindinput="onChange"
+                <input placeholder="{{ln.qtyUser}}"  value="{{ticket.ticket_qttperuser}}" data-field="ticket_qttperuser" bindinput="onChange"
                     type="number"></input>
             </view>
             <view class="cu-form-group" wx:if="{{ticket.type != 'addpoint'}}">
-                <input placeholder="{{ln.qtytotal}}" data-field="quantity" bindinput="onChange" type="number"></input>
+                <input placeholder="{{ln.qtytotal}}"  value="{{ticket.quantity}}" data-field="quantity" bindinput="onChange" type="number"></input>
             </view>
             <view class="cu-form-group" wx:if="{{ticket.type == 'addpoint'}}">
-                <input placeholder="{{ln.point}}" type="number" data-field="point_toget" bindinput="onChange"></input>
+                <input placeholder="{{ln.point}}" type="number"  value="{{ticket.point_toget}}" data-field="point_toget" bindinput="onChange"></input>
             </view>
             <view class="cu-form-group" wx:if="{{ticket.type == 'sell'}}">
-                <input placeholder="{{ln.price}}" data-field="price" type="number" bindinput="onChange"></input>
+                <input placeholder="{{ln.price}}" data-field="price"  value="{{ticket.price}}" type="number" bindinput="onChange"></input>
             </view>
         </bulle>
 
         <bulle title1="TICKET_BULLE_CONDITIONS">
-            <textarea rows="3" class="padding" placeholder="{{ln.write}}" data-field="conditions" bindinput="onChange"
+            <textarea rows="3" class="padding" placeholder="{{ln.write}}"  value="{{ticket.conditions}}" data-field="conditions" bindinput="onChange"
                 wx:if="{{!calendar}}" />
         </bulle>
 

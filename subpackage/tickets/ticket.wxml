@@ -36,8 +36,8 @@
                  </view>
              </view>
              <view class="title">
-                 {{ticket.listing.title}} - {{ticket.title}} <text
-                     class="text-sm text-grey" wx:if="{{user.isAdmin && ticket.publish == 0}}"> - {{ticket.city}}</text>
+                 {{ticket.listing.title}} - {{ticket.title}} <text class="text-sm text-grey"
+                     wx:if="{{user.isAdmin && ticket.publish == 0}}"> - {{ticket.city}}</text>
 
              </view>
 
@@ -45,6 +45,10 @@
                  <user user="{{ticket.contact.owner}}"></user>
                  <button class="cu-btn bg-blue shadow margin-top" bindtap="ShowsearchUser" wx:if="{{isAdmin}}"><text
                          class="cuIcon-search"> Change User</text></button>
+                         <navigator url="/subpackage/tickets/addTicket?id={{ticket.mid}}">
+                            <button class="cu-btn bg-blue shadow margin-top" bindtap="edit"
+                                wx:if="{{isAdmin}}"><text class="cuIcon-edit">Edit</text></button>
+                        </navigator>
                  <view class="cu-modal {{displayUserSearch?'show':''}}" style="top:{{CustomBar}}px;" bindtap="onClose">
                      <view class="cu-dialog margin-bottom margin-top-xl" catchtap>
                          <view class="cu-bar search bg-blue">
@@ -76,7 +80,7 @@
                  </view>
              </view>
              <view class="cond">
-                 <ln key="TICKET_CONDITIONS"></ln> {{ticket.condition}}
+                 <ln key="TICKET_CONDITIONS"></ln> {{ticket.conditions}}
              </view>
              <view class="separator"></view>
 

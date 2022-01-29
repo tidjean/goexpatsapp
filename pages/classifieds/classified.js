@@ -80,12 +80,6 @@ Page({
 			phoneNumber: this.data.classified.jr_telephoneinf
 		})
 	},
-	edit: function () {
-		app.navigate2({
-			url: '/subpackage/addListing/addListing?id=' + this.data.classified.id,
-		})
-	},
-
 	delete: function () {
 		var that = this
 		app.showModal({

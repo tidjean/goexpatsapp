@@ -50,7 +50,6 @@
  			<view class="cu-list menu text-left">
  				<view class="cu-item arrow">
  					<view class="content">
- 						<!-- <ln key="COMMON_ALL"></ln>, -->
  						<view bindtap="selectCategory" data-category="">
  							<ln key="COMMON_ALL"></ln>
  						</view>

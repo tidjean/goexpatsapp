@@ -1,5 +1,6 @@
 // pages/arts/arts.js
 var app = getApp()
+var articleService = require('../../services/articleService.js')
 
 Page({
 
@@ -7,43 +8,75 @@ Page({
      * 页面的初始数据
      */
     data: {
-        page: 1,
+        page: 0,
         arts3: [],
         arts: [],
-        typeArt: ['business', 'howto', 'community', 'lifestyle'],
-        typeIndex: 0
+        tags: [],
+        type: '',
+        api: ''
     },
-    /**
-     * 生命周期函数--监听页面加载
-     */
-    onLoad: function (options) {
-        var that = this
-
-        app.onLoad(options)
-
-        app.loading()
+    changeTag(e) {
+        var value = e.currentTarget.dataset.value
         this.setData({
-            typeIndex: options.type
+            type: value
         })
-
+        this.selectTag()
+    },
+    selectTag() {
+        var that = this
+        that.data.tags.forEach((tag, i) => {
+            that.data.tags[i].checked = (tag.value == that.data.type) ? '1' : '0'
+            if (tag.value == that.data.type) {
+            }
+        });
+        that.setData({
+            tags: that.data.tags,
+            page: 0
+        })
+        this.getArticles()
+    },
+    getArticles() {
+        var that = this
+        app.loading()
         app.callApi({
-            url: 'object=content&action=' + that.data.typeArt[that.data.typeIndex] + '&page=0',
+            url: 'object=article&action=getAll&type=' + that.data.type + '&page=' + that.data.page,
             success: function (res) {
-                var arts3 = [];
-                var arts = [];
-                for (var i = 0; i < res.data.obj.length; i++) {
-                    if (i < 3) {
-                        arts3.push(res.data.obj[i])
-                    } else {
-                        arts.push(res.data.obj[i])
+                if (that.data.page == 0) {
+                    var arts3 = [];
+                    var arts = [];
+                    for (var i = 0; i < res.data.obj.length; i++) {
+                        if (i < 3) {
+                            arts3.push(res.data.obj[i])
+                        } else {
+                            arts.push(res.data.obj[i])
+                        }
                     }
+                    that.setData({
+                        arts3: arts3,
+                        arts: arts
+                    })
+                } else {
+                    that.setData({
+                        arts: that.data.arts.concat(res.data.obj)
+                    })
                 }
-                that.setData({
-                    arts3: arts3,
-                    arts: arts
-                })
                 app.loading(false)
             }
+        })
+    },
+    onLoad: function (options) {
+        var that = this
+        app.onLoad(options)
+        that.setData({
+            type: (typeof options.type == "undefined") ? 'all' : options.type,
+            api: app.globalData.appGoexpats[app.globalData.currentIndexApi].name
+        })
+
+        articleService.getMainTags(tags => {
+            that.setData({
+                tags
+            })
+            that.selectTag(that.data.type)
         })
     },
 
@@ -87,22 +120,10 @@ Page({
      */
     onReachBottom: function (event) {
         var that = this
-        app.loading()
-        app.callApi({
-            url: 'object=content&action=' + that.data.typeArt[that.data.typeIndex] + '&page=' +
-                that.data.page,
-            success: function (res) {
-                that.setData({
-                    page: that.data.page + 1,
-                })
-                if (typeof res.data.obj != null && res.data.obj != null) {
-                    that.setData({
-                        arts: that.data.arts.concat(res.data.obj),
-                    })
-                }
-                app.loading(false)
-            }
+        that.setData({
+            page: that.data.page + 1,
         })
+        that.getArticles()
 
     },
 
@@ -114,5 +135,5 @@ Page({
             path: app.getPath()
         }
     },
-    onShareTimeline: function () { }
+    onShareTimeline: function () {}
 })

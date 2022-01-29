@@ -106,7 +106,7 @@ Page({
     },
     openImg(e) {
         wx.previewImage({
-            urls: [e.currentTarget.dataset.medias[0]],
+            urls: [e.currentTarget.dataset.img],
         })
     },
     closeShare() {

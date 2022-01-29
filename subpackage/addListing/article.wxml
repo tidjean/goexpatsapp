@@ -1,0 +1,39 @@
+<cu-custom bgColor="bg-blue" isCustom>
+    <view slot="content">
+        <ln key="ADDLISTING_ARTICLE_SUBTAGS"></ln>
+    </view>
+</cu-custom>
+<loading show="{{showLoading}}"></loading>
+
+<view class="cu-bar search bg-blue">
+    <view class="search-form round">
+        <text class="cuIcon-search"></text>
+        <input type="text" placeholder="Search" bindinput="searchE"></input>
+    </view>
+</view>
+
+<view class="container">
+    <view class="separator"></view>
+    <view wx:if="{{tagsDisplay.length == 0}}" class="padding-lr">
+        <button class="cu-btn round bg-blue" bindtap="createTag">Create tag : {{search}}</button>
+        <view class="separator"></view>
+    </view>
+    <view class="tags padding-lr">
+        <view data-value="{{tag.value}}" wx:for="{{tagsDisplay}}" wx:key="id" wx:for-item="tag"
+            class="cu-tag {{tag.checked?'bg-blue':'bg-grey'}} radius margin-bottom-xs padding" bindtap='changeTag' data-id="{{tag.id}}">
+            {{tag.text}}
+        </view>
+    </view>
+
+    <view class="btn-area text-center padding-lr" wx:if="{{showButton}}">
+		<button bindtap="submit" class="cu-btn round bg-blue response">
+			<ln wx:if="{{s.id}}" key="ADDLISTING_EDIT_ARTICLE"></ln>
+			<ln wx:else key="ADDLISTING_ADD_ARTCILE"></ln>
+		</button>
+	</view>
+    <view class="separator"></view>
+
+    <wux-divider text="Back" bindtap="back" data-action="main" />
+    <view class="separator"></view>
+
+</view>

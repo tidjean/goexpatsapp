@@ -1,19 +1,29 @@
- 
-<cu-custom bgColor="bg-blue" isCustom>
-    <view slot="content">{{typeArt[typeIndex]}}</view>
-</cu-custom>
+ <cu-custom bgColor="bg-blue" isCustom>
+     <view slot="content">{{api}}'s Articles </view>
+ </cu-custom>
 
-<view class="container">
-    <menu></menu>
-    <view class="separator"></view>
+ <view class="container">
+     <menu></menu>
+     <view class="separator"></view>
+     <loading show="{{showLoading}}"></loading>
 
-    <view class="art-list">
-        <art wx:for="{{arts3}}" wx:key="id" wx:for-item="art" art="{{art}}" data-id="{{art.id}}"></art>
-    </view>
+     <bulle>
+        <view class="tags padding-lr">
+            <view data-value="{{tag.value}}" wx:for="{{tags}}" wx:key="id" wx:for-item="tag"
+                class="cu-tag radius margin-bottom-xs {{(tag.checked == '1')?'bg-blue':''}}" bindtap='changeTag'>
+                {{tag.text}}({{tag.count}})
+            </view>
+        </view>
+     </bulle>
+     <view class="art-list">
+         <art wx:for="{{arts3}}" wx:key="id" wx:for-item="art" art="{{art}}" data-id="{{art.id}}"
+             index="{{type == 'all'}}"></art>
+     </view>
 
-    <gallery></gallery>
+     <gallery></gallery>
 
-    <view class="art-list">
-        <art wx:for="{{arts}}" wx:key="id" wx:for-item="art" art="{{art}}" data-id="{{art.id}}"></art>
-    </view>
-</view>
+     <view class="art-list">
+         <art wx:for="{{arts}}" wx:key="id" wx:for-item="art" art="{{art}}" data-id="{{art.id}}"
+             index="{{type == 'all'}}"></art>
+     </view>
+ </view>

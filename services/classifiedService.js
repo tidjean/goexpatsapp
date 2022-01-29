@@ -18,20 +18,14 @@ function getClassified(id, fnExec = function () {}) {
 
 function getCategories(fnExec = function () {}) {
     app.loading()
-    var categoriesSell = wx.getStorageSync('categoriesSell') || []
-    if (categoriesSell.length == 0) {
-        app.callApi({
-            url: 'object=classified&action=getCategories',
-            success: function (res) {
-                app.loading(false)
-                wx.setStorageSync('categoriesSell', res.data.obj)
-                fnExec(res.data.obj)
-            }
-        })
-    } else {
-        app.loading(false)
-        fnExec(categoriesSell)
-    }
+    app.callApi({
+        url: 'object=classified&action=getCategories',
+        success: function (res) {
+            app.loading(false)
+            wx.setStorageSync('categoriesSell', res.data.obj)
+            fnExec(res.data.obj)
+        }
+    })
 }
 
 function getCharities(fnExec = function () {}) {

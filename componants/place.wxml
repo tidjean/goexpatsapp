@@ -1,7 +1,7 @@
 <view class="cu-card case" data-id="{{art.id}}" bindtap="goto">
 	<view class="cu-item shadow">
 		<view wx:if="{{art.isAdmin &&  (art.state == 0 || art.moderationL2)}}" class="text-center padding-sm">
-			<text class="text-sm text-grey fl padding-left">{{art.city}}</text>
+			<text class="text-sm text-grey fl padding-left ">{{art.city}}</text>
 			<button class="cu-btn round margin-right" catchtap="moderation" data-state="1">
 				<text class="cuIcon-roundcheck text-green"></text>
 			</button>

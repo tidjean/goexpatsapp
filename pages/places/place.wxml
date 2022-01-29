@@ -32,8 +32,8 @@
                      style="background: url({{media.src}});background-size: cover;background-repeat: no-repeat;background-position: center; background-color: #f4f4f4;"
                      wx:if="{{media.type == 'photo'}}">
                  </view>
-                 <video src="{{media.src}}" wx:else class="videoSwiper" autoplay muted loop
-                 show-progress="{{false}}" show-center-play-btn="{{false}}" show-play-btn="{{false}}" show-fullscreen-btn="{{false}}"></video>
+                 <video src="{{media.src}}" wx:else class="videoSwiper" autoplay muted loop show-progress="{{false}}"
+                     show-center-play-btn="{{false}}" show-play-btn="{{false}}" show-fullscreen-btn="{{false}}"></video>
              </swiper-item>
          </swiper>
      </view>
@@ -151,13 +151,26 @@
                      </view>
                      <view class="flex-twice">
                          <view class="infos">
-                             <text class="cuIcon-time margin-lr-xs text-yellow"></text>
+                             <text class="cuIcon-time margin-left-xs text-yellow"></text>
                              {{place.jr_workinghours}}
                          </view>
                      </view>
                  </view>
+                 <wux-divider show-text="{{ false }}" wx:if="{{place.jr_workinghours}}" />
+
+                 <view wx:if="{{place.average_price}}" class="flex p-xs margin-bottom-sm mb-sm">
+                     <view class="flex-sub padding-left">
+                         <ln key="PLACE_AVERAGE_PRICE"></ln>
+                     </view>
+                     <view class="flex-twice">
+                         <view class="infos">
+                             <text class="cuIcon-recharge margin-left-xs text-yellow"></text>
+                             {{place.average_price}}
+                         </view>
+                     </view>
+                 </view>
+                 <wux-divider show-text="{{ false }}" wx:if="{{place.average_price}}" />
              </view>
-             <wux-divider show-text="{{ false }}" wx:if="{{place.jr_workinghours}}" />
 
              <view class="text-center " wx:if="{{!place.owner}}">
                  <claim lid="{{place.id}}"></claim>
@@ -403,12 +416,12 @@
                      <ln class="text-gray" key="COMMON_MANAGE_PICTURES"></ln>
                  </view>
              </navigator>
-             <view class="cu-item arrow" catchtap="edit">
+             <navigator class="cu-item arrow" url="/subpackage/addListing/addListing?id={{place.id}}">
                  <view class="content">
                      <text class="cuIcon-edit text-blue"></text>
                      <ln class="text-gray" key="COMMON_EDIT"></ln>
                  </view>
-             </view>
+             </navigator>
              <view class="cu-item arrow" catchtap="delete">
                  <view class="content">
                      <text class="cuIcon-delete text-blue"></text>

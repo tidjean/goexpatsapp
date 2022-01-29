@@ -48,7 +48,8 @@
                 <view wx:else class="cu-list menu-avatar text-left">
                     <view class="cu-item" wx:for="{{results}}" wx:key="*this" catchtap="selectListing"
                         data-val="{{item}}">
-                        <view class="cu-avatar radius margin-left" style="background-image:url({{item.medias[0].src}});">
+                        <view class="cu-avatar radius margin-left"
+                            style="background-image:url({{item.medias[0].src}});">
                         </view>
                         <view class="content">
                             <text class="text-gray"> {{item.title}}</text>
@@ -97,7 +98,8 @@
                     </view>
                     <view class="cu-item" wx:for="{{results}}" wx:key="*this" catchtap="selectListing"
                         data-val="{{item}}">
-                        <view class="cu-avatar radius margin-left" style="background-image:url({{item.medias[0].src}});">
+                        <view class="cu-avatar radius margin-left"
+                            style="background-image:url({{item.medias[0].src}});">
                         </view>
                         <view class="content">
                             <text class="text-gray"> {{item.title}}</text>
@@ -181,11 +183,11 @@
         <view wx:if="{{!(s.contentid > 0 || s.id > 0)}}">
             <bulle title1="COMMON_9_PICTURES" padding>
                 <view class="grid col-3 grid-square flex-sub">
-                    <view class="bg-img" wx:for="{{medias}}" wx:key="{{index}}" bindtap="ViewImage"
-                        data-i="{{item}}">
+                    <view class="bg-img" wx:for="{{medias}}" wx:key="{{index}}" bindtap="ViewImage" data-i="{{item}}">
                         <image src='{{item.src}}' mode='aspectFill' wx:if="{{item['type'] == 'image'}}"></image>
-                        <video style="width:107px;height: 107px;" src="{{item.src}}" show-progress="{{false}}"  wx:else></video>
-			
+                        <video style="width:107px;height: 107px;" src="{{item.src}}" show-progress="{{false}}"
+                            wx:else></video>
+
                         <view class="cu-tag bg-red" catchtap="DelImg" data-i="{{index}}">
                             <text class="cuIcon-close"></text>
                         </view>
@@ -362,6 +364,28 @@
             </bulle>
         </view>
 
+        <!-- ARTICLE FIELD -->
+        <view wx:if="{{s.type == 'article'}}">
+            <bulle title1="ADDLISTING_ARTICLE_MAIN_CATEGORIES">
+                <radio-group class="block" bindchange="tagsArtcileRadioChange">
+                    <view class="cu-form-group" wx:for="{{tagsArticle}}" wx:key="id" wx:for-item="tag">
+                        <view class="title">{{tag.text}}</view>
+                        <radio class="blue" value="{{tag.value}}" checked="{{tag.checked}}"></radio>
+                    </view>
+                </radio-group>
+            </bulle>
+
+            <bulle title1="ADDLISTING_ARTICLE_REFERENCE">
+                <view class="cu-form-group">
+                    <input type="text" value="{{s.reference}}" placeholder="Reference"
+                        bindinput="editReference"></input>
+                </view>
+                <view class="text-center">
+                    <button class="cu-btn round lines-blue " bindtap="getReference">Get infos</button>
+                </view>
+            </bulle>
+        </view>
+
         <!-- CLASSIFIED FIELDS -->
         <view wx:if="{{s.type == 'classified'}}">
             <view class="cu-modal {{displayjr_businesstype?'show':''}}">
@@ -526,6 +550,14 @@
                 </view>
             </bulle>
 
+            <bulle wx:if="{{s.ref.isReview || isReview}}" title1="ADDLISTING_AVERAGE_PRICE">
+                <view class="cu-form-group">
+                    <input class="section" placeholder="{{ln.average_price}}" data-name="average_price"
+                        placeholder="{{ln.average_price}}" value="{{s.average_price}}" type="number"
+                        bindinput="inputChange" />
+                </view>
+            </bulle>
+
             <bulle title1="ADDLISTING_ALIAS_TITLE">
                 <view class="cu-form-group">
                     <view class="title">
@@ -544,6 +576,7 @@
             <button form-type='submit' class="cu-btn round bg-blue response" wx:if="{{s.type != 'review'}}">
                 <ln key="COMMON_NEXT"></ln> 1/2
             </button>
+
             <button form-type='submit' bindtap="postReview" class="cu-btn round bg-blue response" wx:else>
                 <ln key="ADDLISTING_POST_REVIEW"></ln>
             </button>

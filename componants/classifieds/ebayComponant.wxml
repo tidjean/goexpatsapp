@@ -3,8 +3,8 @@
     <image mode="aspectFill" class="imageProduct {{sclass}}" lazy-load width="100%" height="150px"
         src="{{art.medias[0].src}}" wx:if="{{art.medias[0].type == 'photo'}}">
     </image>
-        <video class="imageProduct {{sclass}}" src="{{art.medias[0].src}}" autoplay muted loop show-progress="{{false}}"
-            show-center-play-btn="{{false}}" show-play-btn="{{false}}" show-fullscreen-btn="{{false}}" wx:else></video>
+    <video class="imageProduct {{sclass}}" src="{{art.medias[0].src}}" autoplay muted loop show-progress="{{false}}"
+        show-center-play-btn="{{false}}" show-play-btn="{{false}}" show-fullscreen-btn="{{false}}" wx:else></video>
 
     <view class="bannerBlack"></view>
 
@@ -27,60 +27,6 @@
                 <ln key="CLASSIFIED_SOLD"></ln>
             </view>
         </view>
-
         <user catchtap user="{{art.user}}"></user>
     </view>
-    <view wx:if="{{art.sold != 1}}" class="cuIcon-unfold more" catchtap="showDescription"></view>
-
-<!--     
-    <view class="cu-modal {{modalDesc?'show':''}}" catchtap="hideModal">
-
-        <view class="cu-dialog">
-            <view class="cu-bar bg-white justify-end">
-                <view class="content">
-                    <view class="content fullwidth">
-                        <view class="cu-avatar round margin-right-xs" style="background-image:url({{art.medias[0]}});">
-                        </view>{{art.title}}
-                    </view>
-                </view>
-                <view class="action" bindtap="hideModal">
-                    <text class="cuIcon-close text-red"></text>
-                </view>
-            </view>
-            <view>
-                <view class="padding-xl text-left" wx:if="{{art.introtext}}">
-                    {{art.introtext}}
-                </view>
-                <view class="padding-xl text-left" wx:else>
-                    <ln key="COMMON_NO_DESC"></ln>
-                </view>
-            </view>
-            <view class="cu-bar bg-white">
-                <view wx:if="{{art.isOwner}}" bindtap="sold" class="lines-blue action margin-0 flex-sub text-blue">
-                    <text class="cuIcon-moneybag"></text>
-                    <ln key="CLASSIFIED_SOLD"></ln>
-                </view>
-                <navigator wx:elif="{{logged}}" class="action margin-0 flex-sub text-green "
-                    url="/subpackage/messages/message?uid={{art.user.id}}">
-                    <text class="cuIcon-message"></text>
-                    <ln key="COMMON_CHAT"></ln>
-                </navigator>
-                <view wx:else catchtap="noTalk" class="action margin-0 flex-sub text-green ">
-                    <text class="cuIcon-message"></text>
-                    <ln key="COMMON_CHAT"></ln>
-                </view>
-                <navigator wx:if="{{art.isOwner}}" url="/subpackage/addListing/addListing?id={{art.id}}"
-                    class="action margin-0 flex-sub text-blue">
-                    <text class="cuIcon-edit"></text>
-                    <ln key="COMMON_EDIT"></ln>
-                </navigator> -->
-                <!-- <view class="action margin-0 flex-sub text-blue solid-left" wx:if="{{art.isCharity}}" bindtap="buy">
-                    <text class="cuIcon-recharge"></text>Buy</view> -->
-                <!-- <navigator class="action margin-0 flex-sub text-red solid-left"
-                    url="/pages/classifieds/classified?id={{art.id}}"><text class="cuIcon-info"></text>
-                    <ln key="CLASSIFIED_DETAILS"></ln>
-                </navigator>
-            </view>
-        </view>
-    </view> -->
 </view>

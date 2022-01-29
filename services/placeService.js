@@ -1,5 +1,4 @@
 var app = getApp()
-var user = require('./user.js')
 
 function getPlace(id, fnExec = function () {}) {
     app.callApi({

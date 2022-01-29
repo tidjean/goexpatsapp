@@ -131,6 +131,12 @@ Page({
 
         app.loading()
 
+        if (typeof options.tag != 'undefined') {
+            that.setData({
+                category: options.tag
+            })
+        }
+
         if (app.globalData.currentIndexApi >= 0) {
             that.setData({
                 appTitle: app.globalData.appGoexpats[app.globalData.currentIndexApi].name,
@@ -160,7 +166,7 @@ Page({
     /**
      * 生命周期函数--监听页面显示
      */
-    onShow: function () { },
+    onShow: function () {},
 
     /**
      * 生命周期函数--监听页面隐藏

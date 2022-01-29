@@ -29,19 +29,21 @@ App({
                 })
             }
         }
-        
-        wx.getSystemInfo({
-            success: e => {
-                this.globalData.StatusBar = e.statusBarHeight
-                let capsule = wx.getMenuButtonBoundingClientRect()
-                if (capsule) {
-                    this.globalData.Custom = capsule
-                    this.globalData.CustomBar = capsule.bottom + capsule.top - e.statusBarHeight
-                } else {
-                    this.globalData.CustomBar = e.statusBarHeight + 50
+
+        setTimeout(() => {
+            wx.getSystemInfo({
+                success: e => {
+                    this.globalData.StatusBar = e.statusBarHeight
+                    let capsule = wx.getMenuButtonBoundingClientRect()
+                    if (capsule) {
+                        this.globalData.Custom = capsule
+                        this.globalData.CustomBar = capsule.bottom + capsule.top - e.statusBarHeight
+                    } else {
+                        this.globalData.CustomBar = e.statusBarHeight + 50
+                    }
                 }
-            }
-        })
+            })
+        }, 500);
 
         wx.loadFontFace({
             family: 'Varela Round',
@@ -61,7 +63,7 @@ App({
         this.globalData.askUserFirst = true
 
         //clear the cache
-        var keysKeep = ['api', 'ln_hash', 'user', 'askAgain']
+        var keysKeep = ['api', 'ln', 'ln_hash', 'user', 'askAgain']
         var valuesKeep = {}
         keysKeep.forEach(element => {
             valuesKeep[element] = wx.getStorageSync(element) || null
@@ -71,14 +73,12 @@ App({
             wx.setStorageSync(element, valuesKeep[element])
         })
 
-        if (valuesKeep['api'] || null){
+        if (valuesKeep['api'] || null) {
             this.globalData.currentIndexApi = valuesKeep['api'].index
         }
 
         //check if share to force to link to the API
         this.testApi(l)
-
-        
 
         wx.request({
             url: this.globalData.urlApi + 'index.php?option=com_goexpatsapi&&object=content&action=getLanguageHash&ln=en',
@@ -114,6 +114,21 @@ App({
             })
             wx.setStorageSync('api', api2)
         }
+
+        setTimeout(() => {
+            wx.getSystemInfo({
+                success: e => {
+                    this.globalData.StatusBar = e.statusBarHeight
+                    let capsule = wx.getMenuButtonBoundingClientRect()
+                    if (capsule) {
+                        this.globalData.Custom = capsule
+                        this.globalData.CustomBar = capsule.bottom + capsule.top - e.statusBarHeight
+                    } else {
+                        this.globalData.CustomBar = e.statusBarHeight + 50
+                    }
+                }
+            })
+        }, 500);
     },
 
     onPageNotFound(res) {
@@ -233,8 +248,11 @@ App({
     refresh() {
         var pages = getCurrentPages()
         var page = pages[pages.length - 1]
-        var url = "/" + page.route + "?"
+        var url = "/" + page.route
 
+        if (page.options.length > 0) {
+            ulr += "?"
+        }
         for (let key in page.options) {
             if (page.options.hasOwnProperty(key)) {
                 if (key != 'api') {
@@ -242,9 +260,21 @@ App({
                 }
             }
         }
-        this.loading(false)
         wx.redirectTo({
-            url
+            url: 'url',
+            success: (res) => {},
+            fail: (res) => {},
+            complete: (res) => {},
+        })
+        this.loading(false)
+        console.log(url)
+        wx.redirectTo({
+            url,
+            fail: (res) => {
+                wx.reLaunch({
+                    url
+                })
+            },
         })
     },
 
@@ -356,9 +386,7 @@ App({
                 api2.index = index
             }
         })
-
         wx.setStorageSync('api', api2)
-
         app.refresh()
     },
     getApi() {

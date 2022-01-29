@@ -133,8 +133,8 @@ Page({
                     })
                 }
             },
-            fail: function (res) { },
-            complete: function (res) { },
+            fail: function (res) {},
+            complete: function (res) {},
         })
     },
     moderations(e) {
@@ -209,7 +209,7 @@ Page({
         var matrix = that.data.matrix ? 1 : 0
         ticketService.changeOwner(that.data.ticket.id, uid, matrix, () => {
             that.getTicket()
-            that.onClose()            
+            that.onClose()
         })
     },
 
@@ -249,23 +249,18 @@ Page({
                     that.setData({
                         user: userData
                     })
-                    var url = 'object=ticket&action=get&id=' + options.id
+                    var isMatrix = false
                     if (typeof options.mid != 'undefined') {
-                        url = 'object=ticket&action=get&id=' + options.mid + '&matrix=1'
+                        isMatrix = true
                         that.setData({
                             matrix: true
                         })
                     }
-                    app.loading()
-                    app.callApi({
-                        url: url,
-                        success: function (res) {
-                            res.data.obj.nb = 1
-                            app.loading(false)
-                            that.setData({
-                                ticket: res.data.obj,
-                            })
-                        }
+                    ticketService.get(options.id, isMatrix, ticket => {
+                        ticket.nb = 1
+                        that.setData({
+                            ticket
+                        })
                     })
                 }
             }

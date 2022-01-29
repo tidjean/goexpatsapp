@@ -42,7 +42,7 @@ Page({
         var that = this
         var api = e.currentTarget.dataset.api
         var showMOdalMoving = !wx.getStorageSync('askAgain') || false
-        if (that.data.user.account == 'registered' && api != that.data.user.city) {
+        if (typeof that.data.user.account != 'undefined' && that.data.user.account == 'registered' && api != that.data.user.city) {
             if (showMOdalMoving) {
                 that.setData({
                     newCity: e.currentTarget.dataset.api,

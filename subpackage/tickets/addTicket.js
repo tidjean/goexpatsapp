@@ -245,9 +245,11 @@ Page({
                     ticket.price = ticket.price / 100
                 }
 
-                ticket.related_entry = that.data.listing.id
+                if (typeof that.data.listing != 'undefined' && typeof that.data.listing.id != 'undefined'){
+                    ticket.related_entry = that.data.listing.id
+                }
 
-                ticketService.create(ticket, t => {
+                ticketService.save(ticket, t => {
                     wx.reLaunch({
                         url: '/subpackage/addListing/marketing?type=ticket&id=' + t.id
                     })
@@ -279,6 +281,18 @@ Page({
             })
         })
 
+        //get the matrix information
+        if (typeof options.id != 'undefined'){
+            ticketService.get(options.id, true, ticket => {
+                ticket.nb = 1
+                that.setData({
+                    ticket,
+                    displayContent:false
+                })
+            })
+        }
+
+        //defauld behavor
         var date = new Date()
         var month = (date.getMonth() + 1) + ""
         if (month.length == 1) {

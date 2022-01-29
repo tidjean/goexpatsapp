@@ -3829,6 +3829,7 @@ scroll-view.cu-steps .cu-item {
 	text-overflow: ellipsis;
 	white-space: nowrap;
 	overflow: hidden;
+	width:90%;
 }
 
 .text-bold {

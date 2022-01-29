@@ -151,12 +151,22 @@
                              <ln key="COMMON_CHAT"></ln>
                          </button>
                      </navigator>
-                     <navigator wx:else url="/subpackage/messages/message?uid={{classified.userOwner.id}}">
+                     <navigator wx:else url="/subpackage/messages/message?uid={{classified.userOwner.id}}" class="padding-left">
                          <ln key="CLASSIFIED_PRICE_NEGOCIATE"></ln>: <button
                              class="cu-btn cuIcon-message round lines-green">
                              <ln key="COMMON_CHAT"></ln>
                          </button>
                      </navigator>
+                     <wux-divider show-text="{{ false }}" />
+
+                     <view class="tags padding-lr" wx:if="{{classified.tags}}">
+                         <navigator catchtap url="/pages/classifieds/sells?tag={{tag.value}}" type="navigate" wx:for="{{classified.tags}}" wx:key="value"
+                             wx:for-item="tag" class="cu-tag radius margin-bottom-xs">
+                             {{tag.text}}
+                         </navigator>
+                     </view>
+                     <wux-divider show-text="{{ false }}" wx:if="{{classified.tags}}" />
+
                      <view wx:if="{{classified.charity.status == 2 && user.uid == classified.charity.userid}}">
                          <wux-divider show-text="{{ false }}" />
                          <ln key="CLASSIFIED_CONFIRM_GOT_ITEM"></ln>
@@ -164,7 +174,8 @@
                              <ln key="MODAL_CONFIRM"></ln>
                          </button>
                      </view>
-                     <wux-divider show-text="{{ false }}" />
+                     <wux-divider show-text="{{ false }}"
+                         wx:if="{{classified.charity.status == 2 && user.uid == classified.charity.userid}}" />
                  </view>
              </view>
 
@@ -286,12 +297,12 @@
                      <ln class="text-gray" key="COMMON_MANAGE_PICTURES"></ln>
                  </view>
              </navigator>
-             <view class="cu-item arrow" catchtap="edit">
+             <navigator class="cu-item arrow" url="/subpackage/addListing/addListing?id={{classified.id}}">
                  <view class="content">
                      <text class="cuIcon-edit text-blue"></text>
                      <ln class="text-gray" key="COMMON_EDIT"></ln>
                  </view>
-             </view>
+             </navigator>
              <view class="cu-item arrow" catchtap="delete">
                  <view class="content">
                      <text class="cuIcon-delete text-blue"></text>

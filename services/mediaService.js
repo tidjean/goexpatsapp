@@ -67,10 +67,10 @@ function addMediaTmp(lid, rid, type, image, mediatype, fnExec = function () {}, 
     //send to the server
     user.getUser(function (userData) {
         var data = {
-            listing_id:lid,
+            listing_id: lid,
             review_id: rid,
             type,
-            moderation, 
+            moderation,
             mediatype
         }
         var upload1 = wx.uploadFile({
@@ -104,36 +104,51 @@ function queueAddMedia(lid, rid, type, images, i, fnExec = function () {}, moder
     if (i == 0) {
         app.loading()
     }
-    if (i < images.length) {
-        addMedia(lid, rid, type, images[i].src, images[i].type, q => {
-            q.onProgressUpdate(res => {
-                app.loading(false)
-                if (res.progress == 100) {
-                    var j = i + 1
-                    wx.showToast({
-                        title: j + '/' + images.length + ' ' + '100%',
-                        icon: 'loading',
-                        duration: 5000,
-                        mask: true
-                    })
-                    queueAddMedia(lid, rid, type, images, j, fnExec, moderation)
-                } else {
-                    var c = i + 1
-                    wx.showToast({
-                        title: c + '/' + images.length + ' ' + res.progress + '%',
-                        icon: 'loading',
-                        duration: 5000,
-                        mask: true
-                    })
-                }
-            })
-        }, moderation)
-    } else {
-        setTimeout(() => {
-            wx.hideToast()
-            fnExec()
-        }, 750);
-    }
+    wx.getSystemInfo({
+        success: (result) => {
+            var platfom = result.platform
+
+            if (i < images.length) {
+                addMedia(lid, rid, type, images[i].src, images[i].type, q => {
+                    if (platfom == 'windows') {
+                        var j = i + 1
+                        queueAddMedia(lid, rid, type, images, j, fnExec, moderation)
+                    } else {
+                        q.onProgressUpdate(res => {
+                            app.loading(false)
+                            if (res.progress == 100) {
+                                var j = i + 1
+                                wx.showToast({
+                                    title: j + '/' + images.length + ' ' + '100%',
+                                    icon: 'loading',
+                                    duration: 5000,
+                                    mask: true
+                                })
+                                queueAddMedia(lid, rid, type, images, j, fnExec, moderation)
+                            } else {
+                                var c = i + 1
+                                wx.showToast({
+                                    title: c + '/' + images.length + ' ' + res.progress + '%',
+                                    icon: 'loading',
+                                    duration: 5000,
+                                    mask: true
+                                })
+                            }
+                        })
+                    }
+                }, moderation)
+            } else {
+                setTimeout(() => {
+                    wx.hideToast()
+                    fnExec()
+                }, 750);
+            }
+
+        },
+        fail: (res) => {},
+        complete: (res) => {},
+    })
+
 }
 module.exports.deletedMedia = deletedMedia
 module.exports.approvedMedia = approvedMedia

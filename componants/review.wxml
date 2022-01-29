@@ -18,13 +18,13 @@
 				<user catchtap user="{{art.user}}"></user>
 				<wux-divider show-text="{{ false }}" />
 
-					<view class="text-grey text-content margin-top-sm">
-						{{art.titleListing}}
-					</view>
-					<view wx:if="{{art.rating && art.rating != 0.0}}">
-						<wux-rater fontSize="15" slot="footer" default-value="{{art.rating_png}}" disabled />
-					</view>
-					<wux-divider show-text="{{ false }}" />
+				<view class="text-grey text-content margin-top-sm">
+					{{art.titleListing}}
+				</view>
+				<view wx:if="{{art.rating && art.rating != 0.0}}">
+					<wux-rater fontSize="15" slot="footer" default-value="{{art.rating_png}}" disabled />
+				</view>
+				<wux-divider show-text="{{ false }}" />
 
 				<view class="padding-lr-sm round text-grey" wx:if="{{art.comment}}">
 					<view class="flex padding">
@@ -32,14 +32,17 @@
 						</rich-text>
 					</view>
 				</view>
-				<view class="padding-left text-sm margin-left-xl" style="position: relative;" wx:for="{{art.replies}}" wx:key="id">
+				<view class="padding-left text-sm margin-left-xl" style="position: relative;" wx:for="{{art.replies}}"
+					wx:key="id">
 					<view class="margin-top-sm padding-sm repliesRound bg-gray ">
 						<user catchtap user="{{item.user}}" class="bg-white"></user>
 						{{item.text}}
-						<text class="text-red cuIcon-delete " wx:if="{{item.canDel}}" catchtap="deleteReply" data-id="{{item.id}}" data-index="{{index}}"></text>
+						<text class="text-red cuIcon-delete " wx:if="{{item.canDel}}" catchtap="deleteReply"
+							data-id="{{item.id}}" data-index="{{index}}"></text>
 					</view>
 					<view class="text-xl text-left">
-						<view class="round bg-green cuIcon-roundcheck " wx:if="{{item.status == 0 && art.isAdmin}}" catchtap="moderationReply" data-id="{{item.id}}"></view>
+						<view class="round bg-green cuIcon-roundcheck " wx:if="{{item.status == 0 && art.isAdmin}}"
+							catchtap="moderationReply" data-id="{{item.id}}"></view>
 					</view>
 				</view>
 				<view class="lines-blue padding-sm text-sm">
@@ -50,14 +53,20 @@
 				<view class="margin-top-sm flex justify-between">
 					<view class="text-gray text-df">{{art.date}}</view>
 					<view class="control text-xl">
-						<text class="text-sm text-grey padding-right" wx:if="{{art.isAdmin && (art.state == 0 || art.moderationL2)}}">{{art.city}}</text>
+						<text class="text-sm text-grey padding-right"
+							wx:if="{{art.isAdmin && (art.state == 0 || art.moderationL2)}}">{{art.city}}</text>
 						<text class="cuIcon-appreciate margin-right-sm"
 							wx:if="{{art.isAdmin && (art.state == 0 || art.moderationL2)}}" catchtap="validate"></text>
 						<text class="cuIcon-pic margin-right-sm" catchtap="gallery"
 							wx:if="{{art.owner || art.isAdmin}}"></text>
 						<text class="cuIcon-edit margin-right-sm" catchtap="edit"
 							wx:if="{{art.owner || art.isAdmin}}"></text>
-						<text class="cuIcon-delete" catchtap="delete" wx:if="{{art.owner || art.isAdmin}}"></text>
+						<text class="cuIcon-delete margin-right-sm" catchtap="delete"
+							wx:if="{{art.owner || art.isAdmin}}"></text>
+
+							<button class="cuIcon-appreciate{{art.voted?'fill':''}} cu-btn text-blue" catchtap="vote">
+								{{art.votes}}
+							</button>
 
 						<button class="cu-btn cuIcon-share margin-left-sm radius buttonShare text-gray"
 							catchtap="share">

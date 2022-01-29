@@ -146,12 +146,6 @@ Page({
             // address: that.data.event.location.address
         })
     },
-    edit: function () {
-        var that = this
-        app.navigate2({
-            url: '/subpackage/addListing/addListing?id=' + that.data.event.id
-        })
-    },
     delete: function () {
         var that = this
         app.showModal({

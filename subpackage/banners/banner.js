@@ -377,6 +377,7 @@ Page({
         var that = this
         that.data.banner.linkId = (typeof that.data.banner.link == 'undefined') ? '' : that.data.banner.link.id
 
+        that.data.banner.pid = that.data.banner.periods[that.data.periodIndex].id
         galleryService.edit(that.data.banner, (r) => {
             galleryService.getBanner(that.data.banner.id, banner => {
                 this.setData({

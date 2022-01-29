@@ -20,7 +20,7 @@ Page({
         classColapseAttending: 'close',
         cardId: 0,
         shareCard: 0,
-        showManageModal:false
+        showManageModal: false
     },
     checkNotification() {
         var that = this
@@ -171,13 +171,13 @@ Page({
         var medias = [];
         this.data.place.medias.forEach(function (e, i) {
             medias.push({
-                url:e.src,
-                type:e.type == 'photo'? 'image':'video',
+                url: e.src,
+                type: e.type == 'photo' ? 'image' : 'video',
             })
         })
         wx.previewMedia({
-          sources: medias,
-          current: index
+            sources: medias,
+            current: index
         })
     },
     GotoAddress: function (event) {
@@ -204,6 +204,7 @@ Page({
         var that = this
         placeService.getPlace(id, place => {
             place.old_events3 = place.old_events.slice(0, 1)
+            place.owner = (that.data.place.created_by == that.data.user.uid) ? 1 : 0
             that.setData({
                 place: place,
                 id: id
@@ -285,12 +286,6 @@ Page({
 
 
             that.collapse()
-        })
-    },
-    edit: function () {
-        var that = this
-        app.navigate2({
-            url: '/subpackage/addListing/addListing?id=' + that.data.place.contentid
         })
     },
     didi: function () {
@@ -381,7 +376,7 @@ Page({
     manage() {
         var that = this
         that.setData({
-            showManageModal:true
+            showManageModal: true
         })
     },
 
@@ -533,8 +528,8 @@ Page({
         var that = this
 
         app.onLoad(options)
-        
-        user.getUser(userData =>  {
+
+        user.getUser(userData => {
             that.setData({
                 user: userData
             })
@@ -594,17 +589,17 @@ Page({
         var that = this
         var path = app.getPath()
         var title = that.data.place.title
-        var imageUrl =  that.data.place.medias[0]
+        var imageUrl = that.data.place.medias[0]
 
         if (that.data.shareCard != '') {
             path = that.data.shareCard.path
             title = 'Review for : ' + that.data.place.title
-            imageUrl =  that.data.shareCard.image
+            imageUrl = that.data.shareCard.image
         }
 
         //reset the sharing card
         that.setData({
-            shareCard:null
+            shareCard: null
         })
 
         return {

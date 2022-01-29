@@ -3,6 +3,7 @@ var classifiedService = require('../../services/classifiedService.js')
 var placeService = require('../../services/placeService.js')
 var reviewService = require('../../services/reviewService.js')
 var listingService = require('../../services/listingService.js')
+var articleService = require('../../services/articleService.js')
 var l = require("../../services/languageService.js")
 
 import {
@@ -59,7 +60,8 @@ Page({
             service: "ADDLISTING_RATING_SERVICE",
             expatready: "ADDLISTING_RATING_EXPATREADY",
             rating: "ADDLISTING_RATING",
-            ADD_LISTING_SEARCH_PLACEHOLDER: "ADD_LISTING_SEARCH_PLACEHOLDER"
+            ADD_LISTING_SEARCH_PLACEHOLDER: "ADD_LISTING_SEARCH_PLACEHOLDER",
+            average_price: "ADDLISTING_AVERAGE_PRICE"
         }
     },
     formSubmit: function (e) {
@@ -92,6 +94,8 @@ Page({
             app.modalError("ADDLISTING_ADD_COMMENT")
         } else if (s.type == 'review' && typeof s.ref == 'undefined') {
             app.modalError("ADDLISTING_ADD_LISTING_REVIEW_REF")
+        } else if (s.type == 'article' && typeof s.tag == 'undefined') {
+            app.modalError("ADDLISTING_ADD_LISTING_ARTICLE_TAG")
         } else {
 
             //clean event information
@@ -102,6 +106,12 @@ Page({
                         url: '/subpackage/addListing/marketing?type=review&id=' + id
                     })
                 })
+                // } else if (s.type == 'article') {
+                // articleService.add(s, ret => {
+                //     wx.reLaunch({
+                //         url: '/pages/page/goto?id=' + ret.id
+                //     })
+                // })
             } else {
                 if (s.type == 'event') {
                     switch (s.jr_multidayevent) {
@@ -173,6 +183,11 @@ Page({
             case 'sell':
                 app.navigate2({
                     url: 'classified2',
+                })
+                break;
+            case 'article':
+                app.navigate2({
+                    url: 'article',
                 })
                 break;
         }
@@ -947,9 +962,43 @@ Page({
         })
     },
 
-    /**
-     * 生命周期函数--监听页面加载
-     */
+    //get the reference for an article
+    editReference(e) {
+        var s = wx.getStorageSync('dataPost')
+        s.reference = e.detail.value
+        this.setData({
+            s
+        })
+        wx.setStorageSync('dataPost', s)
+    },
+    getReference(e) {
+        var that = this
+        var s = wx.getStorageSync('dataPost')
+
+        articleService.getReference(that.data.s.reference, data => {
+            s.title = data.title
+            s.introtext = data.introtext
+            that.data.medias = [data.image]
+            s.media = data.image
+            that.setData({
+                s,
+                medias: [data.image]
+            })
+            that.editorCtx.setContents({
+                html: s.introtext
+            })
+            wx.setStorageSync('dataPost', s)
+        })
+    },
+    tagsArtcileRadioChange(e) {
+        var s = wx.getStorageSync('dataPost')
+
+        s.tag = e.detail.value
+        this.setData({
+            s
+        })
+        wx.setStorageSync('dataPost', s)
+    },
     onLoad: function (options) {
         var that = this
 
@@ -1098,6 +1147,17 @@ Page({
                                         var d4 = new Date(s.jr_repeatingdays)
                                         that.data.calendar.jr_repeatingdays = [d4.getTime()]
                                     }
+                                } else if (options.type == 'article' || s.type == 'article') {
+                                    articleService.getMainTags(tags => {
+                                        tags.forEach((t, i) => {
+                                            if (t.value == s.tag){
+                                                tags[i].checked = true
+                                            }
+                                        });
+                                        that.setData({
+                                            tagsArticle: tags
+                                        })
+                                    })
                                 }
                                 that.setData({
                                     s,
@@ -1183,6 +1243,13 @@ Page({
             })
         })
 
+        if (options.type == 'article') {
+            articleService.getMainTags(tags => {
+                that.setData({
+                    tagsArticle: tags
+                })
+            })
+        }
         wx.getSystemInfo({
             success(res) {
                 that.setData({

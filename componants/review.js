@@ -198,6 +198,18 @@ Component({
                     app.refresh()
                 }
             })
+        },
+        vote() {
+            this.data.art.voted = this.data.art.voted == 1 ? 0 : 1
+            reviewService.vote(this.data.art.id, this.data.art.voted)
+            if (this.data.art.voted) {
+                this.data.art.votes++
+            } else {
+                this.data.art.votes--
+            }
+            this.setData({
+                art: this.data.art
+            })
         }
     },
 

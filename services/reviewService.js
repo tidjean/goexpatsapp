@@ -108,6 +108,18 @@ function moderationReply(id, fnExec = function () {}) {
     })
 }
 
+function vote(id, status) {
+    app.callApi({
+        url: 'object=review&action=vote&status=' + status + '&id=' + id,
+        success: function (res) {
+            if (!res.data.success) {
+                app.modalError(res.data.message)
+            } 
+        }
+    })
+}
+
+module.exports.vote = vote
 module.exports.getReview = getReview
 module.exports.postReview = postReview
 module.exports.getReviewListing = getReviewListing
