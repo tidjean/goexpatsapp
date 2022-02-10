@@ -5,28 +5,29 @@
  	<login display="{{login}}" content="LOGIN_LOGINMANAGEYOURCONTENT" quit />
  	<loading show="{{showLoading}}"></loading>
 
- 	<!-- <view class="separator"></view>
-	<bulle> -->
  	<view style="width:100%" wx:if="{{article.medias.length}}" class="showPicture">
- 		<swiper autoplay circular interval="5000" duration="750">
- 			<swiper-item wx:for="{{article.medias}}" wx:for-item="picture" wx:key="*this" bindtap="showPicture"
+ 		<swiper class="cover_picture_swiper  screen-swiper square-dot" autoplay circular interval="5000" duration="750" indicator-color="white" indicator-active-color="white">
+ 			<swiper-item wx:for="{{article.medias}}" wx:for-item="media" wx:key="*this" bindtap="showPicture"
  				data-index="{{index}}">
  				<view
- 					style="background: url({{picture}});background-size: cover;background-repeat: no-repeat;background-position: center; background-color: #f4f4f4;">
- 				</view>
+                     wx:if="{{media.type == 'photo'}}">
+                     <image src="{{media.src}}" mode="aspectFill" class="bg-black"></image>
+                 </view>
+                 <video src="{{media.src}}" wx:else class="videoSwiper" autoplay muted loop show-progress="{{false}}"
+                     show-center-play-btn="{{false}}" show-play-btn="{{false}}" show-fullscreen-btn="{{false}}"></video>
  			</swiper-item>
  		</swiper>
  	</view>
  	<view class="emptySpace"></view>
-
- 	<view class="sub_contnaire">
+	 
+	 <view class="sub_contnaire">
  		<view class="titleGo padding-sm">{{article.title}}</view>
- 		<view class="date text-gray padding-left-sm padding-bottom-sm bg-white margin-bottom-sm">{{article.date}}
+ 		<view class="date text-gray padding-sm padding-bottom-sm bg-white margin-bottom-sm">{{article.date}}
  		</view>
 
  		<bulle>
  			<view class="flex text-center text-grey bg-white">
- 				<view class="flex flex-sub flex-direction solid-right">
+ 				<view class="flex flex-sub flex-direction solid-right" wx:if="{{user.isAdmin}}">
  					<view class="text-xxl text-red">
  						<text class="cuIcon-attentionfill margin-lr-xs"></text>
  					</view>
@@ -75,7 +76,7 @@
  			</view>
  			<wux-divider show-text="{{ false }}" />
 
- 			<view class="padding-sm">
+ 			<view class="padding-lf-sm">
  				<review-inline lid="{{article.id}}" wx:if="{{!article.reviewed}}" />
  			</view>
  			<wux-divider show-text="{{ false }}" />
@@ -98,9 +99,12 @@
  		</bulle>
  		<view class="separator"></view>
  		<view class="readmoreBtn">
- 			<button class="cu-btn round lines-blue" bindtap='goWechatDesc' wx:if='{{article.readmoreWechat}}'>
- 				<ln key="COMMON_READMORE"></ln>
- 			</button>
+			<button class="cu-btn round lines-blue" bindtap='goWechatDesc' wx:if='{{article.readmoreWechat}}'>
+				<ln key="COMMON_READMORE"></ln>
+			</button>
+			<button class="cu-btn round lines-blue" bindtap='showGoQrCode' wx:elif='{{article.reference}}'>
+				<ln key="COMMON_READMORE"></ln>
+			</button>
  			<button class="cu-btn round lines-blue" bindtap='uncollapse' wx:elif='{{collapse == "collapse"}}'>
  				<ln key="COMMON_READMORE"></ln>
  			</button>

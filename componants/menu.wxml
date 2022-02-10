@@ -101,7 +101,7 @@
             </view>
             <view class="cu-item text-center">
                 <navigator class="content" url="/subpackage/addListing/addListing?type=review">
-                    <text class="cuIcon-commentfill text-green"></text>
+                    <text class="cuIcon-commentfill text-yellow"></text>
                     <ln class="text-gray" key="MEMU_ADD_REVIEW"></ln>
                 </navigator>
             </view>
@@ -225,7 +225,7 @@
                     <ln key="MENU_EVENTS"></ln>
                 </view>
                 <view bindtap="goReviews" class="menu-item">
-                    <view class="peterIcon-reviews text-green"></view>
+                    <view class="peterIcon-reviews text-yellow"></view>
                     <ln key="MENU_REVIEWS"></ln>
                 </view>
                 <view bindtap="goGroup" class="menu-item">
@@ -243,18 +243,18 @@
                     <ln key="MENU_ROOMATE"></ln>
                 </view>
                 <navigator open-type="redirect" class="menu-item" url="/pages/arts/arts" >
-                    <view class="cu-tag menu-tag round bg-red sm" style="left: calc(50% + 10px);">9</view>
+                    <view class="cu-tag menu-tag round bg-red sm" style="left: calc(50% + 10px);" wx:if="{{nbArticle > 0}}">{{nbArticle}}</view>
 
                     <view class="cuIcon-text icon text-purple" style="font-size: 25px;"></view>
                     <ln key="MENU_ARTICLES"></ln>
                 </navigator>
                 <view class='menu-item' bindtap="showLogin" wx:if="{{uid == 0 || uid == ''}}">
-                    <view class="cuIcon-service icon text-purple" style="font-size: 25px;"></view>
+                    <view class="cuIcon-service icon text-orange" style="font-size: 25px;"></view>
                         <ln key="MENU_CONTACTUS"></ln>
                 </view>
                 <navigator class='menu-item' wx:else url="/subpackage/messages/message?uid={{support}}"
                     bindcomplete="test">
-                    <view class="cuIcon-service  icon text-purple" style="font-size: 25px;"></view>
+                    <view class="cuIcon-service  icon text-orange" style="font-size: 25px;"></view>
                         <ln key="MENU_CONTACTUS"></ln>
                 </navigator>
             </view>

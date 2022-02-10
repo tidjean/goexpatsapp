@@ -1,4 +1,4 @@
-// pages/page/iframe.js
+var userService = require('../../services/user.js')
 var app = getApp()
 
 Page({
@@ -21,10 +21,34 @@ Page({
         })
 
         var url = decodeURIComponent(options.url)
-        this.setData({
-            url,
-            title: options.title
-        })
+        if (url.indexOf('wechat-groups') !== -1) {
+            userService.getUser(user => {
+                if (user.account != 'registered') {
+                    that.setData({
+                        login: true
+                    })
+                } else {
+                    userService.isMikeFriend(res => {
+                        if (res == 1) {
+                            this.setData({
+                                url,
+                                title: options.title
+                            })
+                        } else {
+                            that.setData({
+                                url: app.globalData.urlApi + '/mike-' + app.globalData.appGoexpats[app.globalData.currentIndexApi].name,
+                                title: 'Mike'
+                            })
+                        }
+                    })
+                }
+            })
+        } else {
+            this.setData({
+                url,
+                title: options.title
+            })
+        }
     },
 
     /**
@@ -76,16 +100,16 @@ Page({
         return {
             title: this.data.title,
             path: '/pages/page/iframe?url=' + encodeURIComponent(this.data.url) + "&title=" + this.data.title + '&api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api,
-            success: function (res) { },
-            fail: function (res) { }
+            success: function (res) {},
+            fail: function (res) {}
         }
     },
     onShareTimeline: function () {
         return {
             title: this.data.title,
             path: '/pages/page/iframe?url=' + encodeURIComponent(this.data.url) + "&title=" + this.data.title + '&api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api,
-            success: function (res) { },
-            fail: function (res) { }
+            success: function (res) {},
+            fail: function (res) {}
         }
     }
 })

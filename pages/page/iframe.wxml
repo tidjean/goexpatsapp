@@ -1,1 +1,2 @@
+<login display="{{login}}" content="LOGIN_LOGIN_GROUP_ACCESS" quit />
 <web-view wx:if="{{url != ''}}" src="{{url}}"></web-view>

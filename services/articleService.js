@@ -26,7 +26,6 @@ function getReference(url, fnExec = () => {}) {
 function add(data, fnExec = ()=>{}){
     app.loading()
     var url = 'object=article&action=add'
-    console.log(data.id)
     if (typeof data.id != 'undefined'){
         url = 'object=article&action=edit'
     }
@@ -49,6 +48,23 @@ function add(data, fnExec = ()=>{}){
                     app.loading(false)
                     fnExec(res.data.obj)
                 }
+            } else {
+                app.loading(false)
+                app.modalError(res.data.message)
+            }
+        }
+    })
+}
+
+function generateQrcode(id, fnExec = () => {}){
+    app.loading()
+    app.callApi({
+        url: 'object=article&action=generateQrcode&id=' + id,
+        success: function (res) {
+            app.loading(false)
+            if (res.data.success) {
+                app.loading(false)
+                fnExec(res.data.obj)
             } else {
                 app.loading(false)
                 app.modalError(res.data.message)
@@ -114,3 +130,4 @@ module.exports.add = add
 module.exports.getMainTags = getMainTags
 module.exports.getAllTags = getAllTags
 module.exports.createTag = createTag
+module.exports.generateQrcode = generateQrcode

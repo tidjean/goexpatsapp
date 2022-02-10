@@ -157,7 +157,7 @@ function save(ticket, fnExec = function () {}) {
         ticket.quantity = -1
     }
 
-    var action = (ticket.id > 0) ? 'edit' : 'create'
+    var action = (ticket.id > 0) ? 'edit' : 'add'
     app.callApi({
         url: 'object=ticket&action=' + action,
         data: {
@@ -165,8 +165,7 @@ function save(ticket, fnExec = function () {}) {
         },
         method: 'POST',
         success(res) {
-            console.log(ticket, typeof ticket.image[0]);
-            if (action == 'create' || (typeof ticket.image != 'undefined' && typeof ticket.image[0] != 'string')) {
+            if (typeof ticket.image != 'undefined' && typeof ticket.image[0] == 'string') {
                 wx.uploadFile({
                     url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=ticket&action=addPicture&mid=' + res.data.obj.id + '&api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api,
                     filePath: ticket.image[0],
@@ -356,6 +355,28 @@ function changeOwner(tid, uid, matrix, fnExec = function () {}) {
         },
     })
 }
+
+function scan() {
+    wx.scanCode({
+        onlyFromCamera: true,
+        success: function (res) {
+            if (typeof res.path == 'undefined') {
+                app.modalError('TICKET_SCAN_GOEXPAT_CODE')
+            } else {
+                if (res.path.indexOf('&api=') !== -1) {
+                    var pos = res.path.indexOf('&api=')
+                    var api = res.path.substring(pos + 5)
+                    app.changeAPI(api, '/' + res.path)
+                } else {
+                    app.navigate2({
+                        url: '/' + res.path,
+                    })
+                }
+            }
+        }
+    })
+}
+
 module.exports.buy = buy
 module.exports.claim = claim
 module.exports.save = save
@@ -364,3 +385,4 @@ module.exports.payOnwer = payOnwer
 module.exports.changeOwner = changeOwner
 module.exports.get = get
 module.exports.edit = edit
+module.exports.scan = scan

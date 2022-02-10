@@ -424,7 +424,7 @@ Page({
 
 		if (that.data.shareCard != '') {
 			path = that.data.shareCard.path
-			title = 'Comment for :' + that.data.classified.title
+            title = that.data.shareCard.title
 			imageUrl = that.data.shareCard.image
 		}
 

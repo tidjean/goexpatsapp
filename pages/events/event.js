@@ -186,11 +186,18 @@ Page({
             success: function (res) {
                 if (res.data.success) {
                     var markers = [];
-                    markers.push({
-                        longitude: res.data.obj.location.jr_longitude,
-                        latitude: res.data.obj.location.jr_latitude,
-                        iconPath: '/pictures/infos_icons/here.png'
-                    })
+                    
+                    if (typeof res.data.obj.location != 'undefined') {
+                        markers.push({
+                            longitude: res.data.obj.location.jr_longitude,
+                            latitude: res.data.obj.location.jr_latitude,
+                            iconPath: '/pictures/infos_icons/here.png'
+                        })
+                    }
+
+                    //test if the current user is the owner
+                    res.data.obj.owner = (res.data.obj.created_by == that.data.user.uid) ? 1 : 0
+
                     that.setData({
                         event: res.data.obj,
                         markers: markers,
@@ -203,7 +210,9 @@ Page({
                     app.loading(false)
 
                     let i = 0
-                    numDH()
+                    if (that.data.visiteTotal != that.data.event.hits - 1) {
+                        numDH()
+                    }
 
                     //GO TO COMMENT POSITION AFTER SHARE
                     setTimeout(() => {
@@ -281,15 +290,8 @@ Page({
                     success: function () {
                         app.callApi({
                             url: 'object=event&action=getPlanningGoApi&id=' + that.data.event.id,
-                            success: function (r) {
-                                var event = that.data.event
-                                event.userComming = r.data.obj.userComming;
-                                event.IUserComming = r.data.obj.IUserComming;
-                                that.setData({
-                                    event,
-                                    likeCount: event.userComming.length
-                                })
-                                app.loading(false)
+                            success: function () {
+                                that.getEvent(that.data.event.id)
                             },
                         })
                     },
@@ -501,7 +503,7 @@ Page({
 
         if (that.data.shareCard != '') {
             path = that.data.shareCard.path
-            title = 'Comment for :' + that.data.event.title
+            title = that.data.shareCard.title
             imageUrl = that.data.shareCard.image
         }
 

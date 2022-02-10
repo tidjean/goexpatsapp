@@ -14,17 +14,19 @@
 			<view class="cu-item">
 				<view class="content noPicture flex-sub">
 					<view class="text-grey"><text class='cuIcon-titles text-purple '></text>
-						<text class=" text-cut">
-							{{art.title}}
-						</text>
+						<text class=" text-cut">{{art.title}}</text>
 						<navigator wx:if="{{index}}" url="/pages/arts/arts?type={{art.tag.value}}"
 							class="cu-tag round bg-purple sm">{{art.tag.text}}</navigator>
 					</view>
 					<view class="text-gray text-sm flex justify-between">
 						<view class="text-gray text-sm"></view>
 						<view class="text-gray text-sm">
-							<text class="cuIcon-attentionfill margin-lr-xs text-red"></text> {{art.hits}}
-							<text class="cuIcon-messagefill margin-lr-xs text-green"></text> {{art.reviews}}
+							<text class="cuIcon-attentionfill margin-lr-xs text-red" wx:if="{{art.hits != false}}">
+								<text class="text-gray">{{art.hits}}</text>
+							</text>
+							<text class="cuIcon-messagefill margin-lr-xs text-green">
+								<text class="text-gray">{{art.reviews}}</text>
+							</text>
 						</view>
 					</view>
 				</view>

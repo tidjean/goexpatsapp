@@ -300,7 +300,8 @@ Page({
             displaySubTags: false,
             showColor: false,
             showbackground: false,
-            displayContent: false
+            displayContent: false,
+            focus: false
         })
     },
 
@@ -911,13 +912,24 @@ Page({
         })
     },
     search(e) {
+        console.log(e)
         var that = this
+        var timesearch = Date.now()
+        that.setData({
+            searching: true,
+            timesearch
+        })
         listingService.search(e.detail.value, results => {
             var r = results['places'].concat(results['events'])
             that.setData({
                 results: r,
-                query: e.detail.value
+                query: e.detail.value,
             })
+            if (this.data.timesearch == timesearch) {
+                that.setData({
+                    searching: false
+                })
+            }
         })
     },
     searchPlace(e) {
@@ -961,9 +973,35 @@ Page({
             url: "/subpackage/addListing/addListing?type=place"
         })
     },
-
+    editWechatAd(e) {
+        var s = wx.getStorageSync('dataPost')
+        s.readmoreWechat = e.detail.value
+        this.setData({
+            s
+        })
+        wx.setStorageSync('dataPost', s)
+    },
+    getWechatAd() {
+        var that = this
+        var s = wx.getStorageSync('dataPost')
+        articleService.getReference(that.data.s.readmoreWechat, data => {
+            s.title = data.title
+            s.introtext = data.introtext
+            that.data.medias = [data.image]
+            s.media = data.image
+            that.setData({
+                s,
+                medias: [data.image]
+            })
+            that.editorCtx.setContents({
+                html: s.introtext
+            })
+            wx.setStorageSync('dataPost', s)
+        })
+    },
     //get the reference for an article
     editReference(e) {
+
         var s = wx.getStorageSync('dataPost')
         s.reference = e.detail.value
         this.setData({
@@ -971,7 +1009,7 @@ Page({
         })
         wx.setStorageSync('dataPost', s)
     },
-    getReference(e) {
+    getReference() {
         var that = this
         var s = wx.getStorageSync('dataPost')
 
@@ -1150,7 +1188,7 @@ Page({
                                 } else if (options.type == 'article' || s.type == 'article') {
                                     articleService.getMainTags(tags => {
                                         tags.forEach((t, i) => {
-                                            if (t.value == s.tag){
+                                            if (t.value == s.tag) {
                                                 tags[i].checked = true
                                             }
                                         });

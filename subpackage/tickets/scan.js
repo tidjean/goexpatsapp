@@ -1,4 +1,6 @@
-var user = require('../../services/user.js')
+var ticketService = require('../../services/ticketService')
+var user = require('../../services/user')
+
 var app = getApp()
 
 Page({
@@ -10,29 +12,7 @@ Page({
 
     },
     scan() {
-        wx.scanCode({
-            onlyFromCamera: true,
-            success: function (res) {
-                if (typeof res.path == 'undefined') {
-                    app.showModal({
-                        title: 'TICKET_ERROR',
-                        content: 'TICKET_SCAN_GOEXPAT_CODE',
-                        showCancel: false,
-                        confirmText: "MODAL_OK",
-                    })
-                } else {
-                    if (res.path.indexOf('&api=')) {
-                        var pos = res.path.indexOf('&api=')
-                        var api = res.path.slice(pos, 5)
-                        app.changeAPI(api, res.path)
-                    } else {
-                        app.navigate2({
-                            url: '/' + res.path
-                        })
-                    }
-                }
-            }
-        })
+        ticketService.scan()
     },
     /**
      * Lifecycle function--Called when page load

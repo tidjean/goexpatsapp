@@ -41,7 +41,6 @@ Component({
      */
     methods: {
         showPicture(e) {
-            console.log('ppppppppppppppp')
             var that = this
             if (!that.data.index) {
                 var index = e.currentTarget.dataset.index
@@ -134,9 +133,9 @@ Component({
             var that = this
             var path = '/pages/page/go?id=' + that.data.art.idListing + '&cardId=' + that.data.art.id + '&api=' + app.getApi()
             that.data.card.path = path
-            that.data.card.title = 'Review: ' + that.data.art.titleListing
-            that.data.card.medias[0] = that.data.art.medias[0]
-
+            that.data.card.title = that.data.art.user.shareName +'\'s review: ' + that.data.art.titleListing
+            that.data.card.medias =that.data.art.medias
+console.log('-----------', that.data.card.title)
             that.setData({
                 showShareMenu: true,
                 card: that.data.card
@@ -201,14 +200,18 @@ Component({
         },
         vote() {
             this.data.art.voted = this.data.art.voted == 1 ? 0 : 1
-            reviewService.vote(this.data.art.id, this.data.art.voted)
-            if (this.data.art.voted) {
-                this.data.art.votes++
-            } else {
-                this.data.art.votes--
-            }
-            this.setData({
-                art: this.data.art
+            reviewService.vote(this.data.art.id, this.data.art.voted, res =>{
+                console.log(res)
+                if (res) {
+                    if (this.data.art.voted) {
+                        this.data.art.votes++
+                    } else {
+                        this.data.art.votes--
+                    }
+                    this.setData({
+                        art: this.data.art
+                    })
+                }
             })
         }
     },

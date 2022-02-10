@@ -144,7 +144,10 @@ Component({
 		},
 		refreshAccount(){
 			var that = this
-			app.user = {}
+			console.log('--------4')
+
+			wx.setStorageSync('user', null)
+
 			that.setData({
 				userLoading: true
 			})
@@ -481,6 +484,7 @@ Component({
 						nbmoderationBanner: parseInt(nb.moderationBanner),
 						nbBanner: parseInt(nb.banner),
 						nbModerationTotal: parseInt(nb.moderationTotal),
+						nbArticle:nb.articles,
 						moderation
 					})
 				})

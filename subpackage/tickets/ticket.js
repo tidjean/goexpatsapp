@@ -256,7 +256,7 @@ Page({
                             matrix: true
                         })
                     }
-                    ticketService.get(options.id, isMatrix, ticket => {
+                    ticketService.get(isMatrix? options.mid:options.id, isMatrix, ticket => {
                         ticket.nb = 1
                         that.setData({
                             ticket

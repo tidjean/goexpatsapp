@@ -96,14 +96,14 @@ function moderation(id, state, fnExec = function () {}) {
 }
 
 function search(query, fnExec = function () {}) {
-    app.loading()
+    // app.loading()
     app.callApi({
         url: 'object=content&action=search&q=' + query,
         success: function (res) {
             fnExec(res.data.obj)
         },
         complete: function () {
-            app.loading(false)
+            // app.loading(false)
         },
     })
 }

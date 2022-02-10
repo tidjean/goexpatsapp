@@ -1,4 +1,4 @@
-var user = require('../services/user.js')
+var userService = require('../services/user.js')
 var app = getApp()
 
 Component({
@@ -35,7 +35,7 @@ Component({
         display(key) {
             if (key) {
                 var that = this
-                user.getUser(userData => {
+                userService.getUser(userData => {
                     if (userData.account == 'blacklisted') {
                         that.setData({
                             showModal: false
@@ -75,24 +75,34 @@ Component({
     },
     methods: {
         getUserProfile() {
+            console.log('11111')
             wx.getUserProfile({
                 desc: 'User infos',
                 success(d) {
-                    user.getUser(function (userData) {
-                        d.userInfo.code = userData.code
-                        user.createAccount(d.userInfo)
+                    var user = wx.getStorageSync('user') || null
+                    var code = user.code
+
+                    wx.setStorageSync('user', null)
+                    userService.login(function (userData) {
+                        console.log('+++++++++', userData, d)
+                        d.userInfo.code = code
+                        if (userData == null || userData.account != 'registered'){
+                            userService.createAccount(d.userInfo)
+                        }
                     })
                 },
             })
         },
         bindGetUserInfo: function (e) {
             app.loading()
-            app.user = null
+
+            wx.setStorageSync('user', null)
+
             if (e.detail.userInfo) {
-                user.getUser(function (userData) {
+                userService.getUser(function (userData) {
                     if (userData.account == 'noregistered') {
                         e.detail.userInfo.code = userData.code
-                        user.createAccount(e.detail.userInfo)
+                        userService.createAccount(e.detail.userInfo)
                     } else {
                         var page = getCurrentPages()[getCurrentPages().length - 1]
                         var url = '/' + page.route + '?'

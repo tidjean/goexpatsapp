@@ -1,21 +1,18 @@
 <view class="cu-card article no-card" bindtap="goTo">
     <view class="cu-item shadow">
         <view class="content">
-            <image src="{{art.medias[0]}}" mode="aspectFill"></image>
+            <image src="{{art.medias[0].src}}" mode="aspectFill" wx:if="{{art.medias[0].type == 'photo'}}"></image>
+            <video src="{{art.medias[0].src}}" wx:else></video>
             <view class="desc">
                 <view class="text-content">{{art.title}}</view>
                 <view>
                     <view class="text-gray text-sm  text-right " wx:if="{{art.likes > -1}}">
-                        <text class="cuIcon-attentionfill margin-lr-xs text-red"></text>
-                        {{art.hits}}
                         <text class="cuIcon-appreciatefill margin-lr-xs text-blue"></text>
                         {{art.likes}}
                         <text class="cuIcon-messagefill margin-lr-xs text-green"></text>
                         {{art.reviews}}
                     </view>
                     <view class="text-gray text-sm  text-right " wx:else>
-                        <text class="cuIcon-attentionfill margin-lr-xs text-red"></text>
-                        {{art.hits}}
                         <text class="cuIcon-messagefill margin-lr-xs text-green"></text>
                         {{art.reviews}}
                     </view>

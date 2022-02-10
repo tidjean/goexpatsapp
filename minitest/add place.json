@@ -1,10 +1,10 @@
 {
   "meta": {
-    "caseId": "703e677b-8ede-4f4f-a91d-31c6c7deec69",
+    "caseId": "ccb43f76-c4fc-404d-a8a1-a9444f9eb7fd",
     "caseName": "add place",
     "remarks": "",
     "version": "0.0.1",
-    "startTime": 1642387681822,
+    "startTime": 1644042396428,
     "endTime": 0,
     "appid": "wx57d2f234802d3fda"
   },
@@ -12,13 +12,15 @@
     "wxapplibVersion": "2.19.6",
     "openid": "o6zAJs5PbXZKgV8Ded5zgFi-7Atk",
     "entry": {
-      "path": "pages/index/index",
-      "query": "",
+      "path": "subpackage/addListing/addListing",
+      "query": "type=place",
       "scene": 1001
     },
     "maxWaitFor": 10000,
     "ignoreSelectors": [],
-    "recordAPIs": []
+    "recordAPIs": [
+      "request"
+    ]
   },
   "commands": [
     {
@@ -26,516 +28,161 @@
       "commandType": "operate",
       "command": "startRecord",
       "waitfor": 0,
-      "timeStamp": 1642387681822,
+      "timeStamp": 1644042396428,
       "desc": ""
     },
     {
-      "tagName": "button",
-      "command": "tap",
-      "target": "/menu/view[4]/view/view[2]/button",
-      "value": null,
-      "path": "pages/index/index",
-      "text": "",
-      "eventData": {
-        "detail": {},
-        "changedTouches": [
-          {
-            "clientX": 178.484375,
-            "clientY": 603.78125,
-            "pageX": 178.484375,
-            "pageY": 603.78125,
-            "radiusX": 11.5,
-            "radiusY": 11.5,
-            "screenX": 423.5,
-            "screenY": 750
-          }
-        ],
-        "touches": []
-      },
-      "targetCandidates": [
-        "/menu/view[4]/view/view[2]/button"
-      ],
-      "timeStamp": 8170,
-      "waitfor": 8170,
-      "desc": "",
-      "commandType": "operate",
-      "layer": "pageframe"
-    },
-    {
-      "tagName": "text",
-      "command": "tap",
-      "target": "/menu/view[2]/view/view[2]/view[1]/navigator/text",
-      "value": null,
-      "path": "pages/index/index",
-      "text": "",
-      "eventData": {
-        "detail": {},
-        "changedTouches": [
-          {
-            "clientX": 65.8515625,
-            "clientY": 282.5703125,
-            "pageX": 65.8515625,
-            "pageY": 282.5703125,
-            "radiusX": 11.5,
-            "radiusY": 11.5,
-            "screenX": 312,
-            "screenY": 432
-          }
-        ],
-        "touches": []
-      },
-      "targetCandidates": [
-        "/menu/view[2]/view/view[2]/view[1]/navigator/text"
-      ],
-      "timeStamp": 9755,
-      "waitfor": 1585,
-      "desc": "",
-      "commandType": "operate",
-      "layer": "pageframe"
-    },
-    {
-      "tagName": "input",
-      "command": "input",
-      "target": "/view/form/bulle/view[2]/view[1]/input",
-      "value": "test",
-      "childName": "input",
+      "tagName": "",
+      "command": "scroll",
+      "target": "/",
       "path": "subpackage/addListing/addListing",
-      "text": "",
-      "eventData": {},
-      "targetCandidates": [
-        "/view/form/bulle/view[2]/view[1]/input"
-      ],
-      "timeStamp": 15745,
-      "waitfor": 5760,
+      "eventData": {
+        "scrollDetail": {
+          "scrollTop": 581.5,
+          "scrollLeft": 0
+        }
+      },
+      "targetCandidates": [],
+      "timeStamp": 11166,
+      "waitfor": 10000,
       "desc": "",
       "commandType": "operate",
       "layer": "pageframe"
     },
     {
-      "tagName": "editor",
-      "command": "tap",
-      "target": "#editor",
-      "value": {
-        "html": "<p><br></p>",
-        "delta": {
-          "ops": [
-            {
-              "insert": "\n"
+      "layer": "appservice",
+      "command": "mock",
+      "rule": {
+        "ruleId": "a5edfd51-ea47-410a-8cc6-7862f40f967f",
+        "ruleName": "request index.php?option=com_goexpatsapi&object=user&action=get&session=033Y7i000CvugN1rsA300nK0Mq4Y7i05&api=tianjin",
+        "apiName": "request",
+        "enable": true,
+        "verifyFail": false,
+        "isOneTime": true,
+        "filterList": [
+          {
+            "propName": "url",
+            "propRegString": "https://dev.goexpats.com/index.php?option=com_goexpatsapi&object=user&action=get&session=033Y7i000CvugN1rsA300nK0Mq4Y7i05&api=tianjin",
+            "filterId": "1ee282bb-77a0-4530-9005-560fd139479d",
+            "matchType": "string",
+            "matchTypeLabel": "全匹配"
+          }
+        ],
+        "returnConfig": {
+          "returnType": "succ",
+          "generateType": "manual",
+          "manual": {
+            "succ": {
+              "resStr": "{\"data\":{\"success\":true,\"obj\":{\"uid\":\"3285\",\"email\":\"tidjean@hotmail.com\",\"name\":\"the tidjean\",\"username\":\"tidjean\",\"wechatId\":\"ocGwO0Zw5Kxa5pIefo8w5FUrnzGg\",\"account\":\"registered\",\"city\":\"tianjin\",\"cityDisplay\":\"Tianjin\",\"change\":0,\"userImg\":\"https://dev.goexpats.com/images/profile/3285.png?v=1\",\"isOwner\":1,\"hasBanner\":1,\"isAdmin\":true,\"isModerated\":false,\"fellowOfficialAccount\":true,\"group\":{\"8\":\"8\"},\"groups\":[],\"location\":{\"latitude\":31.22114,\"longitude\":121.54409,\"speed\":-1,\"accuracy\":65,\"altitude\":0,\"verticalAccuracy\":65,\"horizontalAccuracy\":65,\"errMsg\":\"getLocation:ok\"},\"session\":\"033Y7i000CvugN1rsA300nK0Mq4Y7i05\"}},\"header\":{\"Date\":\"Sat, 05 Feb 2022 06:26:48 GMT\",\"Server\":\"Apache/2.4.41 (Ubuntu)\",\"Set-Cookie\":\"92f52db3905ce10b32c3fbb948d34e0e=cjrpfdrp35r7cj3jvqg8ip5daa; path=/; HttpOnly\",\"Content-Length\":\"418\",\"Keep-Alive\":\"timeout=5, max=100\",\"Connection\":\"Keep-Alive\",\"Content-Type\":\"application/json; charset=utf8\"},\"statusCode\":200,\"cookies\":[\"92f52db3905ce10b32c3fbb948d34e0e=cjrpfdrp35r7cj3jvqg8ip5daa; path=/; HttpOnly\"],\"errMsg\":\"request:ok\"}"
+            },
+            "fail": {
+              "resStr": ""
             }
-          ]
+          }
         }
-      },
-      "path": "subpackage/addListing/addListing",
-      "text": "\n",
-      "eventData": {
-        "detail": {},
-        "changedTouches": [
+      }
+    },
+    {
+      "layer": "appservice",
+      "command": "mock",
+      "rule": {
+        "ruleId": "d51510a8-ab0b-4d4e-8334-9f2f437a6624",
+        "ruleName": "request index.php?option=com_goexpatsapi&object=place&action=getAllTags&code=ocGwO0Zw5Kxa5pIefo8w5FUrnzGg&session=033Y7i000CvugN1rsA300nK0Mq4Y7i05&api=tianjin",
+        "apiName": "request",
+        "enable": true,
+        "verifyFail": false,
+        "isOneTime": true,
+        "filterList": [
           {
-            "clientX": 98.67967224121094,
-            "clientY": 498.734375,
-            "pageX": 98.67967224121094,
-            "pageY": 498.734375,
-            "radiusX": 11.5,
-            "radiusY": 11.5,
-            "screenX": 344.5,
-            "screenY": 646
+            "propName": "url",
+            "propRegString": "https://dev.goexpats.com/index.php?option=com_goexpatsapi&object=place&action=getAllTags&code=ocGwO0Zw5Kxa5pIefo8w5FUrnzGg&session=033Y7i000CvugN1rsA300nK0Mq4Y7i05&api=tianjin",
+            "filterId": "4a6e0135-993b-46e2-8d54-599b1735a763",
+            "matchType": "string",
+            "matchTypeLabel": "全匹配"
           }
         ],
-        "touches": []
-      },
-      "targetCandidates": [
-        "#editor",
-        "editor.ql-container",
-        ".ql-container",
-        "/view/form/bulle/view[2]/view[3]/editor"
-      ],
-      "timeStamp": 17241,
-      "waitfor": 1496,
-      "desc": "",
-      "commandType": "operate",
-      "layer": "pageframe"
+        "returnConfig": {
+          "returnType": "succ",
+          "generateType": "manual",
+          "manual": {
+            "succ": {
+              "resStr": "{\"data\":{\"success\":true,\"obj\":[{\"id\":\"22\",\"text\":\"Restaurant Dining\",\"value\":\"restaurant\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"0\",\"subTags\":[{\"id\":\"63\",\"text\":\"Burger\",\"value\":\"burger\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"22\"},{\"id\":\"64\",\"text\":\"French\",\"value\":\"french\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"22\"},{\"id\":\"65\",\"text\":\"Mexican\",\"value\":\"mexican\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"22\"},{\"id\":\"66\",\"text\":\"Italian\",\"value\":\"italian\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"22\"},{\"id\":\"67\",\"text\":\"Spanish\",\"value\":\"spanish\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"22\"},{\"id\":\"68\",\"text\":\"German\",\"value\":\"german\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"22\"},{\"id\":\"69\",\"text\":\"Pizza\",\"value\":\"pizza\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"22\"},{\"id\":\"70\",\"text\":\"Chinese\",\"value\":\"chinese\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"22\"},{\"id\":\"71\",\"text\":\"Fusion\",\"value\":\"fusion\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"22\"},{\"id\":\"72\",\"text\":\"Western\",\"value\":\"western\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"22\"},{\"id\":\"80\",\"text\":\"BBQ Kebab\",\"value\":\"bbq-kebab\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"22\"},{\"id\":\"81\",\"text\":\"Steak House\",\"value\":\"steak-house\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"22\"},{\"id\":\"82\",\"text\":\"Asian General\",\"value\":\"asian\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"22\"},{\"id\":\"83\",\"text\":\"Vegetarian Only\",\"value\":\"vegetarian\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"22\"},{\"id\":\"84\",\"text\":\"Japanese\",\"value\":\"japanese\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"22\"},{\"id\":\"145\",\"text\":\"Thai\",\"value\":\"thai\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"22\"},{\"id\":\"146\",\"text\":\"Indian\",\"value\":\"indian\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"22\"},{\"id\":\"147\",\"text\":\"Korean\",\"value\":\"korean\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"22\"},{\"id\":\"148\",\"text\":\"Vietnamese\",\"value\":\"vietnamese\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"22\"},{\"id\":\"149\",\"text\":\"Outside Dining\",\"value\":\"outside-dinning\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"22\"},{\"id\":\"152\",\"text\":\"Vegetarian choices\",\"value\":\"vegetarian-choices\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"22\"},{\"id\":\"155\",\"text\":\"Bar Options\",\"value\":\"bar-options\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"22\"}]},{\"id\":\"23\",\"text\":\"Clubs Bars Drinks\",\"value\":\"nightlife\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"0\",\"subTags\":[{\"id\":\"73\",\"text\":\"Cocktail bar\",\"value\":\"cocktail-bar\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"23\"},{\"id\":\"74\",\"text\":\"Micro Brewery\",\"value\":\"micro-brewery\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"23\"},{\"id\":\"75\",\"text\":\"Wine bar\",\"value\":\"wine-bar\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"23\"},{\"id\":\"76\",\"text\":\"Student Bar\",\"value\":\"student-bar\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"23\"},{\"id\":\"77\",\"text\":\"Nightclub\",\"value\":\"nightclub\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"23\"},{\"id\":\"78\",\"text\":\"Live Music\",\"value\":\"live-music\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"23\"},{\"id\":\"79\",\"text\":\"Sports Bar\",\"value\":\"sports-bar\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"23\"},{\"id\":\"85\",\"text\":\"Tea Coffee House\",\"value\":\"tea-coffee-house\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"23\"},{\"id\":\"86\",\"text\":\"Karaoke\",\"value\":\"karaoke\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"23\"},{\"id\":\"151\",\"text\":\"Shisha\",\"value\":\"shisha\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"23\"},{\"id\":\"156\",\"text\":\"Food Options\",\"value\":\"food-options\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"23\"}]},{\"id\":\"24\",\"text\":\"Shopping & Fixing Services\",\"value\":\"shopping-services\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"0\",\"subTags\":[{\"id\":\"109\",\"text\":\"Flowers Plants Pets\",\"value\":\"flowers-plants-pets\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"24\"},{\"id\":\"110\",\"text\":\"Souvenirs\",\"value\":\"souvenirs\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"24\"},{\"id\":\"111\",\"text\":\"Sports goods\",\"value\":\"sports-goods\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"24\"},{\"id\":\"112\",\"text\":\"Shopping Malls\",\"value\":\"department-stores\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"24\"},{\"id\":\"113\",\"text\":\"Bike\",\"value\":\"bike\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"24\"},{\"id\":\"114\",\"text\":\"Video Games\",\"value\":\"video-games\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"24\"},{\"id\":\"115\",\"text\":\"Computer\",\"value\":\"computer\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"24\"},{\"id\":\"116\",\"text\":\"General Supermarket\",\"value\":\"supermarket\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"24\"},{\"id\":\"117\",\"text\":\"Imported Groceries & Supermarket\",\"value\":\"imported-groceries\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"24\"},{\"id\":\"118\",\"text\":\"Bread & Bakeries\",\"value\":\"bread\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"24\"},{\"id\":\"119\",\"text\":\"Fixing and reparation service\",\"value\":\"fixing-and-reparation-service\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"24\"},{\"id\":\"120\",\"text\":\"Fake & Cheap Market\",\"value\":\"fake-cheap-market\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"24\"},{\"id\":\"121\",\"text\":\"Mobile Phone\",\"value\":\"mobile-phone\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"24\"},{\"id\":\"150\",\"text\":\"Transportation Drivers\",\"value\":\"transportation-drivers\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"24\"}]},{\"id\":\"25\",\"text\":\"Residences Hotels\",\"value\":\"residences-hotels\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"0\",\"subTags\":[{\"id\":\"87\",\"text\":\"Compound \",\"value\":\"compound\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"25\"},{\"id\":\"88\",\"text\":\"Luxury Hotels\",\"value\":\"luxury-hotels\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"25\"},{\"id\":\"89\",\"text\":\"Serviced Appartment\",\"value\":\"serviced-appartment\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"25\"},{\"id\":\"90\",\"text\":\"Youth Hostels\",\"value\":\"youth-hostels\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"25\"}]},{\"id\":\"26\",\"text\":\"Leisure Activities\",\"value\":\"recreations-sports\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"0\",\"subTags\":[{\"id\":\"122\",\"text\":\"Skiing\",\"value\":\"skiing\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"26\"},{\"id\":\"123\",\"text\":\"Swimming\",\"value\":\"swimming\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"26\"},{\"id\":\"124\",\"text\":\"Football\",\"value\":\"football\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"26\"},{\"id\":\"125\",\"text\":\"Badminton\",\"value\":\"badmington\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"26\"},{\"id\":\"126\",\"text\":\"Tennis\",\"value\":\"tennis\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"26\"},{\"id\":\"127\",\"text\":\"Golf\",\"value\":\"golf\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"26\"},{\"id\":\"128\",\"text\":\"Martial arts\",\"value\":\"martial-arts\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"26\"},{\"id\":\"129\",\"text\":\"Yoga\",\"value\":\"yoga\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"26\"},{\"id\":\"130\",\"text\":\"Dance\",\"value\":\"dance\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"26\"},{\"id\":\"131\",\"text\":\"Bowling\",\"value\":\"bowling\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"26\"},{\"id\":\"132\",\"text\":\"Snooker\",\"value\":\"snooker\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"26\"},{\"id\":\"133\",\"text\":\"Ice Skating\",\"value\":\"ice-skating\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"26\"},{\"id\":\"134\",\"text\":\"Gym & Fitness\",\"value\":\"gym-fitness\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"26\"}]},{\"id\":\"27\",\"text\":\"Culture Art\",\"value\":\"culture-art\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"0\",\"subTags\":[{\"id\":\"140\",\"text\":\"Museum Art Gallery\",\"value\":\"museum-art-gallery\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"27\"},{\"id\":\"141\",\"text\":\"Movie Theater\",\"value\":\"movie-theater\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"27\"},{\"id\":\"142\",\"text\":\"Concert Hall\",\"value\":\"concert-hall\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"27\"},{\"id\":\"143\",\"text\":\"Traditional Art\",\"value\":\"traditional-art\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"27\"},{\"id\":\"144\",\"text\":\"Artist Studio\",\"value\":\"artist-studio\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"27\"}]},{\"id\":\"28\",\"text\":\"Beauty and Wellness\",\"value\":\"beauty-health\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"0\",\"subTags\":[{\"id\":\"97\",\"text\":\"Hair Salon\",\"value\":\"hair-salon\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"28\"},{\"id\":\"98\",\"text\":\"Beauty Parlor\",\"value\":\"beauty-parlor\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"28\"},{\"id\":\"99\",\"text\":\"Tattoo\",\"value\":\"tatoo\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"28\"},{\"id\":\"100\",\"text\":\"Dentist\",\"value\":\"dentist\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"28\"},{\"id\":\"101\",\"text\":\"Spa Massage\",\"value\":\"spa-massage\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"28\"},{\"id\":\"102\",\"text\":\"Hot springs\",\"value\":\"hot-springs\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"28\"},{\"id\":\"103\",\"text\":\"Traditional Chinese Massage\",\"value\":\"traditional-chinese-massage\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"28\"}]},{\"id\":\"29\",\"text\":\"Tourism Travel\",\"value\":\"tourism-travel\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"0\",\"subTags\":[{\"id\":\"135\",\"text\":\"Point Of Interest\",\"value\":\"point-of-interest\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"29\"},{\"id\":\"136\",\"text\":\"Park Garden\",\"value\":\"park\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"29\"},{\"id\":\"137\",\"text\":\"Bridge\",\"value\":\"bridge\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"29\"},{\"id\":\"138\",\"text\":\"Historical\",\"value\":\"historical\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"29\"},{\"id\":\"139\",\"text\":\"Travel agency\",\"value\":\"travel-agency\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"29\"},{\"id\":\"153\",\"text\":\"Zoo\",\"value\":\"zoo\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"29\"},{\"id\":\"154\",\"text\":\"Travel Facilities\",\"value\":\"travel-facilities\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"29\"}]},{\"id\":\"30\",\"text\":\"Education Schools\",\"value\":\"education-schools\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"0\",\"subTags\":[{\"id\":\"91\",\"text\":\"Study Chinese\",\"value\":\"study-chinese\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"30\"},{\"id\":\"92\",\"text\":\"International School\",\"value\":\"international-school\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"30\"},{\"id\":\"93\",\"text\":\"Kindergartens & Pre-Schools\",\"value\":\"kindergartens-pre-schools\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"30\"},{\"id\":\"94\",\"text\":\"Public University\",\"value\":\"public-university\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"30\"},{\"id\":\"95\",\"text\":\"Study Medicine\",\"value\":\"study-medicine\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"30\"},{\"id\":\"96\",\"text\":\"Private School\",\"value\":\"private-school\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"30\"}]},{\"id\":\"31\",\"text\":\"Community Religion\",\"value\":\"community-religion\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"0\",\"subTags\":[]},{\"id\":\"32\",\"text\":\"Governement Business\",\"value\":\"governement-business\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"0\",\"subTags\":[{\"id\":\"104\",\"text\":\"Chamber of commerce\",\"value\":\"chamber-of-commerce\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"32\"},{\"id\":\"105\",\"text\":\"Consultant\",\"value\":\"consultant\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"32\"},{\"id\":\"106\",\"text\":\"Lawyers\",\"value\":\"lawyers\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"32\"},{\"id\":\"107\",\"text\":\"Office Building/ Shared Office\",\"value\":\"office-building-shared-office\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"32\"},{\"id\":\"108\",\"text\":\"Relocation & Real Estate agents\",\"value\":\"relocation-real-estate-agents\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"32\"},{\"id\":\"157\",\"text\":\"Administrations\",\"value\":\"administrations\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"32\"},{\"id\":\"158\",\"text\":\"Exhibition Center\",\"value\":\"exhibition\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"32\"}]},{\"id\":\"33\",\"text\":\"Districts, Areas, Meeting Point\",\"value\":\"districts-areas\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"0\",\"subTags\":[]},{\"id\":\"60\",\"text\":\"Healthcare\",\"value\":\"healthcare\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"0\",\"subTags\":[{\"id\":\"159\",\"text\":\"Pediatric Clinic\",\"value\":\"pediatric-clinic\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"60\"},{\"id\":\"160\",\"text\":\"Chinese  Hospital\",\"value\":\"chinese-hospital\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"60\"},{\"id\":\"161\",\"text\":\"Chiropractor, Physio\",\"value\":\"chiropractor-physio\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"60\"},{\"id\":\"162\",\"text\":\"Traditional Chinese Medicine\",\"value\":\"traditional-chinese-medicine\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"60\"},{\"id\":\"163\",\"text\":\"Veterinarian\",\"value\":\"veterinarian\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"60\"},{\"id\":\"164\",\"text\":\"Western Hospital\",\"value\":\"western-hospital\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"60\"}]},{\"id\":\"61\",\"text\":\"Covid-19 Testing Center\",\"value\":\"covid-19-testing\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"0\",\"subTags\":[]},{\"id\":\"62\",\"text\":\"LIbraire\",\"value\":\"libraire\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"0\",\"subTags\":[]}]},\"header\":{\"Date\":\"Sat, 05 Feb 2022 06:26:50 GMT\",\"Server\":\"Apache/2.4.41 (Ubuntu)\",\"Set-Cookie\":\"92f52db3905ce10b32c3fbb948d34e0e=pt2tnhg4jvv6k407bppbr8hdmp; path=/; HttpOnly\",\"Keep-Alive\":\"timeout=5, max=99\",\"Connection\":\"Keep-Alive\",\"Transfer-Encoding\":\"chunked\",\"Content-Type\":\"application/json; charset=utf8\"},\"statusCode\":200,\"cookies\":[\"92f52db3905ce10b32c3fbb948d34e0e=pt2tnhg4jvv6k407bppbr8hdmp; path=/; HttpOnly\"],\"errMsg\":\"request:ok\"}"
+            },
+            "fail": {
+              "resStr": ""
+            }
+          }
+        }
+      }
     },
     {
-      "tagName": "",
-      "command": "scroll",
-      "target": "/",
-      "path": "subpackage/addListing/addListing",
-      "eventData": {
-        "scrollDetail": {
-          "scrollTop": 302,
-          "scrollLeft": 0
+      "layer": "appservice",
+      "command": "mock",
+      "rule": {
+        "ruleId": "00721174-4d13-427f-a84d-c73dd6a6633e",
+        "ruleName": "request index.php?option=com_goexpatsapi&object=place&action=getAllTags&code=ocGwO0Zw5Kxa5pIefo8w5FUrnzGg&session=033Y7i000CvugN1rsA300nK0Mq4Y7i05&api=tianjin1",
+        "apiName": "request",
+        "enable": true,
+        "verifyFail": false,
+        "isOneTime": true,
+        "filterList": [
+          {
+            "propName": "url",
+            "propRegString": "https://dev.goexpats.com/index.php?option=com_goexpatsapi&object=place&action=getAllTags&code=ocGwO0Zw5Kxa5pIefo8w5FUrnzGg&session=033Y7i000CvugN1rsA300nK0Mq4Y7i05&api=tianjin",
+            "filterId": "ca5db917-6f70-4995-b8a8-1f88f3c64460",
+            "matchType": "string",
+            "matchTypeLabel": "全匹配"
+          }
+        ],
+        "returnConfig": {
+          "returnType": "succ",
+          "generateType": "manual",
+          "manual": {
+            "succ": {
+              "resStr": "{\"data\":{\"success\":true,\"obj\":[{\"id\":\"22\",\"text\":\"Restaurant Dining\",\"value\":\"restaurant\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"0\",\"subTags\":[{\"id\":\"63\",\"text\":\"Burger\",\"value\":\"burger\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"22\"},{\"id\":\"64\",\"text\":\"French\",\"value\":\"french\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"22\"},{\"id\":\"65\",\"text\":\"Mexican\",\"value\":\"mexican\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"22\"},{\"id\":\"66\",\"text\":\"Italian\",\"value\":\"italian\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"22\"},{\"id\":\"67\",\"text\":\"Spanish\",\"value\":\"spanish\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"22\"},{\"id\":\"68\",\"text\":\"German\",\"value\":\"german\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"22\"},{\"id\":\"69\",\"text\":\"Pizza\",\"value\":\"pizza\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"22\"},{\"id\":\"70\",\"text\":\"Chinese\",\"value\":\"chinese\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"22\"},{\"id\":\"71\",\"text\":\"Fusion\",\"value\":\"fusion\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"22\"},{\"id\":\"72\",\"text\":\"Western\",\"value\":\"western\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"22\"},{\"id\":\"80\",\"text\":\"BBQ Kebab\",\"value\":\"bbq-kebab\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"22\"},{\"id\":\"81\",\"text\":\"Steak House\",\"value\":\"steak-house\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"22\"},{\"id\":\"82\",\"text\":\"Asian General\",\"value\":\"asian\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"22\"},{\"id\":\"83\",\"text\":\"Vegetarian Only\",\"value\":\"vegetarian\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"22\"},{\"id\":\"84\",\"text\":\"Japanese\",\"value\":\"japanese\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"22\"},{\"id\":\"145\",\"text\":\"Thai\",\"value\":\"thai\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"22\"},{\"id\":\"146\",\"text\":\"Indian\",\"value\":\"indian\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"22\"},{\"id\":\"147\",\"text\":\"Korean\",\"value\":\"korean\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"22\"},{\"id\":\"148\",\"text\":\"Vietnamese\",\"value\":\"vietnamese\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"22\"},{\"id\":\"149\",\"text\":\"Outside Dining\",\"value\":\"outside-dinning\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"22\"},{\"id\":\"152\",\"text\":\"Vegetarian choices\",\"value\":\"vegetarian-choices\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"22\"},{\"id\":\"155\",\"text\":\"Bar Options\",\"value\":\"bar-options\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"22\"}]},{\"id\":\"23\",\"text\":\"Clubs Bars Drinks\",\"value\":\"nightlife\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"0\",\"subTags\":[{\"id\":\"73\",\"text\":\"Cocktail bar\",\"value\":\"cocktail-bar\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"23\"},{\"id\":\"74\",\"text\":\"Micro Brewery\",\"value\":\"micro-brewery\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"23\"},{\"id\":\"75\",\"text\":\"Wine bar\",\"value\":\"wine-bar\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"23\"},{\"id\":\"76\",\"text\":\"Student Bar\",\"value\":\"student-bar\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"23\"},{\"id\":\"77\",\"text\":\"Nightclub\",\"value\":\"nightclub\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"23\"},{\"id\":\"78\",\"text\":\"Live Music\",\"value\":\"live-music\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"23\"},{\"id\":\"79\",\"text\":\"Sports Bar\",\"value\":\"sports-bar\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"23\"},{\"id\":\"85\",\"text\":\"Tea Coffee House\",\"value\":\"tea-coffee-house\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"23\"},{\"id\":\"86\",\"text\":\"Karaoke\",\"value\":\"karaoke\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"23\"},{\"id\":\"151\",\"text\":\"Shisha\",\"value\":\"shisha\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"23\"},{\"id\":\"156\",\"text\":\"Food Options\",\"value\":\"food-options\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"23\"}]},{\"id\":\"24\",\"text\":\"Shopping & Fixing Services\",\"value\":\"shopping-services\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"0\",\"subTags\":[{\"id\":\"109\",\"text\":\"Flowers Plants Pets\",\"value\":\"flowers-plants-pets\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"24\"},{\"id\":\"110\",\"text\":\"Souvenirs\",\"value\":\"souvenirs\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"24\"},{\"id\":\"111\",\"text\":\"Sports goods\",\"value\":\"sports-goods\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"24\"},{\"id\":\"112\",\"text\":\"Shopping Malls\",\"value\":\"department-stores\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"24\"},{\"id\":\"113\",\"text\":\"Bike\",\"value\":\"bike\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"24\"},{\"id\":\"114\",\"text\":\"Video Games\",\"value\":\"video-games\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"24\"},{\"id\":\"115\",\"text\":\"Computer\",\"value\":\"computer\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"24\"},{\"id\":\"116\",\"text\":\"General Supermarket\",\"value\":\"supermarket\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"24\"},{\"id\":\"117\",\"text\":\"Imported Groceries & Supermarket\",\"value\":\"imported-groceries\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"24\"},{\"id\":\"118\",\"text\":\"Bread & Bakeries\",\"value\":\"bread\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"24\"},{\"id\":\"119\",\"text\":\"Fixing and reparation service\",\"value\":\"fixing-and-reparation-service\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"24\"},{\"id\":\"120\",\"text\":\"Fake & Cheap Market\",\"value\":\"fake-cheap-market\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"24\"},{\"id\":\"121\",\"text\":\"Mobile Phone\",\"value\":\"mobile-phone\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"24\"},{\"id\":\"150\",\"text\":\"Transportation Drivers\",\"value\":\"transportation-drivers\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"24\"}]},{\"id\":\"25\",\"text\":\"Residences Hotels\",\"value\":\"residences-hotels\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"0\",\"subTags\":[{\"id\":\"87\",\"text\":\"Compound \",\"value\":\"compound\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"25\"},{\"id\":\"88\",\"text\":\"Luxury Hotels\",\"value\":\"luxury-hotels\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"25\"},{\"id\":\"89\",\"text\":\"Serviced Appartment\",\"value\":\"serviced-appartment\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"25\"},{\"id\":\"90\",\"text\":\"Youth Hostels\",\"value\":\"youth-hostels\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"25\"}]},{\"id\":\"26\",\"text\":\"Leisure Activities\",\"value\":\"recreations-sports\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"0\",\"subTags\":[{\"id\":\"122\",\"text\":\"Skiing\",\"value\":\"skiing\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"26\"},{\"id\":\"123\",\"text\":\"Swimming\",\"value\":\"swimming\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"26\"},{\"id\":\"124\",\"text\":\"Football\",\"value\":\"football\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"26\"},{\"id\":\"125\",\"text\":\"Badminton\",\"value\":\"badmington\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"26\"},{\"id\":\"126\",\"text\":\"Tennis\",\"value\":\"tennis\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"26\"},{\"id\":\"127\",\"text\":\"Golf\",\"value\":\"golf\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"26\"},{\"id\":\"128\",\"text\":\"Martial arts\",\"value\":\"martial-arts\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"26\"},{\"id\":\"129\",\"text\":\"Yoga\",\"value\":\"yoga\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"26\"},{\"id\":\"130\",\"text\":\"Dance\",\"value\":\"dance\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"26\"},{\"id\":\"131\",\"text\":\"Bowling\",\"value\":\"bowling\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"26\"},{\"id\":\"132\",\"text\":\"Snooker\",\"value\":\"snooker\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"26\"},{\"id\":\"133\",\"text\":\"Ice Skating\",\"value\":\"ice-skating\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"26\"},{\"id\":\"134\",\"text\":\"Gym & Fitness\",\"value\":\"gym-fitness\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"26\"}]},{\"id\":\"27\",\"text\":\"Culture Art\",\"value\":\"culture-art\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"0\",\"subTags\":[{\"id\":\"140\",\"text\":\"Museum Art Gallery\",\"value\":\"museum-art-gallery\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"27\"},{\"id\":\"141\",\"text\":\"Movie Theater\",\"value\":\"movie-theater\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"27\"},{\"id\":\"142\",\"text\":\"Concert Hall\",\"value\":\"concert-hall\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"27\"},{\"id\":\"143\",\"text\":\"Traditional Art\",\"value\":\"traditional-art\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"27\"},{\"id\":\"144\",\"text\":\"Artist Studio\",\"value\":\"artist-studio\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"27\"}]},{\"id\":\"28\",\"text\":\"Beauty and Wellness\",\"value\":\"beauty-health\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"0\",\"subTags\":[{\"id\":\"97\",\"text\":\"Hair Salon\",\"value\":\"hair-salon\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"28\"},{\"id\":\"98\",\"text\":\"Beauty Parlor\",\"value\":\"beauty-parlor\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"28\"},{\"id\":\"99\",\"text\":\"Tattoo\",\"value\":\"tatoo\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"28\"},{\"id\":\"100\",\"text\":\"Dentist\",\"value\":\"dentist\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"28\"},{\"id\":\"101\",\"text\":\"Spa Massage\",\"value\":\"spa-massage\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"28\"},{\"id\":\"102\",\"text\":\"Hot springs\",\"value\":\"hot-springs\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"28\"},{\"id\":\"103\",\"text\":\"Traditional Chinese Massage\",\"value\":\"traditional-chinese-massage\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"28\"}]},{\"id\":\"29\",\"text\":\"Tourism Travel\",\"value\":\"tourism-travel\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"0\",\"subTags\":[{\"id\":\"135\",\"text\":\"Point Of Interest\",\"value\":\"point-of-interest\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"29\"},{\"id\":\"136\",\"text\":\"Park Garden\",\"value\":\"park\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"29\"},{\"id\":\"137\",\"text\":\"Bridge\",\"value\":\"bridge\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"29\"},{\"id\":\"138\",\"text\":\"Historical\",\"value\":\"historical\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"29\"},{\"id\":\"139\",\"text\":\"Travel agency\",\"value\":\"travel-agency\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"29\"},{\"id\":\"153\",\"text\":\"Zoo\",\"value\":\"zoo\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"29\"},{\"id\":\"154\",\"text\":\"Travel Facilities\",\"value\":\"travel-facilities\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"29\"}]},{\"id\":\"30\",\"text\":\"Education Schools\",\"value\":\"education-schools\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"0\",\"subTags\":[{\"id\":\"91\",\"text\":\"Study Chinese\",\"value\":\"study-chinese\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"30\"},{\"id\":\"92\",\"text\":\"International School\",\"value\":\"international-school\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"30\"},{\"id\":\"93\",\"text\":\"Kindergartens & Pre-Schools\",\"value\":\"kindergartens-pre-schools\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"30\"},{\"id\":\"94\",\"text\":\"Public University\",\"value\":\"public-university\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"30\"},{\"id\":\"95\",\"text\":\"Study Medicine\",\"value\":\"study-medicine\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"30\"},{\"id\":\"96\",\"text\":\"Private School\",\"value\":\"private-school\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"30\"}]},{\"id\":\"31\",\"text\":\"Community Religion\",\"value\":\"community-religion\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"0\",\"subTags\":[]},{\"id\":\"32\",\"text\":\"Governement Business\",\"value\":\"governement-business\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"0\",\"subTags\":[{\"id\":\"104\",\"text\":\"Chamber of commerce\",\"value\":\"chamber-of-commerce\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"32\"},{\"id\":\"105\",\"text\":\"Consultant\",\"value\":\"consultant\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"32\"},{\"id\":\"106\",\"text\":\"Lawyers\",\"value\":\"lawyers\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"32\"},{\"id\":\"107\",\"text\":\"Office Building/ Shared Office\",\"value\":\"office-building-shared-office\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"32\"},{\"id\":\"108\",\"text\":\"Relocation & Real Estate agents\",\"value\":\"relocation-real-estate-agents\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"32\"},{\"id\":\"157\",\"text\":\"Administrations\",\"value\":\"administrations\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"32\"},{\"id\":\"158\",\"text\":\"Exhibition Center\",\"value\":\"exhibition\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"32\"}]},{\"id\":\"33\",\"text\":\"Districts, Areas, Meeting Point\",\"value\":\"districts-areas\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"0\",\"subTags\":[]},{\"id\":\"60\",\"text\":\"Healthcare\",\"value\":\"healthcare\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"0\",\"subTags\":[{\"id\":\"159\",\"text\":\"Pediatric Clinic\",\"value\":\"pediatric-clinic\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"60\"},{\"id\":\"160\",\"text\":\"Chinese  Hospital\",\"value\":\"chinese-hospital\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"60\"},{\"id\":\"161\",\"text\":\"Chiropractor, Physio\",\"value\":\"chiropractor-physio\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"60\"},{\"id\":\"162\",\"text\":\"Traditional Chinese Medicine\",\"value\":\"traditional-chinese-medicine\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"60\"},{\"id\":\"163\",\"text\":\"Veterinarian\",\"value\":\"veterinarian\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"60\"},{\"id\":\"164\",\"text\":\"Western Hospital\",\"value\":\"western-hospital\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"60\"}]},{\"id\":\"61\",\"text\":\"Covid-19 Testing Center\",\"value\":\"covid-19-testing\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"0\",\"subTags\":[]},{\"id\":\"62\",\"text\":\"LIbraire\",\"value\":\"libraire\",\"icone\":null,\"category\":\"place\",\"city\":\"\",\"parent_id\":\"0\",\"subTags\":[]}]},\"header\":{\"Date\":\"Sat, 05 Feb 2022 06:26:50 GMT\",\"Server\":\"Apache/2.4.41 (Ubuntu)\",\"Set-Cookie\":\"92f52db3905ce10b32c3fbb948d34e0e=re46ac2egjgfhavt9hqs57qnl2; path=/; HttpOnly\",\"Keep-Alive\":\"timeout=5, max=98\",\"Connection\":\"Keep-Alive\",\"Transfer-Encoding\":\"chunked\",\"Content-Type\":\"application/json; charset=utf8\"},\"statusCode\":200,\"cookies\":[\"92f52db3905ce10b32c3fbb948d34e0e=re46ac2egjgfhavt9hqs57qnl2; path=/; HttpOnly\"],\"errMsg\":\"request:ok\"}"
+            },
+            "fail": {
+              "resStr": ""
+            }
+          }
         }
-      },
-      "targetCandidates": [],
-      "timeStamp": 21305,
-      "waitfor": 4064,
-      "desc": "",
-      "commandType": "operate",
-      "layer": "pageframe"
-    },
-    {
-      "tagName": "",
-      "command": "scroll",
-      "target": "/",
-      "path": "subpackage/addListing/addListing",
-      "eventData": {
-        "scrollDetail": {
-          "scrollTop": 303,
-          "scrollLeft": 0
-        }
-      },
-      "targetCandidates": [],
-      "timeStamp": 21491,
-      "waitfor": 186,
-      "desc": "",
-      "commandType": "operate",
-      "layer": "pageframe"
-    },
-    {
-      "tagName": "",
-      "command": "scroll",
-      "target": "/",
-      "path": "subpackage/addListing/addListing",
-      "eventData": {
-        "scrollDetail": {
-          "scrollTop": 516,
-          "scrollLeft": 0
-        }
-      },
-      "targetCandidates": [],
-      "timeStamp": 22354,
-      "waitfor": 863,
-      "desc": "",
-      "commandType": "operate",
-      "layer": "pageframe"
+      }
     },
     {
       "tagName": "view",
       "command": "tap",
-      "target": "/view/form/view[2]/view/view/radio-group/view/view[1]/label/view",
+      "target": "/view/form/view[2]/modal/view/view/view[2]/view/radio-group/view/view[6]/label/view",
       "value": null,
       "path": "subpackage/addListing/addListing",
-      "text": "Restaurant Dining",
+      "text": "Culture Art",
       "eventData": {
         "detail": {},
         "changedTouches": [
           {
-            "clientX": 248.17970275878906,
-            "clientY": 171.4609375,
-            "pageX": 248.17970275878906,
-            "pageY": 687.4609375,
+            "clientX": 120.39842987060547,
+            "clientY": 327.015625,
+            "pageX": 120.39842987060547,
+            "pageY": 908.515625,
             "radiusX": 11.5,
             "radiusY": 11.5,
-            "screenX": 492.5,
-            "screenY": 322
+            "screenX": 130,
+            "screenY": 476
           }
         ],
         "touches": []
       },
       "targetCandidates": [
-        "/view/form/view[2]/view/view/radio-group/view/view[1]/label/view"
+        "/view/form/view[2]/modal/view/view/view[2]/view/radio-group/view/view[6]/label/view"
       ],
-      "timeStamp": 27308,
-      "waitfor": 4954,
+      "timeStamp": 16109,
+      "waitfor": 4943,
       "desc": "",
       "commandType": "operate",
       "layer": "pageframe"
     },
     {
-      "tagName": "view",
-      "command": "tap",
-      "target": "/view/form/view[2]/bulle[1]/view[2]/view[2]/view[10]",
-      "value": null,
-      "path": "subpackage/addListing/addListing",
-      "text": "Western",
-      "eventData": {
-        "detail": {},
-        "changedTouches": [
-          {
-            "clientX": 203.22657775878906,
-            "clientY": 482.0703125,
-            "pageX": 203.22657775878906,
-            "pageY": 998.0703125,
-            "radiusX": 11.5,
-            "radiusY": 11.5,
-            "screenX": 448,
-            "screenY": 629.5
-          }
-        ],
-        "touches": []
-      },
-      "targetCandidates": [
-        "/view/form/view[2]/bulle[1]/view[2]/view[2]/view[10]"
-      ],
-      "timeStamp": 29095,
-      "waitfor": 1787,
-      "desc": "",
-      "commandType": "operate",
-      "layer": "pageframe"
-    },
-    {
-      "tagName": "",
-      "command": "scroll",
-      "target": "/",
-      "path": "subpackage/addListing/addListing",
-      "eventData": {
-        "scrollDetail": {
-          "scrollTop": 724.5,
-          "scrollLeft": 0
-        }
-      },
-      "targetCandidates": [],
-      "timeStamp": 29890,
-      "waitfor": 795,
-      "desc": "",
-      "commandType": "operate",
-      "layer": "pageframe"
-    },
-    {
-      "tagName": "switch",
-      "command": "tap",
-      "target": "/view/form/view[2]/bulle[2]/view[2]/view[1]/switch",
-      "value": null,
-      "childName": "switchInput",
-      "path": "subpackage/addListing/addListing",
-      "text": "",
-      "eventData": {
-        "detail": {},
-        "changedTouches": [
-          {
-            "clientX": 310.29693603515625,
-            "clientY": 468.4296875,
-            "pageX": 310.29693603515625,
-            "pageY": 1192.9296875,
-            "radiusX": 11.5,
-            "radiusY": 11.5,
-            "screenX": 554,
-            "screenY": 616
-          }
-        ],
-        "touches": []
-      },
-      "targetCandidates": [
-        "/view/form/view[2]/bulle[2]/view[2]/view[1]/switch"
-      ],
-      "timeStamp": 31445,
-      "waitfor": 1555,
-      "desc": "",
-      "commandType": "operate",
-      "layer": "pageframe"
-    },
-    {
-      "tagName": "button",
-      "command": "tap",
-      "target": "button.cu-btn.round.bg-blue.response",
-      "value": null,
-      "path": "subpackage/addListing/addListing",
-      "text": "Next\n1/2",
-      "eventData": {
-        "detail": {},
-        "changedTouches": [
-          {
-            "clientX": 197.16404724121094,
-            "clientY": 614.390625,
-            "pageX": 197.16404724121094,
-            "pageY": 1338.890625,
-            "radiusX": 11.5,
-            "radiusY": 11.5,
-            "screenX": 442,
-            "screenY": 760.5
-          }
-        ],
-        "touches": []
-      },
-      "targetCandidates": [
-        "button.cu-btn.round.bg-blue.response",
-        ".cu-btn.round.bg-blue.response",
-        "/view/form/view[3]/button"
-      ],
-      "timeStamp": 32582,
-      "waitfor": 1137,
-      "desc": "",
-      "commandType": "operate",
-      "layer": "pageframe"
-    },
-    {
-      "tagName": "input",
-      "command": "input",
-      "target": "/view/bulle[2]/view[2]/view[2]/input",
-      "value": "dfsf",
-      "childName": "input",
-      "path": "subpackage/addListing/place3",
-      "text": "",
-      "eventData": {},
-      "targetCandidates": [
-        "/view/bulle[2]/view[2]/view[2]/input"
-      ],
-      "timeStamp": 36447,
-      "waitfor": 3480,
-      "desc": "",
-      "commandType": "operate",
-      "layer": "pageframe"
-    },
-    {
-      "tagName": "input",
-      "command": "input",
-      "target": "/view/bulle[2]/view[2]/view[4]/input",
-      "value": "sfdsf",
-      "childName": "input",
-      "path": "subpackage/addListing/place3",
-      "text": "",
-      "eventData": {},
-      "targetCandidates": [
-        "/view/bulle[2]/view[2]/view[4]/input"
-      ],
-      "timeStamp": 38504,
-      "waitfor": 1689,
-      "desc": "",
-      "commandType": "operate",
-      "layer": "pageframe"
-    },
-    {
-      "tagName": "text",
-      "command": "tap",
-      "target": "/view/view[1]/button/ln/text",
-      "value": null,
-      "childName": "main",
-      "path": "subpackage/addListing/place3",
-      "text": "Add a place",
-      "eventData": {
-        "detail": {},
-        "changedTouches": [
-          {
-            "clientX": 159.2890625,
-            "clientY": 583.078125,
-            "pageX": 159.2890625,
-            "pageY": 583.078125,
-            "radiusX": 11.5,
-            "radiusY": 11.5,
-            "screenX": 404.5,
-            "screenY": 729.5
-          }
-        ],
-        "touches": []
-      },
-      "targetCandidates": [
-        "/view/view[1]/button/ln/text"
-      ],
-      "timeStamp": 40468,
-      "waitfor": 1964,
-      "desc": "",
-      "commandType": "operate",
-      "layer": "pageframe"
-    },
-    {
-      "tagName": "text",
-      "command": "tap",
-      "target": "text.cuIcon-homefill",
-      "value": null,
-      "path": "subpackage/addListing/marketing",
-      "text": "",
-      "eventData": {
-        "detail": {},
-        "changedTouches": [
-          {
-            "clientX": 81.0078125,
-            "clientY": 41.15625,
-            "pageX": 81.0078125,
-            "pageY": 41.15625,
-            "radiusX": 11.5,
-            "radiusY": 11.5,
-            "screenX": 327,
-            "screenY": 193
-          }
-        ],
-        "touches": []
-      },
-      "targetCandidates": [
-        "text.cuIcon-homefill",
-        ".cuIcon-homefill",
-        "/cu-custom/view/view/view[1]/text[3]"
-      ],
-      "timeStamp": 44916,
-      "waitfor": 4448,
-      "desc": "",
-      "commandType": "operate",
-      "layer": "pageframe"
-    },
-    {
-      "tagName": "",
-      "command": "scroll",
-      "target": "/",
-      "path": "pages/index/index",
-      "eventData": {
-        "scrollDetail": {
-          "scrollTop": 236,
-          "scrollLeft": 0
-        }
-      },
-      "targetCandidates": [],
-      "timeStamp": 48574,
-      "waitfor": 3658,
-      "desc": "",
-      "commandType": "operate",
-      "layer": "pageframe"
-    },
-    {
-      "tagName": "",
-      "command": "scroll",
-      "target": "/",
-      "path": "pages/index/index",
-      "eventData": {
-        "scrollDetail": {
-          "scrollTop": 237,
-          "scrollLeft": 0
-        }
-      },
-      "targetCandidates": [],
-      "timeStamp": 48729,
-      "waitfor": 155,
-      "desc": "",
-      "commandType": "operate",
-      "layer": "pageframe"
-    },
-    {
-      "tagName": "",
-      "command": "scroll",
-      "target": "/",
-      "path": "pages/index/index",
-      "eventData": {
-        "scrollDetail": {
-          "scrollTop": 465,
-          "scrollLeft": 0
-        }
-      },
-      "targetCandidates": [],
-      "timeStamp": 50114,
-      "waitfor": 1385,
-      "desc": "",
-      "commandType": "operate",
-      "layer": "pageframe"
-    },
-    {
-      "tagName": "",
-      "command": "scroll",
-      "target": "/",
-      "path": "pages/index/index",
-      "eventData": {
-        "scrollDetail": {
-          "scrollTop": 748,
-          "scrollLeft": 0
-        }
-      },
-      "targetCandidates": [],
-      "timeStamp": 50879,
-      "waitfor": 765,
-      "desc": "",
-      "commandType": "operate",
-      "layer": "pageframe"
-    },
-    {
-      "timeStamp": 53601,
-      "waitfor": 2722,
+      "timeStamp": 61314,
+      "waitfor": 10000,
       "desc": "",
       "layer": "tool",
       "commandType": "operate",

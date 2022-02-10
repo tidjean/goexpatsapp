@@ -18,9 +18,11 @@
 			<swiper class="screen-swiper  square-dot" indicator-dots="true" indicator-color="#fff"
 				indicator-active-color="#ccc">
 				<swiper-item wx:for="{{art.medias}}" wx:for-item="media" wx:key="*this" data-index="{{index}}">
-					<image lazy-load class="imagesR" mode="aspectFill" src="{{media.src}}" wx:if="{{media.type == 'photo'}}"></image>
-					<video class="imagesR" src="{{media.src}}" autoplay muted loop
-					show-progress="{{false}}" show-center-play-btn="{{false}}" show-play-btn="{{false}}" show-fullscreen-btn="{{false}}" wx:else></video>
+					<image lazy-load class="imagesR" mode="aspectFill" src="{{media.src}}"
+						wx:if="{{media.type == 'photo'}}"></image>
+					<video class="imagesR" src="{{media.src}}" autoplay muted loop show-progress="{{false}}"
+						show-center-play-btn="{{false}}" show-play-btn="{{false}}" show-fullscreen-btn="{{false}}"
+						wx:else></video>
 				</swiper-item>
 			</swiper>
 		</view>
@@ -35,24 +37,24 @@
 							<view
 								style="text-align: center;font-size: 23px;color: rgb(255, 255, 255);box-sizing: border-box;"
 								powered-by="xiumi.us">
-								<p style="margin: 0px;padding: 0px;box-sizing: border-box;"><span style="font-size: 20px;">{{art.dateIcone.day}}</span></p>
+								<p style="margin: 0px;padding: 0px;box-sizing: border-box;"><span
+										style="font-size: 20px;">{{art.dateIcone.day}}</span></p>
 							</view>
 						</view>
 					</view>
 					<view style="text-align: right;box-sizing: border-box;">
 						<view
 							style="display: inline-block;width: 85%;vertical-align: top;border-width: 0px 1px 1px;border-radius: 0px 0px 10px 10px;border-style: solid;border-color: rgb(131, 131, 131);box-sizing: border-box;">
-							<view style="text-align: justify;font-size: 18px;box-sizing: border-box;" >
+							<view style="text-align: justify;font-size: 18px;box-sizing: border-box;">
 								<view class="dayMonth">{{art.dateIcone.month}}</view>
 							</view>
 						</view>
 					</view>
 				</view>
 				<view class="content padding-left">
-					<view class="text-grey ">
-						<text class="number" wx:if="{{number > 0}}">{{number}}
-						</text>
-						{{art.title}}
+					<view class="text-grey">
+						<text class="number" wx:if="{{number > 0}}">{{number}}</text>
+						<text class="text-cut">{{art.title}}</text>
 					</view>
 					<ln key="COMMON_SHARE" catchtap="share" class="cuIcon-share cu-btn padding-sm radius fr text-gray">
 					</ln>

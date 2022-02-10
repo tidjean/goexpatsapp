@@ -108,13 +108,14 @@ function moderationReply(id, fnExec = function () {}) {
     })
 }
 
-function vote(id, status) {
+function vote(id, status, fnExec = ()=>{}) {
     app.callApi({
         url: 'object=review&action=vote&status=' + status + '&id=' + id,
         success: function (res) {
             if (!res.data.success) {
                 app.modalError(res.data.message)
-            } 
+            }
+            fnExec(res.data.success)
         }
     })
 }

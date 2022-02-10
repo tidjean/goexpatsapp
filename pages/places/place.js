@@ -200,11 +200,14 @@ Page({
             url: '../page/iframe?url=' + url
         })
     },
-    getPlace: function (id) {
+    getPlace: function (id = 0) {
         var that = this
+        if (id == 0) {
+            id = that.data.place.id
+        }
         placeService.getPlace(id, place => {
             place.old_events3 = place.old_events.slice(0, 1)
-            place.owner = (that.data.place.created_by == that.data.user.uid) ? 1 : 0
+            place.owner = (place.created_by == that.data.user.uid) ? 1 : 0
             that.setData({
                 place: place,
                 id: id
@@ -229,7 +232,9 @@ Page({
             app.loading(false)
 
             let i = 0
-            numDH()
+            if (that.data.visiteTotal != that.data.place.hits - 1) {
+                numDH()
+            }
 
             function numDH() {
                 if (i < 200) {
@@ -283,8 +288,6 @@ Page({
                     }
                 }, 500);
             })
-
-
             that.collapse()
         })
     },
@@ -393,20 +396,8 @@ Page({
             } else {
                 app.callApi({
                     url: 'object=place&action=planningGo&id=' + that.data.place.id,
-                    success: function (res) {
-                        app.callApi({
-                            url: 'object=place&action=getPlanningGoApi&id=' + that.data.place.id,
-                            success: function (r) {
-                                var place = that.data.place
-                                place.userComming = r.data.obj.userComming;
-                                place.IUserComming = r.data.obj.IUserComming;
-                                that.setData({
-                                    place,
-                                    likeCount: place.userComming.length
-                                })
-                                app.loading(false)
-                            },
-                        })
+                    success: function () {
+                        that.getPlace(that.data.place.id)
                     },
                 })
             }
@@ -593,7 +584,7 @@ Page({
 
         if (that.data.shareCard != '') {
             path = that.data.shareCard.path
-            title = 'Review for : ' + that.data.place.title
+            title = that.data.shareCard.title
             imageUrl = that.data.shareCard.image
         }
 

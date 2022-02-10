@@ -40,9 +40,13 @@
 					<view class="text-gray text-sm flex justify-between">
 						<view class="text-grey">{{art.date}}</view>
 						<view class="text-gray text-sm">
-							<text class="cuIcon-attentionfill margin-lr-xs text-red"></text> {{art.hits}}
+							<text class="cuIcon-attentionfill margin-lr-xs text-red" wx:if="{{art.hits != false}}">
+								<text class="text-gray">{{art.hits}}</text>
+							</text>
+							<text class="cuIcon-messagefill margin-lr-xs text-green">
+								<text class="text-gray">{{art.reviews}}</text>
+							</text>
 							<ln key="COMMON_SHARE" catchtap="share" class="cuIcon-share cu-btn padding-sm radius"></ln>
-							<!-- <text class="cuIcon-messagefill margin-lr-xs text-green"></text> {{art.reviews}} -->
 						</view>
 					</view>
 				</view>

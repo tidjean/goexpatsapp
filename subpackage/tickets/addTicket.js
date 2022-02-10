@@ -12,15 +12,15 @@ Page({
      * Page initial data
      */
     data: {
+        CustomBar: app.globalData.CustomBar,
         ticket: {
             type: '',
             title: '',
             expire: '',
             conditions: '',
             point_toget: '',
-            price: 0,
+            price: null,
             image: '',
-            ticket_qttperuser: -1,
             listing: {
                 title: 'Preview'
             }
@@ -112,7 +112,7 @@ Page({
         })
 
         if (field == 'price') {
-            ticket.price = v * 100
+            // ticket.price = v * 100
         }
         if (field == 'price' || field == 'point_toget') {
             return {
@@ -162,12 +162,22 @@ Page({
     },
     search(e) {
         var that = this
+        var timesearch = Date.now()
+        that.setData({
+            searching: true,
+            timesearch
+        })
         listingService.search(e.detail.value, results => {
             var r = results['places'].concat(results['events']).concat(results['classifieds']).concat(results['articles'])
             that.setData({
                 results: r,
                 query: e.detail.value
             })
+            if (this.data.timesearch == timesearch) {
+                that.setData({
+                    searching: false
+                })
+            }
         })
     },
     selectListing(e) {
@@ -241,11 +251,11 @@ Page({
             } else {
                 app.loading()
 
-                if (ticket.price > 0) {
-                    ticket.price = ticket.price / 100
-                }
+                // if (ticket.price > 0) {
+                //     ticket.price = ticket.price / 100
+                // }
 
-                if (typeof that.data.listing != 'undefined' && typeof that.data.listing.id != 'undefined'){
+                if (typeof that.data.listing != 'undefined' && typeof that.data.listing.id != 'undefined') {
                     ticket.related_entry = that.data.listing.id
                 }
 
@@ -282,12 +292,13 @@ Page({
         })
 
         //get the matrix information
-        if (typeof options.id != 'undefined'){
+        if (typeof options.id != 'undefined') {
             ticketService.get(options.id, true, ticket => {
                 ticket.nb = 1
+                ticket.price = ticket.price / 100
                 that.setData({
                     ticket,
-                    displayContent:false
+                    displayContent: false
                 })
             })
         }

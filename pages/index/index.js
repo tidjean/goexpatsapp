@@ -42,10 +42,13 @@ Page({
         var that = this
         var api = e.currentTarget.dataset.api
         var showMOdalMoving = !wx.getStorageSync('askAgain') || false
-        if (typeof that.data.user.account != 'undefined' && that.data.user.account == 'registered' && api != that.data.user.city) {
+        console.log(showMOdalMoving, !wx.getStorageSync('askAgain'))
+        if (typeof that.data.user.account != 'undefined'
+         && that.data.user.account == 'registered' && api != that.data.user.city) {
             if (showMOdalMoving) {
                 that.setData({
                     newCity: e.currentTarget.dataset.api,
+                    newCityD: e.currentTarget.dataset.api.charAt(0).toUpperCase() + e.currentTarget.dataset.api.slice(1),
                     showMovingModal: true,
                     showAppsB: false
                 })
@@ -72,10 +75,12 @@ Page({
                 duration: 2000,
                 mask: false,
             })
-            app.user.city = that.data.newCity
-            app.user.cityDisplay = that.data.newCity
 
-            wx.setStorageSync('user', app.user)
+            var user = wx.getStorageSync('user') || null
+            user.city = that.data.newCity
+            user.cityDisplay = that.data.newCity.charAt(0).toUpperCase() + that.data.newCity.slice(1)
+            wx.setStorageSync('user', user)
+
             app.loading()
             app.changeAPI(that.data.newCity)
         })
@@ -186,8 +191,9 @@ Page({
                             loading: false
                         })
                         that.getFeed()
+
                         app.callApi({
-                            url: 'object=ticket&action=getFeedTicket&id=' + userData.uid,
+                            url: 'object=ticket&action=getFeedTicket',
                             success: function (res) {
                                 that.setData({
                                     coupons: res.data.obj
@@ -209,6 +215,12 @@ Page({
                         })
                     }
                 }
+            })
+
+            user.getArticlesUnread(nb => {
+                that.setData({
+                    nbArticle:nb
+                })
             })
         }
     },

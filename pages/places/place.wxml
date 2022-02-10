@@ -24,13 +24,13 @@
          </view>
      </view>
      <view style="width:100%" wx:if="{{place.medias.length}}" class="showPicture">
-         <swiper autoplay class="cover_picture_swiper  screen-swiper square-dot" autoplay circular interval="8000"
-             duration="750" indicator-dots="true" easing-function="easeInOutCubic">
+         <swiper autoplay class="cover_picture_swiper  screen-swiper square-dot" au1toplay circular interval="8000"
+             duration="750" indicator-dots="true" easing-function="easeInOutCubic" indicator-color="white" indicator-active-color="white">
              <swiper-item wx:for="{{place.medias}}" wx:key='$index' wx:for-item="media" bindtap="showPicture"
                  data-index="{{index}}">
                  <view
-                     style="background: url({{media.src}});background-size: cover;background-repeat: no-repeat;background-position: center; background-color: #f4f4f4;"
                      wx:if="{{media.type == 'photo'}}">
+                     <image src="{{media.src}}" mode="aspectFill" class="bg-black"></image>
                  </view>
                  <video src="{{media.src}}" wx:else class="videoSwiper" autoplay muted loop show-progress="{{false}}"
                      show-center-play-btn="{{false}}" show-play-btn="{{false}}" show-fullscreen-btn="{{false}}"></video>
@@ -45,17 +45,6 @@
 
          <bulle>
              <view class="flex text-center text-grey bg-white">
-                 <view class="flex flex-sub flex-direction solid-right">
-                     <view class="text-xxl text-red">
-                         <text class="cuIcon-attentionfill margin-lr-xs"></text>
-                     </view>
-                     <view>
-                         {{visiteTotal}}
-                     </view>
-                     <view>
-                         <ln key="COMMON_VIEWS"></ln>
-                     </view>
-                 </view>
                  <view class="flex flex-sub flex-direction solid-right" bindtap="planningGo">
                      <view class="text-xxl text-blue">
                          <text

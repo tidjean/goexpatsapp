@@ -29,14 +29,23 @@
     </bulle>
     <bulle title1="Review:" wx:else>
 
-        <view class="cu-modal {{displayContent?'show':''}}" style="top:{{CustomBar}}px;">
-            <view class="cu-dialog margin-bottom margin-top-xl" catchtap>
+        <view class="cu-modal {{displayContent?'show':''}}">
+            <view class="cu-dialog margin-bottom margin-top-xl"
+                style="top:{{CustomBar}}px;position:absolute;left:10px; right:10px;" catchtap>
                 <view class="cu-bar bg-blue">
                     <view class="search-form round">
                         <text class="cuIcon-search"></text>
                         <input type="text" class="text-left" placeholder="Search" confirm-type="search"
-                            bindconfirm="search"></input>
+                            bindinput="search" bindconfirm="search" focus="{{displayContent}}">
+                        <image wx:if="{{searching}}" src='/pictures/loader2.svg' class='eventLoading' mode='aspectFit'>
+                        </image>
+                        </input>
                     </view>
+                    <view class="action">
+                        <button class="cu-btn bg-green shadow-blur round margin-right"><ln key="SEARCH_SEARCH"></ln></button>
+                    </view>
+                </view>
+                <view class="cu-load bg-grey loadingFeed">
                 </view>
                 <view class="cu-list menu text-left" wx:if="{{!results || results.length == 0}}">
                     <view class="cu-item">
@@ -79,13 +88,20 @@
 
     <bulle title1="ADDLISTING_EVENT_LOCATION" wx:if="{{s.type == 'event'}}">
 
-        <view class="cu-modal {{displayContent?'show':''}}" style="top:{{CustomBar}}px;">
-            <view class="cu-dialog margin-bottom margin-top-xl" catchtap>
-                <view class="cu-bar bg-blue">
+        <view class="cu-modal {{displayContent?'show':''}}">
+            <view class="cu-dialog margin-bottom margin-top-xl"
+                style="top:{{CustomBar}}px;position:absolute;left:10px; right:10px;" catchtap>
+                <view class="cu-bar search bg-blue">
                     <view class="search-form round">
                         <text class="cuIcon-search"></text>
                         <input type="text" class="text-left" placeholder="{{ln.ADD_LISTING_SEARCH_PLACEHOLDER}}"
-                            confirm-type="searchPlace" bindconfirm="searchPlace"></input>
+                            confirm-type="search" bindconfirm="searchPlace" bindinput="searchPlace" auto-focus>
+                        <image wx:if="{{searching}}" src='/pictures/loader2.svg' class='eventLoading' mode='aspectFit'>
+                        </image>
+                        </input>
+                    </view>
+                    <view class="action">
+                        <button class="cu-btn bg-green shadow-blur round margin-right"><ln key="SEARCH_SEARCH"></ln></button>
                     </view>
                 </view>
                 <view class="cu-list menu-avatar text-left">
@@ -96,17 +112,24 @@
                             <ln data-action="online" key="ADDLISTING_ONLINE_EVENT"></ln>
                         </view>
                     </view>
+                    <view class="cu-item  solid-right" catchtap="createPlace" data-val="online">
+                        <view class="cu-avatar radius margin-left cuIcon-add text-blue">
+                        </view>
+                        <view class="content text-gray">
+                            <ln data-action="online" key="ADDLISTING_CREATE_LOCATION"></ln>
+                        </view>
+                    </view>
                     <view class="cu-item" wx:for="{{results}}" wx:key="*this" catchtap="selectListing"
                         data-val="{{item}}">
                         <view class="cu-avatar radius margin-left"
                             style="background-image:url({{item.medias[0].src}});">
                         </view>
                         <view class="content">
-                            <text class="text-gray"> {{item.title}}</text>
+                            <text class="text-gray">{{item.title}}</text>
                         </view>
                     </view>
                 </view>
-                <view class="cu-list menu text-left">
+                <!-- <view class="cu-list menu text-left">
                     <view class="cu-item">
                         <view class="content">
                             <button class="cu-btn round bg-blue response" bindtap="createPlace">
@@ -114,7 +137,7 @@
                             </button>
                         </view>
                     </view>
-                </view>
+                </view> -->
             </view>
         </view>
         <view class="cu-list  menu-avatar text-left" id="place">
@@ -141,7 +164,7 @@
             <view class="cu-form-group" wx:if="{{s.type != 'review'}}">
                 <input placeholder="{{ln.title}}" name='title' value="{{s.title}}" bindinput="changeTitle"></input>
             </view>
-            <view class="cu-form-group" wx:if="{{user.isAdmin}}">
+            <view class="cu-form-group" wx:if="{{user.isAdmin && s.type != 'review'}}">
                 <view class="title">Full editor</view>
                 <switch class="blue" checked="{{!basicEditor}}" bindchange="editor"></switch>
             </view>
@@ -223,8 +246,10 @@
             </modal>
 
             <bulle title1="ADDLISTING_BULLE_TAGS">
-                <view class="cu-form-group" bindtap="showMainTagPlace">
-                    <input disabled placeholder="{{ln.mainTags}}" value="{{mainTagsPlace}}"></input>
+                <view class="cu-form-group" catchtap="showMainTagPlace">
+                    <input disabled placeholder="{{ln.mainTags}}" value="{{mainTagsPlace}}"
+                        bindtap="showMainTagPlace"></input>
+                    <text class="cuIcon-right text-gray"></text>
                 </view>
                 <view class="cu-form-group tags">
                     <view data-vindex="{{index}}" wx:for="{{subTags}}" wx:key="value" wx:for-item="tag"
@@ -383,6 +408,17 @@
                 <view class="text-center">
                     <button class="cu-btn round lines-blue " bindtap="getReference">Get infos</button>
                 </view>
+                <view class="separator"></view>
+                <view wx:if="{{s.id > 0}}">
+                    <view class="cu-form-group">
+                        <input type="text" value="{{s.readmoreWechat}}" placeholder="wechat article link"
+                            bindinput="editWechatAd"></input>
+                    </view>
+                    <view class="text-center">
+                        <button class="cu-btn round lines-blue " bindtap="getWechatAd">Get infos</button>
+                    </view>
+                </view>
+
             </bulle>
         </view>
 

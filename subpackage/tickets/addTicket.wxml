@@ -9,41 +9,44 @@
 
     <form bindsubmit="formSubmit">
         <bulle title1="ADDTICKET_LISTING_TITLE">
-            <view class="cu-modal {{displayContent?'show':''}}" style="top:{{CustomBar}}px;">
-                <view class="cu-dialog margin-bottom margin-top-xl" catchtap>
-                    <view class="cu-bar bg-blue">
+            <view class="cu-modal {{displayContent?'show':''}}">
+                <view class="cu-dialog margin-bottom margin-top-xl"
+                    style="top:{{CustomBar}}px;position:absolute;left:10px; right:10px;" catchtap>
+                    <view class="cu-bar search bg-blue">
                         <view class="search-form round">
                             <text class="cuIcon-search"></text>
                             <input type="text" class="text-left" placeholder="Search" confirm-type="search"
-                                bindconfirm="search"></input>
+                                bindconfirm="search" bindinput="search" auto-focus>
+                            <image wx:if="{{searching}}" src='/pictures/loader2.svg' class='eventLoading'
+                                mode='aspectFit'>
+                            </image>
+                            </input>
                         </view>
-                    </view>
-                    <view class="cu-list menu text-left">
-                        <view class="cu-item">
-                            <view class="content">
-                                <ln class="text-gray" key="ADDTICKET_SEARCH_PLACE_EVENT_OR_CREATE"></ln>
-                            </view>
-                        </view>
-                        <view class="cu-item">
-                            <view class="content">
-                                <button class="cu-btn round bg-blue response" bindtap="createPlace">
-                                    <ln key="ADDLISTING_CREATE_LOCATION"><text wx:if="{{query}}">:"{{query}}"</text>
-                                    </ln>
-                                </button>
-                            </view>
-                        </view>
-                        <view class="cu-item">
-                            <view class="content">
-                                <button class="cu-btn round bg-blue response" bindtap="createEvent">
-                                    <ln key="ADDTICKET_CREATE_EVENT"><text wx:if="{{query}}">:"{{query}}"</text></ln>
-                                </button>
-                            </view>
+                        <view class="action">
+                            <button class="cu-btn bg-green shadow-blur round margin-right">
+                                <ln key="SEARCH_SEARCH"></ln>
+                            </button>
                         </view>
                     </view>
                     <view class="cu-list menu-avatar text-left">
+                        <view class="cu-item  solid-right" catchtap="createPlace" data-val="online">
+                            <view class="cu-avatar radius margin-left cuIcon-add text-blue ">
+                            </view>
+                            <view class="content text-gray">
+                                <ln data-action="online" key="ADDLISTING_CREATE_LOCATION"></ln>
+                            </view>
+                        </view>
+                        <view class="cu-item  solid-right" catchtap="createEvent" data-val="online">
+                            <view class="cu-avatar radius margin-left cuIcon-add text-blue ">
+                            </view>
+                            <view class="content text-gray">
+                                <ln data-action="online" key="ADDTICKET_CREATE_EVENT"></ln>
+                            </view>
+                        </view>
                         <view class="cu-item" wx:for="{{results}}" wx:key="*this" catchtap="selectListing"
                             data-val="{{item}}">
-                            <view class="cu-avatar radius margin-left" style="background-image:url({{item.medias[0]}});">
+                            <view class="cu-avatar radius margin-left"
+                                style="background-image:url({{item.medias[0].src}});">
                             </view>
                             <view class="content">
                                 <text class="text-gray"> {{item.title}}</text>
@@ -62,7 +65,7 @@
                     </view>
                 </view>
                 <view class="cu-item" wx:if="{{listing.title}}">
-                    <view class="cu-avatar radius margin-left" style="background-image:url({{listing.medias[0]}});">
+                    <view class="cu-avatar radius margin-left" style="background-image:url({{listing.medias[0].src}});">
                     </view>
                     <view class="content">
                         <text class="text-gray">{{listing.title}}</text>
@@ -71,7 +74,7 @@
             </view>
         </bulle>
 
-        <bulle title1="TICKET_BULLE_TYPE" wx:if="{{ticket.id < 0}}">
+        <bulle title1="TICKET_BULLE_TYPE" wx:if="{{!ticket.id}}">
             <radio-group class="block" bindchange="onChangeType">
                 <view class="cu-list menu text-left">
                     <view class="cu-item">
@@ -109,7 +112,8 @@
 
         <bulle title1="TICKET_BULLE_INFORMATION">
             <view class="cu-form-group">
-                <input placeholder="{{ln.title}}" data-field="title" value="{{ticket.title}}" bindinput="onChange"></input>
+                <input placeholder="{{ln.title}}" data-field="title" value="{{ticket.title}}"
+                    bindinput="onChange"></input>
             </view>
             <view class="cu-form-group" bindtap="openCalendar">
                 <input placeholder="{{ln.expireDate}}" disabled value="{{ticket.expire}}"
@@ -117,23 +121,26 @@
                 <text class="cuIcon-calendar text-gray"></text>
             </view>
             <view class="cu-form-group">
-                <input placeholder="{{ln.qtyUser}}"  value="{{ticket.ticket_qttperuser}}" data-field="ticket_qttperuser" bindinput="onChange"
-                    type="number"></input>
+                <input placeholder="{{ln.qtyUser}}" value="{{ticket.ticket_qttperuser}}" data-field="ticket_qttperuser"
+                    bindinput="onChange" type="number"></input>
             </view>
             <view class="cu-form-group" wx:if="{{ticket.type != 'addpoint'}}">
-                <input placeholder="{{ln.qtytotal}}"  value="{{ticket.quantity}}" data-field="quantity" bindinput="onChange" type="number"></input>
+                <input placeholder="{{ln.qtytotal}}" value="{{ticket.quantity}}" data-field="quantity"
+                    bindinput="onChange" type="number"></input>
             </view>
             <view class="cu-form-group" wx:if="{{ticket.type == 'addpoint'}}">
-                <input placeholder="{{ln.point}}" type="number"  value="{{ticket.point_toget}}" data-field="point_toget" bindinput="onChange"></input>
+                <input placeholder="{{ln.point}}" type="number" value="{{ticket.point_toget}}" data-field="point_toget"
+                    bindinput="onChange"></input>
             </view>
             <view class="cu-form-group" wx:if="{{ticket.type == 'sell'}}">
-                <input placeholder="{{ln.price}}" data-field="price"  value="{{ticket.price}}" type="number" bindinput="onChange"></input>
+                <input placeholder="{{ln.price}}" data-field="price" value="{{ticket.price}}" type="number"
+                    bindinput="onChange"></input>
             </view>
         </bulle>
 
         <bulle title1="TICKET_BULLE_CONDITIONS">
-            <textarea rows="3" class="padding" placeholder="{{ln.write}}"  value="{{ticket.conditions}}" data-field="conditions" bindinput="onChange"
-                wx:if="{{!calendar}}" />
+            <textarea rows="3" class="padding" placeholder="{{ln.write}}" value="{{ticket.conditions}}"
+                data-field="conditions" bindinput="onChange" wx:if="{{!calendar}}" />
         </bulle>
 
         <bulle title1="TICKET_BULLE_PICTURE">

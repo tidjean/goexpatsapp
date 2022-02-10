@@ -33,9 +33,15 @@
 					<view class="text-gray text-sm flex justify-between">
 						<wux-rater fontSize="15" value="{{art.user_rating}}" controlled disabled />
 						<view class="text-gray text-sm">
-							<text class="text-red  cuIcon-attentionfill margin-lr-xs"></text> {{art.hits}}
-							<text class="text-blue cuIcon-appreciatefill margin-lr-xs"></text> {{art.likes}}
-							<text class="text-green cuIcon-messagefill margin-lr-xs"></text> {{art.reviews}}
+							<text class="cuIcon-attentionfill margin-lr-xs text-red" wx:if="{{art.hits != false}}">
+								<text class="text-gray">{{art.hits}}</text>
+							</text> 
+							<text class="text-blue cuIcon-appreciatefill margin-lr-xs">
+								<text class="text-gray">{{art.likes}}</text>
+							</text>
+							<text class="cuIcon-messagefill margin-lr-xs text-green">
+								<text class="text-gray">{{art.reviews}}</text>
+							</text>
 							<ln key="COMMON_SHARE" class="cuIcon-share cu-btn padding-sm radius" catchtap="share"></ln>
 						</view>
 					</view>

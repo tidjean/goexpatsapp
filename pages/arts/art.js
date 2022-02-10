@@ -1,5 +1,6 @@
 // pages/articles/article.js
 var user = require('../../services/user.js')
+var articleService = require('../../services/articleService.js')
 var app = getApp()
 
 Page({
@@ -88,13 +89,16 @@ Page({
     },
     showPicture: function (e) {
         var index = e.currentTarget.dataset.index
-        var urls = [];
+        var medias = [];
         this.data.article.medias.forEach(function (e, i) {
-            urls.push(e)
+            medias.push({
+                url: e.src,
+                type: e.type == 'photo' ? 'image' : 'video',
+            })
         })
-        wx.previewImage({
-            current: urls[index], // 当前显示图片的http链接
-            urls: urls // 需要预览的图片http链接列表 
+        wx.previewMedia({
+            sources: medias,
+            current: index
         })
     },
     goWechatDesc: function () {
@@ -179,6 +183,15 @@ Page({
         var cu = this.selectComponent('#cu-custom')
         cu.share()
     },
+    showGoQrCode(){
+        articleService.generateQrcode(this.data.article.id, res => {
+            console.log(res)
+            wx.previewImage({
+              urls: [res.url],
+              showmenu: true,
+            })
+        })
+    },
     /**
      * 生命周期函数--监听页面加载
      */
@@ -243,12 +256,26 @@ Page({
      * 用户点击右上角分享
      */
     onShareAppMessage: function () {
+        var that = this
+        var path = app.getPath()
+        var title = that.data.article.title
+        var imageUrl = that.data.article.medias[0]
+
+        if (that.data.shareCard != '') {
+            path = that.data.shareCard.path
+            title = that.data.shareCard.title
+            imageUrl = that.data.shareCard.image
+        }
+
+        //reset the sharing card
+        that.setData({
+            shareCard: null
+        })
+
         return {
-            path: app.getPath(),
-            title: this.data.article.title,
-            imageUrl: this.data.article.medias[0],
-            success: function (res) {},
-            fail: function (res) {}
+            title,
+            path,
+            imageUrl
         }
     },
     onShareTimeline: function () {

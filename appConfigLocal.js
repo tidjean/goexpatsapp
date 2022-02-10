@@ -1,10 +1,10 @@
 var conf = {
     "appId": "wx57d2f234802d3fda",
-    "urlApi": "https://dev.goexpats.com/",
+    "urlApi": "https://www.goexpats.com/",
     "imagePath": "images/",
     "development": false,
     "support": 7972,
-    "version": "5.4.0",
+    "version": "5.4.1",
     "subscription": {
         "accept": "uEtZ4sTG1piGmC5LoDESjNQ5Ap2PcKKyPJG1lvn8YJM",
         "reject": "6g2nuqtmnbXNQ4kJGtKVuVKM8NV2mjsmZ9yaBz-xI7g",

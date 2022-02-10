@@ -58,8 +58,6 @@ function login(fnExec = function () {}) {
                                         }
                                         break;
                                 }
-
-                                app.user = {}
                                 app.changeAPI(cityLocation, app.getPath())
                             }
                         })
@@ -71,7 +69,7 @@ function login(fnExec = function () {}) {
                     }
                     //get info from api
                     var api = 'none'
-                    if (typeof app.globalData.currentIndexApi != 'undefined') {
+                    if (typeof app.globalData.currentIndexApi != 'undefined' && app.globalData.currentIndexApi != 'none') {
                         api = app.globalData.appGoexpats[app.globalData.currentIndexApi].api
                     }
                     wx.request({
@@ -82,19 +80,21 @@ function login(fnExec = function () {}) {
                             var tmp = []
 
                             if (typeof res2.data == 'string' || res2.data.success == false) {
-                                app.user = {
+                                var user = {
                                     nickName: 'nouser',
                                     wechatId: 'undefFined',
                                     account: 'noPermission1',
                                     session: '',
                                     uid: 1,
+                                    code,
                                     location: {},
                                     isAdmin: false
                                 }
+                                wx.setStorageSync('user', user)
                                 app.globalData.askUser = false
-                                checkUser(app.user, fnExec)
+                                checkUser(user, fnExec)
                             } else if (typeof res2.data.obj != 'undefined' && res2.data.obj.account == 'blacklist') {
-                                app.user = {
+                                var user = {
                                     account: 'blacklisted',
                                     uid: 1,
                                     wechatId: res2.data.obj.wechatId,
@@ -104,6 +104,7 @@ function login(fnExec = function () {}) {
                                     nickName: '',
                                     isAdmin: false
                                 }
+                                wx.setStorageSync('user', user)
 
                                 app.showModal({
                                     confirmText: 'MODAL_OK',
@@ -114,7 +115,7 @@ function login(fnExec = function () {}) {
                                         wx.previewImage({
                                             urls: [app.globalData.urlApi + 'components/com_goexpatsapi/dist/pictures/mike_' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api + '.png']
                                         })
-                                        checkUser(app.user, fnExec)
+                                        checkUser(user, fnExec)
                                     },
                                 })
                                 app.globalData.askUser = false
@@ -122,31 +123,34 @@ function login(fnExec = function () {}) {
                                 tmp = res2.data.obj
                                 tmp.location = resLocation
                                 tmp.session = session
-                                app.user = tmp
+                                var user = tmp
                                 app.globalData.askUser = false
-                                checkUser(app.user, fnExec)
+                                checkUser(user, fnExec)
+                                wx.setStorageSync('user', user)
                             }
 
                         },
                         fail: function () {
-                            app.user = {
+                            var user = {
                                 account: 'noregistered',
                                 uid: 1,
                                 wechatId: '',
                                 session: session,
                                 location: resLocation,
-                                nickName: usr.userInfo.nickName,
+                                nickName: 'anonymous',
                                 isAdmin: false
                             }
+                            wx.setStorageSync('user', user)
+
                             app.globalData.askUser = false
-                            checkUser(app.user, fnExec)
+                            checkUser(user, fnExec)
                         }
                     })
                 },
             })
         },
         fail: function () {
-            app.user = {
+            var user = {
                 nickName: 'nouser',
                 wechatId: 'undefined',
                 account: 'noPermission1',
@@ -155,8 +159,10 @@ function login(fnExec = function () {}) {
                 location: {},
                 isAdmin: false
             }
+            wx.setStorageSync('user', user)
+
             app.globalData.askUser = false
-            checkUser(app.user, fnExec)
+            checkUser(user, fnExec)
 
             wx.showToast({
                 title: 'finished',
@@ -170,7 +176,7 @@ function checkUser(userData, fnExec = function () {}) {
     app.globalData.askUserFirst = false
 
     //get the user in the cache
-    var user = wx.getStorageSync('user')
+    var user = wx.getStorageSync('user') || null
 
     //test the difference bettwen the two object
     var fields = [
@@ -196,7 +202,6 @@ function checkUser(userData, fnExec = function () {}) {
         fields.forEach(e => {
             if (userData[e] !== user[e]) {
                 testSame = false
-                console.log('Not same', e, userData[e], user[e])
             }
         });
     }
@@ -205,8 +210,8 @@ function checkUser(userData, fnExec = function () {}) {
         fnExec(user)
     } else {
         wx.setStorageSync('user', userData)
-        app.user = userData
         app.refresh()
+        fnExec(user)
     }
 }
 
@@ -222,14 +227,8 @@ function makeSession(length = 16) {
 
 function getUser(fnExec = function () {}) {
     var app = getApp()
-    var user = app.user
+    var user =  wx.getStorageSync('user') || null
 
-    if (user == null) {
-        user = wx.getStorageSync('user') || null
-        if (user != null) {
-            app.user = user
-        }
-    }
     if (user == null) {
         if (app.globalData.askUser) {
             setTimeout(function () {
@@ -239,7 +238,7 @@ function getUser(fnExec = function () {}) {
             login(fnExec)
         }
     } else {
-        fnExec(app.user)
+        fnExec(user)
     }
 
     //ask to check the user information asynchronisly
@@ -272,8 +271,6 @@ function createAccount(userData) {
                             icon: 'success',
                             duration: 2000,
                             success: function () {
-                                app.user = null
-                                app.user = {}
                                 login(() => {
                                     var page = getCurrentPages()[getCurrentPages().length - 1]
                                     var url = '/' + page.route + '?'
@@ -493,6 +490,29 @@ function save(data, fnExec = function () {}) {
         }
     })
 }
+
+function isMikeFriend(fnExec = () => {}) {
+    app.loading()
+    app.callApi({
+        url: 'object=user&action=isMikeFriend',
+        success: function (res) {
+            app.loading(false)
+            fnExec(res.data.obj)
+        }
+    })
+}
+
+
+function getArticlesUnread(fnExec = () => {}) {
+    app.loading()
+    app.callApi({
+        url: 'object=user&action=getArticlesUnread',
+        success: function (res) {
+            app.loading(false)
+            fnExec(res.data.obj)
+        }
+    })
+}
 module.exports.getUser = getUser
 module.exports.login = login
 module.exports.createAccount = createAccount
@@ -508,3 +528,5 @@ module.exports.search = search
 module.exports.getContent = getContent
 module.exports.saveGroups = saveGroups
 module.exports.save = save
+module.exports.isMikeFriend = isMikeFriend
+module.exports.getArticlesUnread = getArticlesUnread

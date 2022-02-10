@@ -12,6 +12,13 @@ page {
         --discount: #c7166b;
 }
 
+
+.text-marketBlue,
+.line-marketBlue,
+.lines-marketBlue {
+	color: var(--marketBlue);
+}
+
 switch.voucher[checked] .wx-switch-input,
 checkbox.voucher[checked] .wx-checkbox-input,
 radio.voucher[checked] .wx-radio-input {
@@ -342,6 +349,7 @@ button image {
         padding: 10px 0px;
         text-align: center;
 }
+
 .showPicture {
         position: fixed;
 }
@@ -373,6 +381,7 @@ swiper .art-item {
         display: block;
         background: transparent;
 }
+
 .sub_contnaire {
         background: whitesmoke;
         position: relative;
@@ -604,4 +613,12 @@ rich-text {
 .videoSwiper {
         width: 100%;
         height: 100%;
+}
+
+input .eventLoading {
+        position: absolute;
+        top: 17px;
+        right: 30px;
+        width: 15px;
+        height: 15px;
 }

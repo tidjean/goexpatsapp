@@ -69,7 +69,7 @@ Component({
             var path = '/pages/page/go?id=' + that.data.art.id + '&api=' + app.getApi()
             that.data.card.path = path
             that.data.card.title = that.data.art.title
-            that.data.card.medias[0] = that.data.art.medias[0]
+            that.data.card.medias = that.data.art.medias
             that.data.card.lid = that.data.art.id
 
             that.setData({

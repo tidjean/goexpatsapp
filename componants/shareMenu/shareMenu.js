@@ -95,13 +95,22 @@ Component({
         },
         share() {
             var that = this
-
             var page = getCurrentPages()[getCurrentPages().length - 1]
+            var img = ''
+            that.data.card.medias.forEach((element, i) => {
+                if (img == '' && element.type == 'photo') {
+                    img = that.data.card.medias[i].src
+                }
+            });
+
+            if (img == ''){
+                img = app.globalData.urlApi + '/components/com_goexpatsapi/dist/pictures/defaultPicture.png'
+            }
             page.setData({
                 shareCard: {
                     path: that.data.card.path,
                     title: that.data.card.title,
-                    image: that.data.card.medias[0]
+                    image: img
                 }
             })
 

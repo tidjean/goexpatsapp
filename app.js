@@ -38,12 +38,14 @@ App({
                     if (capsule) {
                         this.globalData.Custom = capsule
                         this.globalData.CustomBar = capsule.bottom + capsule.top - e.statusBarHeight
+                        console.log('NO BAR 2')
                     } else {
+                        console.log('NO BAR 1')
                         this.globalData.CustomBar = e.statusBarHeight + 50
                     }
                 }
             })
-        }, 500);
+        }, 100);
 
         wx.loadFontFace({
             family: 'Varela Round',
@@ -81,13 +83,21 @@ App({
         this.testApi(l)
 
         wx.request({
-            url: this.globalData.urlApi + 'index.php?option=com_goexpatsapi&&object=content&action=getLanguageHash&ln=en',
+            url: this.globalData.urlApi + 'index.php?option=com_goexpatsapi&object=content&action=getLanguageHash&ln=en',
             success: function (res) {
                 if (res.data.obj.hash != wx.getStorageSync('ln_hash')) {
                     wx.setStorageSync('ln_hash', res.data.obj.hash)
                     wx.setStorageSync('ln', null)
                 }
             },
+        })
+
+        var u = wx.getStorageSync('user') || null
+        l.user = (typeof u != 'undefined' && u != null) ? u.uid : 0
+        wx.request({
+            url: this.globalData.urlApi + 'index.php?option=com_goexpatsapi&object=content&action=logEnter',
+            method: 'POST',
+            data: l
         })
     },
     onShow(l) {
@@ -97,11 +107,10 @@ App({
         this.testApi(l)
     },
     testApi(l) {
-        var app = this
 
-        var user = wx.getStorageSync('user') || {}
+        var user = wx.getStorageSync('user') || null
 
-        if (typeof user.city != undefined && l.path == 'pages/index/index') {
+        if (user != null && typeof user.city != undefined && l.path == 'pages/index/index') {
             var api2 = {
                 api: user.city,
                 index: 0
@@ -123,12 +132,14 @@ App({
                     if (capsule) {
                         this.globalData.Custom = capsule
                         this.globalData.CustomBar = capsule.bottom + capsule.top - e.statusBarHeight
+                        console.log('NO BAR 2')
                     } else {
+                        console.log('NO BAR 1')
                         this.globalData.CustomBar = e.statusBarHeight + 50
                     }
                 }
             })
-        }, 500);
+        }, 100);
     },
 
     onPageNotFound(res) {
@@ -184,7 +195,8 @@ App({
         }
         var success2 = function (data) {
             if (data.data.user == 'reload') {
-                app.user = {}
+                console.log('--------1')
+                wx.setStorageSync('user', null)
                 user.login(app.refresh())
             } else {
                 successFn(data)
@@ -261,13 +273,9 @@ App({
             }
         }
         wx.redirectTo({
-            url: 'url',
-            success: (res) => {},
-            fail: (res) => {},
-            complete: (res) => {},
+            url: 'url'
         })
         this.loading(false)
-        console.log(url)
         wx.redirectTo({
             url,
             fail: (res) => {
@@ -419,15 +427,18 @@ App({
                         this.globalData.StatusBar = e.statusBarHeight
                         let capsule = wx.getMenuButtonBoundingClientRect()
                         if (capsule) {
+                            console.log('NO BAR 2')
                             this.globalData.Custom = capsule
                             this.globalData.CustomBar = capsule.bottom + capsule.top - e.statusBarHeight
                         } else {
+                            console.log('NO BAR 1')
+
                             this.globalData.CustomBar = e.statusBarHeight + 50
                         }
                     }
                 })
             }
-        }, 500)
+        }, 100)
     },
     globalData: {
         session: "",
