@@ -23,7 +23,6 @@ Component({
      * Component initial data
      */
     data: {
-        content: "LOGIN_LOGINMANAGEYOURCONTENT",
         canIUseGetUserProfile: false,
         showModal: false
     },

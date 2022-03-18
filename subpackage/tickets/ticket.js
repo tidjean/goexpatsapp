@@ -16,30 +16,29 @@ Page({
             addStaff: "TICKET_ADD_STAFF"
         }
     },
-    showQr: function () {
+    showQr: function (e) {
         var that = this
+        console.log(e)
+        var index = e.currentTarget.dataset.index
+        var images = []
+        that.data.tickets.forEach(ticket => {
+           images.push(ticket.qrcode) 
+        });
         wx.previewImage({
-            current: '', // 当前显示图片的http链接
-            urls: [that.data.ticket.qrImage]
+            current: that.data.tickets[index].qrcode, // 当前显示图片的http链接
+            urls: images
         })
     },
-    goPlace: function (event) {
+    gotoListing() {
         app.navigate2({
-            url: '/pages/places/place?id=' + event.currentTarget.dataset.id
-        })
-    },
-    goEvent: function (event) {
-        app.navigate2({
-            url: '/pages/events/event?id=' + event.currentTarget.dataset.id
+            url: '/pages/pages/go?id=' + this.data.ticket.listing.id
         })
     },
     addUser() {
         var that = this
         app.loading()
-        var url = 'object=ticket&action=getAddUserQRCode&id=' + that.data.ticket.mid
-        if (that.data.claim != false) {
-            url += '&matrix=1'
-        }
+        var url = 'object=ticket&action=getAddUserQRCode&id=' + that.data.ticket.id
+
         app.callApi({
             url,
             success: function (res) {
@@ -51,63 +50,44 @@ Page({
             }
         })
     },
-    claim() {
-        var that = this
-        var ticket = require('../../services/ticketService.js')
-        ticket.claim(that.data.ticket.id)
-    },
-    buyTicket() {
-        var that = this
-        var max = that.data.ticket.left
-        if (that.data.ticket.left == 'Unlimited') {
-            max = 9999
-        }
-        that.data.ticket.nb = 1
-        that.setData({
-            max,
-            ticket: that.data.ticket,
-            showBuyNumber: true
-        })
-    },
     buy() {
         var that = this
-        var ticket = require('../../services/ticketService.js')
-        ticket.buy(that.data.ticket.id, that.data.ticket.nb, function () {
-            app.navigate2({
-                url: '/subpackage/tickets/ticket?id=' + that.data.ticket.id
-            })
-        })
+        ticketService.buy(that.data.ticket)
     },
+    addNb(e) {
+        var that = this
+        var index = e.currentTarget.dataset.index
 
-    onChangeNbTicket: function (e) {
-        var that = this
-        that.data.ticket.nb = e.detail.value
-        this.setData({
-            ticket: that.data.ticket
-        })
-    },
-    onClosePopupTicket: function () {
-        this.setData({
-            showBuyNumber: false
-        })
-    },
-    addTicket: function (e) {
-        var that = this
-        if (that.data.ticket.left == 'Unlimited' || that.data.ticket.nb < that.data.ticket.left) {
-            that.data.ticket.nb += 1;
+        //test if the ticket max is booked
+        var totalTicket = 0
+        that.data.ticket.matrices.forEach(matrix => {
+            totalTicket += matrix.nb
+        });
+
+        if (!(totalTicket == that.data.ticket.left || that.data.ticket.matrices[index].nb == that.data.ticket.matrices[index].left)) {
+            that.data.ticket.matrices[index].nb++
+            this.totalFn()
             this.setData({
                 ticket: that.data.ticket
             })
         }
     },
-    removeTicket: function (e) {
+    lessNb(e) {
         var that = this
-        if (that.data.ticket.nb > 1) {
-            that.data.ticket.nb -= 1;
+        var index = e.currentTarget.dataset.index
+
+        if (!(that.data.ticket.matrices[index].nb == 0)) {
+            that.data.ticket.matrices[index].nb--
+            this.totalFn()
             this.setData({
                 ticket: that.data.ticket
             })
         }
+    },
+    edit(){
+        app.navigate2({
+            url: './addTicket?id=' + this.data.ticket.id
+        })
     },
     removeUser(e) {
         var that = this
@@ -123,12 +103,9 @@ Page({
                     app.loading()
                     app.callApi({
                         url: 'object=ticket&action=removeUser&id=' + that.data.ticket.id + '&uid=' + id,
-                        success: function (res) {
+                        success: function () {
                             app.loading(false)
-                            var pages = getCurrentPages()
-                            app.navigate2({
-                                url: '/' + pages[pages.length - 1].route + "?id=" + that.data.ticket.id
-                            })
+                            app.refresh()
                         }
                     })
                 }
@@ -218,23 +195,31 @@ Page({
             displayUserSearch: false,
         })
     },
-    /**
-     * 生命周期函数--监听页面加载
-     */
+    totalFn() {
+        var that = this
+        var total = 0
+        
+        var totalTicket = 0
+        that.data.ticket.matrices.forEach(matrix => {
+            totalTicket += matrix.nb
+        });
+
+        that.data.ticket.matrices.forEach((matrix, i) => {
+            //calculate the total
+            total += matrix.nb * matrix.price
+
+            //set the class for the +
+            that.data.ticket.matrices[i].canAdd = (totalTicket == that.data.ticket.left || matrix.nb == matrix.left) ? false : true
+        });
+        this.setData({
+            ticket: that.data.ticket,
+            total
+        })
+    },
     onLoad: function (options) {
         var that = this
 
-        //get the translation
-        var l = require("../../services/languageService.js")
-        Object.entries(that.data.ln).map(item => {
-            l._t(item[1], r => {
-                var ln = that.data.ln
-                ln[item[0]] = r
-                this.setData({
-                    ln
-                })
-            })
-        })
+        app.onLoad()
 
         userService.getUser(function (userData) {
             that.setData({
@@ -256,10 +241,16 @@ Page({
                             matrix: true
                         })
                     }
-                    ticketService.get(isMatrix? options.mid:options.id, isMatrix, ticket => {
-                        ticket.nb = 1
+                    ticketService.get(isMatrix ? options.mid : options.id, isMatrix, ticket => {
                         that.setData({
                             ticket
+                        })
+                        that.totalFn()
+
+                        ticketService.getUserTickets(ticket.id, tickets => {
+                            that.setData({
+                                tickets
+                            })
                         })
                     })
                 }

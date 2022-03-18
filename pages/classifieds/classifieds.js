@@ -68,7 +68,7 @@ Page({
     onLoad: function (options) {
         var that = this
 
-        app.onLoad(options)
+        app.onLoad()
 
         app.loading()
 
@@ -186,9 +186,13 @@ Page({
         }
     },
     onShareAppMessage: function () {
-        return this.shareFn()
+        var share = this.shareFn()
+        app.logShare(share.path, 0)
+        return share
     },
-    onShareTimeline: function () {
-        return this.shareFn()
+    onShareTimeline() {
+        var share = this.shareFn()
+        app.logShare(share.path, 1)
+        return share
     }
 })

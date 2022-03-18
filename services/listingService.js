@@ -108,9 +108,47 @@ function search(query, fnExec = function () {}) {
     })
 }
 
+function getStats(id, fnExec = () => {}) {
+    app.callApi({
+        url: 'object=listing&action=getStats&id=' + id,
+        success: function (res) {
+            fnExec(res.data.obj)
+        }
+    })
+}
+
+function publish(id, fnExec = () => {}) {
+    app.loading()
+    app.callApi({
+        url: 'object=listing&action=publish&id=' + id,
+        success: function (res) {
+            fnExec(res.data.obj)
+        },
+        complete: function () {
+            app.loading(false)
+        },
+    })
+}
+
+function getReviews(id, fnExec = function () {}) {
+    app.callApi({
+        url: 'object=listing&action=getReviews&id=' + id,
+        success: function (res) {
+            if (res.data.success) {
+                fnExec(res.data.obj)
+            } else {
+                app.modalError(res.data.message)
+            }
+        }
+    })
+}
+
 module.exports.get = get
 module.exports.getModeration = getModeration
 module.exports.claim = claim
 module.exports.moderateClaim = moderateClaim
 module.exports.moderation = moderation
 module.exports.search = search
+module.exports.getStats = getStats
+module.exports.publish = publish
+module.exports.getReviews = getReviews

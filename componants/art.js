@@ -15,9 +15,7 @@ Component({
   /**
    * Component initial data
    */
-  data: {
-    art: {}
-  },
+  data: {},
 
   /**
    * Component methods

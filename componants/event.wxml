@@ -56,8 +56,8 @@
 						<text class="number" wx:if="{{number > 0}}">{{number}}</text>
 						<text class="text-cut">{{art.title}}</text>
 					</view>
-					<ln key="COMMON_SHARE" catchtap="share" class="cuIcon-share cu-btn padding-sm radius fr text-gray">
-					</ln>
+					<button class="cu-btn cuIcon-share margin-left-sm text-blue control" catchtap="share">
+					</button>
 					<view class="text-gray text-sm justify-between">
 						<view>{{art.date}}</view>
 						<view>{{art.date2}}</view>

@@ -58,7 +58,7 @@
                 <ln key="MENU_REVIEWS"></ln>
             </navigator>
 
-            <navigator open-type="redirect" class="menu-item"
+            <navigator open-type="redirect" class="menu-item margin-right-xs"
                 url="/pages/classifieds/classifieds?type=friendship-language-sports-partner" hover-class="none">
                 <view class="peterIcon-personals icon text-red"></view>
                 <ln key="MENU_PERSONNALS"></ln>
@@ -72,7 +72,7 @@
 
         <view class="cu-list menu-avatar" bindtap="goFellow">
             <view class="cu-item bg-black">
-                <view class="cu-avatar round lg"
+                <view class="cu-avatar round lg" wx:if="{{base}}"
                     style="background-image:url({{urlApi}}/components/com_goexpatsapi/dist/pictures/{{base}}_oa.png);">
                 </view>
                 <view class="content">
@@ -93,7 +93,8 @@
                 <view class="block_list">
                     <view class="cu-bar bg-white solid-bottom">
                         <view class='action'>
-                            <text class='cuIcon-titles text-yellow'></text> Upcoming events
+                            <text class='cuIcon-titles text-yellow'></text> 
+                            <ln key="HOME_UPCOMING_EVENTS"></ln>
                         </view>
                         <navigator class='action' url="/pages/events/events">
                             More >
@@ -126,7 +127,7 @@
                     <swiper class="card-swiper round-dot" indicator-dots circular autoplay="true" interval="5000"
                         duration="500" bindchange="cardSwiper" indicator-color="#8799a3"
                         indicator-active-color="#0081ff" snap-to-edge>
-                        <swiper-item wx:for="{{coupons}}" wx:key="index" class="{{cardCur==index?'cur':''}}">
+                        <swiper-item wx:for="{{coupons}}" wx:key="id" class="{{cardCur==index?'cur':''}}">
                             <view class="swiper-item">
                                 <ticket ticket='{{item}}' home>
                                 </ticket>
@@ -145,7 +146,7 @@
                     <ln key="HOME_FEED" params="{{[appTitle]}}"></ln>
                 </view>
             </view>
-            <view wx:for="{{feed}}" wx:key="*this" wx:for-item="f">
+            <view wx:for="{{feed}}" wx:key="id" wx:for-item="f">
                 <place index wx:if="{{f.ctype == 'places'}}" art="{{f}}"></place>
                 <classified index wx:elif="{{f.ctype == 'classifieds'}}" art="{{f}}"></classified>
                 <art index wx:elif="{{f.ctype == 'articles'}}" art="{{f}}"></art>

@@ -1,0 +1,162 @@
+<wux-calendar id="wux-calendar" />
+<cu-custom isCustom bgColor="bg-blue"></cu-custom>
+<loading show="{{showLoading}}"></loading>
+
+<view class="margin-bottom">
+    <login display="{{login}}" content="LOGIN_LOGINMANAGEYOURCONTENT" quit />
+    <view class="separator"></view>
+
+    <form bindsubmit="formSubmit">
+        <bulle title1="ADDPROMO_LISTING_TITLE">
+            <view class="cu-list  menu-avatar text-left" id="place">
+                <view class="cu-item itembutton">
+                    <view class="content">
+                        <button bindtap="showContent" class="cu-btn round bg-blue cuIcon-searchlist">
+                            <ln key="SELECT_PLACE_OR_EVENT"></ln>
+                        </button>
+                    </view>
+                </view>
+                <view class="cu-item" wx:if="{{listing.title}}">
+                    <view class="cu-avatar radius margin-left" style="background-image:url({{listing.medias[0].src}});">
+                    </view>
+                    <view class="content">
+                        <text class="text-gray">{{listing.title}}</text>
+                    </view>
+                </view>
+            </view>
+        </bulle>
+
+        <bulle>
+            <view class="cu-form-group">
+                <input placeholder="{{ln.PROMO_INPUT_TITLE}}" data-field="title" data-index="{{index}}"
+                    value="{{promo.title}}" bindinput="onChange"></input>
+            </view>
+
+            <view class="cu-form-group" wx:if="{{promo.special != 'offert'}}">
+                <textarea rows="3" class="padding" placeholder="{{ln.PROMO_WRITE_HERE}}" value="{{promo.conditions}}"
+                    data-field="conditions" data-index="{{index}}" bindinput="onChange" wx:if="{{!calendar}}" />
+            </view>
+
+            <view class="cu-form-group">
+                <input placeholder="{{ln.PROMO_QTY_TOTAL}}" value="{{promo.quantity}}" data-field="quantity"
+                    data-index="{{index}}" bindinput="onChange" type="number"></input>
+            </view>
+
+            <view class="cu-form-group" bindtap="openCalendar" data-index="{{index}}">
+                <input placeholder="{{ln.PROMO_INPUT_EXPIRE_DATE}}" disabled value="{{promo.expire}}"></input>
+                <text class="cuIcon-calendar text-gray"></text>
+            </view>
+
+            <view class="cu-form-group" wx:if="{{promo.special != 'price'}}">
+                <input placeholder="{{ln.PROMO_PRICE}}" data-field="price" data-index="{{index}}"
+                    value="{{promo.price}}" type="number" bindinput="onChange"></input>
+            </view>
+
+            <view class="cu-form-group" wx:if="{{promo.special != 'price'}}">
+                <text class="label">PROMO_UNIQ</text>
+                <switch bindchange="uniq" class="blue round" checked="{{promo.uniq}}"></switch>
+            </view>
+        </bulle>
+
+        <bulle wx:if="{{user.isAdmin}}" title1="PROMO_SPECIAL">
+            <radio-group class="block" bindchange="changeSpecial">
+                <view class="cu-form-group">
+                    <text class="label">None</text>
+                    <radio class="blue radio" value="none" checked="{{promo.special == 'none'}}"></radio>
+                </view>
+                <view class="cu-form-group">
+                    <text class="label">Price</text>
+                    <radio class="blue radio" value="price" checked="{{promo.special == 'price'}}"></radio>
+                </view>
+                <view class="cu-form-group">
+                    <text class="label">Offert</text>
+                    <radio class="blue radio" value="offert" checked="{{promo.special == 'offert'}}"></radio>
+                </view>
+            </radio-group>
+        </bulle>
+
+        <bulle wx:for="{{promo.options}}" wx:key="id" title1="{{item.title}}" wx:if="{{user.isAdmin && promo.special != 'none'}}">
+            <view class="cu-form-group" wx:if="{{promo.special == 'price'}}">
+                <input placeholder="{{ln.PROMO_PRICE}}" data-field="price" data-index="{{index}}" value="{{item.price}}"
+                    type="number" bindinput="onChangeOption"></input>
+            </view>
+            <view class="cu-form-group" wx:else>
+                <textarea rows="3" class="padding" placeholder="{{ln.PROMO_WRITE_HERE}}" value="{{item.conditions}}"
+                    data-field="conditions" data-index="{{index}}" bindinput="onChangeOption" wx:if="{{!calendar}}" />
+            </view>
+        </bulle>
+
+        <bulle title1="PROMO_BULLE_PICTURE">
+            <view class="cu-form-group">
+                <view class="grid col-4 grid-square flex-sub">
+                    <view class="bg-img" wx:if="{{promo.image != ''}}" bindtap="addPicture">
+                        <image src='{{promo.image}}' mode='aspectFill'></image>
+                        <view class="cu-tag bg-red" catchtap="DelImg" data-index="{{index}}">
+                            <text class="cuIcon-close"></text>
+                        </view>
+                    </view>
+                    <view class="solids line-blue" bindtap="addPicture" wx:else>
+                        <text class="cuIcon-cameraadd"></text>
+                    </view>
+                </view>
+            </view>
+        </bulle>
+
+        <view class="cu-bar bg-white text-sm padding-lr">
+            <view>
+                <ln key="PROMO_ACCEPT_CONDITION1"></ln>
+                <ln bindtap="goTAndC" class="text-blue" key="PROMO_ACCEPT_CONDITION2"></ln>
+            </view>
+        </view>
+        <view class="btn-area text-center margin-top">
+            <button formType="submit" class="cu-btn round bg-blue">
+                <ln wx:if="{{promo.id > 0}}" key="PROMO_UPDATE"></ln>
+                <ln wx:else key="PROMO_CREATE"></ln>
+            </button>
+        </view>
+    </form>
+</view>
+
+<view class="cu-modal {{displayContent?'show':''}}">
+    <view class="cu-dialog margin-bottom margin-top-xl"
+        style="top:{{CustomBar}}px;position:absolute;left:10px; right:10px;" catchtap>
+        <view class="cu-bar search bg-blue">
+            <view class="search-form round">
+                <text class="cuIcon-search"></text>
+                <input type="text" class="text-left" placeholder="Search" confirm-type="search" bindconfirm="search"
+                    auto-focus>
+                <image wx:if="{{searching}}" src='/pictures/loader2.svg' class='eventLoading' mode='aspectFit'>
+                </image>
+                </input>
+            </view>
+            <view class="action">
+                <button class="cu-btn bg-green shadow-blur round margin-right">
+                    <ln key="SEARCH_SEARCH"></ln>
+                </button>
+            </view>
+        </view>
+        <view class="cu-list menu-avatar text-left">
+            <view class="cu-item  solid-right" catchtap="createPlace" data-val="online">
+                <view class="cu-avatar radius margin-left cuIcon-add text-blue ">
+                </view>
+                <view class="content text-gray">
+                    <ln data-action="online" key="ADDLISTING_CREATE_LOCATION"></ln>
+                </view>
+            </view>
+            <view class="cu-item  solid-right" catchtap="createEvent" data-val="online">
+                <view class="cu-avatar radius margin-left cuIcon-add text-blue ">
+                </view>
+                <view class="content text-gray">
+                    <ln data-action="online" key="ADDTICKET_CREATE_EVENT"></ln>
+                </view>
+            </view>
+            <view class="cu-item" wx:for="{{results}}" wx:key="*this" catchtap="selectListing" data-val="{{item}}">
+                <view class="cu-avatar radius margin-left" style="background-image:url({{item.medias[0].src}});">
+                </view>
+                <view class="content">
+                    <text class="text-gray"> {{item.title}}</text>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

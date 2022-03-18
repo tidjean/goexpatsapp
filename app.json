@@ -45,7 +45,10 @@
                 "tickets/scan",
                 "tickets/ticket",
                 "tickets/tickets",
-                "addListing/article"
+                "addListing/article",
+                "statListing/statListing",
+                "promo/addPromo",
+                "promo/promos"
             ]
         }
     ],
@@ -82,9 +85,9 @@
         "wux-accordion-group": "/dist/accordion-group/index",
         "wux-calendar": "/dist/calendar/index",
         "wux-divider": "/dist/divider/index",
-        "wux-input-number": "/dist/input-number/index",
         "wux-popup": "/dist/popup/index",
         "cu-custom": "/componants/cu-custom/cu-custom",
-        "modal": "/componants/modals/modal"
+        "modal": "/componants/modals/modal",
+        "promo": "/componants/promo/promoCom"
     }
 }

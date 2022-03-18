@@ -103,22 +103,6 @@
         margin-bottom: 10px;
 }
 
-/* 
-.tags button {
-    font-size: 10px;
-    display: inline-block;
-    margin-right: 3px;
-    border: 1px solid #4878c0;
-    background: white;
-    color: #4878c0;
-    padding: 0px 5px;
-    margin-bottom: 2px;
-} */
-
-.map_cont {
-        z-index: 1;
-}
-
 map {
         z-index: 1;
 }

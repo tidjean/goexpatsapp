@@ -1,158 +1,76 @@
- <cu-custom bgColor="bg-blue" isCustom>
-     <view slot="content">
-         <image bindtap="showMenu" class="gowallet" src="../../pictures/menu/gowallet.svg" />
-     </view>
- </cu-custom>
- <menu></menu>
- <login display="{{login}}" content="Please login to access your wallet." />
- <loading show="{{showLoading}}"></loading>
+<cu-custom bgColor="bg-blue" isCustom>
+    <view slot="content" bindtap="showMenu" >
+        <ln key="TICKET_TITLE" class="cuIcon-sort"></ln>
+    </view>
+</cu-custom>
+<menu></menu>
+<login display="{{login}}" content="Please login to access your wallet." />
+<loading show="{{showLoading}}"></loading>
 
- <view class="container">
+<view class="container">
 
-     <!-- Menu Header -->
-     <view class="cu-modal {{displayMenu?'show':''}}" bindtap="onClose">
-         <view class="cu-dialog" catchtap>
-             <view class="cu-list menu text-left">
-                 <view class="cu-item arrow" bindtap="add">
-                     <view class="content">
-                         <text class="cuIcon-add text-red"></text>
-                         <ln class="text-gray" key="TICKET_ADD_TICKET"></ln>
-                     </view>
-                 </view>
-                 <view class="cu-item arrow" data-tab="history" bindtap="tab">
-                     <view class="content">
-                         <text class="cuIcon-time text-blue"></text>
-                         <ln class="text-gray" key="TICKET_SHOW_HISTORY"></ln>
-                     </view>
-                 </view>
-                 <view class="cu-item arrow" bindtap="scan">
-                     <view class="content">
-                         <text class="cuIcon-qrcode text-green"></text>
-                         <ln class="text-gray" key="TICKET_SCAN_QRCODE"></ln>
-                     </view>
-                 </view>
-             </view>
-         </view>
-     </view>
+    <!-- Menu Header -->
+    <view class="cu-modal {{displayMenu?'show':''}}" bindtap="onClose">
+        <view class="cu-dialog" catchtap>
+            <view class="cu-list menu text-left">
+                <view class="cu-item arrow" bindtap="add">
+                    <view class="content">
+                        <text class="cuIcon-add text-red"></text>
+                        <ln class="text-gray" key="TICKET_ADD_TICKET"></ln>
+                    </view>
+                </view>
+                <view class="cu-item arrow" data-tab="history" bindtap="tab">
+                    <view class="content">
+                        <text class="cuIcon-time text-blue"></text>
+                        <ln class="text-gray" key="TICKET_SHOW_HISTORY"></ln>
+                    </view>
+                </view>
+                <view class="cu-item arrow" bindtap="scan">
+                    <view class="content">
+                        <text class="cuIcon-qrcode text-green"></text>
+                        <ln class="text-gray" key="TICKET_SCAN_QRCODE"></ln>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
 
-     <view class="header">
-         <view class="flex text-center text-grey bg-blue padding-top-sm padding-bottom-sm">
-             <view class="flex flex-sub flex-direction solid-right" data-tab="voucher" bindtap="tab">
-                 <view class="text-xxl text-red">
-                     <image class="menu_image" src="../../pictures/menu/voucher.svg"></image>
-                 </view>
-                 <view>
-                     <view class="nbCard">
-                         {{tickets.length}}
-                     </view>
-                     <view class="nameCard">
-                         <ln key="TICKET_VOUCHERS"></ln>
-                     </view>
-                 </view>
-             </view>
-             <view class="flex flex-sub flex-direction solid-right" data-tab="discount" bindtap="tab">
-                 <view class="text-xxl text-red">
-                     <image class="menu_image" src="../../pictures/menu/discountcard.svg"></image>
-                 </view>
-                 <view>
-                     <view class="nbCard">
-                         {{discounts.length}}
-                     </view>
-                     <view class="nameCard">
-                         <ln key="TICKET_DISCOUNTS"></ln>
-                     </view>
-                 </view>
-             </view>
-             <!-- <view class="flex flex-sub flex-direction solid-right">
-                 <view>
-                     <image class="menu_image" src="/pictures/menu/fidelitycard.svg"></image>
-                 </view>
-                 <view>
-                     {{visiteTotal}}
-                 </view>
-                 <view>
-                     <view class="nbCard">
-                         {{fidelities.length}}
-                     </view>
-                     <view class="nameCard">
-                         <ln key="TICKET_REWARDS"></ln>
-                     </view>
-                 </view>
-             </view> -->
-             <view class="flex flex-sub flex-direction solid-right" data-tab="ticket" bindtap="tab">
-                 <view class="text-xxl text-red">
-                     <image class="menu_image" src="../../pictures/menu/tickets.svg"></image>
-                 </view>
-                 <view>
-                     <view class="nbCard">
-                         {{buyTickets.length}}
-                     </view>
-                     <view class="nameCard">
-                         <ln key="TICKET_TICKETS"></ln>
-                     </view>
-                 </view>
-             </view>
-         </view>
+    <view class="separator"></view>
 
-         <view class="cu-bar text-center bg-gray text-white money padding-left" wx:if="{{amount > 0}}"
-             bindtap="withdraw">
-             <text class="text-xl text-yellow">¥{{amount}}</text> -
-             <text class="text-sm text-gray" key="TICKET_CLICK_WITHDRAW"></text>
-         </view>
-     </view>
-     <view class="separator"></view>
+    <view class="containerTickets">
+        <view wx:if="{{currentTab == 'fidelity' || currentTab == ''}}">
+            <bulle wx:if='{{fidelities.length == 0 && currentTab != ""}}'>
+                <ln key="TICKET_NO_CARD_AVAILABLE"></ln>
+            </bulle>
+            <view wx:if='{{fidelities.length > 0}}'>
+                <ticket wx:for="{{fidelities}}" wx:key="id" wx:for-item="ticket" ticket='{{ticket}}'>
+                </ticket>
+            </view>
+        </view>
 
-     <view class="containerTickets">
-         <view wx:if="{{currentTab == 'fidelity' || currentTab == ''}}">
-             <bulle wx:if='{{fidelities.length == 0 && currentTab != ""}}'>
-                 <ln key="TICKET_NO_CARD_AVAILABLE"></ln>
-             </bulle>
-             <view wx:if='{{fidelities.length > 0}}'>
-                 <ticket wx:for="{{fidelities}}" wx:key="id" wx:for-item="ticket" ticket='{{ticket}}'>
-                 </ticket>
-             </view>
-         </view>
+        <view wx:if="{{currentTab == 'tickets' || currentTab == ''}}">
+            <bulle wx:if='{{tickets.length != 0 && currentTab != ""}}'>
+                <view class="padding">
+                    <ln key="TICKET_NO_TICKET_AVAILABLE"></ln>
+                </view>
+            </bulle>
+            <view wx:else>
+                <ticket wx:for="{{tickets}}" wx:key="id" wx:for-item="ticket" ticket='{{ticket}}'>
+                </ticket>
+            </view>
+        </view>
 
-         <view wx:if="{{currentTab == 'ticket' || currentTab == ''}}">
-             <bulle wx:if='{{buyTickets.length == 0 && currentTab != ""}}'>
-                 <ln key="TICKET_NO_TICKET_AVAILABLE"></ln>
-             </bulle>
-             <view wx:if='{{buyTickets.length > 0}}'>
-                 <ticket wx:for="{{buyTickets}}" wx:key="id" wx:for-item="ticket" ticket='{{ticket}}'>
-                 </ticket>
-             </view>
-         </view>
-
-         <view wx:if="{{currentTab == 'discount' || currentTab == ''}}">
-             <bulle wx:if='{{discounts.length == 0 && currentTab != ""}}'>
-                 <ln key="TICKET_NO_CARD_AVAILABLE"></ln>
-             </bulle>
-             <view wx:if='{{discounts.length > 0}}'>
-                 <ticket wx:for="{{discounts}}" wx:key="id" wx:for-item="ticket" ticket='{{ticket}}'>
-                 </ticket>
-             </view>
-         </view>
-
-         <view wx:if="{{currentTab == 'voucher' || currentTab == ''}}">
-             <bulle wx:if='{{tickets.length == 0 && currentTab != ""}}'>
-                 <ln key="TICKET_NO_TICKET_AVAILABLE"></ln>
-             </bulle>
-             <view wx:if='{{tickets.length > 0}}'>
-                 <ticket wx:for="{{tickets}}" wx:key="id" wx:for-item="ticket" ticket='{{ticket}}'>
-                 </ticket>
-             </view>
-         </view>
-
-         <view wx:if="{{currentTab == 'history'}}">
-             <bulle wx:if='{{expired.length == 0}}'>
-                 <ln key="TICKET_NO_CARD_AVAILABLE"></ln>
-             </bulle>
-             <wux-accordion-group wx:if='{{expired.length > 0}}' accordion wx:for="{{expired}}" wx:key="date"
-                 wx:for-item="month">
-                 <wux-accordion title="{{month.date}} ({{month.tickets.length}})">
-                     <ticket wx:for="{{month.tickets}}" wx:key="id" wx:for-item="ticket" ticket='{{ticket}}'></ticket>
-                 </wux-accordion>
-             </wux-accordion-group>
-         </view>
-     </view>
- </view>
+        <view wx:if="{{currentTab == 'history'}}">
+            <bulle wx:if='{{expired.length == 0}}'>
+                <ln key="TICKET_NO_CARD_AVAILABLE"></ln>
+            </bulle>
+            <wux-accordion-group wx:if='{{expired.length > 0}}' accordion wx:for="{{expired}}" wx:key="date"
+                wx:for-item="month">
+                <wux-accordion title="{{month.date}} ({{month.tickets.length}})">
+                    <ticket wx:for="{{month.tickets}}" wx:key="id" wx:for-item="ticket" ticket='{{ticket}}'>
+                    </ticket>
+                </wux-accordion>
+            </wux-accordion-group>
+        </view>
+    </view>
+</view>

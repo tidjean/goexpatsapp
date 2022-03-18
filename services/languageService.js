@@ -1,8 +1,25 @@
 var app = getApp()
 
 function getFileLn(fnExec = function () {}) {
+	var ln = wx.getStorageSync('language') || 'en'
+
+	var fileID = ''
+	switch (ln) {
+		case 'en':
+			fileID = 'cloud://cloud1-5g21jdhja55d9a7c.636c-cloud1-5g21jdhja55d9a7c-1305447904/en.json'
+			break;
+		case 'cn':
+			fileID = ''
+			break;
+		case 'ru':
+			fileID = ''
+			break;
+		default:
+			fileID = 'cloud://cloud1-5g21jdhja55d9a7c.636c-cloud1-5g21jdhja55d9a7c-1305447904/en.json'
+			break;
+	}
 	wx.cloud.downloadFile({
-		fileID: 'cloud://cloud1-5g21jdhja55d9a7c.636c-cloud1-5g21jdhja55d9a7c-1305447904/en.json', // File ID
+		fileID, // File ID
 		success: resFile => {
 			const fs = wx.getFileSystemManager()
 			fs.readFile({
@@ -19,7 +36,7 @@ function getFileLn(fnExec = function () {}) {
 		},
 		fail() {
 			app.callApi({
-				url: 'object=content&action=getLanguage&ln=en',
+				url: 'object=content&action=getLanguage&ln=' + ln,
 				success: function (res) {
 					wx.setStorageSync('ln', res.data.obj)
 					app.globalData.askLn = false
@@ -99,6 +116,14 @@ function _t(key, fnExec = function () {}, params = []) {
 	}
 }
 
+function changeLn(ln) {
+	wx.setStorageSync('language', ln)
+	wx.setStorageSync('ln', null)
+	getFileLn()
+	app.refresh()
+}
+
 module.exports = {
-	_t: _t
+	_t,
+	changeLn
 }

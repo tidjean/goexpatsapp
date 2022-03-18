@@ -22,7 +22,8 @@
 			</view>
 		</view>
 		<view class="content">
-			<image lazy-load src="{{art.medias[0].src}}" mode="aspectFill" wx:if="{{art.medias[0].type == 'photo'}}"></image>
+			<image lazy-load src="{{art.medias[0].src}}" mode="aspectFill" wx:if="{{art.medias[0].type == 'photo'}}">
+			</image>
 			<video class="imagesR" src="{{art.medias[0].src}}" autoplay muted loop show-progress="{{false}}"
 				show-center-play-btn="{{false}}" show-play-btn="{{false}}" show-fullscreen-btn="{{false}}"
 				wx:else></video>
@@ -43,10 +44,11 @@
 							<text class="cuIcon-attentionfill margin-lr-xs text-red" wx:if="{{art.hits != false}}">
 								<text class="text-gray">{{art.hits}}</text>
 							</text>
-							<text class="cuIcon-messagefill margin-lr-xs text-green">
+							<text class="cuIcon-messagefill margin-lr-xs text-green" wx:if="{{art.reviews > 0}}">
 								<text class="text-gray">{{art.reviews}}</text>
 							</text>
-							<ln key="COMMON_SHARE" catchtap="share" class="cuIcon-share cu-btn padding-sm radius"></ln>
+							<button class="cu-btn cuIcon-share margin-left-sm text-blue control" catchtap="share">
+							</button>
 						</view>
 					</view>
 				</view>

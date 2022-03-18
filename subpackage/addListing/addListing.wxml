@@ -12,7 +12,7 @@
     <login display="{{login}}" content="LOGIN_LOGINMANAGEYOURCONTENT" quit />
 
     <bulle wx:if="{{s.type != 'review'}}">
-        <view class="cu-steps">
+        <view class="cu-steps padding-tb-sm">
             <view class="cu-item text-blue">
                 <text class="num " data-index="1"></text>
                 <ln key="ADDLISTING_MAIN_INFOS"></ln>
@@ -251,7 +251,7 @@
                         bindtap="showMainTagPlace"></input>
                     <text class="cuIcon-right text-gray"></text>
                 </view>
-                <view class="cu-form-group tags">
+                <view class="cu-form-group tags" wx:if="{{mainTagsPlace}}">
                     <view data-vindex="{{index}}" wx:for="{{subTags}}" wx:key="value" wx:for-item="tag"
                         class="cu-tag {{tag.checked?'bg-blue' : 'line-blue'}} round margin-bottom-xs "
                         bindtap='selectTag'>
@@ -405,7 +405,7 @@
                     <input type="text" value="{{s.reference}}" placeholder="Reference"
                         bindinput="editReference"></input>
                 </view>
-                <view class="text-center">
+                <view class="cu-form-group justify-center">
                     <button class="cu-btn round lines-blue " bindtap="getReference">Get infos</button>
                 </view>
                 <view class="separator"></view>
@@ -579,14 +579,14 @@
 
         <view wx:if="{{s.type == 'review'}}">
             <!-- REVIEW -->
-            <bulle wx:if="{{s.ref.isReview || isReview}}" title1="ADDLISTING_RATING">
+            <bulle wx:if="{{s.ref.isReview || s.isReview}}" title1="ADDLISTING_RATING">
                 <view class="text-center">
                     <wux-rater slot="footer" max="5" allow-touch-move allow-clear value="{{ s.rating }}"
                         data-name="quality" bind:change="bindchangeStars" class="margin-auto" controlled />
                 </view>
             </bulle>
 
-            <bulle wx:if="{{s.ref.isReview || isReview}}" title1="ADDLISTING_AVERAGE_PRICE">
+            <bulle wx:if="{{s.ref.isReview || s.isReview}}" title1="ADDLISTING_AVERAGE_PRICE">
                 <view class="cu-form-group">
                     <input class="section" placeholder="{{ln.average_price}}" data-name="average_price"
                         placeholder="{{ln.average_price}}" value="{{s.average_price}}" type="number"
@@ -594,7 +594,7 @@
                 </view>
             </bulle>
 
-            <bulle title1="ADDLISTING_ALIAS_TITLE">
+            <bulle title1="ADDLISTING_ALIAS_TITLE" wx:if="user.isAdmin">
                 <view class="cu-form-group">
                     <view class="title">
                         <ln key="ADDLISTING_USE_ALIAS"></ln>

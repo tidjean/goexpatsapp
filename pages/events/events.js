@@ -42,7 +42,7 @@ Page({
     onLoad: function (options) {
         var that = this
 
-        app.onLoad(options)
+        app.onLoad()
 
         app.loading()
 

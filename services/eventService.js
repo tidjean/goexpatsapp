@@ -1,8 +1,11 @@
-var listingService = require('../../services/listingService.js')
 var app = getApp()
+var listingService = require('./listingService.js')
 
-function claim(lid) {
-    listingService.claim(lid)
+var objs = Object.getOwnPropertyNames(listingService)
+for (var i in objs) {
+    if (typeof listingService[objs[i]] == 'function') {
+        module.exports[objs[i]] = listingService[objs[i]]
+    }
 }
 
 function add(fnExec = function () { }) {
@@ -22,7 +25,7 @@ function add(fnExec = function () { }) {
                 wx.removeStorageSync('medias')
 
                 if (images.length) {
-                    var mediaService = require('../../services/mediaService.js')
+                    var mediaService = require('./mediaService.js')
                     mediaService.queueAddMedia(res.data.obj.id, 0, 'listing', images, 0, () => {
                         app.loading(false)
                         fnExec(res.data)
@@ -61,6 +64,5 @@ function edit(fnExec = function () { }) {
     })
 }
 
-module.exports.claim = claim
 module.exports.add = add
 module.exports.edit = edit

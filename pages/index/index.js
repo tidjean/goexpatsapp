@@ -44,8 +44,8 @@ Page({
         var api = e.currentTarget.dataset.api
         var showMOdalMoving = !wx.getStorageSync('askAgain') || false
         console.log(showMOdalMoving, !wx.getStorageSync('askAgain'))
-        if (typeof that.data.user.account != 'undefined'
-         && that.data.user.account == 'registered' && api != that.data.user.city) {
+        if (typeof that.data.user.account != 'undefined' &&
+            that.data.user.account == 'registered' && api != that.data.user.city) {
             if (showMOdalMoving) {
                 that.setData({
                     newCity: e.currentTarget.dataset.api,
@@ -135,7 +135,7 @@ Page({
     },
     onLoad: function (options) {
         var that = this
-        app.onLoad(options)
+        app.onLoad()
 
         if (typeof app.globalData.currentIndexApi == 'undefined' || app.globalData.currentIndexApi == 'none') {
             that.setData({
@@ -167,17 +167,6 @@ Page({
             }
         } else {
             user.getUser(function (userData) {
-                var l = require("../../services/languageService.js")
-                Object.entries(that.data.ln).map(item => {
-                    l._t(item[1], r => {
-                        var ln = that.data.ln
-                        ln[item[0]] = r
-                        that.setData({
-                            ln
-                        })
-                    })
-                })
-
                 that.setData({
                     user: userData,
                     loading: false
@@ -220,7 +209,7 @@ Page({
 
             user.getArticlesUnread(nb => {
                 that.setData({
-                    nbArticle:nb
+                    nbArticle: nb
                 })
             })
 
@@ -266,9 +255,13 @@ Page({
         }
     },
     onShareAppMessage: function () {
-        return this.shareFn()
+        var share = this.shareFn()
+        app.logShare(share.path, 0)
+        return share
     },
     onShareTimeline() {
-        return this.shareFn()
+        var share = this.shareFn()
+        app.logShare(share.path, 1)
+        return share
     }
 })

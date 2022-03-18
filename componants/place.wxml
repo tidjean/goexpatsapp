@@ -26,7 +26,8 @@
 		<view class="cu-list menu-avatar">
 			<view class="cu-item">
 				<view class="content noPicture flex-sub">
-					<view class="text-grey titleCard"><text wx:if="{{index}}" class='cuIcon-titles text-yellow'></text>{{art.title}}
+					<view class="text-grey titleCard">
+						<text wx:if="{{index}}" class='cuIcon-titles text-yellow'></text>{{art.title}}
 						<navigator wx:if="{{index}}" url="/pages/places/places" class="cu-tag round bg-yellow sm">Places
 						</navigator>
 					</view>
@@ -36,13 +37,14 @@
 							<text class="cuIcon-attentionfill margin-lr-xs text-red" wx:if="{{art.hits != false}}">
 								<text class="text-gray">{{art.hits}}</text>
 							</text> 
-							<text class="text-blue cuIcon-appreciatefill margin-lr-xs">
+							<text class="text-blue cuIcon-appreciatefill margin-lr-xs" wx:if="{{art.likes >0}}">
 								<text class="text-gray">{{art.likes}}</text>
 							</text>
-							<text class="cuIcon-messagefill margin-lr-xs text-green">
+							<text class="cuIcon-messagefill margin-lr-xs text-green" wx:if="{{art.review > 0}}">
 								<text class="text-gray">{{art.reviews}}</text>
 							</text>
-							<ln key="COMMON_SHARE" class="cuIcon-share cu-btn padding-sm radius" catchtap="share"></ln>
+							<button class="cu-btn cuIcon-share margin-left-xs text-blue" catchtap="share">
+							</button>
 						</view>
 					</view>
 				</view>

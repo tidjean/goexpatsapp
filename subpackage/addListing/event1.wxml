@@ -3,7 +3,7 @@
 
 <view class="container">
     <bulle>
-        <view class="cu-steps">
+        <view class="cu-steps padding-tb-sm">
             <view class="cu-item text-blue">
                 <text class="num" data-index="1"></text>
                 <ln key="ADDLISTING_MAIN_INFOS"></ln>

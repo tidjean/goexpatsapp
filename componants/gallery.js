@@ -25,9 +25,7 @@ Component({
     /**
      * Component initial data
      */
-    data: {
-        gal: {}
-    },
+    data: {},
 
     /**
      * Component methods

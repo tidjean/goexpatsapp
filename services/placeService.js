@@ -1,4 +1,12 @@
 var app = getApp()
+var listingService = require('./listingService.js')
+
+var objs = Object.getOwnPropertyNames(listingService)
+for (var i in objs) {
+    if (typeof listingService[objs[i]] == 'function') {
+        module.exports[objs[i]] = listingService[objs[i]]
+    }
+}
 
 function getPlace(id, fnExec = function () {}) {
     app.callApi({
@@ -8,19 +16,6 @@ function getPlace(id, fnExec = function () {}) {
                 fnExec(res.data.obj)
             } else {
                 app.modalError(res.data.message, true)
-            }
-        }
-    })
-}
-
-function getReviews(id, fnExec = function () {}) {
-    app.callApi({
-        url: 'object=place&action=getReviews&id=' + id,
-        success: function (res) {
-            if (res.data.success) {
-                fnExec(res.data.obj)
-            } else {
-                app.modalError(res.data.message)
             }
         }
     })
@@ -121,8 +116,8 @@ function getMarkers(dataMarker, fnExec = function () {}) {
         }
     })
 }
+
 module.exports.getPlace = getPlace
-module.exports.getReviews = getReviews
 module.exports.getTags = getTags
 module.exports.getAddressFromGeo = getAddressFromGeo
 module.exports.add = add

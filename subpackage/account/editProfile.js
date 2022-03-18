@@ -1,3 +1,4 @@
+const languageService = require('../../services/languageService.js')
 var user = require('../../services/user.js')
 var app = getApp()
 
@@ -8,7 +9,21 @@ Page({
      */
     data: {
         version: app.globalData.version,
-        apps: app.globalData.appGoexpats
+        apps: app.globalData.appGoexpats,
+        languages:[
+            {
+                text:'English',
+                value:'en'
+            },
+            {
+                text:'中文',
+                value:'cn'
+            },
+            {
+                text:'русский ',
+                value:'ru'
+            }
+        ]
     },
     chooseAvatar: function () {
         var that = this
@@ -134,15 +149,17 @@ Page({
             })
         }
     },
-    /**
-     * Lifecycle function--Called when page load
-     */
+    changeLanguage(e){
+        var ln = e.detail.value
+        languageService.changeLn(ln)
+    },
     onLoad: function () {
         var that = this
         user.getUser(function (userData) {
             that.setData({
                 user: userData,
-                city: userData.city
+                city: userData.city,
+                language: wx.getStorageSync('language')
             })
         })
     },

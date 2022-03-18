@@ -18,8 +18,6 @@ Component({
      * Component initial data
      */
     data: {
-        art: {},
-        noaction: false,
         showShareMenu: false,
         card: {
             isCard: true,
@@ -79,7 +77,6 @@ Component({
             that.data.card.medias = that.data.art.medias
             that.data.card.lid = that.data.art.id
 
-            console.log('eventComp', that.data.card)
             that.setData({
                 showShareMenu: true,
                 card: that.data.card

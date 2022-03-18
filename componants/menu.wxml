@@ -3,7 +3,7 @@
         <button class="cu-btn cuIcon-service bg-white shadow black">
             <view class="cu-tag badge" wx:if="{{nbmoderationBanner > 0}}">{{nbmoderationBanner}}</view>
         </button>
-        <view class="text-gray text-xs">
+        <view class="text-grey text-xs">
             <ln key="MENU_MODERATION"></ln>
         </view>
     </view>
@@ -11,49 +11,11 @@
         <button class="cu-btn cuIcon-message bg-white shadow black">
             <view class="cu-tag badge">{{nbMessage}}</view>
         </button>
-        <view class="text-gray text-xs">
+        <view class="text-grey text-xs">
             <ln key="MENU_MESSAGES"></ln>
         </view>
     </navigator>
 </view>
-
-<!-- <view class="bgMenu" animation="{{animBg}}" catchtap="takeback">
-    <navigator class="content img-style" url="/subpackage/addListing/addListing?type=place" animation="{{animPlace}}">
-        <view class="round text-center bg-yellow padding-sm cuIcon-homefill">
-        </view>
-        <ln key="MEMU_ADD_PLACE"></ln>
-    </navigator>
-
-    <navigator class="content img-style" url="/subpackage/addListing/addListing?type=event" animation="{{animEvent}}">
-        <view class="round text-center bg-yellow padding-sm cuIcon-time">
-        </view>
-        <ln key="MEMU_ADD_EVENT"></ln>
-    </navigator>
-
-    <navigator class="content img-style" url="/subpackage/addListing/addListing?type=classified" animation="{{animClassified}}">
-        <view class="round text-center bg-red padding-top-sm padding-bottom-sm cuIcon-tagfill">
-        </view>
-        <ln key="MEMU_ADD_CLASSIFIED"></ln>
-    </navigator>
-
-    <navigator class="content img-style" url="/subpackage/addListing/addListing?type=review" animation="{{animReview}}">
-        <view class="round text-center bg-green padding-top-sm padding-bottom-sm cuIcon-commentfill">
-        </view>
-        <ln key="MEMU_ADD_REVIEW"></ln>
-    </navigator>
-
-    <navigator class="content img-style" url="/subpackage/addListing/addListing?type=sell" animation="{{animSell}}">
-        <view class="round m-auto text-center bg-red padding-top-sm padding-bottom-sm cuIcon-goodsnewfill">
-        </view>
-        <ln key="MEMU_ADD_SELL"></ln>
-    </navigator>
-
-    <navigator class="content img-style" url="/subpackage/tickets/addTicket" animation="{{animTicket}}">
-        <view class="round text-center bg-blue padding-top-sm padding-bottom-sm cuIcon-ticket">
-        </view>
-        <ln key="MEMU_ADD_TICKET"></ln>
-    </navigator>
-</view> -->
 
 <view class="cu-modal {{showAccountPopup?'show':''}}" bindtap="closePop">
     <view class="cu-dialog" catchtap>
@@ -61,7 +23,7 @@
             <view class="cu-item">
                 <view class="cu-avatar round" style="background-image:url({{accountImg}});">
                 </view>
-                <view class="content text-gray padding-left">
+                <view class="content text-grey padding-left">
                     {{userName}}
                 </view>
             </view>
@@ -72,9 +34,9 @@
 <view class="cu-modal {{displayAdd?'show':''}}" bindtap="closePop">
     <view class="cu-dialog" catchtap>
         <view class="cu-list menu card-menu margin-top-xl margin-bottom-xl shadow-lg radius">
-            <view class="cu-item border-bottom  justify-center text-gray" wx:if="{{isAdmin}}">
+            <view class="cu-item border-bottom  justify-center text-grey" wx:if="{{isAdmin}}">
                 <text class="cuIcon-roundaddfill text-blue text-xl">
-                    <text class="padding-left-sm text-gray">
+                    <text class="padding-left-sm text-grey">
                     </text>
                 </text>
                 <ln key="MEMU_ADD_CONTENT"></ln>
@@ -84,53 +46,58 @@
             <view class="cu-item text-center">
                 <navigator class="content" url="/subpackage/addListing/addListing?type=place">
                     <text class="cuIcon-homefill text-yellow"></text>
-                    <ln class="text-gray" key="MEMU_ADD_PLACE"></ln>
+                    <ln class="text-grey" key="MEMU_ADD_PLACE"></ln>
                 </navigator>
             </view>
             <view class="cu-item text-center">
                 <navigator class="content" url="/subpackage/addListing/addListing?type=event">
                     <text class="cuIcon-time text-yellow"></text>
-                    <ln class="text-gray" key="MEMU_ADD_EVENT"></ln>
-                </navigator>
-            </view>
-            <view class="cu-item text-center text-red">
-                <navigator url="/subpackage/tickets/addTicket">
-                    <text class="cuIcon-ticket text-blue"></text>
-                    <ln class="text-gray" key="MEMU_ADD_TICKET"></ln>
+                    <ln class="text-grey" key="MEMU_ADD_EVENT"></ln>
                 </navigator>
             </view>
             <view class="cu-item text-center">
                 <navigator class="content" url="/subpackage/addListing/addListing?type=review">
                     <text class="cuIcon-commentfill text-yellow"></text>
-                    <ln class="text-gray" key="MEMU_ADD_REVIEW"></ln>
+                    <ln class="text-grey" key="MEMU_ADD_REVIEW"></ln>
+                </navigator>
+            </view>
+            <view class="cu-item text-center text-red">
+                <navigator url="/subpackage/tickets/addTicket">
+                    <text class="cuIcon-ticket text-blue"></text>
+                    <ln class="text-grey" key="MEMU_ADD_TICKET"></ln>
+                </navigator>
+            </view>
+            <view class="cu-item text-center">
+                <navigator class="content" url="/subpackage/promo/addPromo">
+                    <text class="cuIcon-goodsnewfill text-purple"></text>
+                    <ln class="text-grey" key="MEMU_ADD_PROMO"></ln>
+                </navigator>
+            </view>
+            <view class="cu-item text-center">
+                <navigator class="content" url="/subpackage/addListing/marketing?m=1">
+                    <text class="cuIcon-picfill text-orange"></text>
+                    <ln class="text-grey" key="MEMU_ADD_BANNER"></ln>
                 </navigator>
             </view>
             <view class="cu-item text-center">
                 <navigator class="content" url="/subpackage/addListing/addListing?type=classified">
                     <text class="cuIcon-tagfill text-red"></text>
-                    <ln class="text-gray" key="MEMU_ADD_CLASSIFIED"></ln>
+                    <ln class="text-grey" key="MEMU_ADD_CLASSIFIED"></ln>
                 </navigator>
             </view>
             <view class="cu-item text-center">
                 <navigator class="content" url="/subpackage/addListing/addListing?type=sell">
                     <text class="cuIcon-goodsnewfill text-red"></text>
-                    <ln class="text-gray" key="MEMU_ADD_SELL"></ln>
+                    <ln class="text-grey" key="MEMU_ADD_SELL"></ln>
                 </navigator>
             </view>
         </view>
 
         <view class="cu-list menu card-menu margin-top-xl margin-bottom-xl shadow-lg radius">
-            <view class="cu-item arrow">
-                <navigator class="content" url="/subpackage/addListing/marketing?m=1">
-                    <text class="cuIcon-picfill text-orange"></text>
-                    <ln class="text-gray" key="MEMU_ADD_BANNER"></ln>
-                    <ln class="cu-tag badge sellNew margin-left-sm" key="COMMON_NEW">!</ln>
-                </navigator>
-            </view>
             <view class="cu-item arrow" wx:if="{{isAdmin}}">
                 <navigator class="content" url="/subpackage/addListing/addListing?type=article">
                     <text class="cuIcon-picfill text-orange"></text>
-                    <ln class="text-gray" key="MEMU_ADD_ARTICLE"></ln>
+                    <ln class="text-grey" key="MEMU_ADD_ARTICLE"></ln>
                 </navigator>
             </view>
         </view>
@@ -139,50 +106,44 @@
 
 <view id="fixBMenu" class="fixBMenu">
     <view class="cu-bar tabbar  bg-white">
-        <view class="action text-gray" bindtap="openClose">
+        <view class="action text-grey" bindtap="openClose">
             <view class="cuIcon-list"></view>
             <ln key="MENU_MENU">
             </ln>
         </view>
-        <navigator open-type="reLaunch" class="action text-gray" url="/pages/classifieds/sells">
-            <view class="cuIcon-shop"></view>
+        <navigator open-type="reLaunch" class="action text-grey" url="/pages/classifieds/sells">
+            <view class="cuIcon-goods text-marketBlue"></view>
             <ln key="MENU_MARKET"></ln>
         </navigator>
-        <view class="action text-gray add-action" bindtap="goAddListing">
+        <view class="action text-grey add-action" bindtap="goAddListing">
             <button class="cu-btn cuIcon-add {{dev?'bg-red':market? 'marketColor':'bg-blue'}} shadow"></button>
             <ln key="COMMON_ADD"></ln>
         </view>
-        <navigator open-type="redirect" class="action text-gray" url="/subpackage/tickets/tickets" wx:if="{{!market}}">
-            <view class="cuIcon-pay"></view>
-            <ln key="MENU_WALLET"></ln>
+        <navigator open-type="redirect" class="action text-grey" url="/subpackage/promo/promos" wx:if="{{!market}}">
+            <view class="cuIcon-present text-purple"></view>
+            <ln key="MENU_PROMO"></ln>
         </navigator>
-        <!-- <navigator class="action text-gray" url="/pages/classifieds/swap" wx:else>
-			<view>
-				<image mode="aspectFill" class="imgSwap" src="/pictures/menu/swap.png"> </image>
-			</view>
-			swap
-        </navigator> -->
-        <navigator open-type="redirect" class="action text-gray" url="/subpackage/account/shop?id={{uid}}"
+        <navigator open-type="redirect" class="action text-grey" url="/subpackage/account/shop?id={{uid}}"
             wx:elif="{{uid > 0}}">
             <view class="cuIcon-goods">
                 <view class="cu-tag badge" wx:if="{{nbStuff > 0}}">{{nbStuff}}</view>
             </view>
             <ln key="MENU_MYSTUFF"></ln>
         </navigator>
-        <view class="action text-gray" bindtap="goMyaccount" bindlongtap="refreshAccount" wx:else>
+        <view class="action text-grey" bindtap="goMyaccount" bindlongtap="refreshAccount" wx:else>
             <view class="cuIcon-goods">
             </view>
             <ln key="MENU_MYSTUFF"></ln>
         </view>
 
-        <view class="action text-gray" bindtap="goMyaccount" wx:if="{{uid > 0}}">
+        <view class="action text-grey" bindtap="goMyaccount" wx:if="{{uid > 0}}">
             <view class="cu-avatar bg-white cu-load loading" wx:if="{{userLoading}}"></view>
             <view class="cu-avatar round" style="background-image:url({{accountImg}});" wx:else>
                 <view class="cu-tag badge" wx:if="{{nbNotic > 0}}">{{nbNotic}}</view>
             </view>
             <ln key="MENU_ACCOUNT"></ln>
         </view>
-        <view class="action text-gray" bindtap="goMyaccount" wx:else>
+        <view class="action text-grey" bindtap="goMyaccount" wx:else>
             <view class="cu-avatar round cuIcon-loading" wx:if="{{userLoading}}"></view>
             <view wx:else>
                 <image mode="aspectFill" class="imgAccount" src="{{accountImg}}"> </image>
@@ -214,7 +175,7 @@
         </view>
         <view class="separator"></view>
 
-        <view class='menu text-gray'>
+        <view class='menu text-grey'>
             <view class='line'>
                 <view bindtap="goPlaces" class="menu-item">
                     <view class="peterIcon-places text-yellow"></view>
@@ -269,7 +230,7 @@
             <view class="cu-item justify-center">
                 <view class="cu-avatar round" style="background-image:url({{accountImg}});">
                 </view>
-                <view class="content text-gray padding-left">
+                <view class="content text-grey padding-left">
                     {{userName}}
                 </view>
             </view>
@@ -285,7 +246,7 @@
             <view class="cu-item text-center">
                 <navigator open-type="redirect" class="content" url="/subpackage/account/editProfile"
                     hover-class="none">
-                    <text class="cuIcon-profilefill text-gray"></text>
+                    <text class="cuIcon-profilefill text-grey"></text>
                     <ln class="text-grey" key="MENU_EDIT_PROFILE"></ln>
                 </navigator>
             </view>
@@ -344,13 +305,13 @@
         <view class="cu-list menu text-left">
             <navigator catchtap class="cu-item arrow" url="/subpackage/moderation/moderation">
                 <view class="content">
-                    <text class="text-gray">Moderation content</text>
+                    <text class="text-grey">Moderation content</text>
                     <view class="cu-tag bg-red radius margin-left" wx:if="{{nbModerationTotal > 0}}">
                         {{nbModerationTotal}}</view>
                 </view>
             </navigator>
             <navigator catchtap class="cu-item arrow" url="/subpackage/banners/adminBanner">
-                <text class="text-gray">Admin Banner</text>
+                <text class="text-grey">Admin Banner</text>
                 <view class="cu-tag bg-red radius margin-left" wx:if="{{nbBanner > 0}}">{{nbBanner}}</view>
             </navigator>
         </view>

@@ -1040,19 +1040,7 @@ Page({
     onLoad: function (options) {
         var that = this
 
-        app.onLoad(options)
-
-        //get the translation
-        var l = require("../../services/languageService.js")
-        Object.entries(that.data.ln).map(item => {
-            l._t(item[1], r => {
-                var ln = that.data.ln
-                ln[item[0]] = r
-                this.setData({
-                    ln
-                })
-            })
-        })
+        app.onLoad()
 
         user.getUser(function (userData) {
             var lat
@@ -1343,9 +1331,21 @@ Page({
      * 用户点击右上角分享
      */
     onShareAppMessage: function () {
+        var path = app.getPath()
+        //log the share
+        app.logShare(path, 0)
+
         return {
-            path: app.getPath()
+            path
         }
     },
-    onShareTimeline() {}
+    onShareTimeline() {
+        var path = app.getPath()
+        //log the share
+        app.logShare(path, 1)
+
+        return {
+            path
+        }
+    }
 })

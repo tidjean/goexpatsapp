@@ -4,7 +4,7 @@ var listingService = require('../../services/listingService.js')
 import {
     $wuxCalendar
 } from '../../dist/index'
-import * as echarts from '../../subpackage/banners/ec-canvas/echarts'
+import * as echarts from '../ec-canvas/echarts'
 
 var app = getApp()
 
@@ -34,7 +34,7 @@ Page({
 
     initChart(canvas, width, height, dpr) {
         var that = this
-
+ console.log(canvas)
         var m = that.data.banner.periods[that.data.periodIndex].data[that.data.currentMonth]
         chart = echarts.init(canvas, null, {
             width: width,

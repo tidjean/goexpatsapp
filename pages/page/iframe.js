@@ -17,6 +17,7 @@ Page({
     onLoad: function (options) {
         var that = this
         app.onLoad(options)
+
         wx.setNavigationBarTitle({
             title: app.globalData.appGoexpats[app.globalData.currentIndexApi].name + ' GoExpats',
         })

@@ -10,7 +10,8 @@ Page({
      */
     data: {
         article: {},
-        collapse: ''
+        collapse: '',
+        shareCard: null
     },
     delete: function () {
         var that = this
@@ -57,8 +58,19 @@ Page({
                 that.collapse()
                 app.loading(false)
 
+                if (res.data.obj.reference != '') {
+                    articleService.generateQrcode(that.data.article.id, res => {
+                        that.setData({
+                            qrcode: res.url
+                        })
+                        // console.log(res)
+                        // wx.previewImage({
+                        //   urls: [res.url],
+                        //   showmenu: true,
+                        // })
+                    })
+                }
                 let i = 0
-                numDH()
 
                 function numDH() {
                     if (i < 200) {
@@ -68,7 +80,7 @@ Page({
                                     visiteTotal: i,
                                 })
                             }
-                            if (that.data.article.comments.length >= i) {
+                            if (that.data.article.reviews.length >= i) {
                                 that.setData({
                                     reviewsL: i
                                 })
@@ -84,6 +96,22 @@ Page({
                         })
                     }
                 }
+
+                that.getReview(() => {
+                    setTimeout(() => {
+                        numDH()
+                        if (that.data.cardId > 0) {
+                            var q = wx.createSelectorQuery()
+                            q.select('#reviewid-' + that.data.cardId).boundingClientRect()
+                            q.exec((restRect) => {
+                                wx.pageScrollTo({
+                                    scrollTop: restRect[0].top,
+                                    duration: 0,
+                                })
+                            })
+                        }
+                    }, 500);
+                })
             }
         })
     },
@@ -183,36 +211,63 @@ Page({
         var cu = this.selectComponent('#cu-custom')
         cu.share()
     },
-    showGoQrCode(){
-        articleService.generateQrcode(this.data.article.id, res => {
-            console.log(res)
-            wx.previewImage({
-              urls: [res.url],
-              showmenu: true,
-            })
+    publish() {
+        var that = this
+        articleService.publish(that.data.article.id, () => {
+            that.getarticle(that.data.article.id)
         })
     },
-    /**
-     * 生命周期函数--监听页面加载
-     */
+    getReview(fnExec = () => {}) {
+        var that = this
+        articleService.getReviews(that.data.article.id, r => {
+            that.data.article = {
+                ...that.data.article,
+                ...r
+            }
+            that.setData({
+                article: that.data.article
+            })
+            fnExec()
+        })
+        that.collapse()
+    },
     onLoad: function (options) {
         var that = this
 
-        app.onLoad(options)
+        app.onLoad()
 
         app.loading()
         console.log('id:::', options.id)
 
         user.getUser(function (userData) {
             that.setData({
-                user: userData
+                user: userData,
+                customBar: app.globalData.CustomBar
             })
             that.getarticle(options.id)
         })
     },
-    /**
-     * 生命周期函数--监听页面初次渲染完成
-     */
+    onPageScroll(e) {
+        var that = this
+        var q = wx.createSelectorQuery()
+        q.select('.sticky').boundingClientRect()
+        q.exec((restRect) => {
+            that.setData({
+                sticky: (restRect[0].top <= 0) ? true : false
+            })
+
+            if (restRect[0].top <= 0) {
+                //sticky
+                var q = wx.createSelectorQuery()
+                q.select('.stickyDiv').boundingClientRect()
+                q.exec((restRect) => {
+                    that.setData({
+                        stickyHeight: restRect[0].height
+                    })
+                })
+            }
+        })
+    },
     onReady: function () {
 
     },
@@ -259,9 +314,9 @@ Page({
         var that = this
         var path = app.getPath()
         var title = that.data.article.title
-        var imageUrl = that.data.article.medias[0]
-
-        if (that.data.shareCard != '') {
+        var imageUrl = that.data.article.medias[0].src
+        console.log(title, that.data.shareCard)
+        if (that.data.shareCard != null) {
             path = that.data.shareCard.path
             title = that.data.shareCard.title
             imageUrl = that.data.shareCard.image
@@ -272,6 +327,9 @@ Page({
             shareCard: null
         })
 
+        //log the share
+        app.logShare(path, 0)
+
         return {
             title,
             path,
@@ -279,8 +337,12 @@ Page({
         }
     },
     onShareTimeline: function () {
+        var path = app.getPath()
+        //log the share
+        app.logShare(path, 1)
+
         return {
-            path: app.getPath(),
+            path,
             title: this.data.article.title,
             imageUrl: this.data.article.medias[0],
             success: function (res) {},

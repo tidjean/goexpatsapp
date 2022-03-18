@@ -127,7 +127,7 @@ Page({
     onLoad: function (options) {
         var that = this
 
-        app.onLoad(options)
+        app.onLoad()
 
         app.loading()
 
@@ -203,15 +203,25 @@ Page({
      * 用户点击右上角分享
      */
     onShareAppMessage: function () {
+        var path = app.getPath()
+
+        //log the share
+        app.logShare(path, 0)
+
         return {
             title: this.data.appTitle + ' market',
-            path: app.getPath()
+            path
         }
     },
     onShareTimeline: function () {
+        var path = app.getPath()
+
+        //log the share
+        app.logShare(path, 1)
+
         return {
             title: this.data.appTitle + ' market',
-            path: app.getPath()
+            path
         }
     }
 })

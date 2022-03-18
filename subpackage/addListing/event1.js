@@ -1,5 +1,5 @@
 var app = getApp()
-var eventService = require('../services/eventService.js')
+var eventService = require('../../services/eventService.js')
 
 Page({
 
@@ -63,17 +63,7 @@ Page({
     onLoad: function () {
         var that = this
 
-        //get the translation
-        var l = require("../../services/languageService.js")
-        Object.entries(that.data.ln).map(item => {
-            l._t(item[1], r => {
-                var ln = that.data.ln
-                ln[item[0]] = r
-                this.setData({
-                    ln
-                })
-            })
-        })
+        app.onLoad()
 
         var s = wx.getStorageSync('dataPost')
         this.setData({

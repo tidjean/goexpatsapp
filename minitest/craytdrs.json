@@ -1,0 +1,521 @@
+{
+  "meta": {
+    "caseId": "e2fdaa41-40c2-408c-bd8d-8db50785aa32",
+    "caseName": "craytdrs",
+    "remarks": "",
+    "version": "0.0.1",
+    "startTime": 1645085961579,
+    "endTime": 0,
+    "appid": "wx57d2f234802d3fda"
+  },
+  "env": {
+    "wxapplibVersion": "2.19.6",
+    "openid": "o6zAJs5PbXZKgV8Ded5zgFi-7Atk",
+    "entry": {
+      "path": "pages/index/index",
+      "query": "",
+      "scene": 1001
+    },
+    "maxWaitFor": 10000,
+    "ignoreSelectors": [],
+    "recordAPIs": []
+  },
+  "commands": [
+    {
+      "layer": "tool",
+      "commandType": "operate",
+      "command": "startRecord",
+      "waitfor": 0,
+      "timeStamp": 1645085961579,
+      "desc": ""
+    },
+    {
+      "tagName": "button",
+      "command": "tap",
+      "target": "/menu/view[4]/view/view[2]/button",
+      "value": null,
+      "path": "pages/index/index",
+      "text": "",
+      "eventData": {
+        "detail": {},
+        "changedTouches": [
+          {
+            "clientX": 180.5,
+            "clientY": 598.2265625,
+            "pageX": 180.5,
+            "pageY": 598.2265625,
+            "radiusX": 11.5,
+            "radiusY": 11.5,
+            "screenX": 189.5,
+            "screenY": 744.5
+          }
+        ],
+        "touches": []
+      },
+      "targetCandidates": [
+        "/menu/view[4]/view/view[2]/button"
+      ],
+      "timeStamp": 18545,
+      "waitfor": 10000,
+      "desc": "",
+      "commandType": "operate",
+      "layer": "pageframe"
+    },
+    {
+      "tagName": "text",
+      "command": "tap",
+      "target": "/menu/view[2]/view/view[2]/view[2]/navigator/ln/text",
+      "value": null,
+      "childName": "main",
+      "path": "pages/index/index",
+      "text": "Event",
+      "eventData": {
+        "detail": {},
+        "changedTouches": [
+          {
+            "clientX": 184.03907775878906,
+            "clientY": 267.421875,
+            "pageX": 184.03907775878906,
+            "pageY": 267.421875,
+            "radiusX": 11.5,
+            "radiusY": 11.5,
+            "screenX": 193,
+            "screenY": 417
+          }
+        ],
+        "touches": []
+      },
+      "targetCandidates": [
+        "/menu/view[2]/view/view[2]/view[2]/navigator/ln/text"
+      ],
+      "timeStamp": 21929,
+      "waitfor": 3384,
+      "desc": "",
+      "commandType": "operate",
+      "layer": "pageframe"
+    },
+    {
+      "tagName": "input",
+      "command": "input",
+      "target": "input.text-left",
+      "value": "loft",
+      "childName": "input",
+      "path": "subpackage/addListing/addListing",
+      "text": "",
+      "eventData": {},
+      "targetCandidates": [
+        "input.text-left",
+        "/view/bulle[2]/view[2]/view[1]/view/view[1]/view[1]/input"
+      ],
+      "timeStamp": 31609,
+      "waitfor": 8308,
+      "desc": "",
+      "commandType": "operate",
+      "layer": "pageframe"
+    },
+    {
+      "tagName": "text",
+      "command": "tap",
+      "target": "/view/bulle[2]/view[2]/view[1]/view/view[2]/view[3]/view[2]/text",
+      "value": null,
+      "childName": "main",
+      "path": "subpackage/addListing/addListing",
+      "text": "Le Loft",
+      "eventData": {
+        "detail": {},
+        "changedTouches": [
+          {
+            "clientX": 102.21875,
+            "clientY": 310.3515625,
+            "pageX": 102.21875,
+            "pageY": 310.3515625,
+            "radiusX": 11.5,
+            "radiusY": 11.5,
+            "screenX": 112,
+            "screenY": 459.5
+          }
+        ],
+        "touches": []
+      },
+      "targetCandidates": [
+        "/view/bulle[2]/view[2]/view[1]/view/view[2]/view[3]/view[2]/text"
+      ],
+      "timeStamp": 35279,
+      "waitfor": 3670,
+      "desc": "",
+      "commandType": "operate",
+      "layer": "pageframe"
+    },
+    {
+      "tagName": "",
+      "command": "scroll",
+      "target": "/",
+      "path": "subpackage/addListing/addListing",
+      "eventData": {
+        "scrollDetail": {
+          "scrollTop": 110,
+          "scrollLeft": 0
+        }
+      },
+      "targetCandidates": [],
+      "timeStamp": 37475,
+      "waitfor": 2196,
+      "desc": "",
+      "commandType": "operate",
+      "layer": "pageframe"
+    },
+    {
+      "tagName": "",
+      "command": "scroll",
+      "target": "/",
+      "path": "subpackage/addListing/addListing",
+      "eventData": {
+        "scrollDetail": {
+          "scrollTop": 111,
+          "scrollLeft": 0
+        }
+      },
+      "targetCandidates": [],
+      "timeStamp": 37743,
+      "waitfor": 268,
+      "desc": "",
+      "commandType": "operate",
+      "layer": "pageframe"
+    },
+    {
+      "tagName": "input",
+      "command": "input",
+      "target": "/view/form/bulle/view[2]/view[1]/input",
+      "value": "ioui",
+      "childName": "input",
+      "path": "subpackage/addListing/addListing",
+      "text": "",
+      "eventData": {},
+      "targetCandidates": [
+        "/view/form/bulle/view[2]/view[1]/input"
+      ],
+      "timeStamp": 39722,
+      "waitfor": 1571,
+      "desc": "",
+      "commandType": "operate",
+      "layer": "pageframe"
+    },
+    {
+      "tagName": "",
+      "command": "scroll",
+      "target": "/",
+      "path": "subpackage/addListing/addListing",
+      "eventData": {
+        "scrollDetail": {
+          "scrollTop": 405,
+          "scrollLeft": 0
+        }
+      },
+      "targetCandidates": [],
+      "timeStamp": 40611,
+      "waitfor": 889,
+      "desc": "",
+      "commandType": "operate",
+      "layer": "pageframe"
+    },
+    {
+      "tagName": "editor",
+      "command": "tap",
+      "target": "#editor",
+      "value": {
+        "html": "<p><br></p>",
+        "delta": {
+          "ops": [
+            {
+              "insert": "\n"
+            }
+          ]
+        }
+      },
+      "path": "subpackage/addListing/addListing",
+      "text": "\n",
+      "eventData": {
+        "detail": {},
+        "changedTouches": [
+          {
+            "clientX": 77.46875,
+            "clientY": 315.3984375,
+            "pageX": 77.46875,
+            "pageY": 720.3984375,
+            "radiusX": 11.5,
+            "radiusY": 11.5,
+            "screenX": 87.5,
+            "screenY": 464.5
+          }
+        ],
+        "touches": []
+      },
+      "targetCandidates": [
+        "#editor",
+        "editor.ql-container",
+        ".ql-container",
+        "/view/form/bulle/view[2]/view[3]/editor"
+      ],
+      "timeStamp": 41486,
+      "waitfor": 875,
+      "desc": "",
+      "commandType": "operate",
+      "layer": "pageframe"
+    },
+    {
+      "tagName": "editor",
+      "command": "tap",
+      "target": "#editor",
+      "value": {
+        "html": "<p><br></p>",
+        "delta": {
+          "ops": [
+            {
+              "insert": "\n"
+            }
+          ]
+        }
+      },
+      "path": "subpackage/addListing/addListing",
+      "text": "\n",
+      "eventData": {
+        "detail": {},
+        "changedTouches": [
+          {
+            "clientX": 77.46875,
+            "clientY": 315.3984375,
+            "pageX": 77.46875,
+            "pageY": 720.3984375,
+            "radiusX": 11.5,
+            "radiusY": 11.5,
+            "screenX": 87.5,
+            "screenY": 464.5
+          }
+        ],
+        "touches": []
+      },
+      "targetCandidates": [
+        "#editor",
+        "editor.ql-container",
+        ".ql-container",
+        "/view/form/bulle/view[2]/view[3]/editor"
+      ],
+      "timeStamp": 41672,
+      "waitfor": 186,
+      "desc": "",
+      "commandType": "operate",
+      "layer": "pageframe"
+    },
+    {
+      "tagName": "",
+      "command": "scroll",
+      "target": "/",
+      "path": "subpackage/addListing/addListing",
+      "eventData": {
+        "scrollDetail": {
+          "scrollTop": 873.5,
+          "scrollLeft": 0
+        }
+      },
+      "targetCandidates": [],
+      "timeStamp": 42711,
+      "waitfor": 1039,
+      "desc": "",
+      "commandType": "operate",
+      "layer": "pageframe"
+    },
+    {
+      "tagName": "text",
+      "command": "tap",
+      "target": "text.cuIcon-calendar.text-gray",
+      "value": null,
+      "path": "subpackage/addListing/addListing",
+      "text": "",
+      "eventData": {
+        "detail": {},
+        "changedTouches": [
+          {
+            "clientX": 338.578125,
+            "clientY": 447.7265625,
+            "pageX": 338.578125,
+            "pageY": 1321.2265625,
+            "radiusX": 11.5,
+            "radiusY": 11.5,
+            "screenX": 346,
+            "screenY": 595.5
+          }
+        ],
+        "touches": []
+      },
+      "targetCandidates": [
+        "text.cuIcon-calendar.text-gray",
+        ".cuIcon-calendar.text-gray",
+        "/view/form/view[2]/bulle/view[2]/view[1]/text"
+      ],
+      "timeStamp": 53215,
+      "waitfor": 10000,
+      "desc": "",
+      "commandType": "operate",
+      "layer": "pageframe"
+    },
+    {
+      "tagName": "text",
+      "command": "tap",
+      "target": "/view/form/view[2]/wux-calendar/wux-popup/view/wux-animation-group/view/view/view[2]/view/view/view[2]/view[2]/view/view[2]/view[3]/view[5]/text",
+      "value": null,
+      "childName": "main",
+      "path": "subpackage/addListing/addListing",
+      "text": "18",
+      "eventData": {
+        "detail": {},
+        "changedTouches": [
+          {
+            "clientX": 231.50782775878906,
+            "clientY": 500.75,
+            "pageX": 231.50782775878906,
+            "pageY": 1374.25,
+            "radiusX": 11.5,
+            "radiusY": 11.5,
+            "screenX": 240,
+            "screenY": 648
+          }
+        ],
+        "touches": []
+      },
+      "targetCandidates": [
+        "/view/form/view[2]/wux-calendar/wux-popup/view/wux-animation-group/view/view/view[2]/view/view/view[2]/view[2]/view/view[2]/view[3]/view[5]/text"
+      ],
+      "timeStamp": 55055,
+      "waitfor": 1840,
+      "desc": "",
+      "commandType": "operate",
+      "layer": "pageframe"
+    },
+    {
+      "tagName": "input",
+      "command": "input",
+      "target": "/view/form/view[2]/bulle/view[2]/view[2]/input",
+      "value": "1111",
+      "childName": "input",
+      "path": "subpackage/addListing/addListing",
+      "text": "",
+      "eventData": {},
+      "targetCandidates": [
+        "/view/form/view[2]/bulle/view[2]/view[2]/input"
+      ],
+      "timeStamp": 57659,
+      "waitfor": 2000,
+      "desc": "",
+      "commandType": "operate",
+      "layer": "pageframe"
+    },
+    {
+      "tagName": "text",
+      "command": "tap",
+      "target": "/view/form/view[3]/button/ln/text",
+      "value": null,
+      "childName": "main",
+      "path": "subpackage/addListing/addListing",
+      "text": "Next",
+      "eventData": {
+        "detail": {},
+        "changedTouches": [
+          {
+            "clientX": 170.3984375,
+            "clientY": 607.3203125,
+            "pageX": 170.3984375,
+            "pageY": 1480.8203125,
+            "radiusX": 11.5,
+            "radiusY": 11.5,
+            "screenX": 179.5,
+            "screenY": 753.5
+          }
+        ],
+        "touches": []
+      },
+      "targetCandidates": [
+        "/view/form/view[3]/button/ln/text"
+      ],
+      "timeStamp": 62160,
+      "waitfor": 4501,
+      "desc": "",
+      "commandType": "operate",
+      "layer": "pageframe"
+    },
+    {
+      "tagName": "text",
+      "command": "tap",
+      "target": "/view/form/view[3]/button/ln/text",
+      "value": null,
+      "childName": "main",
+      "path": "subpackage/addListing/addListing",
+      "text": "Next",
+      "eventData": {
+        "detail": {},
+        "changedTouches": [
+          {
+            "clientX": 170.3984375,
+            "clientY": 607.3203125,
+            "pageX": 170.3984375,
+            "pageY": 1480.8203125,
+            "radiusX": 11.5,
+            "radiusY": 11.5,
+            "screenX": 179.5,
+            "screenY": 753.5
+          }
+        ],
+        "touches": []
+      },
+      "targetCandidates": [
+        "/view/form/view[3]/button/ln/text"
+      ],
+      "timeStamp": 62292,
+      "waitfor": 132,
+      "desc": "",
+      "commandType": "operate",
+      "layer": "pageframe"
+    },
+    {
+      "tagName": "button",
+      "command": "tap",
+      "target": "button.cu-btn.round.bg-blue.response",
+      "value": null,
+      "path": "subpackage/addListing/event1",
+      "text": "Next",
+      "eventData": {
+        "detail": {},
+        "changedTouches": [
+          {
+            "clientX": 141.109375,
+            "clientY": 528.0234375,
+            "pageX": 141.109375,
+            "pageY": 528.0234375,
+            "radiusX": 11.5,
+            "radiusY": 11.5,
+            "screenX": 150.5,
+            "screenY": 675
+          }
+        ],
+        "touches": []
+      },
+      "targetCandidates": [
+        "button.cu-btn.round.bg-blue.response",
+        ".cu-btn.round.bg-blue.response",
+        "/view/form/view[1]/button"
+      ],
+      "timeStamp": 67124,
+      "waitfor": 4832,
+      "desc": "",
+      "commandType": "operate",
+      "layer": "pageframe"
+    },
+    {
+      "timeStamp": 78222,
+      "waitfor": 10000,
+      "desc": "",
+      "layer": "tool",
+      "commandType": "operate",
+      "command": "stopRecord"
+    }
+  ]
+}

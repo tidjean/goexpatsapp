@@ -15,43 +15,23 @@ Page({
         CustomBar: app.globalData.CustomBar,
         ticket: {
             type: '',
-            title: '',
             expire: '',
-            conditions: '',
-            point_toget: '',
-            price: null,
             image: '',
             listing: {
                 title: 'Preview'
             }
         },
-        types: ['voucher', 'discount', 'addpoint', 'sell'],
-        typeIndex: [],
         date: '',
-        ln: {
-            title: "TICKET_INPUT_TITLE",
-            expireDate: "TICKET_INPUT_EXPIRE_DATE",
-            qtyUser: "TICKET_QTY_USER",
-            qtytotal: "TICKET_QTY_TOTAL",
-            point: "TICKET_POINT_GET",
-            price: "TICKET_PRICE",
-            write: "TICKET_WRITE_HERE"
-        },
+        ln: {},
         displayContent: false
     },
-    onChangeType(e) {
-        var that = this
-        var ticket = that.data.ticket
-        ticket.type = e.detail.value
-
-        that.setData({
-            ticket,
-            typeIndex: [e.detail.value]
-        })
-    },
-    openCalendar() {
+    openCalendar(e) {
         var that = this
         var date = new Date()
+        var index = false
+        if (typeof e.currentTarget.dataset.index == 'number') {
+            index = e.currentTarget.dataset.index
+        }
 
         var now = new Date()
         var minDate = now.setDate(now.getDate() - 1)
@@ -65,7 +45,11 @@ Page({
             minDate: minDate,
             onChange: (values, displayValues) => {
                 var ticket = that.data.ticket
-                ticket.expire = displayValues[0]
+                if (index !== false) {
+                    ticket.matrices[index].expire = displayValues[0]
+                } else {
+                    ticket.expire = displayValues[0]
+                }
                 that.setData({
                     ticket,
                     calendar: false
@@ -86,45 +70,26 @@ Page({
         var that = this
         var field = e.currentTarget.dataset.field
         var value = e.detail.value
-        var pos = e.detail.cursor
-        var v = value
-
-        if (field == 'point_toget') {
-            if (value > 10) {
-                value = 10
-                v = 10
-            }
-        }
 
         var ticket = that.data.ticket
         ticket[field] = value
 
-        if (field == 'quantity') {
-            ticket.left = value
-            if (value < 1 && ticket.type == 'voucher') {
-                ticket.type = 'discount'
-            } else if (value > 0 && ticket.type == 'discount') {
-                ticket.type = 'voucher'
-            }
-        }
         that.setData({
             ticket
         })
+    },
+    onChangeMatrix(e) {
+        var that = this
+        var field = e.currentTarget.dataset.field
+        var value = e.detail.value
+        var index = e.currentTarget.dataset.index
 
-        if (field == 'price') {
-            // ticket.price = v * 100
-        }
-        if (field == 'price' || field == 'point_toget') {
-            return {
-                value: v,
-                cursor: pos
-            }
-        } else if (field == 'quantity' && value <= 0) {
-            return {
-                value: '',
-                cursor: pos
-            }
-        }
+        var ticket = that.data.ticket
+        ticket.matrices[index][field] = value
+
+        that.setData({
+            ticket
+        })
     },
     addPicture() {
         var that = this
@@ -205,66 +170,48 @@ Page({
         that.setData({
             calendar: false
         })
-        if (ticket.type == '') {
-            app.modalError("MODAL_SPECITFY_TYPE")
-        } else {
-            var fields = []
-            if (ticket.title == '') {
+        var fields = []
+
+        if (ticket.image == '') {
+            fields.push('image')
+        }
+        that.data.ticket.matrices.forEach(matrice => {
+            if (matrice.title == '') {
                 fields.push('title')
             }
-            if (ticket.conditions == '') {
+            if (matrice.conditions == '') {
                 fields.push('conditions')
             }
-            if (ticket.image == '') {
-                fields.push('image')
+            if (matrice.price == '' || matrice.price < 1) {
+                fields.push('price')
             }
-            if (ticket.type == 'sell') {
-                if (ticket.price == '' || ticket.price < 1) {
-                    fields.push('price')
-                }
-                if (ticket.quantity == '' || ticket.quantity < 1) {
-                    fields.push('quantity')
-                }
-            } else if (ticket.type == 'voucher') {
-                if (ticket.quantity == '' || ticket.quantity < 1) {
-                    fields.push('quantity')
-                }
-            } else if (ticket.type == 'addpoint') {
-                if (ticket.point_toget == '' || ticket.point_toget < 1) {
-                    fields.push('point_toget')
-                }
-            }
-            if (fields.length > 0) {
-                app.ln(['MODAL_ERROR', "MODAL_INPUTS_FIELDS"], strs => {
-                    app.showModal({
-                        title: strs[0],
-                        content: strs[1],
-                        confirmText: "MODAL_OK",
-                        showCancel: false
-                    })
-                }, [
-                    [],
-                    [fields.join(', ')]
-                ])
-            } else if (ticket.quantity != '' && ticket.quantity != -1 && parseInt(ticket.ticket_qttperuser) > parseInt(ticket.quantity)) {
-                app.modalError("MODAL_QTY_CONNOT_SUP_TOTAL")
-            } else {
-                app.loading()
+        });
 
-                // if (ticket.price > 0) {
-                //     ticket.price = ticket.price / 100
-                // }
-
-                if (typeof that.data.listing != 'undefined' && typeof that.data.listing.id != 'undefined') {
-                    ticket.related_entry = that.data.listing.id
-                }
-
-                ticketService.save(ticket, t => {
-                    wx.reLaunch({
-                        url: '/subpackage/addListing/marketing?type=ticket&id=' + t.id
-                    })
+        if (fields.length > 0) {
+            app.ln(['MODAL_ERROR', "MODAL_INPUTS_FIELDS"], strs => {
+                app.showModal({
+                    title: strs[0],
+                    content: strs[1],
+                    confirmText: "MODAL_OK",
+                    showCancel: false
                 })
+            }, [
+                [],
+                [fields.join(', ')]
+            ])
+        } else if (ticket.quantity != '' && ticket.quantity != -1 && parseInt(ticket.quantity_user) > parseInt(ticket.quantity)) {
+            app.modalError("MODAL_QTY_CONNOT_SUP_TOTAL")
+        } else {
+            app.loading()
+            if (typeof that.data.listing != 'undefined' && typeof that.data.listing.id != 'undefined') {
+                ticket.related_entry = that.data.listing.id
             }
+
+            ticketService.save(ticket, t => {
+                wx.reLaunch({
+                    url: '/subpackage/addListing/marketing?type=ticket&id=' + t.id
+                })
+            })
         }
     },
     goTAndC() {
@@ -273,52 +220,55 @@ Page({
             url: '/pages/page/iframe?url=' + urlApi + '/tickets-terms',
         })
     },
-    /**
-     * Lifecycle function--Called when page load
-     */
+    onChangeOption(e) {
+        var index = e.currentTarget.dataset.index
+        var field = e.currentTarget.dataset.field
+        this.data.ticket.options[index][field] = e.detail.value
+        this.setData({
+            ticket: this.data.ticket
+        })
+    },
+    delMatrix(e) {
+        var index = e.currentTarget.dataset.index
+
+        //delete from the database
+        if (this.data.ticket.matrices[index].id > 0) {
+            ticketService.delMatrice(this.data.ticket.matrices[index].mid)
+        }
+
+        //delete from the UI
+        delete this.data.ticket.matrices[index]
+        this.setData({
+            ticket: this.data.ticket
+        })
+    },
+    addMatrix() {
+        var ticket = this.data.ticket
+        ticket.matrices.push({
+            title: '',
+            conditions: '',
+            price: ''
+        })
+        this.setData({
+            ticket
+        })
+    },
     onLoad: function (options) {
         var that = this
 
-        //get the translation
-        var l = require("../../services/languageService.js")
-        Object.entries(that.data.ln).map(item => {
-            l._t(item[1], r => {
-                var ln = that.data.ln
-                ln[item[0]] = r
-                this.setData({
-                    ln
-                })
-            })
-        })
+        app.onLoad()
 
         //get the matrix information
         if (typeof options.id != 'undefined') {
             ticketService.get(options.id, true, ticket => {
-                ticket.nb = 1
-                ticket.price = ticket.price / 100
                 that.setData({
                     ticket,
+                    listing: ticket.listing,
                     displayContent: false
                 })
             })
         }
 
-        //defauld behavor
-        var date = new Date()
-        var month = (date.getMonth() + 1) + ""
-        if (month.length == 1) {
-            month = "0" + month
-        }
-
-        var day = date.getDate() + ""
-        if (day.length == 1) {
-            day = "0" + day
-        }
-        var ticket = that.data.ticket
-        ticket.expire = date.getFullYear() + '-' + month + '-' + day
-        that.setData({
-            ticket
-        })
         user.getUser(function (user) {
             if (user.account != 'registered') {
                 app.loading(false)
@@ -331,6 +281,7 @@ Page({
         if (typeof options.lid != 'undefined') {
             var ticket = that.data.ticket
             ticket.related_entry = options.lid
+            ticket.matrices = []
             that.setData({
                 ticket
             })
@@ -340,6 +291,7 @@ Page({
                     displayContent: false
                 })
             })
+            that.addMatrix()
         } else {
             that.setData({
                 displayContent: true

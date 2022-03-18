@@ -16,10 +16,12 @@ Page({
     },
     searchF: function () {
         var that = this
+        app.loading()
         listingService.search(that.data.query, results => {
             that.setData({
                 results
             })
+            app.loading(false)
         })
     },
     searchE: function (event) {
@@ -32,26 +34,12 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad: function (options) {
-        app.onLoad(options)
+        app.onLoad()
 
         this.setData({
             query: options.q
         })
         this.searchF()
-
-        var that = this
-
-        //get the translation
-        var l = require("../../services/languageService.js")
-        Object.entries(that.data.ln).map(item => {
-            l._t(item[1], r => {
-                var ln = that.data.ln
-                ln[item[0]] = r
-                this.setData({
-                    ln
-                })
-            })
-        })
     },
 
     /**

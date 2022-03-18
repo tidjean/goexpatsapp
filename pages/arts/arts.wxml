@@ -11,7 +11,7 @@
         <view class="tags padding-lr">
             <view data-value="{{tag.value}}" wx:for="{{tags}}" wx:key="id" wx:for-item="tag"
                 class="cu-tag radius margin-bottom-xs {{(tag.checked == '1')?'bg-blue':''}}" bindtap='changeTag'>
-                {{tag.text}}({{tag.count}})
+                #{{tag.text}}({{tag.count}})
             </view>
         </view>
      </bulle>
