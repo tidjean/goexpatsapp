@@ -1,4 +1,3 @@
-var classifiedService = require('../../services/classifiedService.js')
 var user = require('../../services/user.js')
 var app = getApp()
 

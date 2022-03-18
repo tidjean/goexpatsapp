@@ -203,7 +203,7 @@ Page({
 	},
 	onLoad: function (options) {
 
-		app.onLoad(options)
+		app.onLoad()
 
 		var that = this
 
@@ -327,10 +327,14 @@ Page({
 			imageUrl
 		}
 	},
-	onShareAppMessage: function () {
-		return this.shareFn()
-	},
-	onShareTimeline() {
-		return this.shareFn()
-	}
+    onShareAppMessage: function () {
+        var share = this.shareFn()
+        app.logShare(share.path, 0)
+        return share
+    },
+    onShareTimeline() {
+        var share = this.shareFn()
+        app.logShare(share.path, 1)
+        return share
+    }
 })

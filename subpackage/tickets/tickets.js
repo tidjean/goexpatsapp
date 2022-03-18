@@ -11,10 +11,7 @@ Page({
     data: {
         tickets: [],
         expired: [],
-        fidelities: [],
-        buyTickets: [],
-        discounts: [],
-        currentTab: '',
+        currentTab: 'tickets',
         amount: -1,
         load: true,
         login: false,
@@ -68,10 +65,7 @@ Page({
             url: 'object=ticket&action=getAll',
             success: function (resT) {
                 that.setData({
-                    tickets: resT.data.obj['voucher'],
-                    fidelities: resT.data.obj['addpoint'],
-                    discounts: resT.data.obj['discount'],
-                    buyTickets: resT.data.obj['sell']
+                    tickets: resT.data.obj
                 })
                 app.loading(false)
 
@@ -119,7 +113,7 @@ Page({
      * 生命周期函数--监听页面加载
      */
     onLoad: function (options) {
-        app.onLoad(options)
+        app.onLoad()
 
         var that = this
         app.loading()

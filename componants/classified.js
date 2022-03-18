@@ -18,8 +18,6 @@ Component({
      * Component initial data
      */
     data: {
-        art: {},
-        noaction: false,
         showShareMenu: false,
         card: {
             isCard: true,

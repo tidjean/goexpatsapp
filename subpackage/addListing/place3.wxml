@@ -1,65 +1,64 @@
- 
-<notification display="{{notification}}" />
-<cu-custom bgColor="bg-blue" isCustom></cu-custom>
-<loading show="{{showLoading}}"></loading>
+ <notification display="{{notification}}" />
+ <cu-custom bgColor="bg-blue" isCustom></cu-custom>
+ <loading show="{{showLoading}}"></loading>
 
-<view class="container">
-        <bulle>
-                <view class="cu-steps">
-                        <view class="cu-item text-blue">
-                                <text class="num" data-index="1"></text>
-                                <ln key="ADDLISTING_MAIN_INFOS"></ln>
+ <view class="container">
+     <bulle>
+         <view class="cu-steps padding-tb-sm">
+             <view class="cu-item text-blue">
+                 <text class="num" data-index="1"></text>
+                 <ln key="ADDLISTING_MAIN_INFOS"></ln>
 
-                        </view>
-                        <view class="cu-item text-blue">
-                                <text class="num text-blue" data-index="2"></text>
-                                <ln key="ADDLISTING_EXTRA_INFOS"></ln>
-                        </view>
-                        <view class="cu-item">
-                                <text class="num" data-index="3"></text>
-                                <ln key="ADDLISTING_COMPLETED"></ln>
-                        </view>
-                </view>
-        </bulle>
+             </view>
+             <view class="cu-item text-blue">
+                 <text class="num text-blue" data-index="2"></text>
+                 <ln key="ADDLISTING_EXTRA_INFOS"></ln>
+             </view>
+             <view class="cu-item">
+                 <text class="num" data-index="3"></text>
+                 <ln key="ADDLISTING_COMPLETED"></ln>
+             </view>
+         </view>
+     </bulle>
 
-        <bulle title1="ADDLISTING_BULLE_DETAILS">
-                <view class="cu-form-group">
-                        <input placeholder="{{ln.pyName}}" name="jr_pinyinname" bindblur="inputChange"
-                                data-name="jr_pinyinname" value="{{s.jr_pinyinname}}"></input>
-                </view>
-                <view class="cu-form-group">
-                        <input placeholder="{{ln.cnName}}" name="jr_localname" bindblur="inputChange"
-                                data-name="jr_localname" value="{{s.jr_localname}}"></input>
-                </view>
-                <view class="cu-form-group">
-                        <input placeholder="{{ln.phone}}" name="jr_telephone" bindblur="inputChange"
-                                data-name="jr_telephone" value="{{s.jr_telephone}}"></input>
-                </view>
-                <view class="cu-form-group">
-                        <input placeholder="{{ln.email}}" name="jr_email" bindblur="inputChange" data-name="jr_email"
-                                value="{{s.jr_email}}"></input>
-                </view>
-                <view class="cu-form-group">
-                        <input placeholder="{{ln.wechat}}" name="jr_wechat" bindblur="inputChange" data-name="jr_wechat"
-                                value="{{s.jr_wechat}}"></input>
-                </view>
-                <view class="cu-form-group">
-                        <input placeholder="{{ln.web}}" name="jr_websiteurl" bindblur="inputChange"
-                                data-name="jr_websiteurl" value="{{s.jr_websiteurl}}"></input>
-                </view>
-                <view class="cu-form-group ">
-                        <input placeholder="{{ln.workingHours}}" name="jr_workinghours" bindblur="inputChange"
-                                data-name="jr_workinghours" value="{{s.jr_workinghours}}"></input>
-                </view>
-        </bulle>
+     <bulle title1="ADDLISTING_BULLE_DETAILS">
+         <view class="cu-form-group">
+             <input placeholder="{{ln.pyName}}" name="jr_pinyinname" bindblur="inputChange" data-name="jr_pinyinname"
+                 value="{{s.jr_pinyinname}}"></input>
+         </view>
+         <view class="cu-form-group">
+             <input placeholder="{{ln.cnName}}" name="jr_localname" bindblur="inputChange" data-name="jr_localname"
+                 value="{{s.jr_localname}}"></input>
+         </view>
+         <view class="cu-form-group">
+             <input placeholder="{{ln.phone}}" name="jr_telephone" bindblur="inputChange" data-name="jr_telephone"
+                 value="{{s.jr_telephone}}"></input>
+         </view>
+         <view class="cu-form-group">
+             <input placeholder="{{ln.email}}" name="jr_email" bindblur="inputChange" data-name="jr_email"
+                 value="{{s.jr_email}}"></input>
+         </view>
+         <view class="cu-form-group">
+             <input placeholder="{{ln.wechat}}" name="jr_wechat" bindblur="inputChange" data-name="jr_wechat"
+                 value="{{s.jr_wechat}}"></input>
+         </view>
+         <view class="cu-form-group">
+             <input placeholder="{{ln.web}}" name="jr_websiteurl" bindblur="inputChange" data-name="jr_websiteurl"
+                 value="{{s.jr_websiteurl}}"></input>
+         </view>
+         <view class="cu-form-group ">
+             <input placeholder="{{ln.workingHours}}" name="jr_workinghours" bindblur="inputChange"
+                 data-name="jr_workinghours" value="{{s.jr_workinghours}}"></input>
+         </view>
+     </bulle>
 
-        <view class="btn-area text-center padding-lr"  wx:if="{{showButton}}">
-                <button bindtap='validPlace3' class="cu-btn round bg-blue response">
-                        <ln wx:if="{{s.id}}" key="ADDLISTING_EDIT_PLACE"></ln>
-                        <ln wx:else key="ADDLISTING_ADD_PLACE"></ln>
-                </button>
-        </view>
-        <view class="separator"></view>
+     <view class="btn-area text-center padding-lr" wx:if="{{showButton}}">
+         <button bindtap='validPlace3' class="cu-btn round bg-blue response">
+             <ln wx:if="{{s.id}}" key="ADDLISTING_EDIT_PLACE"></ln>
+             <ln wx:else key="ADDLISTING_ADD_PLACE"></ln>
+         </button>
+     </view>
+     <view class="separator"></view>
 
-        <wux-divider text="{{ln.back}}" bindtap="back" data-action="place2" />
-</view>
+     <wux-divider text="{{ln.back}}" bindtap="back" data-action="place2" />
+ </view>

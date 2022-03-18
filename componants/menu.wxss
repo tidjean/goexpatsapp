@@ -1,4 +1,5 @@
 @import "/main.wxss";
+@import "/app.wxss";
 
 .line {
         margin-bottom: 15px;
@@ -242,6 +243,12 @@
 .marketColor {
         background-color: #1a8098 !important;
         color: white;
+}
+
+.text-marketBlue,
+.line-marketBlue,
+.lines-marketBlue {
+        color: #1a8098;
 }
 
 .bgMenu {

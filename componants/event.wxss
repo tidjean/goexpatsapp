@@ -41,3 +41,9 @@
 .noMargin {
     margin: 0px !important;
 }
+
+.control {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+}

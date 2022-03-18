@@ -1,0 +1,25 @@
+<view>
+    <image src="{{promo.image}}"></image>
+    <view>
+        {{promo.title}}
+    </view>
+    <view>
+        <view wx:for="{{promo.options}}" wx:key="id">
+            {{item.price}} : {{item.conditions}}
+        </view>
+    </view>
+    <navigator url="../../subpackage/promo/addPromo?id={{promo.id}}">
+        <button class="cu-btn lines-blue round">
+            Edit
+        </button>
+    </navigator>
+    <button class="cu-btn lines-blue round" bindtap="delete">
+        Delete
+    </button>
+    <button class="cu-btn lines-blue round" bindtap="moderation">
+        moderation
+    </button>
+    <button class="cu-btn lines-blue round" bindtap="qrcode">
+        Qrcode
+    </button>
+</view>

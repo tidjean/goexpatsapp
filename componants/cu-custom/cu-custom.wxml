@@ -7,8 +7,8 @@
                         <text class="cuIcon-share" bindtap="share" wx:if="{{noShare}}"></text>
                         <text class="cuIcon-homefill" bindtap="toHome"></text>
                 </view>
-                <view class="content" style="top:{{StatusBar}}px">
-                        <slot name="content"></slot>
+                <view class="content titleCard" style="top:{{StatusBar}}px">
+                        <slot name="content" class="titleCard"></slot>
                 </view>
                 <slot name="right"></slot>
         </view>

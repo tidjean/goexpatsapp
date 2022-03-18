@@ -13,7 +13,7 @@
  						bindconfirm="searchUser"></input>
  				</view>
  			</view>
- 			<view wx:for="{{users}}" wx:for-item="user" class="margin-bottom">
+ 			<view wx:for="{{users}}" wx:for-item="user" wx:key="id" class="margin-bottom">
  				<user user="{{user}}"></user>
  			</view>
 
@@ -35,10 +35,17 @@
  		</wux-accordion>
 
  		<wux-accordion title="Reviews ({{entries.reviews.length}})">
- 			<view wx:for="{{entries.reviews}}" wx:key="id" wx:for-item="art">
- 				<review click art="{{art}}"></review>
- 			</view>
- 		</wux-accordion>
+			<view wx:for="{{entries.reviews}}" wx:key="id" wx:for-item="art">
+				<review click art="{{art}}"></review>
+			</view>
+		</wux-accordion>
+
+		
+		<wux-accordion title="Promos ({{entries.promos.length}})">
+			<view wx:for="{{entries.promos}}" wx:key="id" wx:for-item="art">
+				<promo click promo="{{art}}"></promo>
+			</view>
+		</wux-accordion>
 
  		<wux-accordion title="Tickets ({{entries.ticket.length + entries.ticketsToPay.length}})">
  			<view wx:for="{{entries.ticket}}" wx:key="id" wx:for-item="art">

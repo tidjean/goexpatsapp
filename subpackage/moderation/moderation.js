@@ -143,7 +143,7 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad: function (options) {
-        app.onLoad(options)
+        app.onLoad()
         this.setData({
             api: app.globalData.appGoexpats[app.globalData.currentIndexApi].name
         })

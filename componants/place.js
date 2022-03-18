@@ -24,7 +24,6 @@ Component({
      * Component initial data
      */
     data: {
-        art: {},
         vote: {},
         showShareMenu: false,
         card: {

@@ -17,7 +17,7 @@
 	<view class="separator"></view>
 
 	<form bindsubmit="formSubmit" class="container">
-		<bulle>
+		<bulle title1="PROFILE_INFORMATIONS">
 			<view class="cu-form-group">
 				<input value="{{user.name}}" name="name" placeholder="Name" />
 			</view>
@@ -31,16 +31,28 @@
 			<view class="cu-form-group">
 				<input password name="password" placeholder="*******" />
 			</view>
-			<view class="separator"></view>
-
-			<view class="text-center">
+			<view class="cu-form-group justify-center">
 				<button form-type='submit' class="cu-btn round lines-blue">
 					<ln key="ACCOUNT_UPDATE_PROFILE"></ln>
 				</button>
 			</view>
 		</bulle>
 
-		<bulle>
+		<bulle title1="PROFILE_LANGUAGES" title2="PROFILE_SELECT_LANGUAGE">
+			<radio-group class="block" bindchange="changeLanguage">
+				<view class="cu-list menu text-left">
+					<view class="cu-item" wx:for="{{languages}}" wx:key="value">
+						<label class="flex justify-between align-center flex-sub">
+							<view class="flex-sub">{{item.text}}</view>
+							<radio class="round" value="{{item.value}}" checked="{{language == item.value}}"
+								color="#4878c0" class="blue"></radio>
+						</label>
+					</view>
+				</view>
+			</radio-group>
+		</bulle>
+
+		<bulle title1="PROFILE_NOTICES">
 			<view class="cu-list menu">
 				<view class="cu-item">
 					<ln key="ACCOUNT_NAME_PUBLIC"></ln>

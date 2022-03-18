@@ -6,17 +6,6 @@ Component({
 	 * 组件的属性列表
 	 */
 	properties: {
-		display: Boolean,
-		lastTouch: Number,
-		offset: Number,
-		height: Number,
-		animeTop: Boolean,
-		position: String,
-		submenuH: Number,
-		accountImg: String,
-		animationData: Object,
-		isAdmin: Boolean,
-		connected: String,
 		showModalModeration: {
 			type: Boolean,
 			default: false

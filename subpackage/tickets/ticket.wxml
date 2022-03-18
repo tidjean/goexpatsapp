@@ -1,227 +1,204 @@
- <cu-custom isCustom bgColor="bg-blue"></cu-custom>
- <menu></menu>
- <login display="{{login}}" content="LOGIN_ACCESS_WALLET" />
+        <cu-custom isCustom bgColor="bg-blue"></cu-custom>
+        <menu></menu>
+        <login display="{{login}}" content="LOGIN_ACCESS_WALLET" />
 
- <view class="loading" wx:if="{{ticket.id == null}}">
-     <view class="separator"></view>
-     <image src="/pictures/loading.svg"></image>
- </view>
+        <view class="loading" wx:if="{{ticket.id == null}}">
+            <view class="separator"></view>
+            <image src="/pictures/loading.svg"></image>
+        </view>
 
- <view class="container" wx:else>
+        <view class="container" wx:else>
+            <view class='moderation1' bindtap='moderations' data-state="1"
+                wx:if="{{user.isAdmin && ticket.publish == 0}}">
+                <view class="cu-btn round">
+                    <text class="cuIcon-roundcheck text-green"></text>
+                </view>
+            </view>
+            <view class='moderation2' bindtap='moderations' data-state="-1"
+                wx:if="{{user.isAdmin && ticket.publish == 0}}">
+                <view class="cu-btn round">
+                    <text class="cuIcon-roundclose text-red"></text>
+                </view>
+            </view>
+            <view wx:if='{{ticket.id > 0}}'>
+                <view class="separator"></view>
 
-     <view class='moderation1' bindtap='moderations' data-state="1" wx:if="{{user.isAdmin && ticket.publish == 0}}">
-         <view class="cu-btn round">
-             <text class="cuIcon-roundcheck text-green"></text>
-         </view>
-     </view>
-     <view class='moderation2' bindtap='moderations' data-state="-1" wx:if="{{user.isAdmin && ticket.publish == 0}}">
-         <view class="cu-btn round">
-             <text class="cuIcon-roundclose text-red"></text>
-         </view>
-     </view>
-     <view wx:if='{{ticket.id > 0}}'>
-         <view class="separator"></view>
+                <view class="bulle2 bg-white">
+                    <image bindtap='gotoListing' class="deco" src='{{ticket.image}}' mode="aspectFit"></image>
 
-         <view class="bulle2 bg-white">
-             <image wx:if="{{ticket.listing.type == 'place'}}" bindtap='goPlace' data-id='{{ticket.listing.id}}'
-                 class="deco" src='{{ticket.image}}' mode="aspectFit"></image>
-             <image wx:if="{{ticket.listing.type == 'event'}}" bindtap='goEvent' data-id='{{ticket.listing.id}}'
-                 class="deco" src='{{ticket.image}}' mode="aspectFit"></image>
-             <view class="points" wx:if="{{ticket.type == 'addpoint'}}">
-                 <view wx:for="{{ticket.point_reddemedArray}}" class="point_reddemed">
-                     <image mode="aspectFill" src="../../pictures/infos_icons/coche.svg"> </image>
-                 </view>
-                 <view wx:for="{{ticket.point_togetArray}}" class="toget">
-                     <image mode="aspectFill" src="../../pictures/infos_icons/nocoche.svg"> </image>
-                 </view>
-             </view>
-             <view class="title">
-                 {{ticket.listing.title}} - {{ticket.title}} <text class="text-sm text-grey"
-                     wx:if="{{user.isAdmin && ticket.publish == 0}}"> - {{ticket.city}}</text>
+                    <view class="cu-list menu text-grey">
+                        <view class="cu-item">
+                            {{ticket.listing.title}} - {{ticket.title}} <text class="text-sm text-grey"
+                                wx:if="{{user.isAdmin && ticket.publish == 0}}"> - {{ticket.city}}</text>
+                        </view>
+                        <view class="cu-item">
+                            <user user="{{ticket.contact.owner}}"></user>
+                        </view>
+                        <view class="cu-item">
+                            <button class="cu-btn bg-blue shadow" bindtap="ShowsearchUser" wx:if="{{isAdmin}}"><text
+                                    class="cuIcon-search"> Change User</text></button>
+                            <button class="cu-btn bg-blue shadow" bindtap="edit" wx:if="{{isAdmin}}"><text
+                                    class="cuIcon-edit">Edit</text></button>
+                        </view>
+                        <view class="cu-item arrow">
+                            <view class="content" bindtap="gotoListing">
+                                <text class="cuIcon-shop text-blue"></text>{{ticket.listing.title}}
+                            </view>
+                        </view>
+                        <view class="cu-item" wx:if="{{ticket.conditions}}">
+                            <text class="padding-bottom-sm">
+                                {{ticket.conditions}}
+                            </text>
+                        </view>
+                        <view class="cu-item">
+                            <ln key="TICKET_VALID_UNTIL"></ln> {{ticket.expire}}
+                        </view>
+                        <view class="cu-item" wx:if="{{ticket.quantity > 0}}">
+                            <ln key="TICKET_QUANTITY"></ln>
+                            <ln wx:if="{{ticket.left == 0}}" key="TICKET_SOLD_OUT"></ln>
+                            <text wx:else>{{ticket.left}}</text>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="separator"></view>
 
-             </view>
+            <bulle title1="TICKET_YOUR_TICKETS" title2="TICKET_P_CLICK_OPEN_P"  wx:if="{{tickets.length > 0}}">
+                <view class="grid col-3 grid-square padding-top">
+                    <view class="bg-img" style="background-image: url({{item.qrcode}});" wx:for="{{tickets}}" wx:key="*this" bindtap="showQr" data-index="{{index}}">
+                        <ln class="cu-tag badge {{item.status == 1?'green':'red'}}" key="{{item.status == 1?'Good':'used'}}"></ln>
+                        <view class="titleMatrix">{{item.title}}</view>
+                    </view>
+                </view>
+            </bulle>
 
-             <view class="padding-sm">
-                 <user user="{{ticket.contact.owner}}"></user>
-                 <button class="cu-btn bg-blue shadow margin-top" bindtap="ShowsearchUser" wx:if="{{isAdmin}}"><text
-                         class="cuIcon-search"> Change User</text></button>
-                         <navigator url="/subpackage/tickets/addTicket?id={{ticket.mid}}">
-                            <button class="cu-btn bg-blue shadow margin-top" bindtap="edit"
-                                wx:if="{{isAdmin}}"><text class="cuIcon-edit">Edit</text></button>
-                        </navigator>
-                 <view class="cu-modal {{displayUserSearch?'show':''}}" style="top:{{CustomBar}}px;" bindtap="onClose">
-                     <view class="cu-dialog margin-bottom margin-top-xl" catchtap>
-                         <view class="cu-bar search bg-blue">
-                             <view class="search-form round">
-                                 <text class="cuIcon-search"></text>
-                                 <input type="text" class="text-left" placeholder="Search user" confirm-type="search"
-                                     bindconfirm="searchUser"></input>
-                             </view>
-                         </view>
-                         <view class="cu-list menu-avatar text-left">
-                             <view class="cu-item" wx:for="{{resultsUser}}" wx:key="id" catchtap="selectUser"
-                                 data-val="{{item.id}}">
-                                 <view class="cu-avatar radius margin-left"
-                                     style="background-image:url({{item.userImg}});">
-                                 </view>
-                                 <view class="content">
-                                     <text class="text-gray"> {{item.name}}</text>
-                                 </view>
-                             </view>
-                             <view wx:if="{{!results || results.length == 0}}" class="cu-item">
-                                 <view class="content">
-                                     <text class="text-gray">
-                                         <ln key="COMMON_NO_RESUTLS"></ln>
-                                     </text>
-                                 </view>
-                             </view>
-                         </view>
-                     </view>
-                 </view>
-             </view>
-             <view class="cond">
-                 <ln key="TICKET_CONDITIONS"></ln> {{ticket.conditions}}
-             </view>
-             <view class="separator"></view>
+            <bulle wx:for="{{ticket.matrices}}" wx:key="mid" title1="{{item.title}}">
+                <view class="cu-list menu text-grey">
+                    <view class="cu-item" wx:if="{{item.conditions}}">
+                        <text class="padding-bottom-sm">
+                            {{item.conditions}}
+                        </text>
+                    </view>
+                    <view class="cu-item">
+                        <ln key="TICKET_EXPIRE_DATE"></ln> {{ticket.expire}}
+                    </view>
+                    <view class="cu-item" wx:if="{{item.price}}">
+                        <ln key="TICKET_PRICE"></ln> ¥{{item.price}}
+                    </view>
+                    <view class="cu-item" wx:if="{{item.quantity > 0}}">
+                        <ln key="TICKET_QUANTITY"></ln>
+                        <ln wx:if="{{ticket.left == 0}}" key="TICKET_SOLD_OUT"></ln>
+                        <text wx:else>{{item.left}}</text>
+                    </view>
+                    <view class="cu-item text-center justify-center">
+                        <view class="addLess">
+                            <button class="cu-btn {{item.nb >0?'lines-blue':''}}" bindtap="lessNb"
+                                data-index="{{index}}">-</button>
+                            <text class="padding-lr">{{item.nb}}</text>
+                            <button class="cu-btn {{item.canAdd?'lines-blue':''}}" bindtap="addNb"
+                                data-index="{{index}}">+</button>
+                        </view>
+                    </view>
+                </view>
+            </bulle>
 
-             <view class="expire">
-                 <ln key="TICKET_EXPIRE_DATE"></ln> {{ticket.expire}}
-             </view>
-             <view class="separator"></view>
+            <bulle title1="Purshase your tickets now">
+                <view class="cu-list menu text-grey">
+                    <view class="cu-item">
+                        Total: ¥{{total}}
+                    </view>
+                    <view class="cu-item justify-center" bindtap="buy">
+                        <button class="cu-btn round bg-blue">BUY</button>
+                    </view>
+                </view>
+            </bulle>
 
-             <view class="qrcode">
-                 <view wx:if="{{ticket.claim == 'buy'}}">
+            <bulle wx:if="{{ticket.listUser.length}}" padding wx:if="{{ticket.mainOwner || isAdmin}}">
+                <button bindtap="addUser" class="cu-btn lines-blue round">
+                    <ln key="{{ln.addStaff}}"></ln>
+                </button>
+                <view class="cu-list menu" wx:if="{{ticket.listUser.length >0}}">
+                    <view class="cu-item" wx:for="{{ticket.listUser}}" wx:key="*this" wx:for-item="userc">
+                        <user user="{{userc}}" catchtap="removeUser" data-id="{{userc.id}}"></user>
+                    </view>
+                    <view class="cu-item">
+                        <ln key="TICKET_DEL_STAFF"></ln>
+                    </view>
+                </view>
+            </bulle>
 
-                     <!-- <view class="buyTicket" bindtap="buyTicket" data-ticket="{{index}}" wx:if="{{ticket.left != 0}}">
-                        <view class="nbTicket" wx:if="{{ticket.left != 0}}" data-ticket="{{index}}" catchtap='removeTicket'>-</view>{{ticket.nb}}
-                        <view class="nbTicket" catchtap='addTicket' data-ticket="{{index}}" wx:if="ticket.left !=  0}}">+</view> ticket ({{ticket.left}} Left) : ¥{{ticket.price * ticket.nb / 100}}
-                    </view> -->
-                     <button class="cu-btn round bg-blue" wx:if="{{ticket.left != 0}}" bindtap="buyTicket">
-                         <ln key="TICKET_BUY"></ln>
-                     </button>
+            <bulle padding wx:if="{{isAdmin}}">
+                <view class="cu-list menu text-grey">
+                    <view class="cu-item">
+                        <ln key="TICKET_WECHAT_ID"></ln> {{ticket.contact.wechatid}}
+                    </view>
+                    <view class="cu-item">
+                        <ln key="TICKET_EMAIL"></ln>{{ticket.contact.email}}
+                    </view>
+                    <view class="cu-item">
+                        <ln key="TICKET_NAME"></ln>{{ticket.contact.name}}
+                    </view>
+                </view>
+                <view class="solid-top solid-bottom padding-tb">
+                    <button class="cu-btn lines-blue round" bindtap="payOwner">
+                        <ln key="TICKET_PAY_OWNER"></ln>
+                    </button>
+                </view>
+                <view class="cu-card article no-card solids-bottom" wx:for="{{ticket.listTicket}}" wx:key="*this">
+                    <view class="cu-item shadow">
+                        <view class="title">
+                            <view class="text-cut">{{item.user.name}} ({{item.quantity}})
+                                <ln wx:if="{{item.status == -3}}" class="cu-tag round bg-red" key="TICKET_REFOUNDED">
+                                </ln>
+                                <ln wx:if="{{item.paid == 1}}" class="cu-tag round bg-green" key="TICKET_PAID"></ln>
+                            </view>
+                        </view>
+                        <view class="content">
+                            <view class="desc">
+                                <view class="padding-bottom-sm"> {{item.transaction_id}}</view>
+                                <view>
+                                    <button class="cu-btn round lines-green cuIcon-talk margin-right" bindtap="chat"
+                                        data-uid="{{item.user.id}}">
+                                        <ln key="COMMON_CHAT"></ln>
+                                    </button>
+                                    <button class="cu-btn round lines-red cuIcon-price" bindtap="refund"
+                                        data-tid="{{item.transaction_id}}"
+                                        wx:if="{{isAdmin && item.status != -3 && item.paid != 1}}">
+                                        <ln key="TICKET_REFOUND"></ln>>
+                                    </button>
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+            </bulle>
+        </view>
 
-                     <view wx:elif="{{ticket.left == 0}}">
-                         <ln key="TICKET_SOULD_OUT"></ln>
-                     </view>
-                 </view>
-                 <view wx:elif="{{ticket.claim == 'claim'}}">
-                     <button class="buyTicket" bindtap="claim">
-                         <ln key="TICKET_CLAIM"></ln>
-                     </button>
-                 </view>
-                 <view wx:else bindtap='showQr'>
-                     <image src='{{ticket.qrImage}}'></image>
-                     <view>
-                         <ln key="TICKET_P_CLICK_OPEN_P"></ln>
-                     </view>
-                 </view>
-             </view>
-             <view class="separator"></view>
-
-         </view>
-     </view>
-     <view class="separator"></view>
-
-     <view class="goto">
-         <view class="separator"></view>
-
-         <view class="text-center">
-             <button class="cu-btn round bg-blue margin-top" wx:if="{{ticket.listing.type == 'place'}}"
-                 bindtap='goPlace' data-id='{{ticket.listing.id}}'>
-                 <ln key="TICKET_GO_PLACE"></ln>
-             </button>
-             <button class="cu-btn round bg-blue" wx:if="{{ticket.listing.type == 'event'}}" bindtap='goEvent'
-                 data-id='{{ticket.listing.id}}'>
-                 <ln key="TICKET_GO_EVENT"></ln>
-             </button>
-         </view>
-         <view wx:if="{{ticket.mainOwner || isAdmin}}">
-             <wux-divider text="{{ln.addStaff}}" bindtap="addUser" />
-             <bulle wx:if="{{ticket.listUser.length}}" padding>
-                 <view class="cu-list menu">
-                     <view class="cu-item" wx:for="{{ticket.listUser}}" wx:key="*this" wx:for-item="userc">
-                         <user user="{{userc}}" catchtap="removeUser" data-id="{{userc.id}}"></user>
-                     </view>
-                     <view class="cu-item">
-                         <ln key="TICKET_DEL_STAFF"></ln>
-                     </view>
-                 </view>
-             </bulle>
-         </view>
-     </view>
-     <view class="separator"></view>
-
-     <view wx:if="{{isAdmin}}">
-         <bulle padding>
-             <view>
-                 <ln key="TICKET_WECHAT_ID"></ln> {{ticket.contact.wechatid}}
-             </view>
-             <view>
-                 <ln key="TICKET_EMAIL"></ln>: {{ticket.contact.email}}
-             </view>
-             <view>
-                 <ln key="TICKET_NAME"></ln>: {{ticket.contact.name}}
-             </view>
-             <view class="text-center" wx:if="{{ticket.claim == 'buy'}}">
-                 <button class="cu-btn lines-blue round" bindtap="payOwner">
-                     <ln key="TICKET_PAY_OWNER"></ln>
-                 </button>
-             </view>
-         </bulle>
-
-     </view>
-     <view wx:if="{{ticket.mainOwner}}">
-         <view class="cu-card article no-card solids-bottom" wx:for="{{ticket.listTicket}}" wx:key="*this">
-             <view class="cu-item shadow">
-                 <view class="title">
-                     <view class="text-cut">{{item.user.name}} ({{item.quantity}})
-                         <ln wx:if="{{item.status == -3}}" class="cu-tag round bg-red" key="TICKET_REFOUNDED"></ln>
-                         <ln wx:if="{{item.paid == 1}}" class="cu-tag round bg-green" key="TICKET_PAID"></ln>
-                     </view>
-                 </view>
-                 <view class="content">
-                     <view class="desc">
-                         <view class="padding-bottom-sm"> {{item.transaction_id}}</view>
-                         <view>
-                             <button class="cu-btn round lines-green cuIcon-talk margin-right" bindtap="chat"
-                                 data-uid="{{item.user.id}}">
-                                 <ln key="COMMON_CHAT"></ln>
-                             </button>
-                             <button class="cu-btn round lines-red cuIcon-price" bindtap="refund"
-                                 data-tid="{{item.transaction_id}}"
-                                 wx:if="{{isAdmin && item.status != -3 && item.paid != 1 && ticket.claim == 'buy'}}">
-                                 <ln key="TICKET_REFOUND"></ln>>
-                             </button>
-                         </view>
-                     </view>
-                 </view>
-             </view>
-         </view>
-     </view>
- </view>
-
- <view class="cu-modal bottom-modal {{showBuyNumber?'show':''}}">
-     <view class="cu-dialog buymb">
-         <view class="cu-bar bg-white">
-             <view class="action text-grey text-xl">
-                 <ln key="TICKET_BUY_YOUR_TICKET"></ln>
-             </view>
-             <view class="action text-red" bindtap="onClosePopupTicket">
-                 <ln key="COMMON_CLOSE"></ln>
-             </view>
-         </view>
-         <view class="">
-             <view class="cu-list menu">
-                 <view class="cu-item text-grey ">{{ticket.title}} ({{ticket.left}} left) -
-                     ¥{{ticket.price * ticket.nb / 100}}</view>
-                 <view class="cu-item text-center">
-                     <wux-input-number value="1" default-value="1" min="1" max="{{ max || 1 }}" slot="footer"
-                         bind:change="onChangeNbTicket" shape="circle" style="margin:auto;" />
-                 </view>
-             </view>
-             <button bindtap="buy" class="buy round cu-btn bg-blue margin-top">
-                 <ln key="TICKET_BUY"></ln>
-             </button>
-         </view>
-     </view>
- </view>
+        <view class="cu-modal {{displayUserSearch?'show':''}}" style="top:{{CustomBar}}px;" bindtap="onClose">
+            <view class="cu-dialog margin-bottom margin-top-xl" catchtap>
+                <view class="cu-bar search bg-blue">
+                    <view class="search-form round">
+                        <text class="cuIcon-search"></text>
+                        <input type="text" class="text-left" placeholder="Search user" confirm-type="search"
+                            bindconfirm="searchUser"></input>
+                    </view>
+                </view>
+                <view class="cu-list menu-avatar text-left">
+                    <view class="cu-item" wx:for="{{resultsUser}}" wx:key="id" catchtap="selectUser"
+                        data-val="{{item.id}}">
+                        <view class="cu-avatar radius margin-left" style="background-image:url({{item.userImg}});">
+                        </view>
+                        <view class="content">
+                            <text class="text-gray"> {{item.name}}</text>
+                        </view>
+                    </view>
+                    <view wx:if="{{!results || results.length == 0}}" class="cu-item">
+                        <view class="content">
+                            <text class="text-gray">
+                                <ln key="COMMON_NO_RESUTLS"></ln>
+                            </text>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>

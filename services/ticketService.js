@@ -1,7 +1,7 @@
 var app = getApp()
 var user = require('./user.js')
 
-function buy(mid, nb, fnRet) {
+function buy(ticket) {
     app.loading()
 
     user.getUser(function (userData) {
@@ -14,23 +14,11 @@ function buy(mid, nb, fnRet) {
             })
         } else {
             app.loading()
-
-            function makeid() {
-                var text = "";
-                var possible = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-                for (var i = 0; i < 32; i++)
-                    text += possible.charAt(Math.floor(Math.random() * possible.length))
-                return text;
-            }
-
-            var data = {
-                mid: mid,
-                nb: nb
-            }
-
             app.callApi({
                 url: 'object=ticket&action=prepaid',
-                data: data,
+                data: {
+                    ticket
+                },
                 header: {},
                 method: 'POST',
                 success: function (resPrepaid) {
@@ -67,90 +55,6 @@ function buy(mid, nb, fnRet) {
     })
 }
 
-function claim(mid, claimLeft) {
-    user.getUser((userData) => {
-        if (userData.account != 'registered') {
-            app.loading(false)
-            var page = getCurrentPages()[getCurrentPages().length - 1]
-            page.setData({
-                login: true
-            })
-        } else {
-            app.callApi({
-                url: 'object=ticket&action=getClaim',
-                success: function (resClaim) {
-                    var claims = resClaim.data.obj.nb
-                    if (claims <= 0) {
-                        app.showModal({
-                            title: 'TICKET_TOO_MANU_CLAIMS',
-                            confirmText: "MODAL_OK",
-                            content: 'TICKET_3_CLAIMS',
-                            showCancel: false,
-                        })
-                    } else {
-                        wx.showModal({
-                            title: claims + 'claim(s) left',
-                            content: 'After claiming this voucher you will have ' + (claims - 1) + ' left to claim.',
-                            showCancel: true,
-                            cancelText: "No",
-                            confirmText: "Ok",
-                            success: function (res) {
-                                if (res.confirm) {
-                                    app.loading()
-                                    user.getUser(function (userData) {
-                                        if (userData.account != 'registered') {
-                                            app.loading(false)
-                                            app.showModal({
-                                                title: 'Account does not exist',
-                                                content: 'MODAL_CFREATE_ACCOUNT_BEFORE_PURCHASE',
-                                                confirmText: "MODAL_OK",
-                                                showCancel: false,
-                                                success: function (res) {
-                                                    if (res.confirm) {
-                                                        app.navigate2({
-                                                            url: '../account/account'
-                                                        })
-                                                    }
-                                                }
-                                            })
-                                        } else {
-                                            app.callApi({
-                                                url: 'object=ticket&action=claim&id=' + mid,
-                                                success: function (res) {
-                                                    app.loading(false)
-                                                    if (res.data.success) {
-                                                        app.navigate2({
-                                                            url: '/subpackage/tickets/ticket?id=' + res.data.obj.id,
-                                                        })
-                                                    } else {
-                                                        app.showModal({
-                                                            title: "MODAL_ERROR",
-                                                            content: res.data.message,
-                                                            showCancel: false,
-                                                            confirmText: "MODAL_OK",
-                                                            success: function () {
-                                                                app.navigate2({
-                                                                    url: '/subpackage/tickets/tickets',
-                                                                })
-                                                            }
-                                                        })
-                                                    }
-                                                }
-                                            })
-                                        }
-                                    })
-                                }
-                            },
-                            fail: function (res) {},
-                            complete: function (res) {},
-                        })
-                    }
-                }
-            })
-        }
-    })
-}
-
 function save(ticket, fnExec = function () {}) {
     app.loading()
     if (ticket.type == 'addpoint') {
@@ -165,9 +69,9 @@ function save(ticket, fnExec = function () {}) {
         },
         method: 'POST',
         success(res) {
-            if (typeof ticket.image != 'undefined' && typeof ticket.image[0] == 'string') {
+            if (typeof ticket.image != 'undefined' && typeof ticket.image[0] == 'string' && ticket.image[0].indexOf('http') != -1) {
                 wx.uploadFile({
-                    url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=ticket&action=addPicture&mid=' + res.data.obj.id + '&api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api,
+                    url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=ticket&action=addPicture&sid=' + res.data.obj.id + '&api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api,
                     filePath: ticket.image[0],
                     name: 'file',
                     success: function (resP) {
@@ -377,8 +281,50 @@ function scan() {
     })
 }
 
+function delMatrice(mid) {
+    app.loading()
+    app.callApi({
+        url: 'object=ticket&action=delMatrice',
+        method: "POST",
+        data: {
+            mid
+        },
+        success: function (res) {
+            if (res.data.success) {
+                fnExec()
+            } else {
+                app.showModal({
+                    title: "MODAL_ERROR",
+                    content: res.data.message,
+                    showCancel: false,
+                    confirmText: "MODAL_OK",
+                    success: function () {
+                        app.navigate2({
+                            url: '/subpackage/tickets/tickets',
+                        })
+                    }
+                })
+            }
+        },
+        complete: function () {
+            app.loading(false)
+        },
+    })
+}
+
+function getUserTickets(id, fnExec = () => {}) {
+    app.loading()
+    var url = 'object=ticket&action=getUserTickets&id=' + id
+    app.callApi({
+        url: url,
+        success: function (res) {
+            app.loading(false)
+            fnExec(res.data.obj)
+        }
+    })
+}
+
 module.exports.buy = buy
-module.exports.claim = claim
 module.exports.save = save
 module.exports.refound = refound
 module.exports.payOnwer = payOnwer
@@ -386,3 +332,5 @@ module.exports.changeOwner = changeOwner
 module.exports.get = get
 module.exports.edit = edit
 module.exports.scan = scan
+module.exports.delMatrice = delMatrice
+module.exports.getUserTickets = getUserTickets

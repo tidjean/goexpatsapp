@@ -65,10 +65,11 @@ App({
         this.globalData.askUserFirst = true
 
         //clear the cache
-        var keysKeep = ['api', 'ln', 'ln_hash', 'user', 'askAgain']
+        var keysKeep = ['api', 'ln', 'ln_hash', 'user', 'askAgain', 'language']
         var valuesKeep = {}
         keysKeep.forEach(element => {
-            valuesKeep[element] = wx.getStorageSync(element) || null
+            var replacement = (element == 'language') ? 'en' : null
+            valuesKeep[element] = wx.getStorageSync(element) || replacement
         })
         wx.clearStorageSync()
         keysKeep.forEach(element => {
@@ -81,6 +82,7 @@ App({
 
         //check if share to force to link to the API
         this.testApi(l)
+
 
         wx.request({
             url: this.globalData.urlApi + 'index.php?option=com_goexpatsapi&object=content&action=getLanguageHash&ln=en',
@@ -195,7 +197,6 @@ App({
         }
         var success2 = function (data) {
             if (data.data.user == 'reload') {
-                console.log('--------1')
                 wx.setStorageSync('user', null)
                 user.login(app.refresh())
             } else {
@@ -264,16 +265,16 @@ App({
 
         if (page.options.length > 0) {
             ulr += "?"
-        }
-        for (let key in page.options) {
-            if (page.options.hasOwnProperty(key)) {
-                if (key != 'api') {
-                    url = url + key + "=" + page.options[key] + "&"
+            for (let key in page.options) {
+                if (page.options.hasOwnProperty(key)) {
+                    if (key != 'api') {
+                        url = url + key + "=" + page.options[key] + "&"
+                    }
                 }
             }
         }
         wx.redirectTo({
-            url: 'url'
+            url: url
         })
         this.loading(false)
         wx.redirectTo({
@@ -379,7 +380,7 @@ App({
             return path
         }
     },
-    changeAPI(api, path = null) {
+    changeAPI(api) {
         var app = getApp()
         app.loading()
         app.globalData.askedLn = false
@@ -405,9 +406,25 @@ App({
         }
         return api
     },
-
-    onLoad(options) {
+    logShare(path, moment) {
         var app = getApp()
+        app.callApi({
+            url: "object=content&action=logShare",
+            method: "POST",
+            data: {
+                path,
+                moment
+            }
+        })
+    },
+    onLoad() {
+        var app = getApp()
+
+        //get the page 
+        var pages = getCurrentPages()
+        var page = pages[pages.length - 1]
+        var options = page.options
+
         if (typeof options != 'undefined' && typeof options.api != 'undefined') {
             if (typeof app.globalData.currentIndexApi == 'undefined' ||
                 app.globalData.currentIndexApi == 'none' ||
@@ -439,6 +456,39 @@ App({
                 })
             }
         }, 100)
+
+        //get the translation
+        if (typeof page.data.ln == 'object') {
+            var l = require("/services/languageService.js")
+            Object.entries(page.data.ln).map(item => {
+                l._t(item[1], r => {
+                    var ln = page.data.ln
+                    ln[item[0]] = r
+                    page.setData({
+                        ln
+                    })
+                })
+            })
+            var lnList = wx.getStorageSync('ln')
+            page.setData({
+                ln:lnList
+            })
+        }
+    },
+    apiCall(object, action, extra = '', data = null){
+        app.loading()
+        var url = 'object=' . object + '&action=' + action + extra
+        app.callApi({
+            url: url,
+            success: function (res) {
+                app.loading(false)
+                if (res.data.success){
+                    fnExec(res.data.obj)
+                } else {
+                    app.modalError(res.data.message, true)
+                }
+            }
+        })
     },
     globalData: {
         session: "",

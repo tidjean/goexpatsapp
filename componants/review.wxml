@@ -18,13 +18,13 @@
 				<user catchtap user="{{art.user}}"></user>
 				<wux-divider show-text="{{ false }}" />
 
-				<view class="text-grey text-content margin-top-sm">
+				<view class="text-grey text-content margin-top-sm" wx:if="{{index}}">
 					{{art.titleListing}}
 				</view>
 				<view wx:if="{{art.rating && art.rating != 0.0}}">
 					<wux-rater fontSize="15" slot="footer" default-value="{{art.rating_png}}" disabled />
 				</view>
-				<wux-divider show-text="{{ false }}" />
+				<wux-divider show-text="{{ false }}" wx:if="{{(art.rating_png && art.rating!= 0.0) || index}}" />
 
 				<view class="padding-lr-sm round text-grey" wx:if="{{art.comment}}">
 					<view class="flex padding">
@@ -50,7 +50,7 @@
 						<input placeholder="Reply here" catchtap bindconfirm="reply" value="{{replyValue}}"></input>
 					</view>
 				</view>
-				<view class="margin-top-sm flex justify-between">
+				<view class="flex justify-between">
 					<view class="text-gray text-df">{{art.date}}</view>
 					<view class="control text-xl">
 						<text class="text-sm text-grey padding-right"
@@ -64,13 +64,13 @@
 						<text class="cuIcon-delete margin-right-sm" catchtap="delete"
 							wx:if="{{art.owner || art.isAdmin}}"></text>
 
-							<button class="cuIcon-appreciate{{art.voted?'fill':''}} cu-btn text-blue" catchtap="vote">
-								{{art.votes}}
-							</button>
+						<button class="cuIcon-appreciate{{art.voted?'fill':''}} cu-btn text-blue" catchtap="vote">
+							{{art.votes}}
+						</button>
 
-						<button class="cu-btn cuIcon-share margin-left-sm radius buttonShare text-gray"
+						<button class="cu-btn cuIcon-share margin-left-sm text-blue"
 							catchtap="share">
-							<ln key="COMMON_SHARE"></ln>
+							<!-- <ln key="COMMON_SHARE"></ln> -->
 						</button>
 					</view>
 				</view>

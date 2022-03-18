@@ -1,4 +1,6 @@
- <cu-custom id="cu-custom" isCustom isFull></cu-custom>
+ <cu-custom id="cu-custom" bgColor="{{sticky?'bg-blue':''}}" isCustom isFull>
+    <view slot="content" class="titleCard" wx:if="{{sticky}}">{{article.title}}</view>
+</cu-custom>
 
  <view class="container" wx:if="{{article.title}}">
  	<menu></menu>
@@ -6,89 +8,92 @@
  	<loading show="{{showLoading}}"></loading>
 
  	<view style="width:100%" wx:if="{{article.medias.length}}" class="showPicture">
- 		<swiper class="cover_picture_swiper  screen-swiper square-dot" autoplay circular interval="5000" duration="750" indicator-color="white" indicator-active-color="white">
+ 		<swiper class="cover_picture_swiper  screen-swiper square-dot" autoplay circular interval="5000" duration="750"
+ 			indicator-color="white" indicator-active-color="white">
  			<swiper-item wx:for="{{article.medias}}" wx:for-item="media" wx:key="*this" bindtap="showPicture"
  				data-index="{{index}}">
- 				<view
-                     wx:if="{{media.type == 'photo'}}">
-                     <image src="{{media.src}}" mode="aspectFill" class="bg-black"></image>
-                 </view>
-                 <video src="{{media.src}}" wx:else class="videoSwiper" autoplay muted loop show-progress="{{false}}"
-                     show-center-play-btn="{{false}}" show-play-btn="{{false}}" show-fullscreen-btn="{{false}}"></video>
+ 				<view wx:if="{{media.type == 'photo'}}">
+ 					<image src="{{media.src}}" mode="aspectFill" class="bg-black"></image>
+ 				</view>
+ 				<video src="{{media.src}}" wx:else class="videoSwiper" autoplay muted loop show-progress="{{false}}"
+ 					show-center-play-btn="{{false}}" show-play-btn="{{false}}" show-fullscreen-btn="{{false}}"></video>
  			</swiper-item>
  		</swiper>
  	</view>
  	<view class="emptySpace"></view>
-	 
-	 <view class="sub_contnaire">
- 		<view class="titleGo padding-sm">{{article.title}}</view>
- 		<view class="date text-gray padding-sm padding-bottom-sm bg-white margin-bottom-sm">{{article.date}}
- 		</view>
 
- 		<bulle>
- 			<view class="flex text-center text-grey bg-white">
- 				<view class="flex flex-sub flex-direction solid-right" wx:if="{{user.isAdmin}}">
+ 	<view class="sub_contnaire">
+ 		<view class="sticky" style="{{sticky?'padding-bottom:' + stickyHeight + 'px;':''}}"></view>
+ 		<view class="stickyDiv {{sticky?'onTop':''}}">
+ 			<view class="titleGo" wx:if="{{!sticky}}">
+				{{article.title}}
+				<view class="text-gray text-sm">{{article.date}}
+				</view>
+ 			</view>
+ 			<view class="titleSticky" style="height:{{customBar}}px;line-height:{{customBar}}px;" wx:else>
+ 				<text>{{article.title}}</text>
+ 				<wux-divider show-text="{{ false }}" />
+ 			</view>
+ 			<view class="flex text-center text-grey bg-white padding-tb solid-bottom">
+
+ 				<!-- Views -->
+ 				<navigator class="flex flex-sub flex-direction solid-right" wx:if="{{user.isAdmin}}"
+ 					url="/subpackage/statListing/statListing?id={{article.id}}">
  					<view class="text-xxl text-red">
  						<text class="cuIcon-attentionfill margin-lr-xs"></text>
  					</view>
  					<view>
  						{{visiteTotal}}
  					</view>
- 					<view>
- 						<ln key="COMMON_VIEWS"></ln>
- 					</view>
- 				</view>
+ 				</navigator>
+
+ 				<!-- comment -->
  				<view class="flex flex-sub flex-direction solid-right" bindtap="goreviews">
  					<view class="text-xxl text-green">
- 						<text class="cuIcon-messagefill margin-lr-xs"></text>
- 					</view>
- 					<view>
- 						{{reviewsL}}
+ 						<text class="text-df">{{reviewsL}}</text><text class="cuIcon-messagefill margin-lr-xs"></text>
  					</view>
  					<view>
  						<ln key="COMMON_COMMENTS"></ln>
  					</view>
  				</view>
 
+ 				<!-- Favorite -->
  				<view class="flex flex-sub flex-direction solid-right" bindtap="like">
  					<view class="text-xxl text-yellow">
  						<text class="{{article.like  ? 'cuIcon-favorfill':'cuIcon-favor'}} margin-lr-xs"></text>
  					</view>
  					<view>
- 						{{article.like ? '(Un)': 'Add'}}
- 					</view>
- 					<view>
  						<ln key="COMMON_FAVORITES"></ln>
  					</view>
- 				</view>
-
+				 </view>
+				 
+				 <!-- Share -->
  				<view class="flex flex-sub flex-direction" bindtap="share">
  					<view class="text-xxl text-gray">
  						<text class="cuIcon-share margin-lr-xs"></text>
- 					</view>
- 					<view class="text-white">
- 						-
  					</view>
  					<view>
  						<ln key="COMMON_SHARE"></ln>
  					</view>
  				</view>
  			</view>
- 			<wux-divider show-text="{{ false }}" />
+ 		</view>
 
- 			<view class="padding-lf-sm">
- 				<review-inline lid="{{article.id}}" wx:if="{{!article.reviewed}}" />
- 			</view>
- 			<wux-divider show-text="{{ false }}" />
-
+ 		<bulle>
+			<view class="tags padding-lr" wx:if="{{article.tags}}">
+                <navigator data-value="{{tag.value}}" wx:for="{{article.tags}}" wx:key="value" wx:for-item="tag"
+                    class="cu-tag radius margin-bottom-xs bg-blue" url='/pages/tags/tags?tag={{tag.value}}'>
+                    #{{tag.text}}
+                </navigator>
+			</view>
+			<wux-divider show-text="{{ false }}" wx:if="{{article.tags && user.isAdmin}}" />
+			
  			<view class="text-center " wx:if="{{(classified.owner || user.isAdmin) && classified.sold != 1}}">
  				<view class="cu-btn round lines-blue" bindtap="manage">
  					<text class="cuIcon-settingsfill"></text>
  					<ln class="text-sm" key="COMMON_MANAGE"></ln>
  				</view>
  			</view>
- 			<view class="separator"></view>
-
  		</bulle>
 
  		<bulle padding>
@@ -99,16 +104,20 @@
  		</bulle>
  		<view class="separator"></view>
  		<view class="readmoreBtn">
-			<button class="cu-btn round lines-blue" bindtap='goWechatDesc' wx:if='{{article.readmoreWechat}}'>
+ 			<button class="cu-btn round lines-blue" bindtap='goWechatDesc' wx:if='{{article.readmoreWechat}}'>
+ 				<ln key="COMMON_READMORE"></ln>
+ 			</button>
+ 			<view wx:elif='{{article.reference}}' class="response">
+ 				<!-- <ln key="ARTICLE_LONG_TAP_TO_SCAN"></ln> -->
+ 				<text>To read more you need to long tap the qrcode bellow to scan</text>
+ 				<image style="width:150px;height:150px;" src="{{qrcode}}" show-menu-by-longpress lazy-load></image>
+ 			</view>
+ 			<!-- <button class="cu-btn round lines-blue" bindtap='showGoQrCode' wx:elif='{{article.reference}}'>
 				<ln key="COMMON_READMORE"></ln>
-			</button>
-			<button class="cu-btn round lines-blue" bindtap='showGoQrCode' wx:elif='{{article.reference}}'>
-				<ln key="COMMON_READMORE"></ln>
-			</button>
+			</button> -->
  			<button class="cu-btn round lines-blue" bindtap='uncollapse' wx:elif='{{collapse == "collapse"}}'>
  				<ln key="COMMON_READMORE"></ln>
  			</button>
-
  		</view>
  		<view class="separator"></view>
 
@@ -118,8 +127,16 @@
  		<gallery></gallery>
  		<view class="separator"></view>
 
- 		<view id="reviews">
- 			<review art="{{comment}}" wx:for="{{article.comments}}" wx:for-item="comment" wx:key="*this"></review>
+ 		<!-- REVIEW -->
+		 <view id="reviews" class="cu-bar bg-white padding-left text-grey margin-bottom-sm">
+			<ln key="PLACE_REVIEWS"></ln>
+		</view>
+ 		<view class="padding-lf-sm">
+ 			<review-inline lid="{{article.id}}"/>
+		 </view>
+		 <view class="separator"></view>
+ 		<view>
+ 			<review art="{{comment}}" wx:for="{{article.reviews}}" wx:for-item="comment" wx:key="*this"></review>
  		</view>
 
  		<view class="separator"></view>
@@ -153,6 +170,16 @@
  				<view class="content">
  					<text class="cuIcon-delete text-blue"></text>
  					<ln class="text-gray" key="COMMON_REMOVE"></ln>
+ 				</view>
+ 			</view>
+ 			<view class="cu-item arrow" catchtap="publish" wx:if="{{user.isAdmin}}">
+ 				<view class="content" wx:if="{{article.access == 0}}">
+ 					<text class="cuIcon-check text-blue"></text>
+ 					<ln class="text-gray" key="LISTING_PUBLISH"></ln>
+ 				</view>
+ 				<view class="content" wx:else>
+ 					<text class="cuIcon-close text-blue"></text>
+ 					<ln class="text-gray" key="LISTING_UNPUBLISH"></ln>
  				</view>
  			</view>
  		</view>

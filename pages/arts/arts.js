@@ -26,8 +26,7 @@ Page({
         var that = this
         that.data.tags.forEach((tag, i) => {
             that.data.tags[i].checked = (tag.value == that.data.type) ? '1' : '0'
-            if (tag.value == that.data.type) {
-            }
+            if (tag.value == that.data.type) {}
         });
         that.setData({
             tags: that.data.tags,
@@ -66,7 +65,7 @@ Page({
     },
     onLoad: function (options) {
         var that = this
-        app.onLoad(options)
+        app.onLoad()
         that.setData({
             type: (typeof options.type == "undefined") ? 'all' : options.type,
             api: app.globalData.appGoexpats[app.globalData.currentIndexApi].name
@@ -131,9 +130,23 @@ Page({
      * 用户点击右上角分享
      */
     onShareAppMessage: function () {
+        var path = app.getPath()
+
+        //log the share
+        app.logShare(path, 0)
+
         return {
-            path: app.getPath()
+            path
         }
     },
-    onShareTimeline: function () {}
+    onShareTimeline: function () {
+        var path = app.getPath()
+        
+        //log the share
+        app.logShare(path, 1)
+
+        return {
+            path
+        }
+    }
 })

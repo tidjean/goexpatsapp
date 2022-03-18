@@ -14,7 +14,7 @@ Page({
      * 生命周期函数--监听页面加载
      */
     onLoad: function (options) {
-        app.onLoad(options)
+        app.onLoad()
 
         wx.setNavigationBarTitle({
             title: app.globalData.appGoexpats[app.globalData.currentIndexApi].name + ' GoExpats',

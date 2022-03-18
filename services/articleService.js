@@ -1,6 +1,13 @@
-// const { add } = require("./placeService")
-
 var app = getApp()
+
+var listingService = require('./listingService.js')
+
+var objs = Object.getOwnPropertyNames(listingService)
+for (var i in objs) {
+    if (typeof listingService[objs[i]] == 'function') {
+        module.exports[objs[i]] = listingService[objs[i]]
+    }
+}
 
 function getReference(url, fnExec = () => {}) {
     app.loading()

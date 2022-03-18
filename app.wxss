@@ -214,14 +214,36 @@ view {
 }
 
 /* Gallery  */
+.title1 {
+        padding-left: 15px;
+        color: var(--grey);
+        background-color: white;
+}
 
 .titleGo {
         width: 100%;
         font-size: 16px;
         font-weight: bold;
-        color: var(--grey)
+        color: var(--blue);
+        background-color: white;
+        padding: 25px;
+        margin-bottom: 10px;
+        border-top-left-radius: 25px;
+        border-top-right-radius: 25px;
 }
 
+.titleSticky {
+        text-overflow: ellipsis;
+	white-space: nowrap;
+        overflow: hidden;
+        font-size: 16px;
+        font-weight: bold;
+        color: var(--grey);
+        background-color: white;
+        border-bottom: 10px solid whitesmoke;
+        padding-left:30%;
+        padding-right: 30%;
+}
 
 /* Menu  */
 
@@ -365,14 +387,6 @@ button image {
 
 swiper .art-item {
         padding: 0px;
-}
-
-.titleGo {
-        background-color: white;
-        padding: 25px;
-        margin-bottom: 10px;
-        border-top-left-radius: 25px;
-        border-top-right-radius: 25px;
 }
 
 .emptySpace {
@@ -621,4 +635,16 @@ input .eventLoading {
         right: 30px;
         width: 15px;
         height: 15px;
+}
+
+.onTop {
+      position: fixed;
+      top:0px;  
+      left:0;
+      right: 0;
+      z-index: 999;
+}
+
+.break-all {
+        word-break: break-all;
 }

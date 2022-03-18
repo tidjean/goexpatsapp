@@ -50,8 +50,6 @@
 .menu-item {
     display: inline-block;
     float: none;
-    padding-left: 10px;
-    padding-right: 10px;
     text-align: center;
     align-items: center;
     font-size: 12px;

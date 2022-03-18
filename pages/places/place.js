@@ -20,7 +20,10 @@ Page({
         classColapseAttending: 'close',
         cardId: 0,
         shareCard: 0,
-        showManageModal: false
+        showManageModal: false,
+        sticky: false,
+        stickyHeight: 0,
+        customBar: 0
     },
     checkNotification() {
         var that = this
@@ -267,14 +270,7 @@ Page({
                 }
             }
 
-            placeService.getReviews(id, r => {
-                that.data.place = {
-                    ...that.data.place,
-                    ...r
-                }
-                that.setData({
-                    place: that.data.place
-                })
+            that.getReview(() =>{
                 setTimeout(() => {
                     if (that.data.cardId > 0) {
                         var q = wx.createSelectorQuery()
@@ -288,8 +284,21 @@ Page({
                     }
                 }, 500);
             })
-            that.collapse()
         })
+    },
+    getReview(fnExec= ()=>{}){
+        var that = this
+        placeService.getReviews(that.data.place.id, r => {
+            that.data.place = {
+                ...that.data.place,
+                ...r
+            }
+            that.setData({
+                place: that.data.place
+            })
+            fnExec()
+        })
+        that.collapse()
     },
     didi: function () {
         var that = this
@@ -512,17 +521,42 @@ Page({
         var cu = this.selectComponent('#cu-custom')
         cu.share()
     },
-    /**
-     * 生命周期函数--监听页面加载
-     */
+    publish() {
+        var that = this
+        placeService.publish(that.data.place.id, () => {
+            that.getPlace()
+        })
+    },
+    onPageScroll(e) {
+        var that = this
+        var q = wx.createSelectorQuery()
+        q.select('.sticky').boundingClientRect()
+        q.exec((restRect) => {
+            that.setData({
+                sticky: (restRect[0].top <= 0) ? true : false
+            })
+
+            if (restRect[0].top <= 0) {
+                //sticky
+                var q = wx.createSelectorQuery()
+                q.select('.stickyDiv').boundingClientRect()
+                q.exec((restRect) => {
+                    that.setData({
+                        stickyHeight: restRect[0].height
+                    })
+                })
+            }
+        })
+    },
     onLoad: function (options) {
         var that = this
 
-        app.onLoad(options)
+        app.onLoad()
 
         user.getUser(userData => {
             that.setData({
-                user: userData
+                user: userData,
+                customBar: app.globalData.CustomBar
             })
             that.getPlace(options.id)
         })
@@ -580,7 +614,7 @@ Page({
         var that = this
         var path = app.getPath()
         var title = that.data.place.title
-        var imageUrl = that.data.place.medias[0]
+        var imageUrl = that.data.place.medias[0].src
 
         if (that.data.shareCard != '') {
             path = that.data.shareCard.path

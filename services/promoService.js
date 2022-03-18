@@ -1,0 +1,107 @@
+var app = getApp()
+
+function save(data, fnExec = () => {}) {
+    app.loading()
+    app.callApi({
+        url: 'object=promo&action=save',
+        method:"POST",
+        data,
+        success: function (res) {
+            if (typeof data.image != 'undefined' && typeof data.image[0] == 'string' && data.image[0].indexOf('http') != -1) {
+                wx.uploadFile({
+                    url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=promo&action=addPicture&id=' + res.data.obj + '&api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api,
+                    filePath: data.image[0],
+                    name: 'file',
+                    success: function (resP) {
+                        app.loading(false)
+                        var data = JSON.parse(resP.data)
+                        if (data.success == false) {
+                            app.modalError(resP.data.message)
+                        } else {
+                            fnExec(res.data.obj)
+                        }
+                    },
+                })
+            } else {
+                app.loading(false)
+                if (res.data.success == false) {
+                    app.modalError(resP.data.message)
+                } else {
+                    fnExec(res.data.obj)
+                }
+            }
+        }
+    })
+}
+
+function get(id, fnExec = () => {}) {
+    app.loading()
+    var url = 'object=promo&action=get&id=' + id
+    app.callApi({
+        url: url,
+        success: function (res) {
+            app.loading(false)
+            fnExec(res.data.obj)
+        }
+    })
+}
+
+function del(id, fnExec = () =>{}) {
+    app.loading()
+    var url = 'object=promo&action=delete&id=' + id
+    app.callApi({
+        url: url,
+        success: function (res) {
+            app.loading(false)
+            fnExec(res.data.obj)
+        }
+    })
+}
+
+function moderation(id, fnExec = () =>{}) {
+    app.loading()
+    var url = 'object=promo&action=moderation&id=' + id
+    app.callApi({
+        url: url,
+        success: function (res) {
+            app.loading(false)
+            fnExec(res.data.obj)
+        }
+    })
+}
+
+function getRoles(fnExec = () => {}) {
+    var data = {
+        object:'promo',
+        action:'getRoles',
+        fnExec
+    }
+    app.apiCall(data)
+}
+
+function getAll(fnExec = () => {}) {
+    var data = {
+        object:'promo',
+        action:'getAll',
+        fnExec
+    }
+    app.apiCall(data)
+}
+
+function getQrcode(id, fnExec = () => {}) {
+    var data = {
+        object:'promo',
+        action:'getQrcode',
+        extra:'&id=' + id,
+        fnExec
+    }
+    app.apiCall(data)
+}
+
+module.exports.save = save
+module.exports.del = del
+module.exports.moderation = moderation
+module.exports.get = get
+module.exports.getAll = getAll
+module.exports.getRoles = getRoles
+module.exports.getQrcode = getQrcode

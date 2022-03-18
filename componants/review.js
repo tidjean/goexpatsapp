@@ -27,7 +27,6 @@ Component({
      * Component initial data
      */
     data: {
-        art: {},
         showShareMenu: false,
         card: {
             isCard: true,

@@ -1,7 +1,7 @@
 import {
     $wuxCalendar
 } from '../../dist/index'
-import * as echarts from '../../subpackage/banners/ec-canvas/echarts'
+import * as echarts from '../../subpackage/ec-canvas/echarts'
 
 var app = getApp()
 var galleryService = require('../services/galleryService')

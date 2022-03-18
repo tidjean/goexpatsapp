@@ -1,11 +1,9 @@
 var user = require('../../services/user.js')
+var eventService = require('../../services/eventService.js')
+
 var app = getApp()
 
 Page({
-
-    /**
-     * 页面的初始数据
-     */
     data: {
         event: null,
         gal: {},
@@ -186,7 +184,7 @@ Page({
             success: function (res) {
                 if (res.data.success) {
                     var markers = [];
-                    
+
                     if (typeof res.data.obj.location != 'undefined') {
                         markers.push({
                             longitude: res.data.obj.location.jr_longitude,
@@ -210,23 +208,23 @@ Page({
                     app.loading(false)
 
                     let i = 0
-                    if (that.data.visiteTotal != that.data.event.hits - 1) {
-                        numDH()
-                    }
 
                     //GO TO COMMENT POSITION AFTER SHARE
-                    setTimeout(() => {
-                        if (that.data.cardId > 0) {
-                            var q = wx.createSelectorQuery()
-                            q.select('#reviewid-' + that.data.cardId).boundingClientRect()
-                            q.exec((restRect) => {
-                                wx.pageScrollTo({
-                                    scrollTop: restRect[0].top,
-                                    duration: 0,
+                    that.getReview(() => {
+                        numDH()
+                        setTimeout(() => {
+                            if (that.data.cardId > 0) {
+                                var q = wx.createSelectorQuery()
+                                q.select('#reviewid-' + that.data.cardId).boundingClientRect()
+                                q.exec((restRect) => {
+                                    wx.pageScrollTo({
+                                        scrollTop: restRect[0].top,
+                                        duration: 0,
+                                    })
                                 })
-                            })
-                        }
-                    }, 500);
+                            }
+                        }, 500);
+                    })
 
                     function numDH() {
                         if (i < 200 && that.data.counterDone) {
@@ -241,7 +239,7 @@ Page({
                                         visiteTotal: i,
                                     })
                                 }
-                                if (that.data.event.comments.length >= i) {
+                                if (that.data.event.reviews.length >= i) {
                                     that.setData({
                                         reviewsL: i
                                     })
@@ -422,13 +420,30 @@ Page({
             url: '/subpackage/addListing/marketing?m=1&id=' + this.data.event.id
         })
     },
-    /**
-     * 生命周期函数--监听页面加载
-     */
+    publish() {
+        var that = this
+        eventService.publish(that.data.event.id, () => {
+            that.getEvent(that.data.event.id)
+        })
+    },
+    getReview(fnExec = () => {}) {
+        var that = this
+        eventService.getReviews(that.data.event.id, r => {
+            that.data.event = {
+                ...that.data.event,
+                ...r
+            }
+            that.setData({
+                event: that.data.event
+            })
+            fnExec()
+        })
+        that.collapse()
+    },
     onLoad: function (options) {
         console.log('id:::', options.id)
 
-        app.onLoad(options)
+        app.onLoad()
 
         var that = this
 
@@ -444,12 +459,33 @@ Page({
 
         user.getUser(function (userData) {
             that.setData({
-                user: userData
+                user: userData,
+                customBar: app.globalData.CustomBar
             })
             that.getEvent(options.id, userData.wechatId)
         })
     },
+    onPageScroll(e) {
+        var that = this
+        var q = wx.createSelectorQuery()
+        q.select('.sticky').boundingClientRect()
+        q.exec((restRect) => {
+            that.setData({
+                sticky: (restRect[0].top <= 0) ? true : false
+            })
 
+            if (restRect[0].top <= 0) {
+                //sticky
+                var q = wx.createSelectorQuery()
+                q.select('.stickyDiv').boundingClientRect()
+                q.exec((restRect) => {
+                    that.setData({
+                        stickyHeight: restRect[0].height
+                    })
+                })
+            }
+        })
+    },
     /**
      * 生命周期函数--监听页面初次渲染完成
      */
@@ -499,7 +535,7 @@ Page({
         var that = this
         var path = app.getPath()
         var title = that.data.event.title
-        var imageUrl = that.data.event.medias[0]
+        var imageUrl = that.data.event.medias[0].src
 
         if (that.data.shareCard != '') {
             path = that.data.shareCard.path
@@ -522,9 +558,13 @@ Page({
      * 用户点击右上角分享
      */
     onShareAppMessage: function () {
-        return this.shareFn()
+        var share = this.shareFn()
+        app.logShare(share.path, 0)
+        return share
     },
-    onShareTimeline: function () {
-        return this.shareFn()
+    onShareTimeline() {
+        var share = this.shareFn()
+        app.logShare(share.path, 1)
+        return share
     }
 })

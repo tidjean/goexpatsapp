@@ -340,13 +340,16 @@ Page({
 		var cu = this.selectComponent('#cu-custom')
 		cu.share()
 	},
-	/**
-	 * 生命周期函数--监听页面加载
-	 */
+	publish(){
+        var that = this
+        classifiedService.publish(that.data.classified.id, () =>{
+            that.getClassified(that.data.classified.id)
+        })
+    },
 	onLoad: function (options) {
 		console.log('id:::', options.id)
 
-		app.onLoad(options)
+		app.onLoad()
 
 		var that = this
 		that.setData({
@@ -361,7 +364,8 @@ Page({
 
 		user.getUser(function (userData) {
 			that.setData({
-				user: userData
+				user: userData,
+                customBar: app.globalData.CustomBar
 			})
 			that.getClassified(options.id)
 		})
@@ -420,7 +424,7 @@ Page({
 				title = "Sale: \"" + title + "\""
 			}
 		}
-		var imageUrl = that.data.classified.medias[0]
+		var imageUrl = that.data.classified.medias[0].src
 
 		if (that.data.shareCard != '') {
 			path = that.data.shareCard.path
@@ -442,10 +446,14 @@ Page({
 	/**
 	 * 用户点击右上角分享
 	 */
-	onShareAppMessage: function () {
-		return this.shareFn()
-	},
-	onShareTimeline: function () {
-		return this.shareFn()
-	}
+    onShareAppMessage: function () {
+        var share = this.shareFn()
+        app.logShare(share.path, 0)
+        return share
+    },
+    onShareTimeline() {
+        var share = this.shareFn()
+        app.logShare(share.path, 1)
+        return share
+    }
 })

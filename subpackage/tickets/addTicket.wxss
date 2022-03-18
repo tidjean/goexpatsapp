@@ -4,7 +4,14 @@
 .wux-calendar {
     z-index: 9999;
 }
-.imageButton{
-    width:100px;
-    height:100px;
+
+.imageButton {
+    width: 100px;
+    height: 100px;
+}
+
+.price-option {
+    flex: 0.2 !important;
+    padding-left:4px;
+    border-left: solid 2px gray;
 }

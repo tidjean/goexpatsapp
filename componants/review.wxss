@@ -11,7 +11,7 @@
 
 .control {
         position: absolute;
-        top: 5px;
+        top: -4px;
         right: 5px;
         z-index: 2;
 }
