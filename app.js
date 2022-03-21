@@ -475,15 +475,19 @@ App({
             })
         }
     },
-    apiCall(object, action, extra = '', data = null){
+    apiCall(data){
+        var app = getApp()
         app.loading()
-        var url = 'object=' . object + '&action=' + action + extra
+        var url = 'object=' + data.object + '&action=' + data.action
+        if (typeof data.extra == 'string'){
+            url += data.extra
+        }
         app.callApi({
             url: url,
             success: function (res) {
                 app.loading(false)
                 if (res.data.success){
-                    fnExec(res.data.obj)
+                    data.fnExec(res.data.obj)
                 } else {
                     app.modalError(res.data.message, true)
                 }

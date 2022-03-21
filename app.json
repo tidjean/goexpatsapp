@@ -42,7 +42,7 @@
                 "search/search",
                 "tickets/addUser",
                 "tickets/addTicket",
-                "tickets/scan",
+                "scan/scan",
                 "tickets/ticket",
                 "tickets/tickets",
                 "addListing/article",

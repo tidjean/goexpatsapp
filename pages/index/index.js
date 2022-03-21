@@ -155,15 +155,10 @@ Page({
             var tmp = scene[1].split('--')
             var path = tmp[0]
             var api = tmp[1]
-            if (scene[0] == 'scan') {
-                wx.redirectTo({
-                    url: '/subpackage/tickets/scan?id=' + path + '&api=' + api,
-                })
-            } else if (scene[0] == 'adduser') {
-                wx.redirectTo({
-                    url: '/subpackage/tickets/addUser?id=' + path + '&api=' + api,
-                })
-            }
+
+            wx.redirectTo({
+                url: '/subpackage/scan/scan?id=' + path + '&api=' + api + '&option=' + scene[0],
+            })
         } else {
             user.getUser(function (userData) {
                 that.setData({

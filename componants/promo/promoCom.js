@@ -45,7 +45,34 @@ Component({
             })
         },
         qrcode() {
-            promoService.
+            promoService.getQrcode(this.data.promo.id, (u) => {
+                if (u.action == 'qrcode'){
+                    wx.previewImage({
+                      urls: [u.qrcode],
+                      current: 'current',
+                      showmenu: false
+                    })
+                } else if (u.action == 'pay') {
+                    wx.requestPayment({
+                        timeStamp: u.pay.timeStamp,
+                        nonceStr: u.pay.nonceStr,
+                        package: u.pay.package,
+                        signType: 'MD5',
+                        paySign: u.pay.paySign,
+                        success: function () {
+                            app.showModal({
+                                title: 'MODAL_TRANSACTION_SUCCEED',
+                                content: 'PROMO_THANK_PURCHASE',
+                                showCancel: false,
+                                confirmText: "MODAL_OK",
+                                success: function () {
+                                    app.refresh()
+                                }
+                            })
+                        }
+                    })
+                }
+            })
         }
     }
 })
