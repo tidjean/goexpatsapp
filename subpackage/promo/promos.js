@@ -7,12 +7,13 @@ Page({
      * Page initial data
      */
     data: {
-
+        tab: 'deal'
     },
-
-    /**
-     * Lifecycle function--Called when page load
-     */
+    changeTab(e) {
+        this.setData({
+            tab: e.currentTarget.dataset.tab
+        })
+    },
     onLoad: function (options) {
         app.onLoad()
         promoService.getAll(promos => {
