@@ -1,4 +1,4 @@
-<cu-custom bgColor="bg-blue" isCustom>
+<cu-custom bgColor="bg-orange" isCustom>
     <view slot="content">
         <ln class="cuIcon-sort" key="PROMOS_TITLE"></ln>
     </view>
@@ -8,5 +8,15 @@
 <loading show="{{showLoading}}"></loading>
 
 <view class="container">
-    <promo wx:for="{{promos}}" promo="{{item}}" wx:key="id"></promo>
+    <view class="grid col-2 margin-bottom orange">
+        <view class="text-center padding-tb-xl {{tab == 'deal'?'tabActive':''}}" bindtap="changeTab" data-tab="deal">
+            <ln key="PROMO_DEALS"></ln>
+        </view>
+        <view class="text-center padding-tb-xl  {{tab == 'free'?'tabActive':''}}" bindtap="changeTab" data-tab="free">
+            <ln key="PROMO_FREEBIES"></ln>
+        </view>
+    </view>
+    <view class="padding-lr">
+        <promo wx:for="{{promos}}" promo="{{item}}" wx:key="id"></promo>
+    </view>
 </view>

@@ -1,25 +1,37 @@
-<view>
-    <image src="{{promo.image}}"></image>
-    <view>
-        {{promo.title}}
-    </view>
-    <view>
-        <view wx:for="{{promo.options}}" wx:key="id">
-            {{item.price}} : {{item.conditions}}
+<view class="bg-white">
+    <image mode="apectFit" class="promoImage" src="{{promo.image}}"></image>
+
+    <view class="flex flex-wrap padding-tb">
+        <view class="basis-xl padding-left">
+            <view>
+                {{promo.title}}
+            </view>
+            <view>
+                {{promo.listing.title}}
+            </view>
+        </view>
+        <view class="basis-xs text-center">
+            <view class="">
+                <button class="cu-btn bg-orange cuIcon-qrcode"></button>
+            </view>
         </view>
     </view>
-    <navigator url="../../subpackage/promo/addPromo?id={{promo.id}}">
-        <button class="cu-btn lines-blue round">
-            Edit
+
+    <view class="padding-tb" wx:if="{{user.isAdmin}}">
+        <navigator url="../../subpackage/promo/addPromo?id={{promo.id}}" class="display-inline-block">
+            <button class="cu-btn lines-blue round">
+                Edit
+            </button>
+        </navigator>
+        <button class="cu-btn lines-blue round" bindtap="delete">
+            Delete
         </button>
-    </navigator>
-    <button class="cu-btn lines-blue round" bindtap="delete">
-        Delete
-    </button>
-    <button class="cu-btn lines-blue round" bindtap="moderation">
-        moderation
-    </button>
-    <button class="cu-btn lines-blue round" bindtap="qrcode">
-        Qrcode
-    </button>
+        <button class="cu-btn lines-blue round" bindtap="moderation">
+            moderation
+        </button>
+        <button class="cu-btn lines-blue round" bindtap="qrcode">
+            Qrcode
+        </button>
+    </view>
+
 </view>

@@ -23,9 +23,9 @@ Page({
         var promo = that.data.promo
         promo.lid = that.data.listing.id
         promoService.save(promo, p => {
-            // wx.reLaunch({
-            //     url: '/subpackage/addListing/marketing?type=promo&id=' + p.id
-            // })
+            wx.reLaunch({
+                url: '/subpackage/addListing/marketing?type=promo&id=' + p.id
+            })
         })
     },
     onChange(e) {
