@@ -43,7 +43,6 @@ Page({
         var that = this
         var api = e.currentTarget.dataset.api
         var showMOdalMoving = !wx.getStorageSync('askAgain') || false
-        console.log(showMOdalMoving, !wx.getStorageSync('askAgain'))
         if (typeof that.data.user.account != 'undefined' &&
             that.data.user.account == 'registered' && api != that.data.user.city) {
             if (showMOdalMoving) {

@@ -11,7 +11,7 @@
             </view>
         </view>
         <view class="basis-xs text-center">
-            <view class="">
+            <view bindtap="qrcode">
                 <button class="cu-btn bg-orange cuIcon-qrcode"></button>
             </view>
         </view>
