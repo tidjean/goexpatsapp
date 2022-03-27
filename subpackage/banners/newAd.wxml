@@ -40,10 +40,10 @@
                 </view>
             </view>
         </view>
-        <!-- <view class="cu-form-group" wx:if="{{isAdmin}}">
+        <view class="cu-form-group" wx:if="{{isAdmin}}">
             <view class="title">Special banner</view>
             <switch class="red" checked="{{ a.special }}" bindchange="specialSwitch"></switch>
-        </view> -->
+        </view>
         <view class="cu-form-group">
             <input placeholder='Add title' data-name='title' value="{{a.title}}" bindinput="change"></input>
         </view>
