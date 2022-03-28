@@ -37,7 +37,7 @@
                 <ln key="MENU_EVENTS"></ln>
             </navigator>
             <navigator open-type="redirect" class="menu-item"
-                url="/pages/page/iframe?url=https://tianjin.goexpats.com/wechat-groups-{{currentAPI}}"
+                url="/pages/page/iframe?url={{groupsUrl}}"
                 hover-class="none">
                 <view class="peterIcon-groups text-green icon"></view>
                 <ln key="MENU_GROUPS"></ln>

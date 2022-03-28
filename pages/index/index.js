@@ -22,7 +22,8 @@ Page({
         eventLoading: true,
         askagain: false,
         apps: app.globalData.appGoexpats,
-
+        groupsUrl: '',
+        
         //language
         ln: {
             search: 'COMMON_SEARCH',
@@ -221,6 +222,10 @@ Page({
                 that.setData({
                     nbArticle:nb
                 })
+            })
+
+            that.setData({
+                groupsUrl: encodeURIComponent('https://tianjin.goexpats.com/wechat-groups-' + that.data.currentAPI)
             })
         }
     },
