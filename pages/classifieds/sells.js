@@ -126,6 +126,7 @@ Page({
      */
     onLoad: function (options) {
         var that = this
+        var api = wx.getStorageSync('api')
 
         app.onLoad()
 
@@ -137,16 +138,9 @@ Page({
             })
         }
 
-        if (app.globalData.currentIndexApi >= 0) {
-            that.setData({
-                appTitle: app.globalData.appGoexpats[app.globalData.currentIndexApi].name,
-            })
-        }
-        if (app.globalData.appGoexpats[app.globalData.currentIndexApi].api == 'dev') {
-            that.setData({
-                appTitle: 'Dev'
-            })
-        }
+        that.setData({
+            appTitle: api.name,
+        })
 
         that.getClassified()
         classifiedService.getCategories(categories => {

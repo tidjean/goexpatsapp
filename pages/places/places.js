@@ -202,10 +202,10 @@ Page({
 		})
 	},
 	onLoad: function (options) {
-
 		app.onLoad()
-
-		var that = this
+        var that = this
+        var api = wx.getStorageSync('api')
+        
 
 		that.getCenterLocation() // Good position of map view
 		app.loading()
@@ -213,7 +213,7 @@ Page({
 		user.getUser(function (userData) {
 			that.setData({
 				user: userData,
-				api: app.globalData.appGoexpats[app.globalData.currentIndexApi].name
+				api: api.name
 			})
 		})
 
@@ -306,8 +306,9 @@ Page({
 		}
 	},
 	shareFn() {
+        var api = wx.getStorageSync('api')
 		var that = this
-		var path = '/pages/places/places?tag=' + this.data.lastTag + '&api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api
+		var path = '/pages/places/places?tag=' + this.data.lastTag + '&api=' + api.api
 		var title = 'Places (' + this.data.lastTagText + ')'
 		var imageUrl = ''
 

@@ -76,13 +76,8 @@ App({
             wx.setStorageSync(element, valuesKeep[element])
         })
 
-        if (valuesKeep['api'] || null) {
-            this.globalData.currentIndexApi = valuesKeep['api'].index
-        }
-
         //check if share to force to link to the API
         this.testApi(l)
-
 
         wx.request({
             url: this.globalData.urlApi + 'index.php?option=com_goexpatsapi&object=content&action=getLanguageHash&ln=en',
@@ -105,27 +100,9 @@ App({
     onShow(l) {
         //ask to check the user information asynchronisly
         this.globalData.askUserFirst = true
-
         this.testApi(l)
     },
-    testApi(l) {
-
-        var user = wx.getStorageSync('user') || null
-
-        if (user != null && typeof user.city != undefined && l.path == 'pages/index/index') {
-            var api2 = {
-                api: user.city,
-                index: 0
-            }
-            this.globalData.appGoexpats.forEach((element, index) => {
-                if (element.api == user.city) {
-                    this.globalData.currentIndexApi = index
-                    api2.index = index
-                }
-            })
-            wx.setStorageSync('api', api2)
-        }
-
+    testApi() {
         setTimeout(() => {
             wx.getSystemInfo({
                 success: e => {
@@ -182,13 +159,16 @@ App({
         var user = require('/services/user.js')
         var jConf = require('/appConfigLocal.js')
         var base = app.globalData.urlApi
+        var api = wx.getStorageSync('api')
+        if (api == null) {
+            api = {
+                api: 'none'
+            }
+        }
+
         if (typeof app.globalData.urlApi == 'undefined') {
             base = jConf.conf.urlApi
         }
-
-        // if (typeof app.globalData.currentIndexApi == 'undefined') {
-        //     app.globalData.currentIndexApi].api = 'none'
-        // }
 
         //reload user if blacklisted
         var successFn = function () {}
@@ -210,12 +190,7 @@ App({
             wx.request(data)
         } else
             user.getUser(function (userData) {
-
-                var api = 'none'
-                if (typeof app.globalData.currentIndexApi != 'undefined' && typeof app.globalData.appGoexpats[app.globalData.currentIndexApi] != 'undefined' && typeof app.globalData.appGoexpats[app.globalData.currentIndexApi].api != 'undefined') {
-                    api = app.globalData.appGoexpats[app.globalData.currentIndexApi].api
-                }
-                data.url = base + 'index.php?option=com_goexpatsapi&' + data.url + '&code=' + userData.wechatId + '&session=' + app.globalData.session + '&api=' + api
+                data.url = base + 'index.php?option=com_goexpatsapi&' + data.url + '&code=' + userData.wechatId + '&session=' + app.globalData.session + '&api=' + api.api
                 wx.request(data)
             })
     },
@@ -384,25 +359,15 @@ App({
         var app = getApp()
         app.loading()
         app.globalData.askedLn = false
-
-        var api2 = {
-            api,
-            index: 0
-        }
-        app.globalData.appGoexpats.forEach((element, index) => {
-            if (element.api == api) {
-                app.globalData.currentIndexApi = index
-                api2.index = index
-            }
-        })
-        wx.setStorageSync('api', api2)
+        wx.setStorageSync('api', api)
         app.refresh()
     },
     getApi() {
-        var app = getApp()
-        var api = 'none'
-        if (typeof app.globalData.currentIndexApi != 'undefined' && app.globalData.currentIndexApi != 'none') {
-            api = app.globalData.appGoexpats[app.globalData.currentIndexApi].api
+        var api = wx.getStorageSync('api')
+        if (api != null && typeof api.id != 'undefined') {
+            api = api.api
+        } else {
+            api = 'none'
         }
         return api
     },
@@ -424,17 +389,30 @@ App({
         var pages = getCurrentPages()
         var page = pages[pages.length - 1]
         var options = page.options
+        var api = wx.getStorageSync('api')
 
         if (typeof options != 'undefined' && typeof options.api != 'undefined') {
-            if (typeof app.globalData.currentIndexApi == 'undefined' ||
-                app.globalData.currentIndexApi == 'none' ||
-                app.globalData.appGoexpats[app.globalData.currentIndexApi].api != options.api) {
+            if (api != null && api.api != options.api) {
                 if (options.api == 'false') {
                     options.api = 'tianjin'
                 }
 
-                var path = app.getPath(options.api)
-                app.changeAPI(options.api, path)
+                var data = {
+                    object: 'content',
+                    action: 'getCities',
+                    fnExec: res => {
+                        var path = app.getPath(options.api)
+
+                        res.forEach(element => {
+                            if (element.api == options.api) {
+                                app.changeAPI(element, path)
+                            }
+                        });
+                    }
+                }
+                app.apiCall(data)
+
+
             }
         }
         setTimeout(() => {
@@ -444,12 +422,9 @@ App({
                         this.globalData.StatusBar = e.statusBarHeight
                         let capsule = wx.getMenuButtonBoundingClientRect()
                         if (capsule) {
-                            console.log('NO BAR 2')
                             this.globalData.Custom = capsule
                             this.globalData.CustomBar = capsule.bottom + capsule.top - e.statusBarHeight
                         } else {
-                            console.log('NO BAR 1')
-
                             this.globalData.CustomBar = e.statusBarHeight + 50
                         }
                     }
@@ -471,22 +446,22 @@ App({
             })
             var lnList = wx.getStorageSync('ln')
             page.setData({
-                ln:lnList
+                ln: lnList
             })
         }
     },
-    apiCall(data){
+    apiCall(data) {
         var app = getApp()
         app.loading()
         var url = 'object=' + data.object + '&action=' + data.action
-        if (typeof data.extra == 'string'){
+        if (typeof data.extra == 'string') {
             url += data.extra
         }
         app.callApi({
             url: url,
             success: function (res) {
                 app.loading(false)
-                if (res.data.success){
+                if (res.data.success) {
                     data.fnExec(res.data.obj)
                 } else {
                     app.modalError(res.data.message, true)
@@ -500,6 +475,7 @@ App({
         askLn: false,
         askedLn: false,
         getNotification: false,
-        askUserFirst: true
+        askUserFirst: true,
+        appGoexpats: [],
     }
 })

@@ -15,51 +15,52 @@ var conf = {
         "comment_received": "xmZ4DY2_FFHgBPxEftOd03MfNyHxiEigZvmbPaCE2TU",
         "charity_sold": "y2YWvWqssuM9dThQdHJy_gVFNWWarsfpyiUqDvjL-YQ"
     },
-    "appGoexpats": [{
-            "api": "tianjin",
-            "name": "Tianjin",
-            "officialAccount": "Tianjin GoExpats",
-            "center": {
-                "lat": 39.09556953617752,
-                "long": 117.1843139049
-            }
-        }, {
-            "api": "xian",
-            "name": "Xian",
-            "officialAccount": "Xian GoExpats",
-            "center": {
-                "lat": 34.2643639,
-                "long": 108.9410646
-            }
-        },
-        {
-            "api": "nanning",
-            "name": "Nanning",
-            "officialAccount": "Nanning GoExpats",
-            "center": {
-                "lat": 22.8129586,
-                "long": 108.3180163
-            }
-        },
-        {
-            "api": "qingdao",
-            "name": "Qingdao",
-            "officialAccount": "Qingdao GoExpats",
-            "center": {
-                "lat": 36.0976658,
-                "long": 120.3557866
-            }
-        },
-        {
-            "api": "changsha",
-            "name": "Changsha",
-            "officialAccount": "WNIC Changhsa",
-            "center": {
-                "lat": 28.1963826,
-                "long": 112.9811711
-            }
-        }
-    ]
+
+    // "appGoexpats": [{
+    //         "api": "tianjin",
+    //         "name": "Tianjin",
+    //         "officialAccount": "Tianjin GoExpats",
+    //         "center": {
+    //             "lat": 39.09556953617752,
+    //             "long": 117.1843139049
+    //         }
+    //     }, {
+    //         "api": "xian",
+    //         "name": "Xian",
+    //         "officialAccount": "Xian GoExpats",
+    //         "center": {
+    //             "lat": 34.2643639,
+    //             "long": 108.9410646
+    //         }
+    //     },
+    //     {
+    //         "api": "nanning",
+    //         "name": "Nanning",
+    //         "officialAccount": "Nanning GoExpats",
+    //         "center": {
+    //             "lat": 22.8129586,
+    //             "long": 108.3180163
+    //         }
+    //     },
+    //     {
+    //         "api": "qingdao",
+    //         "name": "Qingdao",
+    //         "officialAccount": "Qingdao GoExpats",
+    //         "center": {
+    //             "lat": 36.0976658,
+    //             "long": 120.3557866
+    //         }
+    //     },
+    //     {
+    //         "api": "changsha",
+    //         "name": "Changsha",
+    //         "officialAccount": "WNIC Changhsa",
+    //         "center": {
+    //             "lat": 28.1963826,
+    //             "long": 112.9811711
+    //         }
+    //     }
+    // ]
 }
 
 module.exports.conf = conf;

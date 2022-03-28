@@ -66,9 +66,11 @@ Page({
     onLoad: function (options) {
         var that = this
         app.onLoad()
+        var api = wx.getStorageSync('api')
+
         that.setData({
             type: (typeof options.type == "undefined") ? 'all' : options.type,
-            api: app.globalData.appGoexpats[app.globalData.currentIndexApi].name
+            api: api.name
         })
 
         articleService.getMainTags(tags => {

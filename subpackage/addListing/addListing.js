@@ -1200,15 +1200,11 @@ Page({
                         }
                     })
                 } else {
-                    var s = {}
+            var api = wx.getStorageSync('api')
+            var s = {}
                     if (typeof userData.location == 'undefined' || userData.location.errMsg != 'getLocation:ok') {
-                        if (app.globalData.appGoexpats[app.globalData.currentIndexApi].api == 'dev') {
-                            lat = app.globalData.appGoexpats[0].center.lat
-                            long = app.globalData.appGoexpats[0].center.long
-                        } else {
-                            lat = app.globalData.appGoexpats[app.globalData.currentIndexApi].center.lat
-                            long = app.globalData.appGoexpats[app.globalData.currentIndexApi].center.long
-                        }
+                            lat = api.center.lat
+                            long = api.center.long
                     } else {
                         lat = userData.location.latitude
                         long = userData.location.longitude
@@ -1265,7 +1261,7 @@ Page({
             }
 
             that.setData({
-                api: app.globalData.appGoexpats[app.globalData.currentIndexApi].name
+                api: api.name
             })
         })
 

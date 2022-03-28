@@ -88,8 +88,9 @@ Page({
      * Called when user click on the top right corner to share
      */
     shareFn() {
-        var that = this
-        var path = '/subpackage/search/search?q=' + that.data.query + '&api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api
+            var api = wx.getStorageSync('api')
+            var that = this
+        var path = '/subpackage/search/search?q=' + that.data.query + '&api=' + api.api
         var title = "Search : " + that.data.query
         var imageUrl = ''
 

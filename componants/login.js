@@ -39,6 +39,7 @@ Component({
                         that.setData({
                             showModal: false
                         })
+                        var api = wx.getStorageSync('api')
                         app.showModal({
                             confirmText: 'MODAL_OK',
                             content: 'MODAL_ACCOUNT_BLACLISTED',
@@ -46,7 +47,7 @@ Component({
                             title: 'MODAL_ERROR',
                             success: () => {
                                 wx.previewImage({
-                                    urls: [app.globalData.urlApi + 'components/com_goexpatsapi/dist/pictures/mike_' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api + '.png'],
+                                    urls: [app.globalData.urlApi + 'components/com_goexpatsapi/dist/pictures/mike_' + api.api + '.png'],
                                     complete(){
                                         that.onClose()
                                     }

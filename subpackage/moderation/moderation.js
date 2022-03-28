@@ -143,9 +143,10 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad: function (options) {
+        var api = wx.getStorageSync('api')
         app.onLoad()
         this.setData({
-            api: app.globalData.appGoexpats[app.globalData.currentIndexApi].name
+            api: api.name
         })
     },
 

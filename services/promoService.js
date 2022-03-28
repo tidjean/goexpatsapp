@@ -2,6 +2,8 @@ var app = getApp()
 
 function save(data, fnExec = () => {}) {
     app.loading()
+    var api = wx.getStorageSync('api')
+
     app.callApi({
         url: 'object=promo&action=save',
         method:"POST",
@@ -9,7 +11,7 @@ function save(data, fnExec = () => {}) {
         success: function (res) {
             if (typeof data.image != 'undefined' && typeof data.image[0] == 'string' && data.image[0].indexOf('http') != -1) {
                 wx.uploadFile({
-                    url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=promo&action=addPicture&id=' + res.data.obj + '&api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api,
+                    url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=promo&action=addPicture&id=' + res.data.obj + '&api=' + api,
                     filePath: data.image[0],
                     name: 'file',
                     success: function (resP) {

@@ -21,9 +21,9 @@ Page({
         loadingFeed: true,
         eventLoading: true,
         askagain: false,
-        apps: app.globalData.appGoexpats,
+        apps: [],
         groupsUrl: '',
-        
+
         //language
         ln: {
             search: 'COMMON_SEARCH',
@@ -35,20 +35,34 @@ Page({
         })
     },
     showApps() {
-        this.setData({
-            showAppsB: true
-        })
+        var that = this
+        var data = {
+            object: 'content',
+            action: 'getCities',
+            fnExec: res => {
+                that.setData({
+                    forceApp: true,
+                    apps: res,
+                    loading: false,
+                })
+                this.setData({
+                    showAppsB: true
+                })
+            }
+        }
+        app.apiCall(data)
     },
     gotoApp(e) {
         var that = this
         var api = e.currentTarget.dataset.api
         var showMOdalMoving = !wx.getStorageSync('askAgain') || false
+
         if (typeof that.data.user.account != 'undefined' &&
             that.data.user.account == 'registered' && api != that.data.user.city) {
             if (showMOdalMoving) {
                 that.setData({
-                    newCity: e.currentTarget.dataset.api,
-                    newCityD: e.currentTarget.dataset.api.charAt(0).toUpperCase() + e.currentTarget.dataset.api.slice(1),
+                    newCity: api,
+                    newCityD: api.name.charAt(0).toUpperCase() + api.name.slice(1),
                     showMovingModal: true,
                     showAppsB: false
                 })
@@ -78,7 +92,7 @@ Page({
 
             var user = wx.getStorageSync('user') || null
             user.city = that.data.newCity
-            user.cityDisplay = that.data.newCity.charAt(0).toUpperCase() + that.data.newCity.slice(1)
+            user.cityDisplay = that.data.newCity.name.charAt(0).toUpperCase() + that.data.newCity.name.slice(1)
             wx.setStorageSync('user', user)
 
             app.loading()
@@ -128,23 +142,22 @@ Page({
         })
     },
     goFellow() {
+        var api = wx.getStorageSync('api')
         app.navigate2({
-            url: '/pages/page/iframe?url=' + app.globalData.urlApi + 'follow-us-' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api
+            url: '/pages/page/iframe?url=' + app.globalData.urlApi + 'follow-us-' + api.api
         })
     },
     onLoad: function (options) {
         var that = this
         app.onLoad()
 
-        if (typeof app.globalData.currentIndexApi == 'undefined' || app.globalData.currentIndexApi == 'none') {
-            that.setData({
-                forceApp: true,
-                loading: false,
-            })
+        var api = wx.getStorageSync('api')
+
+        if (api == null || api == {} || typeof api.id == 'undefined') {
             that.showApps()
         } else {
             that.setData({
-                currentAPI: app.globalData.appGoexpats[app.globalData.currentIndexApi].api
+                currentAPI: api.api
             })
         }
 
@@ -174,30 +187,26 @@ Page({
                             eventLoading: false,
                             loading: false
                         })
-                        that.getFeed()
+                    }
+                })
+                
+                that.getFeed()
 
-                        app.callApi({
-                            url: 'object=ticket&action=getFeedTicket',
-                            success: function (res) {
-                                that.setData({
-                                    coupons: res.data.obj
-                                })
-                            }
+                app.callApi({
+                    url: 'object=ticket&action=getFeedTicket',
+                    success: function (res) {
+                        that.setData({
+                            coupons: res.data.obj
                         })
                     }
                 })
 
-                if (app.globalData.currentIndexApi >= 0) {
+                if (api.id > 0) {
                     that.setData({
-                        appTitle: app.globalData.appGoexpats[app.globalData.currentIndexApi].name,
-                        base: app.globalData.appGoexpats[app.globalData.currentIndexApi].api,
-                        officialAccount: app.globalData.appGoexpats[app.globalData.currentIndexApi].officialAccount
+                        appTitle: api.name,
+                        base: api.api,
+                        officialAccount: api.official_account
                     })
-                    if (app.globalData.appGoexpats[app.globalData.currentIndexApi].api == 'dev') {
-                        that.setData({
-                            appTitle: 'Dev'
-                        })
-                    }
                 }
             })
 
@@ -228,8 +237,8 @@ Page({
      */
     shareFn() {
         var that = this
-        var path = '/pages/index/index?api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api
-        var title = app.globalData.appGoexpats[app.globalData.currentIndexApi].name + ' GoExpats'
+        var path = '/pages/index/index?api=' + api.api
+        var title = api.name + ' GoExpats'
         var imageUrl = '';
 
         if (typeof that.data.shareCard == 'object') {

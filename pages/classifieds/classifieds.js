@@ -92,11 +92,13 @@ Page({
                 title = "Personals"
                 break;
         }
+        var api = wx.getStorageSync('api')
+
         that.setData({
             typeC: options.type,
             title: title,
             ebay,
-            api: app.globalData.appGoexpats[app.globalData.currentIndexApi].name
+            api: api.name
         })
         that.getClassified()
     },

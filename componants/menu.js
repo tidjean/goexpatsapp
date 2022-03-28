@@ -59,9 +59,10 @@ Component({
 	 */
 	methods: { // Inside All the methods
 		goGroup: function () {
+            var api = wx.getStorageSync('api')
 			var urlApi = app.globalData.urlApi
 			wx.redirectTo({
-				url: '/pages/page/iframe?url=' + urlApi + '/wechat-groups-' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api,
+				url: '/pages/page/iframe?url=' + urlApi + '/wechat-groups-' + api.api,
 			})
 		},
 		goPlaces: function () {
@@ -381,6 +382,7 @@ Component({
 	ready: function () {
 		var that = this
 		var jConf = require('../appConfigLocal.js')
+        var api = wx.getStorageSync('api')
 
 		var l = require("../services/languageService.js")
 		Object.entries(that.data.ln).map(item => {
@@ -391,15 +393,8 @@ Component({
 					ln
 				})
 			})
-		})
-
-
-		//test if the app is dev
-		if (typeof app.globalData.currentIndexApi != 'undefined' && typeof app.globalData.appGoexpats[app.globalData.currentIndexApi] != 'undefined' && typeof app.globalData.appGoexpats[app.globalData.currentIndexApi].api != 'undefined' && app.globalData.appGoexpats[app.globalData.currentIndexApi].api == 'dev') {
-			that.setData({
-				dev: true
-			})
-		}
+        })
+        
 		var base = app.globalData.urlApi
 		var imagePath = app.globalData.imagePath
 		if (typeof app.globalData.urlApi == 'undefined') {

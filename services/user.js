@@ -3,6 +3,7 @@ var app = getApp()
 function login(fnExec = function () {}) {
     app.globalData.askUser = true
     var session = ''
+    var api = wx.getStorageSync('api')
     
     wx.login({
         success: function (resL) {
@@ -20,11 +21,12 @@ function login(fnExec = function () {}) {
                 type: 'gcj02',
                 isHighAccuracy: true,
                 complete: function (resLocation) {
-                    if (typeof app.globalData.currentIndexApi == 'undefined' || app.globalData.currentIndexApi == 'none') {
+                    var api = wx.getStorageSync('api')
+                    if (typeof api == null || typeof api.id == 'undefined') {
                         var placeService = require('./placeService.js')
                         placeService.getAddressFromGeo(resLocation, r => {
                             if (app.globalData.development) {
-                                app.globalData.appGoexpats[app.globalData.currentIndexApi].api = 'dev'
+                                app.globalData.currentApi.api = 'dev'
                                 wx.showModal({
                                     confirmText: 'OK',
                                     content: r.province,
@@ -49,7 +51,6 @@ function login(fnExec = function () {}) {
                                         cityLocation = 'changsha'
                                         break;
                                     default:
-                                        app.globalData.currentIndexApi = 'none'
                                         var path = app.getPath()
                                         if (!path.includes('pages/index/index')) {
                                             wx.redirectTo({
@@ -57,8 +58,7 @@ function login(fnExec = function () {}) {
                                             })
                                         }
                                         break;
-                                }
-                                app.changeAPI(cityLocation, app.getPath())
+                                }app.changeAPI(cityLocation, app.getPath())
                             }
                         })
                     }
@@ -69,8 +69,8 @@ function login(fnExec = function () {}) {
                     }
                     //get info from api
                     var api = 'none'
-                    if (typeof app.globalData.currentIndexApi != 'undefined' && app.globalData.currentIndexApi != 'none') {
-                        api = app.globalData.appGoexpats[app.globalData.currentIndexApi].api
+                    if (api != null && typeof api.id != 'undefined') {
+                        api = api.api
                     }
                     wx.request({
                         url: app.globalData.urlApi + 'index.php?option=com_goexpatsapi&object=user&action=get&session=' + session + '&api=' + api,
@@ -113,7 +113,7 @@ function login(fnExec = function () {}) {
                                     title: 'MODAL_ERROR',
                                     success: () => {
                                         wx.previewImage({
-                                            urls: [app.globalData.urlApi + 'components/com_goexpatsapi/dist/pictures/mike_' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api + '.png']
+                                            urls: [app.globalData.urlApi + 'components/com_goexpatsapi/dist/pictures/mike_' + api.api + '.png']
                                         })
                                         checkUser(user, fnExec)
                                     },

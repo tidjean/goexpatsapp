@@ -22,7 +22,7 @@ Page({
         var index = e.currentTarget.dataset.index
         var images = []
         that.data.tickets.forEach(ticket => {
-           images.push(ticket.qrcode) 
+            images.push(ticket.qrcode)
         });
         wx.previewImage({
             current: that.data.tickets[index].qrcode, // 当前显示图片的http链接
@@ -84,7 +84,7 @@ Page({
             })
         }
     },
-    edit(){
+    edit() {
         app.navigate2({
             url: './addTicket?id=' + this.data.ticket.id
         })
@@ -198,7 +198,7 @@ Page({
     totalFn() {
         var that = this
         var total = 0
-        
+
         var totalTicket = 0
         that.data.ticket.matrices.forEach(matrix => {
             totalTicket += matrix.nb
@@ -313,15 +313,17 @@ Page({
      * 用户点击右上角分享
      */
     onShareAppMessage: function () {
+        var api = wx.getStorageSync('api')
         return {
             title: 'Wallet',
-            path: '/subpackage/tickets/tickets' + '?api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api,
+            path: '/subpackage/tickets/tickets' + '?api=' + api.api,
         }
     },
     onShareTimeline: function () {
+        var api = wx.getStorageSync('api')
         return {
             title: 'Wallet',
-            path: '/subpackage/tickets/tickets' + '?api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api,
+            path: '/subpackage/tickets/tickets' + '?api=' + api.api,
         }
     }
 })

@@ -30,10 +30,11 @@ function add(a, fnExec = function () {}) {
 }
 
 function previewFile(media, fnExec = function () {}) {
+    var api = wx.getStorageSync('api')
     app.loading()
     userService.getUser(function (userData) {
         wx.uploadFile({
-            url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=gallery&action=previewFile&code=' + userData.wechatId + '&api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api,
+            url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=gallery&action=previewFile&code=' + userData.wechatId + '&api=' + api.api,
             filePath: media, //文件临时路径
             name: 'file',
             header: {
@@ -183,10 +184,11 @@ function getDisponibilities(start, end, fnExec = function () {}) {
 }
 
 function editBanner(a, fnExec = function () {}) {
+    var api = wx.getStorageSync('api')
     app.loading()
     userService.getUser(function (userData) {
         wx.uploadFile({
-            url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=gallery&action=editMedia&code=' + userData.wechatId + '&api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api,
+            url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=gallery&action=editMedia&code=' + userData.wechatId + '&api=' + api.api,
             filePath: a.media, //文件临时路径
             name: 'file',
             formData: a,
@@ -292,11 +294,13 @@ function deleteBanner(id, fnExec = function () {}) {
     })
 }
 
-function changeCities(id, cities, fnExec = function() {}) {
+function changeCities(id, cities, fnExec = function () {}) {
     app.callApi({
         url: 'object=gallery&action=changeCities&id=' + id,
-        method:'POST',
-        data:{cities},
+        method: 'POST',
+        data: {
+            cities
+        },
         success: function (res) {
             if (res.data.success) {
                 app.loading(false)

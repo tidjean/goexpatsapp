@@ -43,8 +43,8 @@ Page({
                 break;
             case "sell":
                 tmplIds = [app.globalData.subscription['accept'],
-                app.globalData.subscription['message'],
-                app.globalData.subscription['charity_sold']
+                    app.globalData.subscription['message'],
+                    app.globalData.subscription['charity_sold']
                 ]
                 break
             default:
@@ -180,6 +180,7 @@ Page({
         })
     },
     pro() {
+        var api = wx.getStorageSync('api')
         var that = this
         var gallery = {
             uid: that.data.user.uid,
@@ -200,7 +201,7 @@ Page({
                         title: 'BANNER_MODAL_MIKE',
                         success: () => {
                             wx.previewImage({
-                                urls: [app.globalData.urlApi + 'components/com_goexpatsapi/dist/pictures/mike_' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api + '.png'],
+                                urls: [app.globalData.urlApi + 'components/com_goexpatsapi/dist/pictures/mike_' + api.api + '.png'],
                                 success() {
                                     wx.reLaunch({
                                         url: '/subpackage/banners/banner?id=' + r.aid
@@ -218,8 +219,9 @@ Page({
         })
     },
     mike() {
+        var api = wx.getStorageSync('api')
         wx.previewImage({
-            urls: [app.globalData.urlApi + 'components/com_goexpatsapi/dist/pictures/mike_' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api + '.png'],
+            urls: [app.globalData.urlApi + 'components/com_goexpatsapi/dist/pictures/mike_' + api + '.png'],
         })
     },
     findOutMore() {

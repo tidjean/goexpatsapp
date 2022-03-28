@@ -47,8 +47,10 @@ function addMedia(lid, rid, type, image, mediatype, fnExec = function () {}, mod
             moderation,
             mediatype
         }
+
+        var api = wx.getStorageSync('api')
         var upload1 = wx.uploadFile({
-            url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=add&' + '&code=' + userData.wechatId + '&api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api,
+            url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=add&' + '&code=' + userData.wechatId + '&api=' + api.api,
             filePath: image,
             formData: data,
             name: 'file',
@@ -73,8 +75,9 @@ function addMediaTmp(lid, rid, type, image, mediatype, fnExec = function () {}, 
             moderation,
             mediatype
         }
+        var api = wx.getStorageSync('api')
         var upload1 = wx.uploadFile({
-            url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=addTmp&code=' + userData.wechatId + '&api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api,
+            url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=addTmp&code=' + userData.wechatId + '&api=' + api.api,
             formData: data,
             filePath: image,
             name: 'file',

@@ -8,7 +8,7 @@ Page({
      */
     data: {
         url: '',
-        originUrl:''
+        originUrl: ''
     },
 
     /**
@@ -16,15 +16,17 @@ Page({
      */
     onLoad: function (options) {
         var that = this
-        app.onLoad(options)
+        var api = wx.getStorageSync('api')
+
+        app.onLoad()
 
         wx.setNavigationBarTitle({
-            title: app.globalData.appGoexpats[app.globalData.currentIndexApi].name + ' GoExpats',
+            title: api.name + ' GoExpats',
         })
 
         var url = decodeURIComponent(options.url)
         that.setData({
-            originUrl:url
+            originUrl: url
         })
 
         if (url.indexOf('wechat-groups') !== -1) {
@@ -43,7 +45,7 @@ Page({
                             })
                         } else {
                             that.setData({
-                                url: app.globalData.urlApi + '/mike-' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api,
+                                url: app.globalData.urlApi + '/mike-' + api.api,
                                 title: 'Mike'
                             })
                         }
@@ -62,15 +64,17 @@ Page({
      * 用户点击右上角分享
      */
     onShareAppMessage: function () {
+        var api = wx.getStorageSync('api')
         return {
             title: this.data.title,
-            path: '/pages/page/iframe?url=' + encodeURIComponent(this.data.originUrl) + "&title=" + this.data.title + '&api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api
+            path: '/pages/page/iframe?url=' + encodeURIComponent(this.data.originUrl) + "&title=" + this.data.title + '&api=' + api.api
         }
     },
     onShareTimeline: function () {
+        var api = wx.getStorageSync('api')
         return {
             title: this.data.title,
-            path: '/pages/page/iframe?url=' + encodeURIComponent(this.data.originUrl) + "&title=" + this.data.title + '&api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api
+            path: '/pages/page/iframe?url=' + encodeURIComponent(this.data.originUrl) + "&title=" + this.data.title + '&api=' + api.api
         }
     }
 })

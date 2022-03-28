@@ -34,7 +34,7 @@ Page({
 
     initChart(canvas, width, height, dpr) {
         var that = this
- console.log(canvas)
+        console.log(canvas)
         var m = that.data.banner.periods[that.data.periodIndex].data[that.data.currentMonth]
         chart = echarts.init(canvas, null, {
             width: width,
@@ -562,6 +562,7 @@ Page({
                             banner,
                             periodIndex: banner.periods.length - 1
                         })
+                        var api = wx.getStorageSync('api')
                         app.showModal({
                             confirmText: 'MODAL_OK',
                             content: 'BANNER_ADD_MIKE_TO_SEND_CONTENT',
@@ -570,7 +571,7 @@ Page({
                             title: 'BANNER_MODAL_MIKE',
                             success: () => {
                                 wx.previewImage({
-                                    urls: [app.globalData.urlApi + 'components/com_goexpatsapi/dist/pictures/mike_' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api + '.png']
+                                    urls: [app.globalData.urlApi + 'components/com_goexpatsapi/dist/pictures/mike_' + api.api + '.png']
                                 })
                             }
                         })

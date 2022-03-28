@@ -56,6 +56,7 @@ function buy(ticket) {
 }
 
 function save(ticket, fnExec = function () {}) {
+    var api = wx.getStorageSync('api')
     app.loading()
     if (ticket.type == 'addpoint') {
         ticket.quantity = -1
@@ -71,7 +72,7 @@ function save(ticket, fnExec = function () {}) {
         success(res) {
             if (typeof ticket.image != 'undefined' && typeof ticket.image[0] == 'string' && ticket.image[0].indexOf('http') != -1) {
                 wx.uploadFile({
-                    url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=ticket&action=addPicture&sid=' + res.data.obj.id + '&api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api,
+                    url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=ticket&action=addPicture&sid=' + res.data.obj.id + '&api=' + api,
                     filePath: ticket.image[0],
                     name: 'file',
                     success: function (resP) {
@@ -113,6 +114,7 @@ function get(id, matrix = false, fnExec = () => {}) {
 }
 
 function edit(ticket, fnExec = function () {}) {
+    var api = wx.getStorageSync('api')
     app.loading()
     if (ticket.type == 'addpoint') {
         ticket.quantity = -1
@@ -125,7 +127,7 @@ function edit(ticket, fnExec = function () {}) {
         method: 'POST',
         success(res) {
             wx.uploadFile({
-                url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=ticket&action=addPicture&mid=' + res.data.obj.id + '&api=' + app.globalData.appGoexpats[app.globalData.currentIndexApi].api,
+                url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=ticket&action=addPicture&mid=' + res.data.obj.id + '&api=' + api,
                 filePath: ticket.image[0],
                 name: 'file',
                 success: function (resP) {

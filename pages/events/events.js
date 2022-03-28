@@ -53,8 +53,10 @@ Page({
                 app.loading(false)
             }
         })
+
+        var api = wx.getStorageSync('api')
         that.setData({
-            api: app.globalData.appGoexpats[app.globalData.currentIndexApi].name
+            api: api.name
         })
     },
 
