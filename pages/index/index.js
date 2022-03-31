@@ -201,7 +201,7 @@ Page({
                     }
                 })
 
-                if (api.id > 0) {
+                if (api != null && api.id > 0) {
                     that.setData({
                         appTitle: api.name,
                         base: api.api,

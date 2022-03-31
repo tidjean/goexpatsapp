@@ -71,6 +71,10 @@ Component({
                             })
                         }
                     })
+                } else if (u.action == 'member'){
+                    var pages = getCurrentPages()
+                    var page = pages[pages.length - 1]
+                    page.showBuyMembership()
                 }
             })
         }

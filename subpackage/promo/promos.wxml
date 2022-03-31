@@ -8,7 +8,10 @@
 <loading show="{{showLoading}}"></loading>
 
 <view class="container">
-    <view class="grid col-2 margin-bottom orange">
+    <view wx:if="{{card.id}}" class="text-center bg-grey" bindtap="showBuyMembership">
+        <image class="membership_card radius margin-tb" src="{{card.img}}"></image>
+    </view>
+    <view class="grid col-2 orange" wx:if="{{showTabs}}">
         <view class="text-center padding-tb-xl {{tab == 'deal'?'tabActive':''}}" bindtap="changeTab" data-tab="deal">
             <ln key="PROMO_DEALS"></ln>
         </view>
@@ -16,7 +19,18 @@
             <ln key="PROMO_FREEBIES"></ln>
         </view>
     </view>
-    <view class="padding-lr">
-        <promo wx:for="{{promos}}" promo="{{item}}" wx:key="id"></promo>
+    <view class="padding-lr margin-top">
+        <promo wx:for="{{promos}}" promo="{{item}}" wx:key="id" wx:if="{{!showTabs || item.type == tab}}"></promo>
     </view>
 </view>
+
+<modal showModal="{{showModalMembership}}" title="PROMO_BUY_MEMSHIP_MODAL_TITLE" noFooter>
+    <view slot="content">
+        <view class="cu-list menu text-left">
+            <view class="cu-item" wx:for="{{card.options}}">
+                {{item.title}} (¥{{item.price}})
+                <button class="cu-btn round lines-blue" bindtap="buyMembership" data-id="{{item.id}}">Buy</button>
+            </view>
+        </view>
+    </view>
+</modal>

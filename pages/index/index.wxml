@@ -22,7 +22,7 @@
         <view class="separator"></view>
 
         <scroll-view scroll-x class="menu margin-bottom bg-white text-gray padding-tb-sm">
-            
+
             <navigator open-type="redirect" class="menu-item" url="/subpackage/account/content?content=favorite"
                 hover-class="none">
                 <view class="cuIcon-favorfill text-yellow icon"></view>
@@ -36,17 +36,17 @@
                 <view class="peterIcon-events icon text-yellow"></view>
                 <ln key="MENU_EVENTS"></ln>
             </navigator>
-            <navigator open-type="redirect" class="menu-item"
-                url="/pages/page/iframe?url={{groupsUrl}}"
+            <navigator open-type="redirect" class="menu-item" url="/pages/page/iframe?url={{groupsUrl}}"
                 hover-class="none">
                 <view class="peterIcon-groups text-green icon"></view>
                 <ln key="MENU_GROUPS"></ln>
             </navigator>
             <navigator open-type="redirect" class="menu-item" url="/pages/arts/arts">
                 <view class="cuIcon-text icon text-purple">
-                    <view class="cu-tag menu-tag round bg-red sm" style="top: -9px;left:-5px;" wx:if="{{nbArticle > 0}}">{{nbArticle}}</view>
+                    <view class="cu-tag menu-tag round bg-red sm" style="top: -9px;left:-5px;"
+                        wx:if="{{nbArticle > 0}}">{{nbArticle}}</view>
                 </view>
-                    <ln key="MENU_ARTICLES"></ln>
+                <ln key="MENU_ARTICLES"></ln>
             </navigator>
             <navigator open-type="reLaunch" class="menu-item" url="/pages/classifieds/sells">
                 <view class="cuIcon-shop icon text-marketBlue"></view>
@@ -93,7 +93,7 @@
                 <view class="block_list">
                     <view class="cu-bar bg-white solid-bottom">
                         <view class='action'>
-                            <text class='cuIcon-titles text-yellow'></text> 
+                            <text class='cuIcon-titles text-yellow'></text>
                             <ln key="HOME_UPCOMING_EVENTS"></ln>
                         </view>
                         <navigator class='action' url="/pages/events/events">
@@ -198,7 +198,8 @@
     <view class="cu-modal {{showAppsB?'show':''}}" bindtap="onClose">
         <view class="cu-dialog" catchtap>
             <view class="cu-list menu text-left">
-                <view class="cu-item arrow" wx:for="{{apps}}" wx:key="api" bindtap="gotoApp" data-api="{{item}}">
+                <view class="cu-item arrow" wx:for="{{apps}}" wx:key="api" bindtap="gotoApp" data-api="{{item}}"
+                    wx:if="{{item.status == 1 || user.isAdmin}}">
                     <view class="content">
                         <text class="cuIcon-location text-blue"></text>
                         <text class="text-gray">{{item.name}} GoExpats</text>

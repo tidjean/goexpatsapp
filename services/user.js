@@ -6,9 +6,7 @@ function login(fnExec = function () {}) {
     var api = wx.getStorageSync('api')
     
     wx.login({
-        success: function (resL) {
-            var that = this
-            
+        success: function (resL) {            
             var cityLocation = ''
             if (app.globalData.session == '') {
                 app.globalData.session = resL.code
@@ -22,7 +20,7 @@ function login(fnExec = function () {}) {
                 isHighAccuracy: true,
                 complete: function (resLocation) {
                     var api = wx.getStorageSync('api')
-                    if (typeof api == null || typeof api.id == 'undefined') {
+                    if (api == null || typeof api.id == 'undefined') {
                         var placeService = require('./placeService.js')
                         placeService.getAddressFromGeo(resLocation, r => {
                             if (app.globalData.development) {
@@ -213,16 +211,6 @@ function checkUser(userData, fnExec = function () {}) {
         app.refresh()
         fnExec(user)
     }
-}
-
-function makeSession(length = 16) {
-    var text = ""
-    var possible = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
-
-    for (var i = 0; i < length; i++)
-        text += possible.charAt(Math.floor(Math.random() * possible.length))
-
-    return text
 }
 
 function getUser(fnExec = function () {}) {

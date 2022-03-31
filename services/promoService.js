@@ -11,7 +11,7 @@ function save(data, fnExec = () => {}) {
         success: function (res) {
             if (typeof data.image != 'undefined' && typeof data.image[0] == 'string' && data.image[0].indexOf('http') != -1) {
                 wx.uploadFile({
-                    url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=promo&action=addPicture&id=' + res.data.obj + '&api=' + api,
+                    url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=promo&action=addPicture&id=' + res.data.obj + '&api=' + api.api,
                     filePath: data.image[0],
                     name: 'file',
                     success: function (resP) {
@@ -100,6 +100,25 @@ function getQrcode(id, fnExec = () => {}) {
     app.apiCall(data)
 }
 
+function getMembershipCard(fnExec = () => {}) {
+    var data = {
+        object:'promo',
+        action:'getMembershipCard',
+        fnExec
+    }
+    app.apiCall(data)
+}
+
+function prepaidMembership(id, fnExec = () => {}) {
+    var data = {
+        object:'promo',
+        action:'prepaidMembership',
+        extra:'&id=' + id,
+        fnExec
+    }
+    app.apiCall(data)
+}
+
 module.exports.save = save
 module.exports.del = del
 module.exports.moderation = moderation
@@ -107,3 +126,5 @@ module.exports.get = get
 module.exports.getAll = getAll
 module.exports.getRoles = getRoles
 module.exports.getQrcode = getQrcode
+module.exports.getMembershipCard = getMembershipCard
+module.exports.prepaidMembership = prepaidMembership

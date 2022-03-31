@@ -1,4 +1,4 @@
-<view class="bg-white">
+<view class="bg-white margin-bottom">
     <image mode="apectFit" class="promoImage" src="{{promo.image}}"></image>
 
     <view class="flex flex-wrap padding-tb">

@@ -1,3 +1,9 @@
 .tabActive {
     border-bottom: 2px solid var(--orange);
 }
+
+.membership_card {
+    height: 120px;
+    width:90%;
+    border-radius: 5px;
+}

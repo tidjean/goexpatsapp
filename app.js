@@ -190,6 +190,11 @@ App({
             wx.request(data)
         } else
             user.getUser(function (userData) {
+                if (userData == null) {
+                    userData = {
+                        wechatId: ''
+                    }
+                }
                 data.url = base + 'index.php?option=com_goexpatsapi&' + data.url + '&code=' + userData.wechatId + '&session=' + app.globalData.session + '&api=' + api.api
                 wx.request(data)
             })
@@ -438,10 +443,12 @@ App({
             Object.entries(page.data.ln).map(item => {
                 l._t(item[1], r => {
                     var ln = page.data.ln
-                    ln[item[0]] = r
-                    page.setData({
-                        ln
-                    })
+                    if (typeof ln != 'undefined' && ln != null){
+                        ln[item[0]] = r
+                        page.setData({
+                            ln
+                        })
+                    }
                 })
             })
             var lnList = wx.getStorageSync('ln')

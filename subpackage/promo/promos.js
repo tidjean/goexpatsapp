@@ -7,11 +7,43 @@ Page({
      * Page initial data
      */
     data: {
-        tab: 'deal'
+        tab: 'deal',
+        promos: [],
+        card: {},
+        showModalMembership: false
     },
     changeTab(e) {
         this.setData({
             tab: e.currentTarget.dataset.tab
+        })
+    },
+    showBuyMembership() {
+        this.setData({
+            showModalMembership: true
+        })
+    },
+    buyMembership(e) {
+        var id = e.currentTarget.dataset.id
+        promoService.prepaidMembership(id, res => {
+            console.log(res)
+            wx.requestPayment({
+                timeStamp: res.timeStamp,
+                nonceStr: res.nonceStr,
+                package: res.package,
+                signType: 'MD5',
+                paySign: res.paySign,
+                success: function () {
+                    app.showModal({
+                        title: 'MODAL_TRANSACTION_SUCCEED',
+                        content: 'MEMBERSHIP_THANK_PURCHASE',
+                        showCancel: false,
+                        confirmText: "MODAL_OK",
+                        success: function () {
+                            app.refresh()
+                        }
+                    })
+                }
+            })
         })
     },
     onLoad: function (options) {
@@ -19,6 +51,26 @@ Page({
         promoService.getAll(promos => {
             this.setData({
                 promos
+            })
+            var deal = false
+            var free = false
+            promos.forEach(element => {
+                if (element.type == 'deal') {
+                    deal = true
+                }
+                if (element.type == 'free') {
+                    free = true
+                }
+                console.log(deal, free)
+                this.setData({
+                    showTabs: (deal && free) ? true : false
+                })
+            });
+        })
+
+        promoService.getMembershipCard(card => {
+            this.setData({
+                card
             })
         })
     },
