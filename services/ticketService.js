@@ -1,7 +1,7 @@
 var app = getApp()
 var user = require('./user.js')
 
-function buy(mid, nb, fnRet) {
+function buy(ticket, fnRet) {
     app.loading()
 
     user.getUser(function (userData) {
@@ -15,22 +15,9 @@ function buy(mid, nb, fnRet) {
         } else {
             app.loading()
 
-            function makeid() {
-                var text = "";
-                var possible = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-                for (var i = 0; i < 32; i++)
-                    text += possible.charAt(Math.floor(Math.random() * possible.length))
-                return text;
-            }
-
-            var data = {
-                mid: mid,
-                nb: nb
-            }
-
             app.callApi({
                 url: 'object=ticket&action=prepaid',
-                data: data,
+                data: ticket,
                 header: {},
                 method: 'POST',
                 success: function (resPrepaid) {

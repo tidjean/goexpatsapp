@@ -72,7 +72,7 @@ Page({
     buy() {
         var that = this
         var ticket = require('../../services/ticketService.js')
-        ticket.buy(that.data.ticket.id, that.data.ticket.nb, function () {
+        ticket.buy(that.data.ticket, function () {
             app.navigate2({
                 url: '/subpackage/tickets/ticket?id=' + that.data.ticket.id
             })
