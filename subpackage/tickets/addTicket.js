@@ -267,6 +267,13 @@ Page({
                     displayContent: false
                 })
             })
+        } else {
+            var ticket = that.data.ticket
+            ticket.related_entry = options.lid
+            ticket.matrices = []
+            that.setData({
+                ticket
+            })
         }
 
         user.getUser(function (user) {
@@ -281,7 +288,6 @@ Page({
         if (typeof options.lid != 'undefined') {
             var ticket = that.data.ticket
             ticket.related_entry = options.lid
-            ticket.matrices = []
             that.setData({
                 ticket
             })

@@ -12,9 +12,7 @@ Page({
         ticket: null,
         load: true,
         matrix: false,
-        ln: {
-            addStaff: "TICKET_ADD_STAFF"
-        }
+        ln: {}
     },
     showQr: function (e) {
         var that = this

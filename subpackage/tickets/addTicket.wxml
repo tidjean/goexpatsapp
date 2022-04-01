@@ -85,7 +85,7 @@
                 <input placeholder="{{ln.TICKET_INPUT_EXPIRE_DATE}}" disabled value="{{item.expire}}"></input>
                 <text class="cuIcon-calendar text-gray"></text>
             </view>
-            <view class="cu-form-group" wx:if="{{ticket.type == 'sell'}}">
+            <view class="cu-form-group">
                 <input placeholder="{{ln.TICKET_PRICE}}" data-field="price" data-index="{{index}}" value="{{item.price}}"
                     type="number" bindinput="onChangeMatrix"></input>
             </view>

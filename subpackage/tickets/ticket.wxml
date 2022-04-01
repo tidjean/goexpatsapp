@@ -63,10 +63,12 @@
             </view>
             <view class="separator"></view>
 
-            <bulle title1="TICKET_YOUR_TICKETS" title2="TICKET_P_CLICK_OPEN_P"  wx:if="{{tickets.length > 0}}">
+            <bulle title1="TICKET_YOUR_TICKETS" title2="TICKET_P_CLICK_OPEN_P" wx:if="{{tickets.length > 0}}">
                 <view class="grid col-3 grid-square padding-top">
-                    <view class="bg-img" style="background-image: url({{item.qrcode}});" wx:for="{{tickets}}" wx:key="*this" bindtap="showQr" data-index="{{index}}">
-                        <ln class="cu-tag badge {{item.status == 1?'green':'red'}}" key="{{item.status == 1?'Good':'used'}}"></ln>
+                    <view class="bg-img" style="background-image: url({{item.qrcode}});" wx:for="{{tickets}}"
+                        wx:key="*this" bindtap="showQr" data-index="{{index}}">
+                        <ln class="cu-tag badge {{item.status == 1?'green':'red'}}"
+                            key="{{item.status == 1?'Good':'used'}}"></ln>
                         <view class="titleMatrix">{{item.title}}</view>
                     </view>
                 </view>
@@ -114,15 +116,17 @@
             </bulle>
 
             <bulle wx:if="{{ticket.listUser.length}}" padding wx:if="{{ticket.mainOwner || isAdmin}}">
-                <button bindtap="addUser" class="cu-btn lines-blue round">
-                    <ln key="{{ln.addStaff}}"></ln>
-                </button>
                 <view class="cu-list menu" wx:if="{{ticket.listUser.length >0}}">
-                    <view class="cu-item" wx:for="{{ticket.listUser}}" wx:key="*this" wx:for-item="userc">
-                        <user user="{{userc}}" catchtap="removeUser" data-id="{{userc.id}}"></user>
+                    <view class="cu-item" wx:if="{{ticket.listUser.length >0}}">
+                        <button bindtap="addUser" class="cu-btn lines-blue round">
+                            <ln key="TICKET_ADD_STAFF"></ln>
+                        </button>
                     </view>
                     <view class="cu-item">
                         <ln key="TICKET_DEL_STAFF"></ln>
+                    </view>
+                    <view class="cu-item" wx:for="{{ticket.listUser}}" wx:key="*this" wx:for-item="userc">
+                        <user user="{{userc}}" catchtap="removeUser" data-id="{{userc.id}}"></user>
                     </view>
                 </view>
             </bulle>
