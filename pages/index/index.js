@@ -81,7 +81,7 @@ Page({
 
         var data = {
             id: that.data.user.uid,
-            city: that.data.newCity
+            city: that.data.newCity.api
         }
         user.save(data, () => {
             wx.showToast({
@@ -91,8 +91,8 @@ Page({
             })
 
             var user = wx.getStorageSync('user') || null
-            user.city = that.data.newCity
-            user.cityDisplay = that.data.newCity.name.charAt(0).toUpperCase() + that.data.newCity.name.slice(1)
+            user.city = that.data.newCity.api
+            user.cityDisplay = that.data.newCity.name
             wx.setStorageSync('user', user)
 
             app.loading()

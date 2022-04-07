@@ -48,22 +48,29 @@ Component({
             data.ref = {
                 id: this.data.lid
             }
+            if (typeof data.comment != 'undefined' && data.comment != '') {
             reviewService.postReview(data, res => {
                 data.rid = res
                 data.id = res
-                console.log('res', res, data)
                 that.setData({
                     showModalMedia: true,
                     data
                 })
-                console.log(that.data.data)
                 app.loading(false)
             })
+        } else {
+            app.loading(false)
+            app.showModal({
+                title: "MODAL_ERROR",
+                content: "MODAL_REVIEW_EMPTY",
+                showCancel: false,
+                confirmText: "MODAL_OK",
+            })
+        }
         },
         next2() {
             app.loading()
             var data = this.data.data
-            console.log(data)
             wx.setStorageSync('medias', this.data.medias)
             reviewService.postReview(data, () => {
                 this.pass()

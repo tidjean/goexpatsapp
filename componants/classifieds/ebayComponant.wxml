@@ -27,6 +27,6 @@
                 <ln key="CLASSIFIED_SOLD"></ln>
             </view>
         </view>
-        <user catchtap user="{{art.user}}"></user>
+        <!-- <user catchtap user="{{art.user}}"></user> -->
     </view>
 </view>

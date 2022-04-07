@@ -61,16 +61,16 @@ Page({
                 if (element.type == 'free') {
                     free = true
                 }
-                console.log(deal, free)
                 this.setData({
                     showTabs: (deal && free) ? true : false
                 })
             });
         })
 
-        promoService.getMembershipCard(card => {
+        promoService.getMembershipCard(res => {
             this.setData({
-                card
+                card:res.card,
+                member: res.user
             })
         })
     },

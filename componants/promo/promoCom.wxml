@@ -17,20 +17,17 @@
         </view>
     </view>
 
-    <view class="padding-tb" wx:if="{{user.isAdmin}}">
+    <view class="padding-tb solid-top" wx:if="{{user.isAdmin || user.id == promo.user}}">
         <navigator url="../../subpackage/promo/addPromo?id={{promo.id}}" class="display-inline-block">
-            <button class="cu-btn lines-blue round">
+            <button class="cu-btn lines-blue round margin-left">
                 Edit
             </button>
         </navigator>
-        <button class="cu-btn lines-blue round" bindtap="delete">
+        <button class="cu-btn lines-blue round margin-left" bindtap="delete">
             Delete
         </button>
-        <button class="cu-btn lines-blue round" bindtap="moderation">
-            moderation
-        </button>
-        <button class="cu-btn lines-blue round" bindtap="qrcode">
-            Qrcode
+        <button class="cu-btn lines-blue roundd margin-left" bindtap="moderation" wx:if="{{user.isAdmin && promo.status == 0}}">
+            Validate
         </button>
     </view>
 

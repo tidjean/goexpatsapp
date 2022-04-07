@@ -38,7 +38,7 @@
 			</view>
 		</bulle>
 
-		<bulle title1="PROFILE_LANGUAGES" title2="PROFILE_SELECT_LANGUAGE">
+		<bulle title1="PROFILE_LANGUAGES">
 			<radio-group class="block" bindchange="changeLanguage">
 				<view class="cu-list menu text-left">
 					<view class="cu-item" wx:for="{{languages}}" wx:key="value">

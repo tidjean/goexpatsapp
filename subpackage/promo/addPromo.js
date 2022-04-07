@@ -21,12 +21,72 @@ Page({
     formSubmit() {
         var that = this
         var promo = that.data.promo
-        promo.lid = that.data.listing.id
-        promoService.save(promo, p => {
-            wx.reLaunch({
-                url: '/subpackage/addListing/marketing?type=promo&id=' + p.id
+
+        var fields = []
+        if (typeof promo.title == 'undefined' || promo.title == '') {
+            fields.push('title')
+        }
+        if (typeof promo.expire == 'undefined') {
+            fields.push('expire')
+        }
+
+        if (promo.special == 'none') {
+            if (typeof promo.expire == 'undefined' || promo.conditions == '') {
+                fields.push('conditions')
+            }
+        } else if (promo.special == 'price') {
+            if (typeof promo.expire == 'undefined' || promo.conditions == '') {
+                fields.push('conditions')
+            }
+            var test = false
+            promo.options.forEach(element => {
+                if (element.price > 0) {
+                    test = true
+                }
+            });
+            if (!test) {
+                fields.push('price')
+            }
+        } else if (promo.special == 'offert') {
+            romo.options.forEach(element => {
+                if (element.conditions != '') {
+                    test = true
+                }
+            });
+            if (!test) {
+                fields.push('conditions')
+            }
+        }
+
+        if (typeof promo.image == 'undefined') {
+            fields.push('Media')
+        }
+
+        if (fields.length > 0) {
+            app.ln(['MODAL_ERROR', "MODAL_INPUTS_FIELDS"], strs => {
+                app.showModal({
+                    title: strs[0],
+                    content: strs[1],
+                    confirmText: "MODAL_OK",
+                    showCancel: false
+                })
+            }, [
+                [],
+                [fields.join(', ')]
+            ])
+        } else {
+            promo.lid = that.data.listing.id
+
+            if (typeof promo.image == 'object') {
+                promo.image = promo.image[0]
+            }
+            
+            promoService.save(promo, p => {
+                wx.reLaunch({
+                    url: '/subpackage/promo/promos'
+                })
             })
-        })
+        }
     },
     onChange(e) {
         var that = this
@@ -95,7 +155,7 @@ Page({
         var value = e.detail.value
         var promo = this.data.promo
         promo.special = value
-        if  (promo.options.length == 1){
+        if (promo.options.length == 1) {
             promo.options = this.data.roles
         }
 

@@ -1,7 +1,7 @@
-const {
-    moderation
-} = require('../../services/listingService.js')
+
 var promoService = require('../../services/promoService.js')
+var userService = require('../../services/user.js')
+var app = getApp()
 
 Component({
     /**
@@ -78,5 +78,12 @@ Component({
                 }
             })
         }
+    }, 
+    ready() {
+        userService.getUser(user => {
+            this.setData({
+                user
+            })
+        })
     }
 })

@@ -3,10 +3,9 @@ var app = getApp()
 function login(fnExec = function () {}) {
     app.globalData.askUser = true
     var session = ''
-    var api = wx.getStorageSync('api')
-    
+
     wx.login({
-        success: function (resL) {            
+        success: function (resL) {
             var cityLocation = ''
             if (app.globalData.session == '') {
                 app.globalData.session = resL.code
@@ -56,7 +55,8 @@ function login(fnExec = function () {}) {
                                             })
                                         }
                                         break;
-                                }app.changeAPI(cityLocation, app.getPath())
+                                }
+                                app.changeAPI(cityLocation, app.getPath())
                             }
                         })
                     }
@@ -215,8 +215,7 @@ function checkUser(userData, fnExec = function () {}) {
 
 function getUser(fnExec = function () {}) {
     var app = getApp()
-    var user =  wx.getStorageSync('user') || null
-
+    var user = wx.getStorageSync('user') || null
     if (user == null) {
         if (app.globalData.askUser) {
             setTimeout(function () {

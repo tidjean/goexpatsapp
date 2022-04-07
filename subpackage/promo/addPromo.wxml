@@ -26,6 +26,23 @@
             </view>
         </bulle>
 
+        <bulle wx:if="{{user.isAdmin}}" title1="PROMO_SPECIAL">
+            <radio-group class="block" bindchange="changeSpecial">
+                <view class="cu-form-group">
+                    <ln class="label" key="PROMO_TYPE_NONE"></ln>
+                    <radio class="blue radio" value="none" checked="{{promo.special == 'none'}}"></radio>
+                </view>
+                <view class="cu-form-group">
+                    <ln class="label" key="PROMO_TYPE_PRICE"></ln>
+                    <radio class="blue radio" value="price" checked="{{promo.special == 'price'}}"></radio>
+                </view>
+                <view class="cu-form-group">
+                    <ln class="label" key="PROMO_TYPE_OFFERT"></ln>
+                    <radio class="blue radio" value="offert" checked="{{promo.special == 'offert'}}"></radio>
+                </view>
+            </radio-group>
+        </bulle>
+
         <bulle>
             <view class="cu-form-group">
                 <input placeholder="{{ln.PROMO_INPUT_TITLE}}" data-field="title" data-index="{{index}}"
@@ -52,27 +69,10 @@
                     value="{{promo.price}}" type="number" bindinput="onChange"></input>
             </view>
 
-            <view class="cu-form-group" wx:if="{{promo.special != 'price'}}">
-                <text class="label">PROMO_UNIQ</text>
+            <view class="cu-form-group">
+                <ln class="label" key="PROMO_UNIQ"></ln>
                 <switch bindchange="uniq" class="blue round" checked="{{promo.uniq}}"></switch>
             </view>
-        </bulle>
-
-        <bulle wx:if="{{user.isAdmin}}" title1="PROMO_SPECIAL">
-            <radio-group class="block" bindchange="changeSpecial">
-                <view class="cu-form-group">
-                    <text class="label">None</text>
-                    <radio class="blue radio" value="none" checked="{{promo.special == 'none'}}"></radio>
-                </view>
-                <view class="cu-form-group">
-                    <text class="label">Price</text>
-                    <radio class="blue radio" value="price" checked="{{promo.special == 'price'}}"></radio>
-                </view>
-                <view class="cu-form-group">
-                    <text class="label">Offert</text>
-                    <radio class="blue radio" value="offert" checked="{{promo.special == 'offert'}}"></radio>
-                </view>
-            </radio-group>
         </bulle>
 
         <bulle wx:for="{{promo.options}}" wx:key="id" title1="{{item.title}}" wx:if="{{user.isAdmin && promo.special != 'none'}}">
@@ -88,7 +88,7 @@
 
         <bulle title1="PROMO_BULLE_PICTURE">
             <view class="cu-form-group">
-                <view class="grid col-4 grid-square flex-sub">
+                <view class="grid col-4 grid-square flex-sub padding-top">
                     <view class="bg-img" wx:if="{{promo.image}}" bindtap="addPicture">
                         <image src="{{promo.image}}" mode='aspectFill'></image>
                         <view class="cu-tag bg-red" catchtap="DelImg" data-index="{{index}}">

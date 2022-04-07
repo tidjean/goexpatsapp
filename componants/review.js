@@ -132,9 +132,9 @@ Component({
             var that = this
             var path = '/pages/page/go?id=' + that.data.art.idListing + '&cardId=' + that.data.art.id + '&api=' + app.getApi()
             that.data.card.path = path
-            that.data.card.title = that.data.art.user.shareName +'\'s review: ' + that.data.art.titleListing
-            that.data.card.medias =that.data.art.medias
-console.log('-----------', that.data.card.title)
+            that.data.card.title = that.data.art.user.shareName + '\'s review: ' + that.data.art.titleListing
+            that.data.card.medias = that.data.art.medias
+            console.log('-----------', that.data.card.title)
             that.setData({
                 showShareMenu: true,
                 card: that.data.card
@@ -143,33 +143,41 @@ console.log('-----------', that.data.card.title)
         reply(e) {
             var that = this
             var reply = e.detail.value
+            if (reply == '') {
+                app.showModal({
+                    title: "MODAL_ERROR",
+                    content: "MODAL_REPLY_EMPTY",
+                    showCancel: false,
+                    confirmText: "MODAL_OK",
+                })
+            } else {
+                //add the reply on the app
+                user.getUser(function (userData) {
 
-            //add the reply on the app
-            user.getUser(function (userData) {
-
-                if (userData.account != 'registered') {
-                    app.showModal({
-                        confirmText: 'MODAL_OK',
-                        content: 'LOGIN_TO_REPLY',
-                        showCancel: false,
-                        title: 'LOGIN_MODAL_TITLE',
-                    })
-                } else {
-                    //send the reply to the api
-                    reviewService.reply(that.data.art.id, reply, id => {
-                        that.data.art.replies.push({
-                            user: userData,
-                            text: 'Under moderation',
-                            canDel: true,
-                            id
+                    if (userData.account != 'registered') {
+                        app.showModal({
+                            confirmText: 'MODAL_OK',
+                            content: 'LOGIN_TO_REPLY',
+                            showCancel: false,
+                            title: 'LOGIN_MODAL_TITLE',
                         })
-                        that.setData({
-                            art: that.data.art,
-                            replyValue: ''
+                    } else {
+                        //send the reply to the api
+                        reviewService.reply(that.data.art.id, reply, id => {
+                            that.data.art.replies.push({
+                                user: userData,
+                                text: 'Under moderation',
+                                canDel: true,
+                                id
+                            })
+                            that.setData({
+                                art: that.data.art,
+                                replyValue: ''
+                            })
                         })
-                    })
-                }
-            })
+                    }
+                })
+            }
         },
         deleteReply(e) {
             var that = this
@@ -199,7 +207,7 @@ console.log('-----------', that.data.card.title)
         },
         vote() {
             this.data.art.voted = this.data.art.voted == 1 ? 0 : 1
-            reviewService.vote(this.data.art.id, this.data.art.voted, res =>{
+            reviewService.vote(this.data.art.id, this.data.art.voted, res => {
                 console.log(res)
                 if (res) {
                     if (this.data.art.voted) {

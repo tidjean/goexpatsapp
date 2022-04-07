@@ -29,7 +29,7 @@ Page({
     },
     gotoListing() {
         app.navigate2({
-            url: '/pages/pages/go?id=' + this.data.ticket.listing.id
+            url: '/pages/page/go?id=' + this.data.ticket.listing.id
         })
     },
     addUser() {

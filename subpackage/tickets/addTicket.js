@@ -207,9 +207,13 @@ Page({
                 ticket.related_entry = that.data.listing.id
             }
 
+            if (typeof promo.image == 'object') {
+                promo.image = promo.image[0]
+            }
+            
             ticketService.save(ticket, t => {
                 wx.reLaunch({
-                    url: '/subpackage/addListing/marketing?type=ticket&id=' + t.id
+                    url: '/subpackage/tickets/tickets'
                 })
             })
         }

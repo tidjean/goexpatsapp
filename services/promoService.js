@@ -6,13 +6,14 @@ function save(data, fnExec = () => {}) {
 
     app.callApi({
         url: 'object=promo&action=save',
-        method:"POST",
+        method: "POST",
         data,
         success: function (res) {
-            if (typeof data.image != 'undefined' && typeof data.image[0] == 'string' && data.image[0].indexOf('http') != -1) {
+            if (typeof data.image != 'undefined' && typeof data.image == 'string' && data.image.indexOf(app.globalData.urlApi) == -1) {
+                console.log(data.image)
                 wx.uploadFile({
                     url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=promo&action=addPicture&id=' + res.data.obj + '&api=' + api.api,
-                    filePath: data.image[0],
+                    filePath: data.image,
                     name: 'file',
                     success: function (resP) {
                         app.loading(false)
@@ -25,6 +26,7 @@ function save(data, fnExec = () => {}) {
                     },
                 })
             } else {
+                console.log('asdfads')
                 app.loading(false)
                 if (res.data.success == false) {
                     app.modalError(resP.data.message)
@@ -48,7 +50,7 @@ function get(id, fnExec = () => {}) {
     })
 }
 
-function del(id, fnExec = () =>{}) {
+function del(id, fnExec = () => {}) {
     app.loading()
     var url = 'object=promo&action=delete&id=' + id
     app.callApi({
@@ -60,7 +62,7 @@ function del(id, fnExec = () =>{}) {
     })
 }
 
-function moderation(id, fnExec = () =>{}) {
+function moderation(id, fnExec = () => {}) {
     app.loading()
     var url = 'object=promo&action=moderation&id=' + id
     app.callApi({
@@ -74,8 +76,8 @@ function moderation(id, fnExec = () =>{}) {
 
 function getRoles(fnExec = () => {}) {
     var data = {
-        object:'promo',
-        action:'getRoles',
+        object: 'promo',
+        action: 'getRoles',
         fnExec
     }
     app.apiCall(data)
@@ -83,8 +85,8 @@ function getRoles(fnExec = () => {}) {
 
 function getAll(fnExec = () => {}) {
     var data = {
-        object:'promo',
-        action:'getAll',
+        object: 'promo',
+        action: 'getAll',
         fnExec
     }
     app.apiCall(data)
@@ -92,9 +94,9 @@ function getAll(fnExec = () => {}) {
 
 function getQrcode(id, fnExec = () => {}) {
     var data = {
-        object:'promo',
-        action:'getQrcode',
-        extra:'&id=' + id,
+        object: 'promo',
+        action: 'getQrcode',
+        extra: '&id=' + id,
         fnExec
     }
     app.apiCall(data)
@@ -102,8 +104,8 @@ function getQrcode(id, fnExec = () => {}) {
 
 function getMembershipCard(fnExec = () => {}) {
     var data = {
-        object:'promo',
-        action:'getMembershipCard',
+        object: 'promo',
+        action: 'getMembershipCard',
         fnExec
     }
     app.apiCall(data)
@@ -111,9 +113,9 @@ function getMembershipCard(fnExec = () => {}) {
 
 function prepaidMembership(id, fnExec = () => {}) {
     var data = {
-        object:'promo',
-        action:'prepaidMembership',
-        extra:'&id=' + id,
+        object: 'promo',
+        action: 'prepaidMembership',
+        extra: '&id=' + id,
         fnExec
     }
     app.apiCall(data)

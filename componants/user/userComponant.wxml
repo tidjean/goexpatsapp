@@ -17,7 +17,8 @@
 		<view>
 			<view class="cu-list menu card-menu text-left">
 				<view class="cu-item text-sm text-center">
-					<text class="ownerName text-back text-xl">{{user.name}}</text>
+					<text class="ownerName text-back text-xl">{{user.name}} <text wx:if="{{isAdmin}}" class="text-back">({{user.city}})</text></text>
+					
 				</view>
 				<view class="cu-item autoscrool" wx:if="{{isAdmin}}">
 					<view class="padding-top-sm">

@@ -75,7 +75,7 @@ App({
         keysKeep.forEach(element => {
             wx.setStorageSync(element, valuesKeep[element])
         })
-
+ 
         //check if share to force to link to the API
         this.testApi(l)
 
@@ -453,7 +453,7 @@ App({
             })
             var lnList = wx.getStorageSync('ln')
             page.setData({
-                ln: lnList
+                ln: { ...lnList, ...page.data.ln }
             })
         }
     },

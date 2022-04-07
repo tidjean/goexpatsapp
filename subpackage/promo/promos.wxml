@@ -9,7 +9,22 @@
 
 <view class="container">
     <view wx:if="{{card.id}}" class="text-center bg-grey" bindtap="showBuyMembership">
-        <image class="membership_card radius margin-tb" src="{{card.img}}"></image>
+        <view style="position: relative;">
+            <view wx:if="{{member == null}}">
+                <button class="cu-btn round bg-blue promo_buy">
+                    <ln key="PROMO_BUY_NOW"></ln>
+                </button>
+            </view>
+            <view wx:else>
+                <button class="cu-btn round bg-red promo_member">
+                    <ln key="PROMO_MEMBER"></ln>
+                </button>
+                <button class="cu-btn round bg-blue promo_until">
+                    {{member}}
+                </button>
+            </view>
+            <image class="membership_card radius margin-tb" src="{{card.img}}"></image>
+        </view>
     </view>
     <view class="grid col-2 orange" wx:if="{{showTabs}}">
         <view class="text-center padding-tb-xl {{tab == 'deal'?'tabActive':''}}" bindtap="changeTab" data-tab="deal">

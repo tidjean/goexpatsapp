@@ -184,9 +184,9 @@
             </view>
         </bulle>
 
-        <ticket wx:for="{{event.tickets}}" wx:key="id" wx:for-item="ticket" ticket="{{ticket}}"></ticket>
-
-        <view class="separator"></view>
+        <bulle title1="EVENT_TICKETS" title2="EVENT_BUY_TICKET" padding>
+            <ticket wx:for="{{event.tickets}}" wx:key="id" wx:for-item="ticket" ticket="{{ticket}}"></ticket>
+        </bulle>
 
         <view>
             <bulle wx:if="{{event.location.name || event.location.name || event.location.adder}}" padding="{{false}}"
