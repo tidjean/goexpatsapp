@@ -278,6 +278,7 @@ Page({
             that.setData({
                 ticket
             })
+            that.addMatrix()
         }
 
         user.getUser(function (user) {
@@ -301,7 +302,6 @@ Page({
                     displayContent: false
                 })
             })
-            that.addMatrix()
         } else {
             that.setData({
                 displayContent: true

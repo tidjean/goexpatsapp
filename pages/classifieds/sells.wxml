@@ -10,7 +10,7 @@
  	<view class="cu-dialog" catchtap>
  		<view class="cu-list menu text-left">
  			<view class="cu-item arrow" wx:for="{{apps}}" wx:key="api" bindtap="gotoApp"
- 				data-api="{{item.api}}">
+ 				data-api="{{item}}">
  				<view class="content">
  					<text class="cuIcon-apps text-blue"></text>
  					<text class="text-gray">{{item.name}} Market</text>

@@ -29,7 +29,7 @@
 
         <bulle title1="TICKET_BULLE_PICTURE">
             <view class="cu-form-group">
-                <view class="grid col-4 grid-square flex-sub">
+                <view class="grid col-4 grid-square flex-sub padding-top">
                     <view class="bg-img" wx:for="{{imgList}}" wx:key="index" bindtap="ViewImage"
                         data-url="{{imgList[index]}}">
                         <image src='{{imgList[index]}}' mode='aspectFill'></image>
@@ -47,7 +47,7 @@
         <bulle title1="TICKET_BULLE_INFORMATION">
 
             <view class="cu-form-group" bindtap="openCalendar">
-                <input placeholder="{{ln.expireDate}}" disabled value="{{ticket.expire}}"
+                <input placeholder="{{ln.TICKET_EXPIRE_DATE}}" disabled value="{{ticket.expire}}"
                     bindtap="openCalendar"></input>
                 <text class="cuIcon-calendar text-gray"></text>
             </view>
@@ -58,10 +58,6 @@
             <view class="cu-form-group" wx:if="{{ticket.type != 'addpoint'}}">
                 <input placeholder="{{ln.TICKET_QTY_TOTAL}}" value="{{ticket.quantity}}" data-field="quantity"
                     bindinput="onChange" type="number"></input>
-            </view>
-            <view class="cu-form-group" wx:if="{{ticket.type == 'addpoint'}}">
-                <input placeholder="{{ln.point}}" type="number" value="{{ticket.point_toget}}" data-field="point_toget"
-                    bindinput="onChange"></input>
             </view>
         </bulle>
 
@@ -78,7 +74,7 @@
                     data-field="conditions" data-index="{{index}}" bindinput="onChangeMatrix" wx:if="{{!calendar}}" />
             </view>
             <view class="cu-form-group">
-                <input placeholder="{{ln.qtytotal}}" value="{{item.quantity}}" data-field="quantity"
+                <input placeholder="{{ln.TICKET_QTY_TOTAL}}" value="{{item.quantity}}" data-field="quantity"
                     data-index="{{index}}" bindinput="onChangeMatrix" type="number"></input>
             </view>
             <view class="cu-form-group" bindtap="openCalendar" data-index="{{index}}">
@@ -101,13 +97,13 @@
             <ticket wx:if="{{ticket.image != ''}}" ticket="{{ticket}}"></ticket>
         </view>
 
-        <view class="cu-bar bg-white text-sm">
+        <view class="cu-bar bg-white text-sm padding-lr">
             <view>
                 <ln key="TICKET_ACCEPT_CONDITION1"></ln>
                 <ln bindtap="goTAndC" class="text-blue" key="TICKET_ACCEPT_CONDITION2"></ln>
             </view>
         </view>
-        <view class="btn-area text-center">
+        <view class="btn-area text-center margin-top">
             <button formType="submit" class="cu-btn round bg-blue">
                 <ln wx:if="{{ticket.id > 0}}" key="TICKET_UPDATE"></ln>
                 <ln wx:else key="TICKET_CREATE"></ln>

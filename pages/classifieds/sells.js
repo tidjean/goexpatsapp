@@ -23,9 +23,22 @@ Page({
         apps: app.globalData.appGoexpats
     },
     showApps() {
-        this.setData({
-            showAppsB: true
-        })
+        var that = this
+        var data = {
+            object: 'content',
+            action: 'getCities',
+            fnExec: res => {
+                that.setData({
+                    forceApp: true,
+                    apps: res,
+                    loading: false,
+                })
+                this.setData({
+                    showAppsB: true
+                })
+            }
+        }
+        app.apiCall(data)
     },
     gotoApp(e) {
         var api = e.currentTarget.dataset.api
