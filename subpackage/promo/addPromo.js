@@ -48,7 +48,7 @@ Page({
                 fields.push('price')
             }
         } else if (promo.special == 'offert') {
-            romo.options.forEach(element => {
+            promo.options.forEach(element => {
                 if (element.conditions != '') {
                     test = true
                 }
@@ -80,7 +80,7 @@ Page({
             if (typeof promo.image == 'object') {
                 promo.image = promo.image[0]
             }
-            
+
             promoService.save(promo, p => {
                 wx.reLaunch({
                     url: '/subpackage/promo/promos'
@@ -176,7 +176,11 @@ Page({
             timesearch
         })
         listingService.search(e.detail.value, results => {
-            var r = results['places'].concat(results['events']).concat(results['classifieds']).concat(results['articles'])
+            if (that.data.user.isAdmin) {
+                var r = results['places'].concat(results['events'])
+            } else {
+                var r = results['places']
+            }
             that.setData({
                 results: r,
                 query: e.detail.value
@@ -231,6 +235,45 @@ Page({
                         content: "MODAL_SELECT_IMAGE",
                         showCancel: false,
                         confirmText: "MODAL_OK",
+                    })
+                }
+            }
+        })
+    },
+    addUser() {
+        var that = this
+        app.loading()
+        var url = 'object=promo&action=getAddUserQRCode&id=' + that.data.promo.id
+
+        app.callApi({
+            url,
+            success: function (res) {
+                wx.previewImage({
+                    current: '', // 当前显示图片的http链接
+                    urls: [res.data.url]
+                })
+                app.loading(false)
+            }
+        })
+    },
+    removeUser(e) {
+        var that = this
+        var id = e.currentTarget.dataset.id
+        app.showModal({
+            title: 'TICKET_REMOVE',
+            content: 'TICKET_ARE_YOU_SURE',
+            showCancel: true,
+            cancelText: 'TICKET_NO',
+            confirmText: 'TICKET_YES',
+            success: function (res) {
+                if (res.confirm) {
+                    app.loading()
+                    app.callApi({
+                        url: 'object=promo&action=removeUser&id=' + that.data.promo.id + '&uid=' + id,
+                        success: function () {
+                            app.loading(false)
+                            app.refresh()
+                        }
                     })
                 }
             }

@@ -26,7 +26,7 @@
             </view>
         </bulle>
 
-        <bulle wx:if="{{user.isAdmin}}" title1="PROMO_SPECIAL">
+        <bulle wx:if="{{user.isAdmin  || user.isCityManager}}" title1="PROMO_SPECIAL">
             <radio-group class="block" bindchange="changeSpecial">
                 <view class="cu-form-group">
                     <ln class="label" key="PROMO_TYPE_NONE"></ln>
@@ -75,7 +75,7 @@
             </view>
         </bulle>
 
-        <bulle wx:for="{{promo.options}}" wx:key="id" title1="{{item.title}}" wx:if="{{user.isAdmin && promo.special != 'none'}}">
+        <bulle wx:for="{{promo.options}}" wx:key="id" title1="{{item.title}}" wx:if="{{(user.isAdmin || user.isCityManager) && promo.special != 'none'}}">
             <view class="cu-form-group" wx:if="{{promo.special == 'price'}}">
                 <input placeholder="{{ln.PROMO_PRICE}}" data-field="price" data-index="{{index}}" value="{{item.price}}"
                     type="number" bindinput="onChangeOption"></input>
@@ -108,13 +108,30 @@
                 <ln bindtap="goTAndC" class="text-blue" key="PROMO_ACCEPT_CONDITION2"></ln>
             </view>
         </view>
-        <view class="btn-area text-center margin-top">
+        <view class="btn-area text-center margin-tb">
             <button formType="submit" class="cu-btn round bg-blue">
                 <ln wx:if="{{promo.id > 0}}" key="PROMO_UPDATE"></ln>
                 <ln wx:else key="PROMO_CREATE"></ln>
             </button>
         </view>
     </form>
+
+    <bulle padding wx:if="{{(promo.user == user.id || user.isAdmin || user.isCityManager) && promo.id > 0}}">
+        <view class="cu-list menu">
+            <view class="cu-item">
+                <button bindtap="addUser" class="cu-btn lines-blue round">
+                    <ln key="TICKET_ADD_STAFF"></ln>
+                </button>
+            </view>
+            <view class="cu-item">
+                <ln key="TICKET_DEL_STAFF"></ln>
+            </view>
+            <view class="cu-item" wx:for="{{promo.employes}}" wx:key="id" wx:for-item="userc">
+                <user user="{{userc}}" catchtap="removeUser" data-id="{{userc.id}}"></user>
+            </view>
+        </view>
+    </bulle>
+
 </view>
 
 <view class="cu-modal {{displayContent?'show':''}}">

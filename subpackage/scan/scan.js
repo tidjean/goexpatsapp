@@ -37,7 +37,6 @@ Page({
                     }
                 })
             } else {
-                console.log(options)
                 switch (options.option) {
                     case 'scan':
                         app.callApi({
@@ -84,6 +83,38 @@ Page({
                                         success: function () {
                                             app.navigate2({
                                                 url: '/subpackage/tickets/tickets'
+                                            })
+                                        },
+                                    })
+                                }
+                            }
+                        })
+                        break;
+                    case 'adduserPromo':
+                        app.callApi({
+                            url: 'object=promo&action=addUser&id=' + options.id,
+                            success: function (res) {
+                                if (res.data.success) {
+                                    app.showModal({
+                                        title: "TICKET_SUCCESS",
+                                        content: res.data.message,
+                                        showCancel: false,
+                                        confirmText: 'MODAL_OK',
+                                        success: function () {
+                                            app.navigate2({
+                                                url: '/subpackage/promo/promos'
+                                            })
+                                        }
+                                    })
+                                } else {
+                                    app.showModal({
+                                        title: 'MODAL_ERROR',
+                                        content: res.data.message,
+                                        showCancel: false,
+                                        confirmText: "MODAL_OK",
+                                        success: function () {
+                                            app.navigate2({
+                                                url: '/subpackage/promo/promos'
                                             })
                                         },
                                     })

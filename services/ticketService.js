@@ -70,9 +70,10 @@ function save(ticket, fnExec = function () {}) {
         },
         method: 'POST',
         success(res) {
-            if (typeof ticket.image != 'undefined' && typeof ticket.image == 'string' && ticket.image.indexOf(app.globalData.urlApi) != -1) {
+            if (typeof ticket.image != 'undefined' && typeof ticket.image == 'string' && ticket.image.indexOf(app.globalData.urlApi) == -1) {
+               console.log(ticket.image)
                 wx.uploadFile({
-                    url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=ticket&action=addPicture&sid=' + res.data.obj.id + '&api=' + api,
+                    url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=ticket&action=addPicture&sid=' + res.data.obj.id + '&api=' + api.api,
                     filePath: ticket.image,
                     name: 'file',
                     success: function (resP) {

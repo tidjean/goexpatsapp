@@ -114,9 +114,10 @@ Page({
     },
     moderations(e) {
         var that = this
+        app.loading()
         app.callApi({
             url: 'object=ticket&action=moderation&id=' + that.data.ticket.id + '&state=' + e.currentTarget.dataset.state,
-            success: (res) => {
+            success: () => {
                 that.getTicket()
             }
         })

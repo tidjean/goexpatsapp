@@ -118,8 +118,7 @@
         <view class="cu-bar search bg-blue">
             <view class="search-form round">
                 <text class="cuIcon-search"></text>
-                <input type="text" class="text-left" placeholder="Search" confirm-type="search" bindconfirm="search"
-                    bindinput="search" auto-focus>
+                <input type="text" class="text-left" placeholder="Search" confirm-type="search" bindconfirm="search" auto-focus>
                 <image wx:if="{{searching}}" src='/pictures/loader2.svg' class='eventLoading' mode='aspectFit'>
                 </image>
                 </input>

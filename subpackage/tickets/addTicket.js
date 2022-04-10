@@ -133,7 +133,11 @@ Page({
             timesearch
         })
         listingService.search(e.detail.value, results => {
-            var r = results['places'].concat(results['events']).concat(results['classifieds']).concat(results['articles'])
+            if (that.data.user.isAdmin){
+                var r = results['places'].concat(results['events'])
+            } else {
+                var r = results['events']
+            }
             that.setData({
                 results: r,
                 query: e.detail.value
@@ -207,10 +211,10 @@ Page({
                 ticket.related_entry = that.data.listing.id
             }
 
-            if (typeof promo.image == 'object') {
-                promo.image = promo.image[0]
+            if (typeof ticket.image == 'object') {
+                ticket.image = ticket.image[0]
             }
-            
+
             ticketService.save(ticket, t => {
                 wx.reLaunch({
                     url: '/subpackage/tickets/tickets'

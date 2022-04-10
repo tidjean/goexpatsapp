@@ -185,6 +185,7 @@ function checkUser(userData, fnExec = function () {}) {
         'isAdmin',
         'isModerated',
         'isOwner',
+        'isCityManager',
         'name',
         'userImg',
         'username',
