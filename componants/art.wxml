@@ -35,4 +35,5 @@
 			</view>
 		</view>
 	</view>
+    <shareMenu showShareMenu="{{showShareMenu}}" card="{{card}}"></shareMenu>
 </view>

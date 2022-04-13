@@ -137,7 +137,7 @@
 <view class="cu-modal {{displayContent?'show':''}}">
     <view class="cu-dialog margin-bottom margin-top-xl"
         style="top:{{CustomBar}}px;position:absolute;left:10px; right:10px;" catchtap>
-        <view class="cu-bar search bg-blue">
+        <view class="cu-bar search bg-blue" wx:if="{{user.isAdmin || user.isCityManager}}">
             <view class="search-form round">
                 <text class="cuIcon-search"></text>
                 <input type="text" class="text-left" placeholder="Search" confirm-type="search" bindconfirm="search"

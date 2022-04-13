@@ -26,7 +26,6 @@ Page({
         var that = this
         that.data.tags.forEach((tag, i) => {
             that.data.tags[i].checked = (tag.value == that.data.type) ? '1' : '0'
-            if (tag.value == that.data.type) {}
         });
         that.setData({
             tags: that.data.tags,
@@ -128,27 +127,41 @@ Page({
 
     },
 
-    /**
-     * 用户点击右上角分享
-     */
-    onShareAppMessage: function () {
-        var path = app.getPath()
+    shareFn() {
+        var that = this
 
-        //log the share
-        app.logShare(path, 0)
+        var api = wx.getStorageSync('api')
+        var that = this
+        var path = '/pages/arts/arts?api=' + api.api
+        var title = 'Articles'
+        var imageUrl = ''
+
+
+        if (typeof that.data.shareCard == 'object') {
+            path = that.data.shareCard.path
+            title = that.data.shareCard.title
+            imageUrl = that.data.shareCard.image
+        }
+
+        //reset the sharing card
+        that.setData({
+            shareCard: null
+        })
 
         return {
-            path
+            title,
+            path,
+            imageUrl
         }
     },
+    onShareAppMessage: function () {
+        var share = this.shareFn()
+        app.logShare(share.path, 0)
+        return share
+    },
     onShareTimeline: function () {
-        var path = app.getPath()
-        
-        //log the share
-        app.logShare(path, 1)
-
-        return {
-            path
-        }
+        var share = this.shareFn()
+        app.logShare(share.path, 0)
+        return share
     }
 })

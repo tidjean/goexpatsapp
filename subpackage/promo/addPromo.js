@@ -176,11 +176,7 @@ Page({
             timesearch
         })
         listingService.search(e.detail.value, results => {
-            if (that.data.user.isAdmin) {
-                var r = results['places'].concat(results['events'])
-            } else {
-                var r = results['places']
-            }
+            var r = results['places'].concat(results['events'])
             that.setData({
                 results: r,
                 query: e.detail.value
@@ -284,9 +280,24 @@ Page({
         app.onLoad()
 
         userService.getUser(function (user) {
-            that.setData({
-                user
-            })
+            if (user.account != 'registered') {
+                app.loading(false)
+                that.setData({
+                    login: true
+                })
+            } else {
+                that.setData({
+                    user
+                })
+
+                if (!user.isAdmin && !user.isCityManager) {
+                    userService.getContent(user.uid, resC => {
+                        that.setData({
+                            results: resC.entries.places
+                        })
+                    })
+                }
+            }
         })
 
         promoService.getRoles(roles => {

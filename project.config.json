@@ -35,14 +35,12 @@
         "minifyWXML": true,
         "showES6CompileOption": false,
         "useCompilerPlugins": false,
-        "ignoreUploadUnusedFiles": true,
-        "lazyloadPlaceholderEnable": false,
-        "useStaticServer": true
+        "ignoreUploadUnusedFiles": true
     },
     "compileType": "miniprogram",
     "libVersion": "2.19.6",
     "appid": "wx57d2f234802d3fda",
-    "projectname": "TianjinExpatsApp",
+    "projectname": "GoExpats",
     "simulatorType": "wechat",
     "simulatorPluginLibVersion": {},
     "packOptions": {
@@ -53,6 +51,10 @@
             }
         ],
         "include": []
+    },
+    "editorSetting": {
+        "tabIndent": "insertSpaces",
+        "tabSize": 4
     },
     "condition": {
         "miniprogram": {
@@ -217,9 +219,5 @@
                 }
             ]
         }
-    },
-    "editorSetting": {
-        "tabIndent": "insertSpaces",
-        "tabSize": 4
     }
 }

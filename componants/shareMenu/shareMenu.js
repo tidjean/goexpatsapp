@@ -98,7 +98,7 @@ Component({
             var page = getCurrentPages()[getCurrentPages().length - 1]
             var img = ''
             that.data.card.medias.forEach((element, i) => {
-                if (img == '' && element.type == 'photo') {
+                if (element.type == 'photo') {
                     img = that.data.card.medias[i].src
                 }
             });

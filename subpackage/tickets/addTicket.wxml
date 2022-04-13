@@ -63,10 +63,10 @@
 
         <bulle wx:if="{{ticket.type == 'sell'}}" wx:for="{{ticket.matrices}}" wx:key="*this" wx:if="{{item != null}}">
             <view class="cu-form-group">
-                <input placeholder="{{ln.TICKET_INPUT_TITLE}}" data-field="title" data-index="{{index}}" value="{{item.title}}"
-                    bindinput="onChangeMatrix"></input>
-                <button class="cu-btn lines-blue cuIcon-close" wx:if="{{ticket.matrices.length > 1}}" bindtap="delMatrix"
-                    data-index="{{index}}"></button>
+                <input placeholder="{{ln.TICKET_INPUT_TITLE}}" data-field="title" data-index="{{index}}"
+                    value="{{item.title}}" bindinput="onChangeMatrix"></input>
+                <button class="cu-btn lines-blue cuIcon-close" wx:if="{{ticket.matrices.length > 1}}"
+                    bindtap="delMatrix" data-index="{{index}}"></button>
             </view>
 
             <view class="cu-form-group">
@@ -82,8 +82,8 @@
                 <text class="cuIcon-calendar text-gray"></text>
             </view>
             <view class="cu-form-group">
-                <input placeholder="{{ln.TICKET_PRICE}}" data-field="price" data-index="{{index}}" value="{{item.price}}"
-                    type="number" bindinput="onChangeMatrix"></input>
+                <input placeholder="{{ln.TICKET_PRICE}}" data-field="price" data-index="{{index}}"
+                    value="{{item.price}}" type="number" bindinput="onChangeMatrix"></input>
             </view>
         </bulle>
 
@@ -115,10 +115,11 @@
 <view class="cu-modal {{displayContent?'show':''}}">
     <view class="cu-dialog margin-bottom margin-top-xl"
         style="top:{{CustomBar}}px;position:absolute;left:10px; right:10px;" catchtap>
-        <view class="cu-bar search bg-blue">
+        <view class="cu-bar search bg-blue" wx:if="{{user.isAdmin || user.isCityManager}}">
             <view class="search-form round">
                 <text class="cuIcon-search"></text>
-                <input type="text" class="text-left" placeholder="Search" confirm-type="search" bindconfirm="search" auto-focus>
+                <input type="text" class="text-left" placeholder="Search" confirm-type="search" bindconfirm="search"
+                    auto-focus>
                 <image wx:if="{{searching}}" src='/pictures/loader2.svg' class='eventLoading' mode='aspectFit'>
                 </image>
                 </input>

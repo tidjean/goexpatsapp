@@ -1,42 +1,67 @@
 var app = getApp()
 
 Component({
-  /**
-   * Component properties
-   */
-  properties: {
-    art: Object,
-    index: {
-      type: Boolean,
-      value: false
+    /**
+     * Component properties
+     */
+    properties: {
+        art: Object,
+        index: {
+            type: Boolean,
+            value: false
+        },
     },
-  },
 
-  /**
-   * Component initial data
-   */
-  data: {},
-
-  /**
-   * Component methods
-   */
-  methods: {
-    goToArt: function (event) {
-      app.navigate2({
-        url: '/pages/arts/art?id=' + event.currentTarget.dataset.id
-      })
+    /**
+     * Component initial data
+     */
+    data: {
+        showShareMenu: false,
+        card: {
+            isCard: true,
+            path: '',
+            title: '',
+            type: 'article',
+            isListing: true,
+            lid: 0
+        }
     },
-    showPicuresF: function (e) {
-        var index = e.currentTarget.dataset.index
-        var urls = []
-        this.data.art.medias.forEach(function (e, i) {
-            // http simple, not https
-            urls.push(e)
-        })
-        wx.previewImage({
-            current: urls[index], // 当前显示图片的http链接
-            urls: urls // 需要预览的图片http链接列表 
-        })
+
+    /**
+     * Component methods
+     */
+    methods: {
+        goToArt: function (event) {
+            app.navigate2({
+                url: '/pages/arts/art?id=' + event.currentTarget.dataset.id
+            })
+        },
+        showPicuresF: function (e) {
+            var index = e.currentTarget.dataset.index
+            var urls = []
+            this.data.art.medias.forEach(function (e, i) {
+                // http simple, not https
+                urls.push(e)
+            })
+            wx.previewImage({
+                current: urls[index], // 当前显示图片的http链接
+                urls: urls // 需要预览的图片http链接列表 
+            })
+        },
+
+        share() {
+            var that = this
+            var path = '/pages/page/go?id=' + that.data.art.id + '&api=' + app.getApi()
+            var card = that.data.card
+            card.path = path
+            card.title = that.data.art.title
+            card.medias = that.data.art.medias
+            card.medias[0].type = 'photo'
+            card.lid = that.data.art.id
+            that.setData({
+                showShareMenu: true,
+                card
+            })
+        },
     }
-  }
 })

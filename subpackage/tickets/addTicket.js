@@ -1,7 +1,7 @@
 import {
     $wuxCalendar
 } from '../../dist/index'
-var user = require('../../services/user.js')
+var userService = require('../../services/user.js')
 var ticketService = require('../../services/ticketService.js')
 var listingService = require('../../services/listingService.js')
 var app = getApp()
@@ -133,7 +133,7 @@ Page({
             timesearch
         })
         listingService.search(e.detail.value, results => {
-            if (that.data.user.isAdmin){
+            if (that.data.userService.isAdmin) {
                 var r = results['places'].concat(results['events'])
             } else {
                 var r = results['events']
@@ -263,7 +263,6 @@ Page({
     },
     onLoad: function (options) {
         var that = this
-
         app.onLoad()
 
         //get the matrix information
@@ -285,12 +284,24 @@ Page({
             that.addMatrix()
         }
 
-        user.getUser(function (user) {
+        userService.getUser(function (user) {
             if (user.account != 'registered') {
                 app.loading(false)
                 that.setData({
                     login: true
                 })
+            } else {
+                that.setData({
+                    user
+                })
+
+                if (!user.isAdmin && !user.isCityManager) {
+                    userService.getContent(user.uid, resC => {
+                        that.setData({
+                            results: resC.entries.events
+                        })
+                    })
+                }
             }
         })
 
