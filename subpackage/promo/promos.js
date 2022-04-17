@@ -18,9 +18,11 @@ Page({
         })
     },
     showBuyMembership() {
-        this.setData({
-            showModalMembership: true
-        })
+        if (this.data.member == false || this.data.member == null) {
+            this.setData({
+                showModalMembership: true
+            })
+        }
     },
     buyMembership(e) {
         var id = e.currentTarget.dataset.id
@@ -45,6 +47,14 @@ Page({
                 }
             })
         })
+    },
+    showMenu() {
+        this.setData({
+            displayMenu: true
+        })
+    },
+    scan() {
+        promoService.scan()
     },
     onLoad: function (options) {
         app.onLoad()

@@ -12,7 +12,7 @@
         </view>
         <view class="basis-xs text-center">
             <view bindtap="qrcode">
-                <button class="cu-btn bg-orange cuIcon-qrcode"></button>
+                <button class="cu-btn bg-orange cuIcon-{{promo.pay?'cart':'qrcode'}}"></button>
             </view>
         </view>
     </view>

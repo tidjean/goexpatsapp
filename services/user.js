@@ -226,7 +226,23 @@ function getUser(fnExec = function () {}) {
             login(fnExec)
         }
     } else {
-        fnExec(user)
+        var api = wx.getStorageSync('api') || null
+        if (user.city != '' && (api == null || api == {} || typeof api.id == 'undefined')) {
+            var data = {
+                object: 'content',
+                action: 'getCities',
+                fnExec: res => {
+                    res.forEach(element => {
+                        if (element.api == user.city){
+                            app.changeAPI(element)
+                        }
+                    });
+                }
+            }
+            app.apiCall(data, true)
+        } else {
+            fnExec(user)
+        }
     }
 
     //ask to check the user information asynchronisly
@@ -424,7 +440,6 @@ function withdraw(fnExec = function () {}) {
     })
 }
 
-
 function search(query, fnExec = function () {}) {
     app.loading()
     app.callApi({
@@ -489,7 +504,6 @@ function isMikeFriend(fnExec = () => {}) {
         }
     })
 }
-
 
 function getArticlesUnread(fnExec = () => {}) {
     app.loading()

@@ -53,11 +53,6 @@ Page({
     scan() {
         ticketService.scan()
     },
-    add() {
-        app.navigate2({
-            url: 'addTicket',
-        })
-    },
     loggin() {
         var that = this
         app.loading()

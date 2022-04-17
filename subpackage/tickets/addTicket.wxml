@@ -131,14 +131,14 @@
             </view>
         </view>
         <view class="cu-list menu-avatar text-left">
-            <view class="cu-item  solid-right" catchtap="createPlace" data-val="online">
+            <view class="cu-item  solid-right" catchtap="createPlace" wx:if="{{user.isAdmin || user.isCityManager}}">
                 <view class="cu-avatar radius margin-left cuIcon-add text-blue ">
                 </view>
                 <view class="content text-gray">
                     <ln data-action="online" key="ADDLISTING_CREATE_LOCATION"></ln>
                 </view>
             </view>
-            <view class="cu-item  solid-right" catchtap="createEvent" data-val="online">
+            <view class="cu-item  solid-right" catchtap="createEvent">
                 <view class="cu-avatar radius margin-left cuIcon-add text-blue ">
                 </view>
                 <view class="content text-gray">

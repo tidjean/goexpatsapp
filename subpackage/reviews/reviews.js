@@ -1,6 +1,5 @@
 // reviews.js
 var app = getApp()
-var user = require('../../services/user.js')
 
 Page({
 

@@ -275,6 +275,14 @@ Page({
             }
         })
     },
+    
+    goTAndC() {
+        var urlApi = app.globalData.urlApi
+        var domane = encodeURIComponent(urlApi + '/tickets-terms-promo')
+        app.navigate2({
+            url: '/pages/page/iframe?url=' + domane,
+        })
+    },
     onLoad: function (options) {
         var that = this
         app.onLoad()

@@ -224,8 +224,9 @@ Page({
     },
     goTAndC() {
         var urlApi = app.globalData.urlApi
+        var domane = encodeURIComponent(urlApi + '/tickets-terms')
         app.navigate2({
-            url: '/pages/page/iframe?url=' + urlApi + '/tickets-terms',
+            url: '/pages/page/iframe?url=' + domane,
         })
     },
     onChangeOption(e) {

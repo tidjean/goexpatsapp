@@ -1,4 +1,5 @@
 var userService = require('../../services/user.js')
+var languageService = require('../../services/languageService.js')
 var app = getApp()
 
 Page({
@@ -37,11 +38,10 @@ Page({
                     })
                 } else {
                     userService.isMikeFriend(res => {
-                        console.log('res', res)
                         if (res == 1) {
                             this.setData({
                                 url,
-                                title: options.title
+                                title: languageService.l
                             })
                         } else {
                             that.setData({
@@ -53,9 +53,11 @@ Page({
                 }
             })
         } else {
-            this.setData({
-                url,
-                title: options.title
+            languageService._t('GROUP_WEBVIEW_TITLE', res => {
+                this.setData({
+                    url,
+                    title: res
+                })
             })
         }
     },

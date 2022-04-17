@@ -426,7 +426,7 @@ Page({
 		}
 		var imageUrl = that.data.classified.medias[0].src
 
-		if (that.data.shareCard != '') {
+        if (that.data.shareCard != '' && that.data.shareCard != null) {
 			path = that.data.shareCard.path
             title = that.data.shareCard.title
 			imageUrl = that.data.shareCard.image

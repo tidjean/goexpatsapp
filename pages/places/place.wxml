@@ -110,11 +110,8 @@
             <view class="text-center" wx:if="{{place.user_rating > 0}}" bindtap="goreviews">
                 <wux-rater wx-class="startCont" default-value="{{place.user_rating}}" disabled /> <text
                     class="text-sm padding-left-sm">{{place.user_rating}}/5</text>
-                <view>
-
-                </view>
-                <wux-divider show-text="{{ false }}" />
             </view>
+            <wux-divider show-text="{{ false }}" />
 
             <view class="tags padding-lr" wx:if="{{place.tags}}">
                 <view data-value="{{tag.value}}" wx:for="{{place.tags}}" wx:key="value" wx:for-item="tag"

@@ -154,7 +154,7 @@ App({
     },
 
     //call api
-    callApi(data) {
+    callApi(data, noUser = false) {
         var app = getApp()
         var user = require('/services/user.js')
         var jConf = require('/appConfigLocal.js')
@@ -185,7 +185,7 @@ App({
         }
         data.success = success2
 
-        if (data.url == 'object=content&action=getLanguage&ln=en') {
+        if (data.url == 'object=content&action=getLanguage&ln=en' || noUser) {
             data.url = base + 'index.php?option=com_goexpatsapi&' + data.url + '&session=' + app.globalData.session
             wx.request(data)
         } else
@@ -416,8 +416,6 @@ App({
                     }
                 }
                 app.apiCall(data)
-
-
             }
         }
         setTimeout(() => {
@@ -457,7 +455,7 @@ App({
             })
         }
     },
-    apiCall(data) {
+    apiCall(data, noUser = false) {
         var app = getApp()
         app.loading()
         var url = 'object=' + data.object + '&action=' + data.action
@@ -474,7 +472,7 @@ App({
                     app.modalError(res.data.message, true)
                 }
             }
-        })
+        }, noUser)
     },
     globalData: {
         session: "",

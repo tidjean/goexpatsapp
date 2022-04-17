@@ -1,5 +1,5 @@
 <cu-custom bgColor="bg-orange" isCustom>
-    <view slot="content">
+    <view slot="content" bindtap="showMenu">
         <ln class="cuIcon-sort" key="PROMOS_TITLE"></ln>
     </view>
 </cu-custom>
@@ -10,7 +10,7 @@
 <view class="container">
     <view wx:if="{{card.id}}" class="text-center bg-grey" bindtap="showBuyMembership">
         <view style="position: relative;">
-            <view wx:if="{{member == null}}">
+            <view wx:if="{{member == null || member == false}}">
                 <button class="cu-btn round bg-blue promo_buy">
                     <ln key="PROMO_BUY_NOW"></ln>
                 </button>
@@ -45,6 +45,26 @@
             <view class="cu-item" wx:for="{{card.options}}">
                 {{item.title}} (¥{{item.price}})
                 <button class="cu-btn round lines-blue" bindtap="buyMembership" data-id="{{item.id}}">Buy</button>
+            </view>
+        </view>
+    </view>
+</modal>
+
+<!-- Menu Header -->
+<modal showModal="{{displayMenu}}" title="PROMO_MENU_MODAL" noFooter>
+    <view slot="content">
+        <view class="cu-list menu text-left">
+            <navigator class="cu-item arrow" url="/subpackage/promo/addPromo">
+                <view class="content">
+                    <text class="cuIcon-add text-red"></text>
+                    <ln class="text-gray" key="PROMO_ADD_PROMO"></ln>
+                </view>
+            </navigator>
+            <view class="cu-item arrow" bindtap="scan">
+                <view class="content">
+                    <text class="cuIcon-qrcode text-green"></text>
+                    <ln class="text-gray" key="TICKET_SCAN_QRCODE"></ln>
+                </view>
             </view>
         </view>
     </view>

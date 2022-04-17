@@ -63,11 +63,6 @@ Page({
                         that.setData({
                             qrcode: res.url
                         })
-                        // console.log(res)
-                        // wx.previewImage({
-                        //   urls: [res.url],
-                        //   showmenu: true,
-                        // })
                     })
                 }
                 let i = 0
@@ -315,8 +310,8 @@ Page({
         var path = app.getPath()
         var title = that.data.article.title
         var imageUrl = that.data.article.medias[0].src
-        console.log(title, that.data.shareCard)
-        if (that.data.shareCard != null) {
+        
+        if (that.data.shareCard != '' && that.data.shareCard != null) {
             path = that.data.shareCard.path
             title = that.data.shareCard.title
             imageUrl = that.data.shareCard.image

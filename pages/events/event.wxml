@@ -116,9 +116,9 @@
                         <user user="{{event.userOwner}}"></user>
                     </view>
                 </view>
-                <view class="cu-item arrow">
+                <view class="cu-item arrow" wx:if="{{event.location.name }}">
                     <view class="content" bindtap="gotoPlace">
-                        <text class="cuIcon-shop text-blue"></text>{{event.location.name}}
+                        <text class="cuIcon-shop text-blue"></text>{{event.location.name }}
                     </view>
                 </view>
 
@@ -184,14 +184,14 @@
             </view>
         </bulle>
 
-        <bulle title1="EVENT_TICKETS" title2="EVENT_BUY_TICKET" padding>
+        <bulle title1="EVENT_TICKETS" title2="EVENT_BUY_TICKET" padding wx:if="{{event.tickets.length > 0}}">
             <ticket wx:for="{{event.tickets}}" wx:key="id" wx:for-item="ticket" ticket="{{ticket}}"></ticket>
         </bulle>
 
         <view>
             <bulle wx:if="{{event.location.name || event.location.name || event.location.adder}}" padding="{{false}}"
                 title1="ADDLISTING_EVENT_LOCATION">
-                <view data-tab="venue">
+                <view>
                     <view class="mapLive" bindtap='showmap'>
                         <map style="width:100%;" longitude="{{event.location.jr_longitude}}"
                             latitude="{{event.location.jr_latitude}}" markers="{{markers}}">

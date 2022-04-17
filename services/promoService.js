@@ -10,7 +10,6 @@ function save(data, fnExec = () => {}) {
         data,
         success: function (res) {
             if (typeof data.image != 'undefined' && typeof data.image == 'string' && data.image.indexOf(app.globalData.urlApi) == -1) {
-                console.log(data.image)
                 wx.uploadFile({
                     url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=promo&action=addPicture&id=' + res.data.obj + '&api=' + api.api,
                     filePath: data.image,
@@ -26,7 +25,6 @@ function save(data, fnExec = () => {}) {
                     },
                 })
             } else {
-                console.log('asdfads')
                 app.loading(false)
                 if (res.data.success == false) {
                     app.modalError(resP.data.message)
@@ -121,6 +119,27 @@ function prepaidMembership(id, fnExec = () => {}) {
     app.apiCall(data)
 }
 
+function scan() {
+    wx.scanCode({
+        onlyFromCamera: true,
+        success: function (res) {
+            if (typeof res.path == 'undefined') {
+                app.modalError('TICKET_SCAN_GOEXPAT_CODE')
+            } else {
+                if (res.path.indexOf('&api=') !== -1) {
+                    var pos = res.path.indexOf('&api=')
+                    var api = res.path.substring(pos + 5)
+                    app.changeAPI(api, '/' + res.path)
+                } else {
+                    app.navigate2({
+                        url: '/' + res.path,
+                    })
+                }
+            }
+        }
+    })
+}
+
 module.exports.save = save
 module.exports.del = del
 module.exports.moderation = moderation
@@ -130,3 +149,4 @@ module.exports.getRoles = getRoles
 module.exports.getQrcode = getQrcode
 module.exports.getMembershipCard = getMembershipCard
 module.exports.prepaidMembership = prepaidMembership
+module.exports.scan = scan
