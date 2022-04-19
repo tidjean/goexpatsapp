@@ -128,12 +128,14 @@ Page({
     search(e) {
         var that = this
         var timesearch = Date.now()
+        app.loading()
+
         that.setData({
             searching: true,
             timesearch
         })
         listingService.search(e.detail.value, results => {
-            if (that.data.userService.isAdmin) {
+            if (that.data.user.isAdmin) {
                 var r = results['places'].concat(results['events'])
             } else {
                 var r = results['events']
@@ -147,6 +149,7 @@ Page({
                     searching: false
                 })
             }
+            app.loading(false)
         })
     },
     selectListing(e) {

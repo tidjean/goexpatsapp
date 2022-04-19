@@ -182,6 +182,7 @@ Page({
                 app.callApi({
                     url: 'object=feed&action=get2',
                     success: function (res) {
+                        app.loading(false)
                         that.setData({
                             events: res.data.obj,
                             eventLoading: false,

@@ -175,6 +175,7 @@ Page({
             searching: true,
             timesearch
         })
+        app.loading()
         listingService.search(e.detail.value, results => {
             var r = results['places'].concat(results['events'])
             that.setData({
@@ -186,6 +187,7 @@ Page({
                     searching: false
                 })
             }
+            app.loading(false)
         })
     },
     selectListing(e) {
@@ -275,7 +277,7 @@ Page({
             }
         })
     },
-    
+
     goTAndC() {
         var urlApi = app.globalData.urlApi
         var domane = encodeURIComponent(urlApi + '/tickets-terms-promo')
