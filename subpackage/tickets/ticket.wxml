@@ -20,48 +20,45 @@
                     <text class="cuIcon-roundclose text-red"></text>
                 </view>
             </view>
-            <view wx:if='{{ticket.id > 0}}'>
-                <view class="separator"></view>
+            <bulle wx:if='{{ticket.id > 0}}'>
+                <image bindtap='gotoListing' class="deco" src='{{ticket.image}}' mode="aspectFit"></image>
 
-                <view class="bulle2 bg-white">
-                    <image bindtap='gotoListing' class="deco" src='{{ticket.image}}' mode="aspectFit"></image>
-
-                    <view class="cu-list menu text-grey">
-                        <view class="cu-item">
-                            {{ticket.listing.title}} - {{ticket.title}} <text class="text-sm text-grey"
-                                wx:if="{{user.isAdmin && ticket.publish == 0}}"> - {{ticket.city}}</text>
-                        </view>
-                        <view class="cu-item">
-                            <user user="{{ticket.contact.owner}}"></user>
-                        </view>
-                        <view class="cu-item">
-                            <button class="cu-btn bg-blue shadow" bindtap="ShowsearchUser" wx:if="{{isAdmin}}"><text
-                                    class="cuIcon-search"> Change User</text></button>
-                            <button class="cu-btn bg-blue shadow" bindtap="edit" wx:if="{{isAdmin}}"><text
-                                    class="cuIcon-edit">Edit</text></button>
-                        </view>
-                        <view class="cu-item arrow">
-                            <view class="content" bindtap="gotoListing">
-                                <text class="cuIcon-shop text-blue"></text>{{ticket.listing.title}}
-                            </view>
-                        </view>
-                        <view class="cu-item" wx:if="{{ticket.conditions}}">
-                            <text class="padding-bottom-sm">
-                                {{ticket.conditions}}
-                            </text>
-                        </view>
-                        <view class="cu-item">
-                            <ln key="TICKET_VALID_UNTIL"></ln> {{ticket.expire}}
-                        </view>
-                        <view class="cu-item" wx:if="{{ticket.quantity > 0}}">
-                            <ln key="TICKET_QUANTITY"></ln>
-                            <ln wx:if="{{ticket.left == 0}}" key="TICKET_SOLD_OUT"></ln>
-                            <text wx:else>{{ticket.left}}</text>
+                <view class="cu-list menu text-grey">
+                    <view class="cu-item">
+                        {{ticket.listing.title}} - {{ticket.title}} <text class="text-sm text-grey"
+                            wx:if="{{user.isAdmin && ticket.publish == 0}}"> - {{ticket.city}}</text>
+                    </view>
+                    <view class="cu-item">
+                        <user user="{{ticket.contact.owner}}"></user>
+                    </view>
+                    <view class="cu-item">
+                        <button class="cu-btn bg-blue shadow" bindtap="ShowsearchUser" wx:if="{{isAdmin}}"><text
+                                class="cuIcon-search"> <ln key="HOME_lALA"></ln>Change User</text></button>
+                        <button class="cu-btn bg-blue shadow" bindtap="edit" wx:if="{{isAdmin}}"><text
+                                class="cuIcon-edit">Edit</text></button>
+                    </view>
+                    <view class="cu-item arrow">
+                        <view class="content" bindtap="gotoListing">
+                            <text class="cuIcon-shop text-blue"></text>{{ticket.listing.title}}
                         </view>
                     </view>
+                    <view class="cu-item" wx:if="{{ticket.conditions}}">
+                        <text class="padding-bottom-sm">
+                            {{ticket.conditions}}
+                        </text>
+                    </view>
+                    <view class="cu-item">
+                        <view>
+                            <ln key="TICKET_VALID_UNTIL"></ln> {{ticket.expire}}
+                        </view>
+                    </view>
+                    <view class="cu-item" wx:if="{{ticket.quantity > 0}}">
+                        <ln key="TICKET_QUANTITY"></ln>
+                        <ln wx:if="{{ticket.left == 0}}" key="TICKET_SOLD_OUT"></ln>
+                        <text wx:else>{{ticket.left}}</text>
+                    </view>
                 </view>
-            </view>
-            <view class="separator"></view>
+            </bulle>
 
             <bulle title1="TICKET_YOUR_TICKETS" title2="TICKET_P_CLICK_OPEN_P" wx:if="{{tickets.length > 0}}">
                 <view class="grid col-3 grid-square padding-top">

@@ -26,6 +26,14 @@
             </view>
         </bulle>
 
+        <bulle>
+            <view class="cu-list menu" bindtap="goExplication">
+               <view class="cu-item text-blue arrow">
+                    <ln key="PROMO_EXPLICATION_LINK"></ln>
+               </view>
+            </view>
+        </bulle>
+
         <bulle wx:if="{{user.isAdmin  || user.isCityManager}}" title1="PROMO_SPECIAL">
             <radio-group class="block" bindchange="changeSpecial">
                 <view class="cu-form-group">
@@ -104,8 +112,8 @@
 
         <view class="cu-bar bg-white text-sm padding-lr">
             <view>
-                <ln key="PROMO_ACCEPT_CONDITION1"></ln>
-                <ln bindtap="goTAndC" class="text-blue" key="PROMO_ACCEPT_CONDITION2"></ln>
+                <ln key="PROMO_ACCEPT_CONDITION1"></ln> 
+                <ln bindtap="goTAndC" class="text-blue padding-left-xs" key="PROMO_ACCEPT_CONDITION2"></ln>
             </view>
         </view>
         <view class="btn-area text-center margin-tb">

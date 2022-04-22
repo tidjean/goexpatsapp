@@ -285,8 +285,8 @@
             </view>
             <view class="cu-item text-center">
                 <navigator open-type="redirect" class="content" url="/subpackage/tickets/tickets">
-                    <text class="cuIcon-pay text-blue"></text>
-                    <ln class="text-grey" key="MENU_WALLET"></ln>
+                    <text class="cuIcon-ticket text-blue"></text>
+                    <ln class="text-grey" key="MENU_TICKETS"></ln>
                 </navigator>
             </view>
             <view class="cu-item text-center" wx:if="{{hasBanner || isAdmin}}">

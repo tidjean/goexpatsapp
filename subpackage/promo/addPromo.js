@@ -277,7 +277,13 @@ Page({
             }
         })
     },
-
+    goExplication() {
+        var urlApi = app.globalData.urlApi
+        var domane = encodeURIComponent(urlApi + '/promo-explain')
+        app.navigate2({
+            url: '/pages/page/iframe?url=' + domane,
+        })
+    },
     goTAndC() {
         var urlApi = app.globalData.urlApi
         var domane = encodeURIComponent(urlApi + '/tickets-terms-promo')

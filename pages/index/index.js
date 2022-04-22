@@ -194,17 +194,17 @@ Page({
                 that.getFeed()
 
                 app.callApi({
-                    url: 'object=ticket&action=getFeedTicket',
+                    url: 'object=promo&action=getAll',
                     success: function (res) {
                         that.setData({
-                            coupons: res.data.obj
+                            promos: res.data.obj
                         })
                     }
                 })
 
                 if (api != null && api.id > 0) {
                     that.setData({
-                        appTitle: api.name,
+                        appTitle: api.official_account,
                         base: api.api,
                         officialAccount: api.official_account
                     })

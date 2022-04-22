@@ -30,14 +30,14 @@
         <bulle title1="TICKET_BULLE_PICTURE">
             <view class="cu-form-group">
                 <view class="grid col-4 grid-square flex-sub padding-top">
-                    <view class="bg-img" wx:for="{{imgList}}" wx:key="index" bindtap="ViewImage"
-                        data-url="{{imgList[index]}}">
-                        <image src='{{imgList[index]}}' mode='aspectFill'></image>
-                        <view class="cu-tag bg-red" catchtap="DelImg" data-index="{{index}}">
+                    <view class="bg-img" wx:if="{{ticket.image}}" wx:key="index" bindtap="ViewImage"
+                        data-url="{{ticket.image}}">
+                        <image src='{{ticket.image}}' mode='aspectFill'></image>
+                        <view class="cu-tag bg-red" catchtap="addPicture">
                             <text class="cuIcon-close"></text>
                         </view>
                     </view>
-                    <view class="solids line-blue" bindtap="addPicture">
+                    <view class="solids line-blue" bindtap="addPicture" wx:else>
                         <text class="cuIcon-cameraadd"></text>
                     </view>
                 </view>

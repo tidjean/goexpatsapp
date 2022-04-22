@@ -1,7 +1,6 @@
 @import "/main.wxss";
 
 .promoImage {
-    height: 100px;
+    height: 38vw;
     width: 100%;
-    
 }

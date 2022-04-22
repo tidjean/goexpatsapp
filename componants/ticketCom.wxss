@@ -1,54 +1,6 @@
 @import "/main.wxss";
 
-.ticket {
-    margin-bottom: 30rpx;
-    width: 100%;
-    height: 38vw;
-    position: relative;
-    overflow: hidden;
-    color: white;
-    font-family: Arial Rounded MT;
-    border-radius: 34rpx;
-    box-shadow: 1px 1px 3px #221c22;
-}
-
-.ticketCont {
-    overflow: hidden;
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-}
-
-.ombre {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    top: 0;
-    left: 0;
-}
-
-.title {
-    width: 100%;
-    position: absolute;
-    top: 4vw;
-    padding: 10rpx 20rpx;
-    font-size: 30rpx;
-    background: #f1f2f2;
-}
-
-.title2 {
-    width: 100%;
-    position: absolute;
-    top: 13vw;
-    padding: 10rpx 20rpx;
-    font-size: 30rpx;
-}
-
-.subtitle2 {
-    width: calc(100% - 250rpx);
-}
+/* font-family: Arial Rounded MT; */
 
 .sell .title {
     color: var(--sell);
@@ -58,10 +10,9 @@
     background: var(--sell);
 }
 
-.BulleImage {
-    width: 32vw;
-    height: 100%;
-    position: absolute;
-    bottom: 0px;
-    right: 0px;
+.ticketImage {
+    width: 100%;
+    height: 38vw;
+    border-top-left-radius: 34rpx;
+    border-top-right-radius: 34rpx;
 }

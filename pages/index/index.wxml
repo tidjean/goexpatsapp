@@ -1,7 +1,7 @@
 <!--index.wxml-->
 <cu-custom bgColor="bg-blue" isCustom>
     <view slot="content" bindtap="showApps">
-        {{appTitle}} Goexpats <text class="cuIcon-unfold"></text>
+        {{appTitle}}<text class="cuIcon-unfold"></text>
     </view>
 </cu-custom>
 <menu></menu>
@@ -12,7 +12,6 @@
 </view>
 <view wx:else>
     <view class="container container-index">
-
         <view class="cu-bar search bg-blue">
             <view class="search-form round">
                 <text class="cuIcon-search"></text>
@@ -113,24 +112,24 @@
             </view>
 
             <!-- COUPON -->
-            <view wx:if='{{coupons.length > 0}}' class="margin-bottom">
+            <view wx:if='{{promos.length > 0}}' class="margin-bottom">
                 <view class="cu-bar bg-white solid-bottom">
                     <view class='action'>
                         <text class='cuIcon-titles text-red'></text>
-                        <ln key="HOME_COUPONS"></ln>
+                        <ln key="HOME_PROMOTION"></ln>
                     </view>
-                    <ln class="action" bindtap='goTickets' key="HOME_MORE"></ln>
+                    <navigator url="/subpackage/promo/promos">
+                        <ln class="action" key="HOME_MORE"></ln>
+                    </navigator>
                 </view>
                 <view>
-                    <!-- <ticket wx:for="{{coupons}}" wx:key="id" wx:for-item="ticket" ticket='{{ticket}}'>
-					</ticket> -->
-                    <swiper class="card-swiper round-dot" indicator-dots circular autoplay="true" interval="5000"
+                    <swiper class="bg-gray" indicator-dots circular autoplay="true" interval="5000"
                         duration="500" bindchange="cardSwiper" indicator-color="#8799a3"
                         indicator-active-color="#0081ff" snap-to-edge>
-                        <swiper-item wx:for="{{coupons}}" wx:key="id" class="{{cardCur==index?'cur':''}}">
-                            <view class="swiper-item">
-                                <ticket ticket='{{item}}' home>
-                                </ticket>
+                        <swiper-item wx:for="{{promos}}" wx:key="id" class="{{cardCur==index?'cur':''}}">
+                            <view class="bg-gray">
+                                <promo promo="{{item}}" home>
+                                </promo>
                             </view>
                         </swiper-item>
                     </swiper>
@@ -202,7 +201,7 @@
                     wx:if="{{item.status == 1 || user.isAdmin}}">
                     <view class="content">
                         <text class="cuIcon-location text-blue"></text>
-                        <text class="text-gray">{{item.name}} GoExpats</text>
+                        <text class="text-gray">{{item.official_account}}</text>
                     </view>
                 </view>
             </view>
