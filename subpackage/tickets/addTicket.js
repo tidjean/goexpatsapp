@@ -91,6 +91,13 @@ Page({
             ticket
         })
     },
+    uniqSwitch(e) {
+        var ticket = this.data.ticket
+        ticket.uniq = e.detail.value
+        this.setData({
+            ticket
+        })
+    },
     addPicture() {
         var that = this
         app.globalData.isChoosingImage = true
@@ -271,7 +278,7 @@ Page({
 
         //get the matrix information
         if (typeof options.id != 'undefined') {
-            ticketService.get(options.id, true, ticket => {
+            ticketService.get(options.id, ticket => {
                 that.setData({
                     ticket,
                     listing: ticket.listing,

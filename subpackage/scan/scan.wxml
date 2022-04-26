@@ -13,12 +13,11 @@
             </view>
         </bulle>
         <view class="separator"></view>
-
-        <view class="text-center">
-            <button class="cu-btn bg-blue" bindtap="scan">
-                <text class="cuIcon-qrcode"></text>
-                <ln key="TICKET_SCAN"></ln>
-            </button>
-        </view>
+    </view>
+    <view class="text-center">
+        <button class="cu-btn bg-blue" bindtap="scan">
+            <text class="cuIcon-qrcode"></text>
+            <ln key="TICKET_SCAN"></ln>
+        </button>
     </view>
 </view>

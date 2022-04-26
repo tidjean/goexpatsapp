@@ -71,7 +71,6 @@ function save(ticket, fnExec = function () {}) {
         method: 'POST',
         success(res) {
             if (typeof ticket.image != 'undefined' && typeof ticket.image == 'string' && ticket.image.indexOf(app.globalData.urlApi) == -1) {
-               console.log(ticket.image)
                 wx.uploadFile({
                     url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=ticket&action=addPicture&sid=' + res.data.obj.id + '&api=' + api.api,
                     filePath: ticket.image,
@@ -98,13 +97,10 @@ function save(ticket, fnExec = function () {}) {
     })
 }
 
-function get(id, matrix = false, fnExec = () => {}) {
+function get(id, fnExec = () => {}) {
 
     app.loading()
     var url = 'object=ticket&action=get&id=' + id
-    if (matrix) {
-        url += '&matrix=1'
-    }
     app.callApi({
         url: url,
         success: function (res) {

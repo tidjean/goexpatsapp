@@ -25,12 +25,6 @@
                     <ln class="text-gray" key="TICKET_ADD_TICKET"></ln>
                 </view>
             </navigator>
-            <view class="cu-item arrow" data-tab="history" bindtap="tab">
-                <view class="content">
-                    <text class="cuIcon-time text-blue"></text>
-                    <ln class="text-gray" key="TICKET_SHOW_HISTORY"></ln>
-                </view>
-            </view>
             <view class="cu-item arrow" bindtap="scan">
                 <view class="content">
                     <text class="cuIcon-qrcode text-green"></text>

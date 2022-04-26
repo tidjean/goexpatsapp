@@ -53,7 +53,7 @@
             </view>
             <view class="cu-form-group margin-top" wx:if="{{ticket.type != 'sell'}}">
                 <view class="title">Uniq</view>
-                <switch class="blue"></switch>
+                <switch class="blue" checked="{{ticket.uniq}}" bindchange="uniqSwitch"></switch>
             </view>
             <view class="cu-form-group" wx:if="{{ticket.type != 'addpoint'}}">
                 <input placeholder="{{ln.TICKET_QTY_TOTAL}}" value="{{ticket.quantity}}" data-field="quantity"

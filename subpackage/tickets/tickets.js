@@ -10,7 +10,6 @@ Page({
      */
     data: {
         tickets: [],
-        expired: [],
         currentTab: 'tickets',
         amount: -1,
         load: true,
@@ -63,16 +62,6 @@ Page({
                     tickets: resT.data.obj
                 })
                 app.loading(false)
-
-                app.callApi({
-                    url: 'object=ticket&action=getExpired',
-                    success: function (resT) {
-                        that.setData({
-                            expired: resT.data.obj,
-                        })
-                    },
-                })
-
             },
             fail: function (res) {
                 app.loading(false)

@@ -77,3 +77,7 @@ swiper.swiper.square-dot .wx-swiper-dot {
     top: 3px;
     padding-right:5px;
 }
+
+.swiperPromo, .swiperPromo swiper-item{
+    height: 250px;
+}

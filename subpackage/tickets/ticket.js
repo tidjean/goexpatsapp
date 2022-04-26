@@ -62,7 +62,7 @@ Page({
             totalTicket += matrix.nb
         });
 
-        if (!(totalTicket == that.data.ticket.left || that.data.ticket.matrices[index].nb == that.data.ticket.matrices[index].left)) {
+        if (!(totalTicket == that.data.ticket.left || that.data.ticket.matrices[index].nb == that.data.ticket.matrices[index].left) && (that.data.ticket.uniq == 0 || (that.data.ticket.uniq == 1 && totalTicket == 0))) {
             that.data.ticket.matrices[index].nb++
             this.totalFn()
             this.setData({
@@ -124,18 +124,17 @@ Page({
     },
     getTicket() {
         var that = this
-        var url = 'object=ticket&action=get&id=' + this.data.ticket.id
-        if (that.data.matrix) {
-            url += 'object=ticket&action=get&id=' + this.data.ticket.id + '&matrix=1'
-        }
-        app.callApi({
-            url: url,
-            success: function (res) {
-                res.data.obj.nb = 1
+        ticketService.get(this.data.id, ticket => {
+            that.setData({
+                ticket
+            })
+            that.totalFn()
+
+            ticketService.getUserTickets(ticket.id, tickets => {
                 that.setData({
-                    ticket: res.data.obj,
+                    tickets
                 })
-            }
+            })
         })
     },
     chat(e) {
@@ -218,6 +217,9 @@ Page({
     onLoad: function (options) {
         var that = this
 
+        that.setData({
+            id: options.id
+        })
         app.onLoad()
 
         userService.getUser(function (userData) {
@@ -233,25 +235,8 @@ Page({
                     that.setData({
                         user: userData
                     })
-                    var isMatrix = false
-                    if (typeof options.mid != 'undefined') {
-                        isMatrix = true
-                        that.setData({
-                            matrix: true
-                        })
-                    }
-                    ticketService.get(isMatrix ? options.mid : options.id, isMatrix, ticket => {
-                        that.setData({
-                            ticket
-                        })
-                        that.totalFn()
 
-                        ticketService.getUserTickets(ticket.id, tickets => {
-                            that.setData({
-                                tickets
-                            })
-                        })
-                    })
+                    that.getTicket()
                 }
             }
 
