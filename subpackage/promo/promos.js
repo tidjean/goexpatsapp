@@ -1,4 +1,6 @@
 var promoService = require('../../services/promoService.js')
+var userService = require('../../services/user.js')
+        
 var app = getApp()
 
 Page({
@@ -56,8 +58,22 @@ Page({
     scan() {
         promoService.scan()
     },
+    history(){
+        promoService.getAllHistory(promos => {
+            this.setData({
+                promos
+            })
+        })
+    },
     onLoad: function (options) {
         app.onLoad()
+
+        userService.getUser(user => {
+            this.setData({
+                user
+            })
+        })
+
         promoService.getAll(promos => {
             this.setData({
                 promos

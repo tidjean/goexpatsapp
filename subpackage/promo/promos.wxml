@@ -1,4 +1,4 @@
-<cu-custom bgColor="bg-orange" isCustom>
+<cu-custom bgColor="bg-purple" isCustom>
     <view slot="content" bindtap="showMenu">
         <ln class="cuIcon-sort" key="PROMOS_TITLE"></ln>
     </view>
@@ -26,7 +26,7 @@
             <image class="membership_card radius margin-tb" src="{{card.img}}"></image>
         </view>
     </view>
-    <view class="grid col-2 orange" wx:if="{{showTabs}}">
+    <view class="grid col-2 purple" wx:if="{{showTabs}}">
         <view class="text-center padding-tb-xl {{tab == 'deal'?'tabActive':''}}" bindtap="changeTab" data-tab="deal">
             <ln key="PROMO_DEALS"></ln>
         </view>
@@ -64,6 +64,12 @@
                 <view class="content">
                     <text class="cuIcon-qrcode text-green"></text>
                     <ln class="text-gray" key="TICKET_SCAN_QRCODE"></ln>
+                </view>
+            </view>
+            <view class="cu-item arrow" bindtap="history" wx:if="{{user.isAdmin}}">
+                <view class="content">
+                    <text class="cuIcon-time text-purple"></text>
+                    <ln class="text-gray" key="TICKET_SHOW_HISTORY"></ln>
                 </view>
             </view>
         </view>

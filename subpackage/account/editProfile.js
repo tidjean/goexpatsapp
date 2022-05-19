@@ -9,7 +9,7 @@ Page({
      */
     data: {
         version: app.globalData.version,
-        apps: app.globalData.appGoexpats,
+        apps: [],
         languages:[
             {
                 text:'English',
@@ -110,9 +110,20 @@ Page({
         })
     },
     showModalCities() {
-        this.setData({
-            showModalCitiesV: true
-        })
+        var that = this
+        var data = {
+            object: 'content',
+            action: 'getCities',
+            fnExec: res => {
+                that.setData({
+                    forceApp: true,
+                    apps: res,
+                    loading: false,
+                    showModalCitiesV: true
+                })
+            }
+        }
+        app.apiCall(data)
     },
     onClose() {
         this.setData({

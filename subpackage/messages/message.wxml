@@ -51,7 +51,10 @@
                         <view class="content shadow" wx:if="{{m.type == 'text'}}">
                             <ln key="{{m.message}}" class="message-text"></ln>
                         </view>
-                        <view class="content bg-green shadow" wx:elif="{{m.type == 'share'}}" catchtap="goShare"
+                        <view class="content shadow" bindtap="copyMessage" wx:elif="{{m.type == 'translate'}}">
+                            <ln key="{{m.message}}" class="message-text"></ln>
+                        </view>
+                        <view class="content shadow" wx:elif="{{m.type == 'share'}}" catchtap="goShare"
                             data-id="{{m.share.id}}">
                             <view class="cu-avatar radius margin-left" style="background-image:url({{m.share.medias[0]}});">
                             </view>

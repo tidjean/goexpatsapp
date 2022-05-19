@@ -179,7 +179,7 @@
  					<view class="cu-item text-center">
  						<button class="cu-btn round cuIcon-roundcheck lines-red" bindtap="refoundMoment"
  							data-tid="{{art.transaction_id}}">
- 							Refound
+ 							refund
  						</button>
  						<button class="cu-btn round cuIcon-roundclose lines-green" bindtap="confirmMoment"
  							data-id="{{art.id}}">

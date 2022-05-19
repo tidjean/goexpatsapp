@@ -257,6 +257,7 @@ Page({
     removeUser(e) {
         var that = this
         var id = e.currentTarget.dataset.id
+
         app.showModal({
             title: 'TICKET_REMOVE',
             content: 'TICKET_ARE_YOU_SURE',
@@ -289,6 +290,37 @@ Page({
         var domane = encodeURIComponent(urlApi + '/tickets-terms-promo')
         app.navigate2({
             url: '/pages/page/iframe?url=' + domane,
+        })
+    },
+    ShowsearchUser() {
+        this.setData({
+            showUserModal: true
+        })
+    },
+    searchUser(e) {
+        var that = this
+        userService.search(e.detail.value, results => {
+            that.setData({
+                resultsUser: results
+            })
+        })
+    },
+    selectUser(e) {
+        var that = this
+        var uid = e.currentTarget.dataset.val
+        promoService.changeOwner(that.data.promo.id, uid, () => {
+            promoService.get(that.data.promo.id, promo => {
+                that.setData({
+                    promo,
+                })
+                app.loading(false)
+                that.onClose()
+            })
+        })
+    },
+    onClose() {
+        this.setData({
+            showUserModal: false,
         })
     },
     onLoad: function (options) {

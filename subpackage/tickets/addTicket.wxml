@@ -2,7 +2,7 @@
 <cu-custom isCustom bgColor="bg-blue"></cu-custom>
 <loading show="{{showLoading}}"></loading>
 
-<view class="margin-bottom">
+<view class="container">
     <login display="{{login}}" content="LOGIN_LOGINMANAGEYOURCONTENT" quit />
     <view class="separator"></view>
 
@@ -23,6 +23,14 @@
                     <view class="content">
                         <text class="text-gray">{{listing.title}}</text>
                     </view>
+                </view>
+            </view>
+        </bulle>
+
+        <bulle>
+            <view class="cu-list menu" bindtap="goExplication">
+                <view class="cu-item text-blue arrow">
+                    <ln key="TICKET_EXPLICATION_LINK"></ln>
                 </view>
             </view>
         </bulle>
@@ -52,7 +60,7 @@
                 <text class="cuIcon-calendar text-gray"></text>
             </view>
             <view class="cu-form-group margin-top" wx:if="{{ticket.type != 'sell'}}">
-                <view class="title">Uniq</view>
+                <ln class="label" key="TICKET_UNIQ"></ln>
                 <switch class="blue" checked="{{ticket.uniq}}" bindchange="uniqSwitch"></switch>
             </view>
             <view class="cu-form-group" wx:if="{{ticket.type != 'addpoint'}}">

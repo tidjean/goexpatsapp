@@ -624,8 +624,9 @@ Page({
                     var lat
                     var long
                     if (typeof userData.location == 'undefined' || userData.location.errMsg != 'getLocation:ok') {
-                        lat = app.globalData.center.lat
-                        long = app.globalData.center.long
+                        var api = wx.getStorageSync('api')
+                        lat = api.lat
+                        long = api.long
                     } else {
                         lat = userData.location.latitude
                         long = userData.location.longitude
@@ -1203,8 +1204,8 @@ Page({
             var api = wx.getStorageSync('api')
             var s = {}
                     if (typeof userData.location == 'undefined' || userData.location.errMsg != 'getLocation:ok') {
-                            lat = api.center.lat
-                            long = api.center.long
+                            lat = api.lat
+                            long = api.long
                     } else {
                         lat = userData.location.latitude
                         long = userData.location.longitude

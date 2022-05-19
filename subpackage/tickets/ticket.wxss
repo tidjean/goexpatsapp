@@ -20,3 +20,7 @@
     background-color: #00000090;
     color:white;
 }
+
+.deco {
+    width: 100%;
+}

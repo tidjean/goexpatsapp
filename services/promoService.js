@@ -90,6 +90,15 @@ function getAll(fnExec = () => {}) {
     app.apiCall(data)
 }
 
+function getAllHistory(fnExec = () => {}) {
+    var data = {
+        object: 'promo',
+        action: 'getAllHistory',
+        fnExec
+    }
+    app.apiCall(data)
+}
+
 function getQrcode(id, fnExec = () => {}) {
     var data = {
         object: 'promo',
@@ -140,13 +149,113 @@ function scan() {
     })
 }
 
+
+function payOnwer(id, fnExec = function () {}) {
+    app.loading()
+    app.callApi({
+        url: 'object=promo&action=prePayOwner&id=' + id,
+        success: function (res) {
+            app.loading(false)
+            if (res.data.success) {
+                app.showModal({
+                    cancelText: "MODAL_CANCEL",
+                    confirmText: "MODAL_OK",
+                    content: 'TICKET_YOU_PAY_OWNER',
+                    showCancel: true,
+                    title: 'Pay the owner',
+                    success: (r) => {
+                        console.log(r)
+                        if (r.confirm) {
+                            app.callApi({
+                                url: 'object=promo&action=PayOwner&id=' + id,
+                                success: function (res) {
+                                    app.loading(false)
+                                    if (res.data.success) {
+                                        app.ln("MODAL_SUCCESS", str => {
+                                            wx.showToast({
+                                                title: str,
+                                                icon: 'success',
+                                                duration: 2000
+                                            })
+                                        })
+                                        fnExec()
+                                    } else {
+                                        app.showModal({
+                                            title: "MODAL_ERROR",
+                                            content: res.data.message,
+                                            showCancel: false,
+                                            confirmText: "MODAL_OK",
+                                            success: function () {
+                                                fnExec()
+                                            },
+                                        })
+                                    }
+                                }
+                            })
+                        }
+                    }
+                }, [
+                    [],
+                    [res.data.price]
+                ])
+            } else {
+                app.showModal({
+                    title: "MODAL_ERROR",
+                    content: res.data.message,
+                    showCancel: false,
+                    confirmText: "MODAL_OK",
+                    success: function () {
+                        app.navigate2({
+                            url: '/subpackage/promo/promos',
+                        })
+                    },
+                })
+            }
+        }
+    })
+}
+
+function refund(transaction, fnExec = () => {}) {
+    var data = {
+        object: 'promo',
+        action: 'refund',
+        data: {
+            transaction
+        },
+        fnExec
+    }
+    app.apiCall(data)
+}
+
+
+function changeOwner(id, uid, fnExec = function () {}) {
+    app.loading()
+
+    var dataPost = {
+        id,
+        uid
+    }
+
+    var data = {
+        object: 'promo',
+        action: 'changeOwner',
+        data: dataPost,
+        fnExec
+    }
+    app.apiCall(data)
+}
+
 module.exports.save = save
 module.exports.del = del
 module.exports.moderation = moderation
 module.exports.get = get
 module.exports.getAll = getAll
+module.exports.getAllHistory = getAllHistory
 module.exports.getRoles = getRoles
 module.exports.getQrcode = getQrcode
 module.exports.getMembershipCard = getMembershipCard
 module.exports.prepaidMembership = prepaidMembership
 module.exports.scan = scan
+module.exports.payOnwer = payOnwer
+module.exports.refund = refund
+module.exports.changeOwner = changeOwner

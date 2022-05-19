@@ -376,7 +376,19 @@ Component({
 				animReview: animationReview.export(),
 				animSell: animationSell.export(),
 			})
-		},
+        },
+        clearCache(){
+            var data = {
+                object: 'content',
+                action: 'clear_cache',
+                fnExec:  function() {
+                    wx.showToast({
+                      title: 'Success',
+                    })
+                }
+            }
+            app.apiCall(data)
+        }
 	},
 
 	ready: function () {

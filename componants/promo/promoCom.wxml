@@ -1,34 +1,142 @@
-<view class="bg-white margin-bottom">
-    <image mode="apectFit" class="promoImage" src="{{promo.image}}"></image>
+<view class="bg-white margin-bottom" style="position: relative;">
+	<image mode="aspectFill" class="promoImage" src="{{promo.image}}"></image>
 
-    <view class="flex flex-wrap padding-tb">
-        <view class="basis-xl padding-left">
-            <view class="text-xl">
-                {{promo.title}}
-            </view>
-            <view class="text-gray">
-                <text class="cuIcon-shop"></text>{{promo.listing.title}}
-            </view>
-        </view>
-        <view class="basis-xs text-center">
-            <view bindtap="qrcode">
-                <button class="cu-btn bg-orange cuIcon-{{promo.pay?'cart':'qrcode'}}"></button>
-            </view>
-        </view>
-    </view>
+	<view class="cu-tag bg-purple tagPromo" wx:if="{{promo.quantity > 0 && promo.left < 6}}">
+        <ln key="PROMO_LEFT_TAG" params="{{[promo.left]}}"></ln>
+	</view>
+	<view class="flex flex-wrap padding-tb">
+		<view class="basis-xl padding-left">
+			<view class="text-xl">
+				{{promo.title}} <text class="text-gray padding-left-sm" wx:if="{{promo.myOption.price > 0}}">(¥{{promo.myOption.price}})</text>
+			</view>
+			<view class="text-grey"> 
+				<text class="cuIcon-shop"></text>{{promo.listing.title}}
+			</view>
+		</view>
+		<view class="basis-xs text-center">
+			<view bindtap="qrcode">
+				<button class="cu-btn bg-purple cuIcon-{{promo.pay?'cart':'qrcode'}}"></button>
+			</view>
+		</view>
+	</view>
 
-    <view class="padding-tb solid-top" wx:if="{{user.isAdmin || user.id == promo.user}}">
-        <navigator url="../../subpackage/promo/addPromo?id={{promo.id}}" class="display-inline-block">
-            <button class="cu-btn lines-blue round margin-left">
-                Edit
-            </button>
-        </navigator>
-        <button class="cu-btn lines-blue round margin-left" bindtap="delete">
-            Delete
-        </button>
-        <button class="cu-btn lines-blue roundd margin-left" bindtap="moderation" wx:if="{{user.isAdmin && promo.status == 0}}">
-            Validate
-        </button>
-    </view>
+	<view class="cu-list solid-top menu text-grey">
+		<view class="cu-item arrow" bindtap="showCondition">
+			<view class="content">
+				<ln key="PROMO_READ_CONDITION"></ln>
+			</view>
+		</view>
+	</view>
 
+	<view class="flex text-center text-grey bg-white padding-tb solid-top"
+		wx:if="{{user.isAdmin || user.uid == promo.user}}">
+		<navigator url="../../subpackage/promo/addPromo?id={{promo.id}}"
+			class="flex flex-sub flex-direction solid-right justify-center" wx:if="{{user.isAdmin}}">
+			<button class="cu-btn lines-blue round cuIcon-edit text-xl">
+			</button>
+			<view class="text-xs text-gray padding-top-xs">
+				<ln key="COMMON_EDIT"></ln>
+			</view>
+		</navigator>
+
+		<view class="flex flex-sub flex-direction solid-right" wx:if="{{user.isAdmin}}" bindtap="delete">
+			<button class="cu-btn lines-blue round cuIcon-delete"></button>
+			<view class="text-xs text-gray padding-top-xs">
+				<ln key="COMMON_DELETE"></ln>
+			</view>
+		</view>
+
+		<view class="flex flex-sub flex-direction solid-right" wx:if="{{user.isAdmin && promo.status == 0}}"
+			bindtap="moderation">
+			<button class="cu-btn lines-blue round cuIcon-appreciate"></button>
+			<view class="text-xs text-gray padding-top-xs">
+				<ln key="COMMON_VALIDATE"></ln>
+			</view>
+		</view>
+
+		<navigator class="flex flex-sub flex-direction solid-right"
+			url="/subpackage/messages/message?uid={{support}}"
+			wx:if="{{!user.isAdmin && user.uid == promo.user}}">
+			<button class="cu-btn lines-blue round cuIcon-service">
+			</button>
+			<view class="text-xs text-gray padding-top-xs">
+				<ln key="PROMO_CONTACT_SUPPORT"></ln>
+			</view>
+		</navigator>
+
+		<view class="flex flex-sub flex-direction solid-right"
+			wx:if="{{user.isAdmin || user.uid == promo.user}}" bindtap="addStaff">
+			<button class="cu-btn lines-blue round cuIcon-friendadd"></button>
+			<view class="text-xs text-gray padding-top-xs">
+				<ln key="TICKET_ADD_STAFF"></ln>
+			</view>
+		</view>
+
+		<view class="flex flex-sub flex-direction solid-right" wx:if="{{user.isAdmin && promo.price > 0}}"
+			bindtap="payOwner">
+			<button class="cu-btn lines-blue round cuIcon-pay"></button>
+			<view class="text-xs text-gray padding-top-xs">
+				<ln key="TICKET_PAY_OWNER"></ln>
+			</view>
+		</view>
+
+		<view class="flex flex-sub flex-direction" wx:if="{{user.isAdmin || user.uid == promo.user}}"
+			bindtap="showList">
+			<button class="cu-btn lines-blue round cuIcon-list"></button>
+			<view class="text-xs text-gray padding-top-xs">
+				<ln key="PROMO_SEE_LIST"></ln>
+			</view>
+		</view>
+	</view>
+
+	<modal showModal="{{showConditionModal}}" title="PROMO_CONDITIONS" no-footer>
+		<view slot="content">
+			<view class="text-left justify-start">
+                {{promo.conditions}}
+                <view class="padding-top" wx:if="{{promo.uniq}}">
+                    <ln key="PROMO_IS_UNIQ_CONDITION"></ln>
+                </view>
+			</view>
+			<view class="solid-top bg-white margin-top padding">
+				<view class="display-inline-block">
+					<user catchtap user="{{promo.userInfos}}"></user>
+				</view>
+				<navigator url="/subpackage/messages/message?uid={{promo.user}}"
+					class="display-inline-block">
+					<button
+						class="cu-btn bg-green cuIcon-messagefill round margin-left margin-right">Chat</button>
+				</navigator>
+			</view>
+		</view>
+	</modal>
+
+
+	<modal showModal="{{showListModal}}" no-footer no-padding>
+		<view slot="content">
+			<view class="cu-list menu">
+				<view class="cu-item justify-start" wx:for="{{promo.uses}}" wx:key="id">
+					<user catchtap user="{{item.user}}"></user>
+					<view class="padding-tb">
+						<view class="cu-tag round bg-{{item.color}}"
+							wx:if="{{item.transaction}}">
+							{{item.statusLetter}}
+						</view>
+						<view class="padding-tb" wx:if="{{item.transaction}}">
+							{{item.transaction}}
+						</view>
+						<view class="text-left" wx:if="{{item.transaction}}">
+							NB:{{item.nb}}
+						</view>
+						<view wx:if="{{item.transaction && item.status > 0}}">
+							<button class="cu-btn lines-blue round" catchtap="refund"
+								data-transaction="{{item.transaction}}">
+								<ln key="TICKET_REFOUND"></ln>
+							</button>
+						</view>
+					</view>
+
+				</view>
+			</view>
+		</view>
+	</modal>
 </view>

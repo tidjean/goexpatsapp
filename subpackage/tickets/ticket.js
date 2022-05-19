@@ -16,16 +16,23 @@ Page({
     },
     showQr: function (e) {
         var that = this
-        console.log(e)
         var index = e.currentTarget.dataset.index
-        var images = []
-        that.data.tickets.forEach(ticket => {
-            images.push(ticket.qrcode)
-        });
-        wx.previewImage({
-            current: that.data.tickets[index].qrcode, // 当前显示图片的http链接
-            urls: images
-        })
+        if (that.data.tickets[index].status == 1) {
+            var images = []
+            that.data.tickets.forEach(ticket => {
+                if (ticket.status == 1) {
+                    images.push(ticket.qrcode)
+                }
+            });
+            if (images.length > 0) {
+                wx.previewImage({
+                    current: that.data.tickets[index].qrcode,
+                    urls: images
+                })
+            }
+        } else {
+            app.modalError("TICKET_CANNOT_SCAN")
+        }
     },
     gotoListing() {
         app.navigate2({
@@ -152,7 +159,7 @@ Page({
             success: (result) => {
                 if (result.confirm) {
                     var that = this
-                    ticketService.refound(e.currentTarget.dataset.tid, function () {
+                    ticketService.refund(e.currentTarget.dataset.tid, function () {
                         that.getTicket()
                     })
                 }
@@ -181,8 +188,7 @@ Page({
     selectUser(e) {
         var that = this
         var uid = e.currentTarget.dataset.val
-        var matrix = that.data.matrix ? 1 : 0
-        ticketService.changeOwner(that.data.ticket.id, uid, matrix, () => {
+        ticketService.changeOwner(that.data.ticket.id, uid, () => {
             that.getTicket()
             that.onClose()
         })

@@ -10,6 +10,7 @@ Page({
      */
     data: {
         tickets: [],
+        expired: [],
         currentTab: 'tickets',
         amount: -1,
         load: true,
@@ -17,37 +18,10 @@ Page({
         urlApi: app.globalData.urlApi,
         displayMenu: false
     },
-    tab: function (event) {
+    history() {
         this.setData({
-            currentTab: event.currentTarget.dataset.tab,
-            voucherClass: '',
-            fidelityClass: '',
-            discountClass: '',
-            ticketClass: '',
-            displayMenu: false
+            currentTab: "history"
         })
-        switch (event.currentTarget.dataset.tab) {
-            case 'voucher':
-                this.setData({
-                    voucherClass: 'active'
-                })
-                break;
-            case 'fidelity':
-                this.setData({
-                    fidelityClass: 'active'
-                })
-                break;
-            case 'discount':
-                this.setData({
-                    discountClass: 'active'
-                })
-                break;
-            case 'ticket':
-                this.setData({
-                    ticketClass: 'active'
-                })
-                break;
-        }
     },
     scan() {
         ticketService.scan()
@@ -65,6 +39,15 @@ Page({
             },
             fail: function (res) {
                 app.loading(false)
+            },
+        })
+
+        app.callApi({
+            url: 'object=ticket&action=getExpired',
+            success: function (resT) {
+                that.setData({
+                    expired: resT.data.obj,
+                })
             },
         })
     },
@@ -100,12 +83,6 @@ Page({
         app.onLoad()
 
         var that = this
-        app.loading()
-        if (typeof options.currentTab != 'undefined' && options.currentTab != '') {
-            that.setData({
-                currentTab: options.currentTab
-            })
-        }
 
         user.getUser(function (userData) {
             that.setData({

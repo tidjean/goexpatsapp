@@ -300,9 +300,9 @@
     </view>
 </view>
 
-<modal showModal="{{showModalModeration}}" title="Moderation" noFooter>
+<modal showModal="{{showModalModeration}}" title="Moderation" noFooter noPadding>
     <view slot="content">
-        <view class="cu-list menu text-left">
+        <view class="cu-list menu text-left solid-top">
             <navigator catchtap class="cu-item arrow" url="/subpackage/moderation/moderation">
                 <view class="content">
                     <text class="text-grey">Moderation content</text>
@@ -314,6 +314,9 @@
                 <text class="text-grey">Admin Banner</text>
                 <view class="cu-tag bg-red radius margin-left" wx:if="{{nbBanner > 0}}">{{nbBanner}}</view>
             </navigator>
+            <view catchtap="clearCache" class="cu-item arrow">
+                <text class="text-grey">Clear cache</text>
+            </view>
         </view>
     </view>
 </modal>

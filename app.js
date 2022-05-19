@@ -38,9 +38,7 @@ App({
                     if (capsule) {
                         this.globalData.Custom = capsule
                         this.globalData.CustomBar = capsule.bottom + capsule.top - e.statusBarHeight
-                        console.log('NO BAR 2')
                     } else {
-                        console.log('NO BAR 1')
                         this.globalData.CustomBar = e.statusBarHeight + 50
                     }
                 }
@@ -111,9 +109,7 @@ App({
                     if (capsule) {
                         this.globalData.Custom = capsule
                         this.globalData.CustomBar = capsule.bottom + capsule.top - e.statusBarHeight
-                        console.log('NO BAR 2')
                     } else {
-                        console.log('NO BAR 1')
                         this.globalData.CustomBar = e.statusBarHeight + 50
                     }
                 }
@@ -243,15 +239,14 @@ App({
         var page = pages[pages.length - 1]
         var url = "/" + page.route
 
-        if (page.options.length > 0) {
-            ulr += "?"
-            for (let key in page.options) {
-                if (page.options.hasOwnProperty(key)) {
-                    if (key != 'api') {
-                        url = url + key + "=" + page.options[key] + "&"
-                    }
+        if (page.options != {}) {
+            url += "?"
+            Object.entries(page.options).forEach(([key, value]) => {
+                console.log(key, value)
+                if (key != 'api') {
+                    url = url + key + "=" + value + "&"
                 }
-            }
+            })
         }
         wx.redirectTo({
             url: url
@@ -462,8 +457,14 @@ App({
         if (typeof data.extra == 'string') {
             url += data.extra
         }
+
+        var method =  typeof data.data != 'undefined'? "POST":"GET"
+        var dataS = typeof data.data != 'undefined'? data.data:null
+
         app.callApi({
             url: url,
+            method,
+            data:dataS,
             success: function (res) {
                 app.loading(false)
                 if (res.data.success) {
@@ -474,6 +475,7 @@ App({
             }
         }, noUser)
     },
+
     globalData: {
         session: "",
         askUser: false,

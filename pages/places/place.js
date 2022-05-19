@@ -270,7 +270,7 @@ Page({
                 }
             }
 
-            that.getReview(() =>{
+            that.getReview(() => {
                 setTimeout(() => {
                     if (that.data.cardId > 0) {
                         var q = wx.createSelectorQuery()
@@ -286,7 +286,7 @@ Page({
             })
         })
     },
-    getReview(fnExec= ()=>{}){
+    getReview(fnExec = () => {}) {
         var that = this
         placeService.getReviews(that.data.place.id, r => {
             that.data.place = {
@@ -481,7 +481,7 @@ Page({
         var q = wx.createSelectorQuery()
         q.select('#desc').boundingClientRect()
         q.exec((restRect) => {
-            if (typeof restRect != 'undefined' && typeof restRect[0] != 'undefined' && typeof restRect[0].height != 'undefined' && restRect.length > 0) {
+            if (typeof restRect != 'undefined' && typeof restRect[0] != 'undefined' && restRect[0] != null && typeof restRect[0].height != 'undefined' && restRect.length > 0) {
                 var h = restRect[0].height
                 if (h > 200) {
                     that.setData({
@@ -616,7 +616,7 @@ Page({
         var title = that.data.place.title
         var imageUrl = that.data.place.medias[0].src
 
-        
+
         if (that.data.shareCard != '' && that.data.shareCard != null) {
             path = that.data.shareCard.path
             title = that.data.shareCard.title

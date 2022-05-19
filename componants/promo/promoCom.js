@@ -1,4 +1,3 @@
-
 var promoService = require('../../services/promoService.js')
 var userService = require('../../services/user.js')
 var app = getApp()
@@ -15,7 +14,9 @@ Component({
      * Component initial data
      */
     data: {
-
+        support: app.globalData.support,
+        showConditionModal: false,
+        showListModal: false
     },
 
     /**
@@ -46,11 +47,11 @@ Component({
         },
         qrcode() {
             promoService.getQrcode(this.data.promo.id, (u) => {
-                if (u.action == 'qrcode'){
+                if (u.action == 'qrcode') {
                     wx.previewImage({
-                      urls: [u.qrcode],
-                      current: 'current',
-                      showmenu: false
+                        urls: [u.qrcode],
+                        current: 'current',
+                        showmenu: false
                     })
                 } else if (u.action == 'pay') {
                     wx.requestPayment({
@@ -71,14 +72,49 @@ Component({
                             })
                         }
                     })
-                } else if (u.action == 'member'){
+                } else if (u.action == 'member') {
                     var pages = getCurrentPages()
                     var page = pages[pages.length - 1]
                     page.showBuyMembership()
                 }
             })
+        },
+        addStaff() {
+            var that = this
+            app.loading()
+            var url = 'object=promo&action=getAddUserQRCode&id=' + that.data.promo.id
+
+            app.callApi({
+                url,
+                success: function (res) {
+                    wx.previewImage({
+                        current: '', // 当前显示图片的http链接
+                        urls: [res.data.url]
+                    })
+                    app.loading(false)
+                }
+            })
+        },
+        showCondition() {
+            this.setData({
+                showConditionModal: true
+            })
+        },
+        payOwner() {
+            promoService.payOnwer(this.data.promo.id)
+        },
+        showList() {
+            this.setData({
+                showListModal: true
+            })
+        },
+        refund(e) {
+            var transaction = e.currentTarget.dataset.transaction
+            promoService.refund(transaction, () => {
+                app.refresh()
+            })
         }
-    }, 
+    },
     ready() {
         userService.getUser(user => {
             this.setData({

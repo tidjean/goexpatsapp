@@ -69,12 +69,12 @@
 	</form>
 </scroll-view>
 
-<modal showModal="{{showModalCitiesV}}" noClose title="Cities">
+<modal showModal="{{showModalCitiesV}}" noClose title="Cities" noPadding>
 	<view slot="content">
 		<radio-group class="block" bindchange="ChangeCity">
 			<view class="cu-list menu text-left">
-				<view class="cu-item" wx:for="{{apps}}" wx:key="*this">
-					<label class="flex justify-between align-center flex-sub">
+				<view class="cu-item" wx:for="{{apps}}" wx:key="*this" wx:if="{{item.status == 1 || user.isAdmin}}">
+					<label class="flex justify-between align-center flex-sub" >
 						<view class="flex-sub">{{item.name}}</view>
 						<radio class="round" value="{{item.api}}" checked="{{(item.api == user.city)}}"
 							color="#4878c0" class="blue"></radio>

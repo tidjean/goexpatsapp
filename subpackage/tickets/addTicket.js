@@ -189,6 +189,9 @@ Page({
         if (ticket.image == '') {
             fields.push('image')
         }
+        if (typeof ticket.expire == 'undefined' || ticket.expire == '') {
+            fields.push('Expire')
+        }
         that.data.ticket.matrices.forEach(matrice => {
             if (matrice.title == '') {
                 fields.push('title')
@@ -231,6 +234,13 @@ Page({
                 })
             })
         }
+    },
+    goExplication() {
+        var urlApi = app.globalData.urlApi
+        var domane = encodeURIComponent(urlApi + '/ticket-explain')
+        app.navigate2({
+            url: '/pages/page/iframe?url=' + domane,
+        })
     },
     goTAndC() {
         var urlApi = app.globalData.urlApi

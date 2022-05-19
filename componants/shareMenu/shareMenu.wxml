@@ -2,36 +2,36 @@
     <view class="cu-dialog" catchtap>
         <view class="cu-list menu card-menu margin-top-xl margin-bottom-xl shadow-lg radius">
             <button class="cu-item arrow btnShare" catchtap="share" wx:if="{{card.isCard}}">
+                <view class="content text-left">
+                    <text class="cuIcon-share text-green"></text>
+                    <ln class="text-grey" key="MENU_SHARE_WITH_FRIENDS"></ln>
+                </view>
+            </button>
+            <button class="cu-item arrow btnShare text-left" open-type="share" wx:else="{{card.isCard}}">
                 <view class="content">
                     <text class="cuIcon-share text-green"></text>
                     <ln class="text-grey" key="MENU_SHARE_WITH_FRIENDS"></ln>
                 </view>
             </button>
-            <button class="cu-item arrow btnShare" open-type="share" wx:else="{{card.isCard}}">
-                <view class="content">
-                    <text class="cuIcon-share text-green"></text>
-                    <ln class="text-grey" key="MENU_SHARE_WITH_FRIENDS"></ln>
-                </view>
-            </button>
-            <view class="cu-item arrow">
+            <view class="cu-item arrow text-left">
                 <view class="content" bindtap="showShareMoment" hover-class="none">
                     <image src="/pictures/menu/wechatmoment.png"></image>
                     <ln class="text-grey" key="MENU_SHARE_MOMENTS"></ln>
                 </view>
             </view>
-            <view class="cu-item arrow" bindtap="getQrcode">
+            <view class="cu-item arrow text-left" bindtap="getQrcode">
                 <view class="content">
                     <text class="cuIcon-qrcode"></text>
                     <ln class="text-grey" key="MENU_GET_QRCODE"></ln>
                 </view>
             </view>
-            <view class="cu-item arrow" wx:if="{{card.isListing}}">
+            <view class="cu-item arrow text-left" wx:if="{{card.isListing}}">
                 <navigator class="content" url="/subpackage/moment/moment?id={{card.lid}}" hover-class="none">
                     <text class="cuIcon-pic text-red"></text>
                     <ln class="text-grey" key="MENU_CREATE_POSTER"></ln>
                 </navigator>
             </view>
-            <view class="cu-item arrow" bindtap="getLink">
+            <view class="cu-item arrow text-left" bindtap="getLink">
                 <view class="content">
                     <text class="cuIcon-link text-blue"></text>
                     <ln class="text-grey" key="MENU_GET_LINK"></ln>

@@ -21,7 +21,7 @@
                 </view>
             </view>
             <bulle wx:if='{{ticket.id > 0}}'>
-                <image bindtap='gotoListing' class="deco" src='{{ticket.image}}' mode="aspectFit"></image>
+                <image bindtap='gotoListing' class="deco" src='{{ticket.image}}' mode="aspectFill"></image>
 
                 <view class="cu-list menu text-grey">
                     <view class="cu-item">
@@ -33,7 +33,9 @@
                     </view>
                     <view class="cu-item">
                         <button class="cu-btn bg-blue shadow" bindtap="ShowsearchUser" wx:if="{{isAdmin}}"><text
-                                class="cuIcon-search"> <ln key="HOME_lALA"></ln>Change User</text></button>
+                                class="cuIcon-search">
+                                <ln key="COMMON_CHANGE_OWNER"></ln>
+                            </text></button>
                         <button class="cu-btn bg-blue shadow" bindtap="edit" wx:if="{{isAdmin}}"><text
                                 class="cuIcon-edit">Edit</text></button>
                     </view>
@@ -65,8 +67,8 @@
                     <view class="bg-img" style="background-image: url({{item.qrcode}});" wx:for="{{tickets}}"
                         wx:key="*this" bindtap="showQr" data-index="{{index}}">
                         <ln class="cu-tag badge {{item.status == 1?'green':'red'}}"
-                            key="{{item.status == 1?'Good':'used'}}"></ln>
-                        <view class="titleMatrix">{{item.title}}</view>
+                            key="{{item.status == 1?'Good':(item.status == '-3')?'Refund':'Used'}}"></ln>
+                        <view class="titleMatrix padding-left">{{item.title}}</view>
                     </view>
                 </view>
             </bulle>
@@ -130,10 +132,10 @@
 
             <bulle padding wx:if="{{isAdmin}}">
                 <view class="cu-list menu text-grey">
-                    <view class="cu-item">
+                    <view class="cu-item" wx:if="{{ticket.contact.wechatid}}">
                         <ln key="TICKET_WECHAT_ID"></ln> {{ticket.contact.wechatid}}
                     </view>
-                    <view class="cu-item">
+                    <view class="cu-item" wx:if="{{ticket.contact.email}}">
                         <ln key="TICKET_EMAIL"></ln>{{ticket.contact.email}}
                     </view>
                     <view class="cu-item">
@@ -148,7 +150,9 @@
                 <view class="cu-card article no-card solids-bottom" wx:for="{{ticket.listTicket}}" wx:key="*this">
                     <view class="cu-item shadow">
                         <view class="title">
-                            <view class="text-cut">{{item.user.name}} ({{item.quantity}})
+                            <view class="text-cut">
+                                <user user="{{item.user}}"></user>
+                                NB: {{item.quantity}}
                                 <ln wx:if="{{item.status == -3}}" class="cu-tag round bg-red" key="TICKET_REFOUNDED">
                                 </ln>
                                 <ln wx:if="{{item.paid == 1}}" class="cu-tag round bg-green" key="TICKET_PAID"></ln>
@@ -165,7 +169,7 @@
                                     <button class="cu-btn round lines-red cuIcon-price" bindtap="refund"
                                         data-tid="{{item.transaction_id}}"
                                         wx:if="{{isAdmin && item.status != -3 && item.paid != 1}}">
-                                        <ln key="TICKET_REFOUND"></ln>>
+                                        <ln key="TICKET_REFOUND"></ln>
                                     </button>
                                 </view>
                             </view>

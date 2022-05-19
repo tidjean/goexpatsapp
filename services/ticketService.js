@@ -36,7 +36,7 @@ function buy(ticket) {
                                     content: 'TICKET_THANK_PURCHASE_FIND_TICKET_WALLET',
                                     showCancel: false,
                                     confirmText: "MODAL_OK",
-                                    success: function (res2) {
+                                    success: function () {
                                         app.refresh()
                                     }
                                 })
@@ -141,10 +141,10 @@ function edit(ticket, fnExec = function () {}) {
     })
 }
 
-function refound(tid, fnExec = function () {}) {
+function refund(tid, fnExec = function () {}) {
     app.loading()
     app.callApi({
-        url: 'object=ticket&action=refound&tid=' + tid,
+        url: 'object=ticket&action=refund&tid=' + tid,
         success: function (res) {
             if (res.data.success) {
                 fnExec()
@@ -232,10 +232,10 @@ function payOnwer(id, fnExec = function () {}) {
     })
 }
 
-function changeOwner(tid, uid, matrix, fnExec = function () {}) {
+function changeOwner(tid, uid, fnExec = function () {}) {
     app.loading()
     app.callApi({
-        url: 'object=ticket&action=changeOwner&tid=' + tid + '&uid=' + uid + '&matrix=' + matrix,
+        url: 'object=ticket&action=changeOwner&tid=' + tid + '&uid=' + uid,
         success: function (res) {
             if (res.data.success) {
                 fnExec()
@@ -325,7 +325,7 @@ function getUserTickets(id, fnExec = () => {}) {
 
 module.exports.buy = buy
 module.exports.save = save
-module.exports.refound = refound
+module.exports.refund = refund
 module.exports.payOnwer = payOnwer
 module.exports.changeOwner = changeOwner
 module.exports.get = get

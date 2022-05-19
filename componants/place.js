@@ -1,5 +1,5 @@
 // componants/place.js
-var user = require('../services/user.js')
+var userService = require('../services/user.js')
 var listingService = require('../services/listingService.js')
 var app = getApp()
 
@@ -26,6 +26,7 @@ Component({
     data: {
         vote: {},
         showShareMenu: false,
+        user: {},
         card: {
             isCard: true,
             path: '',
@@ -64,7 +65,7 @@ Component({
                 listing_id: event.currentTarget.dataset.id,
                 master_id: this.data.vote.id
             }
-            user.getUser(function (userData) {
+            userService.getUser(function (userData) {
 
                 if (userData.account == 'noregistered' || userData.account == 'noPermission') {
                     app.showModal({
@@ -141,5 +142,12 @@ Component({
                 card: that.data.card
             })
         },
+    },
+    ready() {
+        userService.getUser(user => {
+            this.setData({
+                user
+            })
+        })
     }
 })
