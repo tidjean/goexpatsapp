@@ -12,7 +12,7 @@
     "wxapplibVersion": "2.19.6",
     "openid": "o6zAJs5PbXZKgV8Ded5zgFi-7Atk",
     "entry": {
-      "path": "subpackage/addListing/addListing",
+      "path": "subpackage_admin/addListing/addListing",
       "query": "type=place",
       "scene": 1001
     },
@@ -35,7 +35,7 @@
       "tagName": "",
       "command": "scroll",
       "target": "/",
-      "path": "subpackage/addListing/addListing",
+      "path": "subpackage_admin/addListing/addListing",
       "eventData": {
         "scrollDetail": {
           "scrollTop": 581.5,
@@ -153,7 +153,7 @@
       "command": "tap",
       "target": "/view/form/view[2]/modal/view/view/view[2]/view/radio-group/view/view[6]/label/view",
       "value": null,
-      "path": "subpackage/addListing/addListing",
+      "path": "subpackage_admin/addListing/addListing",
       "text": "Culture Art",
       "eventData": {
         "detail": {},

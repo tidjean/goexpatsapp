@@ -1,5 +1,5 @@
 var app = getApp()
-var userService = require('../../services/user.js')
+var userService = require('./user.js')
 
 function getMaxnb_views(fnExec = function () {}) {
     app.callApi({

@@ -1,5 +1,5 @@
 var app = getApp()
-var user = require('../../services/user.js')
+var user = require('./user.js')
 
 function getConversations(fnExec = function () {}) {
     user.getUser(function (userData) {

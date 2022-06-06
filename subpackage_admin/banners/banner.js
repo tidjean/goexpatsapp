@@ -1,4 +1,4 @@
-var galleryService = require('../services/galleryService')
+var galleryService = require('../../services/galleryService')
 var userService = require('../../services/user.js')
 var listingService = require('../../services/listingService.js')
 import {
@@ -29,17 +29,16 @@ Page({
             },
             valueTime: ''
         },
-        cities: app.globalData.appGoexpats,
+        cities: [],
     },
 
     initChart(canvas, width, height, dpr) {
         var that = this
-        console.log(canvas)
         var m = that.data.banner.periods[that.data.periodIndex].data[that.data.currentMonth]
         chart = echarts.init(canvas, null, {
             width: width,
             height: height,
-            devicePixelRatio: dpr // new
+            devicePixelRatio: dpr
         });
         canvas.setChart(chart);
 
@@ -301,7 +300,7 @@ Page({
     },
 
     hireDesigner() {
-        var messageService = require('../services/messageService.js')
+        var messageService = require('../../services/messageService.js')
         messageService.sendMessage(app.globalData.support, "Hello, I would like to know more about design service for a banner", () => {
             app.navigate2({
                 url: '/subpackage/messages/message?uid=' + app.globalData.support
@@ -613,11 +612,25 @@ Page({
             galleryService.getBanner(options.id, banner => {
 
                 // check the cities box
-                that.data.cities.forEach((city, i) => {
-                    if (banner.cities.includes(city.api) !== false) {
-                        that.data.cities[i]['checked'] = true
+                var that = this
+                var data = {
+                    object: 'content',
+                    action: 'getCities',
+                    fnExec: res => {
+                        that.setData({
+                            cities: res,
+                        })
+                        that.data.cities.forEach((city, i) => {
+                            if (banner.cities.includes(city.api) !== false) {
+                                that.data.cities[i]['checked'] = true
+                            }
+                        });
+                        that.setData({
+                            cities: res,
+                        })
                     }
-                });
+                }
+                app.apiCall(data)
 
                 that.setData({
                     isAdmin: userData.isAdmin,

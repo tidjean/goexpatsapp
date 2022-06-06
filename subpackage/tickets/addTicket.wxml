@@ -81,11 +81,11 @@
                 <textarea rows="3" class="padding" placeholder="{{ln.TICKET_WRITE_HERE}}" value="{{item.conditions}}"
                     data-field="conditions" data-index="{{index}}" bindinput="onChangeMatrix" wx:if="{{!calendar}}" />
             </view>
-            <view class="cu-form-group">
+            <view class="cu-form-group" wx:if="{{ticket.matrices.length > 1}}">
                 <input placeholder="{{ln.TICKET_QTY_TOTAL}}" value="{{item.quantity}}" data-field="quantity"
                     data-index="{{index}}" bindinput="onChangeMatrix" type="number"></input>
             </view>
-            <view class="cu-form-group" bindtap="openCalendar" data-index="{{index}}">
+            <view class="cu-form-group" bindtap="openCalendar" data-index="{{index}}" wx:if="{{ticket.matrices.length > 1}}">
                 <input placeholder="{{ln.TICKET_INPUT_EXPIRE_DATE}}" disabled value="{{item.expire}}"></input>
                 <text class="cuIcon-calendar text-gray"></text>
             </view>

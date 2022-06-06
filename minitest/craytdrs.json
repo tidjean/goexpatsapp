@@ -100,7 +100,7 @@
       "target": "input.text-left",
       "value": "loft",
       "childName": "input",
-      "path": "subpackage/addListing/addListing",
+      "path": "subpackage_admin/addListing/addListing",
       "text": "",
       "eventData": {},
       "targetCandidates": [
@@ -119,7 +119,7 @@
       "target": "/view/bulle[2]/view[2]/view[1]/view/view[2]/view[3]/view[2]/text",
       "value": null,
       "childName": "main",
-      "path": "subpackage/addListing/addListing",
+      "path": "subpackage_admin/addListing/addListing",
       "text": "Le Loft",
       "eventData": {
         "detail": {},
@@ -150,7 +150,7 @@
       "tagName": "",
       "command": "scroll",
       "target": "/",
-      "path": "subpackage/addListing/addListing",
+      "path": "subpackage_admin/addListing/addListing",
       "eventData": {
         "scrollDetail": {
           "scrollTop": 110,
@@ -168,7 +168,7 @@
       "tagName": "",
       "command": "scroll",
       "target": "/",
-      "path": "subpackage/addListing/addListing",
+      "path": "subpackage_admin/addListing/addListing",
       "eventData": {
         "scrollDetail": {
           "scrollTop": 111,
@@ -188,7 +188,7 @@
       "target": "/view/form/bulle/view[2]/view[1]/input",
       "value": "ioui",
       "childName": "input",
-      "path": "subpackage/addListing/addListing",
+      "path": "subpackage_admin/addListing/addListing",
       "text": "",
       "eventData": {},
       "targetCandidates": [
@@ -204,7 +204,7 @@
       "tagName": "",
       "command": "scroll",
       "target": "/",
-      "path": "subpackage/addListing/addListing",
+      "path": "subpackage_admin/addListing/addListing",
       "eventData": {
         "scrollDetail": {
           "scrollTop": 405,
@@ -232,7 +232,7 @@
           ]
         }
       },
-      "path": "subpackage/addListing/addListing",
+      "path": "subpackage_admin/addListing/addListing",
       "text": "\n",
       "eventData": {
         "detail": {},
@@ -276,7 +276,7 @@
           ]
         }
       },
-      "path": "subpackage/addListing/addListing",
+      "path": "subpackage_admin/addListing/addListing",
       "text": "\n",
       "eventData": {
         "detail": {},
@@ -310,7 +310,7 @@
       "tagName": "",
       "command": "scroll",
       "target": "/",
-      "path": "subpackage/addListing/addListing",
+      "path": "subpackage_admin/addListing/addListing",
       "eventData": {
         "scrollDetail": {
           "scrollTop": 873.5,
@@ -329,7 +329,7 @@
       "command": "tap",
       "target": "text.cuIcon-calendar.text-gray",
       "value": null,
-      "path": "subpackage/addListing/addListing",
+      "path": "subpackage_admin/addListing/addListing",
       "text": "",
       "eventData": {
         "detail": {},
@@ -364,7 +364,7 @@
       "target": "/view/form/view[2]/wux-calendar/wux-popup/view/wux-animation-group/view/view/view[2]/view/view/view[2]/view[2]/view/view[2]/view[3]/view[5]/text",
       "value": null,
       "childName": "main",
-      "path": "subpackage/addListing/addListing",
+      "path": "subpackage_admin/addListing/addListing",
       "text": "18",
       "eventData": {
         "detail": {},
@@ -397,7 +397,7 @@
       "target": "/view/form/view[2]/bulle/view[2]/view[2]/input",
       "value": "1111",
       "childName": "input",
-      "path": "subpackage/addListing/addListing",
+      "path": "subpackage_admin/addListing/addListing",
       "text": "",
       "eventData": {},
       "targetCandidates": [
@@ -415,7 +415,7 @@
       "target": "/view/form/view[3]/button/ln/text",
       "value": null,
       "childName": "main",
-      "path": "subpackage/addListing/addListing",
+      "path": "subpackage_admin/addListing/addListing",
       "text": "Next",
       "eventData": {
         "detail": {},
@@ -448,7 +448,7 @@
       "target": "/view/form/view[3]/button/ln/text",
       "value": null,
       "childName": "main",
-      "path": "subpackage/addListing/addListing",
+      "path": "subpackage_admin/addListing/addListing",
       "text": "Next",
       "eventData": {
         "detail": {},
@@ -480,7 +480,7 @@
       "command": "tap",
       "target": "button.cu-btn.round.bg-blue.response",
       "value": null,
-      "path": "subpackage/addListing/event1",
+      "path": "subpackage_admin/addListing/event1",
       "text": "Next",
       "eventData": {
         "detail": {},

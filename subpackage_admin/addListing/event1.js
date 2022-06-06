@@ -1,5 +1,5 @@
-var placeService = require('../../services/placeService.js')
 var app = getApp()
+var eventService = require('../../services/eventService.js')
 
 Page({
 
@@ -7,17 +7,13 @@ Page({
      * Page initial data
      */
     data: {
-        s: {},
         ln: {
-
-            pyName: "ADDLISTING_PY_NAME",
-            cnName: "ADDLISTING_CN_NAME",
+            contact: "ADDLISTING_CONTACT",
             phone: "ADDLISTING_PHONE",
+            email: "ADDLISTING_EMAIL",
             wechat: "ADDLISTING_WECHAT",
             web: "ADDLISTING_WEB",
-            email: "ADDLISTING_EMAIL",
-            workingHours: "ADDLISTING_WORKING_HOURS",
-            back: "COMMON_BACK"
+            back: "COMMON_BACK",
         },
         showButton: true
     },
@@ -27,32 +23,29 @@ Page({
         s[e.currentTarget.dataset.name] = e.detail.value
         wx.setStorageSync('dataPost', s)
     },
-    validPlace3: function () {
-        var that = this
+    validEvent3: function () {
         this.setData({
             showButton: false
         })
-
-        var tmplIds = [
-            app.globalData.subscription['accept'],
+        var tmplIds = [app.globalData.subscription['accept'],
             app.globalData.subscription['reject'],
             app.globalData.subscription['message']
         ]
-        
+
         wx.requestSubscribeMessage({
             tmplIds,
             complete: function () {
-
-                if (typeof that.data.s.id != 'undefined' && that.data.s.id > 0) {
-                    placeService.edit(() => {
+                var s = wx.getStorageSync('dataPost')
+                if (typeof s.id != 'undefined' && s.id > 0) {
+                    eventService.edit(() => {
                         wx.reLaunch({
-                            url: '/subpackage/addListing/marketing?type=place&id=' + that.data.s.id
+                            url: '/subpackage_admin/addListing/marketing?type=event&id=' + s.id
                         })
                     })
                 } else {
-                    placeService.add(r => {
+                    eventService.add((r) => {
                         wx.reLaunch({
-                            url: '/subpackage/addListing/marketing?type=place&id=' + r.id
+                            url: '/subpackage_admin/addListing/marketing?type=event&id=' + r.obj.id
                         })
                     })
                 }
@@ -64,7 +57,6 @@ Page({
             delta: 1,
         })
     },
-
     /**
      * Lifecycle function--Called when page load
      */
@@ -74,7 +66,7 @@ Page({
         app.onLoad()
 
         var s = wx.getStorageSync('dataPost')
-        that.setData({
+        this.setData({
             s
         })
     },
@@ -82,49 +74,35 @@ Page({
     /**
      * Lifecycle function--Called when page is initially rendered
      */
-    onReady: function () {
-
-    },
+    onReady: function () {},
 
     /**
      * Lifecycle function--Called when page show
      */
-    onShow: function () {
-
-    },
+    onShow: function () {},
 
     /**
      * Lifecycle function--Called when page hide
      */
-    onHide: function () {
-
-    },
+    onHide: function () {},
 
     /**
      * Lifecycle function--Called when page unload
      */
-    onUnload: function () {
-
-    },
+    onUnload: function () {},
 
     /**
      * Page event handler function--Called when user drop down
      */
-    onPullDownRefresh: function () {
-
-    },
+    onPullDownRefresh: function () {},
 
     /**
      * Called when page reach bottom
      */
-    onReachBottom: function () {
-
-    },
+    onReachBottom: function () {},
 
     /**
      * Called when user click on the top right corner to share
      */
-    onShareAppMessage: function () {
-
-    }
+    onShareAppMessage: function () {}
 })

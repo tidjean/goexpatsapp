@@ -1,5 +1,4 @@
-var user = require('../../services/user.js')
-var classifiedService = require('../../services/classifiedService.js')
+var placeService = require('../../services/placeService.js')
 var app = getApp()
 
 Page({
@@ -8,21 +7,64 @@ Page({
      * Page initial data
      */
     data: {
+        s: {},
         ln: {
-            contact: "ADDLISTING_CONTACT",
+
+            pyName: "ADDLISTING_PY_NAME",
+            cnName: "ADDLISTING_CN_NAME",
             phone: "ADDLISTING_PHONE",
-            email: "ADDLISTING_EMAIL",
             wechat: "ADDLISTING_WECHAT",
             web: "ADDLISTING_WEB",
+            email: "ADDLISTING_EMAIL",
+            workingHours: "ADDLISTING_WORKING_HOURS",
             back: "COMMON_BACK"
         },
         showButton: true
     },
+
     inputChange(e) {
         var s = wx.getStorageSync('dataPost')
         s[e.currentTarget.dataset.name] = e.detail.value
         wx.setStorageSync('dataPost', s)
     },
+    validPlace3: function () {
+        var that = this
+        this.setData({
+            showButton: false
+        })
+
+        var tmplIds = [
+            app.globalData.subscription['accept'],
+            app.globalData.subscription['reject'],
+            app.globalData.subscription['message']
+        ]
+        
+        wx.requestSubscribeMessage({
+            tmplIds,
+            complete: function () {
+
+                if (typeof that.data.s.id != 'undefined' && that.data.s.id > 0) {
+                    placeService.edit(() => {
+                        wx.reLaunch({
+                            url: '/subpackage_admin/addListing/marketing?type=place&id=' + that.data.s.id
+                        })
+                    })
+                } else {
+                    placeService.add(r => {
+                        wx.reLaunch({
+                            url: '/subpackage_admin/addListing/marketing?type=place&id=' + r.id
+                        })
+                    })
+                }
+            }
+        })
+    },
+    back() {
+        wx.navigateBack({
+            delta: 1,
+        })
+    },
+
     /**
      * Lifecycle function--Called when page load
      */
@@ -32,47 +74,8 @@ Page({
         app.onLoad()
 
         var s = wx.getStorageSync('dataPost')
-        app.loading()
-        if (typeof s.contactInfoDl == 'undefined' && typeof s.id == 'undefined') {
-            user.getCOntactClassfied(ret => {
-                s = Object.assign(s, ret)
-                s.contactInfoDl = true
-                that.setData({
-                    s
-                })
-                wx.setStorageSync('dataPost', s)
-            })
-        } else {
-            app.loading(false)
-            that.setData({
-                s
-            })
-        }
-    },
-
-    submit: function (e) {
-        app.loading()
-        var that = this
         that.setData({
-            showButton: false
-        })
-        if (typeof that.data.s.id != 'undefined' && that.data.s.id > 0) {
-            classifiedService.edit(() => {
-                wx.reLaunch({
-                    url: '/subpackage/addListing/marketing?type=classified&id=' + that.data.s.id
-                })
-            })
-        } else {
-            classifiedService.add(r => {
-                wx.reLaunch({
-                    url: '/subpackage/addListing/marketing?type=classified&id=' + r.id
-                })
-            })
-        }
-    },
-    back() {
-        wx.navigateBack({
-            delta: 1,
+            s
         })
     },
 

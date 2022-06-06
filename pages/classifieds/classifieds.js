@@ -20,11 +20,11 @@ Page({
             s.type = 'sell'
             wx.setStorageSync('dataPost', s)
             wx.reLaunch({
-                url: '/subpackage/addListing/addListing?type=sell'
+                url: '/subpackage_admin/addListing/addListing?type=sell'
             })
         } else {
             wx.reLaunch({
-                url: '/subpackage/addListing/addListing?type=classified'
+                url: '/subpackage_admin/addListing/addListing?type=classified'
             })
         }
     },

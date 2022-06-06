@@ -17,7 +17,7 @@ Page({
     },
     addReview: function () {
         wx.reLaunch({
-            url: '/subpackage/addListing/addListing?type=review'
+            url: '/subpackage_admin/addListing/addListing?type=review'
         })
     },
     /**

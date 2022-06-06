@@ -22,7 +22,12 @@
 
         <scroll-view scroll-x class="menu margin-bottom bg-white text-gray padding-tb-sm">
 
-            <navigator open-type="redirect" class="menu-item" url="/subpackage/account/content?content=favorite"
+            <navigator open-type="redirect" class="menu-item" url="/subpackage/tickets/tickets" hover-class="none"
+                wx:if="{{nbTickets > 0}}">
+                <view class="cuIcon-ticket text-blue icon"></view>
+                <ln class="" key="MENU_TICKETS"></ln>
+            </navigator>
+            <navigator open-type="redirect" class="menu-item" url="/subpackage_admin/account/content?content=favorite"
                 hover-class="none">
                 <view class="cuIcon-favorfill text-yellow icon"></view>
                 <ln class="" key="MENU_MY_FAVOTRIES_SHORT"></ln>
@@ -66,6 +71,11 @@
                 hover-class="none">
                 <view class="peterIcon-roommate icon text-red"></view>
                 <ln key="MENU_ROOMATE"></ln>
+            </navigator>
+            <navigator open-type="redirect" class="menu-item" url="/subpackage/tickets/tickets" hover-class="none"
+                wx:if="{{nbTickets == 0}}">
+                <view class="cuIcon-ticket text-blue icon"></view>
+                <ln class="" key="MENU_TICKETS"></ln>
             </navigator>
         </scroll-view>
 
@@ -125,10 +135,10 @@
                 <view>
                     <swiper class="bg-gray swiperPromo" indicator-dots circular autoplay="true" interval="5000"
                         duration="500" bindchange="cardSwiper" indicator-color="#8799a3"
-                        indicator-active-color="#0081ff" snap-to-edge>
+                        indicator-active-color="#0081ff" snap-to-edge style="height: {{promoHeight}}px;">
                         <swiper-item wx:for="{{promos}}" wx:key="id" class="{{cardCur==index?'cur':''}}">
                             <view class="bg-gray">
-                                <promo promo="{{item}}" home>
+                                <promo class="promo" promo="{{item}}" home>
                                 </promo>
                             </view>
                         </swiper-item>

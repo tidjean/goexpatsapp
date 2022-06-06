@@ -103,7 +103,7 @@ Page({
                 var s = wx.getStorageSync('dataPost')
                 reviewService.postReview(s, id => {
                     wx.reLaunch({
-                        url: '/subpackage/addListing/marketing?type=review&id=' + id
+                        url: '/subpackage_admin/addListing/marketing?type=review&id=' + id
                     })
                 })
                 // } else if (s.type == 'article') {
@@ -913,7 +913,6 @@ Page({
         })
     },
     search(e) {
-        console.log(e)
         var that = this
         var timesearch = Date.now()
         that.setData({
@@ -971,7 +970,7 @@ Page({
     },
     createPlace() {
         app.navigate2({
-            url: "/subpackage/addListing/addListing?type=place"
+            url: "/subpackage_admin/addListing/addListing?type=place"
         })
     },
     editWechatAd(e) {
@@ -1161,7 +1160,6 @@ Page({
                                         itemsCalendar: that.data.itemsCalendar
                                     })
 
-                                    var d = new Date()
                                     var d1 = new Date(s.jr_eventday)
                                     that.data.calendar.jr_eventday = [d1.getTime()]
 

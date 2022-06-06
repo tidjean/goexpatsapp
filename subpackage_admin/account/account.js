@@ -1,4 +1,4 @@
-// subpackage/account/account.js
+// subpackage_admin/account/account.js
 var user = require('../../services/user.js')
 
 var app = getApp()
@@ -19,7 +19,7 @@ Page({
         var that = this
         user.createAccount(function (userData) {
             wx.redirectTo({
-                url: '/subpackage/account/account'
+                url: '/subpackage_admin/account/account'
             })
         })
     },

@@ -417,7 +417,7 @@ Page({
     },
     promote() {
         app.navigate2({
-            url: '/subpackage/addListing/marketing?m=1&id=' + this.data.event.id
+            url: '/subpackage_admin/addListing/marketing?m=1&id=' + this.data.event.id
         })
     },
     publish() {

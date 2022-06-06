@@ -201,12 +201,12 @@ Page({
     },
     createPlace() {
         wx.reLaunch({
-            url: "/subpackage/addListing/addListing?type=place"
+            url: "/subpackage_admin/addListing/addListing?type=place"
         })
     },
     createEvent() {
         wx.reLaunch({
-            url: "/subpackage/addListing/addListing?type=event"
+            url: "/subpackage_admin/addListing/addListing?type=event"
         })
     },
     addPicture() {

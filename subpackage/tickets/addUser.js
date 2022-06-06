@@ -26,7 +26,7 @@ Page({
                     success: function (res) {
                         if (res.confirm) {
                             wx.redirectTo({
-                                url: '/subpackage/account/account'
+                                url: '/subpackage_admin/account/account'
                             })
                         }
                     }

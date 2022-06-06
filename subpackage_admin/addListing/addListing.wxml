@@ -36,7 +36,7 @@
                     <view class="search-form round">
                         <text class="cuIcon-search"></text>
                         <input type="text" class="text-left" placeholder="Search" confirm-type="search"
-                            bindinput="search" bindconfirm="search" focus="{{displayContent}}">
+                            bindconfirm="search" focus="{{displayContent}}">
                         <image wx:if="{{searching}}" src='/pictures/loader2.svg' class='eventLoading' mode='aspectFit'>
                         </image>
                         </input>

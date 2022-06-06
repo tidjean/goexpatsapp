@@ -9,7 +9,6 @@ Component({
      */
     properties: {
         art: Object,
-        vote: Object,
         noaction: {
             type: Boolean,
             default: false
@@ -77,7 +76,7 @@ Component({
                         success: function (res) {
                             if (res.confirm) {
                                 app.navigate2({
-                                    url: '/subpackage/account/account',
+                                    url: '/subpackage_admin/account/account',
                                 })
                             }
                         },

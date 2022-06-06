@@ -142,7 +142,7 @@ Page({
             timesearch
         })
         listingService.search(e.detail.value, results => {
-            if (that.data.user.isAdmin) {
+            if (that.data.user.isAdmin || user.isCityManager) {
                 var r = results['places'].concat(results['events'])
             } else {
                 var r = results['events']
@@ -170,12 +170,12 @@ Page({
     },
     createPlace() {
         wx.reLaunch({
-            url: "/subpackage/addListing/addListing?type=place"
+            url: "/subpackage_admin/addListing/addListing?type=place"
         })
     },
     createEvent() {
         wx.reLaunch({
-            url: "/subpackage/addListing/addListing?type=event"
+            url: "/subpackage_admin/addListing/addListing?type=event"
         })
     },
     formSubmit() {

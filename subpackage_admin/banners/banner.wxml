@@ -209,7 +209,7 @@
         </view>
         <view class="cu-form-group" wx:if="{{isAdmin}}">
             <input placeholder='External Article' data-name='article' value="{{banner.article}}"
-                bindinput="change"></input>
+            bindblur="change"></input>
             <navigator url="/pages/page/iframe?url=https://tianjin.goexpats.com">
                 <text class="cuIcon-question text-blue" bindtap="showModalArticleFn"></text>
             </navigator>
@@ -241,10 +241,10 @@
                         <view class="cu-item" wx:for="{{results}}" wx:key="*this" catchtap="selectListing"
                             data-val="{{item}}">
                             <view class="cu-avatar radius margin-left"
-                                style="background-image:url({{item.medias[0]}});">
+                                style="background-image:url({{item.medias[0].src}})">
                             </view>
                             <view class="content">
-                                <text class="text-gray"> {{item.title}}</text>
+                                <text class="text-gray">{{item.title}}</text>
                             </view>
                         </view>
                         <view wx:if="{{!results || results.length == 0}}" class="cu-item">
@@ -266,7 +266,7 @@
                 <!-- </view> -->
             </view>
             <view class="cu-item solid-top" wx:if="{{banner.link.title}}">
-                <view class="cu-avatar radius" style="background-image:url({{banner.link.medias[0]}});">
+                <view class="cu-avatar radius" style="background-image:url({{banner.link.medias[0].src}});">
                 </view>
                 <view class="content">
                     <text class="text-grey">{{banner.link.title}}</text>

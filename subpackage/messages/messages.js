@@ -1,4 +1,4 @@
-var messageService = require('../services/messageService.js')
+var messageService = require('../../services/messageService.js')
 var app = getApp()
 
 Page({

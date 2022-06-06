@@ -1,5 +1,5 @@
 var app = getApp()
-var galleryService = require('../services/galleryService.js')
+var galleryService = require('../../services/galleryService.js')
 var userService = require('../../services/user.js')
 
 import {
@@ -66,7 +66,7 @@ Page({
     },
     addBanner() {
         app.navigate2({
-            url: "/subpackage/banners/newAd?lid=" + this.data.id
+            url: "/subpackage_admin/banners/newAd?lid=" + this.data.id
         })
     },
     onClose() {
@@ -142,7 +142,7 @@ Page({
                                         title: 'title',
                                         success: () => {
                                             app.navigate2({
-                                                url: '/subpackage/addListing/marketing?id='.that.data.id
+                                                url: '/subpackage_admin/addListing/marketing?id='.that.data.id
                                             })
                                         },
                                     })
@@ -169,12 +169,12 @@ Page({
             if (!that.data.isAdmin) {
                 galleryService.buy(r.pid, () => {
                     wx.reLaunch({
-                        url: '/subpackage/banners/banner?id=' + r.aid
+                        url: '/subpackage_admin/banners/banner?id=' + r.aid
                     })
                 })
             } else {
                 wx.reLaunch({
-                    url: '/subpackage/banners/banner?id=' + r.aid
+                    url: '/subpackage_admin/banners/banner?id=' + r.aid
                 })
             }
         })
@@ -204,7 +204,7 @@ Page({
                                 urls: [app.globalData.urlApi + 'components/com_goexpatsapi/dist/pictures/mike_' + api.api + '.png'],
                                 success() {
                                     wx.reLaunch({
-                                        url: '/subpackage/banners/banner?id=' + r.aid
+                                        url: '/subpackage_admin/banners/banner?id=' + r.aid
                                     })
                                 }
                             })
@@ -213,7 +213,7 @@ Page({
                 })
             } else {
                 wx.reLaunch({
-                    url: '/subpackage/banners/banner?id=' + r.aid
+                    url: '/subpackage_admin/banners/banner?id=' + r.aid
                 })
             }
         })

@@ -20,10 +20,10 @@ Page({
                 url = '/subpackage/tickets/ticket?mid=' + e.currentTarget.dataset.id
                 break;
             case 'banner':
-                url = '/subpackage/banners/banner?id=' + e.currentTarget.dataset.id
+                url = '/subpackage_admin/banners/banner?id=' + e.currentTarget.dataset.id
                 break;
             case 'account':
-                url = '/subpackage/account/editProfile'
+                url = '/subpackage_admin/account/editProfile'
                 break;
             default:
                 url = '../../pages/page/go?id=' + e.currentTarget.dataset.id

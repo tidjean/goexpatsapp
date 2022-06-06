@@ -53,7 +53,7 @@ Page({
     },
     goAccount() {
         app.navigate2({
-            url: '/subpackage/account/account',
+            url: '/subpackage_admin/account/account',
         })
     },
     showMenu() {

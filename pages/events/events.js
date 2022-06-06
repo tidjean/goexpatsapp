@@ -33,7 +33,7 @@ Page({
     },
     addEvent: function () {
         wx.reLaunch({
-            url: '/subpackage/addListing/addListing?type=event'
+            url: '/subpackage_admin/addListing/addListing?type=event'
         })
     },
     /**

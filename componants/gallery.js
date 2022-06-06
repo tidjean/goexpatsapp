@@ -76,14 +76,14 @@ Component({
             userService.getUser(userData => {
                 if (userData.isAdmin) {
                     app.navigate2({
-                        url: "/subpackage/banners/banner?id=" + that.data.gal.id
+                        url: "/subpackage_admin/banners/banner?id=" + that.data.gal.id
                     })
                 }
             })
         },
         addBanner() {
             app.navigate2({
-                url: "/subpackage/addListing/marketing?m=1"
+                url: "/subpackage_admin/addListing/marketing?m=1"
             })
         },
     },

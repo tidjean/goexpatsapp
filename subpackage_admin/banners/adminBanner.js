@@ -1,4 +1,4 @@
-var galleryService = require('../services/galleryService')
+var galleryService = require('../../services/galleryService')
 var userService = require('../../services/user.js')
 
 Page({
@@ -7,7 +7,7 @@ Page({
      * Page initial data
      */
     data: {
-
+        banners:[]
     },
 
     /**

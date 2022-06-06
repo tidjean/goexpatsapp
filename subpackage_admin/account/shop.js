@@ -1,6 +1,6 @@
 var classifiedService = require('../../services/classifiedService.js')
 var user = require('../../services/user.js')
-var messageService = require('../services/messageService.js')
+var messageService = require('../../services/messageService.js')
 var app = getApp()
 
 
@@ -101,7 +101,7 @@ Page({
                         success: (result) => {
                             if (result.confirm) {
                                 wx.redirectTo({
-                                    url: '/subpackage/addListing/addListing?type=sell'
+                                    url: '/subpackage_admin/addListing/addListing?type=sell'
                                 })
                             }
                         },

@@ -71,7 +71,7 @@ Component({
         edit() {
             var that = this
             app.navigate2({
-                url: '/subpackage/addListing/addListing?review=' + that.data.art.isReview + '&rid=' + that.data.art.id,
+                url: '/subpackage_admin/addListing/addListing?review=' + that.data.art.isReview + '&rid=' + that.data.art.id,
             })
         },
 

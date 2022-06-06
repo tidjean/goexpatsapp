@@ -73,16 +73,16 @@
                 </view>
             </bulle>
 
-            <bulle wx:for="{{ticket.matrices}}" wx:key="mid" title1="{{item.title}}">
+            <bulle wx:for="{{ticket.matrices}}" wx:key="mid" title1="{{item.title}}" wx:if="{{item.canAdd}}">
                 <view class="cu-list menu text-grey">
                     <view class="cu-item" wx:if="{{item.conditions}}">
                         <text class="padding-bottom-sm">
                             {{item.conditions}}
                         </text>
                     </view>
-                    <view class="cu-item">
-                        <ln key="TICKET_EXPIRE_DATE"></ln> {{ticket.expire}}
-                    </view>
+                    <view class="cu-item" wx:if="{{item.expire}}">
+                        <ln key="TICKET_MATRIX_EXPIRE_DATE"></ln> {{item.expire}}
+                    </view> 
                     <view class="cu-item" wx:if="{{item.price}}">
                         <ln key="TICKET_PRICE"></ln> ¥{{item.price}}
                     </view>
@@ -91,7 +91,7 @@
                         <ln wx:if="{{ticket.left == 0}}" key="TICKET_SOLD_OUT"></ln>
                         <text wx:else>{{item.left}}</text>
                     </view>
-                    <view class="cu-item text-center justify-center">
+                    <view  wx:if="{{item.status}}" class="cu-item text-center justify-center">
                         <view class="addLess">
                             <button class="cu-btn {{item.nb >0?'lines-blue':''}}" bindtap="lessNb"
                                 data-index="{{index}}">-</button>

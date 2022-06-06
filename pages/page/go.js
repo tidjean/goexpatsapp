@@ -63,7 +63,7 @@ Page({
                     },
                     fail: function () {
                         wx.redirectTo({
-                            url: '/subpackage/account/account'
+                            url: '/subpackage_admin/account/account'
                         })
                     },
                     complete: function (res) {},

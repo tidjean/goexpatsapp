@@ -121,7 +121,7 @@ App({
         var url = ''
         switch (res.path) {
             case 'subpackage/reviews/review_post':
-                url = '/subpackage/addListing/addListing?review&id=' + res.query.id
+                url = '/subpackage_admin/addListing/addListing?review&id=' + res.query.id
                 break;
             case 'pages/howto/howto':
                 url = '/pages/arts/arts?type=1'

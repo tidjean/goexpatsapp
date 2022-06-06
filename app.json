@@ -19,11 +19,30 @@
             "name": "sub",
             "root": "subpackage",
             "pages": [
+                "gallery/gallery",
+                "messages/message",
+                "messages/messages",
+                "moment/moment",
+                "reviews/reviews",
+                "search/search",
+                "tickets/addUser",
+                "tickets/addTicket",
+                "tickets/ticket",
+                "tickets/tickets",
+                "promo/addPromo",
+                "promo/promos"
+            ]
+        },
+        {
+            "name": "admin",
+            "root": "subpackage_admin",
+            "pages": [
                 "account/account",
                 "account/content",
                 "account/editProfile",
                 "account/notifications",
                 "account/shop",
+                "addListing/article",
                 "addListing/addListing",
                 "addListing/classified2",
                 "addListing/event1",
@@ -33,22 +52,9 @@
                 "banners/banner",
                 "banners/banners",
                 "banners/newAd",
-                "gallery/gallery",
-                "messages/message",
-                "messages/messages",
                 "moderation/moderation",
-                "moment/moment",
-                "reviews/reviews",
-                "search/search",
-                "tickets/addUser",
-                "tickets/addTicket",
                 "scan/scan",
-                "tickets/ticket",
-                "tickets/tickets",
-                "addListing/article",
-                "statListing/statListing",
-                "promo/addPromo",
-                "promo/promos"
+                "statListing/statListing"
             ]
         }
     ],

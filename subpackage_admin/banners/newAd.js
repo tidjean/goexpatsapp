@@ -1,10 +1,10 @@
 import {
     $wuxCalendar
 } from '../../dist/index'
-import * as echarts from '../../subpackage/ec-canvas/echarts'
+import * as echarts from '../../subpackage_admin/ec-canvas/echarts'
 
 var app = getApp()
-var galleryService = require('../services/galleryService')
+var galleryService = require('../../services/galleryService')
 var listingService = require('../../services/listingService.js')
 var userService = require('../../services/user.js')
 let chart
@@ -27,7 +27,7 @@ Page({
                 dayNamesShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
             },
         },
-        cities: app.globalData.appGoexpats,
+        cities: [],
         citiesSelected: []
     },
     change(e) {
@@ -237,7 +237,7 @@ Page({
         var that = this
 
         var message = ''
-        if (typeof that.data.a.link == 'undefined' && (typeof that.data.a.appid == 'undefined' || that.data.a.appid == '')) {
+        if (typeof that.data.a.link == 'undefined' && (typeof that.data.a.article == 'undefined' || that.data.a.article == '') &&(typeof that.data.a.appid == 'undefined' || that.data.a.appid == '')) {
             message = "Select a content to link your banner."
         }
 
@@ -309,11 +309,18 @@ Page({
         return chart;
     },
     hireDesigner() {
-        var messageService = require('../services/messageService.js')
+        var messageService = require('../../services/messageService.js')
         messageService.sendMessage(app.globalData.support, "Hello, I would like to know more about design service for a banner", () => {
             app.navigate2({
                 url: '/subpackage/messages/message?uid=' + app.globalData.support
             })
+        })
+    },
+    checkboxCity(e) {
+        var that = this
+        that.data.a.city = e.detail.value.join(', ')
+        that.setData({
+            a: that.data.a
         })
     },
     /**
@@ -364,6 +371,18 @@ Page({
                 })
             }
         })
+
+        var that = this
+        var data = {
+            object: 'content',
+            action: 'getCities',
+            fnExec: res => {
+                that.setData({
+                    cities: res,
+                })
+            }
+        }
+        app.apiCall(data)
     },
 
     /**
