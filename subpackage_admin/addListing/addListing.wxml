@@ -1,3 +1,4 @@
+<wux-calendar id="wux-calendar" />
 <cu-custom bgColor="bg-blue" isCustom>
     <view slot="content">{{api}}</view>
 </cu-custom>
@@ -37,12 +38,12 @@
                         <text class="cuIcon-search"></text>
                         <input type="text" class="text-left" placeholder="Search" confirm-type="search"
                             bindconfirm="search" focus="{{displayContent}}">
-                        <image wx:if="{{searching}}" src='/pictures/loader2.svg' class='eventLoading' mode='aspectFit'>
-                        </image>
                         </input>
                     </view>
                     <view class="action">
-                        <button class="cu-btn bg-green shadow-blur round margin-right"><ln key="SEARCH_SEARCH"></ln></button>
+                        <button class="cu-btn bg-green shadow-blur round margin-right">
+                            <ln key="SEARCH_SEARCH"></ln>
+                        </button>
                     </view>
                 </view>
                 <view class="cu-load bg-grey loadingFeed">
@@ -95,13 +96,13 @@
                     <view class="search-form round">
                         <text class="cuIcon-search"></text>
                         <input type="text" class="text-left" placeholder="{{ln.ADD_LISTING_SEARCH_PLACEHOLDER}}"
-                            confirm-type="search" bindconfirm="searchPlace" bindinput="searchPlace" auto-focus>
-                        <image wx:if="{{searching}}" src='/pictures/loader2.svg' class='eventLoading' mode='aspectFit'>
-                        </image>
+                            confirm-type="search" bindconfirm="searchPlace" auto-focus>
                         </input>
                     </view>
                     <view class="action">
-                        <button class="cu-btn bg-green shadow-blur round margin-right"><ln key="SEARCH_SEARCH"></ln></button>
+                        <button class="cu-btn bg-green shadow-blur round margin-right">
+                            <ln key="SEARCH_SEARCH"></ln>
+                        </button>
                     </view>
                 </view>
                 <view class="cu-list menu-avatar text-left">
@@ -300,7 +301,6 @@
 
         <!-- EVENT FIELDS-->
         <view wx:if="{{s.type == 'event'}}">
-            <wux-calendar id="wux-calendar" />
 
             <bulle title1="ADDLISTING_BULLE_DATE_TIME">
                 <radio-group class="block" bindchange="changeDayEventType">

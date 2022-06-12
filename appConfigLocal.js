@@ -1,6 +1,6 @@
 var conf = {
     "appId": "wx57d2f234802d3fda",
-    "urlApi": "https://dev.goexpats.com/",
+    "urlApi": "https://www.goexpats.com/",
     "imagePath": "images/",
     "development": false,
     "support": 7972,

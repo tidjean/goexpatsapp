@@ -1,5 +1,6 @@
 {
   "usingComponents": {
-        "ticket": "/componants/ticketCom"
+        "ticket": "/componants/ticketCom",
+        "wux-calendar": "/dist/calendar/index"
   }
 }

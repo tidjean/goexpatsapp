@@ -270,6 +270,18 @@ Page({
         this.setData({
             ticket: this.data.ticket
         })
+        this.canDelMatriceFn()
+    },    
+    canDelMatriceFn() {
+        var c = 0;
+        this.data.ticket.matrices.forEach(m => {
+            if (m.status == 1) {
+                c++
+            }
+        })
+        this.setData({
+            canDelMatrice:(c > 1)
+        })
     },
     addMatrix() {
         var ticket = this.data.ticket
@@ -281,6 +293,7 @@ Page({
         this.setData({
             ticket
         })
+        this.canDelMatriceFn()
     },
     onLoad: function (options) {
         var that = this
@@ -294,6 +307,7 @@ Page({
                     listing: ticket.listing,
                     displayContent: false
                 })
+        this.canDelMatriceFn()
             })
         } else {
             var ticket = that.data.ticket

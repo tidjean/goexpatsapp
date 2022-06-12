@@ -89,7 +89,6 @@
         "review": "/componants/review",
         "wux-accordion": "/dist/accordion/index",
         "wux-accordion-group": "/dist/accordion-group/index",
-        "wux-calendar": "/dist/calendar/index",
         "wux-divider": "/dist/divider/index",
         "wux-popup": "/dist/popup/index",
         "cu-custom": "/componants/cu-custom/cu-custom",

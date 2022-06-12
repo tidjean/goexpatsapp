@@ -31,7 +31,7 @@
                     <view class="cu-item">
                         <user user="{{ticket.contact.owner}}"></user>
                     </view>
-                    <view class="cu-item">
+                    <view class="cu-item" wx:if="{{isAdmin}}">
                         <button class="cu-btn bg-blue shadow" bindtap="ShowsearchUser" wx:if="{{isAdmin}}"><text
                                 class="cuIcon-search">
                                 <ln key="COMMON_CHANGE_OWNER"></ln>
@@ -109,19 +109,19 @@
                         Total: ¥{{total}}
                     </view>
                     <view class="cu-item justify-center" bindtap="buy">
-                        <button class="cu-btn round bg-blue">BUY</button>
+                        <button class="cu-btn round {{total > 0?'bg-blue':'bg-gray'}}">BUY</button>
                     </view>
                 </view>
             </bulle>
 
-            <bulle wx:if="{{ticket.listUser.length}}" padding wx:if="{{ticket.mainOwner || isAdmin}}">
-                <view class="cu-list menu" wx:if="{{ticket.listUser.length >0}}">
-                    <view class="cu-item" wx:if="{{ticket.listUser.length >0}}">
+            <bulle padding wx:if="{{ticket.mainOwner || isAdmin}}">
+                <view class="cu-list menu">
+                    <view class="cu-item" >
                         <button bindtap="addUser" class="cu-btn lines-blue round">
                             <ln key="TICKET_ADD_STAFF"></ln>
                         </button>
                     </view>
-                    <view class="cu-item">
+                    <view class="cu-item" wx:if="{{ticket.listUser.length >0}}">
                         <ln key="TICKET_DEL_STAFF"></ln>
                     </view>
                     <view class="cu-item" wx:for="{{ticket.listUser}}" wx:key="*this" wx:for-item="userc">

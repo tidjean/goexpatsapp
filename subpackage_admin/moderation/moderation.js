@@ -11,7 +11,22 @@ Page({
      */
     data: {
         version: app.globalData.version,
-        api: ''
+        api: '',
+        entries: {
+            places:[],
+            events:[],
+            classifieds:[],
+            articles:[],
+            reviews:[],
+            promos:[],
+            charities:[],
+            claim:[],
+            media:[],
+            moments:[],
+            classifieds:[],
+            ticket:[],
+            ticketsToPay: []
+        }
     },
     copyClipboard(e) {
         wx.setClipboardData({
@@ -80,19 +95,6 @@ Page({
             that.setData({
                 entries: m
             })
-        })
-    },
-    getModeration() {
-        var that = this
-        app.loading(true)
-        app.callApi({
-            url: 'object=listing&action=getModeration',
-            success: function (res) {
-                that.setData({
-                    entries: res.data.obj
-                })
-                app.loading(false)
-            }
         })
     },
     searchUser(e) {

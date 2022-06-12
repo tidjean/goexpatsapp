@@ -73,7 +73,7 @@
             <view class="cu-form-group">
                 <input placeholder="{{ln.TICKET_INPUT_TITLE}}" data-field="title" data-index="{{index}}"
                     value="{{item.title}}" bindinput="onChangeMatrix"></input>
-                <button class="cu-btn lines-blue cuIcon-close" wx:if="{{ticket.matrices.length > 1}}"
+                <button class="cu-btn lines-blue cuIcon-close" wx:if="{{canDelMatrice}}"
                     bindtap="delMatrix" data-index="{{index}}"></button>
             </view>
 

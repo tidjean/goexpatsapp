@@ -914,22 +914,12 @@ Page({
     },
     search(e) {
         var that = this
-        var timesearch = Date.now()
-        that.setData({
-            searching: true,
-            timesearch
-        })
         listingService.search(e.detail.value, results => {
             var r = results['places'].concat(results['events'])
             that.setData({
                 results: r,
                 query: e.detail.value,
             })
-            if (this.data.timesearch == timesearch) {
-                that.setData({
-                    searching: false
-                })
-            }
         })
     },
     searchPlace(e) {
