@@ -6,10 +6,10 @@ function postReview(data, fnExec = function () {}) {
     app.loading()
 
     if (typeof data.rid && data.rid > 0) {
-        var url = 'object=review&action=edit';
+        var url = 'review/edit/';
         data.id = data.rid
     } else {
-        var url = 'object=review&action=add';
+        var url = 'review/add/';
     }
     app.callApi({
         url: url,
@@ -45,7 +45,7 @@ function postReview(data, fnExec = function () {}) {
 function getReview(id, fnExec = function () {}) {
     app.loading()
     app.callApi({
-        url: 'object=review&action=get&id=' + id,
+        url: 'review/get/?id=' + id,
         success: function (res) {
             app.loading(false)
             fnExec(res)
@@ -56,7 +56,7 @@ function getReview(id, fnExec = function () {}) {
 function getReviewListing(id, fnExec = function () {}) {
     app.loading()
     app.callApi({
-        url: 'object=content&action=getbyId&id=' + id,
+        url: 'content/getbyId/?id=' + id,
         success: function (res) {
             app.loading(false)
             fnExec(res)
@@ -67,7 +67,7 @@ function getReviewListing(id, fnExec = function () {}) {
 function reply(id, reply, fnExec = function () {}) {
     app.loading()
     app.callApi({
-        url: 'object=review&action=reply&id=' + id,
+        url: 'review/reply/?id=' + id,
         method: 'POST',
         data: {
             text: reply
@@ -85,7 +85,7 @@ function reply(id, reply, fnExec = function () {}) {
 
 function deleteReply(id) {
     app.callApi({
-        url: 'object=review&action=deleteReply&id=' + id,
+        url: 'review/deleteReply/?id=' + id,
         success: function (res) {
             if (!res.data.success) {
                 app.modalError(res.data.message)
@@ -97,7 +97,7 @@ function deleteReply(id) {
 function moderationReply(id, fnExec = function () {}) {
     app.loading()
     app.callApi({
-        url: 'object=review&action=moderationReply&status=1&id=' + id,
+        url: 'review/moderationReply/?status=1&id=' + id,
         success: function (res) {
             if (!res.data.success) {
                 app.modalError(res.data.message)
@@ -110,7 +110,7 @@ function moderationReply(id, fnExec = function () {}) {
 
 function vote(id, status, fnExec = ()=>{}) {
     app.callApi({
-        url: 'object=review&action=vote&status=' + status + '&id=' + id,
+        url: 'review/vote&status=' + status + '/?id=' + id,
         success: function (res) {
             if (!res.data.success) {
                 app.modalError(res.data.message)

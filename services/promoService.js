@@ -5,13 +5,13 @@ function save(data, fnExec = () => {}) {
     var api = wx.getStorageSync('api')
 
     app.callApi({
-        url: 'object=promo&action=save',
+        url: 'promo/save/',
         method: "POST",
         data,
         success: function (res) {
             if (typeof data.image != 'undefined' && typeof data.image == 'string' && data.image.indexOf(app.globalData.urlApi) == -1) {
                 wx.uploadFile({
-                    url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=promo&action=addPicture&id=' + res.data.obj + '&api=' + api.api,
+                    url: app.globalData.urlApi + 'promo/addPicture/?id=' + res.data.obj + '&api=' + api.api,
                     filePath: data.image,
                     name: 'file',
                     success: function (resP) {
@@ -38,7 +38,7 @@ function save(data, fnExec = () => {}) {
 
 function get(id, fnExec = () => {}) {
     app.loading()
-    var url = 'object=promo&action=get&id=' + id
+    var url = 'promo/get/?id=' + id
     app.callApi({
         url: url,
         success: function (res) {
@@ -50,7 +50,7 @@ function get(id, fnExec = () => {}) {
 
 function del(id, fnExec = () => {}) {
     app.loading()
-    var url = 'object=promo&action=delete&id=' + id
+    var url = 'promo/delete/?id=' + id
     app.callApi({
         url: url,
         success: function (res) {
@@ -62,7 +62,7 @@ function del(id, fnExec = () => {}) {
 
 function moderation(id, fnExec = () => {}) {
     app.loading()
-    var url = 'object=promo&action=moderation&id=' + id
+    var url = 'promo/moderation/?id=' + id
     app.callApi({
         url: url,
         success: function (res) {
@@ -103,7 +103,7 @@ function getQrcode(id, fnExec = () => {}) {
     var data = {
         object: 'promo',
         action: 'getQrcode',
-        extra: '&id=' + id,
+        extra: '?id=' + id,
         fnExec
     }
     app.apiCall(data)
@@ -122,7 +122,7 @@ function prepaidMembership(id, fnExec = () => {}) {
     var data = {
         object: 'promo',
         action: 'prepaidMembership',
-        extra: '&id=' + id,
+        extra: '?id=' + id,
         fnExec
     }
     app.apiCall(data)
@@ -153,7 +153,7 @@ function scan() {
 function payOnwer(id, fnExec = function () {}) {
     app.loading()
     app.callApi({
-        url: 'object=promo&action=prePayOwner&id=' + id,
+        url: 'promo/prePayOwner/?id=' + id,
         success: function (res) {
             app.loading(false)
             if (res.data.success) {
@@ -167,7 +167,7 @@ function payOnwer(id, fnExec = function () {}) {
                         console.log(r)
                         if (r.confirm) {
                             app.callApi({
-                                url: 'object=promo&action=PayOwner&id=' + id,
+                                url: 'promo/PayOwner/?id=' + id,
                                 success: function (res) {
                                     app.loading(false)
                                     if (res.data.success) {

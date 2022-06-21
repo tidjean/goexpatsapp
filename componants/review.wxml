@@ -21,7 +21,7 @@
 				<view class="text-grey text-content margin-top-sm" wx:if="{{index}}">
 					{{art.titleListing}}
 				</view>
-				<view wx:if="{{art.rating && art.rating != 0.0}}">
+				<view wx:if="{{art.rating && art.rating != 0.0 && art.rating != 0}}">
 					<wux-rater fontSize="15" slot="footer" default-value="{{art.rating_png}}" disabled />
 				</view>
 				<wux-divider show-text="{{ false }}" wx:if="{{(art.rating_png && art.rating!= 0.0) || index}}" />

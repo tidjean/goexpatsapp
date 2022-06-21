@@ -12,7 +12,7 @@
     "wxapplibVersion": "2.19.6",
     "openid": "o6zAJs5PbXZKgV8Ded5zgFi-7Atk",
     "entry": {
-      "path": "subpackage/addListing/addListing",
+      "path": "subpackage_admin/addListing/addListing",
       "query": "type=place",
       "scene": 1001
     },
@@ -35,7 +35,7 @@
       "tagName": "",
       "command": "scroll",
       "target": "/",
-      "path": "subpackage/addListing/addListing",
+      "path": "subpackage_admin/addListing/addListing",
       "eventData": {
         "scrollDetail": {
           "scrollTop": 581.5,
@@ -54,7 +54,7 @@
       "command": "mock",
       "rule": {
         "ruleId": "a5edfd51-ea47-410a-8cc6-7862f40f967f",
-        "ruleName": "request index.php?option=com_goexpatsapi&object=user&action=get&session=033Y7i000CvugN1rsA300nK0Mq4Y7i05&api=tianjin",
+        "ruleName": "request &user&action=get&session=033Y7i000CvugN1rsA300nK0Mq4Y7i05&api=tianjin",
         "apiName": "request",
         "enable": true,
         "verifyFail": false,
@@ -62,7 +62,7 @@
         "filterList": [
           {
             "propName": "url",
-            "propRegString": "https://dev.goexpats.com/index.php?option=com_goexpatsapi&object=user&action=get&session=033Y7i000CvugN1rsA300nK0Mq4Y7i05&api=tianjin",
+            "propRegString": "https://dev.goexpats.com/&user&action=get&session=033Y7i000CvugN1rsA300nK0Mq4Y7i05&api=tianjin",
             "filterId": "1ee282bb-77a0-4530-9005-560fd139479d",
             "matchType": "string",
             "matchTypeLabel": "全匹配"
@@ -87,7 +87,7 @@
       "command": "mock",
       "rule": {
         "ruleId": "d51510a8-ab0b-4d4e-8334-9f2f437a6624",
-        "ruleName": "request index.php?option=com_goexpatsapi&object=place&action=getAllTags&code=ocGwO0Zw5Kxa5pIefo8w5FUrnzGg&session=033Y7i000CvugN1rsA300nK0Mq4Y7i05&api=tianjin",
+        "ruleName": "request &place&action=getAllTags&code=ocGwO0Zw5Kxa5pIefo8w5FUrnzGg&session=033Y7i000CvugN1rsA300nK0Mq4Y7i05&api=tianjin",
         "apiName": "request",
         "enable": true,
         "verifyFail": false,
@@ -95,7 +95,7 @@
         "filterList": [
           {
             "propName": "url",
-            "propRegString": "https://dev.goexpats.com/index.php?option=com_goexpatsapi&object=place&action=getAllTags&code=ocGwO0Zw5Kxa5pIefo8w5FUrnzGg&session=033Y7i000CvugN1rsA300nK0Mq4Y7i05&api=tianjin",
+            "propRegString": "https://dev.goexpats.com/&place&action=getAllTags&code=ocGwO0Zw5Kxa5pIefo8w5FUrnzGg&session=033Y7i000CvugN1rsA300nK0Mq4Y7i05&api=tianjin",
             "filterId": "4a6e0135-993b-46e2-8d54-599b1735a763",
             "matchType": "string",
             "matchTypeLabel": "全匹配"
@@ -120,7 +120,7 @@
       "command": "mock",
       "rule": {
         "ruleId": "00721174-4d13-427f-a84d-c73dd6a6633e",
-        "ruleName": "request index.php?option=com_goexpatsapi&object=place&action=getAllTags&code=ocGwO0Zw5Kxa5pIefo8w5FUrnzGg&session=033Y7i000CvugN1rsA300nK0Mq4Y7i05&api=tianjin1",
+        "ruleName": "request &place&action=getAllTags&code=ocGwO0Zw5Kxa5pIefo8w5FUrnzGg&session=033Y7i000CvugN1rsA300nK0Mq4Y7i05&api=tianjin1",
         "apiName": "request",
         "enable": true,
         "verifyFail": false,
@@ -128,7 +128,7 @@
         "filterList": [
           {
             "propName": "url",
-            "propRegString": "https://dev.goexpats.com/index.php?option=com_goexpatsapi&object=place&action=getAllTags&code=ocGwO0Zw5Kxa5pIefo8w5FUrnzGg&session=033Y7i000CvugN1rsA300nK0Mq4Y7i05&api=tianjin",
+            "propRegString": "https://dev.goexpats.com/&place&action=getAllTags&code=ocGwO0Zw5Kxa5pIefo8w5FUrnzGg&session=033Y7i000CvugN1rsA300nK0Mq4Y7i05&api=tianjin",
             "filterId": "ca5db917-6f70-4995-b8a8-1f88f3c64460",
             "matchType": "string",
             "matchTypeLabel": "全匹配"
@@ -153,7 +153,7 @@
       "command": "tap",
       "target": "/view/form/view[2]/modal/view/view/view[2]/view/radio-group/view/view[6]/label/view",
       "value": null,
-      "path": "subpackage/addListing/addListing",
+      "path": "subpackage_admin/addListing/addListing",
       "text": "Culture Art",
       "eventData": {
         "detail": {},

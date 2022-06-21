@@ -11,7 +11,7 @@ for (var i in objs) {
 function add(fnExec = function () { }) {
     app.loading()
     //send the request
-    var url = 'object=event&action=add';
+    var url = 'event/add/';
     var s = wx.getStorageSync("dataPost")
 
     app.callApi({
@@ -45,7 +45,7 @@ function add(fnExec = function () { }) {
 function edit(fnExec = function () { }) {
     app.loading()
     //send the request
-    var url = 'object=event&action=edit';
+    var url = 'event/edit/';
     var s = wx.getStorageSync("dataPost")
 
     app.callApi({

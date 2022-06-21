@@ -17,7 +17,7 @@ Page({
     },
     addReview: function () {
         wx.reLaunch({
-            url: '/subpackage/addListing/addListing?type=review'
+            url: '/subpackage_admin/addListing/addListing?type=review'
         })
     },
     /**
@@ -30,7 +30,7 @@ Page({
         app.loading()
 
         app.callApi({
-            url: 'object=review&action=getAll',
+            url: 'review/getAll/',
             success: function (res) {
                 that.setData({
                     reviews: res.data.obj,

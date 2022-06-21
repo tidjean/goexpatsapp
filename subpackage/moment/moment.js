@@ -11,20 +11,20 @@ Page({
         picture1: '',
         showFull: false,
         miniatures: [{
-                url: app.globalData.urlApi + 'components/com_goexpatsapi/phpqrcode/simple/thumb.jpg',
+                url: app.globalData.urlApi + 'dist/phpLibs/phpqrcode/simple/thumb.jpg',
                 name: 'Simple QR'
             },
             {
-                url: app.globalData.urlApi + 'components/com_goexpatsapi/phpqrcode/blsquare/thumb.jpg',
+                url: app.globalData.urlApi + 'dist/phpLibs/phpqrcode/blsquare/thumb.jpg',
                 name: 'Square Text'
             },
 
             {
-                url: app.globalData.urlApi + 'components/com_goexpatsapi/phpqrcode/bubble/thumb.jpg',
+                url: app.globalData.urlApi + 'dist/phpLibs/phpqrcode/bubble/thumb.jpg',
                 name: 'Info Bubble'
             },
             {
-                url: app.globalData.urlApi + 'components/com_goexpatsapi/phpqrcode/insert/thumb.jpg',
+                url: app.globalData.urlApi + 'dist/phpLibs/phpqrcode/insert/thumb.jpg',
                 name: 'Insert Text'
             },
         ],
@@ -67,7 +67,7 @@ Page({
         }
 
         app.callApi({
-            url: 'object=poster&action=poster1&style=' + that.data.style + '&id=' + that.data.id,
+            url: 'poster/poster1/?style=' + that.data.style + '&id=' + that.data.id,
             success: function (res) {
                 that.setData({
                     inputs: res.data.obj.inputs,
@@ -123,7 +123,7 @@ Page({
         data.selectedColor = that.data.color
 
         app.callApi({
-            url: 'object=poster&action=poster2&style=' + that.data.style + '&id=' + that.data.id,
+            url: 'poster/poster2/?style=' + that.data.style + '&id=' + that.data.id,
             method: 'POST',
             data: data,
             success: function (res) {
@@ -246,7 +246,7 @@ Page({
         })
 
         app.callApi({
-            url: 'object=poster&action=get_poster&id=' + options.id,
+            url: 'poster/get_poster/?id=' + options.id,
             success: function (res) {
                 that.setData({
                     defaultPoster: res.data.obj.url
@@ -262,7 +262,7 @@ Page({
 
         //get the qrcode
         app.callApi({
-            url: 'option=com_goexpatsapi&object=poster&action=qrcode&id=' + options.id,
+            url: 'poster/qrcode/?id=' + options.id,
             success: res => {
                 that.setData({
                     qrcode: res.data.url

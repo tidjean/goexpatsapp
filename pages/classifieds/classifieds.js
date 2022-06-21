@@ -20,11 +20,11 @@ Page({
             s.type = 'sell'
             wx.setStorageSync('dataPost', s)
             wx.reLaunch({
-                url: '/subpackage/addListing/addListing?type=sell'
+                url: '/subpackage_admin/addListing/addListing?type=sell'
             })
         } else {
             wx.reLaunch({
-                url: '/subpackage/addListing/addListing?type=classified'
+                url: '/subpackage_admin/addListing/addListing?type=classified'
             })
         }
     },
@@ -38,7 +38,7 @@ Page({
         var that = this
         app.loading()
         app.callApi({
-            url: 'object=classified&action=getAll&page=0&type=' + that.data.typeC + "&charityOnly=" + that.data.charityOnly,
+            url: 'classified/getAll/?page=0&type=' + that.data.typeC + "&charityOnly=" + that.data.charityOnly,
             success: function (res) {
                 var c3 = [];
                 var call = [];
@@ -145,7 +145,7 @@ Page({
         var that = this
         app.loading()
         app.callApi({
-            url: 'object=classified&action=getAll&page=' +
+            url: 'classified/getAll/?page=' +
                 that.data.page + '&type=' + that.data.typeC + "&charityOnly=" + that.data.charityOnly,
             success: function (res) {
                 that.setData({

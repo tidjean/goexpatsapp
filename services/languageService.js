@@ -36,7 +36,7 @@ function getFileLn(fnExec = function () {}) {
 		},
 		fail() {
 			app.callApi({
-				url: 'object=content&action=getLanguage&ln=' + ln,
+				url: 'content/getLanguage/?ln=' + ln,
 				success: function (res) {
 					wx.setStorageSync('ln', res.data.obj)
 					app.globalData.askLn = false

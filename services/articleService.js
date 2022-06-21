@@ -12,7 +12,7 @@ for (var i in objs) {
 function getReference(url, fnExec = () => {}) {
     app.loading()
     app.callApi({
-        url: 'object=article&action=getReference',
+        url: 'article/getReference/',
         data: {
             url
         },
@@ -32,9 +32,9 @@ function getReference(url, fnExec = () => {}) {
 
 function add(data, fnExec = ()=>{}){
     app.loading()
-    var url = 'object=article&action=add'
+    var url = 'article/add/'
     if (typeof data.id != 'undefined'){
-        url = 'object=article&action=edit'
+        url = 'article/edit/'
     }
     app.callApi({
         url,
@@ -66,7 +66,7 @@ function add(data, fnExec = ()=>{}){
 function generateQrcode(id, fnExec = () => {}){
     app.loading()
     app.callApi({
-        url: 'object=article&action=generateQrcode&id=' + id,
+        url: 'article/generateQrcode/?id=' + id,
         success: function (res) {
             app.loading(false)
             if (res.data.success) {
@@ -83,7 +83,7 @@ function generateQrcode(id, fnExec = () => {}){
 function getMainTags(fnExec = ()=>{}){
     app.loading()
     app.callApi({
-        url: 'object=article&action=getMainTags',
+        url: 'article/getMainTags/',
         success: function (res) {
             app.loading(false)
             if (res.data.success) {
@@ -100,7 +100,7 @@ function getMainTags(fnExec = ()=>{}){
 function getAllTags(fnExec = () => {}){
     app.loading()
     app.callApi({
-        url: 'object=tag&action=getAll',
+        url: 'tag/getAll/',
         success: function (res) {
             app.loading(false)
             if (res.data.success) {
@@ -116,7 +116,7 @@ function getAllTags(fnExec = () => {}){
 function createTag(tag, fnExec = () => {}){
     app.loading()
     app.callApi({
-        url: 'object=tag&action=createTag',
+        url: 'tag/createTag/',
         method: 'POST',
         data:{tag},
         success: function (res) {

@@ -54,7 +54,7 @@
 
                 <!-- Views -->
                 <navigator class="flex flex-sub flex-direction solid-right" wx:if="{{user.isAdmin}}"
-                    url="/subpackage/statListing/statListing?id={{place.id}}">
+                    url="/subpackage_admin/statListing/statListing?id={{place.id}}">
                     <view class="text-xxl text-red">
                         <text class="cuIcon-attentionfill margin-lr-xs"></text>
                     </view>
@@ -175,23 +175,35 @@
                 <claim lid="{{place.id}}"></claim>
                 <wux-divider show-text="{{ false }}" />
             </view>
-            <view class="cu-item" wx:if="{{place.owner || user.isAdmin}}">
-                <view class="content text-center">
-                    <button class="cu-btn round lines-blue margin-right-sm" bindtap="manage">
-                        <text class="cuIcon-settingsfill"></text>
+
+            <view class="flex text-center text-grey bg-white padding-bottom solid-bottom" wx:if="{{place.owner || user.isAdmin}}">
+
+                <view class="flex flex-sub flex-direction solid-right" bindtap="manage">
+                    <view class="text-xxl text-blue">
+                        <text class="cuIcon-settingsfill margin-lr-xs"></text>
+                    </view>
+                    <view>
                         <ln key="COMMON_MANAGE"></ln>
-                    </button>
-                    <button class="cu-btn round lines-blue margin-right-sm" bindtap="promote">
-                        <text class="cuIcon-attentionfill"></text>
-                        <ln key="PLACE_ADVERTISE"></ln>
-                    </button>
-                    <navigator url="/subpackage/tickets/addTicket?lid={{place.id}}" class="display-inline-block">
-                        <button class="cu-btn round lines-blue">
-                            <text class="cuIcon-ticket"></text>
-                            <ln key="PLACE_OFFER_PROMO"></ln>
-                        </button>
-                    </navigator>
+                    </view>
                 </view>
+                
+                <view class="flex flex-sub flex-direction solid-right"  bindtap="promote">
+                    <view class="text-xxl text-blue">
+                        <text class="cuIcon-attentionfill margin-lr-xs"></text>
+                    </view>
+                    <view>
+                        <ln key="PLACE_ADVERTISE"></ln>
+                    </view>
+                </view>
+                
+                <navigator class="flex flex-sub flex-direction" url="/subpackage/tickets/addTicket?lid={{place.id}}">
+                    <view class="text-xxl text-blue">
+                        <text class="cuIcon-ticket"></text>
+                    </view>
+                    <view>
+                        <ln key="PLACE_OFFER_PROMO"></ln>
+                    </view>
+                </navigator>
             </view>
         </bulle>
         <!-- end first bull -->
@@ -390,7 +402,7 @@
                     <ln class="text-grey" key="COMMON_MANAGE_PICTURES"></ln>
                 </view>
             </navigator>
-            <navigator class="cu-item arrow" url="/subpackage/addListing/addListing?id={{place.id}}">
+            <navigator class="cu-item arrow" url="/subpackage_admin/addListing/addListing?id={{place.id}}">
                 <view class="content">
                     <text class="cuIcon-edit text-blue"></text>
                     <ln class="text-grey" key="COMMON_EDIT"></ln>

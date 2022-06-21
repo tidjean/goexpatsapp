@@ -27,7 +27,7 @@ Page({
                 })
             } else {
                 app.callApi({
-                    url: 'object=content&action=getRedirect&id=' + options.id,
+                    url: 'content/getRedirect/?id=' + options.id,
                     success: function (res) {
                         var returnData = res.data.obj;
                         var urlR = '';
@@ -63,7 +63,7 @@ Page({
                     },
                     fail: function () {
                         wx.redirectTo({
-                            url: '/subpackage/account/account'
+                            url: '/subpackage_admin/account/account'
                         })
                     },
                     complete: function (res) {},

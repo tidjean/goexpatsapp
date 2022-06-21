@@ -71,7 +71,7 @@ Component({
         edit() {
             var that = this
             app.navigate2({
-                url: '/subpackage/addListing/addListing?review=' + that.data.art.isReview + '&rid=' + that.data.art.id,
+                url: '/subpackage_admin/addListing/addListing?review=' + that.data.art.isReview + '&rid=' + that.data.art.id,
             })
         },
 
@@ -89,8 +89,8 @@ Component({
                         app.loading()
 
                         app.callApi({
-                            url: 'object=review&action=delete&id=' + that.data.art.id,
-                            success: function (res) {
+                            url: 'review/delete/?id=' + that.data.art.id,
+                            success: function () {
                                 var pages = getCurrentPages()
                                 var page = pages[pages.length - 1];
                                 var red = "/" + page.route + "?id=" + page.options.id
@@ -115,7 +115,7 @@ Component({
             var that = this
             app.loading()
             app.callApi({
-                url: 'object=review&action=validate&id=' + that.data.art.id,
+                url: 'review/validate/?id=' + that.data.art.id,
                 success: function (res) {
                     var pages = getCurrentPages()
                     var page = pages[pages.length - 1];

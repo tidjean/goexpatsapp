@@ -92,12 +92,12 @@
 	<modal showModal="{{showConditionModal}}" title="PROMO_CONDITIONS" no-footer>
 		<view slot="content">
 			<view class="text-left justify-start">
-                {{promo.conditions}}
+                {{promo.myOption.conditions}}
                 <view class="padding-top" wx:if="{{promo.uniq}}">
                     <ln key="PROMO_IS_UNIQ_CONDITION"></ln>
                 </view>
 			</view>
-			<view class="solid-top bg-white margin-top padding">
+			<view class="solid-top bg-white margin-top padding justify-start">
 				<view class="display-inline-block">
 					<user catchtap user="{{promo.userInfos}}"></user>
 				</view>

@@ -71,7 +71,7 @@ function login(fnExec = function () {}) {
                         api = api.api
                     }
                     wx.request({
-                        url: app.globalData.urlApi + 'index.php?option=com_goexpatsapi&object=user&action=get&session=' + session + '&api=' + api,
+                        url: app.globalData.urlApi + 'user/get/?session=' + session + '&api=' + api,
                         method: 'POST',
                         data: data,
                         success: function (res2) {
@@ -111,7 +111,7 @@ function login(fnExec = function () {}) {
                                     title: 'MODAL_ERROR',
                                     success: () => {
                                         wx.previewImage({
-                                            urls: [app.globalData.urlApi + 'components/com_goexpatsapi/dist/pictures/mike_' + api.api + '.png']
+                                            urls: [app.globalData.urlApi + 'api//dist/pictures/mike_' + api.api + '.png']
                                         })
                                         checkUser(user, fnExec)
                                     },
@@ -264,7 +264,7 @@ function createAccount(userData) {
             }
             app.loading()
             app.callApi({
-                url: 'object=user&action=create',
+                url: 'user/create/',
                 method: 'POST',
                 data: data,
                 success: function (res) {
@@ -304,7 +304,7 @@ function getUnreadNotification() {
     // if (!app.globalData.getNotification) {
     //     getUser(function (userData) {
     //         app.callApi({
-    //             url: 'object=user&action=getUnreadNotification',
+    //             url: 'user/getUnreadNotification',
     //             success: function (res2) {
     //                 if (res2.data.success) {
     //                     var closeNotification = $wuxNotification().show({
@@ -332,7 +332,7 @@ function getUnreadNotification() {
 
 function getShop(uid, fnExec = function () {}) {
     app.callApi({
-        url: 'object=classified&action=getShop&uid=' + uid,
+        url: 'classified/getShop/?uid=' + uid,
         success: function (res) {
             if (res.data.success) {
                 fnExec(res.data.obj)
@@ -347,7 +347,7 @@ function userGetNbNotification(fnExec = function () {}) {
     getUser(userData => {
         if (userData.account == 'registered') {
             app.callApi({
-                url: 'object=user&action=getNotificationNB',
+                url: 'user/getNotificationNB/',
                 success: (res) => {
                     if (res.data.success) {
                         fnExec(res.data.obj)
@@ -367,12 +367,12 @@ function userGetNbNotification(fnExec = function () {}) {
 
 function getNotification(fnExec = function () {}) {
     app.callApi({
-        url: 'object=user&action=getNotification',
+        url: 'user/getNotification/',
         success: function (res) {
             fnExec(res.data.obj)
             app.loading(false)
             app.callApi({
-                url: 'object=user&action=viewNotification',
+                url: 'user/viewNotification/',
             })
         }
     })
@@ -380,7 +380,7 @@ function getNotification(fnExec = function () {}) {
 
 function getCOntactClassfied(fnExec = function () {}) {
     app.callApi({
-        url: 'object=user&action=getCOntactClassfied',
+        url: 'user/getCOntactClassfied/',
         success: function (res) {
             fnExec(res.data.obj)
             app.loading(false)
@@ -390,7 +390,7 @@ function getCOntactClassfied(fnExec = function () {}) {
 
 function getMyStuff(fnExec = function () {}) {
     app.callApi({
-        url: 'object=classified&action=getMyStuff',
+        url: 'classified/getMyStuff/',
         success: function (res) {
             fnExec(res.data.obj)
             app.loading(false)
@@ -400,7 +400,7 @@ function getMyStuff(fnExec = function () {}) {
 
 function getAmountMoney(fnExec = function () {}) {
     app.callApi({
-        url: 'object=wallet&action=getAmountAvailable',
+        url: 'wallet/getAmountAvailable/',
         success: function (res) {
             fnExec(res.data.total)
             app.loading(false)
@@ -411,7 +411,7 @@ function getAmountMoney(fnExec = function () {}) {
 function withdraw(fnExec = function () {}) {
     app.loading()
     app.callApi({
-        url: 'object=wallet&action=withdraw',
+        url: 'wallet/withdraw/',
         success: function (res) {
             app.loading(false)
             if (res.data.success) {
@@ -443,7 +443,7 @@ function withdraw(fnExec = function () {}) {
 function search(query, fnExec = function () {}) {
     app.loading()
     app.callApi({
-        url: 'object=user&action=search&q=' + query,
+        url: 'user/search/?q=' + query,
         success: function (res) {
             fnExec(res.data.obj)
         },
@@ -456,7 +456,7 @@ function search(query, fnExec = function () {}) {
 function getContent(id, fnExec = function () {}) {
     app.loading()
     app.callApi({
-        url: 'object=user&action=getContent&id=' + id,
+        url: 'user/getContent/?id=' + id,
         success: function (res) {
             app.loading(false)
             fnExec(res.data.obj)
@@ -466,7 +466,7 @@ function getContent(id, fnExec = function () {}) {
 
 function saveGroups(id, groups) {
     app.callApi({
-        url: 'object=user&action=saveGroups&id=' + id,
+        url: 'user/saveGroups/?id=' + id,
         data: {
             groups
         },
@@ -476,7 +476,7 @@ function saveGroups(id, groups) {
 
 function save(data, fnExec = function () {}) {
     app.callApi({
-        url: 'object=user&action=save',
+        url: 'user/save/',
         method: 'POST',
         data: data,
         success: function (res) {
@@ -497,7 +497,7 @@ function save(data, fnExec = function () {}) {
 function isMikeFriend(fnExec = () => {}) {
     app.loading()
     app.callApi({
-        url: 'object=user&action=isMikeFriend',
+        url: 'user/isMikeFriend/',
         success: function (res) {
             app.loading(false)
             fnExec(res.data.obj)
@@ -508,7 +508,7 @@ function isMikeFriend(fnExec = () => {}) {
 function getArticlesUnread(fnExec = () => {}) {
     app.loading()
     app.callApi({
-        url: 'object=user&action=getArticlesUnread',
+        url: 'user/getArticlesUnread/',
         success: function (res) {
             app.loading(false)
             fnExec(res.data.obj)

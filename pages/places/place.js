@@ -318,7 +318,7 @@ Page({
             success: function (res) {
                 if (res.confirm) {
                     app.callApi({
-                        url: 'object=content&action=remove&id=' + that.data.place.contentid,
+                        url: 'content/remove/?id=' + that.data.place.contentid,
                         success: function () {
                             app.ln("MODAL_SUCCESS", str => {
                                 wx.showToast({
@@ -355,7 +355,7 @@ Page({
                 })
             } else {
                 app.callApi({
-                    url: 'object=place&action=vote',
+                    url: 'place/vote/',
                     data: data,
                     method: 'POST',
                     success: function (res) {
@@ -404,7 +404,7 @@ Page({
                 })
             } else {
                 app.callApi({
-                    url: 'object=place&action=planningGo&id=' + that.data.place.id,
+                    url: 'place/planningGo/?id=' + that.data.place.id,
                     success: function () {
                         that.getPlace(that.data.place.id)
                     },
@@ -418,7 +418,7 @@ Page({
         app.loading()
 
         app.callApi({
-            url: 'object=place&action=planningGoClean&id=' + that.data.place.id,
+            url: 'place/planningGoClean/?id=' + that.data.place.id,
             success: function (res) {
                 user.getUser(function (userData) {
                     that.getPlace(that.data.place.id, userData.wechatId)
@@ -447,7 +447,7 @@ Page({
             } else {
                 app.loading()
                 app.callApi({
-                    url: 'object=place&action=like&id=' + that.data.place.id,
+                    url: 'place/like/?id=' + that.data.place.id,
                     success: function (res) {
                         var tmp = that.data.place;
                         tmp.like = !(tmp.like)
@@ -514,7 +514,7 @@ Page({
     },
     promote() {
         app.navigate2({
-            url: '/subpackage/addListing/marketing?m=1&id=' + this.data.place.id
+            url: '/subpackage_admin/addListing/marketing?m=1&id=' + this.data.place.id
         })
     },
     share() {

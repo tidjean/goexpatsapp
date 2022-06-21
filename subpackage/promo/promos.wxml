@@ -6,7 +6,6 @@
 <menu></menu>
 <login display="{{login}}" content="Please login to access your wallet." />
 <loading show="{{showLoading}}"></loading>
-
 <view class="container">
     <view wx:if="{{card.id}}" class="text-center bg-grey" bindtap="showBuyMembership">
         <view style="position: relative;">

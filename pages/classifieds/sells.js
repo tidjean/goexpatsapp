@@ -101,7 +101,7 @@ Page({
         var that = this
         app.loading()
         app.callApi({
-            url: "object=classified&action=getAll&page=" + that.data.page + "&type=second-hand-sales&charityOnly=" + that.data.charityOnly + '&sort=' + that.data.sort + '&category=' + that.data.category,
+            url: "classified/getAll/?page=" + that.data.page + "&type=second-hand-sales&charityOnly=" + that.data.charityOnly + '&sort=' + that.data.sort + '&category=' + that.data.category,
             success: function (res) {
                 var c3 = [];
                 var call = [];

@@ -37,7 +37,7 @@ Page({
         var that = this
         app.loading()
         app.callApi({
-            url: 'object=article&action=getAll&type=' + that.data.type + '&page=' + that.data.page,
+            url: 'article/getAll/?type=' + that.data.type + '&page=' + that.data.page,
             success: function (res) {
                 if (that.data.page == 0) {
                     var arts3 = [];

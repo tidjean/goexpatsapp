@@ -4,7 +4,7 @@ var user = require('./user.js')
 function deletedMedia(mid, fnExec = function () {}) {
     app.loading()
     app.callApi({
-        url: 'object=media&action=delete&id=' + mid,
+        url: 'media/delete/?id=' + mid,
         method: 'GET',
         success: function (res) {
             if (res.data.success) {
@@ -22,7 +22,7 @@ function deletedMedia(mid, fnExec = function () {}) {
 function approvedMedia(mid, fnExec = function () {}) {
     app.loading()
     app.callApi({
-        url: 'object=media&action=approved&id=' + mid,
+        url: 'media/approved/?id=' + mid,
         method: 'GET',
         success: function (res) {
             if (res.data.success) {
@@ -50,7 +50,7 @@ function addMedia(lid, rid, type, image, mediatype, fnExec = function () {}, mod
 
         var api = wx.getStorageSync('api')
         var upload1 = wx.uploadFile({
-            url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=add&' + '&code=' + userData.wechatId + '&api=' + api.api,
+            url: app.globalData.urlApi + 'media/add/?code=' + userData.wechatId + '&api=' + api.api,
             filePath: image,
             formData: data,
             name: 'file',
@@ -77,7 +77,7 @@ function addMediaTmp(lid, rid, type, image, mediatype, fnExec = function () {}, 
         }
         var api = wx.getStorageSync('api')
         var upload1 = wx.uploadFile({
-            url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=media&action=addTmp&code=' + userData.wechatId + '&api=' + api.api,
+            url: app.globalData.urlApi + 'media/addTmp/?code=' + userData.wechatId + '&api=' + api.api,
             formData: data,
             filePath: image,
             name: 'file',

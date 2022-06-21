@@ -15,7 +15,7 @@ function buy(ticket) {
         } else {
             app.loading()
             app.callApi({
-                url: 'object=ticket&action=prepaid',
+                url: 'ticket/prepaid/',
                 data: {
                     ticket
                 },
@@ -64,7 +64,7 @@ function save(ticket, fnExec = function () {}) {
 
     var action = (ticket.id > 0) ? 'edit' : 'add'
     app.callApi({
-        url: 'object=ticket&action=' + action,
+        url: 'ticket/' + action +'/',
         data: {
             ticket
         },
@@ -72,7 +72,7 @@ function save(ticket, fnExec = function () {}) {
         success(res) {
             if (typeof ticket.image != 'undefined' && typeof ticket.image == 'string' && ticket.image.indexOf(app.globalData.urlApi) == -1) {
                 wx.uploadFile({
-                    url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=ticket&action=addPicture&sid=' + res.data.obj.id + '&api=' + api.api,
+                    url: app.globalData.urlApi + 'ticket/addPicture/?sid=' + res.data.obj.id + '&api=' + api.api,
                     filePath: ticket.image,
                     name: 'file',
                     success: function (resP) {
@@ -100,7 +100,7 @@ function save(ticket, fnExec = function () {}) {
 function get(id, fnExec = () => {}) {
 
     app.loading()
-    var url = 'object=ticket&action=get&id=' + id
+    var url = 'ticket/get/?id=' + id
     app.callApi({
         url: url,
         success: function (res) {
@@ -117,14 +117,14 @@ function edit(ticket, fnExec = function () {}) {
         ticket.quantity = -1
     }
     app.callApi({
-        url: 'object=ticket&action=edit',
+        url: 'ticket/edit/',
         data: {
             ticket
         },
         method: 'POST',
         success(res) {
             wx.uploadFile({
-                url: app.globalData.urlApi + '/index.php?option=com_goexpatsapi&object=ticket&action=addPicture&mid=' + res.data.obj.id + '&api=' + api,
+                url: app.globalData.urlApi + 'ticket/addPicture/?mid=' + res.data.obj.id + '&api=' + api,
                 filePath: ticket.image[0],
                 name: 'file',
                 success: function (resP) {
@@ -144,7 +144,7 @@ function edit(ticket, fnExec = function () {}) {
 function refund(tid, fnExec = function () {}) {
     app.loading()
     app.callApi({
-        url: 'object=ticket&action=refund&tid=' + tid,
+        url: 'ticket/refund/?tid=' + tid,
         success: function (res) {
             if (res.data.success) {
                 fnExec()
@@ -154,11 +154,6 @@ function refund(tid, fnExec = function () {}) {
                     content: res.data.message,
                     showCancel: false,
                     confirmText: "MODAL_OK",
-                    success: function () {
-                        app.navigate2({
-                            url: '/subpackage/tickets/tickets',
-                        })
-                    }
                 })
             }
         },
@@ -171,7 +166,7 @@ function refund(tid, fnExec = function () {}) {
 function payOnwer(id, fnExec = function () {}) {
     app.loading()
     app.callApi({
-        url: 'object=ticket&action=prePayOwner&id=' + id,
+        url: 'ticket/prePayOwner/?id=' + id,
         success: function (res) {
             app.loading(false)
             if (res.data.success) {
@@ -184,7 +179,7 @@ function payOnwer(id, fnExec = function () {}) {
                     success: (r) => {
                         if (r.confirm) {
                             app.callApi({
-                                url: 'object=ticket&action=PayOwner&id=' + id,
+                                url: 'ticket/PayOwner/?id=' + id,
                                 success: function (res) {
                                     app.loading(false)
                                     if (res.data.success) {
@@ -235,7 +230,7 @@ function payOnwer(id, fnExec = function () {}) {
 function changeOwner(tid, uid, fnExec = function () {}) {
     app.loading()
     app.callApi({
-        url: 'object=ticket&action=changeOwner&tid=' + tid + '&uid=' + uid,
+        url: 'ticket/changeOwner/?tid=' + tid + '&uid=' + uid,
         success: function (res) {
             if (res.data.success) {
                 fnExec()
@@ -283,7 +278,7 @@ function scan() {
 function delMatrice(mid) {
     app.loading()
     app.callApi({
-        url: 'object=ticket&action=delMatrice',
+        url: 'ticket/delMatrice/',
         method: "POST",
         data: {
             mid
@@ -313,7 +308,7 @@ function delMatrice(mid) {
 
 function getUserTickets(id, fnExec = () => {}) {
     app.loading()
-    var url = 'object=ticket&action=getUserTickets&id=' + id
+    var url = 'ticket/getUserTickets/?id=' + id
     app.callApi({
         url: url,
         success: function (res) {

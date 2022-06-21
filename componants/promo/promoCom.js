@@ -82,7 +82,7 @@ Component({
         addStaff() {
             var that = this
             app.loading()
-            var url = 'object=promo&action=getAddUserQRCode&id=' + that.data.promo.id
+            var url = 'promo/getAddUserQRCode/?id=' + that.data.promo.id
 
             app.callApi({
                 url,

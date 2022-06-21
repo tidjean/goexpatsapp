@@ -30,7 +30,7 @@ Page({
         var that = this
         app.loading()
         app.callApi({
-            url: 'object=ticket&action=getAll',
+            url: 'ticket/getAll/',
             success: function (resT) {
                 that.setData({
                     tickets: resT.data.obj
@@ -43,7 +43,7 @@ Page({
         })
 
         app.callApi({
-            url: 'object=ticket&action=getExpired',
+            url: 'ticket/getExpired/',
             success: function (resT) {
                 that.setData({
                     expired: resT.data.obj,
@@ -53,7 +53,7 @@ Page({
     },
     goAccount() {
         app.navigate2({
-            url: '/subpackage/account/account',
+            url: '/subpackage_admin/account/account',
         })
     },
     showMenu() {

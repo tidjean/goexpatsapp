@@ -60,14 +60,14 @@ Page({
 	},
 	search: function (name) {
 		var that = this
-		var url = 'object=place&action=getAll'
+		var url = 'place/getAll/'
 
 		var listing_ids = [] //list of the ids to not double the markers
 
 		if (name != '' && name != undefined) {
-			url = url + '&name=' + name
+			url = url + '?name=' + name
 		} else {
-			url = url + '&tag=' + that.data.lastTag + '&page=' + that.data.page
+			url = url + '?tag=' + that.data.lastTag + '&page=' + that.data.page
 		}
 
 		app.loading()

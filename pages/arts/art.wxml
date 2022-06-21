@@ -38,7 +38,7 @@
 
  				<!-- Views -->
  				<navigator class="flex flex-sub flex-direction solid-right" wx:if="{{user.isAdmin}}"
- 					url="/subpackage/statListing/statListing?id={{article.id}}">
+ 					url="/subpackage_admin/statListing/statListing?id={{article.id}}">
  					<view class="text-xxl text-red">
  						<text class="cuIcon-attentionfill margin-lr-xs"></text>
  					</view>
@@ -160,7 +160,7 @@
  					<ln class="text-gray" key="COMMON_MANAGE_PICTURES"></ln>
  				</view>
  			</navigator>
- 			<navigator class="cu-item arrow" catchtap="edit" url="/subpackage/addListing/addListing?id={{article.id}}">
+ 			<navigator class="cu-item arrow" catchtap="edit" url="/subpackage_admin/addListing/addListing?id={{article.id}}">
  				<view class="content">
  					<text class="cuIcon-edit text-blue"></text>
  					<ln class="text-gray" key="COMMON_EDIT"></ln>

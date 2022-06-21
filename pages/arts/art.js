@@ -24,7 +24,7 @@ Page({
             success: function (res) {
                 if (res.confirm) {
                     app.callApi({
-                        url: 'object=content&action=remove&id=' + that.data.article.id,
+                        url: 'content/remove&id=' + that.data.article.id,
                         success: function () {
                             app.ln('MODAL_SUCCESS', title => {
                                 wx.showToast({
@@ -49,7 +49,7 @@ Page({
     getarticle: function (id, code) {
         var that = this
         app.callApi({
-            url: 'object=article&action=get&id=' + id,
+            url: 'article/get/?id=' + id,
             success: function (res) {
                 res.data.obj.id = id
                 that.setData({
@@ -157,7 +157,7 @@ Page({
             } else {
                 app.loading()
                 app.callApi({
-                    url: 'object=article&action=like&id=' + that.data.article.id,
+                    url: 'article/like/?id=' + that.data.article.id,
                     success: function (res) {
                         var tmp = that.data.article;
                         tmp.like = !(tmp.like)

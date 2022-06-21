@@ -39,7 +39,7 @@ Page({
 
         //send the request to switch the order
         app.callApi({
-            url: 'object=media&action=changeOrder',
+            url: 'media/changeOrder/',
             data: {
                 medias: [media1, media2]
             },
@@ -58,7 +58,7 @@ Page({
         app.loading()
 
         app.callApi({
-            url: 'object=content&action=getGallery&id=' + that.data.lid + '&rid=' + that.data.rid,
+            url: 'content/getGallery/?id=' + that.data.lid + '&rid=' + that.data.rid,
             success: function (res) {
                 that.setData({
                     medias: res.data.obj

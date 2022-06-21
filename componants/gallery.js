@@ -38,7 +38,7 @@ Component({
             that.data.gal.url = pages[pages.length - 1].route
 
             app.callApi({
-                url: 'object=gallery&action=clicked',
+                url: 'gallery/action/',
                 method: "POST",
                 data: that.data.gal
             })
@@ -76,14 +76,14 @@ Component({
             userService.getUser(userData => {
                 if (userData.isAdmin) {
                     app.navigate2({
-                        url: "/subpackage/banners/banner?id=" + that.data.gal.id
+                        url: "/subpackage_admin/banners/banner?id=" + that.data.gal.id
                     })
                 }
             })
         },
         addBanner() {
             app.navigate2({
-                url: "/subpackage/addListing/marketing?m=1"
+                url: "/subpackage_admin/addListing/marketing?m=1"
             })
         },
     },
@@ -95,7 +95,7 @@ Component({
             var url = pages[pages.length - 1].route
 
             app.callApi({
-                url: 'object=gallery&action=get&url=' + url,
+                url: 'gallery/get/?url=' + url,
                 success: function (res) {
                     that.setData({
                         gal: res.data.obj

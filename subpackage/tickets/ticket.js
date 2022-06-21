@@ -42,7 +42,7 @@ Page({
     addUser() {
         var that = this
         app.loading()
-        var url = 'object=ticket&action=getAddUserQRCode&id=' + that.data.ticket.id
+        var url = 'ticket/getAddUserQRCode/?id=' + that.data.ticket.id
 
         app.callApi({
             url,
@@ -57,19 +57,23 @@ Page({
     },
     buy() {
         var that = this
-        ticketService.buy(that.data.ticket)
+        var test = false
+        that.data.ticket.matrices.forEach(element => {
+            if (element.nb > 0) {
+                test = true
+            }
+        });
+        if (test) {
+            ticketService.buy(that.data.ticket)
+        } else {
+            app.modalError("TICKET_SELECT_AT_LEAST_ONE")
+        }
     },
     addNb(e) {
         var that = this
         var index = e.currentTarget.dataset.index
 
-        //test if the ticket max is booked
-        var totalTicket = 0
-        that.data.ticket.matrices.forEach(matrix => {
-            totalTicket += matrix.nb
-        });
-
-        if (!(totalTicket == that.data.ticket.left || that.data.ticket.matrices[index].nb == that.data.ticket.matrices[index].left) && (that.data.ticket.uniq == 0 || (that.data.ticket.uniq == 1 && totalTicket == 0))) {
+        if (that.data.ticket.matrices[index].canAdd) {
             that.data.ticket.matrices[index].nb++
             this.totalFn()
             this.setData({
@@ -107,7 +111,7 @@ Page({
                 if (res.confirm) {
                     app.loading()
                     app.callApi({
-                        url: 'object=ticket&action=removeUser&id=' + that.data.ticket.id + '&uid=' + id,
+                        url: 'ticket/removeUser/?id=' + that.data.ticket.id + '&uid=' + id,
                         success: function () {
                             app.loading(false)
                             app.refresh()
@@ -123,7 +127,7 @@ Page({
         var that = this
         app.loading()
         app.callApi({
-            url: 'object=ticket&action=moderation&id=' + that.data.ticket.id + '&state=' + e.currentTarget.dataset.state,
+            url: 'ticket/moderation/?id=' + that.data.ticket.id + '&state=' + e.currentTarget.dataset.state,
             success: () => {
                 that.getTicket()
             }
@@ -213,7 +217,10 @@ Page({
             total += matrix.nb * matrix.price
 
             //set the class for the +
-            that.data.ticket.matrices[i].canAdd = (totalTicket == that.data.ticket.left || matrix.nb == matrix.left) ? false : true
+            that.data.ticket.matrices[i].canAdd = 
+            (that.data.ticket.quantity == '' || 
+            !(totalTicket == that.data.ticket.left || that.data.ticket.matrices[i].nb == that.data.ticket.matrices[i].left)) 
+            && (that.data.ticket.uniq == 0 || (totalTicket + that.data.ticket.listTicket.length  == 0))
         });
         this.setData({
             ticket: that.data.ticket,

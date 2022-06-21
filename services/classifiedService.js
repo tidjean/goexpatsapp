@@ -10,7 +10,7 @@ for (var i in objs) {
 
 function getClassified(id, fnExec = function () {}) {
     app.callApi({
-        url: 'object=classified&action=get&id=' + id,
+        url: 'classified/get/?id=' + id,
         success: function (res) {
             if (res.data.success) {
                 res.data.obj.id = id
@@ -27,7 +27,7 @@ function getClassified(id, fnExec = function () {}) {
 function getCategories(fnExec = function () {}) {
     app.loading()
     app.callApi({
-        url: 'object=classified&action=getCategories',
+        url: 'classified/getCategories/',
         success: function (res) {
             app.loading(false)
             wx.setStorageSync('categoriesSell', res.data.obj)
@@ -41,7 +41,7 @@ function getCharities(fnExec = function () {}) {
     var charities = wx.getStorageSync('charities') || []
     if (charities.length == 0) {
         app.callApi({
-            url: 'object=classified&action=getCharities',
+            url: 'classified/getCharities/',
             success: function (res) {
                 app.loading(false)
                 wx.setStorageSync('charities', res.data.obj)
@@ -59,7 +59,7 @@ function buy(id, fnRet = function () {}) {
 
     var data = {}
     app.callApi({
-        url: 'object=classified&action=prepaid&id=' + id,
+        url: 'classified/prepaid/?id=' + id,
         data: data,
         header: {},
         method: 'POST',
@@ -107,7 +107,7 @@ function buy(id, fnRet = function () {}) {
 function sendSold(id, fnExec) {
     app.loading()
     app.callApi({
-        url: 'object=classified&action=sold&id=' + id,
+        url: 'classified/sold/?id=' + id,
         success: function (res) {
             app.loading(false)
             if (res.data.success) {
@@ -141,7 +141,7 @@ function sold(id, charity, fnExec) {
 function getMyItemToSwap(fnExec = function () {}) {
     app.loading()
     app.callApi({
-        url: 'object=classified&action=getObjectSwap',
+        url: 'classified/getObjectSwap/',
         success: function (res) {
             app.loading(false)
             if (res.data.success) {
@@ -156,7 +156,7 @@ function getMyItemToSwap(fnExec = function () {}) {
 function getItemToSwap(id, fnExec = function () {}) {
     app.loading()
     app.callApi({
-        url: 'object=classified&action=getSwap&id=' + id,
+        url: 'classified/getSwap/?id=' + id,
         success: function (res) {
             app.loading(false)
             if (res.data.success) {
@@ -171,7 +171,7 @@ function getItemToSwap(id, fnExec = function () {}) {
 function setSwapAction(id, toId, action, fnExec = function () {}) {
     // app.loading()
     app.callApi({
-        url: 'object=classified&action=swapAction&from_id=' + id + '&to_id=' + toId + '&status=' + action,
+        url: 'classified/swapAction/?from_id=' + id + '&to_id=' + toId + '&status=' + action,
         success: function (res) {
             app.loading(false)
             if (res.data.success) {
@@ -186,7 +186,7 @@ function setSwapAction(id, toId, action, fnExec = function () {}) {
 function changeSwapActionStatus(id, status, fnExec = function () {}) {
     // app.loading()
     app.callApi({
-        url: 'object=classified&action=changeSwapActionStatus&id=' + id + '&status=' + status,
+        url: 'classified/changeSwapActionStatus/?id=' + id + '&status=' + status,
         success: function (res) {
             app.loading(false)
             if (res.data.success) {
@@ -202,7 +202,7 @@ function getClassifiedType(fnExec = function () {}) {
     var types = wx.getStorageSync('classifiedTypes') || []
     if (types.length == 0) {
         app.callApi({
-            url: 'object=classified&action=getMainTagsAPI',
+            url: 'classified/getMainTagsAPI/',
             success: function (res) {
                 wx.setStorageSync('classifiedTypes', res.data.obj)
                 app.loading(false)
@@ -217,7 +217,7 @@ function getClassifiedType(fnExec = function () {}) {
 
 function validateCharity(id, fnExec = function () {}) {
     app.callApi({
-        url: 'object=classified&action=validateCharitySell&id=' + id,
+        url: 'classified/validateCharitySell/?id=' + id,
         success: function (res) {
             app.loading(false)
             if (res.data.success) {
@@ -231,7 +231,7 @@ function validateCharity(id, fnExec = function () {}) {
 
 function cancelCharity(id, fnExec = function () {}) {
     app.callApi({
-        url: 'object=classified&action=cancelCharitySell&id=' + id,
+        url: 'classified/cancelCharitySell/?id=' + id,
         success: function (res) {
             app.loading(false)
             if (res.data.success) {
@@ -247,7 +247,7 @@ function cancelCharity(id, fnExec = function () {}) {
 function add(fnExec = function () {}) {
     app.loading()
     //send the request
-    var url = 'object=classified&action=add';
+    var url = 'classified/add/';
     var s = wx.getStorageSync("dataPost")
 
     app.callApi({
@@ -281,7 +281,7 @@ function add(fnExec = function () {}) {
 function edit(fnExec = function () {}) {
     app.loading()
     //send the request
-    var url = 'object=classified&action=edit';
+    var url = 'classified/edit/';
     var s = wx.getStorageSync("dataPost")
 
     app.callApi({

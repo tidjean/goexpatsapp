@@ -4,7 +4,7 @@ var user = require('../services/user.js')
 function get(id, fnExec = function () {}) {
     app.loading()
     app.callApi({
-        url: 'object=listing&action=get&id=' + id,
+        url: 'listing/get/?id=' + id,
         success: function (res) {
             app.loading(false)
             fnExec(res.data.obj)
@@ -14,7 +14,7 @@ function get(id, fnExec = function () {}) {
 
 function getModeration(fnExec = function () {}) {
     app.callApi({
-        url: 'object=listing&action=getModeration',
+        url: 'listing/getModeration/',
         success: function (res) {
             app.loading(false)
             fnExec(res.data.obj)
@@ -29,7 +29,7 @@ function claim(lid, text) {
             app.modalError('CLAIM_NEED_LOGIN')
         }
         app.callApi({
-            url: 'object=content&action=claim&id=' + lid,
+            url: 'content/claim/?id=' + lid,
             method: 'POST',
             data: {
                 text: text
@@ -68,7 +68,7 @@ function claim(lid, text) {
 function moderateClaim(claimId, status, fnExec = function () {}) {
     app.loading()
     app.callApi({
-        url: 'object=content&action=moderateClaim&id=' + claimId + "&status=" + status,
+        url: 'content/moderateClaim/?id=' + claimId + "&status=" + status,
         success: function (res) {
             app.loading(false)
             if (res.data.success) {
@@ -83,7 +83,7 @@ function moderateClaim(claimId, status, fnExec = function () {}) {
 function moderation(id, state, fnExec = function () {}) {
     app.loading()
     app.callApi({
-        url: 'object=listing&action=changeState&id=' + id + '&state=' + state,
+        url: 'listing/changeState/?id=' + id + '&state=' + state,
         success: function (res) {
             app.loading(false)
             if (res.data.success) {
@@ -98,7 +98,7 @@ function moderation(id, state, fnExec = function () {}) {
 function search(query, fnExec = function () {}) {
     // app.loading()
     app.callApi({
-        url: 'object=content&action=search&q=' + query,
+        url: 'content/search/?q=' + query,
         success: function (res) {
             fnExec(res.data.obj)
         },
@@ -110,7 +110,7 @@ function search(query, fnExec = function () {}) {
 
 function getStats(id, fnExec = () => {}) {
     app.callApi({
-        url: 'object=listing&action=getStats&id=' + id,
+        url: 'listing/getStats/?id=' + id,
         success: function (res) {
             fnExec(res.data.obj)
         }
@@ -120,7 +120,7 @@ function getStats(id, fnExec = () => {}) {
 function publish(id, fnExec = () => {}) {
     app.loading()
     app.callApi({
-        url: 'object=listing&action=publish&id=' + id,
+        url: 'listing/publish/?id=' + id,
         success: function (res) {
             fnExec(res.data.obj)
         },
@@ -132,7 +132,7 @@ function publish(id, fnExec = () => {}) {
 
 function getReviews(id, fnExec = function () {}) {
     app.callApi({
-        url: 'object=listing&action=getReviews&id=' + id,
+        url: 'listing/getReviews/?id=' + id,
         success: function (res) {
             if (res.data.success) {
                 fnExec(res.data.obj)

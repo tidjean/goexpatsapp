@@ -155,7 +155,7 @@ Page({
             success: function (res) {
                 if (res.confirm) {
                     app.callApi({
-                        url: 'object=content&action=remove&id=' + that.data.event.id,
+                        url: 'content/remove/?id=' + that.data.event.id,
                         success: function (res) {
                             app.ln("MODAL_SUCCESS", str => {
                                 wx.showToast({
@@ -180,7 +180,7 @@ Page({
     getEvent: function (id) {
         var that = this
         app.callApi({
-            url: 'object=event&action=get&id=' + id,
+            url: 'event/get/?id=' + id,
             success: function (res) {
                 if (res.data.success) {
                     var markers = [];
@@ -284,10 +284,10 @@ Page({
                 })
             } else {
                 app.callApi({
-                    url: 'object=event&action=planningGo&id=' + that.data.event.id,
+                    url: 'event/planningGo/?id=' + that.data.event.id,
                     success: function () {
                         app.callApi({
-                            url: 'object=event&action=getPlanningGoApi&id=' + that.data.event.id,
+                            url: 'event/getPlanningGoApi/?id=' + that.data.event.id,
                             success: function () {
                                 that.getEvent(that.data.event.id)
                             },
@@ -303,7 +303,7 @@ Page({
         app.loading()
 
         app.callApi({
-            url: 'object=event&action=planningGoClean&id=' + this.data.event.id,
+            url: 'event/planningGoClean/?id=' + this.data.event.id,
             success: function (res) {
                 user.getUser(function (userData) {
                     that.getEvent(that.data.event.id, userData.wechatId)
@@ -340,7 +340,7 @@ Page({
             } else {
                 app.loading()
                 app.callApi({
-                    url: 'object=event&action=like&id=' + that.data.event.id,
+                    url: 'event/like/?id=' + that.data.event.id,
                     success: function (res) {
                         var tmp = that.data.event;
                         tmp.like = !(tmp.like)
@@ -374,7 +374,7 @@ Page({
         var that = this
         app.loading()
         app.callApi({
-            url: 'object=listing&action=changeState&id=' + that.data.event.id + '&state=' + e.currentTarget.dataset.state,
+            url: 'listing/changeState/?id=' + that.data.event.id + '&state=' + e.currentTarget.dataset.state,
             success: function (res) {
                 that.getEvent(that.data.event.id)
                 app.loading(false)
@@ -417,7 +417,7 @@ Page({
     },
     promote() {
         app.navigate2({
-            url: '/subpackage/addListing/marketing?m=1&id=' + this.data.event.id
+            url: '/subpackage_admin/addListing/marketing?m=1&id=' + this.data.event.id
         })
     },
     publish() {

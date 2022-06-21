@@ -45,11 +45,6 @@ App({
             })
         }, 100);
 
-        wx.loadFontFace({
-            family: 'Varela Round',
-            source: 'url("https://tianjin.goexpats.com/components/com_goexpatsapi/ticketfont.ttf")'
-        })
-
         //load the configuration variable
         var jConf = require('/appConfigLocal.js')
         this.globalData = Object.assign(this.globalData, jConf.conf)
@@ -78,7 +73,7 @@ App({
         this.testApi(l)
 
         wx.request({
-            url: this.globalData.urlApi + 'index.php?option=com_goexpatsapi&object=content&action=getLanguageHash&ln=en',
+            url: this.globalData.urlApi + 'content/getLanguageHash/?ln=en',
             success: function (res) {
                 if (res.data.obj.hash != wx.getStorageSync('ln_hash')) {
                     wx.setStorageSync('ln_hash', res.data.obj.hash)
@@ -90,7 +85,7 @@ App({
         var u = wx.getStorageSync('user') || null
         l.user = (typeof u != 'undefined' && u != null) ? u.uid : 0
         wx.request({
-            url: this.globalData.urlApi + 'index.php?option=com_goexpatsapi&object=content&action=logEnter',
+            url: this.globalData.urlApi + 'content/logEnter/',
             method: 'POST',
             data: l
         })
@@ -121,7 +116,7 @@ App({
         var url = ''
         switch (res.path) {
             case 'subpackage/reviews/review_post':
-                url = '/subpackage/addListing/addListing?review&id=' + res.query.id
+                url = '/subpackage_admin/addListing/addListing?review&id=' + res.query.id
                 break;
             case 'pages/howto/howto':
                 url = '/pages/arts/arts?type=1'
@@ -181,8 +176,8 @@ App({
         }
         data.success = success2
 
-        if (data.url == 'object=content&action=getLanguage&ln=en' || noUser) {
-            data.url = base + 'index.php?option=com_goexpatsapi&' + data.url + '&session=' + app.globalData.session
+        if (data.url.includes('content/getLanguage/?ln=') !== false || noUser) {
+            data.url = base + data.url + '?session=' + app.globalData.session
             wx.request(data)
         } else
             user.getUser(function (userData) {
@@ -191,7 +186,8 @@ App({
                         wechatId: ''
                     }
                 }
-                data.url = base + 'index.php?option=com_goexpatsapi&' + data.url + '&code=' + userData.wechatId + '&session=' + app.globalData.session + '&api=' + api.api
+                var sym = data.url.includes('?')? '&':'?'
+                data.url = base + data.url + sym + 'code=' + userData.wechatId + '&session=' + app.globalData.session + '&api=' + api.api
                 wx.request(data)
             })
     },
@@ -374,7 +370,7 @@ App({
     logShare(path, moment) {
         var app = getApp()
         app.callApi({
-            url: "object=content&action=logShare",
+            url: "content/logShare/",
             method: "POST",
             data: {
                 path,
@@ -453,7 +449,7 @@ App({
     apiCall(data, noUser = false) {
         var app = getApp()
         app.loading()
-        var url = 'object=' + data.object + '&action=' + data.action
+        var url = data.object + '/' + data.action + '/'
         if (typeof data.extra == 'string') {
             url += data.extra
         }

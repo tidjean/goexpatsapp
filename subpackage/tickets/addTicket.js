@@ -142,7 +142,7 @@ Page({
             timesearch
         })
         listingService.search(e.detail.value, results => {
-            if (that.data.user.isAdmin) {
+            if (that.data.user.isAdmin || user.isCityManager) {
                 var r = results['places'].concat(results['events'])
             } else {
                 var r = results['events']
@@ -168,14 +168,9 @@ Page({
             displayContent: false
         })
     },
-    createPlace() {
-        wx.reLaunch({
-            url: "/subpackage/addListing/addListing?type=place"
-        })
-    },
     createEvent() {
         wx.reLaunch({
-            url: "/subpackage/addListing/addListing?type=event"
+            url: "/subpackage_admin/addListing/addListing?type=event"
         })
     },
     formSubmit() {
@@ -270,6 +265,18 @@ Page({
         this.setData({
             ticket: this.data.ticket
         })
+        this.canDelMatriceFn()
+    },    
+    canDelMatriceFn() {
+        var c = 0;
+        this.data.ticket.matrices.forEach(m => {
+            if (m.status == 1) {
+                c++
+            }
+        })
+        this.setData({
+            canDelMatrice:(c > 1)
+        })
     },
     addMatrix() {
         var ticket = this.data.ticket
@@ -281,6 +288,7 @@ Page({
         this.setData({
             ticket
         })
+        this.canDelMatriceFn()
     },
     onLoad: function (options) {
         var that = this
@@ -294,6 +302,7 @@ Page({
                     listing: ticket.listing,
                     displayContent: false
                 })
+        this.canDelMatriceFn()
             })
         } else {
             var ticket = that.data.ticket

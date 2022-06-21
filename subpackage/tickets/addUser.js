@@ -26,14 +26,14 @@ Page({
                     success: function (res) {
                         if (res.confirm) {
                             wx.redirectTo({
-                                url: '/subpackage/account/account'
+                                url: '/subpackage_admin/account/account'
                             })
                         }
                     }
                 })
             } else {
                 app.callApi({
-                    url: 'object=ticket&action=addUser&id=' + options.id,
+                    url: 'ticket/addUser/?id=' + options.id,
                     success: function (res) {
                         if (res.data.success) {
                             app.showModal({

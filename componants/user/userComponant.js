@@ -62,13 +62,13 @@ Component({
             var that = this
             if (that.data.user.hasShop) {
                 app.navigate2({
-                    url: '/subpackage/account/shop?id=' + that.data.user.id
+                    url: '/subpackage_admin/account/shop?id=' + that.data.user.id
                 })
             }
         },
         content() {
             app.navigate2({
-                url: '/subpackage/account/content?content=content&id=' + this.data.user.id
+                url: '/subpackage_admin/account/content?content=content&id=' + this.data.user.id
             })
         },
         editGroups(a) {

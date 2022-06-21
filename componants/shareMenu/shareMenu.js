@@ -54,7 +54,7 @@ Component({
             var that = this
             app.loading()
             app.callApi({
-                url: 'object=poster&action=qrcodeLink',
+                url: 'poster/qrcodeLink/',
                 method: "POST",
                 data: {
                     path: that.data.card.path
@@ -104,7 +104,7 @@ Component({
             });
 
             if (img == ''){
-                img = app.globalData.urlApi + '/components/com_goexpatsapi/dist/pictures/defaultPicture.png'
+                img = app.globalData.urlApi + '/api//dist/pictures/defaultPicture.png'
             }
             page.setData({
                 shareCard: {

@@ -47,7 +47,7 @@ Component({
                             title: 'MODAL_ERROR',
                             success: () => {
                                 wx.previewImage({
-                                    urls: [app.globalData.urlApi + 'components/com_goexpatsapi/dist/pictures/mike_' + api.api + '.png'],
+                                    urls: [app.globalData.urlApi + 'api//dist/pictures/mike_' + api.api + '.png'],
                                     complete(){
                                         that.onClose()
                                     }

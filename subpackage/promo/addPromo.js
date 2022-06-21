@@ -201,12 +201,12 @@ Page({
     },
     createPlace() {
         wx.reLaunch({
-            url: "/subpackage/addListing/addListing?type=place"
+            url: "/subpackage_admin/addListing/addListing?type=place"
         })
     },
     createEvent() {
         wx.reLaunch({
-            url: "/subpackage/addListing/addListing?type=event"
+            url: "/subpackage_admin/addListing/addListing?type=event"
         })
     },
     addPicture() {
@@ -241,7 +241,7 @@ Page({
     addUser() {
         var that = this
         app.loading()
-        var url = 'object=promo&action=getAddUserQRCode&id=' + that.data.promo.id
+        var url = 'promo/getAddUserQRCode/?id=' + that.data.promo.id
 
         app.callApi({
             url,
@@ -268,7 +268,7 @@ Page({
                 if (res.confirm) {
                     app.loading()
                     app.callApi({
-                        url: 'object=promo&action=removeUser&id=' + that.data.promo.id + '&uid=' + id,
+                        url: 'promo/removeUser/?id=' + that.data.promo.id + '&uid=' + id,
                         success: function () {
                             app.loading(false)
                             app.refresh()

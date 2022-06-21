@@ -90,7 +90,7 @@ Page({
 			confirmText: "MODAL_YES",
 			success: function (res) {
 				app.callApi({
-					url: 'object=content&action=remove&id=' + that.data.classified.id,
+					url: 'content/remove&id=' + that.data.classified.id,
 					success: function () {
 						app.ln("MODAL_SUCCESS", str => {
 							wx.showToast({
@@ -228,7 +228,7 @@ Page({
 			} else {
 				app.loading()
 				app.callApi({
-					url: 'object=classified&action=like&id=' + that.data.classified.id,
+					url: 'classified/like/?id=' + that.data.classified.id,
 					success: function (res) {
 						var tmp = that.data.classified;
 						tmp.like = !(tmp.like)
@@ -255,7 +255,7 @@ Page({
 		var that = this
 		app.loading()
 		app.callApi({
-			url: 'object=listing&action=changeState&id=' + that.data.classified.id + '&state=' + e.currentTarget.dataset.state,
+			url: 'listing/changeState/?id=' + that.data.classified.id + '&state=' + e.currentTarget.dataset.state,
 			success: function (res) {
 				that.getClassified(that.data.classified.id)
 				app.loading(false)

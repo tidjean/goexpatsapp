@@ -33,7 +33,7 @@ Page({
     },
     addEvent: function () {
         wx.reLaunch({
-            url: '/subpackage/addListing/addListing?type=event'
+            url: '/subpackage_admin/addListing/addListing?type=event'
         })
     },
     /**
@@ -47,7 +47,7 @@ Page({
         app.loading()
 
         app.callApi({
-            url: 'object=event&action=getAll',
+            url: 'event/getAll/',
             success: function (res) {
                 that.setEvents(res.data.obj)
                 app.loading(false)

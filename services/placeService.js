@@ -10,7 +10,7 @@ for (var i in objs) {
 
 function getPlace(id, fnExec = function () {}) {
     app.callApi({
-        url: 'object=place&action=get&id=' + id,
+        url: 'place/get/?id=' + id,
         success: function (res) {
             if (res.data.success) {
                 fnExec(res.data.obj)
@@ -23,7 +23,7 @@ function getPlace(id, fnExec = function () {}) {
 
 function getTags(fnExec = function () {}) {
     app.callApi({
-        url: 'object=place&action=getAllTags',
+        url: 'place/getAllTags/',
         success: function (res) {
             fnExec(res.data.obj)
         }
@@ -32,7 +32,7 @@ function getTags(fnExec = function () {}) {
 
 function getAddressFromGeo(location, fnExec = function () {}) {
     app.callApi({
-        url: 'object=place&action=getAddress&lat=' + location.latitude + '&long=' + location.longitude,
+        url: 'place/getAddress/?lat=' + location.latitude + '&long=' + location.longitude,
         success: function (res) {
             if (res.data.success) {
                 fnExec(res.data.obj)
@@ -46,7 +46,7 @@ function getAddressFromGeo(location, fnExec = function () {}) {
 function add(fnExec = function () {}) {
     app.loading()
     //send the request
-    var url = 'object=place&action=add';
+    var url = 'place/add/';
     var s = wx.getStorageSync("dataPost")
 
     app.callApi({
@@ -81,7 +81,7 @@ function add(fnExec = function () {}) {
 function edit(fnExec = function () {}) {
     app.loading()
     //send the request
-    var url = 'object=place&action=edit';
+    var url = 'place/edit/';
     var s = wx.getStorageSync("dataPost")
 
     app.callApi({
@@ -102,7 +102,7 @@ function edit(fnExec = function () {}) {
 
 function getMarkers(dataMarker, fnExec = function () {}) {
     app.callApi({
-        url: 'object=place&action=getMarkers',
+        url: 'place/getMarkers/',
         data: dataMarker,
         method: 'POST',
         success: function (res) {

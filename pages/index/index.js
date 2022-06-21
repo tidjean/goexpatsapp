@@ -23,7 +23,8 @@ Page({
         askagain: false,
         apps: [],
         groupsUrl: '',
-
+        promoHeight: 0,
+        nbTickets: 0,
         //language
         ln: {
             search: 'COMMON_SEARCH',
@@ -123,7 +124,7 @@ Page({
             loadingFeed: true
         })
         app.callApi({
-            url: 'object=feed&action=get&page=' + that.data.page,
+            url: 'feed/get/?page=' + that.data.page,
             success: function (res) {
                 var feed = that.data.feed.concat(res.data.obj)
 
@@ -150,7 +151,6 @@ Page({
     onLoad: function (options) {
         var that = this
         app.onLoad()
-
         var api = wx.getStorageSync('api')
 
         if (api == null || api == {} || typeof api.id == 'undefined') {
@@ -170,7 +170,7 @@ Page({
             var api = tmp[1]
 
             wx.redirectTo({
-                url: '/subpackage/scan/scan?id=' + path + '&api=' + api + '&option=' + scene[0],
+                url: '/subpackage_admin/scan/scan?id=' + path + '&api=' + api + '&option=' + scene[0],
             })
         } else {
             user.getUser(function (userData) {
@@ -180,7 +180,7 @@ Page({
                 })
 
                 app.callApi({
-                    url: 'object=feed&action=get2',
+                    url: 'feed/get2/',
                     success: function (res) {
                         app.loading(false)
                         that.setData({
@@ -190,14 +190,23 @@ Page({
                         })
                     }
                 })
-                
+
                 that.getFeed()
 
                 app.callApi({
-                    url: 'object=promo&action=getAll',
+                    url: 'promo/getAll/',
                     success: function (res) {
                         that.setData({
                             promos: res.data.obj
+                        })
+                        var q = wx.createSelectorQuery()
+                        q.select('.promo').boundingClientRect()
+                        q.exec((restRect) => {
+                            if (restRect != null && restRect.length > 0 && restRect[0] != null) {
+                                that.setData({
+                                    promoHeight: restRect[0].height
+                                })
+                            }
                         })
                     }
                 })
@@ -238,7 +247,8 @@ Page({
      */
     shareFn() {
         var that = this
-        var path = '/pages/index/index?api=' + api.api
+        var api = wx.getStorageSync('api')
+        var path = '/pages/index/index?api=' + api.name
         var title = api.name + ' GoExpats'
         var imageUrl = '';
 
@@ -247,6 +257,7 @@ Page({
             title = that.data.shareCard.title
             imageUrl = that.data.shareCard.image
         }
+
         //reset the sharing card
         that.setData({
             shareCard: null
