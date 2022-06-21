@@ -168,6 +168,11 @@ Page({
             displayContent: false
         })
     },
+    createPlace() {
+        wx.reLaunch({
+            url: "/subpackage_admin/addListing/addListing?type=place"
+        })
+    },
     createEvent() {
         wx.reLaunch({
             url: "/subpackage_admin/addListing/addListing?type=event"
@@ -266,7 +271,7 @@ Page({
             ticket: this.data.ticket
         })
         this.canDelMatriceFn()
-    },    
+    },
     canDelMatriceFn() {
         var c = 0;
         this.data.ticket.matrices.forEach(m => {
@@ -275,7 +280,7 @@ Page({
             }
         })
         this.setData({
-            canDelMatrice:(c > 1)
+            canDelMatrice: (c > 1)
         })
     },
     addMatrix() {
@@ -302,7 +307,7 @@ Page({
                     listing: ticket.listing,
                     displayContent: false
                 })
-        this.canDelMatriceFn()
+                this.canDelMatriceFn()
             })
         } else {
             var ticket = that.data.ticket

@@ -119,8 +119,8 @@ Page({
                     })
                 }
             },
-            fail: function (res) {},
-            complete: function (res) {},
+            fail: function (res) { },
+            complete: function (res) { },
         })
     },
     moderations(e) {
@@ -217,10 +217,10 @@ Page({
             total += matrix.nb * matrix.price
 
             //set the class for the +
-            that.data.ticket.matrices[i].canAdd = 
-            (that.data.ticket.quantity == '' || 
-            !(totalTicket == that.data.ticket.left || that.data.ticket.matrices[i].nb == that.data.ticket.matrices[i].left)) 
-            && (that.data.ticket.uniq == 0 || (totalTicket + that.data.ticket.listTicket.length  == 0))
+            that.data.ticket.matrices[i].canAdd =
+                (that.data.ticket.quantity == '' ||
+                    !(totalTicket == that.data.ticket.left || that.data.ticket.matrices[i].nb == that.data.ticket.matrices[i].left))
+                && (that.data.ticket.uniq == 0 || (totalTicket + that.data.ticket.listTicket.length == 0))
         });
         this.setData({
             ticket: that.data.ticket,

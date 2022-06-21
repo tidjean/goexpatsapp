@@ -41,7 +41,9 @@
                         </input>
                     </view>
                     <view class="action">
-                        <button class="cu-btn bg-green shadow-blur round margin-right"><ln key="SEARCH_SEARCH"></ln></button>
+                        <button class="cu-btn bg-green shadow-blur round margin-right">
+                            <ln key="SEARCH_SEARCH"></ln>
+                        </button>
                     </view>
                 </view>
                 <view class="cu-load bg-grey loadingFeed">
@@ -98,7 +100,9 @@
                         </input>
                     </view>
                     <view class="action">
-                        <button class="cu-btn bg-green shadow-blur round margin-right"><ln key="SEARCH_SEARCH"></ln></button>
+                        <button class="cu-btn bg-green shadow-blur round margin-right">
+                            <ln key="SEARCH_SEARCH"></ln>
+                        </button>
                     </view>
                 </view>
                 <view class="cu-list menu-avatar text-left">

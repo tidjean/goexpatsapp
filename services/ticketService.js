@@ -55,7 +55,7 @@ function buy(ticket) {
     })
 }
 
-function save(ticket, fnExec = function () {}) {
+function save(ticket, fnExec = function () { }) {
     var api = wx.getStorageSync('api')
     app.loading()
     if (ticket.type == 'addpoint') {
@@ -97,7 +97,7 @@ function save(ticket, fnExec = function () {}) {
     })
 }
 
-function get(id, fnExec = () => {}) {
+function get(id, fnExec = () => { }) {
 
     app.loading()
     var url = 'ticket/get/?id=' + id
@@ -110,7 +110,7 @@ function get(id, fnExec = () => {}) {
     })
 }
 
-function edit(ticket, fnExec = function () {}) {
+function edit(ticket, fnExec = function () { }) {
     var api = wx.getStorageSync('api')
     app.loading()
     if (ticket.type == 'addpoint') {
@@ -141,7 +141,7 @@ function edit(ticket, fnExec = function () {}) {
     })
 }
 
-function refund(tid, fnExec = function () {}) {
+function refund(tid, fnExec = function () { }) {
     app.loading()
     app.callApi({
         url: 'ticket/refund/?tid=' + tid,
@@ -163,7 +163,7 @@ function refund(tid, fnExec = function () {}) {
     })
 }
 
-function payOnwer(id, fnExec = function () {}) {
+function payOnwer(id, fnExec = function () { }) {
     app.loading()
     app.callApi({
         url: 'ticket/prePayOwner/?id=' + id,
@@ -227,7 +227,7 @@ function payOnwer(id, fnExec = function () {}) {
     })
 }
 
-function changeOwner(tid, uid, fnExec = function () {}) {
+function changeOwner(tid, uid, fnExec = function () { }) {
     app.loading()
     app.callApi({
         url: 'ticket/changeOwner/?tid=' + tid + '&uid=' + uid,
@@ -306,7 +306,7 @@ function delMatrice(mid) {
     })
 }
 
-function getUserTickets(id, fnExec = () => {}) {
+function getUserTickets(id, fnExec = () => { }) {
     app.loading()
     var url = 'ticket/getUserTickets/?id=' + id
     app.callApi({
