@@ -1,0 +1,15 @@
+{
+    "components": [
+        "accordion",
+        "calendar",
+        "divider",
+        "slider",
+        "rater",
+        "popup",
+        "cell",
+        "cell-group"
+    ],
+    "themes": {
+        "light": "white"
+    }
+}

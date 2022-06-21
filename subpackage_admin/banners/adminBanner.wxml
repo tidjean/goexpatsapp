@@ -1,0 +1,25 @@
+<cu-custom bgColor="bg-blue" isCustom></cu-custom>
+<menu></menu>
+
+<view class="loading" wx:if="{{ !banners }}">
+    <view class="separator"></view>
+    <image src="/pictures/loading.svg"></image>
+</view>
+
+<view class="" wx:else>
+    <view class="separator"></view>
+
+    <navigator url="/subpackage_admin/banners/newAd" class="text-center">
+        <button class="cu-btn cuIcon-add round bg-blue" >Add banner</button>
+    </navigator>
+    <view class="separator"></view>
+    
+    <view class="cu-list menu">
+        <navigator class="cu-item arrow solid-bottom" wx:for="{{banners}}" wx:key="id" url="/subpackage_admin/banners/banner?id={{item.id}}">
+            <view class="content nav" style="overflow: hidden;">
+                <view class="cu-tag display-inline-block margin-right-sm round {{(item.status < 1)?'bg-red':'bg-green'}}">{{item.statusText}}</view>
+                <text class="text-grey">{{item.title}} </text>
+            </view>
+        </navigator>
+    </view>
+</view>
