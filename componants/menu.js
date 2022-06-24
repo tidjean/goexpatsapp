@@ -421,7 +421,7 @@ Component({
         if (typeof app.globalData.imagePath == 'undefined') {
             imagePath = jConf.conf.imagePath
         }
-        var url = base + imagePath + 'profile/anonymous.png'
+        var url = app.globalData.mediasUrl + 'profile/anonymous.png'
         that.setData({
             accountImg: url,
             offset: -1000,

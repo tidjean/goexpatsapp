@@ -150,7 +150,7 @@ Page({
     },
     onLoad: function (options) {
         var that = this
-        app.onLoad()
+        // app.onLoad()
         var api = wx.getStorageSync('api')
 
         if (api == null || api == {} || typeof api.id == 'undefined') {
@@ -162,8 +162,7 @@ Page({
         }
 
         //if it's a scan
-        if (typeof options.scene != 'undefined') {
-            var scene = decodeURIComponent(options.scene)
+        if (typeof options != 'undefined' && typeof options.scene != 'undefined') {
             scene = scene.split('TT')
             var tmp = scene[1].split('--')
             var path = tmp[0]

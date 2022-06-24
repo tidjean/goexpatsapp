@@ -50,13 +50,16 @@ function login(fnExec = function () {}) {
                                     default:
                                         var path = app.getPath()
                                         if (!path.includes('pages/index/index')) {
+                                            wx.setStorageSync('redirection', '/' + path)
                                             wx.redirectTo({
                                                 url: '/pages/index/index',
                                             })
                                         }
                                         break;
                                 }
-                                app.changeAPI(cityLocation, app.getPath())
+                                if (cityLocation) {
+                                    app.changeAPI(cityLocation, app.getPath())
+                                }
                             }
                         })
                     }
@@ -80,7 +83,7 @@ function login(fnExec = function () {}) {
                             if (typeof res2.data == 'string' || res2.data.success == false) {
                                 var user = {
                                     nickName: 'nouser',
-                                    wechatId: 'undefFined',
+                                    wechatId: 'undefined',
                                     account: 'noPermission1',
                                     session: '',
                                     uid: 1,
@@ -232,11 +235,16 @@ function getUser(fnExec = function () {}) {
                 object: 'content',
                 action: 'getCities',
                 fnExec: res => {
+                    var test = true
                     res.forEach(element => {
-                        if (element.api == user.city){
+                        if (element.api == user.city) {
+                            test = false
                             app.changeAPI(element)
                         }
                     });
+                    if (test) {
+                        fnExec(user)
+                    }
                 }
             }
             app.apiCall(data, true)

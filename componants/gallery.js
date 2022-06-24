@@ -38,7 +38,7 @@ Component({
             that.data.gal.url = pages[pages.length - 1].route
 
             app.callApi({
-                url: 'gallery/action/',
+                url: 'gallery/clicked/',
                 method: "POST",
                 data: that.data.gal
             })

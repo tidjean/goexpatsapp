@@ -58,7 +58,7 @@ App({
         this.globalData.askUserFirst = true
 
         //clear the cache
-        var keysKeep = ['api', 'ln', 'ln_hash', 'user', 'askAgain', 'language']
+        var keysKeep = ['api', 'ln', 'ln_hash', 'user', 'askAgain', 'language', 'redirection']
         var valuesKeep = {}
         keysKeep.forEach(element => {
             var replacement = (element == 'language') ? 'en' : null
@@ -214,7 +214,7 @@ App({
                 url: '/pages/index/index',
             })
         } else {
-            wx.reLaunch({
+            wx.redirectTo({
                 url: red,
             })
         }
@@ -356,7 +356,13 @@ App({
         app.loading()
         app.globalData.askedLn = false
         wx.setStorageSync('api', api)
-        app.refresh()
+        var path = wx.getStorageSync('redirection');
+        if (path) {
+            wx.removeStorageSync('redirection')
+            app.redirect(path)
+        } else {
+            app.refresh()
+        }
     },
     getApi() {
         var api = wx.getStorageSync('api')

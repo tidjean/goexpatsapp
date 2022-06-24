@@ -1029,6 +1029,7 @@ Page({
     },
     onLoad: function (options) {
         var that = this
+        var api = wx.getStorageSync('api')
 
         app.onLoad()
 
@@ -1039,14 +1040,14 @@ Page({
                 user: userData
             })
             if (userData.account == 'registered') {
-                if (typeof options.review != 'undefined') {
+                if (typeof options != 'undefined' && typeof options.review != 'undefined') {
                     if (options.review != 1 && options.review != 0) {
                         options.review = 0
                     }
                     that.setData({
                         isReview: options.review,
                     })
-                    if (typeof options.rid != 'undefined') {
+                    if (typeof options != 'undefined' && typeof options.rid != 'undefined') {
                         reviewService.getReview(options.rid, res => {
                             var s = res.data.obj
                             s.rid = options.rid
@@ -1057,7 +1058,7 @@ Page({
                                 loading: false
                             })
                         })
-                    } else if (typeof options.id != 'undefined') {
+                    } else if (typeof options != 'undefined' && typeof options.id != 'undefined') {
                         reviewService.getReviewListing(options.id, res => {
                             var s = {}
                             s.ref = res.data.obj
@@ -1070,7 +1071,7 @@ Page({
                             })
                         })
                     }
-                } else if (typeof options.id != 'undefined') {
+                } else if (typeof options != 'undefined' && typeof options.id != 'undefined') {
 
                     app.callApi({
                         url: 'content/getEdit/?id=' + options.id,
@@ -1091,14 +1092,14 @@ Page({
                                             typeclass
                                         })
                                     })
-                                } else if (options.type == 'sell' || s.type == 'sell') {
+                                } else if (typeof options != 'undefined' && (options.type == 'sell' || s.type == 'sell')) {
                                     that.getCategoryName(s.jr_categorysell)
                                     if (typeof s.charity != 'undefined' && typeof s.charity.percentage != 'undefined') {
                                         that.setData({
                                             minChartiry: s.charity.percentage
                                         })
                                     }
-                                } else if (options.type == 'place' || s.type == 'place') {
+                                } else if (typeof options != 'undefined' && (options.type == 'place' || s.type == 'place')) {
 
                                     placeService.getTags(tags => {
                                         var s = wx.getStorageSync('dataPost')
@@ -1144,7 +1145,7 @@ Page({
                                             delivery: true
                                         })
                                     }
-                                } else if (options.type == 'event' || s.type == 'event') {
+                                } else if (typeof options != 'undefined' && (options.type == 'event' || s.type == 'event')) {
                                     that.data.itemsCalendar.date = s.jr_eventday
                                     that.setData({
                                         itemsCalendar: that.data.itemsCalendar
@@ -1162,7 +1163,7 @@ Page({
                                         var d4 = new Date(s.jr_repeatingdays)
                                         that.data.calendar.jr_repeatingdays = [d4.getTime()]
                                     }
-                                } else if (options.type == 'article' || s.type == 'article') {
+                                } else if (typeof options != 'undefined' && (options.type == 'article' || s.type == 'article')) {
                                     articleService.getMainTags(tags => {
                                         tags.forEach((t, i) => {
                                             if (t.value == s.tag) {
@@ -1189,7 +1190,6 @@ Page({
                         }
                     })
                 } else {
-            var api = wx.getStorageSync('api')
             var s = {}
                     if (typeof userData.location == 'undefined' || userData.location.errMsg != 'getLocation:ok') {
                             lat = api.lat
@@ -1207,7 +1207,7 @@ Page({
                         }
                     })
 
-                    if (typeof options.type != 'undefined') {
+                    if (typeof options != 'undefined' && typeof options.type != 'undefined') {
                         s.type = options.type
 
                         if (s.type == 'event') {

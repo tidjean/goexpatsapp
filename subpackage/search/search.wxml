@@ -16,8 +16,7 @@
     </view>
 
     <!-- RESULTS -->
-    <wux-accordion-group title="Results:" accordion
-        wx:if="{{results.places.length > 0 || results.events.length > 0 || results.articles.length > 0 || results.classifieds.length > 0}}">
+    <wux-accordion-group title="Results:" accordion>
         <wux-accordion title="Places ({{results.places.length}})">
             <place wx:for="{{results.places}}" wx:key="id" wx:for-item="art" art="{{art}}"></place>
         </wux-accordion>
@@ -25,7 +24,7 @@
             <event wx:for="{{results.events}}" wx:key="id" wx:for-item="art" art="{{art}}"></event>
         </wux-accordion>
         <wux-accordion title="Articles ({{results.articles.length}})">
-            <art wx:for="{{results.articles}}" wx:key="id" wx:for-item="art" art="{{art}}"></art>
+            <art wx:for="{{results.articles}}" wx:key="id" wx:for-item="art" art="{{art}}">++</art>
         </wux-accordion>
         <wux-accordion title="Classifieds ({{results.classifieds.length}})">
             <event wx:for="{{results.classifieds}}" wx:key="id" wx:for-item="art" art="{{art}}"></event>
