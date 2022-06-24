@@ -30,6 +30,7 @@ Page({
             valueTime: ''
         },
         cities: [],
+        appUrl : app.globalData.urlApi
     },
 
     initChart(canvas, width, height, dpr) {

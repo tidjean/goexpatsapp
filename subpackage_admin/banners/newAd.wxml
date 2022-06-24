@@ -118,7 +118,7 @@
         <view class="cu-form-group"
             wx:if="{{!a.link && (a.appid == '' || a.appid == null)}}">
             <input placeholder='External Article' data-name='article' value="{{a.article}}" bindinput="change"></input>
-            <navigator url="/pages/page/iframe?url=https://tianjin.goexpats.com">
+            <navigator url="/pages/page/iframe?url={{appUrl}}">
                 <text class="cuIcon-warn text-yellow" bindtap="showModalArticleFn"></text>
             </navigator>
         </view>
@@ -126,7 +126,7 @@
         <!-- APPID -->
         <view class="cu-form-group" wx:if="{{!a.link && !a.article}}">
             <input placeholder='AppID' data-name='appid' value="{{a.appid}}" bindinput="change"></input>
-            <navigator url="/pages/page/iframe?url=https://tianjin.goexpats.com">
+            <navigator url="/pages/page/iframe?url={{appUrl}}">
                 <text class="cuIcon-warn text-yellow"></text>
             </navigator>
         </view>

@@ -100,7 +100,7 @@
 	<view>
 		<view class="infos label">
 			<image class="icon"></image>
-			<text>Create a new account on tianjin.goexpats.com</text>
+			<text>Create a new account on www.goexpats.com</text>
 		</view>
 		<view class="btn-area">
 			<button bindtap='createAccount'>

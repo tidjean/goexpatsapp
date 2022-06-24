@@ -210,13 +210,13 @@
         <view class="cu-form-group" wx:if="{{isAdmin}}">
             <input placeholder='External Article' data-name='article' value="{{banner.article}}"
             bindblur="change"></input>
-            <navigator url="/pages/page/iframe?url=https://tianjin.goexpats.com">
+            <navigator url="/pages/page/iframe?url={{appUrl}}">
                 <text class="cuIcon-question text-blue" bindtap="showModalArticleFn"></text>
             </navigator>
         </view>
         <view class="cu-form-group" wx:if="{{isAdmin}}">
             <input placeholder='AppID' data-name='appid' value="{{banner.appid}}" bindblur="change"></input>
-            <navigator url="/pages/page/iframe?url=https://tianjin.goexpats.com">
+            <navigator url="/pages/page/iframe?url={{appUrl}}">
                 <text class="cuIcon-question text-blue"></text>
             </navigator>
         </view>

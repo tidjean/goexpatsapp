@@ -82,7 +82,7 @@
         <view class="cu-list menu-avatar" bindtap="goFellow">
             <view class="cu-item bg-black">
                 <view class="cu-avatar round lg" wx:if="{{base}}"
-                    style="background-image:url({{urlApi}}/dist/pictures/{{base}}_oa.png);">
+                    style="background-image:url({{mediasUrl}}/{{base}}_oa.png);">
                 </view>
                 <view class="content">
                     <view class="text-grey">
@@ -173,7 +173,7 @@
                         </view>
                         <view class="content">
                             <video class="bg-white response"
-                                src="{{urlApi}}/api//medias/fellowus.mp4" autoplay
+                                src="{{mediasUrl}}/fellowus.mp4" autoplay
                                 show-fullscreen-btn="{{false}}" loop show-progress="{{false}}"
                                 show-center-play-btn="{{false}}" show-play-btn="{{false}}"></video>
                         </view>

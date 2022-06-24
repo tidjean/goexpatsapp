@@ -6,7 +6,7 @@ var app = getApp()
 Page({
     data: {
         appTitle: '',
-        urlApi: app.globalData.urlApi,
+        mediasUrl: app.globalData.mediasUrl,
         currentAPI: 'none',
         base: '',
         feed: [],
@@ -227,10 +227,11 @@ Page({
             })
 
             that.setData({
-                groupsUrl: encodeURIComponent('https://tianjin.goexpats.com/wechat-groups-' + that.data.currentAPI)
+                groupsUrl: encodeURIComponent(app.globalData.urlApi + '/wechat-groups-' + that.data.currentAPI)
             })
         }
     },
+    
     onReady: function () {
         // user.getUnreadNotification()
     },

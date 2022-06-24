@@ -28,7 +28,8 @@ Page({
             },
         },
         cities: [],
-        citiesSelected: []
+        citiesSelected: [],
+        appUrl : app.globalData.urlApi
     },
     change(e) {
         var that = this
