@@ -70,14 +70,16 @@ function save(ticket, fnExec = function () { }) {
         },
         method: 'POST',
         success(res) {
-            if (typeof ticket.image != 'undefined' && typeof ticket.image == 'string' && ticket.image.indexOf(app.globalData.urlApi) == -1) {
-                wx.uploadFile({
+                console.log(res.data, ticket, ticket.image.indexOf(app.globalData.mediasUrl), app.globalData.mediasUrl)
+                if (typeof ticket.image != 'undefined' && typeof ticket.image == 'string' && ticket.image.indexOf(app.globalData.mediasUrl) == -1) {
+                    wx.uploadFile({
                     url: app.globalData.urlApi + 'ticket/addPicture/?sid=' + res.data.obj.id + '&api=' + api.api,
                     filePath: ticket.image,
                     name: 'file',
                     success: function (resP) {
                         app.loading(false)
                         var data = JSON.parse(resP.data)
+                        console.log(data)
                         if (data.success == false) {
                             app.modalError(resP.data.message)
                         } else {
@@ -318,6 +320,16 @@ function getUserTickets(id, fnExec = () => { }) {
     })
 }
 
+function deleteFn(id, fnExec = () => { 
+    var data = {
+        object: 'ticket',
+        action: 'delete',
+        extra: '?id=' + id,
+        fnExec
+    }
+    app.apiCall(data)
+})
+
 module.exports.buy = buy
 module.exports.save = save
 module.exports.refund = refund
@@ -328,3 +340,4 @@ module.exports.edit = edit
 module.exports.scan = scan
 module.exports.delMatrice = delMatrice
 module.exports.getUserTickets = getUserTickets
+module.exports.deleteFn = deleteFn

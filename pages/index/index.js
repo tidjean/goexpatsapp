@@ -24,11 +24,7 @@ Page({
         apps: [],
         groupsUrl: '',
         promoHeight: 0,
-        nbTickets: 0,
-        //language
-        ln: {
-            search: 'COMMON_SEARCH',
-        }
+        nbTickets: 0
     },
     search: function (event) {
         wx.redirectTo({
@@ -150,7 +146,8 @@ Page({
     },
     onLoad: function (options) {
         var that = this
-        // app.onLoad()
+        app.onLoad()
+        
         var api = wx.getStorageSync('api')
 
         if (api == null || api == {} || typeof api.id == 'undefined') {

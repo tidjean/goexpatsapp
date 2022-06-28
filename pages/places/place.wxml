@@ -196,7 +196,7 @@
                     </view>
                 </view>
                 
-                <navigator class="flex flex-sub flex-direction" url="/subpackage/tickets/addTicket?lid={{place.id}}">
+                <navigator class="flex flex-sub flex-direction" url="/subpackage/promo/addPromo?lid={{place.id}}">
                     <view class="text-xxl text-blue">
                         <text class="cuIcon-ticket"></text>
                     </view>
@@ -292,6 +292,13 @@
             <bulle title1="PLACE_BULLE_ADDRESS" title2="COMMON_CLICK_COPY"
                 wx:if='{{place.jr_englishaddress || place.jr_localaddress}}'>
                 <view class="cu-list menu text-grey">
+                    <view wx:if="{{place.jr_nearestsubway}}" class="cu-item">
+                        <view class="content">
+                            <text class="cuIcon text-purple">M</text> {{place.jr_subwayline}},
+                            {{place.jr_nearestsubway}}, <text class="cuIcon-footprint text-purple"></text>
+                            {{place.jr_distancesubway}}<ln key="PLACE_METERS"></ln>
+                        </view>
+                    </view>
                     <view wx:if="{{place.jr_localaddress}}" class="cu-item arrow" bindtap="copyChineseAddress">
                         <view class="content break-all">
                             <text class="cuIcon-location text-blue"></text> {{place.jr_localaddress}}
@@ -303,13 +310,6 @@
                         </view>
                     </view>
 
-                    <view wx:if="{{place.jr_nearestsubway}}" class="cu-item">
-                        <view class="content">
-                            <text class="cuIcon text-purple">M</text> {{place.jr_subwayline}},
-                            {{place.jr_nearestsubway}}, <text class="cuIcon-footprint text-purple"></text>
-                            {{place.jr_distancesubway}}<ln key="PLACE_METERS"></ln>
-                        </view>
-                    </view>
                     <view class="mapLive ">
                         <map style="width:100%; " longitude="{{place.jr_longitude}}" latitude="{{place.jr_latitude}}"
                             markers="{{markers}}">

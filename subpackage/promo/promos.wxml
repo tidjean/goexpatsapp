@@ -34,6 +34,9 @@
         </view>
     </view>
     <view class="padding-lr margin-top">
+        <view class="padding">
+            <ln key="PROMOS_NO_PROMO_LISTED"></ln>
+        </view>
         <promo wx:for="{{promos}}" promo="{{item}}" wx:key="id" wx:if="{{!showTabs || item.type == tab}}"></promo>
     </view>
 </view>

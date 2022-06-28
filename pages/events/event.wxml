@@ -172,7 +172,7 @@
                             <text class="cuIcon-ticket"></text>
                         </view>
                         <view>
-                            <ln key="PLACE_OFFER_PROMO"></ln>
+                            <ln key="EVENT_OFFER_PROMO"></ln>
                         </view>
                     </navigator>
                 </view>

@@ -68,7 +68,7 @@ App({
         keysKeep.forEach(element => {
             wx.setStorageSync(element, valuesKeep[element])
         })
- 
+
         //check if share to force to link to the API
         this.testApi(l)
 
@@ -186,7 +186,7 @@ App({
                         wechatId: ''
                     }
                 }
-                var sym = data.url.includes('?')? '&':'?'
+                var sym = data.url.includes('?') ? '&' : '?'
                 data.url = base + data.url + sym + 'code=' + userData.wechatId + '&session=' + app.globalData.session + '&api=' + api.api
                 wx.request(data)
             })
@@ -433,12 +433,13 @@ App({
         }, 100)
 
         //get the translation
+        var l = require("/services/languageService.js")
+        var ln = page.data.ln
         if (typeof page.data.ln == 'object') {
-            var l = require("/services/languageService.js")
             Object.entries(page.data.ln).map(item => {
                 l._t(item[1], r => {
-                    var ln = page.data.ln
-                    if (typeof ln != 'undefined' && ln != null){
+
+                    if (typeof ln != 'undefined' && ln != null) {
                         ln[item[0]] = r
                         page.setData({
                             ln
@@ -446,11 +447,14 @@ App({
                     }
                 })
             })
-            var lnList = wx.getStorageSync('ln')
-            page.setData({
-                ln: { ...lnList, ...page.data.ln }
-            })
         }
+        var lnList = wx.getStorageSync('ln')
+        page.setData({
+            ln: {
+                ...lnList,
+                ...page.data.ln
+            }
+        })
     },
     apiCall(data, noUser = false) {
         var app = getApp()
@@ -460,13 +464,13 @@ App({
             url += data.extra
         }
 
-        var method =  typeof data.data != 'undefined'? "POST":"GET"
-        var dataS = typeof data.data != 'undefined'? data.data:null
+        var method = typeof data.data != 'undefined' ? "POST" : "GET"
+        var dataS = typeof data.data != 'undefined' ? data.data : null
 
         app.callApi({
             url: url,
             method,
-            data:dataS,
+            data: dataS,
             success: function (res) {
                 app.loading(false)
                 if (res.data.success) {

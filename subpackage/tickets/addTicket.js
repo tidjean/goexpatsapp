@@ -228,9 +228,11 @@ Page({
                 ticket.image = ticket.image[0]
             }
 
-            ticketService.save(ticket, t => {
+            console.log('88888888888888')
+            ticketService.save(ticket, () => {
                 wx.reLaunch({
-                    url: '/subpackage/tickets/tickets'
+                    url: '/subpackage/tickets/tickets',
+                    complete: console.log
                 })
             })
         }

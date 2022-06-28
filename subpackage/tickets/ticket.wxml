@@ -36,8 +36,10 @@
                                 class="cuIcon-search">
                                 <ln key="COMMON_CHANGE_OWNER"></ln>
                             </text></button>
-                        <button class="cu-btn bg-blue shadow" bindtap="edit" wx:if="{{isAdmin}}"><text
-                                class="cuIcon-edit">Edit</text></button>
+                            <button class="cu-btn bg-blue shadow" bindtap="edit" wx:if="{{isAdmin}}"><text
+                                    class="cuIcon-edit">Edit</text></button>
+                                    <button class="cu-btn bg-blue shadow" bindtap="delete" wx:if="{{isAdmin}}"><text
+                                            class="cuIcon-delete">Delete</text></button>
                     </view>
                     <view class="cu-item arrow">
                         <view class="content" bindtap="gotoListing">

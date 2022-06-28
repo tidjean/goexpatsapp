@@ -15,7 +15,7 @@
         <view class="cu-bar search bg-blue">
             <view class="search-form round">
                 <text class="cuIcon-search"></text>
-                <input type="text" placeholder="{{ln.search}}" confirm-type="search" bindconfirm="search"></input>
+                <input type="text" placeholder="{{ln.COMMON_SEARCH}}" confirm-type="search" bindconfirm="search"></input>
             </view>
         </view>
         <view class="separator"></view>
