@@ -320,7 +320,7 @@ function getUserTickets(id, fnExec = () => { }) {
     })
 }
 
-function deleteFn(id, fnExec = () => { 
+function deleteFn(id, fnExec = () => {}) { 
     var data = {
         object: 'ticket',
         action: 'delete',
@@ -328,7 +328,7 @@ function deleteFn(id, fnExec = () => {
         fnExec
     }
     app.apiCall(data)
-})
+}
 
 module.exports.buy = buy
 module.exports.save = save

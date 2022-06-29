@@ -98,6 +98,22 @@ Page({
             url: './addTicket?id=' + this.data.ticket.id
         })
     },
+    delete() {
+        app.showModal({
+            confirmText: 'MODAL_OK',
+            content: 'MODAL_TICKET_DELETE',
+            cancelText: "MODAL_NO",
+            showCancel: true,
+            title: 'MODAL_TICKET_DELETE_TITLE',
+            success: (res) => {
+                if (res.confirm) {
+                    ticketService.deleteFn(this.data.ticket.id, () => {
+                        app.redirect('/subpackage/tickets/tickets')
+                    })
+                }
+            },
+        })
+    },
     removeUser(e) {
         var that = this
         var id = e.currentTarget.dataset.id
@@ -119,8 +135,8 @@ Page({
                     })
                 }
             },
-            fail: function (res) { },
-            complete: function (res) { },
+            fail: function (res) {},
+            complete: function (res) {},
         })
     },
     moderations(e) {
@@ -219,8 +235,8 @@ Page({
             //set the class for the +
             that.data.ticket.matrices[i].canAdd =
                 (that.data.ticket.quantity == '' ||
-                    !(totalTicket == that.data.ticket.left || that.data.ticket.matrices[i].nb == that.data.ticket.matrices[i].left))
-                && (that.data.ticket.uniq == 0 || (totalTicket + that.data.ticket.listTicket.length == 0))
+                    !(totalTicket == that.data.ticket.left || that.data.ticket.matrices[i].nb == that.data.ticket.matrices[i].left)) &&
+                (that.data.ticket.uniq == 0 || (totalTicket + that.data.ticket.listTicket.length == 0))
         });
         this.setData({
             ticket: that.data.ticket,

@@ -168,10 +168,10 @@
         <view class="cu-bar search {{market? 'marketColor':'bg-blue'}}">
             <navigator url="/pages/index/index" open-type="reLaunch" class="cu-avatar cuIcon-home text-white homeBtn">
             </navigator>
-            <!-- <view class="search-form round"> -->
-                <!-- <text class="cuIcon-search"></text> -->
-                <!-- <input type="text" placeholder="{{ln.search}}" confirm-type="search" bindconfirm="search"></input> -->
-            <!-- </view> -->
+            <view class="search-form round">
+                <text class="cuIcon-search"></text>
+                <input type="text" placeholder="{{ln.search}}" confirm-type="search" bindconfirm="search"></input>
+            </view>
         </view>
         <view class="separator"></view>
 
