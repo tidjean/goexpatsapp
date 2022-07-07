@@ -36,10 +36,10 @@
                                 class="cuIcon-search">
                                 <ln key="COMMON_CHANGE_OWNER"></ln>
                             </text></button>
-                            <button class="cu-btn bg-blue shadow" bindtap="edit" wx:if="{{isAdmin}}"><text
-                                    class="cuIcon-edit">Edit</text></button>
-                                    <button class="cu-btn bg-blue shadow" bindtap="delete" wx:if="{{isAdmin}}"><text
-                                            class="cuIcon-delete">Delete</text></button>
+                        <button class="cu-btn bg-blue shadow" bindtap="edit" wx:if="{{isAdmin}}"><text
+                                class="cuIcon-edit">Edit</text></button>
+                        <button class="cu-btn bg-blue shadow" bindtap="delete" wx:if="{{isAdmin}}"><text
+                                class="cuIcon-delete">Delete</text></button>
                     </view>
                     <view class="cu-item arrow">
                         <view class="content" bindtap="gotoListing">
@@ -84,7 +84,7 @@
                     </view>
                     <view class="cu-item" wx:if="{{item.expire}}">
                         <ln key="TICKET_MATRIX_EXPIRE_DATE"></ln> {{item.expire}}
-                    </view> 
+                    </view>
                     <view class="cu-item" wx:if="{{item.price}}">
                         <ln key="TICKET_PRICE"></ln> ¥{{item.price}}
                     </view>
@@ -93,7 +93,7 @@
                         <ln wx:if="{{ticket.left == 0}}" key="TICKET_SOLD_OUT"></ln>
                         <text wx:else>{{item.left}}</text>
                     </view>
-                    <view  wx:if="{{item.status}}" class="cu-item text-center justify-center">
+                    <view wx:if="{{item.status}}" class="cu-item text-center justify-center">
                         <view class="addLess">
                             <button class="cu-btn {{item.nb >0?'lines-blue':''}}" bindtap="lessNb"
                                 data-index="{{index}}">-</button>
@@ -118,7 +118,7 @@
 
             <bulle padding wx:if="{{ticket.mainOwner || isAdmin}}">
                 <view class="cu-list menu">
-                    <view class="cu-item" >
+                    <view class="cu-item">
                         <button bindtap="addUser" class="cu-btn lines-blue round">
                             <ln key="TICKET_ADD_STAFF"></ln>
                         </button>
@@ -149,6 +149,8 @@
                         <ln key="TICKET_PAY_OWNER"></ln>
                     </button>
                 </view>
+            </bulle>
+            <bulle wx:if="{{isAdmin || ticket.isOwner}}">
                 <view class="cu-card article no-card solids-bottom" wx:for="{{ticket.listTicket}}" wx:key="*this">
                     <view class="cu-item shadow">
                         <view class="title">

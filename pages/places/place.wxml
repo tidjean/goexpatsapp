@@ -59,14 +59,14 @@
                         <text class="cuIcon-attentionfill margin-lr-xs"></text>
                     </view>
                     <view>
-                        {{visiteTotal}}
+                        {{place.hits}}
                     </view>
                 </navigator>
 
                 <!-- Like -->
                 <view class="flex flex-sub flex-direction solid-right" bindtap="planningGo">
                     <view class="text-xxl text-blue">
-                        <text class="text-df">{{likeCount}}</text><text
+                        <text class="text-df">{{place.userComming.length}}</text><text
                             class="{{place.IUserComming ? 'cuIcon-appreciatefill' :'cuIcon-appreciate'}} margin-lr-xs"></text>
                     </view>
                     <view>
@@ -77,7 +77,7 @@
                 <!-- comment -->
                 <view class="flex flex-sub flex-direction solid-right" bindtap="goreviews">
                     <view class="text-xxl text-green">
-                        <text class="text-df">{{reviewsL}}</text><text class="cuIcon-messagefill margin-lr-xs"></text>
+                        <text class="text-df">{{place.reviews.length}}</text><text class="cuIcon-messagefill margin-lr-xs"></text>
                     </view>
                     <view>
                         <ln key="COMMON_COMMENTS"></ln>

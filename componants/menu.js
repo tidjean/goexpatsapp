@@ -60,9 +60,8 @@ Component({
     methods: { // Inside All the methods
         goGroup: function () {
             var api = wx.getStorageSync('api')
-            var urlApi = app.globalData.urlApi
             wx.redirectTo({
-                url: '/pages/page/iframe?url=' + urlApi + '/wechat-groups-' + api.api,
+                url: '/pages/page/iframe?url=' + encodeURIComponent(app.globalData.urlApi + '/wechat-groups-' + api.api),
             })
         },
         goPlaces: function () {

@@ -160,6 +160,7 @@ Page({
 
         //if it's a scan
         if (typeof options != 'undefined' && typeof options.scene != 'undefined') {
+            var scene = options.scene
             scene = scene.split('TT')
             var tmp = scene[1].split('--')
             var path = tmp[0]

@@ -1,4 +1,4 @@
-var user = require('../../services/user.js')
+var userService = require('../../services/user.js')
 var classifiedService = require('../../services/classifiedService.js')
 var placeService = require('../../services/placeService.js')
 var reviewService = require('../../services/reviewService.js')
@@ -619,17 +619,17 @@ Page({
         })
 
         if (key == 'physical-store') {
-            user.getUser(function (userData) {
+            userService.getUser(function (user) {
                 if (typeof that.data.map == 'undefined') {
                     var lat
                     var long
-                    if (typeof userData.location == 'undefined' || userData.location.errMsg != 'getLocation:ok') {
+                    if (typeof user.location == 'undefined' || user.location.errMsg != 'getLocation:ok') {
                         var api = wx.getStorageSync('api')
                         lat = api.lat
                         long = api.long
                     } else {
-                        lat = userData.location.latitude
-                        long = userData.location.longitude
+                        lat = user.location.latitude
+                        long = user.location.longitude
                     }
 
                     that.setData({
@@ -1033,13 +1033,13 @@ Page({
 
         app.onLoad()
 
-        user.getUser(function (userData) {
+        userService.getUser(function (user) {
             var lat
             var long
             that.setData({
-                user: userData
+                user: user
             })
-            if (userData.account == 'registered') {
+            if (user.account == 'registered') {
                 if (typeof options != 'undefined' && typeof options.review != 'undefined') {
                     if (options.review != 1 && options.review != 0) {
                         options.review = 0
@@ -1190,13 +1190,13 @@ Page({
                         }
                     })
                 } else {
-            var s = {}
-                    if (typeof userData.location == 'undefined' || userData.location.errMsg != 'getLocation:ok') {
-                            lat = api.lat
-                            long = api.long
+                    var s = {}
+                    if (typeof user.location == 'undefined' || user.location.errMsg != 'getLocation:ok') {
+                        lat = api.lat
+                        long = api.long
                     } else {
-                        lat = userData.location.latitude
-                        long = userData.location.longitude
+                        lat = user.location.latitude
+                        long = user.location.longitude
                     }
 
                     that.setData({
@@ -1217,6 +1217,14 @@ Page({
                         if (s.type == 'review' || s.type == 'event') {
                             that.setData({
                                 displayContent: true
+                            })
+                        }
+
+                        if (!user.isAdmin && !user.isCityManager) {
+                            userService.getContent(user.uid, resC => {
+                                that.setData({
+                                    results: resC.entries.places
+                                })
                             })
                         }
 

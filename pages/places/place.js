@@ -234,42 +234,6 @@ Page({
             })
             app.loading(false)
 
-            let i = 0
-            if (that.data.visiteTotal != that.data.place.hits - 1) {
-                numDH()
-            }
-
-            function numDH() {
-                if (i < 200) {
-                    setTimeout(function () {
-                        if (that.data.place.userComming.length >= i) {
-                            that.setData({
-                                likeCount: i,
-                            })
-                        }
-                        if (that.data.place.hits >= i) {
-                            that.setData({
-                                visiteTotal: i,
-                            })
-                        }
-                        if (that.data.place.reviews.length >= i) {
-                            that.setData({
-                                reviewsL: i
-                            })
-                        }
-
-                        i++
-                        numDH()
-                    }, 10)
-                } else {
-                    that.setData({
-                        likeCount: that.data.place.userComming.length,
-                        visiteTotal: that.data.place.hits,
-                        reviewsL: that.data.place.reviews.length
-                    })
-                }
-            }
-
             that.getReview(() => {
                 setTimeout(() => {
                     if (that.data.cardId > 0) {
