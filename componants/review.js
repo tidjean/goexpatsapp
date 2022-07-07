@@ -43,10 +43,18 @@ Component({
             var that = this
             if (!that.data.index) {
                 var index = e.currentTarget.dataset.index
-                wx.previewImage({
-                    urls: that.data.art.medias,
-                    current: that.data.art.medias[index],
-                    showmenu: true,
+                var medias = []
+
+                that.data.art.medias.forEach(e => {
+                    medias.push({
+                        url: e.src,
+                        type: e.type == 'photo' ? 'image' : 'video',
+                    })
+                })
+                wx.previewMedia({
+                    sources: medias,
+                    current: index,
+                    showmenu: true
                 })
             } else {
                 //go to the listing if we dont open the pictures

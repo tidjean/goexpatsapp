@@ -24,7 +24,7 @@
     <view class="separator"></view>
     <view class="separator"></view>
     <view class="separator"></view>
-<!-- 
+    
     <wux-divider showText="{{false}}" />
     <view class="separator"></view>
     <view class="form-group-title">
@@ -161,5 +161,5 @@
                 <button class="cu-btn round bg-blue" bindtap="ShowPermission"><ln key="COMMON_OK"></ln></button>
             </view>
         </view>
-    </view> -->
+    </view>
 </view>
