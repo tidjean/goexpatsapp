@@ -11,20 +11,20 @@ Page({
         picture1: '',
         showFull: false,
         miniatures: [{
-                url: app.globalData.urlApi + 'dist/phpLibs/phpqrcode/simple/thumb.jpg',
+                url: app.globalData.mediasUrl + 'qrcode/simple.jpg',
                 name: 'Simple QR'
             },
             {
-                url: app.globalData.urlApi + 'dist/phpLibs/phpqrcode/blsquare/thumb.jpg',
+                url: app.globalData.mediasUrl + 'qrcode/blsquare.jpg',
                 name: 'Square Text'
             },
 
             {
-                url: app.globalData.urlApi + 'dist/phpLibs/phpqrcode/bubble/thumb.jpg',
+                url: app.globalData.mediasUrl + 'qrcode/bubble.jpg',
                 name: 'Info Bubble'
             },
             {
-                url: app.globalData.urlApi + 'dist/phpLibs/phpqrcode/insert/thumb.jpg',
+                url: app.globalData.mediasUrl + 'qrcode/insert.jpg',
                 name: 'Insert Text'
             },
         ],

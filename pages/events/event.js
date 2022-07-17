@@ -207,11 +207,8 @@ Page({
 
                     app.loading(false)
 
-                    let i = 0
-
                     //GO TO COMMENT POSITION AFTER SHARE
                     that.getReview(() => {
-                        numDH()
                         setTimeout(() => {
                             if (that.data.cardId > 0) {
                                 var q = wx.createSelectorQuery()
@@ -226,37 +223,6 @@ Page({
                         }, 500);
                     })
 
-                    function numDH() {
-                        if (i < 200 && that.data.counterDone) {
-                            setTimeout(function () {
-                                if (that.data.event.userComming.length >= i) {
-                                    that.setData({
-                                        likeCount: i,
-                                    })
-                                }
-                                if (that.data.event.hits >= i) {
-                                    that.setData({
-                                        visiteTotal: i,
-                                    })
-                                }
-                                if (that.data.event.reviews.length >= i) {
-                                    that.setData({
-                                        reviewsL: i
-                                    })
-                                }
-
-                                i++
-                                numDH()
-                            }, 10)
-                        } else {
-                            that.setData({
-                                counterDone: false,
-                                likeCount: that.data.event.userComming.length,
-                                visiteTotal: that.data.event.hits,
-                                reviewsL: that.data.event.comments.length
-                            })
-                        }
-                    }
                     that.collapse()
                 } else {
                     app.modalError(res.data.message, true)

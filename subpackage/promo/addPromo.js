@@ -81,7 +81,8 @@ Page({
                 promo.image = promo.image[0]
             }
 
-            promoService.save(promo, p => {
+            promoService.save(promo, () => {
+                console.log('asdfafasd798456')
                 wx.reLaunch({
                     url: '/subpackage/promo/promos'
                 })

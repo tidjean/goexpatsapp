@@ -112,7 +112,7 @@
                         <text class="cuIcon-attentionfill margin-lr-xs"></text>
                     </view>
                     <view>
-                        {{visiteTotal}}
+                        {{classified.hits}}
                     </view>
                 </navigator>
 
@@ -139,7 +139,7 @@
         </view>
 
         <bulle>
-            <view class="margin-left">
+            <view class="margin-left padding-top">
                 <user user="{{classified.userOwner}}"></user>
             </view>
             <wux-divider show-text="{{ false }}" />
@@ -198,7 +198,7 @@
 
                 <wux-divider show-text="{{ false }}" />
             </view>
-            <view class="text-center " wx:if="{{(classified.owner || user.isAdmin) && classified.sold != 1}}">
+            <view class="text-center padding-bottom" wx:if="{{(classified.owner || user.isAdmin) && classified.sold != 1}}">
                 <button class="cu-btn round lines-blue margin-right" bindtap="manage">
                     <text class="cuIcon-settingsfill"></text>
                     <ln class="text-sm" key="COMMON_MANAGE"></ln>

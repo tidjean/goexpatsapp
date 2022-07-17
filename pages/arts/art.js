@@ -65,33 +65,7 @@ Page({
                         })
                     })
                 }
-                let i = 0
-
-                function numDH() {
-                    if (i < 200) {
-                        setTimeout(function () {
-                            if (that.data.article.hits >= i) {
-                                that.setData({
-                                    visiteTotal: i,
-                                })
-                            }
-                            if (that.data.article.reviews.length >= i) {
-                                that.setData({
-                                    reviewsL: i
-                                })
-                            }
-
-                            i++
-                            numDH()
-                        }, 10)
-                    } else {
-                        that.setData({
-                            visiteTotal: that.data.article.hits,
-                            reviewsL: that.data.article.comments.length
-                        })
-                    }
-                }
-
+                
                 that.getReview(() => {
                     setTimeout(() => {
                         numDH()

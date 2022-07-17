@@ -10,7 +10,7 @@ Page({
      */
     data: {
         tab: 'deal',
-        promos: [],
+        promos: null,
         card: {},
         showModalMembership: false
     },
@@ -38,8 +38,8 @@ Page({
                 paySign: res.paySign,
                 success: function () {
                     app.showModal({
-                        title: 'MODAL_TRANSACTION_SUCCEED',
-                        content: 'MEMBERSHIP_THANK_PURCHASE',
+                        title: 'MODAL_TRANSACMEMBERSHIP_THANK_PURCHASETION_SUCCEED',
+                        content: '',
                         showCancel: false,
                         confirmText: "MODAL_OK",
                         success: function () {
@@ -65,9 +65,8 @@ Page({
             })
         })
     },
-    onLoad: function (options) {
+    onLoad: function () {
         app.onLoad()
-
         userService.getUser(user => {
             this.setData({
                 user

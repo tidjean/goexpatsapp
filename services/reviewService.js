@@ -83,9 +83,9 @@ function reply(id, reply, fnExec = function () {}) {
     })
 }
 
-function deleteReply(id) {
+function deleteReply(id, rid) {
     app.callApi({
-        url: 'review/deleteReply/?id=' + id,
+        url: 'review/deleteReply/?id=' + id + '&rid=' + rid,
         success: function (res) {
             if (!res.data.success) {
                 app.modalError(res.data.message)

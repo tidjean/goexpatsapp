@@ -135,9 +135,6 @@ Page({
 				})
 			}
 
-			let i = 0
-			numDH()
-
 			//GO TO COMMENT POSITION AFTER SHARE
 			setTimeout(() => {
 				if (that.data.cardId > 0) {
@@ -151,39 +148,12 @@ Page({
 					})
 				}
 			}, 500);
-
-			//Define function
-			function numDH() {
-				if (i < 200) {
-					setTimeout(function () {
-						if (that.data.classified.hits >= i) {
-							that.setData({
-								visiteTotal: i,
-							})
-						}
-						if (that.data.classified.comments.length >= i) {
-							that.setData({
-								reviewsL: i
-							})
-						}
-
-						i++
-						numDH()
-					}, 10)
-				} else {
-					that.setData({
-						visiteTotal: that.data.classified.hits,
-						reviewsL: that.data.classified.comments.length
-					})
-				}
-			}
 		})
 	},
 	goreviews() {
 		var q = wx.createSelectorQuery()
 		q.select('#reviews').boundingClientRect()
 		q.exec((restRect) => {
-
 			wx.pageScrollTo({
 				scrollTop: restRect[0].top,
 				duration: 0,

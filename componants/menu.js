@@ -1,4 +1,4 @@
-var user = require('../services/user.js')
+var userService = require('../services/user.js')
 var app = getApp()
 
 Component({
@@ -83,8 +83,14 @@ Component({
             })
         },
         goAddListing: function () {
-            this.setData({
-                displayAdd: true
+            userService.getUser(userData => {
+                if (userData.account == 'blacklisted') {
+                    userService.showMikeModal()
+                } else {
+                    this.setData({
+                        displayAdd: true
+                    })
+                }
             })
         },
         goJobs: function () {
@@ -119,7 +125,7 @@ Component({
         },
         goMyaccount: function () {
             var that = this
-            user.getUser(userData => {
+            userService.getUser(userData => {
                 if (userData.account == 'registered') {
                     that.setData({
                         showAccountPopup: !this.data.showAccountPopup
@@ -133,19 +139,18 @@ Component({
         },
         refreshAccount() {
             var that = this
-            console.log('--------4')
 
             wx.setStorageSync('user', null)
 
             that.setData({
                 userLoading: true
             })
-            user.login(userData => {
+            userService.login(userData => {
                 that.setData({
                     userLoading: false
                 })
                 if (userData.account == 'blacklisted') {
-
+                    userService.showMikeModal()
                 } else if (userData.uid > 1) {
 
                 } else {
@@ -238,144 +243,6 @@ Component({
                 login2: true
             })
         },
-
-        //circle menu
-        plus: function () {
-            if (!this.data.isPopping) {
-                //缩回动画
-                this.popp()
-                this.setData({
-                    isPopping: false
-                })
-            } else if (this.data.isPopping) {
-                //弹出动画
-                this.takeback()
-                this.setData({
-                    isPopping: true
-                })
-            }
-        },
-        popp: function () {
-            //plus顺时针旋转
-            var animationPlace = wx.createAnimation({
-                duration: 400,
-                delay: 200,
-                timingFunction: 'ease-out',
-                transformOrigin: '0  50% 0'
-            })
-            var animationEvent = wx.createAnimation({
-                duration: 400,
-                delay: 200,
-                timingFunction: 'ease-out',
-            })
-            var animationReview = wx.createAnimation({
-                duration: 400,
-                delay: 200,
-                timingFunction: 'ease-out',
-                // transformOrigin: '0  50% 0'
-            })
-            var animationTicket = wx.createAnimation({
-                duration: 400,
-                delay: 200,
-                timingFunction: 'ease-out',
-            })
-
-            var animationClassified = wx.createAnimation({
-                duration: 400,
-                delay: 200,
-                timingFunction: 'ease-out',
-            })
-
-            var animationSell = wx.createAnimation({
-                duration: 400,
-                delay: 200,
-                timingFunction: 'ease-out',
-            })
-            var animationBg = wx.createAnimation({
-                duration: 200,
-                timingFunction: 'ease-out',
-                // transformOrigin: '0  50% 0'
-
-            })
-
-            wx.getSystemInfo({
-                success: (result) => {
-                    var width = result.windowWidth / 2
-                    var widthIcone = 60 / 2
-                    animationPlace.translate(width * (-0.89) + widthIcone, 0).rotateZ(-360).opacity(1).step()
-                    animationEvent.translate(width * (-0.60) + widthIcone, width * -0.3).rotateZ(-360).opacity(1).step()
-                    animationReview.translate(width * (-0.3) + widthIcone, width * -0.5).rotateZ(-360).opacity(1).step()
-
-                    animationTicket.translate(width * 0.3, width * -0.5).rotateZ(360).opacity(1).step()
-                    animationClassified.translate(width * 0.6, width * -0.3).rotateZ(360).opacity(1).step()
-                    animationSell.translate(width * 0.89 + 0, 0).rotateZ(360).opacity(1).step()
-
-                    animationBg.scale(1, 1).opacity(1).step()
-
-                    this.setData({
-                        animPlace: animationPlace.export(),
-                        animTicket: animationTicket.export(),
-                        animEvent: animationEvent.export(),
-                        animClassified: animationClassified.export(),
-                        animReview: animationReview.export(),
-                        animSell: animationSell.export(),
-                        animBg: animationBg.export(),
-                    })
-                },
-            })
-
-        },
-        //收回动画
-        takeback: function () {
-            //plus逆时针旋转
-            var animationPlace = wx.createAnimation({
-                duration: 400,
-                timingFunction: 'ease-out'
-            })
-            var animationTicket = wx.createAnimation({
-                duration: 400,
-                timingFunction: 'ease-out'
-            })
-            var animationEvent = wx.createAnimation({
-                duration: 400,
-                timingFunction: 'ease-out'
-            })
-            var animationClassified = wx.createAnimation({
-                duration: 400,
-                timingFunction: 'ease-out'
-            })
-            var animationReview = wx.createAnimation({
-                duration: 400,
-                timingFunction: 'ease-out'
-            })
-            var animationSell = wx.createAnimation({
-                duration: 400,
-                timingFunction: 'ease-out'
-            })
-            var animationBg = wx.createAnimation({
-                duration: 50,
-                delay: 400,
-                timingFunction: 'ease-out'
-            })
-
-            animationTicket.translate(0, 0).rotateZ(0).opacity(0).step()
-            animationEvent.translate(0, 0).rotateZ(0).opacity(0).step()
-            animationClassified.translate(0, 0).rotateZ(0).opacity(0).step()
-            animationReview.translate(0, 0).rotateZ(0).opacity(0).step()
-            animationSell.translate(0, 0).rotateZ(0).opacity(0).step()
-            animationPlace.translate(0, 0).rotateZ(0).opacity(0).step()
-            animationBg.scale(0).opacity(0).step()
-
-            this.setData({
-                animBg: animationBg.export(),
-                animPlace: animationPlace.export(),
-                animTicket: animationTicket.export(),
-                animEvent: animationEvent.export(),
-                animClassified: animationClassified.export(),
-                animReview: animationReview.export(),
-                animSell: animationSell.export(),
-            })
-        },
         clearCache() {
             var data = {
                 object: 'content',
@@ -453,7 +320,7 @@ Component({
                 },
             })
 
-            user.getUser(userData => {
+            userService.getUser(userData => {
                 if (userData.account == 'registered') {
                     var url = userData.userImg
                     var connected = 'connected'
@@ -467,7 +334,7 @@ Component({
                         connected,
                     })
                 }
-                user.userGetNbNotification(function (nb) {
+                userService.userGetNbNotification(function (nb) {
                     var moderation = [];
                     if (typeof nb.moderation == 'object') {
                         Object.keys(nb.moderation).map(key => {

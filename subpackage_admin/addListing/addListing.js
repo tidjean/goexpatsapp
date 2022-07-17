@@ -1227,7 +1227,6 @@ Page({
                                 })
                             })
                         }
-
                         wx.setStorageSync('dataPost', s)
                     }
 

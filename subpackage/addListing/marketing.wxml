@@ -1,0 +1,186 @@
+<cu-custom bgColor="bg-blue" isCustom>
+    <view slot="content">
+        <ln key="COMMON_SUCCESS"></ln>
+    </view>
+</cu-custom>
+<menu noShare="{{false}}"></menu>
+<wux-calendar id="wux-calendar" />
+
+<view class="cu-modal {{notification?'show':''}}">
+    <view class="cu-dialog">
+        <view class="cu-bar bg-white justify-end">
+            <view class="content">
+                <ln key="NOTIFICATION_RECEIVE_NOTIFICATION"></ln>
+            </view>
+        </view>
+        <view class="padding-xl">
+            <ln wx:if="{{user.isModerated}}" key="NOTIFICATION_THX_MODERATED"></ln>
+            <ln wx:else key="NOTIFICATION_THX"></ln>
+
+        </view>
+        <view class="bg-white justify-end padding">
+            <view class="content">
+                <button class="cu-btn round bg-blue response" bindtap="notif">
+                    <ln key="NOTIFICATION_OK"></ln>
+                </button>
+            </view>
+        </view>
+    </view>
+</view>
+
+<view class="container">
+    <loading show="{{showLoading}}"></loading>
+
+    <!-- STEPS -->
+    <bulle wx:if="{{form}}">
+        <view class="cu-steps">
+            <view class="cu-item text-blue">
+                <text class="num"></text>
+                <ln key="ADDLISTING_MAIN_INFOS"></ln>
+            </view>
+            <view class="cu-item text-blue">
+                <text class="num text-blue"></text>
+                <ln key="ADDLISTING_EXTRA_INFOS"></ln>
+            </view>
+            <view class="cu-item text-blue">
+                <text class="num"></text>
+                <ln key="ADDLISTING_COMPLETED"></ln>
+            </view>
+        </view>
+    </bulle>
+
+    <!-- MODERATION -->
+    <bulle padding wx:if="{{form}}">
+        <ln wx:if="{{user.isModerated}}" key="NOTIFICATION_THX_MODERATED"></ln>
+        <ln wx:else key="NOTIFICATION_THX"></ln>
+    </bulle>
+
+    <view wx:if="{{type != 'review' && type != 'classified'}}">
+        <view class="round-marketing bg-blue padding margin shadow hSpec">
+            <ln key="MARKETING_GET_BANNER" class="text-lg"></ln>
+            <view>
+                <ln key="MARKETING_GET_BANNER_DESC1" class="text-sm"></ln>
+            </view>
+            <view>
+                <ln key="MARKETING_GET_BANNER_DESC2" class="text-sm"></ln>
+            </view>
+            <view>
+                <ln key="MARKETING_GET_BANNER_DESC3" class="text-sm"></ln>
+            </view>
+            <view class="margin-tb">
+                <text class="text-xxl"> 0.195</text> RMB/view
+            </view>
+            <button class="cu-btn bg-white text-blue round button-find-out" bindtap="findOutMore">
+                <ln key="MARKETING_FIND_OUT_MORE"></ln>
+            </button>
+            <image class="imageCup" src="/pictures/marketingCup2.png"></image>
+        </view>
+
+        <view>
+            <view class="flex margin">
+                <view class="round-marketing flex-sub bg-white padding-sm margin-xs radius">
+                    <view class="margin text-xl">
+                        <ln key="MARKETING_STARTER"></ln>
+                    </view>
+                    <view class="margin">
+                        <ln key="MARKETING_1000_BANNER_VIEW"></ln>
+                    </view>
+                    <view class="margin-xl text-center">
+                        <text class="text-xxl text-bold">195</text>
+                        <text>RMB</text>
+                        <view class="text-white">
+                            l
+                        </view>
+                    </view>
+                    <view class="margin text-left">
+                        <view>
+                            <ln key="MARKETING_FREE_DESIGN" class="cuIcon-title text-white"></ln>
+                        </view>
+                        <view>
+                            <ln key="MARKETING_100_MONEY_BACK" class="cuIcon-title"></ln>
+                        </view>
+                    </view>
+                    <view class="text-center margin">
+                        <button class="cu-btn round bg-gray text-blue" bindtap="starter">
+                            <ln key="MARKETING_GO_WITH_THIS"></ln>
+                        </button>
+                    </view>
+                </view>
+
+                <view class="round-marketing flex-sub bg-white padding-sm margin-xs radius proBulle">
+                    <view class="redRound bg-red">
+                        <ln key="MARKETING_BEST_DEAL"></ln>
+                    </view>
+                    <view class="margin text-xl">
+                        <ln key="MARKETING_PRO"></ln>
+                    </view>
+                    <view class="margin">
+                        <ln key="MARKETING_3000_BANNER_VIEW"></ln>
+                    </view>
+                    <view class="margin-tb-xl margin-lr">
+                        <view class="text-left">
+                            <text class="text-xxl text-bold">585</text>
+                            <text>RMB</text>
+                        </view>
+                        <view class="text-right">
+                            <text class="text-gray text-line-through">1085RMB</text>
+                        </view>
+                    </view>
+                    <view class="margin text-left">
+                        <view>
+                            <ln key="MARKETING_FREE_DESIGN" class="cuIcon-title"></ln>
+                        </view>
+                        <view>
+                            <ln key="MARKETING_100_MONEY_BACK" class="cuIcon-title"></ln>
+                        </view>
+                    </view>
+                    <view class="text-center margin">
+                        <button class="cu-btn round bg-gray text-blue" bindtap="pro">
+                            <ln key="MARKETING_GO_WITH_THIS"></ln>
+                        </button>
+                    </view>
+                </view>
+            </view>
+
+            <view class="flex  bg-blue padding margin-bottom">
+                <view class="flex-twice">
+                    <ln key="MARKETING_MORE_THAN_BANNER"></ln>
+                </view>
+                <view class="flex-sub">
+                    <button class="cu-btn round bg-gray text-blue" bindtap="mike">
+                        <ln key="MARKETING_CONTACTUS"></ln>
+                    </button>
+                </view>
+            </view>
+
+            <view class="cu-bar bg-white padding-left" bindtap="later">
+                <ln key="MARKETING_LATER"></ln>
+                <view class="action">
+                      <text class="cuIcon-right"></text>
+                  </view>
+            </view>
+        </view>
+    </view>
+
+    <!-- //MODALE choise content -->
+    <modal showModal="{{showModalContent}}" title="MARKETING_YOUR_CONTENT" noFooter noClose>
+        <view slot="content">
+            <view class="cu-list menu-avatar text-left">
+                <view class="cu-item" wx:for="{{results}}" wx:key="*this" catchtap="selectListing" data-val="{{item}}">
+                    <view class="cu-avatar radius margin-left" style="background-image:url({{item.medias[0]}});">
+                    </view>
+                    <view class="content">
+                        <text class="text-gray"> {{item.title}}</text>
+                    </view>
+                </view>
+                <view wx:if="{{!results || results.length == 0}}" class="cu-item">
+                    <view class="content">
+                        <text class="text-gray">
+                            <ln key="COMMON_NO_RESUTLS"></ln>
+                        </text>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </modal>
+</view>

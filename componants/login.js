@@ -39,21 +39,7 @@ Component({
                         that.setData({
                             showModal: false
                         })
-                        var api = wx.getStorageSync('api')
-                        app.showModal({
-                            confirmText: 'MODAL_OK',
-                            content: 'MODAL_ACCOUNT_BLACLISTED',
-                            showCancel: false,
-                            title: 'MODAL_ERROR',
-                            success: () => {
-                                wx.previewImage({
-                                    urls: [app.globalData.urlApi + 'api//dist/pictures/mike_' + api.api + '.png'],
-                                    complete(){
-                                        that.onClose()
-                                    }
-                                })
-                            },
-                        })
+                        userService.showMikeModal()
                     } else {
                         that.setData({
                             showModal: true
@@ -62,20 +48,9 @@ Component({
                 })
             }
         }
-        // 'content': function (key) {
-        //     var that = this
-        //     var app = getApp()
-        //     app.ln(key, str => {
-        //         that.setData({
-        //             contentD: str,
-        //             notLogged:"LOGIN_NOT_LOGGED"
-        //         })
-        //     })
-        // },
     },
     methods: {
         getUserProfile() {
-            console.log('11111')
             wx.getUserProfile({
                 desc: 'User infos',
                 success(d) {
@@ -84,7 +59,6 @@ Component({
 
                     wx.setStorageSync('user', null)
                     userService.login(function (userData) {
-                        console.log('+++++++++', userData, d)
                         d.userInfo.code = code
                         if (userData == null || userData.account != 'registered'){
                             userService.createAccount(d.userInfo)

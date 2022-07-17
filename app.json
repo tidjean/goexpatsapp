@@ -92,7 +92,11 @@
         "wux-divider": "/dist/divider/index",
         "wux-popup": "/dist/popup/index",
         "cu-custom": "/componants/cu-custom/cu-custom",
+        "wux-calendar": "/dist/calendar/index",
         "modal": "/componants/modals/modal",
         "promo": "/componants/promo/promoCom"
-    }
+    },
+    "requiredPrivateInfos": [
+        "getLocation"
+    ]
 }

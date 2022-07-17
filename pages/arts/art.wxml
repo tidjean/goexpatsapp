@@ -43,14 +43,14 @@
  						<text class="cuIcon-attentionfill margin-lr-xs"></text>
  					</view>
  					<view>
- 						{{visiteTotal}}
+ 						{{article.hits.length}}
  					</view>
  				</navigator>
 
  				<!-- comment -->
  				<view class="flex flex-sub flex-direction solid-right" bindtap="goreviews">
  					<view class="text-xxl text-green">
- 						<text class="text-df">{{reviewsL}}</text><text class="cuIcon-messagefill margin-lr-xs"></text>
+ 						<text class="text-df">{{article.reviews.length}}</text><text class="cuIcon-messagefill margin-lr-xs"></text>
  					</view>
  					<view>
  						<ln key="COMMON_COMMENTS"></ln>
@@ -88,7 +88,7 @@
 			</view>
 			<wux-divider show-text="{{ false }}" wx:if="{{article.tags && user.isAdmin}}" />
 			
- 			<view class="text-center " wx:if="{{(classified.owner || user.isAdmin) && classified.sold != 1}}">
+ 			<view class="text-center padding-bottom" wx:if="{{(classified.owner || user.isAdmin) && classified.sold != 1}}">
  				<view class="cu-btn round lines-blue" bindtap="manage">
  					<text class="cuIcon-settingsfill"></text>
  					<ln class="text-sm" key="COMMON_MANAGE"></ln>
@@ -108,13 +108,9 @@
  				<ln key="COMMON_READMORE"></ln>
  			</button>
  			<view wx:elif='{{article.reference}}' class="response">
- 				<!-- <ln key="ARTICLE_LONG_TAP_TO_SCAN"></ln> -->
- 				<text>To read more you need to long tap the qrcode bellow to scan</text>
+ 				<ln key="ARTICLE_LONG_TAP_TO_SCAN"></ln>
  				<image style="width:150px;height:150px;" src="{{qrcode}}" show-menu-by-longpress lazy-load></image>
  			</view>
- 			<!-- <button class="cu-btn round lines-blue" bindtap='showGoQrCode' wx:elif='{{article.reference}}'>
-				<ln key="COMMON_READMORE"></ln>
-			</button> -->
  			<button class="cu-btn round lines-blue" bindtap='uncollapse' wx:elif='{{collapse == "collapse"}}'>
  				<ln key="COMMON_READMORE"></ln>
  			</button>
