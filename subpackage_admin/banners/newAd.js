@@ -1,6 +1,3 @@
-import {
-    $wuxCalendar
-} from '../../dist/index'
 import * as echarts from '../../subpackage_admin/ec-canvas/echarts'
 
 var app = getApp()

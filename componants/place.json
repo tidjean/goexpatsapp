@@ -1,7 +1,6 @@
 {
     "component": true,
     "usingComponents": {
-        "wux-rater": "../dist/rater/index",
         "shareMenu": "/componants/shareMenu/shareMenu"
     }
 }

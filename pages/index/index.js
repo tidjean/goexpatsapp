@@ -148,6 +148,13 @@ Page({
         var that = this
         app.onLoad()
         
+        wx.getSystemInfo({
+          success: (result) => {
+              console.log(result)
+          },
+          fail: (res) => {},
+          complete: (res) => {},
+        })
         var api = wx.getStorageSync('api')
 
         if (api == null || api == {} || typeof api.id == 'undefined') {

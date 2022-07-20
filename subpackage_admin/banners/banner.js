@@ -1,9 +1,6 @@
 var galleryService = require('../../services/galleryService')
 var userService = require('../../services/user.js')
 var listingService = require('../../services/listingService.js')
-import {
-    $wuxCalendar
-} from '../../dist/index'
 import * as echarts from '../ec-canvas/echarts'
 
 var app = getApp()

@@ -5,7 +5,11 @@ var conf = {
     "imagePath": "medias/",
     "development": false, 
     "support": 7972,
+<<<<<<< HEAD
     "version": "5.5.11",
+=======
+    "version": "5.5.9",
+>>>>>>> 49fa956 (premier essay)
     "subscription": {
         "accept": "uEtZ4sTG1piGmC5LoDESjNQ5Ap2PcKKyPJG1lvn8YJM",
         "reject": "6g2nuqtmnbXNQ4kJGtKVuVKM8NV2mjsmZ9yaBz-xI7g",

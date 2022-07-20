@@ -1,6 +1,3 @@
-import {
-    $wuxCalendar
-} from '../../dist/index'
 var userService = require('../../services/user.js')
 var ticketService = require('../../services/ticketService.js')
 var listingService = require('../../services/listingService.js')

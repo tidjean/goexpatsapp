@@ -6,9 +6,6 @@ var listingService = require('../../services/listingService.js')
 var articleService = require('../../services/articleService.js')
 var l = require("../../services/languageService.js")
 
-import {
-    $wuxCalendar
-} from '../../dist/index'
 var app = getApp()
 
 Page({
@@ -301,10 +298,13 @@ Page({
             showColor: false,
             showbackground: false,
             displayContent: false,
-            focus: false
+            focus: false,
+            showCalendar: false
         })
     },
-
+    onConfirm(e) {
+        console.log(e)
+    },
     /**
      * Classifieds
      */
@@ -726,64 +726,67 @@ Page({
         var now = new Date()
         var minDate = now.setDate(now.getDate() - 1)
 
-        switch (field) {
-            case 'jr_repeatingdays':
-                if (typeof that.data.calendar.jr_eventday == 'undefined') {
-                    app.modalError("MODAL_DEFINE_START_DATE")
-                    return
-                }
-                var d = new Date(that.data.s.jr_eventday)
-                minDate = d.getTime()
-                break;
-            case 'jr_day2':
-                if (typeof that.data.calendar.jr_eventday == 'undefined') {
-                    app.modalError("MODAL_DEFINE_START_DATE")
-                    return
-                }
-                var d = new Date(that.data.s.jr_eventday)
-                minDate = d.setDate(d.getDate() - 1)
-                break;
-            case 'jr_day3':
-                if (typeof that.data.calendar.jr_day2 == 'undefined') {
-                    app.modalError("MODAL_DEFINE_START_2_DATE")
-                    return
-                }
-                var d = new Date(that.data.s.jr_day2)
-                minDate = d.setDate(d.getDate() - 1)
-                break;
-            default:
-                break;
-        }
+        that.setData({
+            showCalendar: true
+        })
+        // switch (field) {
+        //     case 'jr_repeatingdays':
+        //         if (typeof that.data.calendar.jr_eventday == 'undefined') {
+        //             app.modalError("MODAL_DEFINE_START_DATE")
+        //             return
+        //         }
+        //         var d = new Date(that.data.s.jr_eventday)
+        //         minDate = d.getTime()
+        //         break;
+        //     case 'jr_day2':
+        //         if (typeof that.data.calendar.jr_eventday == 'undefined') {
+        //             app.modalError("MODAL_DEFINE_START_DATE")
+        //             return
+        //         }
+        //         var d = new Date(that.data.s.jr_eventday)
+        //         minDate = d.setDate(d.getDate() - 1)
+        //         break;
+        //     case 'jr_day3':
+        //         if (typeof that.data.calendar.jr_day2 == 'undefined') {
+        //             app.modalError("MODAL_DEFINE_START_2_DATE")
+        //             return
+        //         }
+        //         var d = new Date(that.data.s.jr_day2)
+        //         minDate = d.setDate(d.getDate() - 1)
+        //         break;
+        //     default:
+        //         break;
+        // }
 
-        var value = that.data.calendar[field]
-        if (value == 'NaN') {
-            value = minDate
-        }
+        // var value = that.data.calendar[field]
+        // if (value == 'NaN') {
+        //     value = minDate
+        // }
 
-        var cal = {
-            monthNames: that.data.itemsCalendar.options.monthNames,
-            monthNamesShort: that.data.itemsCalendar.options.monthNamesShort,
-            dayNames: that.data.itemsCalendar.options.dayNames,
-            dayNamesShort: that.data.itemsCalendar.options.dayNamesShort,
-            minDate,
-            value: value,
-            onChange: (values, displayValues) => {
-                var s = wx.getStorageSync('dataPost')
-                s[field] = displayValues[0];
-                that.data.calendar[field] = values
-                wx.setStorageSync('dataPost', s)
-                that.setData({
-                    s,
-                    calendar: that.data.calendar
-                })
-            }
-        }
-        if (field == 'jr_repeatingdays') {
-            var d2 = new Date(that.data.s.jr_eventday)
-            cal.maxDate = d2.setDate(d2.getDate() + 62)
-        }
+        // var cal = {
+        //     monthNames: that.data.itemsCalendar.options.monthNames,
+        //     monthNamesShort: that.data.itemsCalendar.options.monthNamesShort,
+        //     dayNames: that.data.itemsCalendar.options.dayNames,
+        //     dayNamesShort: that.data.itemsCalendar.options.dayNamesShort,
+        //     minDate,
+        //     value: value,
+        //     onChange: (values, displayValues) => {
+        //         var s = wx.getStorageSync('dataPost')
+        //         s[field] = displayValues[0];
+        //         that.data.calendar[field] = values
+        //         wx.setStorageSync('dataPost', s)
+        //         that.setData({
+        //             s,
+        //             calendar: that.data.calendar
+        //         })
+        //     }
+        // }
+        // if (field == 'jr_repeatingdays') {
+        //     var d2 = new Date(that.data.s.jr_eventday)
+        //     cal.maxDate = d2.setDate(d2.getDate() + 62)
+        // }
 
-        $wuxCalendar().open(cal)
+        // $wuxCalendar().open(cal)
     },
 
 

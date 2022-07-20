@@ -1,4 +1,3 @@
-<wux-calendar id="wux-calendar" />
 <cu-custom bgColor="bg-blue" isCustom>
     <view slot="content">{{api}}</view>
 </cu-custom>
@@ -301,6 +300,9 @@
 
         <!-- EVENT FIELDS-->
         <view wx:if="{{s.type == 'event'}}">
+            <view wx:if="{{ showCalendar }}">------------------
+                <van-calendar show="{{ showCalendar }}" bind:close="onClose" bind:confirm="onConfirm" />
+            </view>
 
             <bulle title1="ADDLISTING_BULLE_DATE_TIME">
                 <radio-group class="block" bindchange="changeDayEventType">
