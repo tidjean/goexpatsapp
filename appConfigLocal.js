@@ -5,11 +5,7 @@ var conf = {
     "imagePath": "medias/",
     "development": false, 
     "support": 7972,
-<<<<<<< HEAD
     "version": "5.5.9",
-=======
-    "version": "5.5.6",
->>>>>>> 40aa22047cd53e0a16c202e863b9b8ffa6f4fd84
     "subscription": {
         "accept": "uEtZ4sTG1piGmC5LoDESjNQ5Ap2PcKKyPJG1lvn8YJM",
         "reject": "6g2nuqtmnbXNQ4kJGtKVuVKM8NV2mjsmZ9yaBz-xI7g",
