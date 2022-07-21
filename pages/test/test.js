@@ -16,13 +16,14 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad(options) {
+console.log('loaded')
+},
 
-    },
-
-    /**
-     * Lifecycle function--Called when page is initially rendered
-     */
-    onReady() {
+/**
+ * Lifecycle function--Called when page is initially rendered
+ */
+onReady() {
+        console.log('ready')
 
     },
 
