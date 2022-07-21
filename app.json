@@ -12,7 +12,8 @@
         "pages/arts/arts",
         "pages/arts/art",
         "pages/page/go",
-        "pages/classifieds/sells"
+        "pages/classifieds/sells",
+        "pages/test/test"
     ],
     "subpackages": [
         {
