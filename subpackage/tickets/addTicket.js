@@ -228,11 +228,9 @@ Page({
                 ticket.image = ticket.image[0]
             }
 
-            console.log('88888888888888')
             ticketService.save(ticket, () => {
                 wx.reLaunch({
-                    url: '/subpackage/tickets/tickets',
-                    complete: console.log
+                    url: '/subpackage/tickets/tickets'
                 })
             })
         }
@@ -290,7 +288,8 @@ Page({
         ticket.matrices.push({
             title: '',
             conditions: '',
-            price: ''
+            price: '',
+            status: 1
         })
         this.setData({
             ticket

@@ -192,6 +192,12 @@ Page({
             that.getTicket()
         })
     },
+    payScannedOwner() {
+        var that = this
+        ticketService.payScannedOwner(that.data.ticket.id, function () {
+            that.getTicket()
+        })
+    },
     ShowsearchUser() {
         this.setData({
             displayUserSearch: true

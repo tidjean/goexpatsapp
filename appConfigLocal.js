@@ -1,11 +1,11 @@
 var conf = {
     "appId": "wx57d2f234802d3fda",
-    "urlApi": "https://www.goexpats.com/api/",
-    "mediasUrl": "https://www.goexpats.com/medias/",
+    "urlApi": "https://dev.goexpats.com/api/",
+    "mediasUrl": "https://dev.goexpats.com/medias/",
     "imagePath": "medias/",
     "development": false, 
     "support": 7972,
-    "version": "5.5.9",
+    "version": "5.5.11",
     "subscription": {
         "accept": "uEtZ4sTG1piGmC5LoDESjNQ5Ap2PcKKyPJG1lvn8YJM",
         "reject": "6g2nuqtmnbXNQ4kJGtKVuVKM8NV2mjsmZ9yaBz-xI7g",

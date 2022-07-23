@@ -145,7 +145,9 @@
                     </view>
                 </view>
                 <view class="solid-top solid-bottom padding-tb">
-                    <button class="cu-btn lines-blue round" bindtap="payOwner">
+                    <button class="cu-btn lines-blue round margin-right" bindtap="payScannedOwner">
+                        <ln key="TICKET_PAY_SCANNED_OWNER"></ln>
+                    </button><button class="cu-btn lines-blue round" bindtap="payOwner">
                         <ln key="TICKET_PAY_OWNER"></ln>
                     </button>
                 </view>

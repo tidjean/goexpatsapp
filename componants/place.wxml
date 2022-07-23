@@ -38,9 +38,6 @@
                             wx:if="{{art.user_rating > 0.0}}" />
                     </view>
                     <view class="text-gray text-sm controls">
-                        <text class="cuIcon-attentionfill margin-lr-xs text-red" wx:if="{{art.hits != false}}">
-                            <text class="text-gray">{{art.hits}}</text>
-                        </text>
                         <text class="text-blue cuIcon-appreciatefill margin-lr-xs" wx:if="{{art.likes >0}}">
                             <text class="text-gray">{{art.likes}}</text>
                         </text>

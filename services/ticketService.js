@@ -165,6 +165,70 @@ function refund(tid, fnExec = function () { }) {
     })
 }
 
+function payScannedOwner(id, fnExec = function () { }) {
+    app.loading()
+    app.callApi({
+        url: 'ticket/prePayScannedOwner/?id=' + id,
+        success: function (res) {
+            app.loading(false)
+            if (res.data.success) {
+                app.showModal({
+                    cancelText: "MODAL_CANCEL",
+                    confirmText: "MODAL_OK",
+                    content: 'TICKET_YOU_PAY_OWNER',
+                    showCancel: true,
+                    title: 'Pay the owner',
+                    success: (r) => {
+                        if (r.confirm) {
+                            app.callApi({
+                                url: 'ticket/payScannedOwner/?id=' + id,
+                                success: function (res) {
+                                    app.loading(false)
+                                    if (res.data.success) {
+                                        app.ln("MODAL_SUCCESS", str => {
+                                            wx.showToast({
+                                                title: str,
+                                                icon: 'success',
+                                                duration: 2000
+                                            })
+                                        })
+                                        fnExec()
+                                    } else {
+                                        app.showModal({
+                                            title: "MODAL_ERROR",
+                                            content: res.data.message,
+                                            showCancel: false,
+                                            confirmText: "MODAL_OK",
+                                            success: function () {
+                                                fnExec()
+                                            },
+                                        })
+                                    }
+                                }
+                            })
+                        }
+                    }
+                }, [
+                    [],
+                    [res.data.price]
+                ])
+            } else {
+                app.showModal({
+                    title: "MODAL_ERROR",
+                    content: res.data.message,
+                    showCancel: false,
+                    confirmText: "MODAL_OK",
+                    success: function () {
+                        app.navigate2({
+                            url: '/subpackage/tickets/tickets',
+                        })
+                    },
+                })
+            }
+        }
+    })
+}
+
 function payOnwer(id, fnExec = function () { }) {
     app.loading()
     app.callApi({
@@ -341,3 +405,4 @@ module.exports.scan = scan
 module.exports.delMatrice = delMatrice
 module.exports.getUserTickets = getUserTickets
 module.exports.deleteFn = deleteFn
+module.exports.payScannedOwner = payScannedOwner

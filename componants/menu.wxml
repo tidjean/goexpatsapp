@@ -69,7 +69,7 @@
             </view>
             <view class="cu-item text-center">
                 <navigator class="content" url="/subpackage/promo/addPromo">
-                    <text class="cuIcon-goodsnewfill text-purple"></text>
+                    <text class="cuIcon-present text-purple"></text>
                     <ln class="text-grey" key="MEMU_ADD_PROMO"></ln>
                 </navigator>
             </view>
