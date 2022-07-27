@@ -1,6 +1,3 @@
-import {
-    $wuxCalendar
-} from '../../dist/index'
 var userService = require('../../services/user.js')
 var ticketService = require('../../services/ticketService.js')
 var listingService = require('../../services/listingService.js')
@@ -15,7 +12,6 @@ Page({
         CustomBar: app.globalData.CustomBar,
         ticket: {
             type: '',
-            expire: '',
             image: '',
             listing: {
                 title: 'Preview'
@@ -25,46 +21,37 @@ Page({
         ln: {},
         displayContent: false
     },
+
     openCalendar(e) {
         var that = this
-        var date = new Date()
-        var index = false
-        if (typeof e.currentTarget.dataset.index == 'number') {
-            index = e.currentTarget.dataset.index
-        }
+        const ticket = that.data.ticket
+        const index = e.currentTarget.dataset.index
+        const defaultDate = new Date(ticket.matrices[index].expire).getTime()
 
-        var now = new Date()
-        var minDate = now.setDate(now.getDate() - 1)
-
-        var items = {
-            monthNames: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
-            monthNamesShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-            dayNames: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursay', 'Friday', 'Saturday'],
-            dayNamesShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
-            value: date,
-            minDate: minDate,
-            onChange: (values, displayValues) => {
-                var ticket = that.data.ticket
-                if (index !== false) {
-                    ticket.matrices[index].expire = displayValues[0]
-                } else {
-                    ticket.expire = displayValues[0]
-                }
-                that.setData({
-                    ticket,
-                    calendar: false
-                })
-            },
-            onClose() {
-                that.setData({
-                    calendar: false
-                })
-            }
-        }
         that.setData({
-            calendar: true
+            currentIndex: index,
+            showCalendar: true,
+            defaultDate
         })
-        $wuxCalendar().open(items)
+    },
+
+    onConfirmCalendar(e) {
+        var that = this
+        var ticket = that.data.ticket
+        const index = that.data.currentIndex
+        const d1 = new Date(e.detail)
+        const r = d1.getFullYear() + "-" + (d1.getMonth() + 1) + "-" + d1.getDate()
+        ticket.matrices[index].expire = parseDate(r)
+        that.setData({
+            showCalendar: false,
+            ticket
+        })
+    },
+
+    onClose() {
+        this.setData({
+            showCalendar: false
+        })
     },
     onChange(e) {
         var that = this
@@ -188,9 +175,6 @@ Page({
 
         if (ticket.image == '') {
             fields.push('image')
-        }
-        if (typeof ticket.expire == 'undefined' || ticket.expire == '') {
-            fields.push('Expire')
         }
         that.data.ticket.matrices.forEach(matrice => {
             if (matrice.title == '') {

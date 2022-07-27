@@ -1,6 +1,3 @@
-import {
-    $wuxCalendar
-} from '../../dist/index'
 var userService = require('../../services/user.js')
 var promoService = require('../../services/promoService.js')
 var listingService = require('../../services/listingService.js')
@@ -119,38 +116,22 @@ Page({
             promo
         })
     },
+    onConfirmCalendar(e) {
+        var that = this
+        var promo = that.data.promo
+        const d1 = new Date(e.detail)
+        const r = d1.getFullYear() + "-" + (d1.getMonth() + 1) + "-" + d1.getDate()
+        promo.expire = r
+        that.setData({
+            showCalendar: false,
+            promo
+        })
+    },
     openCalendar(e) {
         var that = this
-        var date = new Date()
-
-        var now = new Date()
-        var minDate = now.setDate(now.getDate() - 1)
-
-        var items = {
-            monthNames: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
-            monthNamesShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-            dayNames: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursay', 'Friday', 'Saturday'],
-            dayNamesShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
-            value: date,
-            minDate: minDate,
-            onChange: (values, displayValues) => {
-                var promo = that.data.promo
-                promo.expire = displayValues[0]
-                that.setData({
-                    promo,
-                    calendar: false
-                })
-            },
-            onClose() {
-                that.setData({
-                    calendar: false
-                })
-            }
-        }
         that.setData({
-            calendar: true
+            showCalendar: true
         })
-        $wuxCalendar().open(items)
     },
     changeSpecial(e) {
         var value = e.detail.value
@@ -322,6 +303,7 @@ Page({
     onClose() {
         this.setData({
             showUserModal: false,
+            showCalendar: false
         })
     },
     onLoad: function (options) {

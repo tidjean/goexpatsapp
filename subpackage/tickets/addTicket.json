@@ -1,5 +1,6 @@
 {
-  "usingComponents": {
-        "ticket": "/componants/ticketCom"
-  }
+    "usingComponents": {
+        "ticket": "/componants/ticketCom",
+        "van-calendar": "../vant/calendar/index"
+    }
 }

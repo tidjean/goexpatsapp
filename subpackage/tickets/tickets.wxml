@@ -18,17 +18,16 @@
             </wux-accordion>
         </wux-accordion-group>
     </view>
-    
+
     <view class="containerTickets" wx:else>
         <ticket wx:for="{{tickets}}" wx:key="id" wx:for-item="ticket" ticket='{{ticket}}'>
         </ticket>
     </view>
 </view>
 
-
-<modal showModal="{{displayMenu}}" title="TICKET_MENU_MODAL" noFooter>
+<modal showModal="{{displayMenu}}" title="TICKET_MENU_MODAL" noFooter noPadding>
     <view slot="content">
-        <view class="cu-list menu text-left">
+        <view class="cu-list menu text-left solid-top">
             <navigator class="cu-item arrow" url="/subpackage/tickets/addTicket">
                 <view class="content">
                     <text class="cuIcon-add text-red"></text>

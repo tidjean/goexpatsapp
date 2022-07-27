@@ -1,10 +1,13 @@
-<wux-calendar id="wux-calendar" />
 <cu-custom isCustom bgColor="bg-blue"></cu-custom>
 <loading show="{{showLoading}}"></loading>
 
 <view class="container">
     <login display="{{login}}" content="LOGIN_LOGINMANAGEYOURCONTENT" quit />
     <view class="separator"></view>
+
+    <van-calendar show="{{showCalendar}}" color="#4878c0" confirm-text="{{ln.COMMON_CALENDAR_VALID}}"
+        confirm-disabled-text="{{ln.COMMON_CALENDAR_VALID}}" first-day-of-week="1" show-title="{{false}}"
+        bind:close="onClose" bind:confirm="onConfirmCalendar" default-date="{{defaultDate}}" />
 
     <form bindsubmit="formSubmit">
         <bulle title1="ADDTICKET_LISTING_TITLE">
@@ -53,12 +56,6 @@
         </bulle>
 
         <bulle title1="TICKET_BULLE_INFORMATION">
-
-            <view class="cu-form-group" bindtap="openCalendar">
-                <input placeholder="{{ln.TICKET_EXPIRE_DATE}}" disabled value="{{ticket.expire}}"
-                    bindtap="openCalendar"></input>
-                <text class="cuIcon-calendar text-gray"></text>
-            </view>
             <view class="cu-form-group margin-top" wx:if="{{ticket.type != 'sell'}}">
                 <ln class="label" key="TICKET_UNIQ"></ln>
                 <switch class="blue" checked="{{ticket.uniq}}" bindchange="uniqSwitch"></switch>
@@ -73,8 +70,8 @@
             <view class="cu-form-group">
                 <input placeholder="{{ln.TICKET_INPUT_TITLE}}" data-field="title" data-index="{{index}}"
                     value="{{item.title}}" bindinput="onChangeMatrix"></input>
-                <button class="cu-btn lines-blue cuIcon-close" wx:if="{{canDelMatrice}}"
-                    bindtap="delMatrix" data-index="{{index}}"></button>
+                <button class="cu-btn lines-blue cuIcon-close" wx:if="{{canDelMatrice}}" bindtap="delMatrix"
+                    data-index="{{index}}"></button>
             </view>
 
             <view class="cu-form-group">
@@ -85,7 +82,8 @@
                 <input placeholder="{{ln.TICKET_QTY_TOTAL}}" value="{{item.quantity}}" data-field="quantity"
                     data-index="{{index}}" bindinput="onChangeMatrix" type="number"></input>
             </view>
-            <view class="cu-form-group" bindtap="openCalendar" data-index="{{index}}" wx:if="{{ticket.matrices.length > 1}}">
+            <view class="cu-form-group" bindtap="openCalendar" data-index="{{index}}"
+                wx:if="{{ticket.matrices.length > 1}}">
                 <input placeholder="{{ln.TICKET_INPUT_EXPIRE_DATE}}" disabled value="{{item.expire}}"></input>
                 <text class="cuIcon-calendar text-gray"></text>
             </view>
