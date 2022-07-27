@@ -326,9 +326,9 @@
                             class="blue"></radio>
                     </view>
                 </radio-group>
-                <wux-divider>
+                <van-divider contentPosition="center">
                     <ln key="ADDLISTING_DAY1"></ln>
-                </wux-divider>
+                </van-divider>
 
                 <view class="cu-form-group" bindtap="openCalendar" data-field="jr_eventday">
                     <input placeholder="{{ln.date}}" disabled value="{{s.jr_eventday}}"></input>
@@ -351,9 +351,9 @@
                 </view>
 
                 <view wx:if="{{s.jr_multidayevent == 'yes'}}">
-                    <wux-divider>
+                    <van-divider contentPosition="center">
                         <ln key="ADDLISTING_DAY2"></ln>
-                    </wux-divider>
+                    </van-divider>
                     <view class="cu-form-group" bindtap="openCalendar" data-field="jr_day2">
                         <input placeholder="{{ln.dateEvent2}}" disabled value="{{s.jr_day2}}"></input>
                         <text class="cuIcon-calendar text-gray"></text>
@@ -368,9 +368,9 @@
                             data-field="jr_timeend2" bindinput="validTime"></input>
                         <text class="cuIcon-time text-gray"></text>
                     </view>
-                    <wux-divider>
+                    <van-divider contentPosition="center">
                         <ln key="ADDLISTING_DAY3"></ln>
-                    </wux-divider>
+                    </van-divider>
                     <view class="cu-form-group" bindtap="openCalendar" data-field="jr_day3">
                         <input placeholder="{{ln.dateEvent3}}" disabled value="{{s.jr_day3}}"></input>
                         <text class="cuIcon-calendar text-gray"></text>
@@ -491,7 +491,7 @@
                         <ln key="ADDLISTING_HOW_MUCH_CHARITY"></ln>
                         <wux-slider wux-class="percentageSlider" controlled showValue step="5" min="{{minChartiry}}"
                             max="100" bind:change="charityPercentage" value="{{[s.charity.percentage]}}" />
-                        <wux-divider show-text="{{ false }}" />
+                        <van-divider/>
                         <radio-group class="block" bindchange="selectCharity">
                             <view class="cu-form-group" wx:for="{{charities}}" wx:key="*this" wx:for-item="charity">
                                 <view class="title">{{charity.title}} <view class="cu-tag radius sm bg-red"
@@ -502,7 +502,7 @@
                                 <radio class="blue" value="{{charity.id}}" checked></radio>
                             </view>
                         </radio-group>
-                        <wux-divider show-text="{{ false }}" />
+                        <van-divider/>
                         <view class="text-sm text-blue" bindtap="recommandCharity">
                             <ln key="ADDLISTING_SUGGEST_CHARITY"></ln>
                         </view>

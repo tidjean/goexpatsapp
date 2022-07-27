@@ -1,8 +1,3 @@
 {
-    "usingComponents": {
-        "wux-slider": "../../dist/slider/index",
-        "wux-rater": "../../dist/rater/index",
-        "wux-cell-group": "../../dist/cell-group/index",
-        "wux-cell": "../../dist/cell/index"
-    }
+    "usingComponents": {}
 }

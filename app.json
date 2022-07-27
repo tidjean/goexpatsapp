@@ -87,14 +87,10 @@
         "user": "/componants/user/userComponant",
         "menu": "/componants/menu",
         "review": "/componants/review",
-        "wux-accordion": "/dist/accordion/index",
-        "wux-accordion-group": "/dist/accordion-group/index",
-        "wux-divider": "/dist/divider/index",
-        "wux-popup": "/dist/popup/index",
         "cu-custom": "/componants/cu-custom/cu-custom",
-        "wux-calendar": "/dist/calendar/index",
         "modal": "/componants/modals/modal",
-        "promo": "/componants/promo/promoCom"
+        "promo": "/componants/promo/promoCom",
+        "van-divider": "/componants/vant/divider/index"
     },
     "requiredPrivateInfos": [
         "getLocation"

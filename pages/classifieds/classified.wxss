@@ -11,21 +11,6 @@
     position: relative;
 }
 
-.popup .popup-index--wux-popup {
-    background: whitesmoke;
-    width: calc(100% - 5%) !important;
-    max-width: inherit;
-}
-
-.popup .wux-popup__bd {
-    padding: 0px !important;
-}
-
-.popup .wux-popup__content,
-.popup .wux-popup__ft {
-    background: whitesmoke;
-}
-
 .popupfooter {
     width: 100%;
     background: whitesmoke;
@@ -67,10 +52,11 @@
     max-height: 300px;
     overflow: hidden;
 }
+
 .charityText {
     background-color: var(--yellowLight);
-    border:1px solid var(--blue);
+    border: 1px solid var(--blue);
     border-radius: 5px;
-    padding:5px;
-    color:var(--grey);
+    padding: 5px;
+    color: var(--grey);
 }

@@ -3,7 +3,6 @@
         "art": "/componants/art",
         "event": "/componants/event",
         "gallery": "/componants/gallery",
-        "review-inline": "/componants/review-inline/review-inline",
-        "wux-divider": "../../dist/divider/index"
+        "review-inline": "/componants/review-inline/review-inline"
     }
 }

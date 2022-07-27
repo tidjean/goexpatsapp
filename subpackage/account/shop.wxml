@@ -9,7 +9,7 @@
     <view class="separator"></view>
     <view wx:if="{{myShop}}">
         <view wx:if="{{matches.length}}">
-            <wux-divider><ln key="SHOP_MANAGE_MATCHES"></ln></wux-divider>
+            <van-divider contentPosition="center"><ln key="SHOP_MANAGE_MATCHES"></ln></van-divider>
             <view class="minMatches {{matchesExtend? 'maxSellCard':''}} {{matches[0].swapActionStatus != 1? 'minMatches2':''}}">
                 <view class="cu-card " wx:for="{{matches}}" wx:key="*this">
                     <view class="cu-item shadow">
@@ -43,7 +43,7 @@
         </view>
 
         <view wx:if="{{purchases.length}}">
-            <wux-divider><ln key="SHOP_MANAGE_CHARITY_PURCHASES"></ln></wux-divider>
+            <van-divider contentPosition="center"><ln key="SHOP_MANAGE_CHARITY_PURCHASES"></ln></van-divider>
             <view class="minSellCard {{purchaseExtend? 'maxSellCard':''}}">
                 <navigator url="/pages/classifieds/classified?id={{item.id}}" class="cu-card article" wx:for="{{purchases}}" wx:key="*this">
                     <view class="cu-item shadow">
@@ -74,7 +74,7 @@
         </view>
 
         <view wx:if="{{sales.length}}">
-            <wux-divider><ln key="SHOP_MANAGE_CHARITY_SALES"></ln></wux-divider>
+            <van-divider contentPosition="center"><ln key="SHOP_MANAGE_CHARITY_SALES"></ln></van-divider>
             <view class="minSellCard {{salesExtend? 'maxSellCard':''}}">
                 <navigator url="/pages/classifieds/classified?id={{item.id}}"  class="cu-card article" bindtap="goTo" wx:for="{{sales}}" wx:key="*this">
                     <view class="cu-item shadow">
@@ -103,7 +103,7 @@
                 bindtap="extendSales">
                 <ln key="SHOP_HIDE_ALL"></ln> ({{sales.length}})<text class="cuIcon-fold"></text></view>
         </view>
-        <wux-divider wx:if="{{products.length}}"><ln key="SHOP_MANAGE_STUFF"></ln></wux-divider>
+        <van-divider wx:if="{{products.length}}"><ln key="SHOP_MANAGE_STUFF"></ln></van-divider>
 
     </view>
     <listRdm arts="{{products}}"></listRdm>

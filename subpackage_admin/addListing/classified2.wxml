@@ -55,6 +55,8 @@
 	</view>
 	<view class="separator"></view>
 
-	<wux-divider text="{{ln.back}}" bindtap="back" data-action="main" />
+	<van-divider bindtap="back" contentPosition="center" data-action="main">
+        <ln key="COMMON_BACK"></ln>
+    </van-divider>
 	<view class="separator"></view>
 </view>

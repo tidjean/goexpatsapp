@@ -3,7 +3,7 @@
                 <view class="padding-top padding-left">
                         <user catchtap user="{{user}}"></user>
                 </view>
-                <wux-divider show-text="{{ false }}" />
+                <van-divider/>
                 <view class="cu-form-group">
                         <textarea placeholder="{{placeholder}}" bindinput="changeText" value="{{data.comment}}"></textarea>
                 </view>

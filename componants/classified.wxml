@@ -32,7 +32,7 @@
 					{{art.introtext}}</view>
 			</view>
 		</view>
-		<wux-divider show-text="{{ false }}" />
+		<van-divider/>
 		<view class="cu-list menu-avatar">
 			<view class="cu-item">
 				<view class="content subCard flex-sub text-left" catchtap>

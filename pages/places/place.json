@@ -3,7 +3,6 @@
         "review-inline": "/componants/review-inline/review-inline",
         "ticket": "/componants/ticketCom",
         "reviewNotification": "/componants/ownerReviewNotification",
-        "claim": "/componants/claim/claim",
-        "wux-rater": "../../dist/rater/index"
+        "claim": "/componants/claim/claim"
     }
 }

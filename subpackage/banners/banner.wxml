@@ -38,7 +38,7 @@
                 <text>Upload a video (free)</text>
             </view>
 
-            <wux-divider show-text="{{ false }}" />
+            <van-divider/>
             <view class="cu-item" bindtap="hireDesigner">
                 <view class="cuIcon-servicefill text-purple iconUpload">
                 </view>
@@ -58,7 +58,7 @@
             <button class="cu-btn round lines-blue" bindtap="next">Next<view class="cuIcon-play_forward_fill"></view>
             </button>
         </view>
-        <wux-divider show-text="{{false}}"></wux-divider>
+        <van-divider />
 
         <!-- Periods list -->
         <view class="cu-list menu text-grey">

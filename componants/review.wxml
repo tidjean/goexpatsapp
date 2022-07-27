@@ -16,7 +16,7 @@
         <view class="cu-item">
             <view class="content">
                 <user catchtap user="{{art.user}}"></user>
-                <wux-divider show-text="{{ false }}" />
+                <van-divider/>
 
                 <view class="text-grey text-content margin-top-sm" wx:if="{{index}}">
                     {{art.titleListing}}
@@ -24,7 +24,7 @@
                 <view wx:if="{{art.rating && art.rating != 0.0 && art.rating != 0}}">
                     <wux-rater fontSize="15" slot="footer" default-value="{{art.rating_png}}" disabled />
                 </view>
-                <wux-divider show-text="{{ false }}" wx:if="{{(art.rating_png && art.rating!= 0.0) || index}}" />
+                <van-divider wx:if="{{(art.rating_png && art.rating!= 0.0) || index}}" />
 
                 <view class="padding-lr-sm round text-grey" wx:if="{{art.comment}}">
                     <view class="flex padding">

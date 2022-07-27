@@ -50,7 +50,6 @@
             </view>
             <view class="titleSticky" style="height:{{customBar}}px;line-height:{{customBar}}px;" wx:else>
                 <text>{{event.title}}</text>
-                <wux-divider show-text="{{ false }}" />
             </view>
             <view class="flex text-center text-grey bg-white padding-tb solid-bottom">
 

@@ -45,7 +45,7 @@
 
         <view class="separator"></view>
     </view>
-    <wux-divider show-text="{{ false }}" />
+    <van-divider/>
 
     <!-- add images -->
     <view class="flex p-xs margin-bottom-sm mb-sm" bindtap="uploadmedias">
@@ -63,5 +63,7 @@
     </view>
     <view class="separator"></view>
 
-    <wux-divider text="Go back" bindtap="back" />
+    <van-divider bindtap="back" contentPosition="center">
+        <ln key="COMMON_BACK"></ln>
+    </van-divider>
 </view>

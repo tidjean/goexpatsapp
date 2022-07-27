@@ -51,7 +51,7 @@
  			<view wx:for="{{entries.ticket}}" wx:key="id" wx:for-item="art">
  				<ticket ticket="{{art}}" />
  			</view>
- 			<wux-divider> UNPAID </wux-divider>
+ 			<van-divider contentPosition="center"> UNPAID </van-divider>
  			<view wx:for="{{entries.ticketsToPay}}" wx:key="id" wx:for-item="art">
  				<ticket ticket="{{art}}" />
  			</view>

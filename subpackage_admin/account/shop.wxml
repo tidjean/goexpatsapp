@@ -1,110 +1,146 @@
- 
-<cu-custom bgColor="bg-market" isCustom><view slot="content">{{shopName}}</view></cu-custom>
+ <cu-custom bgColor="bg-market" isCustom>
+     <view slot="content">{{shopName}}</view>
+ </cu-custom>
 
-<login display="{{login}}" content="LOGIN_TO_BUY" quit />
+ <login display="{{login}}" content="LOGIN_TO_BUY" quit />
 
-<menu market></menu>
+ <menu market></menu>
 
-<view class="container">
-    <view class="separator"></view>
-    <view wx:if="{{myShop}}">
-        <view wx:if="{{matches.length}}">
-            <wux-divider><ln key="SHOP_MANAGE_MATCHES"></ln></wux-divider>
-            <view class="minMatches {{matchesExtend? 'maxSellCard':''}} {{matches[0].swapActionStatus != 1? 'minMatches2':''}}">
-                <view class="cu-card " wx:for="{{matches}}" wx:key="*this">
-                    <view class="cu-item shadow">
-                        <navigator url="/pages/classifieds/classified?id={{item.id}}" class="content">
-                            <view class="matcheItem">
-                                <image mode="aspectFill" src="{{item.myItem.medias[0]}}"></image>
-                                <view class="title">
-                                    <view class="text-cut">{{item.myItem.title}}</view>
-                                </view>
-                            </view>
-                            <view class="matcheItem">
-                                <image mode="aspectFill" src="{{item.otherItem.medias[0]}}"></image>
-                                <view class="title">
-                                    <view class="text-cut">{{item.otherItem.title}}</view>
-                                </view>
-                            </view>
-                        </navigator>
-                        <view class="text-center margin-bottom-sm" wx:if="{{item.swapActionStatus == 1}}">
-                            <navigator url="/subpackage/messages/message?uid={{item.user.id}}"
-                                class="cu-btn round light line-green cuIcon-message margin-right">
-                                <ln key="SHOP_DISCUSS"></ln></navigator>
-                            <button class="cu-btn round light line-red cuIcon-close" bindtap="changeSwap" data-sid="{{item.swapActionId}}" data-status="-2"><ln key="SHOP_CANCEL"></ln></button>
-                        </view>
-                    </view>
-                </view>
-            </view>
-            <view class="text-center text-grey" wx:if="{{matches.length > 1 && matchesExtend == false}}"
-                bindtap="extendMatches"><ln key="SHOP_SEE_ALL"></ln> ({{matches.length}})<text class="cuIcon-unfold"></text></view>
-            <view class="text-center text-grey" wx:elif="{{matches.length > 1 && matchesExtend == true}}"
-                bindtap="extendMatches"><ln key="SHOP_HIDE_ALL"></ln> ({{matches.length}})<text class="cuIcon-fold"></text></view>
-        </view>
+ <view class="container">
+     <view class="separator"></view>
+     <view wx:if="{{myShop}}">
+         <view wx:if="{{matches.length}}">
+             <van-divider contentPosition="center">
+                 <ln key="SHOP_MANAGE_MATCHES"></ln>
+             </van-divider>
+             <view
+                 class="minMatches {{matchesExtend? 'maxSellCard':''}} {{matches[0].swapActionStatus != 1? 'minMatches2':''}}">
+                 <view class="cu-card " wx:for="{{matches}}" wx:key="*this">
+                     <view class="cu-item shadow">
+                         <navigator url="/pages/classifieds/classified?id={{item.id}}" class="content">
+                             <view class="matcheItem">
+                                 <image mode="aspectFill" src="{{item.myItem.medias[0]}}"></image>
+                                 <view class="title">
+                                     <view class="text-cut">{{item.myItem.title}}</view>
+                                 </view>
+                             </view>
+                             <view class="matcheItem">
+                                 <image mode="aspectFill" src="{{item.otherItem.medias[0]}}"></image>
+                                 <view class="title">
+                                     <view class="text-cut">{{item.otherItem.title}}</view>
+                                 </view>
+                             </view>
+                         </navigator>
+                         <view class="text-center margin-bottom-sm" wx:if="{{item.swapActionStatus == 1}}">
+                             <navigator url="/subpackage/messages/message?uid={{item.user.id}}"
+                                 class="cu-btn round light line-green cuIcon-message margin-right">
+                                 <ln key="SHOP_DISCUSS"></ln>
+                             </navigator>
+                             <button class="cu-btn round light line-red cuIcon-close" bindtap="changeSwap"
+                                 data-sid="{{item.swapActionId}}" data-status="-2">
+                                 <ln key="SHOP_CANCEL"></ln>
+                             </button>
+                         </view>
+                     </view>
+                 </view>
+             </view>
+             <view class="text-center text-grey" wx:if="{{matches.length > 1 && matchesExtend == false}}"
+                 bindtap="extendMatches">
+                 <ln key="SHOP_SEE_ALL"></ln> ({{matches.length}})<text class="cuIcon-unfold"></text>
+             </view>
+             <view class="text-center text-grey" wx:elif="{{matches.length > 1 && matchesExtend == true}}"
+                 bindtap="extendMatches">
+                 <ln key="SHOP_HIDE_ALL"></ln> ({{matches.length}})<text class="cuIcon-fold"></text>
+             </view>
+         </view>
 
-        <view wx:if="{{purchases.length}}">
-            <wux-divider><ln key="SHOP_MANAGE_CHARITY_PURCHASES"></ln></wux-divider>
-            <view class="minSellCard {{purchaseExtend? 'maxSellCard':''}}">
-                <navigator url="/pages/classifieds/classified?id={{item.id}}" class="cu-card article" wx:for="{{purchases}}" wx:key="*this">
-                    <view class="cu-item shadow">
-                        <view class="title">
-                            <view class="text-cut">{{item.title}}</view>
-                            <view class="content">
-                                <image src="{{item.medias[0]}}" mode="aspectFill"></image>
-                                <view class="desc">
-                                    <view class="text-content">{{item.charity.percentage}}% <ln key="SHOP_GIVEN_CHARITY"></ln>:
-                                        "{{item.charity.title}}"</view>
-                                    <view>
-                                        <navigator catchtap url="/subpackage/messages/message?uid={{item.user.id}}"
-                                            class="cu-btn round light sm line-green cuIcon-message margin-right-xs">
-                                            <ln key="COMMON_CHAT"></ln></navigator>
-                                        <button class="cu-btn round light sm line-red cuIcon-close margin-right-xs" catchtap="report" data-index="{{index}}"><ln key="SHOP_REPORT"></ln></button>
-                                        <button class="cu-btn round light sm line-blue cuIcon-check" catchtap="valideCharity" data-id="{{item.id}}" wx:if="{{item.charity.status != 3}}"><ln key="SHOP_CONFIRM"></ln></button>
-                                    </view>
-                                </view>
-                            </view>
-                        </view>
-                    </view>
-                </navigator>
-            </view>
-            <view class="text-center text-grey" wx:if="{{purchases.length > 1 && purchaseExtend == false}}"
-                bindtap="extendPurchase"><ln key="SHOP_SEE_ALL"></ln> ({{purchases.length}})<text class="cuIcon-unfold"></text></view>
-            <view class="text-center text-grey" wx:elif="{{purchases.length > 1 && purchaseExtend == true}}"
-                bindtap="extendPurchase"><ln key="SHOP_HIDE_ALL"></ln> ({{purchases.length}})<text class="cuIcon-fold"></text></view>
-        </view>
+         <view wx:if="{{purchases.length}}">
+             <van-divider contentPosition="center">
+                 <ln key="SHOP_MANAGE_CHARITY_PURCHASES"></ln>
+             </van-divider>
+             <view class="minSellCard {{purchaseExtend? 'maxSellCard':''}}">
+                 <navigator url="/pages/classifieds/classified?id={{item.id}}" class="cu-card article"
+                     wx:for="{{purchases}}" wx:key="*this">
+                     <view class="cu-item shadow">
+                         <view class="title">
+                             <view class="text-cut">{{item.title}}</view>
+                             <view class="content">
+                                 <image src="{{item.medias[0]}}" mode="aspectFill"></image>
+                                 <view class="desc">
+                                     <view class="text-content">{{item.charity.percentage}}% <ln
+                                             key="SHOP_GIVEN_CHARITY"></ln>:
+                                         "{{item.charity.title}}"</view>
+                                     <view>
+                                         <navigator catchtap url="/subpackage/messages/message?uid={{item.user.id}}"
+                                             class="cu-btn round light sm line-green cuIcon-message margin-right-xs">
+                                             <ln key="COMMON_CHAT"></ln>
+                                         </navigator>
+                                         <button class="cu-btn round light sm line-red cuIcon-close margin-right-xs"
+                                             catchtap="report" data-index="{{index}}">
+                                             <ln key="SHOP_REPORT"></ln>
+                                         </button>
+                                         <button class="cu-btn round light sm line-blue cuIcon-check"
+                                             catchtap="valideCharity" data-id="{{item.id}}"
+                                             wx:if="{{item.charity.status != 3}}">
+                                             <ln key="SHOP_CONFIRM"></ln>
+                                         </button>
+                                     </view>
+                                 </view>
+                             </view>
+                         </view>
+                     </view>
+                 </navigator>
+             </view>
+             <view class="text-center text-grey" wx:if="{{purchases.length > 1 && purchaseExtend == false}}"
+                 bindtap="extendPurchase">
+                 <ln key="SHOP_SEE_ALL"></ln> ({{purchases.length}})<text class="cuIcon-unfold"></text>
+             </view>
+             <view class="text-center text-grey" wx:elif="{{purchases.length > 1 && purchaseExtend == true}}"
+                 bindtap="extendPurchase">
+                 <ln key="SHOP_HIDE_ALL"></ln> ({{purchases.length}})<text class="cuIcon-fold"></text>
+             </view>
+         </view>
 
-        <view wx:if="{{sales.length}}">
-            <wux-divider><ln key="SHOP_MANAGE_CHARITY_SALES"></ln></wux-divider>
-            <view class="minSellCard {{salesExtend? 'maxSellCard':''}}">
-                <navigator url="/pages/classifieds/classified?id={{item.id}}"  class="cu-card article" bindtap="goTo" wx:for="{{sales}}" wx:key="*this">
-                    <view class="cu-item shadow">
-                        <view class="title">
-                            <view class="text-cut">{{item.title}}</view>
-                            <view class="content">
-                                <image src="{{item.medias[0]}}" mode="aspectFill"></image>
-                                <view class="desc">
-                                    <view class="text-content">{{item.charity.percentage}}% <ln key="SHOP_GIVEN_CHARITY"></ln>:
-                                        "{{item.charity.title}}"</view>
-                                    <view>
-                                        <navigator url="/subpackage/messages/message?uid={{item.charity.userid}}"
-                                            class="cu-btn round light sm line-green cuIcon-message margin-right-xs">
-                                            <ln key="COMMON_CHAT"></ln></navigator>
-                                    </view>
-                                </view>
-                            </view>
-                        </view>
-                    </view>
-                </navigator>
-            </view>
-            <view class="text-center text-grey" wx:if="{{sales.length > 1 && salesExtend == false}}"
-                bindtap="extendSales">
-                <ln key="SHOP_SEE_ALL"></ln> ({{sales.length}})<text class="cuIcon-unfold"></text></view>
-            <view class="text-center text-grey" wx:elif="{{sales.length > 1 && salesExtend == true}}"
-                bindtap="extendSales">
-                <ln key="SHOP_HIDE_ALL"></ln> ({{sales.length}})<text class="cuIcon-fold"></text></view>
-        </view>
-        <wux-divider wx:if="{{products.length}}"><ln key="SHOP_MANAGE_STUFF"></ln></wux-divider>
-
-    </view>
-    <listRdm arts="{{products}}"></listRdm>
-</view>
+         <view wx:if="{{sales.length}}">
+             <van-divider contentPosition="center">
+                 <ln key="SHOP_MANAGE_CHARITY_SALES"></ln>
+             </van-divider>
+             <view class="minSellCard {{salesExtend? 'maxSellCard':''}}">
+                 <navigator url="/pages/classifieds/classified?id={{item.id}}" class="cu-card article" bindtap="goTo"
+                     wx:for="{{sales}}" wx:key="*this">
+                     <view class="cu-item shadow">
+                         <view class="title">
+                             <view class="text-cut">{{item.title}}</view>
+                             <view class="content">
+                                 <image src="{{item.medias[0]}}" mode="aspectFill"></image>
+                                 <view class="desc">
+                                     <view class="text-content">{{item.charity.percentage}}% <ln
+                                             key="SHOP_GIVEN_CHARITY"></ln>:
+                                         "{{item.charity.title}}"</view>
+                                     <view>
+                                         <navigator url="/subpackage/messages/message?uid={{item.charity.userid}}"
+                                             class="cu-btn round light sm line-green cuIcon-message margin-right-xs">
+                                             <ln key="COMMON_CHAT"></ln>
+                                         </navigator>
+                                     </view>
+                                 </view>
+                             </view>
+                         </view>
+                     </view>
+                 </navigator>
+             </view>
+             <view class="text-center text-grey" wx:if="{{sales.length > 1 && salesExtend == false}}"
+                 bindtap="extendSales">
+                 <ln key="SHOP_SEE_ALL"></ln> ({{sales.length}})<text class="cuIcon-unfold"></text>
+             </view>
+             <view class="text-center text-grey" wx:elif="{{sales.length > 1 && salesExtend == true}}"
+                 bindtap="extendSales">
+                 <ln key="SHOP_HIDE_ALL"></ln> ({{sales.length}})<text class="cuIcon-fold"></text>
+             </view>
+         </view>
+         <van-divider contentPosition="center" wx:if="{{products.length}}">
+             <ln key="SHOP_MANAGE_STUFF"></ln>
+         </van-divider>
+     </view>
+     <listRdm arts="{{products}}"></listRdm>
+ </view>

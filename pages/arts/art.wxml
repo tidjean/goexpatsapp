@@ -32,7 +32,6 @@
  			</view>
  			<view class="titleSticky" style="height:{{customBar}}px;line-height:{{customBar}}px;" wx:else>
  				<text>{{article.title}}</text>
- 				<wux-divider show-text="{{ false }}" />
  			</view>
  			<view class="flex text-center text-grey bg-white padding-tb solid-bottom">
 
@@ -86,7 +85,7 @@
                     #{{tag.text}}
                 </navigator>
 			</view>
-			<wux-divider show-text="{{ false }}" wx:if="{{article.tags && user.isAdmin}}" />
+			<van-divider wx:if="{{article.tags && user.isAdmin}}" />
 			
  			<view class="text-center padding-bottom" wx:if="{{(classified.owner || user.isAdmin) && classified.sold != 1}}">
  				<view class="cu-btn round lines-blue" bindtap="manage">

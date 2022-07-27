@@ -16,8 +16,7 @@ Page({
             wechat: "ADDLISTING_WECHAT",
             web: "ADDLISTING_WEB",
             email: "ADDLISTING_EMAIL",
-            workingHours: "ADDLISTING_WORKING_HOURS",
-            back: "COMMON_BACK"
+            workingHours: "ADDLISTING_WORKING_HOURS"
         },
         showButton: true
     },

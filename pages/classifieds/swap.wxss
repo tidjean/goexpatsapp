@@ -1,101 +1,82 @@
 .container {
-        padding: 0px !important;
-        position: absolute;
-        top: 0px;
-        bottom: 0px;
-        left: 0px;
-        right: 0px;
-        background-image: gray;
+    padding: 0px !important;
+    position: absolute;
+    top: 0px;
+    bottom: 0px;
+    left: 0px;
+    right: 0px;
+    background-image: gray;
 }
 
 .itemMenu {
-        position: absolute;
-        left: 10px;
-        z-index: 9;
-        background: blue;
+    position: absolute;
+    left: 10px;
+    z-index: 9;
+    background: blue;
 }
 
 .maincontainerRotate {
-        transform: rotate(3deg);
-}
-
-.wux-popup {
-        width: 90%;
-}
-
-.popup .popup-index--wux-popup {
-        background: whitesmoke;
-        width: calc(100% - 5%) !important;
-        max-width: inherit;
-}
-
-.popup .wux-popup__bd {
-        padding: 0px !important;
-}
-
-.popup .wux-popup__content,
-.popup .wux-popup__ft {
-        background: whitesmoke;
+    transform: rotate(3deg);
 }
 
 .popupfooter {
-        width: 100%;
+    width: 100%;
 }
 
 .myItemsSwiper {
-        height: 280px;
+    height: 280px;
 }
 
 .myItemsSwiperItem {
-        margin: 0px 2px;
+    margin: 0px 2px;
 }
 
 .myItemsSwiperItemCont {
-        width: calc(100% - 4px);
+    width: calc(100% - 4px);
 }
 
 .imageMyItem {
-        height: 200px;
-        width: 100%;
+    height: 200px;
+    width: 100%;
 }
 
 .swapActions {
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        padding: 5px 0px;
-        background: white;
-        z-index: 5;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 5px 0px;
+    background: white;
+    z-index: 5;
 }
 
 .mainswiper {
-        width: 100%;
-        height: 100%;
+    width: 100%;
+    height: 100%;
 }
 
 .skip {
-        width: 100%;
-        text-align: right;
+    width: 100%;
+    text-align: right;
 }
 
 .originMiddle {
-        left: 0px !important;
+    left: 0px !important;
 }
 
 .backMiddle {
-        transition: 1s ease-in-out;
-        left: 0px !important;
+    transition: 1s ease-in-out;
+    left: 0px !important;
 }
 
 .leaveLeft {
-        transition: 1s ease-in-out;
-        left: -100vw !important;
+    transition: 1s ease-in-out;
+    left: -100vw !important;
 }
 
 .leaveRight {
-        transition: 1s ease-in-out;
-        left: 100vw !important;
+    transition: 1s ease-in-out;
+    left: 100vw !important;
 }
 
 /* nmovable area */
@@ -118,56 +99,56 @@
 } */
 
 .iconLike {
-        width: 200px;
-        height: 200px;
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        background: white;
-        border-radius: 15px;
-        text-align: center;
-        box-shadow: 0px 0px 5px gray;
-        z-index: 4;
+    width: 200px;
+    height: 200px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0px 0px 5px gray;
+    z-index: 4;
 }
 
 .reverse {
-        transform: rotate(180deg);
+    transform: rotate(180deg);
 }
 
 .iconlikeSize,
 .iconlikeSize::before {
-        font-size: 100px;
-        line-height: 100px;
+    font-size: 100px;
+    line-height: 100px;
 }
 
 /* SWAP VISUY */
 .areaMouve {
-        position: absolute;
-        top: 0;
-        width: 100%;
-        bottom: 0px;
-        height: 100%;
-        z-index: 999;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    bottom: 0px;
+    height: 100%;
+    z-index: 999;
 }
 
 .movableCont {
-        height: 100%;
-        width: 100%;
+    height: 100%;
+    width: 100%;
 }
 
 .swapContainer {
-        box-shadow: 0px 0px 5px gray;
-        position: absolute;
-        width: calc(100% - 20px);
-        bottom: calc(env(safe-area-inset-bottom) + 50px);
-        overflow: auto;
-        background-color: white;
-        border-radius: 17px;
-        margin: 10px;
+    box-shadow: 0px 0px 5px gray;
+    position: absolute;
+    width: calc(100% - 20px);
+    bottom: calc(env(safe-area-inset-bottom) + 50px);
+    overflow: auto;
+    background-color: white;
+    border-radius: 17px;
+    margin: 10px;
 }
 
 .imageSwap {
-        height: 60vh;
-        width: 100%;
+    height: 60vh;
+    width: 100%;
 }

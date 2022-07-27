@@ -135,7 +135,7 @@
                 <view>
                     <swiper class="bg-gray swiperPromo" indicator-dots circular autoplay="true" interval="5000"
                         duration="500" bindchange="cardSwiper" indicator-color="#8799a3"
-                        indicator-active-color="#0081ff" snap-to-edge style="height: {{promoHeight}}px;">
+                        indicator-active-color="#0081ff" snap-to-edge style="height: {{promoHeight}}px;" bindchange="changePromo">
                         <swiper-item wx:for="{{promos}}" wx:key="id" class="{{cardCur==index?'cur':''}}">
                             <view class="bg-gray">
                                 <promo class="promo" promo="{{item}}" home>
