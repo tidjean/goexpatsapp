@@ -16,13 +16,14 @@
         <view class="cu-item">
             <view class="content">
                 <user catchtap user="{{art.user}}"></user>
-                <van-divider/>
+                <van-divider />
 
                 <view class="text-grey text-content margin-top-sm" wx:if="{{index}}">
                     {{art.titleListing}}
                 </view>
                 <view wx:if="{{art.rating && art.rating != 0.0 && art.rating != 0}}">
-                    <wux-rater fontSize="15" slot="footer" default-value="{{art.rating_png}}" disabled />
+                    <van-rate value="{{ art.rating_png }}" wx:if="{{art.rating_png > 0.0}}" disabled-color="#fbbd08"
+                        disabled />
                 </view>
                 <van-divider wx:if="{{(art.rating_png && art.rating!= 0.0) || index}}" />
 
@@ -39,7 +40,7 @@
                         {{item.text}}
                         <view class="text-xl flex text-left solid-top padding-top">
                             <button class="bg-green cuIcon-roundcheck " wx:if="{{item.status == 0 && art.isAdmin}}"
-                            catchtap="moderationReply" data-id="{{item.id}}"></button>
+                                catchtap="moderationReply" data-id="{{item.id}}"></button>
                             <button class="text-red cuIcon-delete " wx:if="{{item.canDel}}" catchtap="deleteReply"
                                 data-id="{{item.id}}" data-index="{{index}}"></button>
                         </view>
@@ -63,7 +64,8 @@
                             <ln key="COMMON_EDIT" class="text-sm"></ln>
                         </button>
 
-                        <button class="cuIcon-appreciate{{art.voted?'fill':''}}  margin-left-sm cu-btn text-blue" catchtap="vote">
+                        <button class="cuIcon-appreciate{{art.voted?'fill':''}}  margin-left-sm cu-btn text-blue"
+                            catchtap="vote">
                             {{art.votes}}
                         </button>
 

@@ -911,7 +911,7 @@ Page({
     bindchangeStars(e) {
         var that = this
         var s = wx.getStorageSync('dataPost')
-        s.rating = e.detail.value;
+        s.rating = e.detail;
         wx.setStorageSync('dataPost', s)
         that.setData({
             s

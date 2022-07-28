@@ -117,7 +117,7 @@ Component({
         },
         bindchangeStars(e) {
             var that = this
-            that.data.data.rating = e.detail.value
+            that.data.data.rating = e.detail
             that.setData({
                 data: that.data.data
             })

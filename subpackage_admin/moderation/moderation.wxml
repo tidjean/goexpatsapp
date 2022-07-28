@@ -3,8 +3,8 @@
  <menu />
 
  <view class="container">
- 	<wux-accordion-group title="Moderation of {{api}}" accordion>
- 		<wux-accordion title="Users">
+ 	<van-collapse title="Moderation of {{api}}" value="{{ activeNames }}" bind:change="onChangeAccordion">
+ 		<van-collapse-item title="Users">
 			 <view class="cu-bar search bg-blue">
  				<view class="search-form round">
  					<text class="cuIcon-search"></text>
@@ -16,36 +16,36 @@
  				<user user="{{user}}"></user>
  			</view>
 
- 		</wux-accordion>
- 		<wux-accordion title="Places ({{entries.places.length}})">
+ 		</van-collapse-item>
+ 		<van-collapse-item title="Places ({{entries.places.length}})">
  			<place wx:for="{{entries.places}}" wx:key="id" wx:for-item="art" art="{{art}}" data-id="{{art.id}}">
  			</place>
- 		</wux-accordion>
- 		<wux-accordion title="Events ({{entries.events.length}})">
+ 		</van-collapse-item>
+ 		<van-collapse-item title="Events ({{entries.events.length}})">
  			<event wx:for="{{entries.events}}" wx:key="id" wx:for-item="art" art="{{art}}" data-id="{{art.id}}">
  			</event>
- 		</wux-accordion>
- 		<wux-accordion title="Articles ({{entries.articles.length}})">
+ 		</van-collapse-item>
+ 		<van-collapse-item title="Articles ({{entries.articles.length}})">
  			<art wx:for="{{entries.articles}}" wx:key="id" wx:for-item="art" art="{{art}}"></art>
- 		</wux-accordion>
- 		<wux-accordion title="Classifieds ({{entries.classifieds.length}})">
+ 		</van-collapse-item>
+ 		<van-collapse-item title="Classifieds ({{entries.classifieds.length}})">
  			<classified wx:for="{{entries.classifieds}}" wx:key="id" wx:for-item="art" art="{{art}}"
  				data-id="{{art.id}}"></classified>
- 		</wux-accordion>
+ 		</van-collapse-item>
 
- 		<wux-accordion title="Reviews ({{entries.reviews.length}})">
+ 		<van-collapse-item title="Reviews ({{entries.reviews.length}})">
 			<view wx:for="{{entries.reviews}}" wx:key="id" wx:for-item="art">
 				<review click art="{{art}}"></review>
 			</view>
-		</wux-accordion>
+		</van-collapse-item>
 		
-		<wux-accordion title="Promos ({{entries.promos.length}})">
+		<van-collapse-item title="Promos ({{entries.promos.length}})">
 			<view wx:for="{{entries.promos}}" wx:key="id">
 				<promo click promo="{{item}}"></promo>
 			</view>
-		</wux-accordion>
+		</van-collapse-item>
 
- 		<wux-accordion title="Tickets ({{entries.ticket.length + entries.ticketsToPay.length}})">
+ 		<van-collapse-item title="Tickets ({{entries.ticket.length + entries.ticketsToPay.length}})">
  			<view wx:for="{{entries.ticket}}" wx:key="id" wx:for-item="art">
  				<ticket ticket="{{art}}" />
  			</view>
@@ -53,9 +53,9 @@
  			<view wx:for="{{entries.ticketsToPay}}" wx:key="id" wx:for-item="art">
  				<ticket ticket="{{art}}" />
  			</view>
- 		</wux-accordion>
+ 		</van-collapse-item>
 
- 		<wux-accordion title="Charities ({{entries.charities.length}})">
+ 		<van-collapse-item title="Charities ({{entries.charities.length}})">
  			<view wx:for="{{entries.charities}}" wx:key="id" wx:for-item="art">
  				<view class="cu-list menu margin-bottom">
  					<navigator class="cu-item arrow" url="/pages/classifieds/classified?id={{art.id}}">
@@ -99,9 +99,9 @@
  					</view>
  				</view>
  			</view>
- 		</wux-accordion>
+ 		</van-collapse-item>
 
- 		<wux-accordion title="Claims ({{entries.claim.length}})">
+ 		<van-collapse-item title="Claims ({{entries.claim.length}})">
  			<view wx:for="{{entries.claim}}" wx:key="id" wx:for-item="art" class="cu-card">
  				<view class="cu-list menu margin-tb">
  					<navigator url="/pages/page/go?id={{art.listing_id}}" class="cu-item arrow">
@@ -128,9 +128,9 @@
  					</view>
  				</view>
  			</view>
- 		</wux-accordion>
+ 		</van-collapse-item>
 
- 		<wux-accordion title="Medias ({{entries.media.length}})">
+ 		<van-collapse-item title="Medias ({{entries.media.length}})">
  			<view class="cu-card article no-card solids-bottom" wx:for="{{entries.media}}" wx:key="*this">
  				<view class="cu-item shadow">
  					<view class="content">
@@ -148,9 +148,9 @@
  					</view>
  				</view>
  			</view>
- 		</wux-accordion>
+ 		</van-collapse-item>
 
- 		<wux-accordion title="Moments ({{entries.moments.length}})">
+ 		<van-collapse-item title="Moments ({{entries.moments.length}})">
  			<view class="solids-bottom" wx:for="{{entries.moments}}" wx:key="id" wx:for-item="art">
  				<view class="cu-list menu margin-top">
  					<navigator url="/pages/page/go?id={{art.lid}}" class="cu-item arrow">
@@ -186,7 +186,7 @@
  					</view>
  				</view>
  			</view>
- 		</wux-accordion>
- 	</wux-accordion-group>
+ 		</van-collapse-item>
+ 	</van-collapse>
  	<view class="text-center text-gray text-xs margin-top-sm">{{version}}</view>
  </view>

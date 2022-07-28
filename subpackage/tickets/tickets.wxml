@@ -11,12 +11,12 @@
     <view class="separator"></view>
 
     <view wx:if="{{currentTab == 'history'}}">
-        <wux-accordion-group wx:if='{{expired.length > 0}}' accordion wx:for="{{expired}}" wx:key="date"
+        <van-collapse wx:if='{{expired.length > 0}}' value="{{ activeNames }}" bind:change="onChangeAccordion" wx:for="{{expired}}" wx:key="date"
             wx:for-item="month">
-            <wux-accordion title="{{month.date}} ({{month.tickets.length}})">
+            <van-collapse-item title="{{month.date}} ({{month.tickets.length}})">
                 <ticket wx:for="{{month.tickets}}" wx:key="id" wx:for-item="ticket" ticket='{{ticket}}'></ticket>
-            </wux-accordion>
-        </wux-accordion-group>
+            </van-collapse-item>
+        </van-collapse>
     </view>
 
     <view class="containerTickets" wx:else>

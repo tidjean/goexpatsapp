@@ -10,28 +10,28 @@
 
 <view class="container" wx:else>
 
-	<wux-accordion-group accordion>
-		<wux-accordion title="Places ({{entries.places.length}})">
+	<van-collapse value="{{ activeNames }}" bind:change="onChangeAccordion">
+		<van-collapse-item title="Places ({{entries.places.length}})">
 			<place wx:for="{{entries.places}}" wx:key="id" wx:for-item="art" art="{{art}}"></place>
-		</wux-accordion>
-		<wux-accordion title="Events ({{entries.events.length}})">
+		</van-collapse-item>
+		<van-collapse-item title="Events ({{entries.events.length}})">
 			<event wx:for="{{entries.events}}" wx:key="id" wx:for-item="art" art="{{art}}"></event>
-		</wux-accordion>
-		<wux-accordion title=" Articles ({{entries.articles.length}})">
+		</van-collapse-item>
+		<van-collapse-item title=" Articles ({{entries.articles.length}})">
 			<art wx:for="{{entries.articles}}" wx:key="id" wx:for-item="art" art="{{art}}"></art>
-		</wux-accordion>
-		<wux-accordion title=" Classifieds ({{entries.classifieds.length}})">
+		</van-collapse-item>
+		<van-collapse-item title=" Classifieds ({{entries.classifieds.length}})">
 			<classified wx:for="{{entries.classifieds}}" wx:key="id" wx:for-item="art" art="{{art}}"></classified>
-		</wux-accordion>
-		<wux-accordion title=" Reviews ({{entries.reviews.length}})">
+		</van-collapse-item>
+		<van-collapse-item title=" Reviews ({{entries.reviews.length}})">
 			<view wx:for="{{entries.reviews}}" wx:key="id" wx:for-item="art">
 				<review click art="{{art}}"></review>
 			</view>
-		</wux-accordion>
-		<wux-accordion title=" Tickets ({{entries.tickets.length}})">
+		</van-collapse-item>
+		<van-collapse-item title=" Tickets ({{entries.tickets.length}})">
 			<view wx:for="{{entries.tickets}}" wx:key="id" wx:for-item="art">
 				<ticket ticket="{{art}}" />
 			</view>
-		</wux-accordion>
-	</wux-accordion-group>
+		</van-collapse-item>
+	</van-collapse>
 </view>

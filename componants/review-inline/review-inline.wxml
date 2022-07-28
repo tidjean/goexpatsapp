@@ -41,9 +41,7 @@
 
                 <bulle wx:if="{{review}}">
                         <view class="text-center">
-                                <wux-rater slot="footer" max="5" allow-touch-move allow-clear value="{{data.rating }}"
-                                        bind:change="bindchangeStars" class="margin-auto"
-                                        controlled />
+                            <van-rate value="{{ data.rating }}" color="#fbbd08" bind:change="bindchangeStars" allow-half/>
                         </view>
                 </bulle>
                 <bulle wx:if="{{review}}">

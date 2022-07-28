@@ -3,6 +3,7 @@
         "review-inline": "/componants/review-inline/review-inline",
         "ticket": "/componants/ticketCom",
         "reviewNotification": "/componants/ownerReviewNotification",
-        "claim": "/componants/claim/claim"
+        "claim": "/componants/claim/claim",
+        "van-rate": "/componants/vant/rate/index"
     }
 }

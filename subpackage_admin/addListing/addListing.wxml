@@ -567,8 +567,7 @@
             <!-- REVIEW -->
             <bulle wx:if="{{s.ref.isReview || s.isReview}}" title1="ADDLISTING_RATING">
                 <view class="text-center">
-                    <wux-rater slot="footer" max="5" allow-touch-move allow-clear value="{{ s.rating }}"
-                        data-name="quality" bind:change="bindchangeStars" class="margin-auto" controlled />
+                    <van-rate value="{{ s.rating }}" color="#fbbd08" bind:change="bindchangeStars" allow-half/>
                 </view>
             </bulle>
 
