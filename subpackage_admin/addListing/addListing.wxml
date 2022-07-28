@@ -473,10 +473,12 @@
                     </view>
                     <view class="padding-xl">
                         <ln key="ADDLISTING_HOW_MUCH_CHARITY"></ln>
-                        <wux-slider wux-class="percentageSlider" controlled showValue step="5" min="{{minChartiry}}"
-                            max="100" bind:change="charityPercentage" value="{{[s.charity.percentage]}}" />
-                        <van-divider />
-                        <radio-group class="block" bindchange="selectCharity">
+                        <view class="margin-tb">
+                            <van-slider value="{{ s.charity.percentage }}" use-button-slot bind:drag="charityPercentage">
+                                <view class="cu-btn bg-blue round" slot="button" max="100" step="5">{{ s.charity.percentage }}</view>
+                            </van-slider>
+                        </view>
+                        <radio-group class="block margin-top" bindchange="selectCharity">
                             <view class="cu-form-group" wx:for="{{charities}}" wx:key="*this" wx:for-item="charity">
                                 <view class="title">{{charity.title}} <view class="cu-tag radius sm bg-red"
                                         catchtap="readmoreCharity" data-url="{{charity.url}}">

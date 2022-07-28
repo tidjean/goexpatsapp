@@ -454,7 +454,7 @@ Page({
     },
     charityPercentage(e) {
         var s = wx.getStorageSync('dataPost')
-        s.charity.percentage = e.detail.value[0]
+        s.charity.percentage = e.detail.value
         wx.setStorageSync('dataPost', s)
         this.setData({
             s

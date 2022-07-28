@@ -136,7 +136,7 @@ Page({
         })
     },
     changePackage(e) {
-        this.data.a.package = e.detail.value[0]
+        this.data.a.package = e.detail.value
         this.setData({
             a: this.data.a
         })
@@ -300,7 +300,7 @@ Page({
 
         app.loading()
         var a = {
-            package: 100
+            package: 1000
         }
 
         that.setData({

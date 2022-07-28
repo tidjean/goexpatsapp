@@ -68,10 +68,10 @@
     <view class="separator"></view>
 
     <bulle title1="Choose the package (Total views)" padding>
-        <wux-slider wux-class="nb_viewsSlider" controlled showValue step="100" min="100" max="100000"
-            bind:change="changePackage" value="{{[a.package]}}" />
+        <van-slider value="{{ a.package }}" use-button-slot bind:drag="changePackage" max="10000" min="100" step="100">
+            <view class="cu-btn bg-blue round" slot="button">{{ a.package }}</view>
+        </van-slider>
     </bulle>
-
 
     <bulle title1="Choose a city" padding>
         <checkbox-group bindchange="checkboxCity" catchtap>
