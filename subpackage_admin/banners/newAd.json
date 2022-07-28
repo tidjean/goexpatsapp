@@ -2,6 +2,6 @@
     "usingComponents": {
         "ec-canvas": "../ec-canvas/ec-canvas",
         "van-calendar": "../vant/calendar/index",
-        "van-slider" : "/componants/vant/slider/index"
+        "van-slider": "/componants/vant/slider/index"
     }
 }

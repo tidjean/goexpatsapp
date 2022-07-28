@@ -474,8 +474,10 @@
                     <view class="padding-xl">
                         <ln key="ADDLISTING_HOW_MUCH_CHARITY"></ln>
                         <view class="margin-tb">
-                            <van-slider value="{{ s.charity.percentage }}" use-button-slot bind:drag="charityPercentage">
-                                <view class="cu-btn bg-blue round" slot="button" max="100" step="5">{{ s.charity.percentage }}</view>
+                            <van-slider value="{{ s.charity.percentage }}" use-button-slot
+                                bind:drag="charityPercentage">
+                                <view class="cu-btn bg-blue round" slot="button" max="100" step="5">
+                                    {{ s.charity.percentage }}</view>
                             </van-slider>
                         </view>
                         <radio-group class="block margin-top" bindchange="selectCharity">
@@ -567,7 +569,7 @@
             <!-- REVIEW -->
             <bulle wx:if="{{s.ref.isReview || s.isReview}}" title1="ADDLISTING_RATING">
                 <view class="text-center">
-                    <van-rate value="{{ s.rating }}" color="#fbbd08" bind:change="bindchangeStars" allow-half/>
+                    <van-rate value="{{ s.rating }}" color="#fbbd08" bind:change="bindchangeStars" allow-half />
                 </view>
             </bulle>
 

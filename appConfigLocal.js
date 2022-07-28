@@ -3,9 +3,9 @@ var conf = {
     "urlApi": "https://dev.goexpats.com/api/",
     "mediasUrl": "https://dev.goexpats.com/medias/",
     "imagePath": "medias/",
-    "development": false, 
+    "development": false,
     "support": 7972,
-    "version": "5.5.12",
+    "version": "5.6.0",
     "subscription": {
         "accept": "uEtZ4sTG1piGmC5LoDESjNQ5Ap2PcKKyPJG1lvn8YJM",
         "reject": "6g2nuqtmnbXNQ4kJGtKVuVKM8NV2mjsmZ9yaBz-xI7g",

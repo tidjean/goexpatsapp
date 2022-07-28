@@ -4,7 +4,12 @@ var placeService = require('../../services/placeService.js')
 var reviewService = require('../../services/reviewService.js')
 var listingService = require('../../services/listingService.js')
 var articleService = require('../../services/articleService.js')
-var l = require("../../services/languageService.js")
+var l = require("../../services/languageService.js") <<
+    << << < HEAD ===
+    === =
+
+    >>>
+    >>> > vant
 var app = getApp()
 
 Page({
@@ -290,7 +295,9 @@ Page({
             focus: false
         })
     },
-
+    onConfirm(e) {
+        console.log(e)
+    },
     /**
      * Classifieds
      */
@@ -752,7 +759,7 @@ Page({
                         showCancel: false,
                         title: 'COMMON_ERROR'
                     })
-                    return 
+                    return
                 } else {
                     var dates = []
                     date.forEach(element => {

@@ -147,7 +147,6 @@ Page({
     onLoad: function (options) {
         var that = this
         app.onLoad()
-
         var api = wx.getStorageSync('api')
 
         if (api == null || api == {} || typeof api.id == 'undefined') {

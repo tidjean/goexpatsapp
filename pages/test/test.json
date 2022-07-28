@@ -1,0 +1,6 @@
+{
+    "usingComponents": {
+        "van-calendar": "/componants/vant/calendar/index",
+        "van-button": "/componants/vant/button/index"
+    }
+}
