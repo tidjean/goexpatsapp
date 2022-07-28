@@ -1,11 +1,12 @@
 <cu-custom bgColor="bg-blue" isCustom>
     <view slot="content">Add campain</view>
 </cu-custom>
-<menu></menu>
-<wux-calendar id="wux-calendar" />
 <loading show="{{showLoading}}"></loading>
 
 <view class="separator"></view>
+<van-calendar show="{{showCalendar}}" color="#4878c0" confirm-text="{{ln.COMMON_CALENDAR_VALID}}"
+    confirm-disabled-text="{{ln.COMMON_CALENDAR_VALID}}" first-day-of-week="1" show-title="{{false}}"
+    bind:close="onClose" bind:confirm="onConfirmCalendar" type="range" />
 <view class="container">
     <bulle title1="Title:">
         <view class="cu-form-group" wx:if="{{isAdmin}}">
@@ -61,7 +62,7 @@
         </view>
     </bulle>
 
-    <view class="charCont" wx:if="{{a.start && a.end}}">
+    <view class="charCont" wx:if="{{a.start && a.end && !showCalendar}}">
         <ec-canvas id="mychart-dom-line" canvas-id="mychart-line" ec="{{ec}}"></ec-canvas>
     </view>
     <view class="separator"></view>
@@ -71,14 +72,14 @@
             bind:change="changePackage" value="{{[a.package]}}" />
     </bulle>
 
-    
+
     <bulle title1="Choose a city" padding>
         <checkbox-group bindchange="checkboxCity" catchtap>
-            <view class="cu-form-group"  wx:for="{{cities}}">
+            <view class="cu-form-group" wx:for="{{cities}}">
                 <view class="title">{{item.name}}</view>
-                <checkbox class="blue" value="{{item.api}}"/>
+                <checkbox class="blue" value="{{item.api}}" />
             </view>
-          </checkbox-group>
+        </checkbox-group>
     </bulle>
 
     <bulle title1="Link to:">
@@ -113,10 +114,9 @@
                 </view>
             </view>
         </view>
-        
+
         <!-- External article -->
-        <view class="cu-form-group"
-            wx:if="{{!a.link && (a.appid == '' || a.appid == null)}}">
+        <view class="cu-form-group" wx:if="{{!a.link && (a.appid == '' || a.appid == null)}}">
             <input placeholder='External Article' data-name='article' value="{{a.article}}" bindinput="change"></input>
             <navigator url="/pages/page/iframe?url={{appUrl}}">
                 <text class="cuIcon-warn text-yellow" bindtap="showModalArticleFn"></text>
@@ -138,10 +138,11 @@
         <view class="cu-list  menu-avatar text-left" wx:if="{{(a.appid == '' || a.appid == null) && !a.article}}">
             <view class="cu-item itembutton">
                 <!-- <view class="content"> -->
-                    <button bindtap="showContent" class="margin-tb cu-btn round lines-blue cuIcon-searchlist response margin">
-                        Select a place or
-                        event .
-                    </button>
+                <button bindtap="showContent"
+                    class="margin-tb cu-btn round lines-blue cuIcon-searchlist response margin">
+                    Select a place or
+                    event .
+                </button>
                 <!-- </view> -->
             </view>
             <view class="cu-item solid-top" wx:if="{{a.link.title}}">

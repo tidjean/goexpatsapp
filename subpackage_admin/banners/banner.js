@@ -1,13 +1,8 @@
 var galleryService = require('../../services/galleryService')
 var userService = require('../../services/user.js')
 var listingService = require('../../services/listingService.js')
-import {
-    $wuxCalendar
-} from '../../dist/index'
 import * as echarts from '../ec-canvas/echarts'
-
 var app = getApp()
-
 let chart
 
 Page({
@@ -18,17 +13,7 @@ Page({
     data: {
         ec: {},
         periodIndex: 0,
-        calendar: {},
         showMarketing: false,
-        itemsCalendar: {
-            options: {
-                monthNames: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
-                monthNamesShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-                dayNames: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursay', 'Friday', 'Saturday'],
-                dayNamesShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
-            },
-            valueTime: ''
-        },
         cities: [],
         appUrl : app.globalData.urlApi
     },
@@ -336,7 +321,8 @@ Page({
         this.setData({
             displayContent: false,
             displayUserSearch: false,
-            displayModalCity: false
+            displayModalCity: false,
+            showCalendar: false
         })
     },
     showContent() {
@@ -410,87 +396,29 @@ Page({
     },
     definePeriod() {
         var that = this
-        app.showModal({
-            confirmText: 'MODAL_OK',
-            content: 'BANNER_SELECT_START',
-            showCancel: false,
-            title: 'BANNER_DATE',
-            success: () => {
-                that.openCalendar({
-                    currentTarget: {
-                        dataset: {
-                            field: 'start'
-                        }
-                    }
-                })
-            },
+        var defaultDate = []
+        const d1 = new Date(that.data.banner.periods[that.data.periodIndex].start).getTime()
+        const d2 = new Date(that.data.banner.periods[that.data.periodIndex].end).getTime()
+        defaultDate.push(d1)
+        defaultDate.push(d2)
+        that.setData({
+            defaultDate,
+            showCalendar: true
         })
     },
-    openCalendar: function (e) {
+    onConfirmCalendar(e) {
         var that = this
-        var field = e.currentTarget.dataset.field
-
-        switch (field) {
-            case 'start':
-                var now = new Date()
-                var minDate = now.setDate(now.getDate() - 1)
-                break;
-            case 'end':
-                if (typeof that.data.calendar.start == 'undefined') {
-                    app.modalError("MODAL_DEFINE_START_END")
-                    return
-                }
-                var d = new Date(that.data.banner.periods[that.data.periodIndex].start)
-                minDate = d.setDate(d.getDate() - 1)
-                break;
-            default:
-                break;
-        }
-
-        var cal = {
-            monthNames: that.data.itemsCalendar.options.monthNames,
-            monthNamesShort: that.data.itemsCalendar.options.monthNamesShort,
-            dayNames: that.data.itemsCalendar.options.dayNames,
-            dayNamesShort: that.data.itemsCalendar.options.dayNamesShort,
-            minDate,
-            value: that.data.calendar[field],
-            onChange: (values, displayValues) => {
-                that.data.banner.periods[that.data.periodIndex][field] = displayValues[0];
-                that.data.calendar[field] = values
-                that.setData({
-                    banner: that.data.banner,
-                    calendar: that.data.calendar
-                })
-                if (field == 'start') {
-                    if (that.data.banner.periods[that.data.periodIndex].end == '1970-01-01') {
-                        that.data.banner.periods[that.data.periodIndex].end = ''
-                        that.setData({
-                            banner: that.data.banner
-                        })
-                    }
-                    app.showModal({
-                        confirmText: 'MODAL_OK',
-                        content: 'BANNER_SELECT_END',
-                        showCancel: false,
-                        title: 'BANNER_DATE',
-                        success: () => {
-                            that.openCalendar({
-                                currentTarget: {
-                                    dataset: {
-                                        field: 'end'
-                                    }
-                                }
-                            })
-                        },
-                    })
-                } else {
-                    //save the period
-                    var p = that.data.banner.periods[that.data.periodIndex]
-                    galleryService.editPeriod(p.id, p.start, p.end)
-                }
-            }
-        }
-        $wuxCalendar().open(cal)
+        var banner = that.data.banner
+        const d1 = new Date(e.detail[0])
+        const d2 = new Date(e.detail[1])
+        const r1 = d1.getFullYear() + "-" + (d1.getMonth() + 1) + "-" + d1.getDate()
+        const r2 = d2.getFullYear() + "-" + (d2.getMonth() + 1) + "-" + d2.getDate()
+        banner.periods[that.data.periodIndex].start = r1
+        banner.periods[that.data.periodIndex].end = r2
+        that.setData({
+            showCalendar: false,
+            banner
+        })
     },
     selectPeriod(e) {
         var that = this
@@ -608,7 +536,7 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad: function (options) {
-        var that = this
+        app.onLoad()
         userService.getUser(userData => {
             galleryService.getBanner(options.id, banner => {
 

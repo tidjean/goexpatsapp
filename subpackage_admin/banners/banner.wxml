@@ -3,8 +3,6 @@
         {{banner.title}}
     </view>
 </cu-custom>
-<wux-calendar id="wux-calendar" />
-<menu></menu>
 <loading show="{{showLoading}}"></loading>
 
 <view wx:if="{{banner.media != 'media'}}">
@@ -12,6 +10,10 @@
 </view>
 <view class="separator"></view>
 <view class="container">
+    <van-calendar show="{{showCalendar}}" color="#4878c0" confirm-text="{{ln.COMMON_CALENDAR_VALID}}"
+        confirm-disabled-text="{{ln.COMMON_CALENDAR_VALID}}" first-day-of-week="1" show-title="{{false}}"
+        bind:close="onClose" bind:confirm="onConfirmCalendar" default-date="{{defaultDate}}" type="range"/>
+
     <bulle wx:if="{{isAdmin }}" class="text-center">
         <view class="cu-btn round margin-right" bindtap="moderation" data-status="1" wx:if="{{banner.status == 0}}">
             <text class="cuIcon-roundcheck text-green"></text>
@@ -35,7 +37,7 @@
             <view class="cu-item" bindtap='addVideo'>
                 <view class="cuIcon-videofill text-green iconUpload">
                 </view>
-                <text>Upload a video (free)</text>
+                <text>Upload a video</text>
             </view>
 
             <van-divider/>
@@ -48,7 +50,7 @@
     </bulle>
 
     <view class="bg-white margin-bottom" wx:if="{{banner.status > 0 || banner.status == -2}}">
-        <view class="charCont">
+        <view class="charCont" wx:if="{{!showCalendar}}">
             <ec-canvas id="mychart-dom-line" canvas-id="mychart-line" ec="{{ ec }}"></ec-canvas>
         </view>
         <view class="text-center">
@@ -129,11 +131,11 @@
             </button>
         </view>
         <view wx:else class="cu-list menu">
-            <view class="cu-form-group" bindtap="openCalendar" data-field="start">
+            <view class="cu-form-group" bindtap="definePeriod" data-field="start">
                 <input disabled placeholder='Date start' value="{{banner.periods[periodIndex].start}}"></input>
                 <text class="cuIcon-calendar text-orange"></text>
             </view>
-            <view class="cu-form-group" bindtap="openCalendar" data-field="end">
+            <view class="cu-form-group" bindtap="definePeriod" data-field="end">
                 <input placeholder='Date end' value="{{banner.periods[periodIndex].end}}" disabled></input>
                 <text class="cuIcon-calendar text-orange"></text>
             </view>
