@@ -4,12 +4,7 @@ var placeService = require('../../services/placeService.js')
 var reviewService = require('../../services/reviewService.js')
 var listingService = require('../../services/listingService.js')
 var articleService = require('../../services/articleService.js')
-var l = require("../../services/languageService.js") <<
-    << << < HEAD ===
-    === =
-
-    >>>
-    >>> > vant
+var l = require("../../services/languageService.js")
 var app = getApp()
 
 Page({
@@ -96,12 +91,6 @@ Page({
                         url: '/subpackage_admin/addListing/marketing?type=review&id=' + id
                     })
                 })
-                // } else if (s.type == 'article') {
-                // articleService.add(s, ret => {
-                //     wx.reLaunch({
-                //         url: '/pages/page/goto?id=' + ret.id
-                //     })
-                // })
             } else {
                 if (s.type == 'event') {
                     switch (s.jr_multidayevent) {
@@ -294,9 +283,6 @@ Page({
             showCalendar: false,
             focus: false
         })
-    },
-    onConfirm(e) {
-        console.log(e)
     },
     /**
      * Classifieds
@@ -713,6 +699,7 @@ Page({
         })
     },
     onConfirmCalendar(e) {
+        console.log(e)
         var that = this
         var date = e.detail
         var s = that.data.s
@@ -740,7 +727,7 @@ Page({
                     date.forEach(element => {
                         dates.push(parseDate(element))
                     });
-                    dates.sort()
+                    dates = dates.sort()
                     s.jr_eventday = dates[0]
 
                     if (date.length > 1) {
@@ -1212,7 +1199,7 @@ Page({
                         s.type = options.type
 
                         if (s.type == 'event') {
-                            s.jr_multidayevent = 'no'
+                            s.jr_multidayevent = 'single'
                         }
 
                         if (s.type == 'review' || s.type == 'event') {

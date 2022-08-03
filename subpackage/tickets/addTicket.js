@@ -13,7 +13,7 @@ Page({
         ticket: {
             type: '',
             image: '',
-            listing: {
+            event: {
                 title: 'Preview'
             }
         },
@@ -41,7 +41,7 @@ Page({
         const index = that.data.currentIndex
         const d1 = new Date(e.detail)
         const r = d1.getFullYear() + "-" + (d1.getMonth() + 1) + "-" + d1.getDate()
-        ticket.matrices[index].expire = parseDate(r)
+        ticket.matrices[index].expire = r
         that.setData({
             showCalendar: false,
             ticket
@@ -148,10 +148,10 @@ Page({
     },
     selectListing(e) {
         var that = this
-        var item = e.currentTarget.dataset.val
-
+        var ticket = that.data.ticket
+        ticket.event = e.currentTarget.dataset.val
         that.setData({
-            listing: item,
+            ticket,
             displayContent: false
         })
     },
@@ -204,8 +204,8 @@ Page({
             app.modalError("MODAL_QTY_CONNOT_SUP_TOTAL")
         } else {
             app.loading()
-            if (typeof that.data.listing != 'undefined' && typeof that.data.listing.id != 'undefined') {
-                ticket.related_entry = that.data.listing.id
+            if (typeof that.data.ticket.event != 'undefined' && typeof that.data.ticket.event.id != 'undefined') {
+                ticket.related_entry = that.data.ticket.event.id
             }
 
             if (typeof ticket.image == 'object') {
@@ -289,7 +289,7 @@ Page({
             ticketService.get(options.id, ticket => {
                 that.setData({
                     ticket,
-                    listing: ticket.listing,
+                    event: ticket.event,
                     displayContent: false
                 })
                 this.canDelMatriceFn()
@@ -333,7 +333,7 @@ Page({
             })
             listingService.get(options.lid, obj => {
                 that.setData({
-                    listing: obj,
+                    event: obj,
                     displayContent: false
                 })
             })

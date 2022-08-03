@@ -1,7 +1,3 @@
-<<<<<<< HEAD
-import { VantComponent } from '../../../common/component';
-VantComponent({
-=======
 "use strict";
 var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
     if (pack || arguments.length === 2) for (var i = 0, l = from.length, ar; i < l; i++) {
@@ -15,7 +11,6 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
 Object.defineProperty(exports, "__esModule", { value: true });
 var component_1 = require("../../../common/component");
 (0, component_1.VantComponent)({
->>>>>>> vant
     props: {
         title: {
             type: String,
@@ -32,23 +27,6 @@ var component_1 = require("../../../common/component");
     data: {
         weekdays: [],
     },
-<<<<<<< HEAD
-    created() {
-        this.initWeekDay();
-    },
-    methods: {
-        initWeekDay() {
-            const defaultWeeks = ['日', '一', '二', '三', '四', '五', '六'];
-            const firstDayOfWeek = this.data.firstDayOfWeek || 0;
-            this.setData({
-                weekdays: [
-                    ...defaultWeeks.slice(firstDayOfWeek, 7),
-                    ...defaultWeeks.slice(0, firstDayOfWeek),
-                ],
-            });
-        },
-        onClickSubtitle(event) {
-=======
     created: function () {
         this.initWeekDay();
     },
@@ -61,7 +39,6 @@ var component_1 = require("../../../common/component");
             });
         },
         onClickSubtitle: function (event) {
->>>>>>> vant
             this.$emit('click-subtitle', event);
         },
     },

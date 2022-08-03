@@ -68,7 +68,7 @@
             </view>
             <view class="cu-form-group" wx:if="{{promo.special != 'offert'}}">
                 <textarea rows="3" class="padding" placeholder="{{ln.PROMO_WRITE_HERE}}" value="{{promo.conditions}}"
-                    data-field="conditions" bindinput="onChange" wx:if="{{!calendar}}" />
+                    data-field="conditions" bindinput="onChange" wx:if="{{!calendar}}" maxlength="500"/>
             </view>
 
             <view class="cu-form-group">

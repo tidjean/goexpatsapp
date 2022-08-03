@@ -1,26 +1,16 @@
-<<<<<<< HEAD
-import { basic } from '../mixins/basic';
-function mapKeys(source, target, map) {
-    Object.keys(map).forEach((key) => {
-=======
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.VantComponent = void 0;
 var basic_1 = require("../mixins/basic");
 function mapKeys(source, target, map) {
     Object.keys(map).forEach(function (key) {
->>>>>>> vant
         if (source[key]) {
             target[map[key]] = source[key];
         }
     });
 }
 function VantComponent(vantOptions) {
-<<<<<<< HEAD
-    const options = {};
-=======
     var options = {};
->>>>>>> vant
     mapKeys(vantOptions, options, {
         data: 'data',
         props: 'properties',
@@ -37,15 +27,9 @@ function VantComponent(vantOptions) {
     options.externalClasses.push('custom-class');
     // add default behaviors
     options.behaviors = options.behaviors || [];
-<<<<<<< HEAD
-    options.behaviors.push(basic);
-    // add relations
-    const { relation } = vantOptions;
-=======
     options.behaviors.push(basic_1.basic);
     // add relations
     var relation = vantOptions.relation;
->>>>>>> vant
     if (relation) {
         options.relations = relation.relations;
         options.behaviors.push(relation.mixin);
@@ -61,8 +45,4 @@ function VantComponent(vantOptions) {
     };
     Component(options);
 }
-<<<<<<< HEAD
-export { VantComponent };
-=======
 exports.VantComponent = VantComponent;
->>>>>>> vant

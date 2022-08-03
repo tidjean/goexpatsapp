@@ -299,7 +299,7 @@
 
 <modal showModal="{{showModalModeration}}" title="Moderation" noFooter noPadding>
     <view slot="content">
-        <view class="cu-list menu text-left solid-top">
+        <view class="cu-list menu text-left">
             <navigator catchtap class="cu-item arrow" url="/subpackage_admin/moderation/moderation">
                 <view class="content">
                     <text class="text-grey">Moderation content</text>

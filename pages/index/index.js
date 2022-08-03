@@ -195,21 +195,23 @@ Page({
                         that.setData({
                             promos: res.data.obj
                         })
-                        var q = wx.createSelectorQuery()
-                        q.select('.promo').boundingClientRect()
-                        q.exec((restRect) => {
-                            var maxHeight = 0
-                            if (restRect != null && restRect.length > 0) {
-                                restRect.forEach(element => {
-                                    if (element != null && element.height > maxHeight) {
-                                        maxHeight = element.height
-                                    }
-                                });
-                                that.setData({
-                                    promoHeight: maxHeight
-                                })
-                            }
-                        })
+                        setTimeout(() => {
+                            var q = wx.createSelectorQuery()
+                            q.select('.promo').boundingClientRect()
+                            q.exec((restRect) => {
+                                var maxHeight = 0
+                                if (restRect != null && restRect.length > 0) {
+                                    restRect.forEach(element => {
+                                        if (element != null && element.height > maxHeight) {
+                                            maxHeight = element.height
+                                        }
+                                    });
+                                    that.setData({
+                                        promoHeight: maxHeight
+                                    })
+                                }
+                            })
+                        }, 500);
                     }
                 })
 

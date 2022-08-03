@@ -1,13 +1,8 @@
-<<<<<<< HEAD
-import { canIUseGetUserProfile } from '../common/version';
-export const button = Behavior({
-=======
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.button = void 0;
 var version_1 = require("../common/version");
 exports.button = Behavior({
->>>>>>> vant
     externalClasses: ['hover-class'],
     properties: {
         id: String,
@@ -24,27 +19,6 @@ exports.button = Behavior({
         getUserProfileDesc: String,
     },
     data: {
-<<<<<<< HEAD
-        canIUseGetUserProfile: canIUseGetUserProfile(),
-    },
-    methods: {
-        onGetUserInfo(event) {
-            this.triggerEvent('getuserinfo', event.detail);
-        },
-        onContact(event) {
-            this.triggerEvent('contact', event.detail);
-        },
-        onGetPhoneNumber(event) {
-            this.triggerEvent('getphonenumber', event.detail);
-        },
-        onError(event) {
-            this.triggerEvent('error', event.detail);
-        },
-        onLaunchApp(event) {
-            this.triggerEvent('launchapp', event.detail);
-        },
-        onOpenSetting(event) {
-=======
         canIUseGetUserProfile: (0, version_1.canIUseGetUserProfile)(),
     },
     methods: {
@@ -64,7 +38,6 @@ exports.button = Behavior({
             this.triggerEvent('launchapp', event.detail);
         },
         onOpenSetting: function (event) {
->>>>>>> vant
             this.triggerEvent('opensetting', event.detail);
         },
     },

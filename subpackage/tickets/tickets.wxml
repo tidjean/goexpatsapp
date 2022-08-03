@@ -27,7 +27,7 @@
 
 <modal showModal="{{displayMenu}}" title="TICKET_MENU_MODAL" noFooter noPadding>
     <view slot="content">
-        <view class="cu-list menu text-left solid-top">
+        <view class="cu-list menu text-left">
             <navigator class="cu-item arrow" url="/subpackage/tickets/addTicket">
                 <view class="content">
                     <text class="cuIcon-add text-red"></text>

@@ -234,6 +234,12 @@ Page({
             totalTicket += matrix.nb
         });
 
+        var myBoughtTicket = 0
+        Object.keys(that.data.ticket.listTicket).forEach(key => {
+            if (that.data.ticket.listTicket[key].user.id = that.data.user.id) {
+                myBoughtTicket++
+            }
+        });
         that.data.ticket.matrices.forEach((matrix, i) => {
             //calculate the total
             total += matrix.nb * matrix.price
@@ -242,7 +248,7 @@ Page({
             that.data.ticket.matrices[i].canAdd =
                 (that.data.ticket.quantity == '' ||
                     !(totalTicket == that.data.ticket.left || that.data.ticket.matrices[i].nb == that.data.ticket.matrices[i].left)) &&
-                (that.data.ticket.uniq == 0 || (totalTicket + that.data.ticket.listTicket.length == 0))
+                (that.data.ticket.uniq == 0 || (totalTicket + myBoughtTicket == 0))
         });
         this.setData({
             ticket: that.data.ticket,

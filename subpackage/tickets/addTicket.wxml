@@ -20,11 +20,11 @@
                         </button>
                     </view>
                 </view>
-                <view class="cu-item" wx:if="{{listing.title}}">
-                    <view class="cu-avatar radius margin-left" style="background-image:url({{listing.medias[0].src}});">
+                <view class="cu-item" wx:if="{{ticket.event.title}}">
+                    <view class="cu-avatar radius margin-left" style="background-image:url({{ticket.event.medias[0].src}});">
                     </view>
                     <view class="content">
-                        <text class="text-gray">{{listing.title}}</text>
+                        <text class="text-gray">{{ticket.event.title}}</text>
                     </view>
                 </view>
             </view>
@@ -56,17 +56,21 @@
         </bulle>
 
         <bulle title1="TICKET_BULLE_INFORMATION">
-            <view class="cu-form-group margin-top" wx:if="{{ticket.type != 'sell'}}">
+            <view class="cu-form-group" wx:if="{{ticket.matrices.length > 1}}">
+                <input placeholder="{{ln.TICKET_TITLE}}" value="{{ticket.title}}" data-field="title"
+                    bindinput="onChange"></input>
+            </view>
+            <view class="cu-form-group margin-top">
                 <ln class="label" key="TICKET_UNIQ"></ln>
                 <switch class="blue" checked="{{ticket.uniq}}" bindchange="uniqSwitch"></switch>
             </view>
-            <view class="cu-form-group" wx:if="{{ticket.type != 'addpoint'}}">
+            <view class="cu-form-group">
                 <input placeholder="{{ln.TICKET_QTY_TOTAL}}" value="{{ticket.quantity}}" data-field="quantity"
                     bindinput="onChange" type="number"></input>
             </view>
         </bulle>
 
-        <bulle wx:if="{{ticket.type == 'sell'}}" wx:for="{{ticket.matrices}}" wx:key="*this" wx:if="{{item != null}}">
+        <bulle wx:for="{{ticket.matrices}}" wx:key="*this" wx:if="{{item != null}}">
             <view class="cu-form-group">
                 <input placeholder="{{ln.TICKET_INPUT_TITLE}}" data-field="title" data-index="{{index}}"
                     value="{{item.title}}" bindinput="onChangeMatrix"></input>
@@ -76,7 +80,8 @@
 
             <view class="cu-form-group">
                 <textarea rows="3" class="padding" placeholder="{{ln.TICKET_WRITE_HERE}}" value="{{item.conditions}}"
-                    data-field="conditions" data-index="{{index}}" bindinput="onChangeMatrix" wx:if="{{!calendar}}" />
+                    data-field="conditions" data-index="{{index}}" bindinput="onChangeMatrix" wx:if="{{!calendar}}"
+                    maxlength="500" />
             </view>
             <view class="cu-form-group" wx:if="{{ticket.matrices.length > 1}}">
                 <input placeholder="{{ln.TICKET_QTY_TOTAL}}" value="{{item.quantity}}" data-field="quantity"

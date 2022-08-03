@@ -1,14 +1,3 @@
-<<<<<<< HEAD
-import { VantComponent } from '../common/component';
-import { button } from '../mixins/button';
-import { canIUseFormFieldButton } from '../common/version';
-const mixins = [button];
-if (canIUseFormFieldButton()) {
-    mixins.push('wx://form-field-button');
-}
-VantComponent({
-    mixins,
-=======
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 var component_1 = require("../common/component");
@@ -20,7 +9,6 @@ if ((0, version_1.canIUseFormFieldButton)()) {
 }
 (0, component_1.VantComponent)({
     mixins: mixins,
->>>>>>> vant
     classes: ['hover-class', 'loading-class'],
     data: {
         baseStyle: '',
@@ -61,27 +49,16 @@ if ((0, version_1.canIUseFormFieldButton)()) {
         color: String,
     },
     methods: {
-<<<<<<< HEAD
-        onClick(event) {
-            this.$emit('click', event);
-            const { canIUseGetUserProfile, openType, getUserProfileDesc, lang, } = this.data;
-=======
         onClick: function (event) {
             var _this = this;
             this.$emit('click', event);
             var _a = this.data, canIUseGetUserProfile = _a.canIUseGetUserProfile, openType = _a.openType, getUserProfileDesc = _a.getUserProfileDesc, lang = _a.lang;
->>>>>>> vant
             if (openType === 'getUserInfo' && canIUseGetUserProfile) {
                 wx.getUserProfile({
                     desc: getUserProfileDesc || '  ',
                     lang: lang || 'en',
-<<<<<<< HEAD
-                    complete: (userProfile) => {
-                        this.$emit('getuserinfo', userProfile);
-=======
                     complete: function (userProfile) {
                         _this.$emit('getuserinfo', userProfile);
->>>>>>> vant
                     },
                 });
             }

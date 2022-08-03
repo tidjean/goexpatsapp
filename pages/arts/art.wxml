@@ -42,7 +42,7 @@
  						<text class="cuIcon-attentionfill margin-lr-xs"></text>
  					</view>
  					<view>
- 						{{article.hits.length}}
+ 						{{article.hits}}
  					</view>
  				</navigator>
 

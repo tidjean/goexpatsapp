@@ -70,7 +70,6 @@ function save(ticket, fnExec = function () { }) {
         },
         method: 'POST',
         success(res) {
-                console.log(res.data, ticket, ticket.image.indexOf(app.globalData.mediasUrl), app.globalData.mediasUrl)
                 if (typeof ticket.image != 'undefined' && typeof ticket.image == 'string' && ticket.image.indexOf(app.globalData.mediasUrl) == -1) {
                     wx.uploadFile({
                     url: app.globalData.urlApi + 'ticket/addPicture/?sid=' + res.data.obj.id + '&api=' + api.api,
@@ -79,7 +78,6 @@ function save(ticket, fnExec = function () { }) {
                     success: function (resP) {
                         app.loading(false)
                         var data = JSON.parse(resP.data)
-                        console.log(data)
                         if (data.success == false) {
                             app.modalError(resP.data.message)
                         } else {

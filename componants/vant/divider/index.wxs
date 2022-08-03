@@ -1,13 +1,14 @@
 /* eslint-disable */
 var style = require('../wxs/style.wxs');
+var addUnit = require('../wxs/add-unit.wxs');
 
 function rootStyle(data) {
   return style([
     {
-      '-webkit-transition-duration': data.currentDuration + 'ms',
-      'transition-duration': data.currentDuration + 'ms',
+      'border-color': data.borderColor,
+      color: data.textColor,
+      'font-size': addUnit(data.fontSize),
     },
-    data.display ? null : 'display: none',
     data.customStyle,
   ]);
 }

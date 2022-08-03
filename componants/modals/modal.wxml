@@ -8,7 +8,7 @@
                 <text class="cuIcon-close text-red"></text>
             </view>
         </view>
-        <view class="{{(noPadding)?'':'padding'}}">
+        <view class="{{(noPadding)?'solid-top':'padding'}}">
             <slot name="content"></slot>
         </view>
         <view class="cu-bar bg-white justify-end" wx:if="{{!noFooter}}">

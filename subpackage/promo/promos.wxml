@@ -41,7 +41,7 @@
     </view>
 </view>
 
-<modal showModal="{{showModalMembership}}" title="PROMO_BUY_MEMSHIP_MODAL_TITLE" noFooter>
+<modal showModal="{{showModalMembership}}" title="PROMO_BUY_MEMSHIP_MODAL_TITLE" noFooter noPadding>
     <view slot="content">
         <view class="cu-list menu text-left">
             <view class="cu-item" wx:for="{{card.options}}">
