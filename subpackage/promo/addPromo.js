@@ -79,7 +79,6 @@ Page({
             }
 
             promoService.save(promo, () => {
-                console.log('asdfafasd798456')
                 wx.reLaunch({
                     url: '/subpackage/promo/promos'
                 })
@@ -104,7 +103,6 @@ Page({
 
         var promo = that.data.promo
         promo.options[index][field] = value
-
         that.setData({
             promo
         })

@@ -68,7 +68,7 @@
             </view>
             <view class="cu-form-group" wx:if="{{promo.special != 'offert'}}">
                 <textarea rows="3" class="padding" placeholder="{{ln.PROMO_WRITE_HERE}}" value="{{promo.conditions}}"
-                    data-field="conditions" bindinput="onChange" wx:if="{{!calendar}}" maxlength="500"/>
+                    data-field="conditions" bindinput="onChange" wx:if="{{!calendar}}" maxlength="500" />
             </view>
 
             <view class="cu-form-group">
@@ -96,11 +96,11 @@
             wx:if="{{(user.isAdmin || user.isCityManager) && promo.special != 'none'}}">
             <view class="cu-form-group" wx:if="{{promo.special == 'price'}}">
                 <input placeholder="{{ln.PROMO_PRICE}}" data-field="price" value="{{item.price}}" type="number"
-                    bindinput="onChangeOption"></input>
+                    bindinput="onChangeOption" data-index="{{index}}"></input>
             </view>
             <view class="cu-form-group" wx:else>
                 <textarea rows="3" class="padding" placeholder="{{ln.PROMO_WRITE_HERE}}" value="{{item.conditions}}"
-                    data-field="conditions" bindinput="onChangeOption" wx:if="{{!calendar}}" />
+                    data-field="conditions" bindinput="onChangeOption" wx:if="{{!calendar}}" data-index="{{index}}" />
             </view>
         </bulle>
 
@@ -132,6 +132,7 @@
                 <ln wx:else key="PROMO_CREATE"></ln>
             </button>
         </view>
+        <view class="separator"></view>
     </form>
 
     <bulle padding wx:if="{{(promo.user == user.id || user.isAdmin || user.isCityManager) && promo.id > 0}}">
