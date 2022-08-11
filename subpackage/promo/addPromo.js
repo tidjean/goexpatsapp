@@ -78,6 +78,7 @@ Page({
                 promo.image = promo.image[0]
             }
 
+            promo.expire = promo.expire.replace(/\//g, '-')
             promoService.save(promo, () => {
                 wx.reLaunch({
                     url: '/subpackage/promo/promos'
@@ -118,17 +119,26 @@ Page({
         var that = this
         var promo = that.data.promo
         const d1 = new Date(e.detail)
-        const r = d1.getFullYear() + "-" + (d1.getMonth() + 1) + "-" + d1.getDate()
+        const r = d1.getFullYear() + "/" + (d1.getMonth() + 1) + "/" + d1.getDate()
         promo.expire = r
         that.setData({
             showCalendar: false,
             promo
         })
     },
-    openCalendar(e) {
+    openCalendar() {
         var that = this
+        var promo = that.data.promo
+        var d
+        if (promo.expire = '') {
+            d = new Date()
+        } else {
+            d = new Date(promo.expire)
+        }
+
         that.setData({
-            showCalendar: true
+            showCalendar: true,
+            defaultDate : d.getTime()
         })
     },
     changeSpecial(e) {

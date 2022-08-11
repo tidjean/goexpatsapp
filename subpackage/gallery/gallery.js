@@ -18,6 +18,7 @@ Page({
         var newOrder = e.detail.value
         var media1, media2;
 
+        console.log(order, id, newOrder)
         for (var i = 0; i < that.data.medias.length; i++) {
             if (that.data.medias[i].order == newOrder) {
                 that.data.medias[i].order = order;
@@ -38,6 +39,7 @@ Page({
         })
 
         //send the request to switch the order
+        console.log(media1, media2)
         app.callApi({
             url: 'media/changeOrder/',
             data: {

@@ -40,8 +40,8 @@ Page({
         var a = that.data.a
         const d1 = new Date(e.detail[0])
         const d2 = new Date(e.detail[1])
-        const r1 = d1.getFullYear() + "-" + (d1.getMonth() + 1) + "-" + d1.getDate()
-        const r2 = d2.getFullYear() + "-" + (d2.getMonth() + 1) + "-" + d2.getDate()
+        const r1 = d1.getFullYear() + "/" + (d1.getMonth() + 1) + "/" + d1.getDate()
+        const r2 = d2.getFullYear() + "/" + (d2.getMonth() + 1) + "/" + d2.getDate()
         a.start = r1
         a.end = r2
         that.setData({
@@ -64,11 +64,12 @@ Page({
             })
         })
     },
-    openCalendar: function (e) {
+    openCalendar: function () {
         var that = this
 
         that.setData({
-            showCalendar: true
+            showCalendar: true,
+            defaultDate: [new Date().getTime()]
         })
     },
     addPicture() {

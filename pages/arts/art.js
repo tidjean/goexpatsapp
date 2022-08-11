@@ -68,7 +68,6 @@ Page({
                 
                 that.getReview(() => {
                     setTimeout(() => {
-                        numDH()
                         if (that.data.cardId > 0) {
                             var q = wx.createSelectorQuery()
                             q.select('#reviewid-' + that.data.cardId).boundingClientRect()

@@ -26,7 +26,12 @@ Page({
         var that = this
         const ticket = that.data.ticket
         const index = e.currentTarget.dataset.index
-        const defaultDate = new Date(ticket.matrices[index].expire).getTime()
+        var defaultDate
+        if (typeof ticket.matrices[index].expire == 'undefined' || ticket.matrices[index].expire == '') {
+            defaultDate = new Date().getTime()
+        } else {
+            defaultDate = new Date(ticket.matrices[index].expire).getTime()
+        }
 
         that.setData({
             currentIndex: index,
@@ -40,7 +45,7 @@ Page({
         var ticket = that.data.ticket
         const index = that.data.currentIndex
         const d1 = new Date(e.detail)
-        const r = d1.getFullYear() + "-" + (d1.getMonth() + 1) + "-" + d1.getDate()
+        const r = d1.getFullYear() + "/" + (d1.getMonth() + 1) + "/" + d1.getDate()
         ticket.matrices[index].expire = r
         that.setData({
             showCalendar: false,
@@ -211,7 +216,9 @@ Page({
             if (typeof ticket.image == 'object') {
                 ticket.image = ticket.image[0]
             }
-
+            ticket.matricse.forEach((m, i) => {
+                ticket.matrices[i].expire = m.expire.replace(/\//g, '-')
+            });
             ticketService.save(ticket, () => {
                 wx.reLaunch({
                     url: '/subpackage/tickets/tickets'

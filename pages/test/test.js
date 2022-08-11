@@ -1,29 +1,24 @@
-// subpackage_admin/addListing/test.js
+// pages/test/test.js
 Page({
 
     /**
      * Page initial data
      */
     data: {
-        showCalendar:false
+
     },
-    showCalendarFn() {
-        this.setData({
-            showCalendar: true
-        })
-    },
+
     /**
      * Lifecycle function--Called when page load
      */
     onLoad(options) {
-console.log('loaded')
-},
 
-/**
- * Lifecycle function--Called when page is initially rendered
- */
-onReady() {
-        console.log('ready')
+    },
+
+    /**
+     * Lifecycle function--Called when page is initially rendered
+     */
+    onReady() {
 
     },
 

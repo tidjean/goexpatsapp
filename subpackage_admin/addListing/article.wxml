@@ -12,8 +12,14 @@
     </view>
 </view>
 
+<view class="btn-area text-center padding" wx:if="{{showButton}}">
+    <button bindtap="submit" class="cu-btn round bg-blue response cuIcon-add">
+        <ln wx:if="{{s.id}}" key="ADDLISTING_EDIT_ARTICLE"></ln>
+        <ln wx:else key="ADDLISTING_ADD_ARTCILE"></ln>
+    </button>
+</view>
+
 <view class="container">
-    <view class="separator"></view>
     <view wx:if="{{tagsDisplay.length == 0}}" class="padding-lr">
         <button class="cu-btn round bg-blue" bindtap="createTag">Create tag : {{search}}</button>
         <view class="separator"></view>

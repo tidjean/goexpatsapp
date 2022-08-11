@@ -33,7 +33,7 @@
                 </view>
             </view>
             <view class="flex-sub padding-sm margin-xs radius">
-                <input class="bg-grey radius" type="number" bindblur="order" bindconfirm="order" data-id="{{media.id}}"
+                <input class="bg-grey radius" type="number" bindblur="order" data-id="{{media.id}}"
                 data-order="{{media.order}}" value="{{media.order}}"></input>
             </view>
             <view class="flex-sub padding-sm margin-xs radius">

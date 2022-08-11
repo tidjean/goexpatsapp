@@ -93,6 +93,7 @@ Page({
                 })
             } else {
                 if (s.type == 'event') {
+                    s.jr_eventday = s.jr_eventday.replace(/\//g, '-')
                     switch (s.jr_multidayevent) {
                         case 'no':
                             s.jr_day2 = ''
@@ -103,7 +104,9 @@ Page({
                             s.jr_timeend3 = ''
                             s.jr_repeatingdays = ''
                             break;
-                        case 'yes':
+                            case 'yes':
+                            s.jr_day2 = s.jr_day2.replace(/\//g, '-')
+                            s.jr_day3 = s.jr_day3.replace(/\//g, '-')
                             s.jr_repeatingdays = ''
                             break;
                         case 'repeat':
@@ -113,6 +116,7 @@ Page({
                             s.jr_day3 = ''
                             s.jr_timestart3 = ''
                             s.jr_timeend3 = ''
+                    s.jr_repeatingdays = s.jr_repeatingdays.replace(/\//g, '-')
                             break;
                         default:
                             break;
@@ -699,14 +703,13 @@ Page({
         })
     },
     onConfirmCalendar(e) {
-        console.log(e)
         var that = this
         var date = e.detail
         var s = that.data.s
 
         function parseDate(d) {
             const d1 = new Date(d)
-            const r = d1.getFullYear() + "-" + (d1.getMonth() + 1) + "-" + d1.getDate()
+            const r = d1.getFullYear() + "/" + (d1.getMonth() + 1) + "/" + d1.getDate()
             return r
         }
         switch (s.jr_multidayevent) {
@@ -728,13 +731,18 @@ Page({
                         dates.push(parseDate(element))
                     });
                     dates = dates.sort()
+
                     s.jr_eventday = dates[0]
 
                     if (date.length > 1) {
                         s.jr_day2 = dates[1]
+                    } else {
+                        s.jr_day2 = ''
                     }
                     if (date.length > 2) {
                         s.jr_day3 = dates[2]
+                    }else {
+                        s.jr_day3 = ''
                     }
                 }
                 break;
@@ -752,6 +760,7 @@ Page({
                     date.forEach(element => {
                         dates.push(parseDate(element))
                     });
+                    
                     dates.sort()
                     s.jr_eventday = parseDate(dates[0])
                     s.jr_repeatingdays = parseDate(dates[1])
@@ -768,23 +777,38 @@ Page({
         var that = this
         var defaultDate = []
         var s = that.data.s
-        var d1 = new Date(s.jr_eventday)
-        if (s.jr_multidayevent == 'single') {
-            defaultDate = d1.getTime()
-        } else if (s.jr_multidayevent == 'multiple') {
-            defaultDate.push(d1.getTime())
-            if (s.jr_day2) {
-                var d2 = new Date(s.jr_day2)
-                defaultDate.push(d2.getTime())
+        if (s.jr_eventday) {
+            var d1 = new Date(s.jr_eventday.replace(/\-/g, '/'))
+
+            if (s.jr_multidayevent == 'single') {
+                defaultDate = d1.getTime()
+            } else if (s.jr_multidayevent == 'multiple') {
+                defaultDate.push(d1.getTime())
+                if (s.jr_day2) {
+                    var d2 = new Date(s.jr_day2.replace(/\-/g, '/'))
+                    defaultDate.push(d2.getTime())
+                }
+                if (s.jr_day3) {
+                    var d3 = new Date(s.jr_day3.replace(/\-/g, '/'))
+                    defaultDate.push(d3.getTime())
+                }
+            } else if (s.jr_multidayevent == 'range') {
+                defaultDate.push(d1.getTime())
+                if (s.jr_repeatingdays) {
+                    var d4 = new Date(s.jr_repeatingdays.replace(/\-/g, '/'))
+                    defaultDate.push(d4.getTime())
+                } else {
+                    var d4 = new Date()
+                    defaultDate.push(d4.getTime())
+                }
             }
-            if (s.jr_day3) {
-                var d3 = new Date(s.jr_day3)
-                defaultDate.push(d3.getTime())
+        } else {
+            var d = new Date()
+            if (s.jr_multidayevent == 'single') {
+                defaultDate = d.getTime()
+            } else {
+                defaultDate = [d.getTime()]
             }
-        } else if (s.jr_multidayevent == 'range') {
-            var d4 = new Date(s.jr_repeatingdays)
-            defaultDate.push(d1.getTime())
-            defaultDate.push(d4.getTime())
         }
         that.setData({
             showCalendar: true,

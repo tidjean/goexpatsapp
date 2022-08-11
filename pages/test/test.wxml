@@ -1,11 +1,2 @@
-<!--subpackage_admin/addListing/test.wxml-->
-<cu-custom bgColor="bg-blue" isCustom>
-    <view slot="content">{{api}}</view>
-</cu-custom>
-<!-- <wxs src="/componants/vant/wxs/index.wxs" module="computed"></wxs> -->
-<text>subpackage_admin/addListing/test.wxml</text>
-<button bindtap="showCalendarFn">OIJIO</button>
-<van-button bindtap="showCalendarFn">警告按钮</van-button>
-<view>
-    <van-calendar show="{{ showCalendar }}" bind:close="onClose" bind:confirm="onConfirm" />
-</view>
+<!--pages/test/test.wxml-->
+<text>pages/test/test.wxml</text>
