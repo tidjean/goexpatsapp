@@ -127,9 +127,31 @@ function login(fnExec = function () {}) {
                                 var user = tmp
                                 app.globalData.askUser = false
                                 checkUser(user, fnExec)
-                                wx.setStorageSync('user', user)
-                            }
 
+                                //if the user has an image
+                                if (user.userImg == app.globalData.mediasUrl + "profile/anonymous.png") {
+                                    wx.getUserInfo({
+                                        success: (res) => {
+                                            var data = {
+                                                object: 'user',
+                                                action: 'uploadFirstImage',
+                                                methode: 'POST',
+                                                data: {
+                                                    img: res.userInfo.avatarUrl
+                                                },
+                                                fnExec: function (res) {
+                                                    user.userImg = res.url
+                                                    wx.setStorageSync('user', user)
+                                                }
+                                            }
+                                            app.apiCall(data)
+                                        }
+                                    })
+                                } else {
+                                    wx.setStorageSync('user', user)
+                                }
+
+                            }
                         },
                         fail: function () {
                             var user = {

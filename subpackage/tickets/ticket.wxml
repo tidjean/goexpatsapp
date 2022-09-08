@@ -159,7 +159,7 @@
                                 <view class="padding-bottom-sm"> {{item.transaction_id}}</view>
                                 <view>
                                     <button class="cu-btn round lines-green cuIcon-talk margin-right" bindtap="chat"
-                                        data-uid="{{item.user.id}}">
+                                        data-uid="{{item.user.uid}}">
                                         <ln key="COMMON_CHAT"></ln>
                                     </button>
                                     <button class="cu-btn round lines-red cuIcon-price" bindtap="refund"

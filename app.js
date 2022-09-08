@@ -238,7 +238,6 @@ App({
         if (page.options != {}) {
             url += "?"
             Object.entries(page.options).forEach(([key, value]) => {
-                console.log(key, value)
                 if (key != 'api') {
                     url = url + key + "=" + value + "&"
                 }
@@ -474,6 +473,9 @@ App({
             success: function (res) {
                 app.loading(false)
                 if (res.data.success) {
+                    if (typeof data.fnExec != 'function') {
+                        data.fnExec = function () {}
+                    }
                     data.fnExec(res.data.obj)
                 } else {
                     app.modalError(res.data.message, true)

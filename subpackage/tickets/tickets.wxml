@@ -11,9 +11,9 @@
     <view class="separator"></view>
 
     <view wx:if="{{currentTab == 'history'}}">
-        <van-collapse wx:if='{{expired.length > 0}}' value="{{ activeNames }}" bind:change="onChangeAccordion" wx:for="{{expired}}" wx:key="date"
+        <van-collapse wx:if='{{expired.length > 0}}' value="{{ activeNames }}" bind:change="onChangeAccordion" >
+            <van-collapse-item title="{{month.date}} ({{month.tickets.length}})" wx:for="{{expired}}" wx:key="date"
             wx:for-item="month">
-            <van-collapse-item title="{{month.date}} ({{month.tickets.length}})">
                 <ticket wx:for="{{month.tickets}}" wx:key="id" wx:for-item="ticket" ticket='{{ticket}}'></ticket>
             </van-collapse-item>
         </van-collapse>

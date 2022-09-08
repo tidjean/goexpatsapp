@@ -152,6 +152,7 @@ Page({
     getTicket() {
         var that = this
         ticketService.get(this.data.id, ticket => {
+            console.log(ticket.listTicket)
             that.setData({
                 ticket
             })
@@ -165,6 +166,7 @@ Page({
         })
     },
     chat(e) {
+        console.log(e)
         app.navigate2({
             url: '/subpackage/messages/message?uid=' + e.currentTarget.dataset.uid
         })
@@ -300,10 +302,10 @@ Page({
      * 生命周期函数--监听页面显示
      */
     onShow: function () {
-        var that = this
-        if (!this.data.load) {
-            that.getTicket()
-        }
+        // var that = this
+        // if (!this.data.load) {
+        //     that.getTicket()
+        // }
     },
 
     /**

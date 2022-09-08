@@ -1,7 +1,8 @@
+const sub = 'dev'
 var conf = {
     "appId": "wx57d2f234802d3fda",
-    "urlApi": "https://dev.goexpats.com/api/",
-    "mediasUrl": "https://dev.goexpats.com/medias/",
+    "urlApi": "https://" + sub + ".goexpats.com/api/",
+    "mediasUrl": "https://" + sub + ".goexpats.com/medias/",
     "imagePath": "medias/",
     "development": false,
     "support": 7972,

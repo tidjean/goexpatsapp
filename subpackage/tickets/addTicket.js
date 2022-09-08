@@ -216,9 +216,12 @@ Page({
             if (typeof ticket.image == 'object') {
                 ticket.image = ticket.image[0]
             }
-            ticket.matricse.forEach((m, i) => {
-                ticket.matrices[i].expire = m.expire.replace(/\//g, '-')
-            });
+            console.log(typeof ticket.matrices[0].expire)
+            ticket.matrices.forEach((m, i) => {
+                if (typeof m.expire == 'string'){
+                    ticket.matrices[i].expire = m.expire.replace(/\//g, '-')
+                }
+            })
             ticketService.save(ticket, () => {
                 wx.reLaunch({
                     url: '/subpackage/tickets/tickets'
