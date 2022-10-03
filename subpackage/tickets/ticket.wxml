@@ -25,8 +25,9 @@
 
                 <view class="cu-list menu text-grey">
                     <view class="cu-item">
-                        {{ticket.listing.title}} - {{ticket.title}} <text class="text-sm text-grey"
-                            wx:if="{{user.isAdmin && ticket.publish == 0}}"> - {{ticket.city}}</text>
+                        {{ticket.title}}
+                        <text class="text-sm text-grey" wx:if="{{user.isAdmin && ticket.publish == 0}}"> -
+                            {{ticket.city}}</text>
                     </view>
                     <view class="cu-item">
                         <user user="{{ticket.contact.owner}}"></user>
@@ -41,27 +42,16 @@
                         <button class="cu-btn bg-blue shadow" bindtap="delete" wx:if="{{isAdmin}}"><text
                                 class="cuIcon-delete">Delete</text></button>
                     </view>
-                    <view class="cu-item arrow">
-                        <view class="content" bindtap="gotoListing">
-                            <text class="cuIcon-shop text-blue"></text>{{ticket.listing.title}}
-                        </view>
-                    </view>
-                    <view class="cu-item" wx:if="{{ticket.conditions}}">
-                        <text class="padding-bottom-sm">
-                            {{ticket.conditions}}
-                        </text>
-                    </view>
-                    <view class="cu-item">
-                        <view>
-                            <ln key="TICKET_VALID_UNTIL"></ln> {{ticket.expire}}
-                        </view>
-                    </view>
                     <view class="cu-item" wx:if="{{ticket.quantity > 0}}">
                         <ln key="TICKET_QUANTITY"></ln>
                         <ln wx:if="{{ticket.left == 0}}" key="TICKET_SOLD_OUT"></ln>
                         <text wx:else>{{ticket.left}}</text>
                     </view>
                 </view>
+            </bulle>
+
+            <bulle>
+                <event art="{{ticket.event}}"></event>
             </bulle>
 
             <bulle title1="TICKET_YOUR_TICKETS" title2="TICKET_P_CLICK_OPEN_P" wx:if="{{tickets.length > 0}}">
@@ -75,7 +65,7 @@
                 </view>
             </bulle>
 
-            <bulle wx:for="{{ticket.matrices}}" wx:key="mid" title1="{{item.title}}" wx:if="{{item.canAdd}}">
+            <bulle wx:for="{{ticket.matrices}}" wx:key="mid" title1="{{item.title}}" wx:if="{{item.canAdd || item.nb > 0}}">
                 <view class="cu-list menu text-grey">
                     <view class="cu-item" wx:if="{{item.conditions}}">
                         <text class="padding-bottom-sm">
@@ -145,7 +135,9 @@
                     </view>
                 </view>
                 <view class="solid-top solid-bottom padding-tb">
-                    <button class="cu-btn lines-blue round" bindtap="payOwner">
+                    <button class="cu-btn lines-blue round margin-right" bindtap="payScannedOwner">
+                        <ln key="TICKET_PAY_SCANNED_OWNER"></ln>
+                    </button><button class="cu-btn lines-blue round" bindtap="payOwner">
                         <ln key="TICKET_PAY_OWNER"></ln>
                     </button>
                 </view>
@@ -167,7 +159,7 @@
                                 <view class="padding-bottom-sm"> {{item.transaction_id}}</view>
                                 <view>
                                     <button class="cu-btn round lines-green cuIcon-talk margin-right" bindtap="chat"
-                                        data-uid="{{item.user.id}}">
+                                        data-uid="{{item.user.uid}}">
                                         <ln key="COMMON_CHAT"></ln>
                                     </button>
                                     <button class="cu-btn round lines-red cuIcon-price" bindtap="refund"

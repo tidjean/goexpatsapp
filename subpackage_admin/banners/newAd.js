@@ -1,12 +1,8 @@
-import {
-    $wuxCalendar
-} from '../../dist/index'
-import * as echarts from '../../subpackage_admin/ec-canvas/echarts'
-
 var app = getApp()
 var galleryService = require('../../services/galleryService')
 var listingService = require('../../services/listingService.js')
 var userService = require('../../services/user.js')
+import * as echarts from '../../subpackage_admin/ec-canvas/echarts'
 let chart
 
 Page({
@@ -17,19 +13,10 @@ Page({
         CustomBar: app.globalData.CustomBar,
         a: {},
         isAdmin: false,
-        calendar: {},
         content: [],
-        itemsCalendar: {
-            options: {
-                monthNames: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
-                monthNamesShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-                dayNames: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursay', 'Friday', 'Saturday'],
-                dayNamesShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
-            },
-        },
         cities: [],
         citiesSelected: [],
-        appUrl : app.globalData.urlApi
+        appUrl: app.globalData.urlApi
     },
     change(e) {
         var that = this
@@ -48,70 +35,42 @@ Page({
             a: that.data.a
         })
     },
-    openCalendar: function (e) {
+    onConfirmCalendar(e) {
         var that = this
-        var field = e.currentTarget.dataset.field
+        var a = that.data.a
+        const d1 = new Date(e.detail[0])
+        const d2 = new Date(e.detail[1])
+        const r1 = d1.getFullYear() + "/" + (d1.getMonth() + 1) + "/" + d1.getDate()
+        const r2 = d2.getFullYear() + "/" + (d2.getMonth() + 1) + "/" + d2.getDate()
+        a.start = r1
+        a.end = r2
+        that.setData({
+            showCalendar: false,
+            a
+        })
+        galleryService.getDisponibilities(a.start, a.end, dispo => {
+            chart.setOption({
+                xAxis: {
+                    type: 'category',
+                    boundaryGap: false,
+                    data: dispo.xAxis
+                },
+                series: [{
+                    name: 'NB views',
+                    type: 'line',
+                    smooth: true,
+                    data: dispo.values
+                }]
+            })
+        })
+    },
+    openCalendar: function () {
+        var that = this
 
-        switch (field) {
-            case 'start':
-                var now = new Date()
-                var minDate = now.setDate(now.getDate() - 1)
-                break;
-            case 'end':
-                if (typeof that.data.calendar.start == 'undefined') {
-                    app.modalError("MODAL_DEFINE_START_DATE")
-                    return
-                }
-                var d = new Date(that.data.a.start)
-                minDate = d.setDate(d.getDate() - 1)
-                break;
-            default:
-                break;
-        }
-
-        var cal = {
-            monthNames: that.data.itemsCalendar.options.monthNames,
-            monthNamesShort: that.data.itemsCalendar.options.monthNamesShort,
-            dayNames: that.data.itemsCalendar.options.dayNames,
-            dayNamesShort: that.data.itemsCalendar.options.dayNamesShort,
-            minDate,
-            value: that.data.calendar[field],
-            onChange: (values, displayValues) => {
-                var a = that.data.a
-                a[field] = displayValues[0];
-                that.data.calendar[field] = values
-                wx.setStorageSync('dataBanner', a)
-                that.setData({
-                    a,
-                    calendar: that.data.calendar
-                })
-                if (typeof a.start != 'undefined' && typeof a.end != 'undefined') {
-                    // galleryService.getMaxnb_views(max => {
-                    //     that.setData({
-                    //         maxnb_views: max
-                    //     })
-                    // })
-
-                    galleryService.getDisponibilities(a.start, a.end, dispo => {
-                        chart.setOption({
-                            xAxis: {
-                                type: 'category',
-                                boundaryGap: false,
-                                data: dispo.xAxis
-                            },
-                            series: [{
-                                name: 'NB views',
-                                type: 'line',
-                                smooth: true,
-                                data: dispo.values
-                            }]
-                        })
-                    })
-                }
-            }
-        }
-
-        $wuxCalendar().open(cal)
+        that.setData({
+            showCalendar: true,
+            defaultDate: [new Date().getTime()]
+        })
     },
     addPicture() {
         var that = this
@@ -178,7 +137,7 @@ Page({
         })
     },
     changePackage(e) {
-        this.data.a.package = e.detail.value[0]
+        this.data.a.package = e.detail.value
         this.setData({
             a: this.data.a
         })
@@ -232,13 +191,14 @@ Page({
         this.setData({
             displayContent: false,
             displayUserSearch: false,
+            showCalendar: false
         })
     },
     confirmAdd() {
         var that = this
 
         var message = ''
-        if (typeof that.data.a.link == 'undefined' && (typeof that.data.a.article == 'undefined' || that.data.a.article == '') &&(typeof that.data.a.appid == 'undefined' || that.data.a.appid == '')) {
+        if (typeof that.data.a.link == 'undefined' && (typeof that.data.a.article == 'undefined' || that.data.a.article == '') && (typeof that.data.a.appid == 'undefined' || that.data.a.appid == '')) {
             message = "Select a content to link your banner."
         }
 
@@ -329,7 +289,7 @@ Page({
      */
     onLoad: function (options) {
         var that = this
-
+        app.onLoad()
         if (typeof options.lid != 'undefined') {
             listingService.get(options.lid, listing => {
                 that.data.a.link = listing
@@ -341,7 +301,7 @@ Page({
 
         app.loading()
         var a = {
-            package: 100
+            package: 1000
         }
 
         that.setData({

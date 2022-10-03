@@ -32,7 +32,7 @@
 					{{art.introtext}}</view>
 			</view>
 		</view>
-		<wux-divider show-text="{{ false }}" />
+		<van-divider/>
 		<view class="cu-list menu-avatar">
 			<view class="cu-item">
 				<view class="content subCard flex-sub text-left" catchtap>
@@ -41,9 +41,6 @@
 					<view class="text-gray text-sm flex justify-between">
 						<view class="text-grey">{{art.date}}</view>
 						<view class="text-gray text-sm">
-							<text class="cuIcon-attentionfill margin-lr-xs text-red" wx:if="{{art.hits != false}}">
-								<text class="text-gray">{{art.hits}}</text>
-							</text>
 							<text class="cuIcon-messagefill margin-lr-xs text-green" wx:if="{{art.reviews > 0}}">
 								<text class="text-gray">{{art.reviews}}</text>
 							</text>

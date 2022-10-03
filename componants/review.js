@@ -1,5 +1,5 @@
 // componants/review.js
-var user = require('../services/user.js')
+var userService = require('../services/user.js')
 var reviewService = require('../services/reviewService')
 var app = getApp()
 
@@ -70,12 +70,13 @@ Component({
                 })
             }
         },
-        gallery() {
-            var that = this
-            app.navigate2({
-                url: '/subpackage/gallery/gallery?id=' + this.data.art.idListing + '&rid=' + that.data.art.id,
+
+        openEditModal() {
+            this.setData({
+                showManageModal: true
             })
         },
+
         edit() {
             var that = this
             app.navigate2({
@@ -142,7 +143,6 @@ Component({
             that.data.card.path = path
             that.data.card.title = that.data.art.user.shareName + '\'s review: ' + that.data.art.titleListing
             that.data.card.medias = that.data.art.medias
-            console.log('-----------', that.data.card.title)
             that.setData({
                 showShareMenu: true,
                 card: that.data.card
@@ -160,9 +160,10 @@ Component({
                 })
             } else {
                 //add the reply on the app
-                user.getUser(function (userData) {
-
-                    if (userData.account != 'registered') {
+                userService.getUser(function (userData) {
+                    if (userData.account == 'blacklisted') {
+                        userService.showMikeModal()
+                    } else if (userData.account != 'registered') {
                         app.showModal({
                             confirmText: 'MODAL_OK',
                             content: 'LOGIN_TO_REPLY',
@@ -193,7 +194,7 @@ Component({
             var index = e.currentTarget.dataset.index
 
             //del from api
-            reviewService.deleteReply(id)
+            reviewService.deleteReply(id, that.data.art.id)
 
             //del from app
             that.data.art.replies.splice(index, 1)
@@ -233,7 +234,7 @@ Component({
 
     ready: function () {
         var that = this
-        user.getUser(function (userData) {
+        userService.getUser(function (userData) {
             if (typeof that.data.art != 'undefined') {
                 that.data.art.isAdmin = userData.isAdmin
                 that.setData({

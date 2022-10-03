@@ -56,13 +56,13 @@
 						<text class="number" wx:if="{{number > 0}}">{{number}}</text>
 						<text class="text-cut">{{art.title}}</text>
 					</view>
-					<button class="cu-btn cuIcon-share margin-left-sm text-blue control" catchtap="share">
-					</button>
 					<view class="text-gray text-sm justify-between">
-						<view>{{art.date}}</view>
+                        <view>{{art.date}}</view>
 						<view>{{art.date2}}</view>
 					</view>
 				</view>
+                <button class="cu-btn cuIcon-share margin-left-sm text-blue control" catchtap="share">
+                </button>
 			</view>
 		</view>
 	</view>

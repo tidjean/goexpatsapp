@@ -73,6 +73,7 @@ function login(fnExec = function () {}) {
                     if (api != null && typeof api.id != 'undefined') {
                         api = api.api
                     }
+                    data.dontask  =  wx.getStorageSync('askAgain')
                     wx.request({
                         url: app.globalData.urlApi + 'user/get/?session=' + session + '&api=' + api,
                         method: 'POST',
@@ -127,9 +128,31 @@ function login(fnExec = function () {}) {
                                 var user = tmp
                                 app.globalData.askUser = false
                                 checkUser(user, fnExec)
-                                wx.setStorageSync('user', user)
-                            }
 
+                                //if the user has an image
+                                if (user.userImg == app.globalData.mediasUrl + "profile/anonymous.png") {
+                                    wx.getUserInfo({
+                                        success: (res) => {
+                                            var data = {
+                                                object: 'user',
+                                                action: 'uploadFirstImage',
+                                                methode: 'POST',
+                                                data: {
+                                                    img: res.userInfo.avatarUrl
+                                                },
+                                                fnExec: function (res) {
+                                                    user.userImg = res.url
+                                                    wx.setStorageSync('user', user)
+                                                }
+                                            }
+                                            app.apiCall(data)
+                                        }
+                                    })
+                                } else {
+                                    wx.setStorageSync('user', user)
+                                }
+
+                            }
                         },
                         fail: function () {
                             var user = {
@@ -214,6 +237,13 @@ function checkUser(userData, fnExec = function () {}) {
         wx.setStorageSync('user', userData)
         app.refresh()
         fnExec(user)
+    }
+
+    
+    const dontask = wx.getStorageSync('askAgain')
+    console.log(dontask,  userData['dontask'])
+    if (dontask == 0 || dontask == null && userData['dontask'] == 1){
+        wx.setStorageSync('askAgain', true)
     }
 }
 
@@ -523,6 +553,21 @@ function getArticlesUnread(fnExec = () => {}) {
         }
     })
 }
+
+function showMikeModal() {
+    var api = wx.getStorageSync('api')
+    app.showModal({
+        confirmText: 'MODAL_OK',
+        content: 'MODAL_ACCOUNT_BLACLISTED',
+        showCancel: false,
+        title: 'MODAL_ERROR',
+        success: () => {
+            wx.previewImage({
+                urls: [app.globalData.mediasUrl + 'mike_' + api.api + '.png']
+            })
+        },
+    })
+}
 module.exports.getUser = getUser
 module.exports.login = login
 module.exports.createAccount = createAccount
@@ -540,3 +585,4 @@ module.exports.saveGroups = saveGroups
 module.exports.save = save
 module.exports.isMikeFriend = isMikeFriend
 module.exports.getArticlesUnread = getArticlesUnread
+module.exports.showMikeModal = showMikeModal

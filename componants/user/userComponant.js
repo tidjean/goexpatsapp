@@ -23,15 +23,16 @@ Component({
     methods: {
         showModal() {
             var that = this
-            if (this.data.user.id > 0) {
+            if (this.data.user.uid > 0) {
                 this.setData({
                     modalUser: true
                 })
             }
             var q = wx.createSelectorQuery().in(that)
-            q.select('#dialog-' + this.data.user.id).boundingClientRect()
+            q.select('#dialog-' + this.data.user.uid).boundingClientRect()
             q.exec((restRect) => {
-                if (restRect.length > 0) {
+                if (restRect.length > 0 && restRect[0] != null) {
+                    console.log(restRect)
                     that.setData({
                         top: restRect[0].top - 16
                     })
@@ -49,7 +50,7 @@ Component({
                 var logged = (userData.account == 'registered') ? true : false
                 if (logged) {
                     app.navigate2({
-                        url: '/subpackage/messages/message?uid=' + that.data.user.id
+                        url: '/subpackage/messages/message?uid=' + that.data.user.uid
                     })
                 } else {
                     this.setData({
@@ -62,13 +63,13 @@ Component({
             var that = this
             if (that.data.user.hasShop) {
                 app.navigate2({
-                    url: '/subpackage_admin/account/shop?id=' + that.data.user.id
+                    url: '/subpackage_admin/account/shop?id=' + that.data.user.uid
                 })
             }
         },
         content() {
             app.navigate2({
-                url: '/subpackage_admin/account/content?content=content&id=' + this.data.user.id
+                url: '/subpackage_admin/account/content?content=content&id=' + this.data.user.uid
             })
         },
         editGroups(a) {
@@ -77,7 +78,7 @@ Component({
             var value = !a.currentTarget.dataset.value
 
             that.selectGroup(id, value)
-            user.saveGroups(that.data.user.id, that.data.user.groups)
+            user.saveGroups(that.data.user.uid, that.data.user.groups)
         },
         selectGroup(id, t) {
             var that = this
@@ -98,6 +99,7 @@ Component({
     },
     ready() {
         var that = this
+
         user.getUser(userData => {
             that.setData({
                 isAdmin: userData.isAdmin

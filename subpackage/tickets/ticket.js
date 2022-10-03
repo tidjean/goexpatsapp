@@ -152,6 +152,7 @@ Page({
     getTicket() {
         var that = this
         ticketService.get(this.data.id, ticket => {
+            console.log(ticket.listTicket)
             that.setData({
                 ticket
             })
@@ -165,6 +166,7 @@ Page({
         })
     },
     chat(e) {
+        console.log(e)
         app.navigate2({
             url: '/subpackage/messages/message?uid=' + e.currentTarget.dataset.uid
         })
@@ -189,6 +191,12 @@ Page({
     payOwner() {
         var that = this
         ticketService.payOnwer(that.data.ticket.id, function () {
+            that.getTicket()
+        })
+    },
+    payScannedOwner() {
+        var that = this
+        ticketService.payScannedOwner(that.data.ticket.id, function () {
             that.getTicket()
         })
     },
@@ -228,6 +236,12 @@ Page({
             totalTicket += matrix.nb
         });
 
+        var myBoughtTicket = 0
+        Object.keys(that.data.ticket.listTicket).forEach(key => {
+            if (that.data.ticket.listTicket[key].user.id = that.data.user.id) {
+                myBoughtTicket++
+            }
+        });
         that.data.ticket.matrices.forEach((matrix, i) => {
             //calculate the total
             total += matrix.nb * matrix.price
@@ -236,7 +250,7 @@ Page({
             that.data.ticket.matrices[i].canAdd =
                 (that.data.ticket.quantity == '' ||
                     !(totalTicket == that.data.ticket.left || that.data.ticket.matrices[i].nb == that.data.ticket.matrices[i].left)) &&
-                (that.data.ticket.uniq == 0 || (totalTicket + that.data.ticket.listTicket.length == 0))
+                (that.data.ticket.uniq == 0 || (totalTicket + myBoughtTicket == 0))
         });
         this.setData({
             ticket: that.data.ticket,
@@ -288,10 +302,10 @@ Page({
      * 生命周期函数--监听页面显示
      */
     onShow: function () {
-        var that = this
-        if (!this.data.load) {
-            that.getTicket()
-        }
+        // var that = this
+        // if (!this.data.load) {
+        //     that.getTicket()
+        // }
     },
 
     /**

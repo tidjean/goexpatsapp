@@ -1,55 +1,54 @@
 <view class="cu-card case" data-id="{{art.id}}" bindtap="goto">
-	<view class="cu-item shadow">
-		<view wx:if="{{user.isAdmin &&  (art.state == 0 || art.moderationL2)}}" class="text-center padding-sm">
-			<text class="text-sm text-grey fl padding-left ">{{art.city}}</text>
-			<button class="cu-btn round margin-right" catchtap="moderation" data-state="1">
-				<text class="cuIcon-roundcheck text-green"></text>
-			</button>
-			<button class="cu-btn round margin-right" catchtap="moderation" data-state="0">
-				<text class="cuIcon-roundclose text-red"></text>
-			</button>
-			<button class="cu-btn round" catchtap="chat">
-				<text class="cuIcon-message text-green"></text>
-			</button>
-		</view>
-		<view class="image">
-			<!-- <image  catchtap="showFullImage" src="{{art.medias[0]}}" mode="widthFix"></image> -->
-			<swiper class="screen-swiper  square-dot" indicator-dots="true" indicator-color="#fff"
-				indicator-active-color="#ccc">
-				<swiper-item wx:for="{{art.medias}}" wx:for-item="media" wx:key="*this" data-index="{{index}}">
-					<image lazy-load class="imagesR" mode="aspectFill" src="{{media.src}}" wx:if="{{media.type == 'photo'}}"></image>
-					<video class="imagesR" src="{{media.src}}" autoplay muted loop
-					show-progress="{{false}}" show-center-play-btn="{{false}}" show-play-btn="{{false}}" show-fullscreen-btn="{{false}}" wx:else></video>
-				</swiper-item>
-			</swiper>
-		</view>
-		<view class="cu-list menu-avatar">
-			<view class="cu-item">
-				<view class="content noPicture flex-sub">
-					<view class="text-grey titleCard">
-						<text wx:if="{{index}}" class='cuIcon-titles text-yellow'></text>{{art.title}}
-						<navigator wx:if="{{index}}" url="/pages/places/places" class="cu-tag round bg-yellow sm">Places
-						</navigator>
-					</view>
-					<view class="text-gray text-sm flex justify-between">
-						<wux-rater fontSize="15" value="{{art.user_rating}}" controlled disabled />
-						<view class="text-gray text-sm">
-							<text class="cuIcon-attentionfill margin-lr-xs text-red" wx:if="{{art.hits != false}}">
-								<text class="text-gray">{{art.hits}}</text>
-							</text> 
-							<text class="text-blue cuIcon-appreciatefill margin-lr-xs" wx:if="{{art.likes >0}}">
-								<text class="text-gray">{{art.likes}}</text>
-							</text>
-							<text class="cuIcon-messagefill margin-lr-xs text-green" wx:if="{{art.review > 0}}">
-								<text class="text-gray">{{art.reviews}}</text>
-							</text>
-							<button class="cu-btn cuIcon-share margin-left-xs text-blue" catchtap="share">
-							</button>
-						</view>
-					</view>
-				</view>
-			</view>
-		</view>
-	</view>
+    <view class="cu-item shadow">
+        <view wx:if="{{user.isAdmin &&  (art.state == 0 || art.moderationL2)}}" class="text-center padding-sm">
+            <text class="text-sm text-grey fl padding-left ">{{art.city}}</text>
+            <button class="cu-btn round margin-right" catchtap="moderation" data-state="1">
+                <text class="cuIcon-roundcheck text-green"></text>
+            </button>
+            <button class="cu-btn round margin-right" catchtap="moderation" data-state="0">
+                <text class="cuIcon-roundclose text-red"></text>
+            </button>
+            <button class="cu-btn round" catchtap="chat">
+                <text class="cuIcon-message text-green"></text>
+            </button>
+        </view>
+        <view class="image">
+            <!-- <image  catchtap="showFullImage" src="{{art.medias[0]}}" mode="widthFix"></image> -->
+            <swiper class="screen-swiper  square-dot" indicator-dots="true" indicator-color="#fff"
+                indicator-active-color="#ccc">
+                <swiper-item wx:for="{{art.medias}}" wx:for-item="media" wx:key="*this" data-index="{{index}}">
+                    <image lazy-load class="imagesR" mode="aspectFill" src="{{media.src}}"
+                        wx:if="{{media.type == 'photo'}}"></image>
+                    <video class="imagesR" src="{{media.src}}" autoplay muted loop show-progress="{{false}}"
+                        show-center-play-btn="{{false}}" show-play-btn="{{false}}" show-fullscreen-btn="{{false}}"
+                        wx:else></video>
+                </swiper-item>
+            </swiper>
+        </view>
+        <view class="cu-list menu-avatar">
+            <view class="cu-item">
+                <view class="content noPicture flex-sub">
+                    <view class="text-grey titleCard">
+                        <text wx:if="{{index}}" class='cuIcon-titles text-yellow'></text>{{art.title}}
+                        <navigator wx:if="{{index}}" url="/pages/places/places" class="cu-tag round bg-yellow sm">Places
+                        </navigator>
+                    </view>
+                    <view class="text-gray text-sm flex justify-between">
+                        <van-rate value="{{ art.user_rating }}" wx:if="{{art.user_rating > 0.0}}" disabled-color="#fbbd08" disabled/>
+                    </view>
+                    <view class="text-gray text-sm controls">
+                        <text class="text-blue cuIcon-appreciatefill margin-lr-xs" wx:if="{{art.likes >0}}">
+                            <text class="text-gray">{{art.likes}}</text>
+                        </text>
+                        <text class="cuIcon-messagefill margin-lr-xs text-green" wx:if="{{art.review > 0}}">
+                            <text class="text-gray">{{art.reviews}}</text>
+                        </text>
+                        <button class="cu-btn cuIcon-share margin-left-xs text-blue" catchtap="share">
+                        </button>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
 </view>
 <shareMenu showShareMenu="{{showShareMenu}}" card="{{card}}"></shareMenu>

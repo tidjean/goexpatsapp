@@ -1,6 +1,6 @@
 {
     "component": true,
     "usingComponents": {
-        "wux-rater": "../../dist/rater/index"
+        "van-rate": "/componants/vant/rate/index"
     }
 }

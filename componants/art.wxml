@@ -21,9 +21,9 @@
 					<view class="text-gray text-sm flex justify-between">
 						<view class="text-gray text-sm"></view>
 						<view class="text-gray text-sm">
-							<text class="cuIcon-attentionfill margin-lr-xs text-red" wx:if="{{art.hits != false}}">
+							<!-- <text class="cuIcon-attentionfill margin-lr-xs text-red" wx:if="{{art.hits != false}}">
 								<text class="text-gray">{{art.hits}}</text>
-							</text>
+							</text> -->
 							<text class="cuIcon-messagefill margin-lr-xs text-green" wx:if="{{art.reviews > 0}}">
 								<text class="text-gray">{{art.reviews}}</text>
 							</text>

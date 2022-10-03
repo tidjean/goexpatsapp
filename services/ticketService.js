@@ -70,7 +70,6 @@ function save(ticket, fnExec = function () { }) {
         },
         method: 'POST',
         success(res) {
-                console.log(res.data, ticket, ticket.image.indexOf(app.globalData.mediasUrl), app.globalData.mediasUrl)
                 if (typeof ticket.image != 'undefined' && typeof ticket.image == 'string' && ticket.image.indexOf(app.globalData.mediasUrl) == -1) {
                     wx.uploadFile({
                     url: app.globalData.urlApi + 'ticket/addPicture/?sid=' + res.data.obj.id + '&api=' + api.api,
@@ -79,7 +78,6 @@ function save(ticket, fnExec = function () { }) {
                     success: function (resP) {
                         app.loading(false)
                         var data = JSON.parse(resP.data)
-                        console.log(data)
                         if (data.success == false) {
                             app.modalError(resP.data.message)
                         } else {
@@ -102,11 +100,13 @@ function save(ticket, fnExec = function () { }) {
 function get(id, fnExec = () => { }) {
 
     app.loading()
+    console.log(id)
     var url = 'ticket/get/?id=' + id
     app.callApi({
         url: url,
         success: function (res) {
             app.loading(false)
+            console.log(res.data.obj)
             fnExec(res.data.obj)
         }
     })
@@ -162,6 +162,70 @@ function refund(tid, fnExec = function () { }) {
         complete: function () {
             app.loading(false)
         },
+    })
+}
+
+function payScannedOwner(id, fnExec = function () { }) {
+    app.loading()
+    app.callApi({
+        url: 'ticket/prePayScannedOwner/?id=' + id,
+        success: function (res) {
+            app.loading(false)
+            if (res.data.success) {
+                app.showModal({
+                    cancelText: "MODAL_CANCEL",
+                    confirmText: "MODAL_OK",
+                    content: 'TICKET_YOU_PAY_OWNER',
+                    showCancel: true,
+                    title: 'Pay the owner',
+                    success: (r) => {
+                        if (r.confirm) {
+                            app.callApi({
+                                url: 'ticket/payScannedOwner/?id=' + id,
+                                success: function (res) {
+                                    app.loading(false)
+                                    if (res.data.success) {
+                                        app.ln("MODAL_SUCCESS", str => {
+                                            wx.showToast({
+                                                title: str,
+                                                icon: 'success',
+                                                duration: 2000
+                                            })
+                                        })
+                                        fnExec()
+                                    } else {
+                                        app.showModal({
+                                            title: "MODAL_ERROR",
+                                            content: res.data.message,
+                                            showCancel: false,
+                                            confirmText: "MODAL_OK",
+                                            success: function () {
+                                                fnExec()
+                                            },
+                                        })
+                                    }
+                                }
+                            })
+                        }
+                    }
+                }, [
+                    [],
+                    [res.data.price]
+                ])
+            } else {
+                app.showModal({
+                    title: "MODAL_ERROR",
+                    content: res.data.message,
+                    showCancel: false,
+                    confirmText: "MODAL_OK",
+                    success: function () {
+                        app.navigate2({
+                            url: '/subpackage/tickets/tickets',
+                        })
+                    },
+                })
+            }
+        }
     })
 }
 
@@ -341,3 +405,4 @@ module.exports.scan = scan
 module.exports.delMatrice = delMatrice
 module.exports.getUserTickets = getUserTickets
 module.exports.deleteFn = deleteFn
+module.exports.payScannedOwner = payScannedOwner

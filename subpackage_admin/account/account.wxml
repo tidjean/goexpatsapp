@@ -69,7 +69,7 @@
 			<view>{{art.title}}</view>
 			<view> {{art.date}}</view>
 			<view>{{art.message}}</view>
-			<wux-divider showText="{{false}}"> </wux-divider>
+			<van-divider />
 		</view>
 	</view>
 	<!-- 

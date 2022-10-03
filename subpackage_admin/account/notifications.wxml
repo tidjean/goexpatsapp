@@ -16,6 +16,6 @@
  			<text class="cuIcon-messagefill text-green text-sm"></text>
  			<ln key="NOTIFICATION_CHAT_DIRECT"></ln>
  		</view>
- 		<wux-divider showText="{{false}}"> </wux-divider>
+ 		<van-divider />
  	</view>
  </view>

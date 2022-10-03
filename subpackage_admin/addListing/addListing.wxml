@@ -1,4 +1,3 @@
-<wux-calendar id="wux-calendar" />
 <cu-custom bgColor="bg-blue" isCustom>
     <view slot="content">{{api}}</view>
 </cu-custom>
@@ -29,7 +28,6 @@
         </view>
     </bulle>
     <bulle title1="Review:" wx:else>
-
         <view class="cu-modal {{displayContent?'show':''}}">
             <view class="cu-dialog margin-bottom margin-top-xl"
                 style="top:{{CustomBar}}px;position:absolute;left:10px; right:10px;" catchtap>
@@ -69,14 +67,6 @@
             </view>
         </view>
         <view class="cu-list  menu-avatar text-left">
-            <!-- <view class="cu-item itembutton" wx:if="{{!s.id}}">
-                <view class="content">
-                    <button bindtap="showContent" class="cu-btn round lines-blue cuIcon-searchlist">
-                        Select a place or
-                        event
-                    </button>
-                </view>
-            </view> -->
             <view class="cu-item" wx:if="{{s.ref.title}}">
                 <view class="cu-avatar radius margin-left" style="background-image:url({{s.ref.medias[0].src}});">
                 </view>
@@ -88,11 +78,10 @@
     </bulle>
 
     <bulle title1="ADDLISTING_EVENT_LOCATION" wx:if="{{s.type == 'event'}}">
-
         <view class="cu-modal {{displayContent?'show':''}}">
             <view class="cu-dialog margin-bottom margin-top-xl"
                 style="top:{{CustomBar}}px;position:absolute;left:10px; right:10px;" catchtap>
-                <view class="cu-bar search bg-blue" wx:if="{{user.isAdmin || user.isCityManager}}">
+                <view class="cu-bar search bg-blue">
                     <view class="search-form round">
                         <text class="cuIcon-search"></text>
                         <input type="text" class="text-left" placeholder="{{ln.ADD_LISTING_SEARCH_PLACEHOLDER}}"
@@ -130,15 +119,6 @@
                         </view>
                     </view>
                 </view>
-                <!-- <view class="cu-list menu text-left">
-                    <view class="cu-item">
-                        <view class="content">
-                            <button class="cu-btn round bg-blue response" bindtap="createPlace">
-                                <ln key="ADDLISTING_CREATE_LOCATION"><text wx:if="{{query}}">:"{{query}}"</text></ln>
-                            </button>
-                        </view>
-                    </view>
-                </view> -->
             </view>
         </view>
         <view class="cu-list  menu-avatar text-left" id="place">
@@ -301,34 +281,37 @@
 
         <!-- EVENT FIELDS-->
         <view wx:if="{{s.type == 'event'}}">
-
+            <van-calendar show="{{showCalendar}}" color="#4878c0" confirm-text="{{ln.COMMON_CALENDAR_VALID}}"
+                confirm-disabled-text="{{ln.COMMON_CALENDAR_VALID}}" first-day-of-week="1" show-title="{{false}}"
+                bind:close="onClose" bind:confirm="onConfirmCalendar" type="{{s.jr_multidayevent}}"
+                default-date="{{defaultDate}}" min-date="1577836800000" />
             <bulle title1="ADDLISTING_BULLE_DATE_TIME">
                 <radio-group class="block" bindchange="changeDayEventType">
                     <view class="cu-form-group margin-top">
                         <view class="title">
                             <ln key="ADDLISTING_ONETIME_EVENT"></ln>
                         </view>
-                        <radio class="round" value="no" checked="{{s.jr_multidayevent == 'no'}}" color="#4878c0"
+                        <radio class="round" value="single" checked="{{s.jr_multidayevent == 'single'}}" color="#4878c0"
                             class="blue"></radio>
                     </view>
                     <view class="cu-form-group">
                         <view class="title">
                             <ln key="ADDLISTING_REPEATING_EVENT"></ln>
                         </view>
-                        <radio class="round" value="yes" checked="{{s.jr_multidayevent == 'yes'}}" color="#4878c0"
-                            class="blue"></radio>
+                        <radio class="round" value="multiple" checked="{{s.jr_multidayevent == 'multiple'}}"
+                            color="#4878c0" class="blue"></radio>
                     </view>
                     <view class="cu-form-group">
                         <view class="title">
                             <ln key="ADDLISTING_ONGOIN_EVENT"></ln>
                         </view>
-                        <radio class="round" value="repeat" checked="{{s.jr_multidayevent == 'repeat'}}" color="#4878c0"
+                        <radio class="round" value="range" checked="{{s.jr_multidayevent == 'range'}}" color="#4878c0"
                             class="blue"></radio>
                     </view>
                 </radio-group>
-                <wux-divider>
+                <van-divider contentPosition="center">
                     <ln key="ADDLISTING_DAY1"></ln>
-                </wux-divider>
+                </van-divider>
 
                 <view class="cu-form-group" bindtap="openCalendar" data-field="jr_eventday">
                     <input placeholder="{{ln.date}}" disabled value="{{s.jr_eventday}}"></input>
@@ -344,16 +327,16 @@
                         data-field="jr_timeend" bindinput="validTime"></input>
                     <text class="cuIcon-time text-gray"></text>
                 </view>
-                <view class="cu-form-group" wx:if="{{s.jr_multidayevent == 'repeat'}}">
+                <view class="cu-form-group" wx:if="{{s.jr_multidayevent == 'range'}}">
                     <input placeholder="{{ln.dateEnd}}" disabled value="{{s.jr_repeatingdays}}" bindtap="openCalendar"
                         data-field="jr_repeatingdays"></input>
                     <text class="cuIcon-calendar text-gray"></text>
                 </view>
 
-                <view wx:if="{{s.jr_multidayevent == 'yes'}}">
-                    <wux-divider>
+                <view wx:if="{{s.jr_multidayevent == 'multiple'}}">
+                    <van-divider contentPosition="center">
                         <ln key="ADDLISTING_DAY2"></ln>
-                    </wux-divider>
+                    </van-divider>
                     <view class="cu-form-group" bindtap="openCalendar" data-field="jr_day2">
                         <input placeholder="{{ln.dateEvent2}}" disabled value="{{s.jr_day2}}"></input>
                         <text class="cuIcon-calendar text-gray"></text>
@@ -368,9 +351,9 @@
                             data-field="jr_timeend2" bindinput="validTime"></input>
                         <text class="cuIcon-time text-gray"></text>
                     </view>
-                    <wux-divider>
+                    <van-divider contentPosition="center">
                         <ln key="ADDLISTING_DAY3"></ln>
-                    </wux-divider>
+                    </van-divider>
                     <view class="cu-form-group" bindtap="openCalendar" data-field="jr_day3">
                         <input placeholder="{{ln.dateEvent3}}" disabled value="{{s.jr_day3}}"></input>
                         <text class="cuIcon-calendar text-gray"></text>
@@ -489,10 +472,14 @@
                     </view>
                     <view class="padding-xl">
                         <ln key="ADDLISTING_HOW_MUCH_CHARITY"></ln>
-                        <wux-slider wux-class="percentageSlider" controlled showValue step="5" min="{{minChartiry}}"
-                            max="100" bind:change="charityPercentage" value="{{[s.charity.percentage]}}" />
-                        <wux-divider show-text="{{ false }}" />
-                        <radio-group class="block" bindchange="selectCharity">
+                        <view class="margin-tb">
+                            <van-slider value="{{ s.charity.percentage }}" use-button-slot
+                                bind:drag="charityPercentage">
+                                <view class="cu-btn bg-blue round" slot="button" max="100" step="5">
+                                    {{ s.charity.percentage }}</view>
+                            </van-slider>
+                        </view>
+                        <radio-group class="block margin-top" bindchange="selectCharity">
                             <view class="cu-form-group" wx:for="{{charities}}" wx:key="*this" wx:for-item="charity">
                                 <view class="title">{{charity.title}} <view class="cu-tag radius sm bg-red"
                                         catchtap="readmoreCharity" data-url="{{charity.url}}">
@@ -502,7 +489,7 @@
                                 <radio class="blue" value="{{charity.id}}" checked></radio>
                             </view>
                         </radio-group>
-                        <wux-divider show-text="{{ false }}" />
+                        <van-divider />
                         <view class="text-sm text-blue" bindtap="recommandCharity">
                             <ln key="ADDLISTING_SUGGEST_CHARITY"></ln>
                         </view>
@@ -581,8 +568,7 @@
             <!-- REVIEW -->
             <bulle wx:if="{{s.ref.isReview || s.isReview}}" title1="ADDLISTING_RATING">
                 <view class="text-center">
-                    <wux-rater slot="footer" max="5" allow-touch-move allow-clear value="{{ s.rating }}"
-                        data-name="quality" bind:change="bindchangeStars" class="margin-auto" controlled />
+                    <van-rate value="{{ s.rating }}" color="#fbbd08" bind:change="bindchangeStars" allow-half />
                 </view>
             </bulle>
 

@@ -25,13 +25,13 @@
     <view class="separator"></view>
     <view class="separator"></view>
     
-    <wux-divider showText="{{false}}" />
+    <van-divider />
     <view class="separator"></view>
     <view class="form-group-title">
         <ln key="MOMENT_OR_DESIGN_YOUR_OWN"></ln>
     </view>
     <view class="separator"></view>
-    <wux-divider showText="{{false}}" />
+    <van-divider />
 
 
     <view class="form-group-title">

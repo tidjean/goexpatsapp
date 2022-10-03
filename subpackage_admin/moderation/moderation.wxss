@@ -1,4 +1,0 @@
-/* pages/moderation/moderation.wxss */
-.wux-accordion__bd {
-    padding: 0px !important;
-}

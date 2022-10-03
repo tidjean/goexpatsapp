@@ -1,6 +1,6 @@
 var promoService = require('../../services/promoService.js')
 var userService = require('../../services/user.js')
-        
+
 var app = getApp()
 
 Page({
@@ -58,7 +58,7 @@ Page({
     scan() {
         promoService.scan()
     },
-    history(){
+    history() {
         promoService.getAllHistory(promos => {
             this.setData({
                 promos
@@ -95,7 +95,7 @@ Page({
 
         promoService.getMembershipCard(res => {
             this.setData({
-                card:res.card,
+                card: res.card,
                 member: res.user
             })
         })
@@ -146,9 +146,18 @@ Page({
     /**
      * Called when user click on the top right corner to share
      */
+    onShareTimeline: function () {
+        return {
+            title: 'Promotions',
+            imageUrl: app.globalData.mediasUrl + 'promo.jpg',
+            path: app.getPath(),
+        }
+    },
+
     onShareAppMessage: function () {
         return {
             title: 'Promotions',
+            imageUrl: app.globalData.mediasUrl + 'promo.jpg',
             path: app.getPath(),
         }
     }

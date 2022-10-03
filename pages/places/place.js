@@ -25,6 +25,11 @@ Page({
         stickyHeight: 0,
         customBar: 0
     },
+    copyTitle() {
+        wx.setClipboardData({
+            data: this.data.place.title,
+        })
+    },
     checkNotification() {
         var that = this
         if (that.data.place.owner) {

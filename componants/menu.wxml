@@ -1,7 +1,7 @@
 <view class="actionRigth menu" wx:if="{{!showAccountPopup && !showShareMenu && !displayAdd}}">
     <view wx:if="{{isAdmin}}" catchtap="openModeration">
         <button class="cu-btn cuIcon-service bg-white shadow black">
-            <view class="cu-tag badge" wx:if="{{nbmoderationBanner > 0}}">{{nbmoderationBanner}}</view>
+            <view class="cu-tag badge" wx:if="{{nbmoderationBanner + nbModerationTotal > 0}}">{{nbmoderationBanner + nbModerationTotal}}</view>
         </button>
         <view class="text-grey text-xs">
             <ln key="MENU_MODERATION"></ln>
@@ -69,7 +69,7 @@
             </view>
             <view class="cu-item text-center">
                 <navigator class="content" url="/subpackage/promo/addPromo">
-                    <text class="cuIcon-goodsnewfill text-purple"></text>
+                    <text class="cuIcon-present text-purple"></text>
                     <ln class="text-grey" key="MEMU_ADD_PROMO"></ln>
                 </navigator>
             </view>
@@ -299,7 +299,7 @@
 
 <modal showModal="{{showModalModeration}}" title="Moderation" noFooter noPadding>
     <view slot="content">
-        <view class="cu-list menu text-left solid-top">
+        <view class="cu-list menu text-left">
             <navigator catchtap class="cu-item arrow" url="/subpackage_admin/moderation/moderation">
                 <view class="content">
                     <text class="text-grey">Moderation content</text>

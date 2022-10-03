@@ -147,7 +147,6 @@ Page({
     onLoad: function (options) {
         var that = this
         app.onLoad()
-        
         var api = wx.getStorageSync('api')
 
         if (api == null || api == {} || typeof api.id == 'undefined') {
@@ -196,15 +195,23 @@ Page({
                         that.setData({
                             promos: res.data.obj
                         })
-                        var q = wx.createSelectorQuery()
-                        q.select('.promo').boundingClientRect()
-                        q.exec((restRect) => {
-                            if (restRect != null && restRect.length > 0 && restRect[0] != null) {
-                                that.setData({
-                                    promoHeight: restRect[0].height
-                                })
-                            }
-                        })
+                        setTimeout(() => {
+                            var q = wx.createSelectorQuery()
+                            q.select('.promo').boundingClientRect()
+                            q.exec((restRect) => {
+                                var maxHeight = 0
+                                if (restRect != null && restRect.length > 0) {
+                                    restRect.forEach(element => {
+                                        if (element != null && element.height > maxHeight) {
+                                            maxHeight = element.height
+                                        }
+                                    });
+                                    that.setData({
+                                        promoHeight: maxHeight
+                                    })
+                                }
+                            })
+                        }, 500);
                     }
                 })
 
@@ -228,7 +235,24 @@ Page({
             })
         }
     },
-    
+    changePromo(e) {
+        var that = this
+        var q = wx.createSelectorQuery()
+        q.select('.promo').boundingClientRect()
+        q.exec((restRect) => {
+            var maxHeight = 0
+            if (restRect != null && restRect.length > 0) {
+                restRect.forEach(element => {
+                    if (element != null && element.height > maxHeight) {
+                        maxHeight = element.height
+                    }
+                });
+                that.setData({
+                    promoHeight: maxHeight
+                })
+            }
+        })
+    },
     onReady: function () {
         // user.getUnreadNotification()
     },

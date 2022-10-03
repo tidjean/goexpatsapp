@@ -34,14 +34,14 @@
         </view>
     </view>
     <view class="padding-lr margin-top">
-        <view class="padding">
+        <view class="padding" wx:if="{{promos.length == 0}}">
             <ln key="PROMOS_NO_PROMO_LISTED"></ln>
         </view>
         <promo wx:for="{{promos}}" promo="{{item}}" wx:key="id" wx:if="{{!showTabs || item.type == tab}}"></promo>
     </view>
 </view>
 
-<modal showModal="{{showModalMembership}}" title="PROMO_BUY_MEMSHIP_MODAL_TITLE" noFooter>
+<modal showModal="{{showModalMembership}}" title="PROMO_BUY_MEMSHIP_MODAL_TITLE" noFooter noPadding>
     <view slot="content">
         <view class="cu-list menu text-left">
             <view class="cu-item" wx:for="{{card.options}}">

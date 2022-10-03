@@ -2,10 +2,6 @@ var app = getApp()
 var galleryService = require('../../services/galleryService.js')
 var userService = require('../../services/user.js')
 
-import {
-    $wuxCalendar
-} from '../../dist/index'
-
 Page({
 
     /**

@@ -1,6 +1,3 @@
-import {
-    $wuxCalendar
-} from '../../dist/index'
 var userService = require('../../services/user.js')
 var ticketService = require('../../services/ticketService.js')
 var listingService = require('../../services/listingService.js')
@@ -15,9 +12,8 @@ Page({
         CustomBar: app.globalData.CustomBar,
         ticket: {
             type: '',
-            expire: '',
             image: '',
-            listing: {
+            event: {
                 title: 'Preview'
             }
         },
@@ -25,46 +21,42 @@ Page({
         ln: {},
         displayContent: false
     },
+
     openCalendar(e) {
         var that = this
-        var date = new Date()
-        var index = false
-        if (typeof e.currentTarget.dataset.index == 'number') {
-            index = e.currentTarget.dataset.index
+        const ticket = that.data.ticket
+        const index = e.currentTarget.dataset.index
+        var defaultDate
+        if (typeof ticket.matrices[index].expire == 'undefined' || ticket.matrices[index].expire == '') {
+            defaultDate = new Date().getTime()
+        } else {
+            defaultDate = new Date(ticket.matrices[index].expire).getTime()
         }
 
-        var now = new Date()
-        var minDate = now.setDate(now.getDate() - 1)
-
-        var items = {
-            monthNames: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
-            monthNamesShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-            dayNames: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursay', 'Friday', 'Saturday'],
-            dayNamesShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
-            value: date,
-            minDate: minDate,
-            onChange: (values, displayValues) => {
-                var ticket = that.data.ticket
-                if (index !== false) {
-                    ticket.matrices[index].expire = displayValues[0]
-                } else {
-                    ticket.expire = displayValues[0]
-                }
-                that.setData({
-                    ticket,
-                    calendar: false
-                })
-            },
-            onClose() {
-                that.setData({
-                    calendar: false
-                })
-            }
-        }
         that.setData({
-            calendar: true
+            currentIndex: index,
+            showCalendar: true,
+            defaultDate
         })
-        $wuxCalendar().open(items)
+    },
+
+    onConfirmCalendar(e) {
+        var that = this
+        var ticket = that.data.ticket
+        const index = that.data.currentIndex
+        const d1 = new Date(e.detail)
+        const r = d1.getFullYear() + "/" + (d1.getMonth() + 1) + "/" + d1.getDate()
+        ticket.matrices[index].expire = r
+        that.setData({
+            showCalendar: false,
+            ticket
+        })
+    },
+
+    onClose() {
+        this.setData({
+            showCalendar: false
+        })
     },
     onChange(e) {
         var that = this
@@ -161,10 +153,10 @@ Page({
     },
     selectListing(e) {
         var that = this
-        var item = e.currentTarget.dataset.val
-
+        var ticket = that.data.ticket
+        ticket.event = e.currentTarget.dataset.val
         that.setData({
-            listing: item,
+            ticket,
             displayContent: false
         })
     },
@@ -188,9 +180,6 @@ Page({
 
         if (ticket.image == '') {
             fields.push('image')
-        }
-        if (typeof ticket.expire == 'undefined' || ticket.expire == '') {
-            fields.push('Expire')
         }
         that.data.ticket.matrices.forEach(matrice => {
             if (matrice.title == '') {
@@ -220,19 +209,22 @@ Page({
             app.modalError("MODAL_QTY_CONNOT_SUP_TOTAL")
         } else {
             app.loading()
-            if (typeof that.data.listing != 'undefined' && typeof that.data.listing.id != 'undefined') {
-                ticket.related_entry = that.data.listing.id
+            if (typeof that.data.ticket.event != 'undefined' && typeof that.data.ticket.event.id != 'undefined') {
+                ticket.related_entry = that.data.ticket.event.id
             }
 
             if (typeof ticket.image == 'object') {
                 ticket.image = ticket.image[0]
             }
-
-            console.log('88888888888888')
+            ticket.matrices.forEach((m, i) => {
+                if (typeof m.expire == 'string'){
+                    ticket.matrices[i].expire = m.expire.replace(/\//g, '-')
+                }
+            })
+            c
             ticketService.save(ticket, () => {
                 wx.reLaunch({
-                    url: '/subpackage/tickets/tickets',
-                    complete: console.log
+                    url: '/subpackage/tickets/tickets'
                 })
             })
         }
@@ -290,7 +282,8 @@ Page({
         ticket.matrices.push({
             title: '',
             conditions: '',
-            price: ''
+            price: '',
+            status: 1
         })
         this.setData({
             ticket
@@ -306,7 +299,7 @@ Page({
             ticketService.get(options.id, ticket => {
                 that.setData({
                     ticket,
-                    listing: ticket.listing,
+                    event: ticket.event,
                     displayContent: false
                 })
                 this.canDelMatriceFn()
@@ -350,7 +343,7 @@ Page({
             })
             listingService.get(options.lid, obj => {
                 that.setData({
-                    listing: obj,
+                    event: obj,
                     displayContent: false
                 })
             })

@@ -1,64 +1,60 @@
 <view class="container">
-        <view class="bg-white margin-lr">
-                <view class="padding-top padding-left">
-                        <user catchtap user="{{user}}"></user>
-                </view>
-                <wux-divider show-text="{{ false }}" />
-                <view class="cu-form-group">
-                        <textarea placeholder="{{placeholder}}" bindinput="changeText" value="{{data.comment}}"></textarea>
-                </view>
-                <view class="cu-bar bg-white justify-end padding-right">
-                        <button bindtap="next1" class="cu-btn round line-blue">
-                                <ln key="COMMON_SUBMIT"></ln>
-                        </button>
-                </view>
+    <view class="bg-white margin-lr">
+        <view class="padding-top padding-left">
+            <user catchtap user="{{user}}"></user>
         </view>
+        <van-divider />
+        <view class="cu-form-group">
+            <textarea placeholder="{{placeholder}}" bindinput="changeText" value="{{data.comment}}"></textarea>
+        </view>
+        <view class="cu-bar bg-white justify-end padding-right">
+            <button bindtap="next1" class="cu-btn round line-blue">
+                <ln key="COMMON_SUBMIT"></ln>
+            </button>
+        </view>
+    </view>
 </view>
 <modal title="ADDLISTING_MODAL_EXTRA_REVIEW_INFOS" showModal="{{showModalMedia}}" noClose noPadding>
-        <view slot="content">
+    <view slot="content">
+        <bulle padding>
+            <view class="response text-left margin-bottom">
+                <ln key="ADDLISTING_WANT_ADD_MEDIA"></ln>
+            </view>
+            <view class="grid col-3 grid-square flex-sub">
+                <view class="bg-img" wx:for="{{medias}}" wx:key="src" bindtap="ViewImage" data-i="{{item}}">
+                    <image src='{{item.src}}' mode='aspectFill' wx:if="{{item['type'] == 'image'}}">
+                    </image>
+                    <video style="width:107px;height: 107px;" src="{{item.src}}" show-progress="{{false}}"
+                        wx:else></video>
 
-                <bulle padding>
-                        <view class="response text-left margin-bottom">
-                                <ln key="ADDLISTING_WANT_ADD_MEDIA"></ln>
-                        </view>
-                        <view class="grid col-3 grid-square flex-sub">
-                                <view class="bg-img" wx:for="{{medias}}" wx:key="src" bindtap="ViewImage"
-                                        data-i="{{item}}">
-                                        <image src='{{item.src}}' mode='aspectFill' wx:if="{{item['type'] == 'image'}}">
-                                        </image>
-                                        <video style="width:107px;height: 107px;" src="{{item.src}}"
-                                                show-progress="{{false}}" wx:else></video>
+                    <view class="cu-tag bg-red" catchtap="DelImg" data-i="{{index}}">
+                        <text class="cuIcon-close"></text>
+                    </view>
+                </view>
+                <view class="solids" bindtap="selectMedia" wx:if="{{medias.length < 9}}">
+                    <text class="cuIcon-cameraadd"></text>
+                </view>
+            </view>
+        </bulle>
 
-                                        <view class="cu-tag bg-red" catchtap="DelImg" data-i="{{index}}">
-                                                <text class="cuIcon-close"></text>
-                                        </view>
-                                </view>
-                                <view class="solids" bindtap="selectMedia" wx:if="{{medias.length < 9}}">
-                                        <text class="cuIcon-cameraadd"></text>
-                                </view>
-                        </view>
-                </bulle>
-
-                <bulle wx:if="{{review}}">
-                        <view class="text-center">
-                                <wux-rater slot="footer" max="5" allow-touch-move allow-clear value="{{data.rating }}"
-                                        bind:change="bindchangeStars" class="margin-auto"
-                                        controlled />
-                        </view>
-                </bulle>
-                <bulle wx:if="{{review}}">
-                        <view class="cu-form-group" wx:if="{{s.type != 'review'}}">
-                                <input placeholder="{{ln.ADDLISTING_AVERAGE_PRICE}}"
-                                        bindinput="changePrice" class="text-left"  type="number"></input>
-                        </view>
-                </bulle>
-        </view>
-        <view slot="footer">
-                <button class="cu-btn line-red text-red margin-right" bindtap="pass">
-                        Pass
-                </button>
-                <button class="cu-btn line-blue text-red margin-right cuIcone-cameraadd" bindtap="next2">
-                        Confirm
-                </button>
-        </view>
+        <bulle wx:if="{{review}}">
+            <view class="text-center">
+                <van-rate value="{{ data.rating }}" color="#fbbd08" bind:change="bindchangeStars" allow-half />
+            </view>
+        </bulle>
+        <bulle wx:if="{{review}}">
+            <view class="cu-form-group" wx:if="{{s.type != 'review'}}">
+                <input placeholder="{{ln.ADDLISTING_AVERAGE_PRICE}}" bindinput="changePrice" class="text-left"
+                    type="number"></input>
+            </view>
+        </bulle>
+    </view>
+    <view slot="footer">
+        <button class="cu-btn line-red text-red margin-right" bindtap="pass">
+            Pass
+        </button>
+        <button class="cu-btn line-blue text-red margin-right cuIcone-cameraadd" bindtap="next2">
+            Confirm
+        </button>
+    </view>
 </modal>

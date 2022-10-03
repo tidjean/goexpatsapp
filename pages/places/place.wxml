@@ -43,12 +43,11 @@
     <view class='sub_contnaire'>
         <view class="sticky" style="{{sticky?'padding-bottom:' + stickyHeight + 'px;':''}}"></view>
         <view class="stickyDiv {{sticky?'onTop':''}}">
-            <view class="titleGo" wx:if="{{!sticky}}">
+            <view class="titleGo" wx:if="{{!sticky}}" bindtap="copyTitle">
                 <text>{{place.title}}</text>
             </view>
-            <view class="titleSticky" style="height:{{customBar}}px;line-height:{{customBar}}px;" wx:else>
+            <view class="titleSticky" style="height:{{customBar}}px;line-height:{{customBar}}px;" bindtap="copyTitle" wx:else>
                 <text>{{place.title}}</text>
-                <wux-divider show-text="{{ false }}" />
             </view>
             <view class="flex text-center text-grey bg-white padding-tb solid-bottom">
 
@@ -77,7 +76,8 @@
                 <!-- comment -->
                 <view class="flex flex-sub flex-direction solid-right" bindtap="goreviews">
                     <view class="text-xxl text-green">
-                        <text class="text-df">{{place.reviews.length}}</text><text class="cuIcon-messagefill margin-lr-xs"></text>
+                        <text class="text-df">{{place.reviews.length}}</text><text
+                            class="cuIcon-messagefill margin-lr-xs"></text>
                     </view>
                     <view>
                         <ln key="COMMON_COMMENTS"></ln>
@@ -108,10 +108,10 @@
 
         <bulle>
             <view class="text-center" wx:if="{{place.user_rating > 0}}" bindtap="goreviews">
-                <wux-rater wx-class="startCont" default-value="{{place.user_rating}}" disabled /> <text
-                    class="text-sm padding-left-sm">{{place.user_rating}}/5</text>
+                <van-rate value="{{ place.user_rating }}" wx:if="{{place.user_rating > 0.0}}" disabled-color="#fbbd08" disabled/>
+                <text class="text-sm padding-left-sm">{{place.user_rating}}/5</text>
             </view>
-            <wux-divider show-text="{{ false }}" />
+            <van-divider />
 
             <view class="tags padding-lr" wx:if="{{place.tags}}">
                 <view data-value="{{tag.value}}" wx:for="{{place.tags}}" wx:key="value" wx:for-item="tag"
@@ -119,7 +119,7 @@
                     #{{tag.text}}
                 </view>
             </view>
-            <wux-divider show-text="{{ false }}" wx:if="{{place.tags}}" />
+            <van-divider wx:if="{{place.tags}}" />
 
             <view class="text-grey">
                 <view class="flex margin-bottom-xs">
@@ -142,7 +142,7 @@
                         </view>
                     </view>
                 </view>
-                <wux-divider show-text="{{ false }}" />
+                <van-divider />
 
                 <view wx:if="{{place.jr_workinghours}}" class="flex p-xs margin-bottom-sm mb-sm">
                     <view class="flex-sub padding-left">
@@ -155,7 +155,7 @@
                         </view>
                     </view>
                 </view>
-                <wux-divider show-text="{{ false }}" wx:if="{{place.jr_workinghours}}" />
+                <van-divider wx:if="{{place.jr_workinghours}}" />
 
                 <view wx:if="{{place.average_price}}" class="flex p-xs margin-bottom-sm mb-sm">
                     <view class="flex-sub padding-left">
@@ -168,15 +168,16 @@
                         </view>
                     </view>
                 </view>
-                <wux-divider show-text="{{ false }}" wx:if="{{place.average_price}}" />
+                <van-divider wx:if="{{place.average_price}}" />
             </view>
 
             <view class="text-center " wx:if="{{!place.owner}}">
                 <claim lid="{{place.id}}"></claim>
-                <wux-divider show-text="{{ false }}" />
+                <van-divider />
             </view>
 
-            <view class="flex text-center text-grey bg-white padding-bottom solid-bottom" wx:if="{{place.owner || user.isAdmin}}">
+            <view class="flex text-center text-grey bg-white padding-bottom solid-bottom"
+                wx:if="{{place.owner || user.isAdmin}}">
 
                 <view class="flex flex-sub flex-direction solid-right" bindtap="manage">
                     <view class="text-xxl text-blue">
@@ -186,8 +187,8 @@
                         <ln key="COMMON_MANAGE"></ln>
                     </view>
                 </view>
-                
-                <view class="flex flex-sub flex-direction solid-right"  bindtap="promote">
+
+                <view class="flex flex-sub flex-direction solid-right" bindtap="promote">
                     <view class="text-xxl text-blue">
                         <text class="cuIcon-attentionfill margin-lr-xs"></text>
                     </view>
@@ -195,7 +196,7 @@
                         <ln key="PLACE_ADVERTISE"></ln>
                     </view>
                 </view>
-                
+
                 <navigator class="flex flex-sub flex-direction" url="/subpackage/promo/addPromo?lid={{place.id}}">
                     <view class="text-xxl text-blue">
                         <text class="cuIcon-ticket"></text>
@@ -211,11 +212,6 @@
             <ticket wx:for="{{place.tickets}}" wx:key="id" wx:for-item="ticket" ticket="{{ticket}}"></ticket>
         </view>
 
-        <!-- <ticket ticket="{{place.ticket}}" wx:if="{{place.ticket != null}}"></ticket>
-    <wux-accordion-group accordion wx:if="{{place.tickets.length > 0}}">
-        <wux-accordion title="More tickets ({{place.tickets.length}})" wux-class="accordionNoPadding">
-        </wux-accordion>
-    </wux-accordion-group> -->
         <view wx:if="{{place.tickets.length}}" class="separator"></view>
 
         <view wx:if="{{place.userComming.length > 0}}" bindtap="uncollapseAttending">
@@ -369,10 +365,9 @@
                     </view>
                 </view>
                 <event wx:for="{{place.old_events3}}" wx:key="id" wx:for-item="art" art="{{art}}"></event>
-                <wux-divider text="Show all past events" wx:if="{{place.old_events.length > 1}}"
-                    bindtap="showOldEvent" />
-
-                <!-- <button wx:if="{{place.old_events.length > 3 && place.old_events3.length < 4}}" bindtap="showOldEvent" class="cu-btn round lines-blue showOldEvent">Show all past events</button> -->
+                <van-divider wx:if="{{place.old_events.length > 1}}" bindtap="showOldEvent">
+                    <ln key="PLACE_SHOW_PAST_EVENTS"></ln>
+                </van-divider>
             </view>
             <view class="separator"></view>
 

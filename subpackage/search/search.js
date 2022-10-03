@@ -30,6 +30,11 @@ Page({
         })
         this.searchF()
     },
+    onChangeAccordion(e) {
+        this.setData({
+            activeNames: e.detail,
+        });
+    },
     /**
      * Lifecycle function--Called when page load
      */

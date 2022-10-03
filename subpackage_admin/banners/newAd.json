@@ -1,7 +1,7 @@
 {
-  "usingComponents": {
-    "wux-slider": "../../dist/slider/index",
-    "ec-canvas": "../ec-canvas/ec-canvas",
-    "wux-calendar": "../dist/calendar/index"
-  }
+    "usingComponents": {
+        "ec-canvas": "../ec-canvas/ec-canvas",
+        "van-calendar": "../vant/calendar/index",
+        "van-slider": "/componants/vant/slider/index"
+    }
 }

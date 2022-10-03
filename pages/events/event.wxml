@@ -45,12 +45,12 @@
 
         <view class="sticky" style="{{sticky?'padding-bottom:' + stickyHeight + 'px;':''}}"></view>
         <view class="stickyDiv {{sticky?'onTop':''}}">
-            <view class="titleGo" wx:if="{{!sticky}}">
+            <view class="titleGo" wx:if="{{!sticky}}" bindtap="copyTitle">
                 <text>{{event.title}}</text>
             </view>
-            <view class="titleSticky" style="height:{{customBar}}px;line-height:{{customBar}}px;" wx:else>
+            <view class="titleSticky" style="height:{{customBar}}px;line-height:{{customBar}}px;" bindtap="copyTitle"
+                wx:else>
                 <text>{{event.title}}</text>
-                <wux-divider show-text="{{ false }}" />
             </view>
             <view class="flex text-center text-grey bg-white padding-tb solid-bottom">
 
@@ -61,14 +61,14 @@
                         <text class="cuIcon-attentionfill margin-lr-xs"></text>
                     </view>
                     <view>
-                        {{visiteTotal}}
+                        {{event.hits}}
                     </view>
                 </navigator>
 
                 <!-- Like -->
                 <view class="flex flex-sub flex-direction solid-right" bindtap="planningGo">
                     <view class="text-xxl text-blue">
-                        <text class="text-df">{{likeCount}}</text><text
+                        <text class="text-df">{{event.userComming.length}}</text><text
                             class="{{event.IUserComming ? 'cuIcon-appreciatefill' :'cuIcon-appreciate'}} margin-lr-xs"></text>
                     </view>
                     <view>
@@ -79,7 +79,8 @@
                 <!-- comment -->
                 <view class="flex flex-sub flex-direction solid-right" bindtap="goreviews">
                     <view class="text-xxl text-green">
-                        <text class="text-df">{{reviewsL}}</text><text class="cuIcon-messagefill margin-lr-xs"></text>
+                        <text class="text-df">{{event.reviews.length}}</text><text
+                            class="cuIcon-messagefill margin-lr-xs"></text>
                     </view>
                     <view>
                         <ln key="COMMON_COMMENTS"></ln>
@@ -148,7 +149,8 @@
                     </view>
                 </view>
 
-                <view class="flex text-center text-grey bg-white padding-bottom solid-bottom" wx:if="{{event.owner || user.isAdmin}}">
+                <view class="flex text-center text-grey bg-white padding-bottom solid-bottom"
+                    wx:if="{{event.owner || user.isAdmin}}">
                     <view class="flex flex-sub flex-direction solid-right" bindtap="manage">
                         <view class="text-xxl text-blue">
                             <text class="cuIcon-settingsfill margin-lr-xs"></text>
@@ -157,8 +159,8 @@
                             <ln key="COMMON_MANAGE"></ln>
                         </view>
                     </view>
-                    
-                    <view class="flex flex-sub flex-direction solid-right"  bindtap="promote">
+
+                    <view class="flex flex-sub flex-direction solid-right" bindtap="promote">
                         <view class="text-xxl text-blue">
                             <text class="cuIcon-attentionfill margin-lr-xs"></text>
                         </view>
@@ -166,8 +168,9 @@
                             <ln key="PLACE_ADVERTISE"></ln>
                         </view>
                     </view>
-                    
-                    <navigator class="flex flex-sub flex-direction" url="/subpackage/tickets/addTicket?lid={{event.id}}">
+
+                    <navigator class="flex flex-sub flex-direction"
+                        url="/subpackage/tickets/addTicket?lid={{event.id}}">
                         <view class="text-xxl text-blue">
                             <text class="cuIcon-ticket"></text>
                         </view>

@@ -9,8 +9,8 @@ function save(data, fnExec = () => {}) {
         method: "POST",
         data,
         success: function (res) {
-            if (typeof data.image != 'undefined' && typeof data.image == 'string' && data.image.indexOf(app.globalData.urlApi) == -1) {
-                wx.uploadFile({
+            if (typeof data.image != 'undefined' && typeof data.image == 'string' && data.image.indexOf(app.globalData.mediasUrl) == -1) {
+            wx.uploadFile({
                     url: app.globalData.urlApi + 'promo/addPicture/?id=' + res.data.obj + '&api=' + api.api,
                     filePath: data.image,
                     name: 'file',

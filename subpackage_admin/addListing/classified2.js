@@ -13,8 +13,7 @@ Page({
             phone: "ADDLISTING_PHONE",
             email: "ADDLISTING_EMAIL",
             wechat: "ADDLISTING_WECHAT",
-            web: "ADDLISTING_WEB",
-            back: "COMMON_BACK"
+            web: "ADDLISTING_WEB"
         },
         showButton: true
     },

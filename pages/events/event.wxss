@@ -86,10 +86,6 @@
     z-index: 2;
 }
 
-.wux-grid__bd:nth-child(2) {
-    height: 21px;
-}
-
 .manage {
     display: inline-block;
     position: relative;
@@ -100,27 +96,12 @@
     width: 90px;
 }
 
-.attendingGrid .wux-grid__thumb {
-    width: 106rpx;
-    height: 106rpx;
-    border-radius: 106rpx;
-    background-color: #ececec;
-}
-
-.attendingGrid  .wux-grid__label {
-    font-size: 12px;
-}
-
-.attendingGrid .wux-grid__content {
-    overflow: hidden;
-}
-
 .collapse {
     max-height: 150px;
     overflow: hidden;
 }
 
 .cover_picture_swiper.square-dot .wx-swiper-dot {
-        top: -20px;
-        position: relative;
+    top: -20px;
+    position: relative;
 }

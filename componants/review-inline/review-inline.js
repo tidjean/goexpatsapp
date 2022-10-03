@@ -48,25 +48,32 @@ Component({
             data.ref = {
                 id: this.data.lid
             }
-            if (typeof data.comment != 'undefined' && data.comment != '') {
-            reviewService.postReview(data, res => {
-                data.rid = res
-                data.id = res
-                that.setData({
-                    showModalMedia: true,
-                    data
-                })
-                app.loading(false)
+
+            userService.getUser(userData => {
+                if (userData.account == 'blacklisted') {
+                    userService.showMikeModal()
+                } else {
+                    if (typeof data.comment != 'undefined' && data.comment != '') {
+                        reviewService.postReview(data, res => {
+                            data.rid = res
+                            data.id = res
+                            that.setData({
+                                showModalMedia: true,
+                                data
+                            })
+                            app.loading(false)
+                        })
+                    } else {
+                        app.loading(false)
+                        app.showModal({
+                            title: "MODAL_ERROR",
+                            content: "MODAL_REVIEW_EMPTY",
+                            showCancel: false,
+                            confirmText: "MODAL_OK",
+                        })
+                    }
+                }
             })
-        } else {
-            app.loading(false)
-            app.showModal({
-                title: "MODAL_ERROR",
-                content: "MODAL_REVIEW_EMPTY",
-                showCancel: false,
-                confirmText: "MODAL_OK",
-            })
-        }
         },
         next2() {
             app.loading()
@@ -110,7 +117,7 @@ Component({
         },
         bindchangeStars(e) {
             var that = this
-            that.data.data.rating = e.detail.value
+            that.data.data.rating = e.detail
             that.setData({
                 data: that.data.data
             })

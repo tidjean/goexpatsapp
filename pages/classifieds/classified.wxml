@@ -96,12 +96,12 @@
     <view class="sub_contnaire">
         <view class="sticky" style="{{sticky?'padding-bottom:' + stickyHeight + 'px;':''}}"></view>
         <view class="stickyDiv {{sticky?'onTop':''}}">
-            <view class="titleGo" wx:if="{{!sticky}}">
+            <view class="titleGo" wx:if="{{!sticky}}" bindtap="copyTitle">
                 <text>{{classified.title}}</text>
             </view>
-            <view class="titleSticky" style="height:{{customBar}}px;line-height:{{customBar}}px;" wx:else>
+            <view class="titleSticky" style="height:{{customBar}}px;line-height:{{customBar}}px;" bindtap="copyTitle"
+                wx:else>
                 <text>{{classified.title}}</text>
-                <wux-divider show-text="{{ false }}" />
             </view>
             <view class="flex text-center text-grey bg-white padding-tb solid-bottom">
 
@@ -112,7 +112,7 @@
                         <text class="cuIcon-attentionfill margin-lr-xs"></text>
                     </view>
                     <view>
-                        {{visiteTotal}}
+                        {{classified.hits}}
                     </view>
                 </navigator>
 
@@ -139,12 +139,10 @@
         </view>
 
         <bulle>
-            <view class="margin-left">
+            <view class="margin-left padding-top">
                 <user user="{{classified.userOwner}}"></user>
             </view>
-            <wux-divider show-text="{{ false }}" />
-            <!-- <review-inline lid="{{classified.id}}" wx:if="{{!classified.reviewed}}" /> -->
-
+            <van-divider />
             <view wx:if="{{classified.jr_typeclas == 'second-hand-sales'}}">
                 <view class="">
                     <navigator wx:if="{{classified.price > 0}}" class="padding-left"
@@ -161,7 +159,7 @@
                             <ln key="COMMON_CHAT"></ln>
                         </button>
                     </navigator>
-                    <wux-divider show-text="{{ false }}" />
+                    <van-divider />
 
                     <view class="tags padding-lr" wx:if="{{classified.tags}}">
                         <navigator catchtap url="/pages/classifieds/sells?tag={{tag.value}}" type="navigate"
@@ -170,17 +168,16 @@
                             {{tag.text}}
                         </navigator>
                     </view>
-                    <wux-divider show-text="{{ false }}" wx:if="{{classified.tags}}" />
+                    <van-divider wx:if="{{classified.tags}}" />
 
                     <view wx:if="{{classified.charity.status == 2 && user.uid == classified.charity.userid}}">
-                        <wux-divider show-text="{{ false }}" />
+                        <van-divider />
                         <ln key="CLASSIFIED_CONFIRM_GOT_ITEM"></ln>
                         <button class="cu-btn round light sm line-blue cuIcon-check" catchtap="valideCharity">
                             <ln key="MODAL_CONFIRM"></ln>
                         </button>
                     </view>
-                    <wux-divider show-text="{{ false }}"
-                        wx:if="{{classified.charity.status == 2 && user.uid == classified.charity.userid}}" />
+                    <van-divider wx:if="{{classified.charity.status == 2 && user.uid == classified.charity.userid}}" />
                 </view>
             </view>
 
@@ -196,9 +193,10 @@
                     </view>
                 </view>
 
-                <wux-divider show-text="{{ false }}" />
+                <van-divider />
             </view>
-            <view class="text-center " wx:if="{{(classified.owner || user.isAdmin) && classified.sold != 1}}">
+            <view class="text-center padding-bottom"
+                wx:if="{{(classified.owner || user.isAdmin) && classified.sold != 1}}">
                 <button class="cu-btn round lines-blue margin-right" bindtap="manage">
                     <text class="cuIcon-settingsfill"></text>
                     <ln class="text-sm" key="COMMON_MANAGE"></ln>

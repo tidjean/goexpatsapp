@@ -13,6 +13,11 @@ Page({
         collapse: '',
         shareCard: null
     },
+    copyTitle() {
+        wx.setClipboardData({
+            data: this.data.article.title,
+        })
+    },
     delete: function () {
         var that = this
         app.showModal({
@@ -65,36 +70,9 @@ Page({
                         })
                     })
                 }
-                let i = 0
-
-                function numDH() {
-                    if (i < 200) {
-                        setTimeout(function () {
-                            if (that.data.article.hits >= i) {
-                                that.setData({
-                                    visiteTotal: i,
-                                })
-                            }
-                            if (that.data.article.reviews.length >= i) {
-                                that.setData({
-                                    reviewsL: i
-                                })
-                            }
-
-                            i++
-                            numDH()
-                        }, 10)
-                    } else {
-                        that.setData({
-                            visiteTotal: that.data.article.hits,
-                            reviewsL: that.data.article.comments.length
-                        })
-                    }
-                }
 
                 that.getReview(() => {
                     setTimeout(() => {
-                        numDH()
                         if (that.data.cardId > 0) {
                             var q = wx.createSelectorQuery()
                             q.select('#reviewid-' + that.data.cardId).boundingClientRect()
@@ -310,7 +288,7 @@ Page({
         var path = app.getPath()
         var title = that.data.article.title
         var imageUrl = that.data.article.medias[0].src
-        
+
         if (that.data.shareCard != '' && that.data.shareCard != null) {
             path = that.data.shareCard.path
             title = that.data.shareCard.title

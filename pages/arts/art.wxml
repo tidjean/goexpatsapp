@@ -1,187 +1,186 @@
  <cu-custom id="cu-custom" bgColor="{{sticky?'bg-blue':''}}" isCustom isFull>
-    <view slot="content" class="titleCard" wx:if="{{sticky}}">{{article.title}}</view>
-</cu-custom>
+     <view slot="content" class="titleCard" wx:if="{{sticky}}">{{article.title}}</view>
+ </cu-custom>
 
  <view class="container" wx:if="{{article.title}}">
- 	<menu></menu>
- 	<login display="{{login}}" content="LOGIN_LOGINMANAGEYOURCONTENT" quit />
- 	<loading show="{{showLoading}}"></loading>
+     <menu></menu>
+     <login display="{{login}}" content="LOGIN_LOGINMANAGEYOURCONTENT" quit />
+     <loading show="{{showLoading}}"></loading>
 
- 	<view style="width:100%" wx:if="{{article.medias.length}}" class="showPicture">
- 		<swiper class="cover_picture_swiper  screen-swiper square-dot" autoplay circular interval="5000" duration="750"
- 			indicator-color="white" indicator-active-color="white">
- 			<swiper-item wx:for="{{article.medias}}" wx:for-item="media" wx:key="*this" bindtap="showPicture"
- 				data-index="{{index}}">
- 				<view wx:if="{{media.type == 'photo'}}">
- 					<image src="{{media.src}}" mode="aspectFill" class="bg-black"></image>
- 				</view>
- 				<video src="{{media.src}}" wx:else class="videoSwiper" autoplay muted loop show-progress="{{false}}"
- 					show-center-play-btn="{{false}}" show-play-btn="{{false}}" show-fullscreen-btn="{{false}}"></video>
- 			</swiper-item>
- 		</swiper>
- 	</view>
- 	<view class="emptySpace"></view>
+     <view style="width:100%" wx:if="{{article.medias.length}}" class="showPicture">
+         <swiper class="cover_picture_swiper  screen-swiper square-dot" autoplay circular interval="5000" duration="750"
+             indicator-color="white" indicator-active-color="white">
+             <swiper-item wx:for="{{article.medias}}" wx:for-item="media" wx:key="*this" bindtap="showPicture"
+                 data-index="{{index}}">
+                 <view wx:if="{{media.type == 'photo'}}">
+                     <image src="{{media.src}}" mode="aspectFill" class="bg-black"></image>
+                 </view>
+                 <video src="{{media.src}}" wx:else class="videoSwiper" autoplay muted loop show-progress="{{false}}"
+                     show-center-play-btn="{{false}}" show-play-btn="{{false}}" show-fullscreen-btn="{{false}}"></video>
+             </swiper-item>
+         </swiper>
+     </view>
+     <view class="emptySpace"></view>
 
- 	<view class="sub_contnaire">
- 		<view class="sticky" style="{{sticky?'padding-bottom:' + stickyHeight + 'px;':''}}"></view>
- 		<view class="stickyDiv {{sticky?'onTop':''}}">
- 			<view class="titleGo" wx:if="{{!sticky}}">
-				{{article.title}}
-				<view class="text-gray text-sm">{{article.date}}
-				</view>
- 			</view>
- 			<view class="titleSticky" style="height:{{customBar}}px;line-height:{{customBar}}px;" wx:else>
- 				<text>{{article.title}}</text>
- 				<wux-divider show-text="{{ false }}" />
- 			</view>
- 			<view class="flex text-center text-grey bg-white padding-tb solid-bottom">
+     <view class="sub_contnaire">
+         <view class="sticky" style="{{sticky?'padding-bottom:' + stickyHeight + 'px;':''}}"></view>
+         <view class="stickyDiv {{sticky?'onTop':''}}">
+             <view class="titleGo" wx:if="{{!sticky}}" bindtap="copyTitle">
+                 {{article.title}}
+                 <view class="text-gray text-sm">{{article.date}}
+                 </view>
+             </view>
+             <view class="titleSticky" style="height:{{customBar}}px;line-height:{{customBar}}px;" bindtap="copyTitle"
+                 wx:else>
+                 <text>{{article.title}}</text>
+             </view>
+             <view class="flex text-center text-grey bg-white padding-tb solid-bottom">
 
- 				<!-- Views -->
- 				<navigator class="flex flex-sub flex-direction solid-right" wx:if="{{user.isAdmin}}"
- 					url="/subpackage_admin/statListing/statListing?id={{article.id}}">
- 					<view class="text-xxl text-red">
- 						<text class="cuIcon-attentionfill margin-lr-xs"></text>
- 					</view>
- 					<view>
- 						{{visiteTotal}}
- 					</view>
- 				</navigator>
+                 <!-- Views -->
+                 <navigator class="flex flex-sub flex-direction solid-right" wx:if="{{user.isAdmin}}"
+                     url="/subpackage_admin/statListing/statListing?id={{article.id}}">
+                     <view class="text-xxl text-red">
+                         <text class="cuIcon-attentionfill margin-lr-xs"></text>
+                     </view>
+                     <view>
+                         {{article.hits}}
+                     </view>
+                 </navigator>
 
- 				<!-- comment -->
- 				<view class="flex flex-sub flex-direction solid-right" bindtap="goreviews">
- 					<view class="text-xxl text-green">
- 						<text class="text-df">{{reviewsL}}</text><text class="cuIcon-messagefill margin-lr-xs"></text>
- 					</view>
- 					<view>
- 						<ln key="COMMON_COMMENTS"></ln>
- 					</view>
- 				</view>
+                 <!-- comment -->
+                 <view class="flex flex-sub flex-direction solid-right" bindtap="goreviews">
+                     <view class="text-xxl text-green">
+                         <text class="text-df">{{article.reviews.length}}</text><text
+                             class="cuIcon-messagefill margin-lr-xs"></text>
+                     </view>
+                     <view>
+                         <ln key="COMMON_COMMENTS"></ln>
+                     </view>
+                 </view>
 
- 				<!-- Favorite -->
- 				<view class="flex flex-sub flex-direction solid-right" bindtap="like">
- 					<view class="text-xxl text-yellow">
- 						<text class="{{article.like  ? 'cuIcon-favorfill':'cuIcon-favor'}} margin-lr-xs"></text>
- 					</view>
- 					<view>
- 						<ln key="COMMON_FAVORITES"></ln>
- 					</view>
-				 </view>
-				 
-				 <!-- Share -->
- 				<view class="flex flex-sub flex-direction" bindtap="share">
- 					<view class="text-xxl text-gray">
- 						<text class="cuIcon-share margin-lr-xs"></text>
- 					</view>
- 					<view>
- 						<ln key="COMMON_SHARE"></ln>
- 					</view>
- 				</view>
- 			</view>
- 		</view>
+                 <!-- Favorite -->
+                 <view class="flex flex-sub flex-direction solid-right" bindtap="like">
+                     <view class="text-xxl text-yellow">
+                         <text class="{{article.like  ? 'cuIcon-favorfill':'cuIcon-favor'}} margin-lr-xs"></text>
+                     </view>
+                     <view>
+                         <ln key="COMMON_FAVORITES"></ln>
+                     </view>
+                 </view>
 
- 		<bulle>
-			<view class="tags padding-lr" wx:if="{{article.tags}}">
-                <navigator data-value="{{tag.value}}" wx:for="{{article.tags}}" wx:key="value" wx:for-item="tag"
-                    class="cu-tag radius margin-bottom-xs bg-blue" url='/pages/tags/tags?tag={{tag.value}}'>
-                    #{{tag.text}}
-                </navigator>
-			</view>
-			<wux-divider show-text="{{ false }}" wx:if="{{article.tags && user.isAdmin}}" />
-			
- 			<view class="text-center " wx:if="{{(classified.owner || user.isAdmin) && classified.sold != 1}}">
- 				<view class="cu-btn round lines-blue" bindtap="manage">
- 					<text class="cuIcon-settingsfill"></text>
- 					<ln class="text-sm" key="COMMON_MANAGE"></ln>
- 				</view>
- 			</view>
- 		</bulle>
+                 <!-- Share -->
+                 <view class="flex flex-sub flex-direction" bindtap="share">
+                     <view class="text-xxl text-gray">
+                         <text class="cuIcon-share margin-lr-xs"></text>
+                     </view>
+                     <view>
+                         <ln key="COMMON_SHARE"></ln>
+                     </view>
+                 </view>
+             </view>
+         </view>
 
- 		<bulle padding>
- 			<view class="desc_summary {{collapse}}">
- 				<view class="overlay_desc"></view>
- 				<rich-text id="desc" nodes="{{article.introtext}}"></rich-text>
- 			</view>
- 		</bulle>
- 		<view class="separator"></view>
- 		<view class="readmoreBtn">
- 			<button class="cu-btn round lines-blue" bindtap='goWechatDesc' wx:if='{{article.readmoreWechat}}'>
- 				<ln key="COMMON_READMORE"></ln>
- 			</button>
- 			<view wx:elif='{{article.reference}}' class="response">
- 				<!-- <ln key="ARTICLE_LONG_TAP_TO_SCAN"></ln> -->
- 				<text>To read more you need to long tap the qrcode bellow to scan</text>
- 				<image style="width:150px;height:150px;" src="{{qrcode}}" show-menu-by-longpress lazy-load></image>
- 			</view>
- 			<!-- <button class="cu-btn round lines-blue" bindtap='showGoQrCode' wx:elif='{{article.reference}}'>
-				<ln key="COMMON_READMORE"></ln>
-			</button> -->
- 			<button class="cu-btn round lines-blue" bindtap='uncollapse' wx:elif='{{collapse == "collapse"}}'>
- 				<ln key="COMMON_READMORE"></ln>
- 			</button>
- 		</view>
- 		<view class="separator"></view>
+         <bulle>
+             <view class="tags padding-lr" wx:if="{{article.tags}}">
+                 <navigator data-value="{{tag.value}}" wx:for="{{article.tags}}" wx:key="value" wx:for-item="tag"
+                     class="cu-tag radius margin-bottom-xs bg-blue" url='/pages/tags/tags?tag={{tag.value}}'>
+                     #{{tag.text}}
+                 </navigator>
+             </view>
+             <van-divider wx:if="{{article.tags && user.isAdmin}}" />
 
- 		<!-- </view> -->
- 		<view class="separator"></view>
+             <view class="text-center padding-bottom"
+                 wx:if="{{(classified.owner || user.isAdmin) && classified.sold != 1}}">
+                 <view class="cu-btn round lines-blue" bindtap="manage">
+                     <text class="cuIcon-settingsfill"></text>
+                     <ln class="text-sm" key="COMMON_MANAGE"></ln>
+                 </view>
+             </view>
+         </bulle>
 
- 		<gallery></gallery>
- 		<view class="separator"></view>
+         <bulle padding>
+             <view class="desc_summary {{collapse}}">
+                 <view class="overlay_desc"></view>
+                 <rich-text id="desc" nodes="{{article.introtext}}"></rich-text>
+             </view>
+         </bulle>
+         <view class="separator"></view>
+         <view class="readmoreBtn">
+             <button class="cu-btn round lines-blue" bindtap='goWechatDesc' wx:if='{{article.readmoreWechat}}'>
+                 <ln key="COMMON_READMORE"></ln>
+             </button>
+             <view wx:elif='{{article.reference}}' class="response">
+                 <ln key="ARTICLE_LONG_TAP_TO_SCAN"></ln>
+                 <image style="width:150px;height:150px;" src="{{qrcode}}" show-menu-by-longpress lazy-load></image>
+             </view>
+             <button class="cu-btn round lines-blue" bindtap='uncollapse' wx:elif='{{collapse == "collapse"}}'>
+                 <ln key="COMMON_READMORE"></ln>
+             </button>
+         </view>
+         <view class="separator"></view>
 
- 		<!-- REVIEW -->
-		 <view id="reviews" class="cu-bar bg-white padding-left text-grey margin-bottom-sm">
-			<ln key="PLACE_REVIEWS"></ln>
-		</view>
- 		<view class="padding-lf-sm">
- 			<review-inline lid="{{article.id}}"/>
-		 </view>
-		 <view class="separator"></view>
- 		<view>
- 			<review art="{{comment}}" wx:for="{{article.reviews}}" wx:for-item="comment" wx:key="*this"></review>
- 		</view>
+         <!-- </view> -->
+         <view class="separator"></view>
 
- 		<view class="separator"></view>
- 		<view wx:if="{{article.relatedEntries.length > 0}}">
- 			<view class="title1">
- 				<ln key="COMMON_RELATED_ENTRIES"></ln>
- 			</view>
- 			<list wx:for="{{article.relatedEntries}}" wx:key="id" wx:for-item="art" art="{{art}}"></list>
- 			<view class="separator"></view>
- 		</view>
- 	</view>
+         <gallery></gallery>
+         <view class="separator"></view>
+
+         <!-- REVIEW -->
+         <view id="reviews" class="cu-bar bg-white padding-left text-grey margin-bottom-sm">
+             <ln key="PLACE_REVIEWS"></ln>
+         </view>
+         <view class="padding-lf-sm">
+             <review-inline lid="{{article.id}}" />
+         </view>
+         <view class="separator"></view>
+         <view>
+             <review art="{{comment}}" wx:for="{{article.reviews}}" wx:for-item="comment" wx:key="*this"></review>
+         </view>
+
+         <view class="separator"></view>
+         <view wx:if="{{article.relatedEntries.length > 0}}">
+             <view class="title1">
+                 <ln key="COMMON_RELATED_ENTRIES"></ln>
+             </view>
+             <list wx:for="{{article.relatedEntries}}" wx:key="id" wx:for-item="art" art="{{art}}"></list>
+             <view class="separator"></view>
+         </view>
+     </view>
  </view>
 
  <!-- MODALS -->
  <modal showModal="{{showManageModal}}" title="LISTING_MANAGE" noPadding noFooter>
- 	<view slot="content">
- 		<view class="cu-list menu text-left">
- 			<navigator catchtap class="cu-item arrow" url="/subpackage/gallery/gallery?id={{article.id}}">
- 				<view class="content">
- 					<text class="cuIcon-pic text-blue"></text>
- 					<ln class="text-gray" key="COMMON_MANAGE_PICTURES"></ln>
- 				</view>
- 			</navigator>
- 			<navigator class="cu-item arrow" catchtap="edit" url="/subpackage_admin/addListing/addListing?id={{article.id}}">
- 				<view class="content">
- 					<text class="cuIcon-edit text-blue"></text>
- 					<ln class="text-gray" key="COMMON_EDIT"></ln>
- 				</view>
- 			</navigator>
- 			<view class="cu-item arrow" catchtap="delete">
- 				<view class="content">
- 					<text class="cuIcon-delete text-blue"></text>
- 					<ln class="text-gray" key="COMMON_REMOVE"></ln>
- 				</view>
- 			</view>
- 			<view class="cu-item arrow" catchtap="publish" wx:if="{{user.isAdmin}}">
- 				<view class="content" wx:if="{{article.access == 0}}">
- 					<text class="cuIcon-check text-blue"></text>
- 					<ln class="text-gray" key="LISTING_PUBLISH"></ln>
- 				</view>
- 				<view class="content" wx:else>
- 					<text class="cuIcon-close text-blue"></text>
- 					<ln class="text-gray" key="LISTING_UNPUBLISH"></ln>
- 				</view>
- 			</view>
- 		</view>
- 	</view>
+     <view slot="content">
+         <view class="cu-list menu text-left">
+             <navigator catchtap class="cu-item arrow" url="/subpackage/gallery/gallery?id={{article.id}}">
+                 <view class="content">
+                     <text class="cuIcon-pic text-blue"></text>
+                     <ln class="text-gray" key="COMMON_MANAGE_PICTURES"></ln>
+                 </view>
+             </navigator>
+             <navigator class="cu-item arrow" catchtap="edit"
+                 url="/subpackage_admin/addListing/addListing?id={{article.id}}">
+                 <view class="content">
+                     <text class="cuIcon-edit text-blue"></text>
+                     <ln class="text-gray" key="COMMON_EDIT"></ln>
+                 </view>
+             </navigator>
+             <view class="cu-item arrow" catchtap="delete">
+                 <view class="content">
+                     <text class="cuIcon-delete text-blue"></text>
+                     <ln class="text-gray" key="COMMON_REMOVE"></ln>
+                 </view>
+             </view>
+             <view class="cu-item arrow" catchtap="publish" wx:if="{{user.isAdmin}}">
+                 <view class="content" wx:if="{{article.access == 0}}">
+                     <text class="cuIcon-check text-blue"></text>
+                     <ln class="text-gray" key="LISTING_PUBLISH"></ln>
+                 </view>
+                 <view class="content" wx:else>
+                     <text class="cuIcon-close text-blue"></text>
+                     <ln class="text-gray" key="LISTING_UNPUBLISH"></ln>
+                 </view>
+             </view>
+         </view>
+     </view>
  </modal>

@@ -5,8 +5,7 @@
     "main": "app.js",
     "dependencies": {
         "echarts": "^5.0.0",
-        "we-color-picker": "^1.1.9",
-        "wux-weapp": "^3.8.3"
+        "we-color-picker": "^1.1.9"
     },
     "devDependencies": {},
     "scripts": {

@@ -5,10 +5,6 @@ var reviewService = require('../../services/reviewService.js')
 var listingService = require('../../services/listingService.js')
 var articleService = require('../../services/articleService.js')
 var l = require("../../services/languageService.js")
-
-import {
-    $wuxCalendar
-} from '../../dist/index'
 var app = getApp()
 
 Page({
@@ -26,18 +22,8 @@ Page({
         items: null,
         displayjr_businesstype: false,
         loading: true,
-        calendar: {},
         minChartiry: 20,
-        itemsCalendar: {
-            options: {
-                monthNames: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
-                monthNamesShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-                dayNames: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursay', 'Friday', 'Saturday'],
-                dayNamesShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
-            },
-            skip: true
-        },
-        rpxRatio: 1,
+        showCalendar: false,
         forceCharity: false,
         api: '',
         ln: {
@@ -60,7 +46,6 @@ Page({
             service: "ADDLISTING_RATING_SERVICE",
             expatready: "ADDLISTING_RATING_EXPATREADY",
             rating: "ADDLISTING_RATING",
-            ADD_LISTING_SEARCH_PLACEHOLDER: "ADD_LISTING_SEARCH_PLACEHOLDER",
             average_price: "ADDLISTING_AVERAGE_PRICE"
         }
     },
@@ -106,14 +91,9 @@ Page({
                         url: '/subpackage_admin/addListing/marketing?type=review&id=' + id
                     })
                 })
-                // } else if (s.type == 'article') {
-                // articleService.add(s, ret => {
-                //     wx.reLaunch({
-                //         url: '/pages/page/goto?id=' + ret.id
-                //     })
-                // })
             } else {
                 if (s.type == 'event') {
+                    s.jr_eventday = s.jr_eventday.replace(/\//g, '-')
                     switch (s.jr_multidayevent) {
                         case 'no':
                             s.jr_day2 = ''
@@ -124,7 +104,9 @@ Page({
                             s.jr_timeend3 = ''
                             s.jr_repeatingdays = ''
                             break;
-                        case 'yes':
+                            case 'yes':
+                            s.jr_day2 = s.jr_day2.replace(/\//g, '-')
+                            s.jr_day3 = s.jr_day3.replace(/\//g, '-')
                             s.jr_repeatingdays = ''
                             break;
                         case 'repeat':
@@ -134,6 +116,7 @@ Page({
                             s.jr_day3 = ''
                             s.jr_timestart3 = ''
                             s.jr_timeend3 = ''
+                    s.jr_repeatingdays = s.jr_repeatingdays.replace(/\//g, '-')
                             break;
                         default:
                             break;
@@ -301,10 +284,10 @@ Page({
             showColor: false,
             showbackground: false,
             displayContent: false,
+            showCalendar: false,
             focus: false
         })
     },
-
     /**
      * Classifieds
      */
@@ -468,7 +451,7 @@ Page({
     },
     charityPercentage(e) {
         var s = wx.getStorageSync('dataPost')
-        s.charity.percentage = e.detail.value[0]
+        s.charity.percentage = e.detail.value
         wx.setStorageSync('dataPost', s)
         this.setData({
             s
@@ -719,73 +702,119 @@ Page({
             s,
         })
     },
-    openCalendar: function (e) {
+    onConfirmCalendar(e) {
         var that = this
-        var field = e.currentTarget.dataset.field
+        var date = e.detail
+        var s = that.data.s
 
-        var now = new Date()
-        var minDate = now.setDate(now.getDate() - 1)
+        function parseDate(d) {
+            const d1 = new Date(d)
+            const r = d1.getFullYear() + "/" + (d1.getMonth() + 1) + "/" + d1.getDate()
+            return r
+        }
+        switch (s.jr_multidayevent) {
+            case 'single':
+                s.jr_eventday = parseDate(date)
+                break;
+            case 'multiple':
+                if (date.length > 3) {
+                    app.showModal({
+                        confirmText: 'MODAL_OK',
+                        content: 'CALENDAR_3_DATES_MAX',
+                        showCancel: false,
+                        title: 'COMMON_ERROR'
+                    })
+                    return
+                } else {
+                    var dates = []
+                    date.forEach(element => {
+                        dates.push(parseDate(element))
+                    });
+                    dates = dates.sort()
 
-        switch (field) {
-            case 'jr_repeatingdays':
-                if (typeof that.data.calendar.jr_eventday == 'undefined') {
-                    app.modalError("MODAL_DEFINE_START_DATE")
-                    return
+                    s.jr_eventday = dates[0]
+
+                    if (date.length > 1) {
+                        s.jr_day2 = dates[1]
+                    } else {
+                        s.jr_day2 = ''
+                    }
+                    if (date.length > 2) {
+                        s.jr_day3 = dates[2]
+                    }else {
+                        s.jr_day3 = ''
+                    }
                 }
-                var d = new Date(that.data.s.jr_eventday)
-                minDate = d.getTime()
                 break;
-            case 'jr_day2':
-                if (typeof that.data.calendar.jr_eventday == 'undefined') {
-                    app.modalError("MODAL_DEFINE_START_DATE")
+            case 'range':
+                if (date.lenth < 2) {
+                    app.showModal({
+                        confirmText: 'MODAL_OK',
+                        content: 'CALENDAR_CHOOSE_START_AND_END',
+                        showCancel: false,
+                        title: 'COMMON_ERROR'
+                    })
                     return
+                } else {
+                    var dates = []
+                    date.forEach(element => {
+                        dates.push(parseDate(element))
+                    });
+                    
+                    dates.sort()
+                    s.jr_eventday = parseDate(dates[0])
+                    s.jr_repeatingdays = parseDate(dates[1])
                 }
-                var d = new Date(that.data.s.jr_eventday)
-                minDate = d.setDate(d.getDate() - 1)
-                break;
-            case 'jr_day3':
-                if (typeof that.data.calendar.jr_day2 == 'undefined') {
-                    app.modalError("MODAL_DEFINE_START_2_DATE")
-                    return
-                }
-                var d = new Date(that.data.s.jr_day2)
-                minDate = d.setDate(d.getDate() - 1)
-                break;
-            default:
                 break;
         }
+        that.setData({
+            s,
+            showCalendar: false
+        })
+        wx.setStorageSync('dataPost', s)
+    },
+    openCalendar: function () {
+        var that = this
+        var defaultDate = []
+        var s = that.data.s
+        if (s.jr_eventday) {
+            var d1 = new Date(s.jr_eventday.replace(/\-/g, '/'))
 
-        var value = that.data.calendar[field]
-        if (value == 'NaN') {
-            value = minDate
-        }
-
-        var cal = {
-            monthNames: that.data.itemsCalendar.options.monthNames,
-            monthNamesShort: that.data.itemsCalendar.options.monthNamesShort,
-            dayNames: that.data.itemsCalendar.options.dayNames,
-            dayNamesShort: that.data.itemsCalendar.options.dayNamesShort,
-            minDate,
-            value: value,
-            onChange: (values, displayValues) => {
-                var s = wx.getStorageSync('dataPost')
-                s[field] = displayValues[0];
-                that.data.calendar[field] = values
-                wx.setStorageSync('dataPost', s)
-                that.setData({
-                    s,
-                    calendar: that.data.calendar
-                })
+            if (s.jr_multidayevent == 'single') {
+                defaultDate = d1.getTime()
+            } else if (s.jr_multidayevent == 'multiple') {
+                defaultDate.push(d1.getTime())
+                if (s.jr_day2) {
+                    var d2 = new Date(s.jr_day2.replace(/\-/g, '/'))
+                    defaultDate.push(d2.getTime())
+                }
+                if (s.jr_day3) {
+                    var d3 = new Date(s.jr_day3.replace(/\-/g, '/'))
+                    defaultDate.push(d3.getTime())
+                }
+            } else if (s.jr_multidayevent == 'range') {
+                defaultDate.push(d1.getTime())
+                if (s.jr_repeatingdays) {
+                    var d4 = new Date(s.jr_repeatingdays.replace(/\-/g, '/'))
+                    defaultDate.push(d4.getTime())
+                } else {
+                    var d4 = new Date()
+                    defaultDate.push(d4.getTime())
+                }
+            }
+        } else {
+            var d = new Date()
+            if (s.jr_multidayevent == 'single') {
+                defaultDate = d.getTime()
+            } else {
+                defaultDate = [d.getTime()]
             }
         }
-        if (field == 'jr_repeatingdays') {
-            var d2 = new Date(that.data.s.jr_eventday)
-            cal.maxDate = d2.setDate(d2.getDate() + 62)
-        }
-
-        $wuxCalendar().open(cal)
+        that.setData({
+            showCalendar: true,
+            defaultDate
+        })
     },
-
 
     ////////EDITOR
     onEditorReady() {
@@ -900,7 +929,7 @@ Page({
     bindchangeStars(e) {
         var that = this
         var s = wx.getStorageSync('dataPost')
-        s.rating = e.detail.value;
+        s.rating = e.detail;
         wx.setStorageSync('dataPost', s)
         that.setData({
             s
@@ -1145,24 +1174,7 @@ Page({
                                             delivery: true
                                         })
                                     }
-                                } else if (typeof options != 'undefined' && (options.type == 'event' || s.type == 'event')) {
-                                    that.data.itemsCalendar.date = s.jr_eventday
-                                    that.setData({
-                                        itemsCalendar: that.data.itemsCalendar
-                                    })
-
-                                    var d1 = new Date(s.jr_eventday)
-                                    that.data.calendar.jr_eventday = [d1.getTime()]
-
-                                    if (s.jr_multidayevent == 'yes') {
-                                        var d2 = new Date(s.jr_day2)
-                                        that.data.calendar.jr_day2 = [d2.getTime()]
-                                        var d3 = new Date(s.jr_day3)
-                                        that.data.calendar.jr_day3 = [d3.getTime()]
-                                    } else if (s.jr_multidayevent == 'repeat') {
-                                        var d4 = new Date(s.jr_repeatingdays)
-                                        that.data.calendar.jr_repeatingdays = [d4.getTime()]
-                                    }
+                                    //} else if (typeof options != 'undefined' && (options.type == 'event' || s.type == 'event')) {
                                 } else if (typeof options != 'undefined' && (options.type == 'article' || s.type == 'article')) {
                                     articleService.getMainTags(tags => {
                                         tags.forEach((t, i) => {
@@ -1211,7 +1223,7 @@ Page({
                         s.type = options.type
 
                         if (s.type == 'event') {
-                            s.jr_multidayevent = 'no'
+                            s.jr_multidayevent = 'single'
                         }
 
                         if (s.type == 'review' || s.type == 'event') {
@@ -1227,7 +1239,6 @@ Page({
                                 })
                             })
                         }
-
                         wx.setStorageSync('dataPost', s)
                     }
 

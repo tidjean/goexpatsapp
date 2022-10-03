@@ -9,6 +9,8 @@
     <view wx:if="{{message}}">
         <bulle>
             <view class="padding">
+                <text class="cuIcon-check text-green" wx:if="{{success}}"></text>
+                <text class="cuIcon-warnfill text-red" wx:else></text>
                 {{message}}
             </view>
         </bulle>

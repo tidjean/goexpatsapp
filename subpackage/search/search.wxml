@@ -16,20 +16,20 @@
     </view>
 
     <!-- RESULTS -->
-    <wux-accordion-group title="Results:" accordion>
-        <wux-accordion title="Places ({{results.places.length}})">
+    <van-collapse title="Results:" value="{{ activeNames }}" bind:change="onChangeAccordion">
+        <van-collapse-item title="Places ({{results.places.length}})">
             <place wx:for="{{results.places}}" wx:key="id" wx:for-item="art" art="{{art}}"></place>
-        </wux-accordion>
-        <wux-accordion title="Events ({{results.events.length}})">
+        </van-collapse-item>
+        <van-collapse-item title="Events ({{results.events.length}})">
             <event wx:for="{{results.events}}" wx:key="id" wx:for-item="art" art="{{art}}"></event>
-        </wux-accordion>
-        <wux-accordion title="Articles ({{results.articles.length}})">
+        </van-collapse-item>
+        <van-collapse-item title="Articles ({{results.articles.length}})">
             <art wx:for="{{results.articles}}" wx:key="id" wx:for-item="art" art="{{art}}">++</art>
-        </wux-accordion>
-        <wux-accordion title="Classifieds ({{results.classifieds.length}})">
+        </van-collapse-item>
+        <van-collapse-item title="Classifieds ({{results.classifieds.length}})">
             <event wx:for="{{results.classifieds}}" wx:key="id" wx:for-item="art" art="{{art}}"></event>
-        </wux-accordion>
-    </wux-accordion-group>
+        </van-collapse-item>
+    </van-collapse>
 
     <view class="padding">
         <gallery></gallery>

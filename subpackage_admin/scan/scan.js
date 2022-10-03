@@ -43,7 +43,8 @@ Page({
                             url: 'ticket/scan/?id=' + options.id + '&wecheck=' + options.wecheck,
                             success: function (res) {
                                 that.setData({
-                                    message: res.data.message
+                                    message: res.data.message,
+                                    success:res.data.success
                                 })
                             }
                         })
@@ -53,7 +54,8 @@ Page({
                             url: 'promo/scan/?id=' + options.id + '&wecheck=' + options.wecheck,
                             success: function (res) {
                                 that.setData({
-                                    message: res.data.message
+                                    message: res.data.message,
+                                    success:res.data.success
                                 })
                             }
                         })
