@@ -568,6 +568,17 @@ function showMikeModal() {
         },
     })
 }
+
+function isFellowingOfficialAccountPlus(fnExec = () => {}){
+    app.callApi({
+        url: 'user/isFellowingOfficialAccountPlus',
+        success: function (res) {
+            app.loading(false)
+            fnExec(res.data.obj)
+        }
+    })
+}
+
 module.exports.getUser = getUser
 module.exports.login = login
 module.exports.createAccount = createAccount
@@ -586,3 +597,4 @@ module.exports.save = save
 module.exports.isMikeFriend = isMikeFriend
 module.exports.getArticlesUnread = getArticlesUnread
 module.exports.showMikeModal = showMikeModal
+module.exports.isFellowingOfficialAccountPlus = isFellowingOfficialAccountPlus

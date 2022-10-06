@@ -217,15 +217,40 @@ Page({
                 ticket.image = ticket.image[0]
             }
             ticket.matrices.forEach((m, i) => {
-                if (typeof m.expire == 'string'){
+                if (typeof m.expire == 'string') {
                     ticket.matrices[i].expire = m.expire.replace(/\//g, '-')
                 }
             })
-            c
             ticketService.save(ticket, () => {
-                wx.reLaunch({
-                    url: '/subpackage/tickets/tickets'
+
+                //test if user follow the official account
+                userService.isFellowingOfficialAccountPlus(function (r) {
+                    if (r.fellowing) {
+                        wx.reLaunch({
+                            url: '/subpackage/tickets/tickets'
+                        })
+                    } else {
+                        wx.showModal({
+                            confirmColor: 'GLOBAL_NO',
+                            confirmText: 'MODAL_OK',
+                            content: 'ADDTICKET_PLEASE_FELLOW_OA',
+                            showCancel: true,
+                            title: 'ADDTICKET_FELLOW_OA',
+                            success: (result) => {
+                                if (result.confirm) {
+                                    wx.redirectTo({
+                                        url: '/pages/page/iframe?url=' + encodeURIComponent(app.globalData.urlApi + '/followOa'),
+                                    })
+                                } else {
+                                    wx.reLaunch({
+                                        url: '/subpackage/tickets/tickets'
+                                    })
+                                }
+                            }
+                        })
+                    }
                 })
+
             })
         }
     },
