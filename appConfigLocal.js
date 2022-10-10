@@ -1,4 +1,4 @@
-const sub = 'www'
+const sub = 'dev'
 var conf = {
     "appId": "wx57d2f234802d3fda",
     "urlApi": "https://" + sub + ".goexpats.com/api/",

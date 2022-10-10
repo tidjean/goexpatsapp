@@ -17,7 +17,25 @@
 
 
 <view class="container">
-    <wux-popup closable="{{myItem.id > 0 ? true:false }}" visible="{{ displayItemsList }}" title="Choose your item"
+    <modal showModal="displayItemsList" title="Choose your item">
+        <view slot="content">
+            <swiper class="myItemsSwiper" circular previous-margin="10px" next-margin="10px" indicator-dots
+            indicator-color="#fffff" indicator-active-color="#4878c0">
+            <swiper-item class="myItemsSwiperItem" wx:for="{{myItems}}" wx:key="*this" wx:for-item="item">
+                <view class="myItemsSwiperItemCont">
+                    <image mode="aspectFill" class="imageMyItem" lazy-load src="{{item.medias[0].src}}">
+                    </image>
+                    <view>{{item.title}}</view>
+                    <button class="cu-btn round lines-blue" bindtap="selectItem" data-id="{{item.id}}">Swap it</button>
+                </view>
+            </swiper-item>
+        </swiper>
+        <view class="skip text-gray" bindtap="skip">
+            skip>
+        </view>
+        </view>
+    </modal>
+    <!-- <wux-popup closable="{{myItem.id > 0 ? true:false }}" visible="{{ displayItemsList }}" title="Choose your item"
         bind:close="onClose">
         <swiper class="myItemsSwiper" circular previous-margin="10px" next-margin="10px" indicator-dots
             indicator-color="#fffff" indicator-active-color="#4878c0">
@@ -33,10 +51,11 @@
         <view class="skip text-gray" bindtap="skip">
             skip>
         </view>
-    </wux-popup>
+    </wux-popup> -->
 
-    <wux-popup closable visible="{{ displayMatch }}" title="You have a match" bind:close="onClose" wux-class="popup">
-        <view>
+    <modal showModal="{{ displayMatch }}" title="You have a match">
+        <view slot="content">
+
             <classified art="{{match}}"></classified>
         </view>
         <view slot="footer" class="popupfooter">
@@ -54,7 +73,7 @@
                 </view>
             </view>
         </view>
-    </wux-popup>
+    </modal>
 
     <view class="swapContainer {{classMoving}}" bindtouchend="longtap" bindtouchmove="move" bindtouchstart="touchstart"
         style="top:calc({{customBar}}px + 10px); left:{{moveX}}px;z-index:3;" wx:if="{{items[indexItem].id >0}}">
@@ -71,7 +90,7 @@
             <view class="text-black">Like it</view>
         </view>
 
-        <image mode="aspectFill" class="imageSwap" lazy-load src="{{items[indexItem].medias[0]}}" />
+        <image mode="aspectFill" class="imageSwap" lazy-load src="{{items[indexItem].medias[0].src}}" />
         <view class="text-center">
             {{items[indexItem].title? items[indexItem].title:'No more item'}}
         </view>
@@ -96,7 +115,7 @@
     </view>
 
     <view class="swapContainer maincontainerRotate" style="top:calc({{customBar}}px + 10px);">
-        <image mode="aspectFill" class="imageSwap" lazy-load src="{{item2.medias[0]}}" />
+        <image mode="aspectFill" class="imageSwap" lazy-load src="{{item2.medias[0].src}}" />
         <view class="text-center">
             {{item2.title?item2.title:'No more item'}}
         </view>

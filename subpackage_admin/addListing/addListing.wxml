@@ -504,32 +504,22 @@
                 </view>
             </view>
 
-            <view class="cu-modal {{displaySwap?'show':''}}">
-                <view class="cu-dialog">
-                    <view class="cu-bar bg-white justify-end">
-                        <view class="content">
-                            <ln key="ADDLISTING_CATEGORY_EXANGE"></ln>
+            <modal showModal="{{displaySwap}}" noPadding title="ADDLISTING_CATEGORY_EXANGE">
+                <view slot="content" catchtap>
+                    <checkbox-group name="a" value="{{ s.swap.cids }}" bind:change="selectSwapCategory">
+                        <view class="cu-form-group" wx:for="{{cities}}" wx:for="{{categories}}" wx:key="*this"
+                            wx:for-item="category">
+                            <view class="title">{{category.text}}</view>
+                            <checkbox class="blue" value="{{category.value}}" />
                         </view>
-                        <view class="action" bindtap="onClose">
-                            <text class="cuIcon-close text-red"></text>
-                        </view>
-                    </view>
-                    <view class="padding-xl">
-                        <checkbox-group name="a" value="{{ s.swap.cids }}" bind:change="selectSwapCategory"
-                            prefixCls="checkboxContainer">
-                            <checkbox color="#4878c0" title="{{category.text}}" wx:for="{{categories}}" wx:key="*this"
-                                wx:for-item="category" value="{{category.value}}" />
-                        </checkbox-group>
-                    </view>
-                    <view class="bg-white justify-end padding">
-                        <view class="content">
-                            <button class="cu-btn round bg-blue" bindtap="notif">
-                                <ln key="COMMON_OK"></ln>
-                            </button>
-                        </view>
-                    </view>
+                    </checkbox-group>
                 </view>
-            </view>
+                <view slot="footer">
+                    <button class="cu-btn round bg-blue" bindtap="notif">
+                        <ln key="COMMON_OK"></ln>
+                    </button>
+                </view>
+            </modal>
 
             <bulle title1="ADDLISTING_BULLE_SELLS_INFORMATIONS">
                 <view class="cu-form-group">
@@ -553,15 +543,14 @@
                 </view>
             </bulle>
 
-            <!-- 
-                 <bulle title1="ADDLISTING_BULLE_SWAP">
-                     <wux-cell-group>
-                         <wux-cell title="Do you want to exange your item?" bindtap="onSwap">
-                             <wux-switch name="light" slot="footer" color="#4878c0" value="{{ s.swap.activated }}"
-                                 bind:change="onChangeSwap" />
-                         </wux-cell>
-                     </wux-cell-group>
-            </bulle> -->
+            <bulle title1="ADDLISTING_BULLE_SWAP" bindtap="onSwap">
+                <view class="cu-form-group">
+                    <view class="title">
+                        Do you want to exange your item?
+                    </view>
+                    <switch class="blue" value="{{ s.swap.activated || s.isSwap}}" bindchange="onChangeSwap"></switch>
+                </view>
+            </bulle>
         </view>
 
         <view wx:if="{{s.type == 'review'}}">

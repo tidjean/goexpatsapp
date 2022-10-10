@@ -6,44 +6,14 @@
 <reviewNotification showNoNotification="{{showNoNotification}}" askNotification="{{askNotification}}">
 </reviewNotification>
 
-<view class="cu-modal {{displayMatch?'show':''}}">
-    <view class="cu-dialog">
-        <view class="cu-bar bg-white justify-end">
-            <view class="content">
-                <ln key="You have a match"></ln>
-            </view>
-            <view class="action" bindtap="onClose">
-                <text class="cuIcon-close text-red"></text>
-            </view>
-        </view>
-        <view class="padding-xl">
-            <view>
-                <classified art="{{classified.swap.match}}"></classified>
-            </view>
-        </view>
-        <view class="bg-white justify-end padding">
-            <view class="content">
-                <view class="flex flex-sub flex-direction solid-right margin-sm">
-                    <navigator url="/subpackage/messages/message?uid={{classified.swap.match.user.id}}"
-                        class="cu-btn round light sm line-green cuIcon-message margin-right-xs">Discuss</navigator>
-                </view>
-                <view class="flex flex-sub flex-direction solid-right margin-sm" bindtap="swapAction"
-                    data-action="confirm">
-                    <button class="cu-btn round light sm line-blue cuIcon-check margin-right-xs">Done</button>
-                </view>
-                <view class="flex flex-sub flex-direction  margin-sm" bindtap="swapAction" data-action="decline">
-                    <button class="cu-btn round light sm line-red cuIcon-close">Decline</button>
-                </view>
-            </view>
+<modal showModal="{{displayMatch}}" title="You have a match">
+
+    <view slot="content">
+        <view>
+            <classified art="{{classified.swap.match}}"></classified>
         </view>
     </view>
-</view>
-<!-- <wux-popup closable visible="{{ displayMatch }}" title="You have a match" bind:close="onClose" wux-class="popup">
-<view>
-    <classified art="{{classified.swap.match}}"></classified>
-</view>
-<view slot="footer" class="popupfooter">
-    <view class="padding flex text-center text-grey bg-white">
+    <view slot="footer">
         <view class="flex flex-sub flex-direction solid-right margin-sm">
             <navigator url="/subpackage/messages/message?uid={{classified.swap.match.user.id}}"
                 class="cu-btn round light sm line-green cuIcon-message margin-right-xs">Discuss</navigator>
@@ -55,8 +25,7 @@
             <button class="cu-btn round light sm line-red cuIcon-close">Decline</button>
         </view>
     </view>
-</view>
-</wux-popup> -->
+</modal>
 
 <view class="loading" wx:if="{{ classified == null }}">
     <view class="separator"></view>
