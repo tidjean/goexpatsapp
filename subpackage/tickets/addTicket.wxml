@@ -21,7 +21,8 @@
                     </view>
                 </view>
                 <view class="cu-item" wx:if="{{ticket.event.title}}">
-                    <view class="cu-avatar radius margin-left" style="background-image:url({{ticket.event.medias[0].src}});">
+                    <view class="cu-avatar radius margin-left"
+                        style="background-image:url({{ticket.event.medias[0].src}});">
                     </view>
                     <view class="content">
                         <text class="text-gray">{{ticket.event.title}}</text>
@@ -121,6 +122,7 @@
             </button>
         </view>
     </form>
+    <oa-follow show="{{showOAFollow}}"></oa-follow>
 </view>
 
 <view class="cu-modal {{displayContent?'show':''}}">

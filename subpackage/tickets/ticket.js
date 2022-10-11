@@ -12,6 +12,7 @@ Page({
         ticket: null,
         load: true,
         matrix: false,
+        showOAFollow: false,
         ln: {}
     },
     showQr: function (e) {
@@ -152,10 +153,20 @@ Page({
     getTicket() {
         var that = this
         ticketService.get(this.data.id, ticket => {
-            console.log(ticket.listTicket)
             that.setData({
                 ticket
             })
+
+            if (ticket.isOwner) {
+                userService.isFellowingOfficialAccountPlus(function (r) {
+                    if (!r.fellowing) {
+                        that.setData({
+                            showOAFollow: true
+                        })
+                    }
+                })
+            }
+
             that.totalFn()
 
             ticketService.getUserTickets(ticket.id, tickets => {

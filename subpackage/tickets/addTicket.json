@@ -1,6 +1,7 @@
 {
     "usingComponents": {
         "ticket": "/componants/ticketCom",
-        "van-calendar": "../vant/calendar/index"
+        "van-calendar": "../vant/calendar/index",
+        "oa-follow": "/componants/OAfellow/OAfellow"
     }
 }

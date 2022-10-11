@@ -100,13 +100,11 @@ function save(ticket, fnExec = function () { }) {
 function get(id, fnExec = () => { }) {
 
     app.loading()
-    console.log(id)
     var url = 'ticket/get/?id=' + id
     app.callApi({
         url: url,
         success: function (res) {
             app.loading(false)
-            console.log(res.data.obj)
             fnExec(res.data.obj)
         }
     })

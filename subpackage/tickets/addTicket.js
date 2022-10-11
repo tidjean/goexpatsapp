@@ -19,7 +19,8 @@ Page({
         },
         date: '',
         ln: {},
-        displayContent: false
+        displayContent: false,
+        showOAFollow: false
     },
 
     openCalendar(e) {
@@ -159,6 +160,13 @@ Page({
             ticket,
             displayContent: false
         })
+        userService.isFellowingOfficialAccountPlus(function (r) {
+            if (!r.fellowing) {
+                that.setData({
+                    showOAFollow: true
+                })
+            }
+        })
     },
     createPlace() {
         wx.reLaunch({
@@ -222,35 +230,9 @@ Page({
                 }
             })
             ticketService.save(ticket, () => {
-
-                //test if user follow the official account
-                userService.isFellowingOfficialAccountPlus(function (r) {
-                    if (r.fellowing) {
-                        wx.reLaunch({
-                            url: '/subpackage/tickets/tickets'
-                        })
-                    } else {
-                        wx.showModal({
-                            confirmColor: 'GLOBAL_NO',
-                            confirmText: 'MODAL_OK',
-                            content: 'ADDTICKET_PLEASE_FELLOW_OA',
-                            showCancel: true,
-                            title: 'ADDTICKET_FELLOW_OA',
-                            success: (result) => {
-                                if (result.confirm) {
-                                    wx.redirectTo({
-                                        url: '/pages/page/iframe?url=' + encodeURIComponent(app.globalData.urlApi + '/followOa'),
-                                    })
-                                } else {
-                                    wx.reLaunch({
-                                        url: '/subpackage/tickets/tickets'
-                                    })
-                                }
-                            }
-                        })
-                    }
+                wx.reLaunch({
+                    url: '/subpackage/tickets/tickets'
                 })
-
             })
         }
     },

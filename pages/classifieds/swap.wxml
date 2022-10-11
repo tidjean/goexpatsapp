@@ -45,7 +45,8 @@
                     <navigator url="/subpackage/messages/message?uid={{match.user.id}}"
                         class="cu-btn round light sm line-green cuIcon-message margin-right-xs">Discuss</navigator>
                 </view>
-                <view class="flex flex-sub flex-direction solid-right margin-sm" bindtap="swapAction" data-action="confirm">
+                <view class="flex flex-sub flex-direction solid-right margin-sm" bindtap="swapAction"
+                    data-action="confirm">
                     <button class="cu-btn round light sm line-blue cuIcon-check margin-right-xs">Done</button>
                 </view>
                 <view class="flex flex-sub flex-direction  margin-sm" bindtap="swapAction" data-action="decline">
