@@ -392,7 +392,7 @@
                     <button class="cu-btn round lines-blue " bindtap="getReference">Get infos</button>
                 </view>
                 <view class="separator"></view>
-                <view wx:if="{{s.id > 0}}">
+                <view>
                     <view class="cu-form-group">
                         <input type="text" value="{{s.readmoreWechat}}" placeholder="wechat article link"
                             bindinput="editWechatAd"></input>
