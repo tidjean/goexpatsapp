@@ -1,0 +1,8 @@
+<modal showModal="{{show}}" title="OAFOLLOW_MODAL_TITLE" noFooter>
+    <view slot="content" catchtap>
+        <image src="{{api}}goexpat-OA.jpg" show-menu-by-longpress></image>
+        <view class="text-left response">
+            <ln key="OAFOLLOW_TEXT"></ln>
+        </view>
+    </view>
+</modal>
