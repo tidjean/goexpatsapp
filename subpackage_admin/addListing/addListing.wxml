@@ -543,14 +543,14 @@
                 </view>
             </bulle>
 
-            <bulle title1="ADDLISTING_BULLE_SWAP" bindtap="onSwap">
+            <!-- <bulle title1="ADDLISTING_BULLE_SWAP" bindtap="onSwap">
                 <view class="cu-form-group">
                     <view class="title">
                         Do you want to exange your item?
                     </view>
                     <switch class="blue" value="{{ s.swap.activated || s.isSwap}}" bindchange="onChangeSwap"></switch>
                 </view>
-            </bulle>
+            </bulle> -->
         </view>
 
         <view wx:if="{{s.type == 'review'}}">

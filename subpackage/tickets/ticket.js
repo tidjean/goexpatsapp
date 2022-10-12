@@ -159,7 +159,7 @@ Page({
 
             if (ticket.isOwner) {
                 userService.isFellowingOfficialAccountPlus(function (r) {
-                    if (!r.fellowing) {
+                    if (!r.follow) {
                         that.setData({
                             showOAFollow: true
                         })

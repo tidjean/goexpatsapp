@@ -154,6 +154,8 @@ Page({
                     duration: 2000,
                     mask: false,
                 })
+                wx.removeStorageSync('user')
+                app.changeAPI(that.data.city)
             })
         } else {
             that.setData({
@@ -168,11 +170,13 @@ Page({
     onLoad: function () {
         var that = this
         user.getUser(function (userData) {
-            that.setData({
-                user: userData,
-                city: userData.city,
-                language: wx.getStorageSync('language')
-            })
+            if (user != null){
+                that.setData({
+                    user: userData,
+                    city: userData.city,
+                    language: wx.getStorageSync('language')
+                })
+            }
         })
     },
 
