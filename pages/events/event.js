@@ -17,6 +17,11 @@ Page({
         cardId: 0,
         shareCard: 0
     },
+    copyAddress() {
+        wx.setClipboardData({
+            data: this.data.event.jr_localaddress,
+        })
+    },
     copyTitle() {
         wx.setClipboardData({
             data: this.data.event.title,
@@ -114,16 +119,6 @@ Page({
             })
         })
     },
-    showmap: function () {
-        var that = this
-        wx.openLocation({
-            latitude: parseFloat(that.data.event.location.jr_latitude),
-            longitude: parseFloat(that.data.event.location.jr_longitude),
-            scale: 28,
-            name: that.data.event.location.name,
-            address: that.data.event.location.address
-        })
-    },
     GotoAddress: function (event) {
         var where = event.currentTarget.dataset.where;
         if (where == 'home') {
@@ -141,9 +136,15 @@ Page({
     },
     showmap: function () {
         var that = this
+        var longitude = that.data.event.location.jr_longitude
+        var latitude = that.data.event.location.jr_latitude
+        if (that.data.event.jr_latitude != '' && that.data.event.jr_longitude != '') {
+            longitude = that.data.event.jr_longitude
+            latitude = that.data.event.jr_latitude
+        }
         wx.openLocation({
-            latitude: parseFloat(that.data.event.location.jr_latitude),
-            longitude: parseFloat(that.data.event.location.jr_longitude),
+            latitude: parseFloat(latitude),
+            longitude: parseFloat(longitude),
             scale: 28,
             name: that.data.event.location.name,
             // address: that.data.event.location.address
@@ -190,10 +191,16 @@ Page({
                 if (res.data.success) {
                     var markers = [];
 
-                    if (typeof res.data.obj.location != 'undefined') {
+                    if (typeof res.data.obj.location != 'undefined' && res.data.obj.location.id > 0) {
                         markers.push({
                             longitude: res.data.obj.location.jr_longitude,
                             latitude: res.data.obj.location.jr_latitude,
+                            iconPath: '/pictures/infos_icons/here.png'
+                        })
+                    } else if (res.data.obj.jr_latitude && res.data.obj.jr_longitude) {
+                        markers.push({
+                            longitude: res.data.obj.jr_longitude,
+                            latitude: res.data.obj.jr_latitude,
                             iconPath: '/pictures/infos_icons/here.png'
                         })
                     }
@@ -211,6 +218,25 @@ Page({
                     }
 
                     app.loading(false)
+
+                    //test if owner and has locatiom
+                    if (that.data.event.owner && that.data.event.location.id == 0 && that.data.event.jr_localaddress == '') {
+                        app.showModal({
+                            cancelText: 'MODAL_NO',
+                            confirmText: 'MODAL_OK',
+                            content: 'EVENT_MODAL_YOU_DONT_HAVE_A_PLACE_EDIT',
+                            placeholderText: 'placeholderText',
+                            showCancel: true,
+                            title: 'EVENT_MODAL_NO_PLACE',
+                            success: (result) => {
+                                if (result.confirm) {
+                                    app.navigate2({
+                                        url: '/subpackage_admin/addListing/addListing?id=' + that.data.event.id
+                                    })
+                                }
+                            },
+                        })
+                    }
 
                     //GO TO COMMENT POSITION AFTER SHARE
                     that.getReview(() => {
@@ -237,9 +263,15 @@ Page({
     },
     didi: function () {
         var that = this
+        var longitude = that.data.event.location.jr_longitude
+        var latitude = that.data.event.location.jr_latitude
+        if (that.data.event.jr_latitude != '' && that.data.event.jr_longitude != '') {
+            longitude = that.data.event.jr_longitude
+            latitude = that.data.event.jr_latitude
+        }
         wx.navigateToMiniProgram({
             appId: 'wxaf35009675aa0b2a',
-            path: '/pages/index/index?tolat=' + that.data.event.location.jr_latitude + '&tolng=' + that.data.event.location.jr_longitude + '&channel=D7Wln'
+            path: '/pages/index/index?tolat=' + latitude + '&tolng=' + longitude + '&channel=D7Wln'
         })
     },
     planningGo: function () {
@@ -510,7 +542,9 @@ Page({
 
         if (that.data.shareCard != '' && that.data.shareCard != null) {
             path = that.data.shareCard.path
-            title = that.data.shareCard.title
+            if (that.data.shareCard.title != '') {
+                title = that.data.shareCard.title
+            }
             imageUrl = that.data.shareCard.image
         }
 

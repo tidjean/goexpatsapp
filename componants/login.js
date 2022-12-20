@@ -14,7 +14,7 @@ Component({
             type: String
         },
         quit: {
-            type:Boolean,
+            type: Boolean,
             default: false
         }
     },
@@ -24,7 +24,10 @@ Component({
      */
     data: {
         canIUseGetUserProfile: false,
-        showModal: false
+        showModal: false,
+        nickname: '',
+        step: 1,
+        avatarUrl: ''
     },
 
     /**
@@ -60,7 +63,7 @@ Component({
                     wx.setStorageSync('user', null)
                     userService.login(function (userData) {
                         d.userInfo.code = code
-                        if (userData == null || userData.account != 'registered'){
+                        if (userData == null || userData.account != 'registered') {
                             userService.createAccount(d.userInfo)
                         }
                     })
@@ -69,7 +72,6 @@ Component({
         },
         bindGetUserInfo: function (e) {
             app.loading()
-
             wx.setStorageSync('user', null)
 
             if (e.detail.userInfo) {
@@ -129,6 +131,43 @@ Component({
             this.setData({
                 contentD: str
             })
+        },
+        createProfile() {
+            var that = this
+            if (this.data.nickname == '') {
+                wx.showModal({
+                    confirmText: 'OK',
+                    content: 'LOGIN_ENTER_NICKNAME_MODAL',
+                    showCancel: false,
+                    title: 'ERROR_NO_NICKNAME'
+                })
+            } else {
+                app.loading()
+                var user = wx.getStorageSync('user') || null
+                var code = user.code
+
+                wx.setStorageSync('user', null)
+                var d = {
+                    nickName: that.data.nickname,
+                    avatarUrl: '',
+                    code
+                }
+                userService.createAccount(d)
+                that.setData({
+                    step: 2
+                })
+                app.loading(false)
+            }
+        },
+        changeNickname(e) {
+            let nickname = e.detail.value
+            this.setData({
+                nickname
+            })
+
+        },
+        onChooseAvatar(e) {
+            userService.saveAvatar(e.detail.avatarUrl)
         }
     },
     ready() {
@@ -138,5 +177,10 @@ Component({
                 canIUseGetUserProfile: true
             })
         }
+        let infos = wx.getSystemInfoSync()
+        var re = new RegExp(/\./g, 'g');
+        this.setData({
+            SDKVersion: infos.SDKVersion.replace(re, '')
+        })
     }
 })

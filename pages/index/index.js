@@ -1,4 +1,4 @@
-var user = require('../../services/user.js')
+var userService = require('../../services/user.js')
 var app = getApp()
 
 //index.js
@@ -80,7 +80,7 @@ Page({
             id: that.data.user.uid,
             city: that.data.newCity.api
         }
-        user.save(data, () => {
+        userService.save(data, () => {
             wx.showToast({
                 title: 'City changed',
                 duration: 2000,
@@ -169,7 +169,7 @@ Page({
                 url: '/subpackage_admin/scan/scan?id=' + path + '&api=' + api + '&option=' + scene[0],
             })
         } else {
-            user.getUser(function (userData) {
+            userService.getUser(function (userData) {
                 that.setData({
                     user: userData,
                     loading: false
@@ -224,7 +224,7 @@ Page({
                 }
             })
 
-            user.getArticlesUnread(nb => {
+            userService.getArticlesUnread(nb => {
                 that.setData({
                     nbArticle: nb
                 })
@@ -254,7 +254,7 @@ Page({
         })
     },
     onReady: function () {
-        // user.getUnreadNotification()
+        // userService.getUnreadNotification()
     },
     onReachBottom() {
         if (Object.keys(this.data.feed).length > 0 && this.data.loadingFeed == false) {
@@ -272,11 +272,15 @@ Page({
         var api = wx.getStorageSync('api')
         var path = '/pages/index/index?api=' + api.name
         var title = api.name + ' GoExpats'
-        var imageUrl = '';
+        var imageUrl = app.globalData.mediasUrl + api.image
 
         if (typeof that.data.shareCard == 'object') {
             path = that.data.shareCard.path
-            title = that.data.shareCard.title
+             if (that.data.shareCard.title != '') {
+                 if (that.data.shareCard.title != '') {
+                title = that.data.shareCard.title
+            }
+            }
             imageUrl = that.data.shareCard.image
         }
 

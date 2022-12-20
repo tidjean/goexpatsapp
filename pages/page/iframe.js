@@ -56,7 +56,10 @@ Page({
             languageService._t('GROUP_WEBVIEW_TITLE', res => {
                 this.setData({
                     url,
-                    title: res
+                    title: options.title
+                })
+                wx.setNavigationBarTitle({
+                    title: options.title
                 })
             })
         }

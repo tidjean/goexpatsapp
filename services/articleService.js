@@ -9,31 +9,10 @@ for (var i in objs) {
     }
 }
 
-function getReference(url, fnExec = () => {}) {
-    app.loading()
-    app.callApi({
-        url: 'article/getReference/',
-        data: {
-            url
-        },
-        method: 'POST',
-        success: function (res) {
-            app.loading(false)
-            if (res.data.success) {
-                app.loading(false)
-                fnExec(res.data.obj)
-            } else {
-                app.loading(false)
-                app.modalError(res.data.message)
-            }
-        }
-    })
-}
-
-function add(data, fnExec = ()=>{}){
+function add(data, fnExec = () => {}) {
     app.loading()
     var url = 'article/add/'
-    if (typeof data.id != 'undefined'){
+    if (typeof data.id != 'undefined') {
         url = 'article/edit/'
     }
     app.callApi({
@@ -63,7 +42,7 @@ function add(data, fnExec = ()=>{}){
     })
 }
 
-function generateQrcode(id, fnExec = () => {}){
+function generateQrcode(id, fnExec = () => {}) {
     app.loading()
     app.callApi({
         url: 'article/generateQrcode/?id=' + id,
@@ -80,7 +59,7 @@ function generateQrcode(id, fnExec = () => {}){
     })
 }
 
-function getMainTags(fnExec = ()=>{}){
+function getMainTags(fnExec = () => {}) {
     app.loading()
     app.callApi({
         url: 'article/getMainTags/',
@@ -97,7 +76,7 @@ function getMainTags(fnExec = ()=>{}){
     })
 }
 
-function getAllTags(fnExec = () => {}){
+function getAllTags(fnExec = () => {}) {
     app.loading()
     app.callApi({
         url: 'tag/getAll/',
@@ -112,13 +91,16 @@ function getAllTags(fnExec = () => {}){
             }
         }
     })
-} 
-function createTag(tag, fnExec = () => {}){
+}
+
+function createTag(tag, fnExec = () => {}) {
     app.loading()
     app.callApi({
         url: 'tag/createTag/',
         method: 'POST',
-        data:{tag},
+        data: {
+            tag
+        },
         success: function (res) {
             app.loading(false)
             if (res.data.success) {
@@ -130,11 +112,21 @@ function createTag(tag, fnExec = () => {}){
             }
         }
     })
-} 
+}
 
-module.exports.getReference = getReference
+function refresh(id, fnExec = function () {}) {
+    var data = {
+        object: 'article',
+        action: 'refresh',
+        extra: '?id=' + id,
+        fnExec
+    }
+    app.apiCall(data)
+}
+
 module.exports.add = add
 module.exports.getMainTags = getMainTags
 module.exports.getAllTags = getAllTags
 module.exports.createTag = createTag
 module.exports.generateQrcode = generateQrcode
+module.exports.refresh = refresh

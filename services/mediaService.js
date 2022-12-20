@@ -58,10 +58,40 @@ function addMedia(lid, rid, type, image, mediatype, fnExec = function () {}, mod
                 var data = JSON.parse(res.data)
                 if (data.success == false) {
                     app.modalError(data.message)
+                } else {
+                    fnExec(data)
                 }
             }
         })
         fnExec(upload1)
+    })
+}
+function addOneMedia(lid, rid, type, image, mediatype, fnExec = function () {}, moderation = 0) {
+    //send to the server
+    user.getUser(function (userData) {
+        var data = {
+            listing_id: lid,
+            review_id: rid,
+            type,
+            moderation,
+            mediatype
+        }
+
+        var api = wx.getStorageSync('api')
+        wx.uploadFile({
+            url: app.globalData.urlApi + 'media/add/?code=' + userData.wechatId + '&api=' + api.api,
+            filePath: image,
+            formData: data,
+            name: 'file',
+            success: function (res) {
+                var data = JSON.parse(res.data)
+                if (data.success == false) {
+                    app.modalError(data.message)
+                } else {
+                    fnExec(data)
+                }
+            }
+        })
     })
 }
 
@@ -156,5 +186,6 @@ function queueAddMedia(lid, rid, type, images, i, fnExec = function () {}, moder
 module.exports.deletedMedia = deletedMedia
 module.exports.approvedMedia = approvedMedia
 module.exports.addMedia = addMedia
+module.exports.addOneMedia = addOneMedia
 module.exports.addMediaTmp = addMediaTmp
 module.exports.queueAddMedia = queueAddMedia

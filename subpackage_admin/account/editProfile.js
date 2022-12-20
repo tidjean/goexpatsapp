@@ -1,5 +1,5 @@
 const languageService = require('../../services/languageService.js')
-var user = require('../../services/user.js')
+var userService = require('../../services/user.js')
 var app = getApp()
 
 Page({
@@ -25,41 +25,8 @@ Page({
             }
         ]
     },
-    chooseAvatar: function () {
-        var that = this
-        app.loading()
-        app.globalData.isChoosingImage = true
-
-        wx.chooseImage({
-            count: 1,
-            sizeType: ['original', 'compressed'],
-            sourceType: ['album', 'camera'],
-            success: function (res) {
-            var api = wx.getStorageSync('api')
-            app.globalData.isChoosingImage = false
-                var tempFilePaths = res.tempFilePaths
-                wx.uploadFile({
-                    url: app.globalData.urlApi + 'user/uploadImage/?code=' + that.data.user.wechatId + '&api=' + api.api,
-                    filePath: tempFilePaths[0],
-                    name: 'file',
-                    formData: {
-                        'code': that.data.user.wechatId,
-                    },
-                    data: {
-                        code: that.data.user.wechatId,
-                    },
-                    complete: function () {
-                        user.login(function () {
-                            app.refresh()
-                        })
-                    }
-                })
-            },
-            fail: function (res) {},
-            complete: function (res) {
-                app.loading(false)
-            },
-        })
+    onChooseAvatar(e) {
+        userService.saveAvatar(e.detail.avatarUrl)
     },
     showEditName: function () {
         if (this.data.edit) {
@@ -96,13 +63,13 @@ Page({
             code: that.data.user.wechatId
         }
 
-        user.save(data, () => {
+        userService.save(data, () => {
             wx.showToast({
                 title: 'Saved!',
                 icon: 'success',
                 duration: 2000
             })
-            user.login(function (userData) {
+            userService.login(function (userData) {
                 that.setData({
                     user: userData
                 })
@@ -144,7 +111,7 @@ Page({
                 city: that.data.city
             }
             that.data.user.cityDisplay = that.data.city.charAt(0).toUpperCase() + that.data.city.slice(1)
-            user.save(data, () => {
+            userService.save(data, () => {
                 that.setData({
                     user: that.data.user,
                     showModalCitiesV: false
@@ -169,8 +136,8 @@ Page({
     },
     onLoad: function () {
         var that = this
-        user.getUser(function (userData) {
-            if (user != null){
+        userService.getUser(function (userData) {
+            if (userData != null){
                 that.setData({
                     user: userData,
                     city: userData.city,

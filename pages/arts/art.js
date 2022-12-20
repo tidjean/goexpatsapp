@@ -18,6 +18,9 @@ Page({
             data: this.data.article.title,
         })
     },
+    refresh() {
+
+    },
     delete: function () {
         var that = this
         app.showModal({
@@ -155,7 +158,6 @@ Page({
                 })
             }
         })
-
     },
 
     collapse() {
@@ -203,6 +205,13 @@ Page({
             fnExec()
         })
         that.collapse()
+    },
+    refresh() {
+        articleService.refresh(this.data.article.id, () => {
+            wx.showToast({
+                title: 'success',
+            })
+        })
     },
     onLoad: function (options) {
         var that = this
@@ -291,7 +300,9 @@ Page({
 
         if (that.data.shareCard != '' && that.data.shareCard != null) {
             path = that.data.shareCard.path
-            title = that.data.shareCard.title
+            if (that.data.shareCard.title != '') {
+                title = that.data.shareCard.title
+            }
             imageUrl = that.data.shareCard.image
         }
 

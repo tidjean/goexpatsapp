@@ -122,6 +122,11 @@
                         <text class="cuIcon-shop text-blue"></text>{{event.location.name }}
                     </view>
                 </view>
+                <view class="cu-item arrow" wx:elif="{{event.jr_localaddress }}" bindtap="copyAddress">
+                    <view class="content break-all">
+                        <text class="cuIcon-shop text-blue"></text>{{event.jr_localaddress }}
+                    </view>
+                </view>
 
                 <view wx:if="{{event.date}}" class="cu-item">
                     <view class="content">
@@ -223,6 +228,28 @@
                 </view>
             </bulle>
 
+            
+            <bulle wx:if="{{event.jr_longitude && event.jr_latitude}}" padding="{{false}}"
+                title1="ADDLISTING_EVENT_LOCATION">
+                <view>
+                    <view class="mapLive" bindtap='showmap'>
+                        <map style="width:100%;" longitude="{{event.jr_longitude}}"
+                            latitude="{{event.jr_latitude}}" markers="{{markers}}">
+                        </map>
+                    </view>
+                    <view class="text-center">
+                        <button class="mapButton" bindtap='showmap'>
+                            <image src='/pictures/buttons/map.png'></image>
+                            <ln key="COMMON_OPEN_MAP"></ln>
+                        </button>
+                        <button class='didi' catchtap='didi'>
+                            <image src='/pictures/buttons/didi.png'></image>
+                            <ln key="COMMON_CALL_DIDI"></ln>
+                        </button>
+                    </view>
+                </view>
+            </bulle>
+
             <bulle title1="EVENT_BOOKING_INFOS"
                 wx:if="{{event.contact_name || event.contact_tel || event.contact_email || event.contact_wechat || event.contact_web}}">
 
@@ -260,6 +287,7 @@
                 </view>
             </bulle>
 
+            
             <bulle padding title1="COMMON_DESCRIPTION" wx:if='{{event.introtext}}'>
                 <view class="desc_summary {{collapse}}">
                     <view class="overlay_desc"></view>

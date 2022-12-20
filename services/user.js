@@ -73,7 +73,7 @@ function login(fnExec = function () {}) {
                     if (api != null && typeof api.id != 'undefined') {
                         api = api.api
                     }
-                    data.dontask  =  wx.getStorageSync('askAgain')
+                    data.dontask = wx.getStorageSync('askAgain')
                     wx.request({
                         url: app.globalData.urlApi + 'user/get/?session=' + session + '&api=' + api,
                         method: 'POST',
@@ -239,10 +239,8 @@ function checkUser(userData, fnExec = function () {}) {
         fnExec(user)
     }
 
-    
     const dontask = wx.getStorageSync('askAgain')
-    console.log(dontask,  userData['dontask'])
-    if (dontask == 0 || dontask == null && userData['dontask'] == 1){
+    if (dontask == 0 || dontask == null && userData['dontask'] == 1) {
         wx.setStorageSync('askAgain', true)
     }
 }
@@ -311,21 +309,12 @@ function createAccount(userData) {
                         wx.showToast({
                             title: 'Success!',
                             icon: 'success',
-                            duration: 2000,
-                            success: function () {
-                                login(() => {
-                                    var page = getCurrentPages()[getCurrentPages().length - 1]
-                                    var url = '/' + page.route + '?'
-                                    for (var o in page.options) {
-                                        url += o + '=' + page.options[o] + '&'
-                                    }
-
-                                    wx.redirectTo({
-                                        url,
-                                    })
-                                })
-                            }
+                            duration: 2000
                         })
+                        var u = wx.getStorageSync('user') || {}
+                        u.code = res.data.obj.code
+                        u.wechatId = res.data.obj.code
+                        wx.setStorageSync('user', u)
                     } else {
                         app.modalError(res.data.message)
                     }
@@ -556,20 +545,23 @@ function getArticlesUnread(fnExec = () => {}) {
 
 function showMikeModal() {
     var api = wx.getStorageSync('api')
-    app.showModal({
-        confirmText: 'MODAL_OK',
-        content: 'MODAL_ACCOUNT_BLACLISTED',
-        showCancel: false,
-        title: 'MODAL_ERROR',
-        success: () => {
-            wx.previewImage({
-                urls: [app.globalData.mediasUrl + 'mike_' + api.api + '.png']
-            })
-        },
+    user = getUser(user => {
+        app.showModal({
+            confirmText: 'MODAL_OK',
+            content: 'MODAL_ACCOUNT_BLACLISTED',
+            extra: " id:" + user.uid,
+            showCancel: false,
+            title: 'MODAL_ERROR',
+            success: () => {
+                wx.previewImage({
+                    urls: [app.globalData.mediasUrl + 'mike_' + api.api + '.png']
+                })
+            },
+        })
     })
 }
 
-function isFellowingOfficialAccountPlus(fnExec = () => {}){
+function isFellowingOfficialAccountPlus(fnExec = () => {}) {
     app.callApi({
         url: 'user/isFellowingOfficialAccountPlus',
         success: function (res) {
@@ -577,6 +569,25 @@ function isFellowingOfficialAccountPlus(fnExec = () => {}){
             fnExec(res.data.obj)
         }
     })
+}
+
+function saveAvatar(img) {
+    app.loading()
+    var data = {
+        object: 'user',
+        action: 'saveAvatar',
+        method: 'POST',
+        data: {
+            img
+        },
+        fnExec: () => {
+            wx.removeStorageSync('user')
+            app.refresh()
+            app.loading(false)
+            login()
+        }
+    }
+    app.apiCall(data)
 }
 
 module.exports.getUser = getUser
@@ -598,3 +609,4 @@ module.exports.isMikeFriend = isMikeFriend
 module.exports.getArticlesUnread = getArticlesUnread
 module.exports.showMikeModal = showMikeModal
 module.exports.isFellowingOfficialAccountPlus = isFellowingOfficialAccountPlus
+module.exports.saveAvatar = saveAvatar

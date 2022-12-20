@@ -26,6 +26,7 @@ Page({
         showCalendar: false,
         forceCharity: false,
         api: '',
+        showPinModal: false,
         ln: {
             title: "ADDLISTING_TITLE",
             content: "ADDLISTING_CONTENT",
@@ -104,7 +105,7 @@ Page({
                             s.jr_timeend3 = ''
                             s.jr_repeatingdays = ''
                             break;
-                            case 'yes':
+                        case 'yes':
                             s.jr_day2 = s.jr_day2.replace(/\//g, '-')
                             s.jr_day3 = s.jr_day3.replace(/\//g, '-')
                             s.jr_repeatingdays = ''
@@ -116,7 +117,7 @@ Page({
                             s.jr_day3 = ''
                             s.jr_timestart3 = ''
                             s.jr_timeend3 = ''
-                    s.jr_repeatingdays = s.jr_repeatingdays.replace(/\//g, '-')
+                            s.jr_repeatingdays = s.jr_repeatingdays.replace(/\//g, '-')
                             break;
                         default:
                             break;
@@ -285,7 +286,8 @@ Page({
             showbackground: false,
             displayContent: false,
             showCalendar: false,
-            focus: false
+            focus: false,
+            showPinModal: false
         })
     },
     /**
@@ -603,18 +605,17 @@ Page({
 
         if (key == 'physical-store') {
             userService.getUser(function (user) {
-                if (typeof that.data.map == 'undefined') {
+                if (typeof that.data.map == 'undefined' || typeof that.data.map.lat == 'undefined' || typeof that.data.map.long == 'undefined') {
                     var lat
                     var long
                     if (typeof user.location == 'undefined' || user.location.errMsg != 'getLocation:ok') {
                         var api = wx.getStorageSync('api')
-                        lat = api.lat
-                        long = api.long
+                        lat = api.latitude
+                        long = api.longitude
                     } else {
                         lat = user.location.latitude
                         long = user.location.longitude
                     }
-
                     that.setData({
                         map: {
                             lat,
@@ -633,7 +634,7 @@ Page({
         var that = this
         var s = wx.getStorageSync('dataPost')
         var ctx = wx.createMapContext('map')
-        if (e.type == 'end' && that.data.showMap) {
+        if (e.type == 'end' && (that.data.showMap || that.data.showPinModal)) {
             ctx.getCenterLocation({
                 success: function (loc) {
                     s.location = {
@@ -741,7 +742,7 @@ Page({
                     }
                     if (date.length > 2) {
                         s.jr_day3 = dates[2]
-                    }else {
+                    } else {
                         s.jr_day3 = ''
                     }
                 }
@@ -760,7 +761,7 @@ Page({
                     date.forEach(element => {
                         dates.push(parseDate(element))
                     });
-                    
+
                     dates.sort()
                     s.jr_eventday = parseDate(dates[0])
                     s.jr_repeatingdays = parseDate(dates[1])
@@ -777,6 +778,7 @@ Page({
         var that = this
         var defaultDate = []
         var s = that.data.s
+        app.loading()
         if (s.jr_eventday) {
             var d1 = new Date(s.jr_eventday.replace(/\-/g, '/'))
 
@@ -814,6 +816,7 @@ Page({
             showCalendar: true,
             defaultDate
         })
+        app.loading(false)
     },
 
     ////////EDITOR
@@ -988,9 +991,8 @@ Page({
         that.onClose()
     },
     createPlace() {
-        app.navigate2({
-            url: "/subpackage_admin/addListing/addListing?type=place"
-        })
+        wx.setStorageSync('addPlace', true)
+        this.onClose()
     },
     editWechatAd(e) {
         var s = wx.getStorageSync('dataPost')
@@ -1003,7 +1005,7 @@ Page({
     getWechatAd() {
         var that = this
         var s = wx.getStorageSync('dataPost')
-        articleService.getReference(that.data.s.readmoreWechat, data => {
+        listingService.getReference(that.data.s.readmoreWechat, data => {
             s.title = data.title
             s.introtext = data.introtext
             that.data.medias = [data.image]
@@ -1055,6 +1057,56 @@ Page({
             s
         })
         wx.setStorageSync('dataPost', s)
+    },
+    pin() {
+        var that = this
+        that.onClose()
+        var s = wx.getStorageSync('dataPost')
+        s.ref = {
+            id: null,
+            title: that.data.s.jr_localaddress
+        }
+        s.jr_eventlocation = 0
+        wx.setStorageSync('dataPost', s)
+        that.setData({
+            s
+        })
+
+        if (s.jr_latitude && s.jr_longitude) {
+            that.setData({
+                map: {
+                    lat: s.jr_latitude,
+                    long: s.jr_longitude,
+                    scale: 18
+                }
+            })
+        } else {
+            userService.getUser(function (user) {
+                if (typeof that.data.map == 'undefined' || typeof that.data.map.lat == 'undefined' || typeof that.data.map.long == 'undefined') {
+                    var lat
+                    var long
+                    if (typeof user.location == 'undefined' || user.location.errMsg != 'getLocation:ok') {
+                        var api = wx.getStorageSync('api')
+                        lat = api.latitude
+                        long = api.longitude
+                    } else {
+                        lat = user.location.latitude
+                        long = user.location.longitude
+                    }
+                    that.setData({
+                        map: {
+                            lat,
+                            long,
+                            scale: 18
+                        }
+                    })
+                }
+            })
+        }
+
+        that.setData({
+            showPinModal: true
+        })
     },
     onLoad: function (options) {
         var that = this
@@ -1129,7 +1181,10 @@ Page({
                                         })
                                     }
                                 } else if (typeof options != 'undefined' && (options.type == 'place' || s.type == 'place')) {
-
+                                    if (typeof options.event_id != undefined) {
+                                        s.event_id = options.event_id
+                                        wx.setStorageSync('dataPost', s)
+                                    }
                                     placeService.getTags(tags => {
                                         var s = wx.getStorageSync('dataPost')
 
@@ -1239,6 +1294,11 @@ Page({
                                 })
                             })
                         }
+                        wx.setStorageSync('dataPost', s)
+                    }
+
+                    if (typeof options.event_id != undefined) {
+                        s.event_id = options.event_id
                         wx.setStorageSync('dataPost', s)
                     }
 

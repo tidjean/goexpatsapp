@@ -1,4 +1,5 @@
 const app = getApp()
+var userService = require('../../services/user')
 
 Component({
     /**
@@ -93,7 +94,7 @@ Component({
                 duration: 2000
             })
         },
-        share() {
+        share(img) {
             var that = this
             var page = getCurrentPages()[getCurrentPages().length - 1]
             var img = ''
@@ -103,7 +104,7 @@ Component({
                 }
             });
 
-            if (img == ''){
+            if (img == '') {
                 img = app.globalData.urlApi + '/api//dist/pictures/defaultPicture.png'
             }
             page.setData({
@@ -116,6 +117,46 @@ Component({
 
             this.setData({
                 modalShare: true
+            })
+        },
+        shareNewImage() {
+            var that = this
+            wx.chooseMedia({
+                count: 1,
+                mediaType: ['image'],
+                sizeType: ['original', 'compressed'],
+                sourceType: ['album'],
+                success: (file) => {
+                    var mediaService = require('../../services/mediaService.js')
+                    var src = file.tempFiles[0].tempFilePath
+
+                    mediaService.addOneMedia(0, 0, 'listing', src, 'photo', (res) => {
+                        app.loading(false)
+                        var page = getCurrentPages()[getCurrentPages().length - 1]
+                        var img = res.obj.path
+
+                        if (that.data.isCard) {
+                            page.setData({
+                                shareCard: {
+                                    path: that.data.card.path,
+                                    title: that.data.card.title,
+                                    image: img
+                                }
+                            })
+                        } else {
+                            page.setData({
+                                shareCard: {
+                                    path: app.getPath(),
+                                    title: '',
+                                    image: img
+                                }
+                            })
+                        }
+                        this.setData({
+                            modalShare: true
+                        })
+                    }, 1)
+                }
             })
         }
     },
@@ -132,6 +173,12 @@ Component({
 
             })
         }
+
+        userService.getUser(user => {
+            that.setData({
+                isAdmin: user.isAdmin
+            })
+        })
 
         if (!that.data.card.isCard) {
             //test if we are in a listing page

@@ -78,7 +78,7 @@
                 <ln class="" key="MENU_TICKETS"></ln>
             </navigator>
         </scroll-view>
-
+          
         <view class="cu-list menu-avatar" bindtap="goFellow">
             <view class="cu-item bg-black">
                 <view class="cu-avatar round lg" wx:if="{{base}}"

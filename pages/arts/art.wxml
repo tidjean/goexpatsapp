@@ -165,6 +165,12 @@
                      <ln class="text-gray" key="COMMON_EDIT"></ln>
                  </view>
              </navigator>
+             <view class="cu-item arrow" catchtap="refresh">
+                 <view class="content">
+                     <text class="cuIcon-refresh text-blue"></text>
+                     <ln class="text-gray" key="ARTICLE_REPUBLISH"></ln>
+                 </view>
+             </view>
              <view class="cu-item arrow" catchtap="delete">
                  <view class="content">
                      <text class="cuIcon-delete text-blue"></text>

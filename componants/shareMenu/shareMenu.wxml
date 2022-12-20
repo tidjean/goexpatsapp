@@ -6,10 +6,16 @@
                     <text class="cuIcon-share text-green"></text>
                     <ln class="text-grey" key="MENU_SHARE_WITH_FRIENDS"></ln>
                 </view>
-            </button>
+            </button> 
             <button class="cu-item arrow btnShare text-left" open-type="share" wx:else="{{card.isCard}}">
                 <view class="content">
                     <text class="cuIcon-share text-green"></text>
+                    <ln class="text-grey" key="MENU_SHARE_WITH_FRIENDS"></ln>
+                </view>
+            </button>
+            <button class="cu-item arrow btnShare" catchtap="shareNewImage" wx:if="{{isAdmin}}">
+                <view class="content text-left">
+                    <text class="cuIcon-picfill text-green"></text>
                     <ln class="text-grey" key="MENU_SHARE_WITH_FRIENDS"></ln>
                 </view>
             </button>

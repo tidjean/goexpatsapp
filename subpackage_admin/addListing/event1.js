@@ -35,17 +35,30 @@ Page({
             tmplIds,
             complete: function () {
                 var s = wx.getStorageSync('dataPost')
+                const addPlace = wx.getStorageSync('addPlace')
                 if (typeof s.id != 'undefined' && s.id > 0) {
                     eventService.edit(() => {
-                        wx.reLaunch({
-                            url: '/subpackage_admin/addListing/marketing?type=event&id=' + s.id
-                        })
+                        if (addPlace) {
+                            wx.reLaunch({
+                                url: '/subpackage_admin/addListing/addListing?type=place&event_id=' + s.id
+                            })
+                        } else {
+                            wx.reLaunch({
+                                url: '/subpackage_admin/addListing/marketing?type=event&id=' + s.id
+                            })
+                        }
                     })
                 } else {
                     eventService.add((r) => {
-                        wx.reLaunch({
-                            url: '/subpackage_admin/addListing/marketing?type=event&id=' + r.obj.id
-                        })
+                        if (addPlace) {
+                            wx.reLaunch({
+                                url: '/subpackage_admin/addListing/addListing?type=place&event_id=' + r.obj.id
+                            })
+                        } else {
+                            wx.reLaunch({
+                                url: '/subpackage_admin/addListing/marketing?type=event&id=' + r.obj.id
+                            })
+                        }
                     })
                 }
             }

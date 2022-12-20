@@ -143,6 +143,28 @@ function getReviews(id, fnExec = function () {}) {
     })
 }
 
+
+function getReference(url, fnExec = () => {}) {
+    app.loading()
+    app.callApi({
+        url: 'listing/getReference/',
+        data: {
+            url
+        },
+        method: 'POST',
+        success: function (res) {
+            app.loading(false)
+            if (res.data.success) {
+                app.loading(false)
+                fnExec(res.data.obj)
+            } else {
+                app.loading(false)
+                app.modalError(res.data.message)
+            }
+        }
+    })
+}
+
 module.exports.get = get
 module.exports.getModeration = getModeration
 module.exports.claim = claim
@@ -152,3 +174,4 @@ module.exports.search = search
 module.exports.getStats = getStats
 module.exports.publish = publish
 module.exports.getReviews = getReviews
+module.exports.getReference = getReference

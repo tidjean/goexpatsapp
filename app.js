@@ -2,9 +2,9 @@
 App({
     onLaunch: function (l) {
         //load the cloud
-        wx.cloud.init({
-            env: 'cloud1-5g21jdhja55d9a7c'
-        })
+        // wx.cloud.init({
+        //     env: 'cloud1-5g21jdhja55d9a7c'
+        // })
 
         if (wx.canIUse('getUpdateManager')) {
             const updateManager = wx.getUpdateManager()
@@ -282,6 +282,9 @@ App({
         this.ln([params.title, params.content, params.cancelText, params.confirmText], strs => {
             params.title = strs[0]
             params.content = strs[1]
+            if (typeof params.extra == 'string') {
+                params.content += params.extra
+            }
             params.cancelText = strs[2]
             params.confirmText = strs[3]
             wx.showModal(params)
@@ -397,21 +400,6 @@ App({
                 if (options.api == 'false') {
                     options.api = 'tianjin'
                 }
-
-                var data = {
-                    object: 'content',
-                    action: 'getCities',
-                    fnExec: res => {
-                        var path = app.getPath(options.api)
-
-                        res.forEach(element => {
-                            if (element.api == options.api) {
-                                app.changeAPI(element, path)
-                            }
-                        });
-                    }
-                }
-                app.apiCall(data)
             }
         }
         setTimeout(() => {

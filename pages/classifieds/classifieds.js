@@ -172,7 +172,9 @@ Page({
 
         if (typeof that.data.shareCard == 'object') {
             path = that.data.shareCard.path
-            title = that.data.shareCard.title
+             if (that.data.shareCard.title != '') {
+                title = that.data.shareCard.title
+            }
             imageUrl = that.data.shareCard.image
         }
 
