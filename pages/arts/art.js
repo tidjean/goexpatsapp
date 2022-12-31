@@ -110,6 +110,7 @@ Page({
         app.navigate2({
             url: '../page/iframe?url=' + url + '&title=' + this.data.article.title
         })
+        articleService.addReadmoreLog(this.data.article.id)
     },
     manage() {
         var that = this
@@ -181,6 +182,7 @@ Page({
         that.setData({
             collapse: ''
         })
+        articleService.addReadmoreLog(this.data.article.id)
     },
     share() {
         var cu = this.selectComponent('#cu-custom')

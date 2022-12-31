@@ -1,6 +1,7 @@
 <view class="bg-white padding-top-sm solid-bottom padding-bottom-sm" wx:if="{{t1}}">
     <view class="title1 text-grey">
-        {{t1}}
+        <text>{{t1}}</text>
+        <text wx:if="{{mandatory}}" class="mandatoryBulle">*</text>
     </view>
     <view class="title2 text-gray" wx:if="{{t2}}">
         {{t2}}

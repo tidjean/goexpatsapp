@@ -34,7 +34,8 @@
                         </navigator>
                     </view>
                     <view class="text-gray text-sm flex justify-between">
-                        <van-rate value="{{ art.user_rating }}" wx:if="{{art.user_rating > 0.0}}" disabled-color="#fbbd08" disabled/>
+                        <van-rate value="{{ art.user_rating_png }}" wx:if="{{art.user_rating > 0.0}}"
+                            disabled-color="#fbbd08" disabled allow-half />
                     </view>
                     <view class="text-gray text-sm controls">
                         <text class="text-blue cuIcon-appreciatefill margin-lr-xs" wx:if="{{art.likes >0}}">
@@ -45,6 +46,11 @@
                         </text>
                         <button class="cu-btn cuIcon-share margin-left-xs text-blue" catchtap="share">
                         </button>
+                        <button wx:if="{{vote.id > 0}}"
+                            class="cu-btn cuIcon-selection margin-left-xs {{vote.myvote.listing_id == art.id?'bg-blue':'text-blue'}}"
+                            catchtap="voteFn">
+                        </button>
+
                     </view>
                 </view>
             </view>

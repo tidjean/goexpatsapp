@@ -46,7 +46,8 @@
             <view class="titleGo" wx:if="{{!sticky}}" bindtap="copyTitle">
                 <text>{{place.title}}</text>
             </view>
-            <view class="titleSticky" style="height:{{customBar}}px;line-height:{{customBar}}px;" bindtap="copyTitle" wx:else>
+            <view class="titleSticky" style="height:{{customBar}}px;line-height:{{customBar}}px;" bindtap="copyTitle"
+                wx:else>
                 <text>{{place.title}}</text>
             </view>
             <view class="flex text-center text-grey bg-white padding-tb solid-bottom">
@@ -108,7 +109,8 @@
 
         <bulle>
             <view class="text-center" wx:if="{{place.user_rating > 0}}" bindtap="goreviews">
-                <van-rate value="{{ place.user_rating }}" wx:if="{{place.user_rating > 0.0}}" disabled-color="#fbbd08" disabled/>
+                <van-rate value="{{ place.user_rating }}" wx:if="{{place.user_rating > 0.0}}" disabled-color="#fbbd08"
+                    disabled />
                 <text class="text-sm padding-left-sm">{{place.user_rating}}/5</text>
             </view>
             <van-divider />
@@ -169,7 +171,45 @@
                     </view>
                 </view>
                 <van-divider wx:if="{{place.average_price}}" />
+
+
+                <view class="flex p-xs margin-bottom-sm mb-sm">
+                    <view class="flex-sub padding-left">
+                        <ln key="PLACE_WIFI"></ln>
+                    </view>
+                    <view class="flex-twice">
+                        <view class="infos" wx:if="{{place.wifi}}">
+                            <button class="cu-btn round lines-blue" bindtap="connectWifi">
+                                <ln key="PLACE_CONNECT_WIFI" />
+                            </button>
+                            <button class="cu-btn round bg-blue cuIcon-edit margin-left" wx:if="{{place.owner || user.isAdmin}}" bindtap="insertWifi"></button>
+                        </view>
+                        <view class="infos" wx:else>
+                            <button class="cu-btn round lines-blue" bindtap="insertWifi">
+                                <ln key="PLACE_CONNECT_WIFI_INSERT" />
+                            </button>
+                        </view>
+                    </view>
+                </view>
+                <van-divider />
+                
+                <view class="flex p-xs margin-bottom-sm mb-sm" wx:if="{{place.votes.id > 0}}">
+                    <view class="flex-sub padding-left">
+                        <ln key="PLACE_VOTE_TITLE"></ln>
+                        <text>
+                            {{place.votes.title}}
+                        </text>
+                    </view>
+                    <view class="flex-twice">
+                        <button class="cu-btn cuIcon-selection margin-left-xs {{place.votes.myvote.listing_id == place.id?'bg-blue':'text-blue'}}"
+                            catchtap="voteFn">
+                            <ln key="PLACE_VOTE_BUTTON"></ln>
+                        </button>
+                    </view>
+                </view>
+                <van-divider />
             </view>
+
 
             <view class="text-center " wx:if="{{!place.owner}}">
                 <claim lid="{{place.id}}"></claim>
@@ -426,5 +466,32 @@
                 </view>
             </view>
         </view>
+    </view>
+</modal>
+
+<modal showModal="{{modalWifi}}" title="MODAL_PLACE_ADDWIFI_TITLE" noFooter>
+    <view slot="content">
+        <form bindsubmit="addWifi" catchtap class="text-left">
+            <view class="cu-form-group" bindtap="showCategories">
+                <view class="title">
+                    <ln wx:if="{{wifiSelectedIndex == -1}}" key="PLACE_SELECT_SSID" />
+                    <text wx:else>{{wifiList[wifiSelectedIndex]}}</text>
+                </view>
+                <picker name="ssid" value="{{wifiSelectedIndex}}" range="{{wifiList}}" bindchange="wifiPickerChange">
+                    <view class="picker">
+                        <ln wx:if="{{wifiSelectedIndex == -1}}" key="COMMON_SELECT" />
+                        <ln wx:else key="COMMON_CHANGE" />
+                    </view>
+                </picker>
+                +
+            </view>
+            <view class="cu-form-group" bindtap="showCategories">
+                <input placeholder="{{ln.PLACE_WIFI_PASSWORD}}" type="password" name="password"
+                    value="{{catName}}"></input>
+            </view>
+            <button class="cu-btn bg-blue margin-top" form-type="submit" catchtap>
+                <ln key="MODAL_PLACE_CONNECT_&_SAVE_WIFI"></ln>
+            </button>
+        </form>
     </view>
 </modal>

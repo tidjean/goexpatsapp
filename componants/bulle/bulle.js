@@ -26,6 +26,10 @@ Component({
         nospace: {
             type: Boolean,
             value: false
+        },
+        mandatory: {
+            type: Boolean,
+            value: false
         }
     },
 

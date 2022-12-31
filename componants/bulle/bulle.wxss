@@ -3,10 +3,17 @@
 .title1 {
     padding-left: 15px;
 }
+
 .title2 {
     font-size: 11px;
     padding-bottom: 5px;
     padding-left: 15px;
+}
+
+.mandatoryBulle {
+    position: relative;
+    top: -3px;
+    color: var(--red);
 }
 
 .bulle {
@@ -17,6 +24,7 @@
 .padding {
     padding: 10px;
 }
+
 /* .bullenopadding {
     padding: 0px;
 } */

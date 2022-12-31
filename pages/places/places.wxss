@@ -27,10 +27,6 @@
         margin: auto;
 }
 
-.placeholder {
-        color: gray;
-}
-
 form input {
         width: calc(100% - 37px);
         padding-left: 10px;

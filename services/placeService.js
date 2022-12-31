@@ -1,5 +1,6 @@
 var app = getApp()
 var listingService = require('./listingService.js')
+var userService = require('./user.js')
 
 var objs = Object.getOwnPropertyNames(listingService)
 for (var i in objs) {
@@ -99,7 +100,7 @@ function edit(fnExec = function () {}) {
     })
 }
 
-function getMarkers(dataMarker, fnExec = function () {}) {
+function getMarkers(dataMarker, fnExec = () => {}) {
     app.callApi({
         url: 'place/getMarkers/',
         data: dataMarker,
@@ -116,9 +117,77 @@ function getMarkers(dataMarker, fnExec = function () {}) {
     })
 }
 
+function saveWifi(lid, ssid, password, fnExec = () => {}) {
+    var data = {
+        object: 'place',
+        action: 'saveWifi',
+        method: "POST",
+        data: {
+            lid,
+            ssid,
+            password
+        },
+        fnExec
+    }
+    app.apiCall(data)
+}
+
+
+function vote(lid, mid) {
+    app.loading()
+    var data = {
+        listing_id: lid,
+        master_id: mid
+    }
+
+    userService.getUser(function (userData) {
+        if (userData.account == 'noregistered' || userData.account == 'noPermission') {
+            app.showModal({
+                title: 'MODAL_NEED_REGISTER',
+                content: 'MODAL_CREATE_ACCOUNT_TO_VOTE',
+                showCancel: true,
+                cancelText: "MODAL_NO",
+                confirmText: "MODAL_OK",
+                success: function (res) {
+                    if (res.confirm) {
+                        app.navigate2({
+                            url: '/subpackage_admin/account/account',
+                        })
+                    }
+                },
+            })
+        } else {
+            app.callApi({
+                url: 'place/vote/',
+                data: data,
+                method: 'POST',
+                success: function (res) {
+                    if (res.data.success) {
+                        app.showModal({
+                            title: 'MODAL_THANK_YOU',
+                            content: 'MODAL_THANK_YOU_FOR_YOUR_VOTE',
+                            confirmText: 'MODAL_OK',
+                            showCancel: false,
+                            complete: function () {
+                                app.refresh()
+                            },
+                        })
+                    } else {
+                        app.modalError(res.data.message)
+                    }
+                },
+                complete: function () {
+                    app.loading(false)
+                },
+            })
+        }
+    })
+}
 module.exports.getPlace = getPlace
 module.exports.getTags = getTags
 module.exports.getAddressFromGeo = getAddressFromGeo
 module.exports.add = add
 module.exports.edit = edit
 module.exports.getMarkers = getMarkers
+module.exports.saveWifi = saveWifi
+module.exports.vote = vote

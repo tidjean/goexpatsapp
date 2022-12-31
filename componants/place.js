@@ -1,6 +1,7 @@
 // componants/place.js
 var userService = require('../services/user.js')
 var listingService = require('../services/listingService.js')
+var placeService = require('../services/placeService.js')
 var app = getApp()
 
 Component({
@@ -17,13 +18,16 @@ Component({
             type: Boolean,
             value: false
         },
+        vote: {
+            type: Object,
+            value: false
+        }
     },
 
     /**
      * Component initial data
      */
     data: {
-        vote: {},
         showShareMenu: false,
         user: {},
         card: {
@@ -59,57 +63,8 @@ Component({
                 urls: urls // 需要预览的图片http链接列表 
             })
         },
-        vote: function (event) {
-            var data = {
-                listing_id: event.currentTarget.dataset.id,
-                master_id: this.data.vote.id
-            }
-            userService.getUser(function (userData) {
-
-                if (userData.account == 'noregistered' || userData.account == 'noPermission') {
-                    app.showModal({
-                        title: 'MODAL_NEED_REGISTER',
-                        content: 'MODAL_CREATE_ACCOUNT_TO_VOTE',
-                        showCancel: true,
-                        cancelText: "MODAL_NO",
-                        confirmText: "MODAL_OK",
-                        success: function (res) {
-                            if (res.confirm) {
-                                app.navigate2({
-                                    url: '/subpackage_admin/account/account',
-                                })
-                            }
-                        },
-                    })
-                } else {
-                    app.loading(false)
-                    app.callApi({
-                        url: 'place/vote/?code=' + userData.wechatId,
-                        data: data,
-                        method: 'POST',
-                        success: function (res) {
-                            if (res.data.success) {
-                                app.showModal({
-                                    title: 'MODAL_THANK_YOU',
-                                    content: 'MODAL_THANK_YOU_FOR_YOUR_VOTE',
-                                    confirmText: 'MODAL_OK',
-                                    showCancel: false,
-                                    complete: function () {
-                                        app.navigate2({
-                                            url: '/pages/places/place?id=' + event.currentTarget.dataset.id
-                                        })
-                                    },
-                                })
-                            } else {
-                                modalError(res.data.message)
-                            }
-                        },
-                        complete: function () {
-                            app.loading(false)
-                        },
-                    })
-                }
-            })
+        voteFn: function () {
+            placeService.vote(this.data.art.id, this.data.vote.id)
         },
         moderation(e) {
             var that = this

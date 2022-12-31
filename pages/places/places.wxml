@@ -64,8 +64,11 @@
     <view class="titleGo margin-top">{{lastTagText}}</view>
 
     <view>
-        <bulle wx:if="{{vote.id> 0 }}"> You can vote for your favorite place in the category:
-            {{vote.title}}. All votes are final.
+        <bulle wx:if="{{vote.id> 0 }}"> 
+            <view class="padding">
+                You can vote for your favorite place in the category:
+                {{vote.title}}. All votes are final.
+            </view>
         </bulle>
         <view class="art-list">
             <place wx:for="{{placesFirst}}" wx:key="id" wx:for-item="art" art="{{art}}" vote="{{vote}}"></place>

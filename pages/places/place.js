@@ -23,7 +23,11 @@ Page({
         showManageModal: false,
         sticky: false,
         stickyHeight: 0,
-        customBar: 0
+        customBar: 0,
+        modalWifi: false,
+        wifiSelectedIndex: -1,
+        wifiList: [],
+        ln: {}
     },
     copyTitle() {
         wx.setClipboardData({
@@ -308,39 +312,8 @@ Page({
             },
         })
     },
-    vote: function (event) {
-        var that = this
-        app.loading()
-        var data = {
-            listing_id: this.data.place.id,
-            master_id: event.currentTarget.dataset.id
-        }
-
-        user.getUser(function (userData) {
-            if (userData.account == 'noregistered' || userData.account == 'noPermission') {
-                app.loading(false)
-                that.setData({
-                    login: true
-                })
-            } else {
-                app.callApi({
-                    url: 'place/vote/',
-                    data: data,
-                    method: 'POST',
-                    success: function (res) {
-                        app.loading()
-                        that.getPlace(that.data.place.id)
-                        app.showModal({
-                            title: "MODAL_THANK_YOU",
-                            content: 'MODAL_THANK_YOU_FOR_YOUR_VOTE',
-                            confirmText: "MODAL_OK",
-                            showCancel: false,
-                        })
-                    },
-                })
-            }
-        })
-
+    voteFn: function () {
+        placeService.vote(this.data.place.id, this.data.place.votes.id)
     },
     showOldEvent: function () {
         var that = this
@@ -517,9 +490,129 @@ Page({
             }
         })
     },
+    insertWifi() {
+        var that = this
+        app.loading()
+        wx.startWifi({
+            success() {
+                wx.getWifiList({
+                    success: () => {
+                        that.setData({
+                            modalWifi: true
+                        })
+                        app.loading(false)
+                    },
+                    fail(res) {
+                        wx.showModal({
+                            confirmText: 'MODAL_OK',
+                            content: res.errMsg,
+                            showCancel: false,
+                            title: 'MODAL_ERROR',
+                            success: () => {
+                                that.setData({
+                                    modalWifi: false
+                                })
+                            }
+                        })
+                    }
+                })
+            },
+        })
+
+        wx.onGetWifiList((res) => {
+            var wifiList = []
+            res.wifiList.forEach(element => {
+                if (element.ssid != '' && !wifiList.includes(element.SSID)) {
+                    wifiList.push(element.SSID)
+                }
+            })
+            this.setData({
+                wifiList
+            })
+        })
+    },
+    wifiPickerChange(e) {
+        this.setData({
+            wifiSelectedIndex: e.detail.value
+        })
+    },
+    addWifi(e) {
+        let that = this
+        let ssid = that.data.wifiList[e.detail.value.ssid]
+        let password = e.detail.value.password
+        if (ssid == '' || password == '') {
+            app.showModal({
+                confirmText: 'MODAL_OK',
+                content: 'PLACE_WIFI_ERROR_INPUT_SSID_PASSWORD',
+                showCancel: false,
+                title: 'MODAL_ERROR'
+            })
+        } else {
+            wx.connectWifi({
+                SSID: ssid,
+                password: password,
+                forceNewApi: true,
+                success() {
+                    placeService.saveWifi(that.data.place.id, ssid, password, () => {
+                        wx.showToast({
+                            title: 'Success',
+                        })
+                        that.setData({
+                            modalWifi: false
+                        })
+
+                        //update 
+                        place = that.data.place
+                        place.wifi = {
+                            ssid,
+                            password
+                        }
+                        that.setData(
+                            place
+                        )
+                    })
+                },
+                fail(res) {
+                    app.showModal({
+                        confirmText: 'MODAL_OK',
+                        content: res.errMsg,
+                        showCancel: false,
+                        title: 'MODAL_ERROR'
+                    })
+                    that.setData({
+                        modalWifi: false
+                    })
+                },
+            })
+        }
+    },
+    connectWifi() {
+        var that = this
+        wx.setClipboardData({
+            data: this.data.place.wifi.password,
+        })
+
+        app.showModal({
+            confirmText: 'MODAL_OK',
+            content: 'MODAL_PLACE_EXPLAIN_WIFI_CONNECT',
+            extra: " SSID:" + that.data.place.wifi.ssid,
+            showCancel: false,
+            title: 'MODAL_INFO',
+            success: () => {
+                wx.startWifi({
+                    success() {
+                        wx.connectWifi({
+                            SSID: that.data.place.wifi.ssid,
+                            password: that.data.place.wifi.password,
+                            maunal: true
+                        })
+                    }
+                })
+            }
+        })
+    },
     onLoad: function (options) {
         var that = this
-
         app.onLoad()
 
         user.getUser(userData => {
@@ -588,7 +681,7 @@ Page({
 
         if (that.data.shareCard != '' && that.data.shareCard != null) {
             path = that.data.shareCard.path
-             if (that.data.shareCard.title != '') {
+            if (that.data.shareCard.title != '') {
                 title = that.data.shareCard.title
             }
             imageUrl = that.data.shareCard.image

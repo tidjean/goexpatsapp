@@ -97,6 +97,7 @@ Component({
         },
         onClose: function () {
             if (this.data.quit) {
+                wx.removeStorageSync('user')
                 var pages = getCurrentPages()
                 if (pages.length > 1) {
                     wx.navigateBack({

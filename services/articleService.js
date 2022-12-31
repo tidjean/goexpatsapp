@@ -124,9 +124,23 @@ function refresh(id, fnExec = function () {}) {
     app.apiCall(data)
 }
 
+function addReadmoreLog(lid, fnExec = () => {}) {
+    var data = {
+        object: 'article',
+        method: "POST",
+        action: 'refresh',
+        data: {
+            lid
+        },
+        fnExec
+    }
+    app.apiCall(data)
+}
+
 module.exports.add = add
 module.exports.getMainTags = getMainTags
 module.exports.getAllTags = getAllTags
 module.exports.createTag = createTag
 module.exports.generateQrcode = generateQrcode
 module.exports.refresh = refresh
+module.exports.addReadmoreLog = addReadmoreLog

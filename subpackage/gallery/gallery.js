@@ -133,6 +133,9 @@ Page({
                         that.getmedias()
                     }, 1000);
                 }, 1)
+            },
+            complete(r) {
+                consolelog(r)
             }
         })
     },

@@ -38,7 +38,7 @@ Page({
                     })
                 } else {
                     userService.isMikeFriend(res => {
-                        if (res == 1) {
+                        if (res === true) {
                             this.setData({
                                 url,
                                 title: languageService.l
