@@ -13,16 +13,11 @@ Page({
     /**
      * Lifecycle function--Called when page load
      */
-    onLoad: function (options) {
+    onLoad: function () {
         var that = this
         userService.getUser(userData => {
             that.setData({
                 user: userData
-            })
-        })
-        galleryService.getAdminBanners(banners => {
-            that.setData({
-                banners
             })
         })
     },

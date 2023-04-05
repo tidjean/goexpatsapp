@@ -1,5 +1,4 @@
 @import "/main.wxss";
-@import "/icon.wxss";
 
 .txtReviewCpn {
     border-radius: 7px;

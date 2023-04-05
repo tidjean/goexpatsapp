@@ -6,7 +6,7 @@
     <van-calendar show="{{showCalendar}}" color="#4878c0" confirm-text="{{ln.COMMON_CALENDAR_VALID}}"
         confirm-disabled-text="{{ln.COMMON_CALENDAR_VALID}}" first-day-of-week="1" show-title="{{false}}"
         bind:close="onClose" bind:confirm="onConfirmCalendar" default-date="{{promo.expire}}"
-        min-date="1577836800000" />
+        min-date="1640995200000" />
 
     <login display="{{login}}" content="LOGIN_LOGINMANAGEYOURCONTENT" quit />
     <view class="separator"></view>
@@ -57,53 +57,45 @@
         </bulle>
 
         <bulle>
-            <view class="cu-form-group">
-                <input data-field="title" value="{{promo.title}}"
-                    bindinput="onChange"></input>
-                <label wx:if="{{!promo.title}}" class="placeholder mandatoryField">{{ln.PROMO_INPUT_TITLE}}</label>
-            </view>
+            <input-go placeholder="{{ln.PROMO_INPUT_TITLE}}" value="{{promo.title}}" bind:change="inputChange"
+                data-field="title" mandatory>
+            </input-go>
             <view class="cu-form-group" wx:if="{{promo.id > 0}}">
                 <user user="{{promo.userInfos}}"></user>
                 <button class="cu-btn bg-blue shadow cuIcon-search" bindtap="ShowsearchUser">
                     <ln key="COMMON_CHANGE_OWNER"></ln>
                 </button>
             </view>
-            <view class="cu-form-group" wx:if="{{promo.special != 'offert'}}">
-                <textarea rows="3" class="padding" value="{{promo.conditions}}" data-field="conditions"
-                    bindinput="onChange" wx:if="{{!calendar}}" maxlength="500" />
-                <label wx:if="{{!promo.conditions}}" class="placeholder mandatoryField">{{ln.PROMO_WRITE_HERE}}</label>
-            </view>
 
-            <view class="cu-form-group">
-                <input value="{{promo.quantity}}" data-field="quantity" bindinput="onChange" type="number"></input>
-                <label wx:if="{{!promo.quantity}}" class="placeholder">{{ln.PROMO_QTY_TOTAL}}</label>
-            </view>
+            <input-go wx:if="{{promo.special != 'offert'}}" placeholder="{{ln.PROMO_WRITE_HERE}}"
+                value="{{promo.conditions}}" bind:change="inputChange" data-field="conditions" data-index="{{index}}"
+                mandatory textarea>
+            </input-go>
 
-            <view class="cu-form-group" bindtap="openCalendar">
-                <input disabled value="{{promo.expire}}"></input>
-                <label wx:if="{{!promo.expire}}"
-                    class="placeholder mandatoryField">{{ln.PROMO_INPUT_EXPIRE_DATE}}</label>
-                <text class="cuIcon-calendar text-gray"></text>
-            </view>
+            <input-go type="number" placeholder="{{ln.PROMO_QTY_TOTAL}}" value="{{promo.quantity}}"
+                bind:change="inputChange" data-field="quantity">
+            </input-go>
 
-            <view class="cu-form-group" wx:if="{{promo.special != 'price'}}">
-                <input data-field="price" value="{{promo.price}}" type="number" bindinput="onChange"></input>
-                <label wx:if="{{!promo.price}}" class="placeholder mandatoryField">{{ln.PROMO_PRICE}}</label>
-            </view>
+            <input-go placeholder="{{ln.PROMO_INPUT_EXPIRE_DATE}}" value="{{promo.expire}}" bindtap="openCalendar"
+                data-icone="calendar">
+                </input-go>
 
-            <view class="cu-form-group">
-                <ln class="label" key="PROMO_UNIQ"></ln>
-                <switch bindchange="uniq" class="blue round" checked="{{promo.uniq}}"></switch>
-            </view>
+                <input-go wx:if="{{promo.special != 'price'}}" type="number" placeholder="{{ln.PROMO_PRICE}}"
+                    value="{{promo.price}}" bind:change="inputChange" data-field="price">
+                </input-go>
+
+                <view class="cu-form-group">
+                    <ln class="label" key="PROMO_UNIQ"></ln>
+                    <switch bindchange="uniq" class="blue round" checked="{{promo.uniq}}"></switch>
+                </view>
         </bulle>
 
         <bulle wx:for="{{promo.options}}" wx:key="id" title1="{{item.title}}" mandatory
             wx:if="{{(user.isAdmin || user.isCityManager) && promo.special != 'none'}}">
-            <view class="cu-form-group" wx:if="{{promo.special == 'price'}}">
-                <input data-field="price" value="{{item.price}}" type="number" bindinput="onChangeOption"
-                    data-index="{{index}}"></input>
-                <label wx:if="{{!item.price}}" class="placeholder mandatoryField">{{ln.PROMO_PRICE}}</label>
-            </view>
+            <input-go wx:if="{{promo.special == 'price'}}" type="number" placeholder="{{ln.PROMO_PRICE}}"
+                value="{{promo.quantity}}" bind:change="onChangeOption" data-index="{{index}}" data-field="price">
+            </input-go>
+
             <view class="cu-form-group" wx:else>
                 <textarea rows="3" class="padding" value="{{item.conditions}}" data-field="conditions"
                     bindinput="onChangeOption" wx:if="{{!calendar}}" data-index="{{index}}" />

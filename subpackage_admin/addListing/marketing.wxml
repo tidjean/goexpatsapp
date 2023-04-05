@@ -55,6 +55,13 @@
         <ln wx:else key="NOTIFICATION_THX"></ln>
     </bulle>
 
+    <bulle>
+        <view class="text-center padding">
+            <button class="cu-btn rounded bg-blue" bindtap="goListing">
+                <ln key="MODERATION_GO_VISIT_CONTENT"></ln>
+            </button>
+        </view>
+    </bulle>
     <view wx:if="{{type != 'review' && type != 'classified'}}">
         <view class="round-marketing bg-blue padding margin shadow hSpec">
             <ln key="MARKETING_GET_BANNER" class="text-lg"></ln>
@@ -156,8 +163,8 @@
             <view class="cu-bar bg-white padding-left" bindtap="later">
                 <ln key="MARKETING_LATER"></ln>
                 <view class="action">
-                      <text class="cuIcon-right"></text>
-                  </view>
+                    <text class="cuIcon-right"></text>
+                </view>
             </view>
         </view>
     </view>

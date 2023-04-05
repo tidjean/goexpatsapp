@@ -6,6 +6,9 @@
     background: whitesmoke;
 }
 
+.fellowing .content, .fellowing .cu-item {
+    padding: 0px !important;
+}
 .official-black {
     background-color: var(--black) !important;
 }

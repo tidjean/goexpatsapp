@@ -7,8 +7,8 @@
         <view class="cu-form-group">
             <textarea placeholder="{{placeholder}}" bindinput="changeText" value="{{data.comment}}"></textarea>
         </view>
-        <view class="cu-bar bg-white justify-end padding-right">
-            <button bindtap="next1" class="cu-btn round line-blue">
+        <view class="cu-bar bg-white1 justify-end padding-right">
+            <button bindtap="next1" class="cu-btn round bg-blue cuIcon-pick line">
                 <ln key="COMMON_SUBMIT"></ln>
             </button>
         </view>
@@ -39,7 +39,7 @@
 
         <bulle wx:if="{{review}}">
             <view class="text-center">
-                <van-rate value="{{ data.rating }}" color="#fbbd08" bind:change="bindchangeStars" allow-half />
+                <van-rate value="{{ data.rating }}" color="#4878c0" bind:change="bindchangeStars" allow-half />
             </view>
         </bulle>
         <bulle wx:if="{{review}}">

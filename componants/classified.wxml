@@ -1,56 +1,56 @@
 <view class="cu-card article {{isCard?'no-card':''}}" data-id="{{art.id}}" data-type="{{art.catid}}"
-	bindtap="goToClassified">
-	<view class="cu-item shadow">
-		<view wx:if="{{art.isAdmin && (art.state == 0 || art.moderationL2)}}" class="text-center padding-top">
-			<text class="text-sm text-grey fl padding-left">{{art.city}}</text>
-			<button class="cu-btn round margin-right" catchtap="moderation" data-state="1">
-				<text class="cuIcon-roundcheck text-green"></text>
-			</button>
-			<button class="cu-btn round margin-right" catchtap="moderation" data-state="0">
-				<text class="cuIcon-roundclose text-red"></text>
-			</button>
-			<button class="cu-btn round" catchtap="chat">
-				<text class="cuIcon-message text-green"></text>
-			</button>
-		</view>
-		<view class="title">
-			<view class="text-cut"><text class='cuIcon-titles text-red'></text>{{art.title}}
-				<navigator wx:if="{{art.jr_typeclas == 'second-hand-sales' && index}}" url="/pages/classifieds/sells"
-					class="cu-tag round bg-red sm">Sale</navigator>
-				<navigator wx:elif="{{index}}" url="/pages/classifieds/classifieds?type={{art.jr_typeclas}}"
-					class="cu-tag round bg-red sm">{{art.typeName}}</navigator>
-			</view>
-		</view>
-		<view class="content">
-			<image lazy-load src="{{art.medias[0].src}}" mode="aspectFill" wx:if="{{art.medias[0].type == 'photo'}}">
-			</image>
-			<video class="imagesR" src="{{art.medias[0].src}}" autoplay muted loop show-progress="{{false}}"
-				show-center-play-btn="{{false}}" show-play-btn="{{false}}" show-fullscreen-btn="{{false}}"
-				wx:else></video>
-			<view class="desc">
-				<view class="text-content"><text wx:if="{{art.sold == 1}}" class="cu-tag round bg-blue sm">SOLD</text>
-					{{art.introtext}}</view>
-			</view>
-		</view>
-		<van-divider/>
-		<view class="cu-list menu-avatar">
-			<view class="cu-item">
-				<view class="content subCard flex-sub text-left" catchtap>
+    bindtap="goToClassified">
+    <view class="cu-item shadow">
+        <view wx:if="{{art.isAdmin && (art.state == 0 || art.moderationL2)}}" class="text-center padding-top">
+            <text class="text-sm text-grey fl padding-left">{{art.city}}</text>
+            <button class="cu-btn round margin-right" catchtap="moderation" data-state="1">
+                <text class="cuIcon-roundcheck text-green"></text>
+            </button>
+            <button class="cu-btn round margin-right" catchtap="moderation" data-state="0">
+                <text class="cuIcon-roundclose text-red"></text>
+            </button>
+            <button class="cu-btn round" catchtap="chat">
+                <text class="cuIcon-message text-green"></text>
+            </button>
+        </view>
+        <view class="title">
+            <view class="text-cut"><text class='cuIcon-titles text-red'></text>{{art.title}}
+                <navigator wx:if="{{art.jr_typeclas == 'second-hand-sales' && index}}" url="/pages/classifieds/sells"
+                    class="cu-tag round bg-red sm">Sale</navigator>
+                <navigator wx:elif="{{index}}" url="/pages/classifieds/classifieds?type={{art.jr_typeclas}}"
+                    class="cu-tag round bg-red sm">{{art.typeName}}</navigator>
+            </view>
+        </view>
+        <view class="content">
+            <image lazy-load src="{{art.medias[0].src}}" mode="aspectFill" wx:if="{{art.medias[0].type == 'photo'}}">
+            </image>
+            <video class="imagesR" src="{{art.medias[0].src}}" autoplay muted loop show-progress="{{false}}"
+                show-center-play-btn="{{false}}" show-play-btn="{{false}}" show-fullscreen-btn="{{false}}"
+                wx:else></video>
+            <view class="desc">
+                <view class="text-content"><text wx:if="{{art.sold == 1}}" class="cu-tag round bg-blue sm">SOLD</text>
+                    {{art.introtext}}</view>
+            </view>
+        </view>
+        <van-divider />
+        <view class="cu-list menu-avatar">
+            <view class="cu-item">
+                <view class="content subCard flex-sub text-left" catchtap>
 
-					<user user="{{art.user}}"></user>
-					<view class="text-gray text-sm flex justify-between">
-						<view class="text-grey">{{art.date}}</view>
-						<view class="text-gray text-sm">
-							<text class="cuIcon-messagefill margin-lr-xs text-green" wx:if="{{art.reviews > 0}}">
-								<text class="text-gray">{{art.reviews}}</text>
-							</text>
-							<button class="cu-btn cuIcon-share margin-left-sm text-blue control" catchtap="share">
-							</button>
-						</view>
-					</view>
-				</view>
-			</view>
-		</view>
-	</view>
+                    <user user="{{art.user}}"></user>
+                    <view class="text-gray text-sm flex justify-between">
+                        <view class="text-grey">{{art.date}}</view>
+                        <view class="text-gray text-sm">
+                            <text class="cuIcon-messagefill margin-lr-xs text-green" wx:if="{{art.reviews > 0}}">
+                                <text class="text-gray">{{art.reviews}}</text>
+                            </text>
+                            <button class="cu-btn cuIcon-share margin-left-sm text-blue control" catchtap="share">
+                            </button>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
 </view>
 <shareMenu showShareMenu="{{showShareMenu}}" card="{{card}}"></shareMenu>

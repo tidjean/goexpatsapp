@@ -12,7 +12,8 @@
 <view class="container">
     <van-calendar show="{{showCalendar}}" color="#4878c0" confirm-text="{{ln.COMMON_CALENDAR_VALID}}"
         confirm-disabled-text="{{ln.COMMON_CALENDAR_VALID}}" first-day-of-week="1" show-title="{{false}}"
-        bind:close="onClose" bind:confirm="onConfirmCalendar" default-date="{{defaultDate}}" type="range" min-date="1577836800000" />
+        bind:close="onClose" bind:confirm="onConfirmCalendar" default-date="{{defaultDate}}" type="range"
+        min-date="1640995200000" />
 
     <bulle wx:if="{{isAdmin }}" class="text-center">
         <view class="cu-btn round margin-right" bindtap="moderation" data-status="1" wx:if="{{banner.status == 0}}">
@@ -40,7 +41,7 @@
                 <text>Upload a video</text>
             </view>
 
-            <van-divider/>
+            <van-divider />
             <view class="cu-item" bindtap="hireDesigner">
                 <view class="cuIcon-servicefill text-purple iconUpload">
                 </view>
@@ -64,7 +65,8 @@
 
         <!-- Periods list -->
         <view class="cu-list menu text-grey">
-            <view class="cu-item" bindtap="definePeriod">From: {{banner.periods[periodIndex].start}} To: {{banner.periods[periodIndex].end}}
+            <view class="cu-item" bindtap="definePeriod">From: {{banner.periods[periodIndex].start}} To:
+                {{banner.periods[periodIndex].end}}
             </view>
             <view class="cu-item">
                 <view class="content">
@@ -96,8 +98,8 @@
             <view class="cu-item">
                 <view class="cu-form-group" wx:if="{{isAdmin}}">
                     <view class="title">Package:</view>
-                    <input placeholder='Package' data-name='package' class="text-gray bg-gray" value="{{banner.periods[periodIndex].package}}" bindconfirm="change"
-                        bindblur="change"></input>
+                    <input placeholder='Package' data-name='package' class="text-gray bg-gray"
+                        value="{{banner.periods[periodIndex].package}}" bindconfirm="change" bindblur="change"></input>
                 </view>
             </view>
             <view class="cu-item">
@@ -211,7 +213,7 @@
         </view>
         <view class="cu-form-group" wx:if="{{isAdmin}}">
             <input placeholder='External Article' data-name='article' value="{{banner.article}}"
-            bindblur="change"></input>
+                bindblur="change"></input>
             <navigator url="/pages/page/iframe?url={{appUrl}}">
                 <text class="cuIcon-question text-blue" bindtap="showModalArticleFn"></text>
             </navigator>
@@ -357,5 +359,4 @@
             </view>
         </view>
     </modal>
-
 </view>

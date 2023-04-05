@@ -10,18 +10,17 @@ Page({
     data: {
         version: app.globalData.version,
         apps: [],
-        languages:[
-            {
-                text:'English',
-                value:'en'
+        languages: [{
+                text: 'English',
+                value: 'en'
             },
             {
-                text:'中文',
-                value:'cn'
+                text: '中文',
+                value: 'cn'
             },
             {
-                text:'русский ',
-                value:'ru'
+                text: 'русский ',
+                value: 'ru'
             }
         ]
     },
@@ -130,15 +129,22 @@ Page({
             })
         }
     },
-    changeLanguage(e){
+    changeLanguage(e) {
         var ln = e.detail.value
         languageService.changeLn(ln)
+    },
+    switchAdmin(e) {
+        this.data.user.isAdmin = e.detail.value
+        wx.setStorageSync('user', this.data.user)
+        wx.setStorageSync('isAdmin', true)
     },
     onLoad: function () {
         var that = this
         userService.getUser(function (userData) {
-            if (userData != null){
+            const isAdmin = wx.getStorageSync('isAdmin') || false
+            if (userData != null) {
                 that.setData({
+                    isAdmin,
                     user: userData,
                     city: userData.city,
                     language: wx.getStorageSync('language')

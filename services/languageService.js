@@ -2,41 +2,6 @@ var app = getApp()
 
 function getFileLn(fnExec = function () {}) {
 	var ln = wx.getStorageSync('language') || 'en'
-
-	// var fileID = ''
-	// switch (ln) {
-	// 	case 'en':
-	// 		fileID = 'cloud://cloud1-5g21jdhja55d9a7c.636c-cloud1-5g21jdhja55d9a7c-1305447904/en.json'
-	// 		break;
-	// 	case 'cn':
-	// 		fileID = ''
-	// 		break;
-	// 	case 'ru':
-	// 		fileID = ''
-	// 		break;
-	// 	default:
-	// 		fileID = 'cloud://cloud1-5g21jdhja55d9a7c.636c-cloud1-5g21jdhja55d9a7c-1305447904/en.json'
-	// 		break;
-	// }
-	// wx.cloud.downloadFile({
-	// 	fileID, // File ID
-	// 	success: resFile => {
-	// 		const fs = wx.getFileSystemManager()
-	// 		fs.readFile({
-	// 			filePath: resFile.tempFilePath,
-	// 			encoding: 'utf8',
-	// 			position: 0,
-	// 			success(res) {
-	// 				wx.setStorageSync('ln', JSON.parse(res.data))
-	// 				app.globalData.askLn = false
-	// 				app.globalData.askedLn = true
-	// 				fnExec()
-	// 			},
-	// 		})
-	// 	},
-	// 	fail() {
-    //     }
-	// })
     app.callApi({
         url: 'content/getLanguage/?ln=' + ln,
         success: function (res) {

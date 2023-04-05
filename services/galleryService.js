@@ -78,43 +78,80 @@ function edit(a, fnExec = function () {}) {
 
 function buy(pid, fnExec = function () {}) {
     app.loading()
+    userService.getUser(user => {
+        if (user.isAdmin) {
+            app.showModal({
+                cancelText: 'MODAL_NO',
+                confirmText: 'MODAL_YES',
+                content: 'MARKETING_ADMIN_PAY_OR_NOT',
+                showCancel: true,
+                title: 'MARKETING_ADMIN_PAY_OR_NOT_TITLE',
+                success: (result) => {
+                    if (result.confirm) {
+                        payPeriod(pid, false, fnExec)
+                    } else {
+                        payPeriod(pid, true, fnExec)
+                    }
+                },
+                complete: console.log
+            })
+        } else {
+            payPeriod(pid, false, fnExec)
+        }
+    })
+}
 
+function payPeriod(pid, noPay, fnExec) {
+    var url = 'gallery/prepaid/?pid=' + pid
+
+    if (noPay) {
+        url += '&payed=1'
+    }
     app.callApi({
-        url: 'gallery/prepaid/?pid=' + pid,
-
+        url,
         success: function (resPrepaid) {
             app.loading(false)
 
-            if (resPrepaid.data.success) {
-                wx.requestPayment({
-                    timeStamp: resPrepaid.data.obj.timeStamp,
-                    nonceStr: resPrepaid.data.obj.nonceStr,
-                    package: resPrepaid.data.obj.package,
-                    signType: 'MD5',
-                    paySign: resPrepaid.data.obj.paySign,
-                    success: function (resPayed) {
-                        app.showModal({
-                            title: "MODAL_TRANSACTION_SUCCEED",
-                            content: 'MODAL_BANNER_WILL_MODERATE',
-                            showCancel: false,
-                            confirmText: "MODAL_OK",
-                            success: function () {
-                                wx.requestSubscribeMessage({
-                                    tmplIds: [
-                                        app.globalData.subscription['message'],
-                                    ],
-                                    complete: function () {
-                                        fnExec(resPayed)
-                                    }
-                                })
-                            }
-                        })
-                    },
-                    fail: function (res) {},
+            if (noPay) {
+                wx.requestSubscribeMessage({
+                    tmplIds: [
+                        app.globalData.subscription['message'],
+                    ],
+                    complete: function () {
+                        fnExec()
+                    }
                 })
             } else {
-                app.loading(false)
-                app.modalError(resPrepaid.data.message)
+                if (resPrepaid.data.success) {
+                    wx.requestPayment({
+                        timeStamp: resPrepaid.data.obj.timeStamp,
+                        nonceStr: resPrepaid.data.obj.nonceStr,
+                        package: resPrepaid.data.obj.package,
+                        signType: 'MD5',
+                        paySign: resPrepaid.data.obj.paySign,
+                        success: function (resPayed) {
+                            app.showModal({
+                                title: "MODAL_TRANSACTION_SUCCEED",
+                                content: 'MODAL_BANNER_WILL_MODERATE',
+                                showCancel: false,
+                                confirmText: "MODAL_OK",
+                                success: function () {
+                                    wx.requestSubscribeMessage({
+                                        tmplIds: [
+                                            app.globalData.subscription['message'],
+                                        ],
+                                        complete: function () {
+                                            fnExec(resPayed)
+                                        }
+                                    })
+                                }
+                            })
+                        },
+                    })
+                } else {
+                    app.loading(false)
+                    app.modalError(resPrepaid.data.message)
+                }
             }
         },
         fail: function () {

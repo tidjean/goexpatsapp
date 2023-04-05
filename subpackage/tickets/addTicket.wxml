@@ -7,7 +7,7 @@
 
     <van-calendar show="{{showCalendar}}" color="#4878c0" confirm-text="{{ln.COMMON_CALENDAR_VALID}}"
         confirm-disabled-text="{{ln.COMMON_CALENDAR_VALID}}" first-day-of-week="1" show-title="{{false}}"
-        bind:close="onClose" bind:confirm="onConfirmCalendar" default-date="{{defaultDate}}" min-date="1577836800000" />
+        bind:close="onClose" bind:confirm="onConfirmCalendar" default-date="{{defaultDate}}" min-date="1640995200000" />
 
     <form bindsubmit="formSubmit">
         <bulle title1="ADDTICKET_LISTING_TITLE">
@@ -57,55 +57,43 @@
         </bulle>
 
         <bulle title1="TICKET_BULLE_INFORMATION">
-            <view class="cu-form-group" wx:if="{{ticket.matrices.length > 1}}">
-                <input placeholder="{{ln.TICKET_TITLE}}" value="{{ticket.title}}" data-field="title"
-                    bindinput="onChange"></input>
-            </view>
+            <input-go wx:if="{{ticket.matrices.length > 1}}" placeholder="{{ln.TICKET_TITLE}}" value="{{promo.title}}"
+                bind:change="inputChange" data-index="{{index}}" data-field="title" mandatory>
+            </input-go>
             <view class="cu-form-group margin-top">
                 <ln class="label" key="TICKET_UNIQ"></ln>
                 <switch class="blue" checked="{{ticket.uniq}}" bindchange="uniqSwitch"></switch>
             </view>
-            <view class="cu-form-group">
-                <input value="{{ticket.quantity}}" data-field="quantity"
-                    bindinput="onChange" type="number"></input>
-                <label wx:if="{{!ticket.quantity}}" class="placeholder">{{ln.TICKET_QTY_TOTAL}}</label>
-            </view>
+            <input-go type="number" placeholder="{{ln.TICKET_QTY_TOTAL}}" value="{{ticket.quantity}}"
+                bind:change="inputChange" data-field="quantity">
+            </input-go>
         </bulle>
 
         <bulle wx:for="{{ticket.matrices}}" wx:key="*this" wx:if="{{item != null}}">
-            <view class="cu-form-group">
-                <input data-field="title" data-index="{{index}}"
-                    value="{{item.title}}" bindinput="onChangeMatrix"></input>
-                <label wx:if="{{!item.title}}" class="placeholder mandatoryField">{{ln.TICKET_INPUT_TITLE}}</label>
-                    
-                <button class="cu-btn lines-blue cuIcon-close" wx:if="{{canDelMatrice}}" bindtap="delMatrix"
-                    data-index="{{index}}"></button>
-            </view>
+            <input-go placeholder="{{ln.TICKET_INPUT_TITLE}}" value="{{item.title}}"
+                bind:change="onChangeMatrix" data-field="title" mandatory data-index="{{index}}">
+                <view slot="content">
+                    <button class="cu-btn lines-blue cuIcon-close" wx:if="{{canDelMatrice}}" bindtap="delMatrix"
+                        data-index="{{index}}"></button>
+                </view>
+            </input-go>
 
-            <view class="cu-form-group">
-                <textarea rows="3" class="padding" value="{{item.conditions}}"
-                    data-field="conditions" data-index="{{index}}" bindinput="onChangeMatrix" wx:if="{{!calendar}}"
-                    maxlength="500" />
-                <label wx:if="{{!item.conditions}}" class="placeholder mandatoryField">{{ln.TICKET_WRITE_HERE}}</label>
+            <input-go wx:if="{{!calendar}}" placeholder="{{ln.TICKET_WRITE_HERE}}" value="{{item.conditions}}"
+                bind:change="onChangeMatrix" data-field="conditions" data-index="{{index}}" mandatory textarea>
+            </input-go>
 
-            </view>
-            <view class="cu-form-group" wx:if="{{ticket.matrices.length > 1}}">
-                <input placeholder="{{ln.TICKET_QTY_TOTAL}}" value="{{item.quantity}}" data-field="quantity"
-                    data-index="{{index}}" bindinput="onChangeMatrix" type="number"></input>
-                <label wx:if="{{!item.quantity}}" class="placeholder mandatoryField">{{ln.TICKET_QTY_TOTAL}}</label>
-                    
-            </view>
-            <view class="cu-form-group" bindtap="openCalendar" data-index="{{index}}"
-                wx:if="{{ticket.matrices.length > 1}}">
-                <input disabled value="{{item.expire}}"></input>
-                <label wx:if="{{!item.expire}}" class="placeholder">{{ln.TICKET_INPUT_EXPIRE_DATE}}</label>
-                <text class="cuIcon-calendar text-gray"></text>
-            </view>
-            <view class="cu-form-group">
-                <input data-field="price" data-index="{{index}}"
-                    value="{{item.price}}" type="number" bindinput="onChangeMatrix"></input>
-                <label wx:if="{{!item.price}}" class="placeholder mandatoryField">{{ln.TICKET_PRICE}}</label>
-            </view>
+            <input-go type="number" placeholder="{{ln.TICKET_QTY_TOTAL}}" value="{{item.quantity}}"
+                bind:change="onChangeMatrix" data-field="quantity" data-index="{{index}}">
+            </input-go>
+
+            <input-go wx:if="{{ticket.matrices.length > 1}}" placeholder="{{ln.TICKET_INPUT_EXPIRE_DATE}}"
+                value="{{item.expire}}" bindtap="openCalendar" data-index="{{index}}" data-icone="calendar" mandatory
+                disable>
+            </input-go>
+
+            <input-go type="number" placeholder="{{ln.TICKET_PRICE}}" value="{{item.price}}"
+                bind:change="onChangeMatrix" data-field="price" data-index="{{index}}" mandatory>
+            </input-go>
         </bulle>
 
         <view class="btn-area text-center margin-bottom">

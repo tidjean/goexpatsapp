@@ -229,7 +229,7 @@
             </bulle>
 
             
-            <bulle wx:if="{{event.jr_longitude && event.jr_latitude}}" padding="{{false}}"
+            <bulle wx:elif="{{event.jr_longitude && event.jr_latitude}}" padding="{{false}}"
                 title1="ADDLISTING_EVENT_LOCATION">
                 <view>
                     <view class="mapLive" bindtap='showmap'>

@@ -259,8 +259,7 @@ Page({
 
             //set the class for the +
             that.data.ticket.matrices[i].canAdd =
-                (that.data.ticket.quantity == '' ||
-                    !(totalTicket == that.data.ticket.left || that.data.ticket.matrices[i].nb == that.data.ticket.matrices[i].left)) &&
+                (!(totalTicket == that.data.ticket.left || that.data.ticket.matrices[i].nb == that.data.ticket.matrices[i].left)) &&
                 (that.data.ticket.uniq == 0 || (totalTicket + myBoughtTicket == 0))
         });
         this.setData({
@@ -289,10 +288,9 @@ Page({
                     that.setData({
                         user: userData
                     })
-
-                    that.getTicket()
                 }
             }
+            that.getTicket()
 
             that.setData({
                 isAdmin: userData.isAdmin

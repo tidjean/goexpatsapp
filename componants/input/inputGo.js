@@ -1,0 +1,44 @@
+// componants/input/inputGo.js
+Component({
+    /**
+     * Component properties
+     */
+    properties: {
+        mandatory: Boolean,
+        placeholder: String,
+        value: String,
+        type: String,
+        icone: String,
+        disable: Boolean,
+        textarea: Boolean
+    },
+
+    /**
+     * Component initial data
+     */
+    data: {
+        ShowPlaceHolder: true
+    },
+
+    /**
+     * Component methods
+     */
+    methods: {
+        onFocus () {
+            this.setData({
+                ShowPlaceHolder:false
+            })
+        },
+        onBlur () {
+            this.setData({
+                ShowPlaceHolder:true
+            })
+        },
+        changeValue(e) {
+            this.setData({
+                value: e.detail.value
+            })
+            this.triggerEvent('change', e.detail)
+        }
+    }
+})

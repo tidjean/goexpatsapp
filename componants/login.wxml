@@ -13,10 +13,9 @@
             <view wx:if="{{step == 1}}">
                 <ln key="{{content}}"></ln>
                 <view wx:if="{{SDKVersion >= 2271}}">
-                    <view class="cu-form-group">
-                        <input placeholder="Nickname" value="{{nickname}}" class="text-left"
-                            bindchange="changeNickname"></input>
-                    </view>
+                    <input-go placeholder="{{lnList.COMMON_NICKNAME}}" value="{{nickname}}" bind:change="changeNickname"
+                        mandatory>
+                    </input-go>
                     <button class="authorize" bindtap="createProfile">
                         <image src="/pictures/buttons/login.svg" />
                     </button>
@@ -32,9 +31,12 @@
             </view>
             <view wx:if="{{step == 2}}">
                 <ln key="LOGIN_EXPLAIN_AVATAR"></ln>
-                <button lang="en" class="avatar-wrapper cu-btn round bg-blue" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
-                    <ln key="LOGIN_CHOOSE_AVATAR"></ln>
-                </button>
+                <view>
+                    <button lang="en" class="avatar-wrapper cu-btn round bg-blue cuIcon-camera" open-type="chooseAvatar"
+                        bind:chooseavatar="onChooseAvatar" >
+                        <ln key="LOGIN_CHOOSE_AVATAR"></ln>
+                    </button>
+                </view>
             </view>
         </view>
         <view class="bg-white justify-end padding">

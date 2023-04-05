@@ -38,7 +38,8 @@
         "ignoreUploadUnusedFiles": true,
         "lazyloadPlaceholderEnable": false,
         "useStaticServer": true,
-        "localPlugins": false
+        "localPlugins": false,
+        "condition": false
     },
     "compileType": "miniprogram",
     "libVersion": "2.23.4",

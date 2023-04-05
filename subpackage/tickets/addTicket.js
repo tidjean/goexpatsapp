@@ -59,11 +59,10 @@ Page({
             showCalendar: false
         })
     },
-    onChange(e) {
+    inputChange(e) {
         var that = this
         var field = e.currentTarget.dataset.field
         var value = e.detail.value
-
         var ticket = that.data.ticket
         ticket[field] = value
 

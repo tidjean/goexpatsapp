@@ -163,7 +163,7 @@
                 <view wx:if="{{false}}"></view>
 
                 <!-- fellow official account -->
-                <view wx:elif="{{f.ctype == 'offical-account'}}" class="cu-card article" bindtap="goFellow">
+                <view wx:elif="{{f.ctype == 'offical-account'}}" class="cu-card article fellowing" bindtap="goFellow">
                     <view class="cu-item shadow">
                         <view class="title">
                             <view class="text-cut">

@@ -149,17 +149,16 @@
 
     <form bindsubmit="formSubmit">
         <bulle title1="ADDLISTING_BULLE_TITLE_DESCRIPTION">
-            <view class="cu-form-group" wx:if="{{s.type != 'review'}}">
-                <input name='title' value="{{s.title}}" bindinput="changeTitle"></input>
-                <label wx:if="{{!s.title}}" class="placeholder mandatoryField">{{ln.title}}</label>
-            </view>
+            <input-go wx:if="{{s.type != 'review'}}" placeholder="{{ln.ADDLISTING_TITLE}}" value="{{s.title}}"
+                bind:change="inputChange" data-field="title" mandatory>
+            </input-go>
             <view class="cu-form-group" wx:if="{{user.isAdmin && s.type != 'review'}}">
                 <view class="title">Full editor</view>
                 <switch class="blue" checked="{{!basicEditor}}" bindchange="editor"></switch>
             </view>
             <view class="cu-form-group" wx:if="{{basicEditor || s.type == 'review'}}">
-                <textarea maxlength="400" placeholder="{{ln.content}}" name="introtext" value='{{s.introtext}}'
-                    bindinput="changeDesc">
+                <textarea maxlength="400" placeholder="{{ln.ADDLISTING_CONTENT}}" name="introtext"
+                    value='{{s.introtext}}' bindinput="changeDesc">
                 </textarea>
             </view>
             <view class='wrapper solid-top' wx:else>
@@ -189,7 +188,7 @@
                     <editor id="editor" class="ql-container" showImgSize showImgToolbar showImgResize
                         bindstatuschange="onStatusChange" bindready="onEditorReady" bindinput="changeDescHTML">
                     </editor>
-                    <label wx:if="{{!s.average_price}}" class="placeholder mandatoryField">{{ln.content}}</label>
+                    <label wx:if="{{!s.introtext}}" class="placeholder mandatoryField">{{ln.ADDLISTING_CONTENT}}</label>
                 </view>
             </view>
         </bulle>
@@ -239,7 +238,8 @@
             <bulle title1="ADDLISTING_BULLE_TAGS">
                 <view class="cu-form-group" catchtap="showMainTagPlace">
                     <input disabled value="{{mainTagsPlace}}" bindtap="showMainTagPlace"></input>
-                    <label wx:if="{{!s.mainTags}}" class="placeholder mandatoryField">{{ln.mainTags}}</label>
+                    <label wx:if="{{!mainTagsPlace}}"
+                        class="placeholder mandatoryField">{{ln.ADDLISTING_MAIN_TAGS}}</label>
                     <text class="cuIcon-right text-gray"></text>
                 </view>
                 <view class="cu-form-group tags" wx:if="{{mainTagsPlace}}">
@@ -279,15 +279,15 @@
                     <view class="separator"></view>
 
                     <view class="cu-form-group">
-                        <textarea placeholder="{{ln.cnAddress}}" bindinput="inputChange" data-name="jr_localaddress"
-                            value="{{s.jr_localaddress}}"></textarea>
+                        <textarea placeholder="{{ln.ADDLISTING_CHINESE_ADDRESS}}" bindinput="inputChange"
+                            data-field="jr_localaddress" value="{{s.jr_localaddress}}"></textarea>
                         <button class="cu-btn round bg-blue" bindtap="getAddressFromPin">
                             <text class="cuIcon-location">Get address</text>
                         </button>
                     </view>
                     <view class="cu-form-group">
                         <textarea placeholder="{{ln.EDIT_LOCAL_ADDRESS}}" bindinput="inputChange"
-                            data-name="jr_englishaddress" value="{{s.jr_englishaddress}}"></textarea>
+                            data-field="jr_englishaddress" value="{{s.jr_englishaddress}}"></textarea>
                     </view>
                 </view>
             </bulle>
@@ -299,7 +299,7 @@
                 <van-calendar wx:if="{{showCalendar}}" show="{{showCalendar}}" color="#4878c0"
                     confirm-text="{{ln.COMMON_CALENDAR_VALID}}" confirm-disabled-text="{{ln.COMMON_CALENDAR_VALID}}"
                     first-day-of-week="1" show-title="{{false}}" bind:close="onClose" bind:confirm="onConfirmCalendar"
-                    type="{{s.jr_multidayevent}}" default-date="{{defaultDate}}" min-date="1577836800000" />
+                    type="{{s.jr_multidayevent}}" default-date="{{defaultDate}}" min-date="1640995200000" />
             </view>
 
             <!-- Modal map -->
@@ -316,9 +316,9 @@
                     <view class="separator"></view>
 
                     <view class="cu-form-group">
-                        <textarea placeholder="{{ln.cnAddress}}" bindinput="inputChange" data-name="jr_localaddress"
-                            value="{{s.jr_localaddress}}"></textarea><button class="cu-btn round bg-blue"
-                            bindtap="getAddressFromPin">
+                        <textarea placeholder="{{ln.ADDLISTING_CHINESE_ADDRESS}}" bindinput="inputChange"
+                            data-field="jr_localaddress" value="{{s.jr_localaddress}}"></textarea><button
+                            class="cu-btn round bg-blue" bindtap="getAddressFromPin">
                             <text class="cuIcon-location">Get address</text>
                         </button>
                     </view>
@@ -360,26 +360,19 @@
                     <ln key="ADDLISTING_DAY1"></ln>
                 </van-divider>
 
-                <view class="cu-form-group" bindtap="openCalendar" data-field="jr_eventday">
-                    <input disabled value="{{s.jr_eventday}}"></input>
-                    <label wx:if="{{!s.jr_eventday}}" class="placeholder mandatoryField">{{ln.date}}</label>
-                    <text class="cuIcon-calendar text-gray"></text>
-                </view>
-                <view class="cu-form-group">
-                    <input type="text" value="{{s.jr_timestart}}" data-field="jr_timestart"
-                        bindinput="validTime"></input>
-                    <label wx:if="{{!s.jr_timestart}}" class="placeholder mandatoryField">Start time, HH:MM (ex
-                        23:59)</label>
-                    <text class="cuIcon-time text-gray"></text>
-                </view>
-                <view class="cu-form-group">
-                    <input type="text" value="{{s.jr_timeend}}" data-field="jr_timeend" bindinput="validTime"></input>
-                    <label wx:if="{{!s.jr_timeend}}" class="placeholder">End time, HH:MM (ex 23:59)</label>
-                    <text class="cuIcon-time text-gray"></text>
-                </view>
+                <input-go placeholder="{{ln.ADDLISTING_DATE}}" value="{{s.jr_eventday}}" bindtap="openCalendar"
+                    data-field="jr_eventday" icone="calendar" mandatory disable>
+                </input-go>
+
+                <input-go placeholder="{{ln.ADDLISTING_START_DATE}}" value="{{s.jr_timestart}}"
+                    bind:change="inputChange" data-field="jr_timestart" mandatory>
+                </input-go>
+                <input-go placeholder="{{ln.ADDLISTING_END_TIME}}" value="{{s.jr_timeend}}" bind:change="inputChange"
+                    data-field="jr_timeend">
+                </input-go>
                 <view class="cu-form-group" wx:if="{{s.jr_multidayevent == 'range'}}">
-                    <input placeholder="{{ln.dateEnd}}" disabled value="{{s.jr_repeatingdays}}" bindtap="openCalendar"
-                        data-field="jr_repeatingdays"></input>
+                    <input placeholder="{{ln.ADDLISTING_DATE_END}}" disabled value="{{s.jr_repeatingdays}}"
+                        bindtap="openCalendar" data-field="jr_repeatingdays"></input>
                     <text class="cuIcon-calendar text-gray"></text>
                 </view>
 
@@ -387,37 +380,27 @@
                     <van-divider contentPosition="center">
                         <ln key="ADDLISTING_DAY2"></ln>
                     </van-divider>
-                    <view class="cu-form-group" bindtap="openCalendar" data-field="jr_day2">
-                        <input placeholder="{{ln.dateEvent2}}" disabled value="{{s.jr_day2}}"></input>
-                        <text class="cuIcon-calendar text-gray"></text>
-                    </view>
-                    <view class="cu-form-group">
-                        <input type="text" value="{{s.jr_timestart2}}" placeholder="Start time, HH:MM (ex 23:59)"
-                            data-field="jr_timestart2" bindinput="validTime"></input>
-                        <text class="cuIcon-time text-gray"></text>
-                    </view>
-                    <view class="cu-form-group">
-                        <input type="text" value="{{s.jr_timeend2}}" placeholder="End time, HH:MM (ex 23:59)"
-                            data-field="jr_timeend2" bindinput="validTime"></input>
-                        <text class="cuIcon-time text-gray"></text>
-                    </view>
+                    <input-go placeholder="{{ln.ADDLISTING_DATE_EVENT_2}}" value="{{s.jr_day2}}" bindtap="openCalendar"
+                        data-field="jr_day2" icone="calendar" mandatory disable>
+                    </input-go>
+                    <input-go placeholder="{{ln.ADDLISTING_START_DATE}}" value="{{s.jr_timestart2}}"
+                        bind:change="inputChange" data-field="jr_timestart2" mandatory>
+                    </input-go>
+                    <input-go placeholder="{{ln.ADDLISTING_END_TIME}}" value="{{s.jr_timeend2}}"
+                        bind:change="inputChange" data-field="jr_timeend2">
+                    </input-go>
                     <van-divider contentPosition="center">
                         <ln key="ADDLISTING_DAY3"></ln>
                     </van-divider>
-                    <view class="cu-form-group" bindtap="openCalendar" data-field="jr_day3">
-                        <input placeholder="{{ln.dateEvent3}}" disabled value="{{s.jr_day3}}"></input>
-                        <text class="cuIcon-calendar text-gray"></text>
-                    </view>
-                    <view class="cu-form-group">
-                        <input type="text" value="{{s.jr_timestart3}}" placeholder="Start time, HH:MM (ex 23:59)"
-                            data-field="jr_timestart3" bindinput="validTime"></input>
-                        <text class="cuIcon-time text-gray"></text>
-                    </view>
-                    <view class="cu-form-group">
-                        <input type="text" value="{{s.jr_timeend3}}" placeholder="End time, HH:MM (ex 23:59)"
-                            data-field="jr_timeend3" bindinput="validTime"></input>
-                        <text class="cuIcon-time text-gray"></text>
-                    </view>
+                    <input-go placeholder="{{ln.ADDLISTING_DATE_EVENT_3}}" value="{{s.jr_day3}}" bindtap="openCalendar"
+                        data-field="jr_day3" icone="calendar" mandatory disable>
+                    </input-go>
+                    <input-go placeholder="{{ln.ADDLISTING_START_DATE}}" value="{{s.jr_timestart3}}"
+                        bind:change="inputChange" data-field="jr_timestart3" mandatory>
+                    </input-go>
+                    <input-go placeholder="{{ln.ADDLISTING_END_TIME}}" value="{{s.jr_timeend3}}"
+                        bind:change="inputChange" data-field="jr_timeend3">
+                    </input-go>
                 </view>
             </bulle>
         </view>
@@ -469,7 +452,8 @@
 
             <bulle title1="ADDLISTING_BULLE_CLASSIFIED_TYPE">
                 <view class="cu-form-group" bindtap="showClassifiedTypes">
-                    <input disabled placeholder="{{ln.selectType}}" name="category" value="{{typeclass}}"></input>
+                    <input disabled placeholder="{{ln.ADDLISTING_SELECT_TYPE}}" name="category"
+                        value="{{typeclass}}"></input>
                 </view>
             </bulle>
         </view>
@@ -551,14 +535,14 @@
             </modal>
 
             <bulle title1="ADDLISTING_BULLE_SELLS_INFORMATIONS">
-                <view class="cu-form-group">
-                    <input type="number" name="jr_classifiedprice" bindinput="inputChange"
-                        data-name="jr_classifiedprice" value="{{s.jr_classifiedprice}}"></input>
-                    <label wx:if="{{!s.jr_classifiedprice}}" class="placeholder mandatoryField">{{ln.price}}</label>
-                </view>
+
+                <input-go type="number" placeholder="{{ln.ADDLISTING_PRICE}}" value="{{s.jr_classifiedprice}}"
+                    bind:change="inputChange" data-field="jr_classifiedprice">
+                </input-go>
                 <view class="cu-form-group" bindtap="showCategories">
                     <input disabled name="category" value="{{catName}}"></input>
-                    <label wx:if="{{!catName}}" class="placeholder mandatoryField">{{ln.selectCategory}}</label>
+                    <label wx:if="{{!catName}}"
+                        class="placeholder mandatoryField">{{ln.ADDLISTING_SELECT_CATEGORY}}</label>
                     <text class="cuIcon-right text-gray"></text>
                 </view>
             </bulle>
@@ -575,14 +559,14 @@
                 </view>
             </bulle>
 
-            <bulle title1="ADDLISTING_BULLE_SWAP" bindtap="onSwap">
+            <!-- <bulle title1="ADDLISTING_BULLE_SWAP" bindtap="onSwap">
                 <view class="cu-form-group">
                     <view class="title">
                         Do you want to exange your item?
                     </view>
                     <switch class="blue" value="{{ s.swap.activated || s.isSwap}}" bindchange="onChangeSwap"></switch>
                 </view>
-            </bulle>
+            </bulle> -->
         </view>
 
         <view wx:if="{{s.type == 'review'}}">
@@ -594,11 +578,9 @@
             </bulle>
 
             <bulle wx:if="{{s.ref.isReview || s.isReview}}" title1="ADDLISTING_AVERAGE_PRICE">
-                <view class="cu-form-group">
-                    <input type="number" value="{{s.average_price}}" data-field="average_price"
-                        bindinput="inputChange"></input>
-                    <label wx:if="{{!s.average_price}}" class="placeholder">{{ln.average_price}}</label>
-                </view>
+                <input-go type="number" placeholder="{{ln.ADDLISTING_AVERAGE_PRICE}}" value="{{s.average_price}}"
+                    bind:change="inputChange" data-field="average_price">
+                </input-go>
             </bulle>
 
             <bulle title1="ADDLISTING_ALIAS_TITLE" wx:if="user.isAdmin">
@@ -609,7 +591,8 @@
                     <switch class="blue" value="{{ s.anonymous}}" bindchange="isAnonymous"></switch>
                 </view>
                 <view class="cu-form-group" wx:if="{{s.anonymous}}">
-                    <input class="section" name="alias" placeholder="{{ln.alias}}" bindinput="changeAnonymous" />
+                    <input class="section" name="alias" placeholder="{{ln.ADDLISTING_ALIAS}}"
+                        bindinput="changeAnonymous" />
                 </view>
             </bulle>
             <view class="separator"></view>

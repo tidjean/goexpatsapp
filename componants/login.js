@@ -96,22 +96,36 @@ Component({
             }
         },
         onClose: function () {
+            var that = this
             if (this.data.quit) {
                 wx.removeStorageSync('user')
                 var pages = getCurrentPages()
                 if (pages.length > 1) {
                     wx.navigateBack({
                         delta: 1,
+                        success() {
+                            if (that.data.step == 2) {
+                                user.login(app.refresh())
+                            }
+                        }
                     })
                 } else {
                     wx.reLaunch({
                         url: '/pages/index/index',
+                        success() {
+                            if (that.data.step == 2) {
+                                user.login(app.refresh())
+                            }
+                        }
                     })
                 }
             } else {
                 this.setData({
                     showModal: false
                 })
+                if (that.data.step == 2) {
+                    user.login(app.refresh())
+                }
             }
         },
         goTAndC() {
@@ -135,6 +149,7 @@ Component({
         },
         createProfile() {
             var that = this
+            console.log(this.data)
             if (this.data.nickname == '') {
                 wx.showModal({
                     confirmText: 'OK',
@@ -162,17 +177,18 @@ Component({
         },
         changeNickname(e) {
             let nickname = e.detail.value
+            console.log(e)
             this.setData({
                 nickname
             })
-
         },
         onChooseAvatar(e) {
             userService.saveAvatar(e.detail.avatarUrl)
         }
     },
     ready() {
-
+        //get the strings
+        var lnList = wx.getStorageSync('ln')
         if (wx.getUserProfile) {
             this.setData({
                 canIUseGetUserProfile: true
@@ -181,7 +197,8 @@ Component({
         let infos = wx.getSystemInfoSync()
         var re = new RegExp(/\./g, 'g');
         this.setData({
-            SDKVersion: infos.SDKVersion.replace(re, '')
+            SDKVersion: infos.SDKVersion.replace(re, ''),
+            lnList
         })
     }
 })

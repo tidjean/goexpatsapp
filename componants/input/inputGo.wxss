@@ -1,0 +1,31 @@
+@import "/main.wxss";
+
+.cu-form-group {
+    position: relative;
+}
+
+.placeholder {
+    position: absolute;
+    top: 10px;
+    left: 13px;
+    display: block;
+    /* font-size: 16px; */
+    line-height: 24px;
+    user-select: none;
+    color: var(--gray);
+    cursor: text;
+}
+
+.mandatoryField::after {
+    position: relative;
+    top: -3px;
+    left: 1px;
+    display: inline-block;
+    content: "*";
+    color: #d0011b;
+}
+
+::placeholder {
+    color: red;
+    opacity: 1;
+}

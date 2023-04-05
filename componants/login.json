@@ -1,4 +1,6 @@
 {
     "component": true,
-    "usingComponents": {}
+    "usingComponents": {
+        "input-go": "/componants/input/inputGo"
+    }
 }

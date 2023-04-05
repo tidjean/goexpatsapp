@@ -27,33 +27,11 @@ Page({
         forceCharity: false,
         api: '',
         showPinModal: false,
-        ln: {
-            title: "ADDLISTING_TITLE",
-            content: "ADDLISTING_CONTENT",
-            speudo: "ADDLISTING_SPEUDO",
-            mainTags: "ADDLISTING_MAIN_TAGS",
-            cnAddress: "ADDLISTING_CHINESE_ADDRESS",
-            date: "ADDLISTING_DATE",
-            dateEnd: "ADDLISTING_DATE_END",
-            dateEvent2: "ADDLISTING_DATE_EVENT_2",
-            dateEvent3: "ADDLISTING_DATE_EVENT_3",
-            selectType: "ADDLISTING_SELECT_TYPE",
-            price: "ADDLISTING_PRICE",
-            selectCategory: "ADDLISTING_SELECT_CATEGORY",
-            alias: "ADDLISTING_ALIAS",
-            environmement: "ADDLISTING_RATING_ENVIRONMENT",
-            quality: "ADDLISTING_RATING_QUALITY",
-            priceRating: "ADDLISTING_RATING_PRICE",
-            service: "ADDLISTING_RATING_SERVICE",
-            expatready: "ADDLISTING_RATING_EXPATREADY",
-            rating: "ADDLISTING_RATING",
-            average_price: "ADDLISTING_AVERAGE_PRICE"
-        }
+        ln: {}
     },
     formSubmit: function (e) {
         var that = this
         var s = wx.getStorageSync('dataPost')
-
         if ((typeof s.title == 'undefined' || s.title == '') && s.type != 'review') {
             app.modalError("ADDLISTING_ADD_TITLE")
         } else if (s.type == 'classified' && (typeof s.jr_typeclas == 'undefined' || s.jr_typeclas == '')) {
@@ -125,8 +103,6 @@ Page({
                 }
                 //ask type of content
                 var s = wx.getStorageSync('dataPost')
-                s.title = e.detail.value.title
-                s.alias = e.detail.value.alias
                 that.afterFirstStep(s.type)
                 wx.setStorageSync('dataPost', s)
             }
@@ -175,15 +151,6 @@ Page({
                 })
                 break;
         }
-    },
-
-    changeTitle(e) {
-        var s = wx.getStorageSync('dataPost')
-        s.title = e.detail.value
-        wx.setStorageSync('dataPost', s)
-        this.setData({
-            s,
-        })
     },
     editor(e) {
         var that = this
@@ -303,9 +270,9 @@ Page({
         })
     },
     inputChange(e) {
-        var s = wx.getStorageSync('dataPost')
-        var field = e.currentTarget.dataset.name
-        var value = e.detail.value
+        let s = wx.getStorageSync('dataPost')
+        const field = e.currentTarget.dataset.field
+        const value = e.detail.value
 
         s[field] = value
         wx.setStorageSync('dataPost', s)
@@ -691,18 +658,6 @@ Page({
             s
         })
     },
-    validTime: function (e) {
-        var that = this
-        var field = e.currentTarget.dataset.field
-        var value = e.detail.value
-        var s = wx.getStorageSync('dataPost')
-        s[field] = value
-
-        wx.setStorageSync('dataPost', s)
-        that.setData({
-            s,
-        })
-    },
     onConfirmCalendar(e) {
         var that = this
         var date = e.detail
@@ -760,9 +715,7 @@ Page({
                     var dates = []
                     date.forEach(element => {
                         dates.push(parseDate(element))
-                    });
-
-                    dates.sort()
+                    })
                     s.jr_eventday = parseDate(dates[0])
                     s.jr_repeatingdays = parseDate(dates[1])
                 }

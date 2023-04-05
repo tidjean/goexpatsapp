@@ -140,3 +140,4 @@
 		</view>
 	</modal>
 </view>
+<login display="{{login}}" content="LOGIN_TO_BUY" />

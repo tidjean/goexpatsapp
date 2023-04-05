@@ -15,7 +15,7 @@ Page({
         periodIndex: 0,
         showMarketing: false,
         cities: [],
-        appUrl : app.globalData.urlApi
+        appUrl: app.globalData.urlApi
     },
 
     initChart(canvas, width, height, dpr) {
@@ -419,6 +419,7 @@ Page({
             showCalendar: false,
             banner
         })
+        that.confirmEdit()
     },
     selectPeriod(e) {
         var that = this

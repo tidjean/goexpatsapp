@@ -241,6 +241,11 @@ Page({
             showModalContent: false
         })
     },
+    goListing() {
+        app.navigate2({
+            url: '/pages/page/go?id=' + this.data.id
+        })
+    },
     /**
      * Lifecycle function--Called when page load
      */

@@ -58,7 +58,7 @@ App({
         this.globalData.askUserFirst = true
 
         //clear the cache
-        var keysKeep = ['api', 'ln', 'ln_hash', 'user', 'askAgain', 'language', 'redirection']
+        var keysKeep = ['api', 'ln', 'ln_hash', 'user', 'askAgain', 'language', 'redirection', 'isAdmin']
         var valuesKeep = {}
         keysKeep.forEach(element => {
             var replacement = (element == 'language') ? 'en' : null
@@ -177,7 +177,7 @@ App({
         data.success = success2
 
         if (data.url.includes('content/getLanguage/?ln=') !== false || noUser) {
-            data.url = base + data.url + '?session=' + app.globalData.session
+            data.url = base + data.url + '&session=' + app.globalData.session
             wx.request(data)
         } else
             user.getUser(function (userData) {
@@ -386,7 +386,7 @@ App({
             }
         })
     },
-    onLoad() {
+    onLoad(redirectApi = false) {
         var app = getApp()
 
         //get the page 
@@ -402,6 +402,16 @@ App({
                 }
             }
         }
+
+        if (redirectApi) {
+            if (typeof options.api == 'object') {
+                options.api = options.api[0]
+            }
+            if (typeof options.api == 'string' && options.api != api.api) {
+                app.changeAPI(options.api)
+            }
+        }
+
         setTimeout(() => {
             if (typeof app.globalData.StatusBar == 'undefined' || this.globalData.StatusBar == 0) {
                 wx.getSystemInfo({
@@ -436,11 +446,21 @@ App({
             })
         }
         var lnList = wx.getStorageSync('ln')
+
+        //get the user
+        var userService = require('/services/user.js')
+
+        let user = {}
+        userService.getUser((userData) => {
+            user = userData
+        })
+
         page.setData({
             ln: {
                 ...lnList,
                 ...page.data.ln
-            }
+            },
+            user
         })
     },
     apiCall(data, noUser = false) {

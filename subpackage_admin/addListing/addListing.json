@@ -1,6 +1,8 @@
 {
     "usingComponents": {
-        "van-calendar": "../vant/calendar/index",
-        "van-slider": "/componants/vant/slider/index"
+        "van-calendar": "/componants/vant/calendar/index",
+        "van-slider": "/componants/vant/slider/index",
+        "van-rate": "/componants/vant/rate/index",
+        "input-go": "/componants/input/inputGo"
     }
 }

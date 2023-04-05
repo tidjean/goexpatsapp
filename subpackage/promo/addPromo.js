@@ -86,7 +86,7 @@ Page({
             })
         }
     },
-    onChange(e) {
+    inputChange(e) {
         var that = this
         var field = e.currentTarget.dataset.field
         var value = e.detail.value

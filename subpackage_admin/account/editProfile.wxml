@@ -50,6 +50,13 @@
              </radio-group>
          </bulle>
 
+         <bulle title1="PROFILE_ADMIN" wx:if="{{user.isAdmin || isAdmin}}">
+             <view class="cu-form-group">
+                 <view class="title">As admin</view>
+                 <switch class="blue" checked="{{user.isAdmin}}" bindchange="switchAdmin"></switch>
+             </view>
+         </bulle>
+
          <bulle title1="PROFILE_NOTICES">
              <view class="cu-list menu">
                  <view class="cu-item">

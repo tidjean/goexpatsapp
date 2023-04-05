@@ -39,10 +39,10 @@ Page({
     /**
      * 生命周期函数--监听页面加载
      */
-    onLoad: function (options) {
+    onLoad: function () {
         var that = this
 
-        app.onLoad()
+        app.onLoad(1)
 
         app.loading()
 
@@ -108,12 +108,13 @@ Page({
     shareFn() {
         var that = this
         var path = app.getPath()
-        var title = 'Events'
+        var api = wx.getStorageSync('api')
+        var title = 'Events in ' + api.name
         var imageUrl = '';
 
         if (typeof that.data.shareCard == 'object') {
             path = that.data.shareCard.path
-             if (that.data.shareCard.title != '') {
+            if (that.data.shareCard.title != '') {
                 title = that.data.shareCard.title
             }
             imageUrl = that.data.shareCard.image
