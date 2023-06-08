@@ -177,7 +177,6 @@ Page({
         })
     },
     chat(e) {
-        console.log(e)
         app.navigate2({
             url: '/subpackage/messages/message?uid=' + e.currentTarget.dataset.uid
         })

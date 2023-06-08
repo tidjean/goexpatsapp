@@ -9,10 +9,9 @@ Page({
      * Page initial data
      */
     data: {
-        graph:null
+        graph: null
     },
     initChart(canvas, width, height, dpr) {
-        console.log('test', canvas)
         var that = this
         var m = that.data.graph
         chart = echarts.init(canvas, null, {

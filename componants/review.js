@@ -217,7 +217,6 @@ Component({
         vote() {
             this.data.art.voted = this.data.art.voted == 1 ? 0 : 1
             reviewService.vote(this.data.art.id, this.data.art.voted, res => {
-                console.log(res)
                 if (res) {
                     if (this.data.art.voted) {
                         this.data.art.votes++

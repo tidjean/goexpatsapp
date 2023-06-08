@@ -149,7 +149,6 @@ Component({
         },
         createProfile() {
             var that = this
-            console.log(this.data)
             if (this.data.nickname == '') {
                 wx.showModal({
                     confirmText: 'OK',
@@ -177,7 +176,6 @@ Component({
         },
         changeNickname(e) {
             let nickname = e.detail.value
-            console.log(e)
             this.setData({
                 nickname
             })

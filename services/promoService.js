@@ -10,7 +10,7 @@ function save(data, fnExec = () => {}) {
         data,
         success: function (res) {
             if (typeof data.image != 'undefined' && typeof data.image == 'string' && data.image.indexOf(app.globalData.mediasUrl) == -1) {
-            wx.uploadFile({
+                wx.uploadFile({
                     url: app.globalData.urlApi + 'promo/addPicture/?id=' + res.data.obj + '&api=' + api.api,
                     filePath: data.image,
                     name: 'file',
@@ -164,7 +164,6 @@ function payOnwer(id, fnExec = function () {}) {
                     showCancel: true,
                     title: 'Pay the owner',
                     success: (r) => {
-                        console.log(r)
                         if (r.confirm) {
                             app.callApi({
                                 url: 'promo/PayOwner/?id=' + id,

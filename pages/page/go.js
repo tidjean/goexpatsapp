@@ -14,7 +14,7 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad: function (options) {
-        app.onLoad() 
+        app.onLoad()
         app.loading()
         user.getUser(userData => {
             if (options.id == -1) {
@@ -26,6 +26,9 @@ Page({
                     url: '/subpackage/tickets/tickets'
                 })
             } else {
+                if (typeof options.scene == 'string') {
+                    options.id = options.scene
+                }
                 app.callApi({
                     url: 'content/getRedirect/?id=' + options.id,
                     success: function (res) {
@@ -66,7 +69,7 @@ Page({
                             url: '/subpackage_admin/account/account'
                         })
                     },
-                    complete: function (res) {},
+                    complete: function (res) { },
                 })
             }
         })

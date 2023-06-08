@@ -3,9 +3,13 @@
         <view class="padding-top padding-left">
             <user catchtap user="{{user}}"></user>
         </view>
+        <van-divider wx:if="{{user.isAdmin}}" />
+        <view wx:if="{{user.isAdmin}}" class="bg-white justify-start ">
+            <ln key="REVIEW_NEW_TAG_TEXT_GENERATOR"></ln>
+        </view>
         <van-divider />
-        <view class="cu-form-group">
-            <textarea placeholder="{{placeholder}}" bindinput="changeText" value="{{data.comment}}"></textarea>
+        <view class="cu-form-group" bindtap="tapWrittingReview">
+            <textarea placeholder="{{placeholder}}" bindinput="changeText" value="{{data.comment}}" maxlength="550"></textarea>
         </view>
         <view class="cu-bar bg-white1 justify-end padding-right">
             <button bindtap="next1" class="cu-btn round bg-blue cuIcon-pick line">
@@ -16,17 +20,23 @@
 </view>
 <modal title="ADDLISTING_MODAL_EXTRA_REVIEW_INFOS" showModal="{{showModalMedia}}" noClose noPadding>
     <view slot="content">
+        <bulle wx:if="{{user.isAdmin}}">
+            <view class="padding-top">
+                <ln key="REVIEW_NEW_TEXT_GENERATED"></ln>
+            </view>
+            <van-divider />
+            <view class="cu-form-group" bindtap="tapWrittingReview">
+                <textarea placeholder="{{placeholder}}" bindinput="changeTextAI" value="{{commentAI}}" maxlength="550"></textarea>
+            </view>
+        </bulle>
         <bulle padding>
             <view class="response text-left margin-bottom">
                 <ln key="ADDLISTING_WANT_ADD_MEDIA"></ln>
             </view>
             <view class="grid col-3 grid-square flex-sub">
                 <view class="bg-img" wx:for="{{medias}}" wx:key="src" bindtap="ViewImage" data-i="{{item}}">
-                    <image src='{{item.src}}' mode='aspectFill' wx:if="{{item['type'] == 'image'}}">
-                    </image>
-                    <video style="width:107px;height: 107px;" src="{{item.src}}" show-progress="{{false}}"
-                        wx:else></video>
-
+                    <image src='{{item.src}}' mode='aspectFill' wx:if="{{item['type'] == 'image'}}"></image>
+                    <video style="width:107px;height: 107px;" src="{{item.src}}" show-progress="{{false}}" wx:else></video>
                     <view class="cu-tag bg-red" catchtap="DelImg" data-i="{{index}}">
                         <text class="cuIcon-close"></text>
                     </view>
@@ -36,7 +46,6 @@
                 </view>
             </view>
         </bulle>
-
         <bulle wx:if="{{review}}">
             <view class="text-center">
                 <van-rate value="{{ data.rating }}" color="#4878c0" bind:change="bindchangeStars" allow-half />
@@ -44,17 +53,29 @@
         </bulle>
         <bulle wx:if="{{review}}">
             <view class="cu-form-group" wx:if="{{s.type != 'review'}}">
-                <input placeholder="{{ln.ADDLISTING_AVERAGE_PRICE}}" bindinput="changePrice" class="text-left"
-                    type="number"></input>
+                <input placeholder="{{ln.ADDLISTING_AVERAGE_PRICE}}" bindinput="changePrice" class="text-left" type="number"></input>
             </view>
         </bulle>
     </view>
     <view slot="footer">
-        <button class="cu-btn line-red text-red margin-right" bindtap="pass">
-            Pass
-        </button>
-        <button class="cu-btn line-blue text-red margin-right cuIcone-cameraadd" bindtap="next2">
-            Confirm
-        </button>
+        <view wx:if="{{user.isAdmin}}">
+            <button class="cu-btn line-red text-red margin-right margin-bottom" bindtap="pass">
+                <ln key="REVIEW_PASS_STEP2" />
+            </button>
+            <button class="cu-btn line-blue text-red margin-right cuIcone-cameraadd margin-bottom" bindtap="next2" data-ai="1">
+                <ln key="REVIEW_CONFIRM_WITH_NEW_TEXT" />
+            </button>
+            <button class="cu-btn line-blue text-red margin-right cuIcone-cameraadd margin-bottom" bindtap="next2" data-ai="0">
+                <ln key="REVIEW_CONFIRM_WITHOUT_NEW_TEXT" />
+            </button>
+        </view>
+        <view wx:else>
+            <button class="cu-btn line-red text-red margin-right margin-bottom" bindtap="pass">
+                <ln key="REVIEW_PASS_STEP2" />
+            </button>
+            <button class="cu-btn line-blue text-red margin-right cuIcone-cameraadd margin-bottom" bindtap="next2">
+                <ln key="MODAL_CONFIRM" />
+            </button>
+        </view>
     </view>
 </modal>

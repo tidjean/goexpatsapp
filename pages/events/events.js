@@ -125,8 +125,6 @@ Page({
             shareCard: null
         })
 
-        console.log(path, title, imageUrl)
-
         return {
             title,
             path,

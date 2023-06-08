@@ -24,7 +24,7 @@ App({
                                 }
                             })
                         })
-                        updateManager.onUpdateFailed(function () {})
+                        updateManager.onUpdateFailed(function () { })
                     }
                 })
             }
@@ -139,7 +139,7 @@ App({
         })
     },
 
-    ln(key, fnExec = function () {}, params = []) {
+    ln(key, fnExec = function () { }, params = []) {
         var l = require("/services/languageService.js")
         l._t(key, fnExec, params)
     },
@@ -162,7 +162,7 @@ App({
         }
 
         //reload user if blacklisted
-        var successFn = function () {}
+        var successFn = function () { }
         if (typeof data.success == 'function') {
             successFn = data.success
         }
@@ -177,7 +177,8 @@ App({
         data.success = success2
 
         if (data.url.includes('content/getLanguage/?ln=') !== false || noUser) {
-            data.url = base + data.url + '&session=' + app.globalData.session
+            const sym = data.url.includes('?') ? '&' : '?'
+            data.url = base + data.url + sym + 'session=' + app.globalData.session
             wx.request(data)
         } else
             user.getUser(function (userData) {
@@ -186,7 +187,7 @@ App({
                         wechatId: ''
                     }
                 }
-                var sym = data.url.includes('?') ? '&' : '?'
+                const sym = data.url.includes('?') ? '&' : '?'
                 data.url = base + data.url + sym + 'code=' + userData.wechatId + '&session=' + app.globalData.session + '&api=' + api.api
                 wx.request(data)
             })
@@ -221,6 +222,7 @@ App({
         wx.removeStorageSync('dataPost')
         wx.removeStorageSync('medias')
     },
+
     navigate2(fx) {
         var pages = getCurrentPages()
         if (pages.length == 10) {
@@ -354,17 +356,48 @@ App({
         }
     },
     changeAPI(api) {
+        console.log('api=', api)
         var app = getApp()
         app.loading()
         app.globalData.askedLn = false
-        wx.setStorageSync('api', api)
-        var path = wx.getStorageSync('redirection');
-        if (path) {
-            wx.removeStorageSync('redirection')
-            app.redirect(path)
+
+        //get cities if api is type of string
+        console.log(typeof api)
+        if (typeof api == 'string') {
+            var data = {
+                object: 'content',
+                action: 'getCities',
+                fnExec: res => {
+                    console.log(res)
+                    res.forEach(element => {
+                        console.log(element, api)
+                        if (element.api == api) {
+                            api = element
+                            wx.setStorageSync('api', api)
+                            console.log('api2=', api)
+                            var path = wx.getStorageSync('redirection');
+                            if (path) {
+                                wx.removeStorageSync('redirection')
+                                app.redirect(path)
+                            } else {
+                                app.refresh()
+                            }
+                        }
+                    });
+                }
+            }
+            app.apiCall(data)
         } else {
-            app.refresh()
+            wx.setStorageSync('api', api)
+            var path = wx.getStorageSync('redirection');
+            if (path) {
+                wx.removeStorageSync('redirection')
+                app.redirect(path)
+            } else {
+                app.refresh()
+            }
         }
+
     },
     getApi() {
         var api = wx.getStorageSync('api')
@@ -403,11 +436,14 @@ App({
             }
         }
 
+        console.log('iiiii', options, redirectApi)
         if (redirectApi) {
             if (typeof options.api == 'object') {
                 options.api = options.api[0]
             }
+            console.log(options, typeof options.api, api.api)
             if (typeof options.api == 'string' && options.api != api.api) {
+                console.log('change', options.api, 'to', api.api)
                 app.changeAPI(options.api)
             }
         }
@@ -482,7 +518,7 @@ App({
                 app.loading(false)
                 if (res.data.success) {
                     if (typeof data.fnExec != 'function') {
-                        data.fnExec = function () {}
+                        data.fnExec = function () { }
                     }
                     data.fnExec(res.data.obj)
                 } else {

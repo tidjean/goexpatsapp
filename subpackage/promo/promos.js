@@ -29,7 +29,6 @@ Page({
     buyMembership(e) {
         var id = e.currentTarget.dataset.id
         promoService.prepaidMembership(id, res => {
-            console.log(res)
             wx.requestPayment({
                 timeStamp: res.timeStamp,
                 nonceStr: res.nonceStr,

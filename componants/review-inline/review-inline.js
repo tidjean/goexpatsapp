@@ -40,6 +40,12 @@ Component({
                 data: this.data.data
             })
         },
+        changeTextAI(e) {
+            const commentAI = e.detail.value
+            this.setData({
+                commentAI
+            })
+        },
         next1() {
             var that = this
             app.loading()
@@ -54,15 +60,33 @@ Component({
                     userService.showMikeModal()
                 } else {
                     if (typeof data.comment != 'undefined' && data.comment != '') {
-                        reviewService.postReview(data, res => {
-                            data.rid = res
-                            data.id = res
-                            that.setData({
-                                showModalMedia: true,
-                                data
+                        //TODO remove the test of user when the call of api OpenAI is validated
+                        if (that.data.user.isAdmin) {
+                            reviewService.getReviewAI(that.data.data.comment, this.data.lid, res => {
+                                that.setData({
+                                    commentAI: res
+                                })
+                                reviewService.postReview(data, res => {
+                                    data.rid = res
+                                    data.id = res
+                                    that.setData({
+                                        showModalMedia: true,
+                                        data
+                                    })
+                                    app.loading(false)
+                                })
+                            });
+                        } else {
+                            reviewService.postReview(data, res => {
+                                data.rid = res
+                                data.id = res
+                                that.setData({
+                                    showModalMedia: true,
+                                    data
+                                })
+                                app.loading(false)
                             })
-                            app.loading(false)
-                        })
+                        }
                     } else {
                         app.loading(false)
                         app.showModal({
@@ -75,9 +99,12 @@ Component({
                 }
             })
         },
-        next2() {
+        next2(e) {
             app.loading()
             var data = this.data.data
+            if (e.currentTarget.dataset.ai == 1) {
+                data.comment = this.data.commentAI
+            }
             wx.setStorageSync('medias', this.data.medias)
             reviewService.postReview(data, () => {
                 this.pass()
@@ -128,7 +155,7 @@ Component({
             that.setData({
                 data: that.data.data
             })
-        }
+        },
     },
     ready() {
         var that = this

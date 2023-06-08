@@ -127,7 +127,6 @@ Page({
             method: 'POST',
             data: data,
             success: function (res) {
-                console.log('----', res)
                 that.setData({
                     showFull: true,
                     picture1: res.data.obj.url

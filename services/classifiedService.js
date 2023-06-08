@@ -259,7 +259,6 @@ function add(fnExec = function () {}) {
                 //upload the images if there is some
                 var medias = wx.getStorageSync('medias')
                 wx.removeStorageSync('medias')
-                console.log('media', medias)
                 if (medias.length) {
                     var mediaService = require('./mediaService.js')
                     mediaService.queueAddMedia(res.data.obj.id, 0, 'listing', medias, 0, () => {

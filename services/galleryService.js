@@ -93,7 +93,6 @@ function buy(pid, fnExec = function () {}) {
                         payPeriod(pid, true, fnExec)
                     }
                 },
-                complete: console.log
             })
         } else {
             payPeriod(pid, false, fnExec)

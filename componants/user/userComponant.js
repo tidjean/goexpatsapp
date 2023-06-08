@@ -32,7 +32,6 @@ Component({
             q.select('#dialog-' + this.data.user.uid).boundingClientRect()
             q.exec((restRect) => {
                 if (restRect.length > 0 && restRect[0] != null) {
-                    console.log(restRect)
                     that.setData({
                         top: restRect[0].top - 16
                     })

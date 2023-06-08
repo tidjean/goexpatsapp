@@ -120,6 +120,25 @@ function vote(id, status, fnExec = ()=>{}) {
     })
 }
 
+function getReviewAI(review, id, fnExec = () => {}) {
+    const data = {
+        text: review,
+        id
+    } 
+    app.callApi({
+        url: 'review/getReviewAI/',
+        method: 'POST',
+        data,
+        success: function (res) {
+            if (!res.data.success) {
+                app.modalError(res.data.message)
+            } else {
+                fnExec(res.data.obj)
+            }
+        }
+    })
+}
+
 module.exports.vote = vote
 module.exports.getReview = getReview
 module.exports.postReview = postReview
@@ -127,3 +146,4 @@ module.exports.getReviewListing = getReviewListing
 module.exports.reply = reply
 module.exports.deleteReply = deleteReply
 module.exports.moderationReply = moderationReply
+module.exports.getReviewAI = getReviewAI
