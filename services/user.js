@@ -1,6 +1,7 @@
 var app = getApp()
 
-function login(fnExec = function () {}) {
+function login(fnExec = function () { }) {
+    var that = this
     app.globalData.askUser = true
     var session = ''
 
@@ -85,7 +86,7 @@ function login(fnExec = function () {}) {
                                 var user = {
                                     nickName: 'nouser',
                                     wechatId: 'undefined',
-                                    account: 'noPermission1',
+                                    account: 'noPermission',
                                     session: '',
                                     uid: 1,
                                     code,
@@ -129,29 +130,33 @@ function login(fnExec = function () {}) {
                                 app.globalData.askUser = false
                                 checkUser(user, fnExec)
 
-                                //if the user has an image
-                                if (user.userImg == app.globalData.mediasUrl + "profile/anonymous.png") {
-                                    wx.getUserInfo({
-                                        success: (res) => {
-                                            var data = {
-                                                object: 'user',
-                                                action: 'uploadFirstImage',
-                                                methode: 'POST',
-                                                data: {
-                                                    img: res.userInfo.avatarUrl
-                                                },
-                                                fnExec: function (res) {
-                                                    user.userImg = res.url
-                                                    wx.setStorageSync('user', user)
-                                                }
+                                //test if the user.userImg contain "http://tmp" or "wxfile://"
+                                if (user.userImg && user.userImg.includes('http://tmp') || user.userImg.includes('wxfile')) {
+                                    wx.downloadFile({
+                                        url: user.userImg,
+                                        success: function (res) {
+                                            if (res.statusCode === 200) {
+                                                var api = wx.getStorageSync('api')
+                                                wx.uploadFile({
+                                                    url: app.globalData.urlApi + 'user/uploadImage/?code=' + user.wechatId + '&api=' + api.api,
+                                                    filePath: res.tempFilePaths,
+                                                    name: 'file',
+                                                    formData: {
+                                                        'code': user.wechatId,
+                                                    },
+                                                    data: {
+                                                        code: user.wechatId,
+                                                    },
+                                                    complete: function () {
+                                                        app.refresh()
+                                                    }
+                                                })
                                             }
-                                            app.apiCall(data)
                                         }
                                     })
                                 } else {
                                     wx.setStorageSync('user', user)
                                 }
-
                             }
                         },
                         fail: function () {
@@ -177,7 +182,7 @@ function login(fnExec = function () {}) {
             var user = {
                 nickName: 'nouser',
                 wechatId: 'undefined',
-                account: 'noPermission1',
+                account: 'noPermission',
                 session: '',
                 uid: 1,
                 location: {},
@@ -195,7 +200,7 @@ function login(fnExec = function () {}) {
     })
 }
 
-function checkUser(userData, fnExec = function () {}) {
+function checkUser(userData, fnExec = function () { }) {
     //dont check the user anymore
     app.globalData.askUserFirst = false
 
@@ -245,7 +250,7 @@ function checkUser(userData, fnExec = function () {}) {
     }
 }
 
-function getUser(fnExec = function () {}) {
+function getUser(fnExec = function () { }) {
     var app = getApp()
     var user = wx.getStorageSync('user') || null
     if (user == null) {
@@ -283,11 +288,11 @@ function getUser(fnExec = function () {}) {
 
     //ask to check the user information asynchronisly
     if (app.globalData.askUserFirst && !app.globalData.askUser) {
-        login(function () {})
+        login(function () { })
     }
 }
 
-function getHongbao(uid, openId) {}
+function getHongbao(uid, openId) { }
 
 function createAccount(userData) {
     wx.login({
@@ -357,7 +362,7 @@ function getUnreadNotification() {
     // }
 }
 
-function getShop(uid, fnExec = function () {}) {
+function getShop(uid, fnExec = function () { }) {
     app.callApi({
         url: 'classified/getShop/?uid=' + uid,
         success: function (res) {
@@ -370,7 +375,7 @@ function getShop(uid, fnExec = function () {}) {
     })
 }
 
-function userGetNbNotification(fnExec = function () {}) {
+function userGetNbNotification(fnExec = function () { }) {
     getUser(userData => {
         if (userData.account == 'registered') {
             app.callApi({
@@ -392,7 +397,7 @@ function userGetNbNotification(fnExec = function () {}) {
     })
 }
 
-function getNotification(fnExec = function () {}) {
+function getNotification(fnExec = function () { }) {
     app.callApi({
         url: 'user/getNotification/',
         success: function (res) {
@@ -405,7 +410,7 @@ function getNotification(fnExec = function () {}) {
     })
 }
 
-function getCOntactClassfied(fnExec = function () {}) {
+function getCOntactClassfied(fnExec = function () { }) {
     app.callApi({
         url: 'user/getCOntactClassfied/',
         success: function (res) {
@@ -415,7 +420,7 @@ function getCOntactClassfied(fnExec = function () {}) {
     })
 }
 
-function getMyStuff(fnExec = function () {}) {
+function getMyStuff(fnExec = function () { }) {
     app.callApi({
         url: 'classified/getMyStuff/',
         success: function (res) {
@@ -425,7 +430,7 @@ function getMyStuff(fnExec = function () {}) {
     })
 }
 
-function getAmountMoney(fnExec = function () {}) {
+function getAmountMoney(fnExec = function () { }) {
     app.callApi({
         url: 'wallet/getAmountAvailable/',
         success: function (res) {
@@ -435,7 +440,7 @@ function getAmountMoney(fnExec = function () {}) {
     })
 }
 
-function withdraw(fnExec = function () {}) {
+function withdraw(fnExec = function () { }) {
     app.loading()
     app.callApi({
         url: 'wallet/withdraw/',
@@ -467,7 +472,7 @@ function withdraw(fnExec = function () {}) {
     })
 }
 
-function search(query, fnExec = function () {}) {
+function search(query, fnExec = function () { }) {
     app.loading()
     app.callApi({
         url: 'user/search/?q=' + query,
@@ -480,7 +485,7 @@ function search(query, fnExec = function () {}) {
     })
 }
 
-function getContent(id, fnExec = function () {}) {
+function getContent(id, fnExec = function () { }) {
     app.loading()
     app.callApi({
         url: 'user/getContent/?id=' + id,
@@ -501,7 +506,7 @@ function saveGroups(id, groups) {
     })
 }
 
-function save(data, fnExec = function () {}) {
+function save(data, fnExec = function () { }) {
     app.callApi({
         url: 'user/save/',
         method: 'POST',
@@ -521,7 +526,7 @@ function save(data, fnExec = function () {}) {
     })
 }
 
-function isMikeFriend(fnExec = () => {}) {
+function isMikeFriend(fnExec = () => { }) {
     app.loading()
     app.callApi({
         url: 'user/isMikeFriend/',
@@ -532,7 +537,7 @@ function isMikeFriend(fnExec = () => {}) {
     })
 }
 
-function getArticlesUnread(fnExec = () => {}) {
+function getArticlesUnread(fnExec = () => { }) {
     app.loading()
     app.callApi({
         url: 'user/getArticlesUnread/',
@@ -561,7 +566,7 @@ function showMikeModal() {
     })
 }
 
-function isFellowingOfficialAccountPlus(fnExec = () => {}) {
+function isFellowingOfficialAccountPlus(fnExec = () => { }) {
     app.callApi({
         url: 'user/isFellowingOfficialAccountPlus',
         success: function (res) {
@@ -571,23 +576,61 @@ function isFellowingOfficialAccountPlus(fnExec = () => {}) {
     })
 }
 
-function saveAvatar(img) {
+function saveAvatar(wechatId) {
+    var that = this
     app.loading()
-    var data = {
-        object: 'user',
-        action: 'saveAvatar',
-        method: 'POST',
-        data: {
-            img
+    app.globalData.isChoosingImage = true
+
+    wx.chooseImage({
+        count: 1,
+        sizeType: ['original', 'compressed'],
+        sourceType: ['album', 'camera'],
+        success: function (res) {
+            var api = wx.getStorageSync('api')
+            app.globalData.isChoosingImage = false
+            var tempFilePaths = res.tempFilePaths
+            wx.uploadFile({
+                url: app.globalData.urlApi + 'user/uploadImage/?code=' + wechatId + '&api=' + api.api,
+                filePath: tempFilePaths[0],
+                name: 'file',
+                formData: {
+                    'code': wechatId,
+                },
+                data: {
+                    code: wechatId,
+                },
+                complete: function () {
+                    that.login(function () {
+                        app.refresh()
+                    })
+                }
+            })
         },
-        fnExec: () => {
-            wx.removeStorageSync('user')
-            app.refresh()
+        fail: function (res) { },
+        complete: function (res) {
             app.loading(false)
-            login()
+        },
+    })
+}
+
+function deleteProfile() {
+    app.callApi({
+        url: 'user/deleteProfile',
+        success: function (res) {
+            wx.showToast({
+                title: 'Profile deleted',
+                duration: 2000,
+                mask: false,
+            })
+            wx.removeStorageSync('user')
+            wx.removeStorageSync('isAdmin')
+            wx.removeStorageSync('language')
+            wx.removeStorageSync('city')
+            wx.reLaunch({
+                url: '/pages/index/index'
+            })
         }
-    }
-    app.apiCall(data)
+    })
 }
 
 module.exports.getUser = getUser
@@ -610,3 +653,4 @@ module.exports.getArticlesUnread = getArticlesUnread
 module.exports.showMikeModal = showMikeModal
 module.exports.isFellowingOfficialAccountPlus = isFellowingOfficialAccountPlus
 module.exports.saveAvatar = saveAvatar
+module.exports.deleteProfile = deleteProfile

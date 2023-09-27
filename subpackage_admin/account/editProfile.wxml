@@ -1,90 +1,83 @@
- <menu></menu>
- <loading show="{{showLoading}}"></loading>
-
- <cu-custom bgColor="bg-blue" isCustom></cu-custom>
-
- <scroll-view scroll-y class="">
-     <view class="UCenter-bg">
-         <view class="avatar">
-             <image wx:if="{{user.userImg != ''}}" src='{{user.userImg}}' mode="scaleToFit">
-             </image>
-             <image wx:if="{{user.userImg == ''}}" src='{{user.avatarUrl}}' mode="scaleToFit">
-             </image>
-             <view>
-                 <button lang="en" class="cuIcon-edit cu-btn round" open-type="chooseAvatar"
-                     bind:chooseavatar="onChooseAvatar">
-                     <ln key="ACCOUNT_CHANGE_PICTURE"></ln>
-                 </button>
-             </view>
-         </view>
-     </view>
-     <view class="separator"></view>
-
-     <form bindsubmit="formSubmit" class="container">
-         <bulle title1="PROFILE_INFORMATIONS">
-             <view class="cu-form-group">
-                 <input value="{{user.name}}" name="name" placeholder="Name" />
-             </view>
-             <view class="cu-form-group arrow" bindtap="showModalCities">
-                 <view class="title" style="color:#555;">Your city: {{user.cityDisplay}}</view>
-                 <text class="cuIcon-right text-gray"></text>
-             </view>
-             <view class="cu-form-group justify-center">
-                 <button form-type='submit' class="cu-btn round lines-blue">
-                     <ln key="ACCOUNT_UPDATE_PROFILE"></ln>
-                 </button>
-             </view>
-         </bulle>
-
-         <bulle title1="PROFILE_LANGUAGES">
-             <radio-group class="block" bindchange="changeLanguage">
-                 <view class="cu-list menu text-left">
-                     <view class="cu-item" wx:for="{{languages}}" wx:key="value">
-                         <label class="flex justify-between align-center flex-sub">
-                             <view class="flex-sub">{{item.text}}</view>
-                             <radio class="round" value="{{item.value}}" checked="{{language == item.value}}"
-                                 color="#4878c0" class="blue"></radio>
-                         </label>
-                     </view>
-                 </view>
-             </radio-group>
-         </bulle>
-
-         <bulle title1="PROFILE_ADMIN" wx:if="{{user.isAdmin || isAdmin}}">
-             <view class="cu-form-group">
-                 <view class="title">As admin</view>
-                 <switch class="blue" checked="{{user.isAdmin}}" bindchange="switchAdmin"></switch>
-             </view>
-         </bulle>
-
-         <bulle title1="PROFILE_NOTICES">
-             <view class="cu-list menu">
-                 <view class="cu-item">
-                     <ln key="ACCOUNT_NAME_PUBLIC"></ln>
-                 </view>
-             </view>
-         </bulle>
-         <view class="text-center text-gray text-xs margin-top-sm">{{version}}</view>
-     </form>
- </scroll-view>
-
- <modal showModal="{{showModalCitiesV}}" noClose title="Cities" noPadding>
-     <view slot="content">
-         <radio-group class="block" bindchange="ChangeCity">
-             <view class="cu-list menu text-left">
-                 <view class="cu-item" wx:for="{{apps}}" wx:key="*this" wx:if="{{item.status == 1 || user.isAdmin}}">
-                     <label class="flex justify-between align-center flex-sub">
-                         <view class="flex-sub">{{item.name}}</view>
-                         <radio class="round" value="{{item.api}}" checked="{{(item.api == user.city)}}" color="#4878c0"
-                             class="blue"></radio>
-                     </label>
-                 </view>
-             </view>
-         </radio-group>
-     </view>
-     <view slot="footer">
-         <button class="cu-btn line-blue text-red" bindtap="submitCity">
-             <ln key="COMMON_OK"></ln>
-         </button>
-     </view>
- </modal>
+<menu></menu>
+<loading show="{{showLoading}}"></loading>
+<cu-custom bgColor="bg-blue" isCustom></cu-custom>
+<scroll-view scroll-y class="container">
+    <view class="UCenter-bg">
+        <view class="avatar">
+            <image wx:if="{{user.userImg != ''}}" src='{{user.userImg}}' mode="scaleToFit"></image>
+            <image wx:if="{{user.userImg == ''}}" src='{{user.avatarUrl}}' mode="scaleToFit"></image>
+            <view>
+                <button lang="en" class="cuIcon-edit cu-btn round" bindtap="onChooseAvatar">
+                    <ln key="ACCOUNT_CHANGE_PICTURE"></ln>
+                </button>
+            </view>
+        </view>
+    </view>
+    <view class="separator"></view>
+    <form bindsubmit="formSubmit" class="container">
+        <bulle title1="PROFILE_INFORMATIONS">
+            <view class="cu-form-group">
+                <input value="{{user.name}}" name="name" placeholder="Name" />
+            </view>
+            <view class="cu-form-group arrow" bindtap="showModalCities">
+                <view class="title" style="color:#555;">Your city: {{user.cityDisplay}}</view>
+                <text class="cuIcon-right text-gray"></text>
+            </view>
+            <view class="cu-form-group justify-center">
+                <button form-type='submit' class="cu-btn round lines-blue">
+                    <ln key="ACCOUNT_UPDATE_PROFILE"></ln>
+                </button>
+            </view>
+        </bulle>
+        <bulle title1="PROFILE_LANGUAGES">
+            <radio-group class="block" bindchange="changeLanguage">
+                <view class="cu-list menu text-left">
+                    <view class="cu-item" wx:for="{{languages}}" wx:key="value">
+                        <label class="flex justify-between align-center flex-sub">
+                            <view class="flex-sub">{{item.text}}</view>
+                            <radio class="round" value="{{item.value}}" checked="{{language == item.value}}" color="#4878c0" class="blue"></radio>
+                        </label>
+                    </view>
+                </view>
+            </radio-group>
+        </bulle>
+        <bulle title1="PROFILE_ADMIN" wx:if="{{user.isAdmin || isAdmin}}">
+            <view class="cu-form-group">
+                <view class="title">As admin</view>
+                <switch class="blue" checked="{{user.isAdmin}}" bindchange="switchAdmin"></switch>
+            </view>
+        </bulle>
+        <bulle title1="PROFILE_NOTICES">
+            <view class="cu-list menu">
+                <view class="cu-item">
+                    <ln key="ACCOUNT_NAME_PUBLIC"></ln>
+                </view>
+            </view>
+        </bulle>
+        <!-- delete account -->
+        <van-divider bindtap="deleteProfile" contentPosition="center" data-action="event2">
+            <ln key="PROFILE_DELETE_PROFILE"></ln>
+        </van-divider>
+        <!-- version -->
+        <view class="text-center text-gray text-xs margin-top-sm">{{version}}</view>
+    </form>
+</scroll-view>
+<modal showModal="{{showModalCitiesV}}" noClose title="Cities" noPadding>
+    <view slot="content">
+        <radio-group class="block" bindchange="ChangeCity">
+            <view class="cu-list menu text-left">
+                <view class="cu-item" wx:for="{{apps}}" wx:key="*this" wx:if="{{item.status == 1 || user.isAdmin}}">
+                    <label class="flex justify-between align-center flex-sub">
+                        <view class="flex-sub">{{item.name}}</view>
+                        <radio class="round" value="{{item.api}}" checked="{{(item.api == user.city)}}" color="#4878c0" class="blue"></radio>
+                    </label>
+                </view>
+            </view>
+        </radio-group>
+    </view>
+    <view slot="footer">
+        <button class="cu-btn line-blue text-red" bindtap="submitCity">
+            <ln key="COMMON_OK"></ln>
+        </button>
+    </view>
+</modal>

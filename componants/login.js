@@ -23,7 +23,6 @@ Component({
      * Component initial data
      */
     data: {
-        canIUseGetUserProfile: false,
         showModal: false,
         nickname: '',
         step: 1,
@@ -53,48 +52,6 @@ Component({
         }
     },
     methods: {
-        getUserProfile() {
-            wx.getUserProfile({
-                desc: 'User infos',
-                success(d) {
-                    var user = wx.getStorageSync('user') || null
-                    var code = user.code
-
-                    wx.setStorageSync('user', null)
-                    userService.login(function (userData) {
-                        d.userInfo.code = code
-                        if (userData == null || userData.account != 'registered') {
-                            userService.createAccount(d.userInfo)
-                        }
-                    })
-                },
-            })
-        },
-        bindGetUserInfo: function (e) {
-            app.loading()
-            wx.setStorageSync('user', null)
-
-            if (e.detail.userInfo) {
-                userService.getUser(function (userData) {
-                    if (userData.account == 'noregistered') {
-                        e.detail.userInfo.code = userData.code
-                        userService.createAccount(e.detail.userInfo)
-                    } else {
-                        var page = getCurrentPages()[getCurrentPages().length - 1]
-                        var url = '/' + page.route + '?'
-                        for (var o in page.options) {
-                            url += o + '=' + page.options[o] + '&'
-                        }
-
-                        wx.redirectTo({
-                            url,
-                        })
-                    }
-                })
-            } else {
-                app.loading(false)
-            }
-        },
         onClose: function () {
             var that = this
             if (this.data.quit) {
@@ -180,22 +137,15 @@ Component({
                 nickname
             })
         },
-        onChooseAvatar(e) {
-            userService.saveAvatar(e.detail.avatarUrl)
+        onChooseAvatar() {
+            var user = wx.getStorageSync('user') || null
+            userService.saveAvatar(user.wechatId)
         }
     },
     ready() {
         //get the strings
         var lnList = wx.getStorageSync('ln')
-        if (wx.getUserProfile) {
-            this.setData({
-                canIUseGetUserProfile: true
-            })
-        }
-        let infos = wx.getSystemInfoSync()
-        var re = new RegExp(/\./g, 'g');
         this.setData({
-            SDKVersion: infos.SDKVersion.replace(re, ''),
             lnList
         })
     }

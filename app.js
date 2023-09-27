@@ -356,21 +356,17 @@ App({
         }
     },
     changeAPI(api) {
-        console.log('api=', api)
         var app = getApp()
         app.loading()
         app.globalData.askedLn = false
 
         //get cities if api is type of string
-        console.log(typeof api)
         if (typeof api == 'string') {
             var data = {
                 object: 'content',
                 action: 'getCities',
                 fnExec: res => {
-                    console.log(res)
                     res.forEach(element => {
-                        console.log(element, api)
                         if (element.api == api) {
                             api = element
                             wx.setStorageSync('api', api)
@@ -436,7 +432,6 @@ App({
             }
         }
 
-        console.log('iiiii', options, redirectApi)
         if (redirectApi) {
             if (typeof options.api == 'object') {
                 options.api = options.api[0]

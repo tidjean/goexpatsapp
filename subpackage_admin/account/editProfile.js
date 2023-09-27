@@ -11,21 +11,21 @@ Page({
         version: app.globalData.version,
         apps: [],
         languages: [{
-                text: 'English',
-                value: 'en'
-            },
-            {
-                text: '中文',
-                value: 'cn'
-            },
-            {
-                text: 'русский ',
-                value: 'ru'
-            }
+            text: 'English',
+            value: 'en'
+        },
+        {
+            text: '中文',
+            value: 'cn'
+        },
+        {
+            text: 'русский ',
+            value: 'ru'
+        }
         ]
     },
-    onChooseAvatar(e) {
-        userService.saveAvatar(e.detail.avatarUrl)
+    onChooseAvatar() {
+        userService.saveAvatar(this.data.user.wechatId)
     },
     showEditName: function () {
         if (this.data.edit) {
@@ -137,6 +137,21 @@ Page({
         this.data.user.isAdmin = e.detail.value
         wx.setStorageSync('user', this.data.user)
         wx.setStorageSync('isAdmin', true)
+    },
+    deleteProfile() {
+        var that = this
+        app.showModal({
+            title: 'MODAL_DELETE_PROFILE',
+            content: 'MODAL_DELETE_PROFILE_CONFIRM',
+            confirmText: "MODAL_DELETE",
+            cancelText: "MODAL_CANCEL",
+            showCancel: true,
+            success: res => {
+                if (res.confirm) {
+                    userService.deleteProfile(that.data.user.uid)
+                }
+            }
+        })
     },
     onLoad: function () {
         var that = this

@@ -12,28 +12,15 @@
         <view class="padding-xl">
             <view wx:if="{{step == 1}}">
                 <ln key="{{content}}"></ln>
-                <view wx:if="{{SDKVersion >= 2271}}">
-                    <input-go placeholder="{{lnList.COMMON_NICKNAME}}" value="{{nickname}}" bind:change="changeNickname"
-                        mandatory>
-                    </input-go>
-                    <button class="authorize" bindtap="createProfile">
-                        <image src="/pictures/buttons/login.svg" />
-                    </button>
-                </view>
-                <view wx:else>
-                    <button wx:if="{{canIUseGetUserProfile}}" class="authorize" bindtap="getUserProfile">
-                        <image src="/pictures/buttons/login.svg" />
-                    </button>
-                    <button wx:else class="authorize" open-type="getUserInfo" bindgetuserinfo="bindGetUserInfo">
-                        <image src="/pictures/buttons/login.svg" />
-                    </button>
-                </view>
+                <input-go placeholder="{{lnList.COMMON_NICKNAME}}" value="{{nickname}}" bind:change="changeNickname" mandatory></input-go>
+                <button class="authorize" bindtap="createProfile">
+                    <image src="/pictures/buttons/login.svg" />
+                </button>
             </view>
             <view wx:if="{{step == 2}}">
                 <ln key="LOGIN_EXPLAIN_AVATAR"></ln>
                 <view>
-                    <button lang="en" class="avatar-wrapper cu-btn round bg-blue cuIcon-camera" open-type="chooseAvatar"
-                        bind:chooseavatar="onChooseAvatar" >
+                    <button lang="en" class="avatar-wrapper cu-btn round bg-blue cuIcon-camera" bindtap="onChooseAvatar">
                         <ln key="LOGIN_CHOOSE_AVATAR"></ln>
                     </button>
                 </view>

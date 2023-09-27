@@ -9,7 +9,7 @@ for (var i in objs) {
     }
 }
 
-function add(data, fnExec = () => {}) {
+function add(data, fnExec = () => { }) {
     app.loading()
     var url = 'article/add/'
     if (typeof data.id != 'undefined') {
@@ -42,7 +42,7 @@ function add(data, fnExec = () => {}) {
     })
 }
 
-function generateQrcode(id, fnExec = () => {}) {
+function generateQrcode(id, fnExec = () => { }) {
     app.loading()
     app.callApi({
         url: 'article/generateQrcode/?id=' + id,
@@ -59,7 +59,7 @@ function generateQrcode(id, fnExec = () => {}) {
     })
 }
 
-function getMainTags(fnExec = () => {}) {
+function getMainTags(fnExec = () => { }) {
     app.loading()
     app.callApi({
         url: 'article/getMainTags/',
@@ -76,7 +76,7 @@ function getMainTags(fnExec = () => {}) {
     })
 }
 
-function getAllTags(fnExec = () => {}) {
+function getAllTags(fnExec = () => { }) {
     app.loading()
     app.callApi({
         url: 'tag/getAll/',
@@ -93,7 +93,7 @@ function getAllTags(fnExec = () => {}) {
     })
 }
 
-function createTag(tag, fnExec = () => {}) {
+function createTag(tag, fnExec = () => { }) {
     app.loading()
     app.callApi({
         url: 'tag/createTag/',
@@ -114,7 +114,7 @@ function createTag(tag, fnExec = () => {}) {
     })
 }
 
-function refresh(id, fnExec = function () {}) {
+function refresh(id, fnExec = function () { }) {
     var data = {
         object: 'article',
         action: 'refresh',
@@ -124,11 +124,11 @@ function refresh(id, fnExec = function () {}) {
     app.apiCall(data)
 }
 
-function addReadmoreLog(lid, fnExec = () => {}) {
+function addReadmoreLog(lid, fnExec = () => { }) {
     var data = {
         object: 'article',
         method: "POST",
-        action: 'refresh',
+        action: 'addReadmoreLog',
         data: {
             lid
         },

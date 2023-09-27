@@ -18,7 +18,6 @@ Page({
     onLoad: function (options) {
         var that = this
         var api = wx.getStorageSync('api')
-
         app.onLoad()
 
         wx.setNavigationBarTitle({

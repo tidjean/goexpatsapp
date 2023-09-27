@@ -194,7 +194,7 @@ Page({
             that.getarticle(that.data.article.id)
         })
     },
-    getReview(fnExec = () => {}) {
+    getReview(fnExec = () => { }) {
         var that = this
         articleService.getReviews(that.data.article.id, r => {
             that.data.article = {
@@ -331,8 +331,8 @@ Page({
             path,
             title: this.data.article.title,
             imageUrl: this.data.article.medias[0],
-            success: function (res) {},
-            fail: function (res) {}
+            success: function (res) { },
+            fail: function (res) { }
         }
     }
 })
