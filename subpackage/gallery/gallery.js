@@ -1,4 +1,4 @@
-var user = require('../../services/user.js')
+var user = require('../../services/userService')
 var mediaService = require('../../services/mediaService.js')
 var app = getApp()
 
@@ -44,10 +44,10 @@ Page({
                 medias: [media1, media2]
             },
             method: 'POST',
-            success: function (res) {
+            success(res) {
                 that.getmedias()
             },
-            complete: function (res) {
+            complete(res) {
                 app.loading(false)
             },
         })
@@ -59,12 +59,12 @@ Page({
 
         app.callApi({
             url: 'content/getGallery/?id=' + that.data.lid + '&rid=' + that.data.rid,
-            success: function (res) {
+            success(res) {
                 that.setData({
                     medias: res.data.obj
                 })
             },
-            complete: function (res) {
+            complete(res) {
                 app.loading(false)
             },
         })
@@ -122,7 +122,7 @@ Page({
                         src: file.tempFilePath
                     })
                 })
-                
+
                 //send to the server
                 var mediaService = require('../../services/mediaService.js')
                 mediaService.queueAddMedia(that.data.lid, that.data.rid, 'listing', medias, 0, () => {
@@ -140,7 +140,7 @@ Page({
     /**
      * Lifecycle function--Called when page load
      */
-    onLoad: function (options) {
+    onLoad(options) {
         if (typeof options.rid == 'undefined') {
             options.rid = 0
         }
@@ -157,49 +157,49 @@ Page({
     /**
      * Lifecycle function--Called when page is initially rendered
      */
-    onReady: function () {
+    onReady() {
 
     },
 
     /**
      * Lifecycle function--Called when page show
      */
-    onShow: function () {
+    onShow() {
 
     },
 
     /**
      * Lifecycle function--Called when page hide
      */
-    onHide: function () {
+    onHide() {
 
     },
 
     /**
      * Lifecycle function--Called when page unload
      */
-    onUnload: function () {
+    onUnload() {
 
     },
 
     /**
      * Page event handler function--Called when user drop down
      */
-    onPullDownRefresh: function () {
+    onPullDownRefresh() {
 
     },
 
     /**
      * Called when page reach bottom
      */
-    onReachBottom: function () {
+    onReachBottom() {
 
     },
 
     /**
      * Called when user click on the top right corner to share
      */
-    onShareAppMessage: function () {
+    onShareAppMessage() {
 
     }
 })

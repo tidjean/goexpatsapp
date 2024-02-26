@@ -32,7 +32,7 @@ var component_1 = require("../common/component");
         titleStyle: String,
     },
     methods: {
-        onClick: function (event) {
+        onClick(event) {
             this.$emit('click', event.detail);
             this.jumpLink();
         },

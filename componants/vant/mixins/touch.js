@@ -14,20 +14,20 @@ function getDirection(x, y) {
 }
 exports.touch = Behavior({
     methods: {
-        resetTouchStatus: function () {
+        resetTouchStatus() {
             this.direction = '';
             this.deltaX = 0;
             this.deltaY = 0;
             this.offsetX = 0;
             this.offsetY = 0;
         },
-        touchStart: function (event) {
+        touchStart(event) {
             this.resetTouchStatus();
             var touch = event.touches[0];
             this.startX = touch.clientX;
             this.startY = touch.clientY;
         },
-        touchMove: function (event) {
+        touchMove(event) {
             var touch = event.touches[0];
             this.deltaX = touch.clientX - this.startX;
             this.deltaY = touch.clientY - this.startY;

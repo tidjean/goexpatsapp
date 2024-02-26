@@ -14,7 +14,7 @@ Page({
             search: "COMMON_SEARCH",
         }
     },
-    searchF: function () {
+    searchF() {
         var that = this
         app.loading()
         listingService.search(that.data.query, results => {
@@ -24,7 +24,7 @@ Page({
             app.loading(false)
         })
     },
-    searchE: function (event) {
+    searchE(event) {
         this.setData({
             query: event.detail.value
         })
@@ -38,7 +38,7 @@ Page({
     /**
      * Lifecycle function--Called when page load
      */
-    onLoad: function (options) {
+    onLoad(options) {
         app.onLoad()
 
         this.setData({
@@ -50,42 +50,42 @@ Page({
     /**
      * Lifecycle function--Called when page is initially rendered
      */
-    onReady: function () {
+    onReady() {
 
     },
 
     /**
      * Lifecycle function--Called when page show
      */
-    onShow: function () {
+    onShow() {
 
     },
 
     /**
      * Lifecycle function--Called when page hide
      */
-    onHide: function () {
+    onHide() {
 
     },
 
     /**
      * Lifecycle function--Called when page unload
      */
-    onUnload: function () {
+    onUnload() {
 
     },
 
     /**
      * Page event handler function--Called when user drop down
      */
-    onPullDownRefresh: function () {
+    onPullDownRefresh() {
 
     },
 
     /**
      * Called when page reach bottom
      */
-    onReachBottom: function () {
+    onReachBottom() {
 
     },
 
@@ -101,7 +101,7 @@ Page({
 
         if (typeof that.data.shareCard == 'object') {
             path = that.data.shareCard.path
-             if (that.data.shareCard.title != '') {
+            if (that.data.shareCard.title != '') {
                 title = that.data.shareCard.title
             }
             imageUrl = that.data.shareCard.image
@@ -117,10 +117,10 @@ Page({
             imageUrl
         }
     },
-    onShareAppMessage: function () {
+    onShareAppMessage() {
         return this.shareFn()
     },
-    onShareTimeline: function () {
+    onShareTimeline() {
         return this.shareFn()
     }
 })

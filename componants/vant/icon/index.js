@@ -15,7 +15,7 @@ var component_1 = require("../common/component");
         name: String,
     },
     methods: {
-        onClick: function () {
+        onClick() {
             this.$emit('click');
         },
     },

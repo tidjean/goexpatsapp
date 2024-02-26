@@ -33,7 +33,7 @@ Component({
      * Component methods
      */
     methods: {
-        goToClassified: function (event) { // Article's details
+        goToClassified(event) { // Article's details
             if (!this.data.noaction) {
                 app.navigate2({
                     url: '/pages/classifieds/classified?id=' + event.currentTarget.dataset.id

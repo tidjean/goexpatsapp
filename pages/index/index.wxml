@@ -1,12 +1,12 @@
-<!--index.wxml-->
+<!-- index.wxml -->
 <cu-custom bgColor="bg-blue" isCustom>
     <view slot="content" bindtap="showApps">
-        {{appTitle}}<text class="cuIcon-unfold"></text>
+        {{appTitle}}
+        <text class="cuIcon-unfold"></text>
     </view>
 </cu-custom>
 <menu></menu>
 <loading show="{{showLoading}}"></loading>
-
 <view wx:if="{{loading}}" class="loading">
     <image src="/pictures/loading.svg"></image>
 </view>
@@ -19,16 +19,12 @@
             </view>
         </view>
         <view class="separator"></view>
-
         <scroll-view scroll-x class="menu margin-bottom bg-white text-gray padding-tb-sm">
-
-            <navigator open-type="redirect" class="menu-item" url="/subpackage/tickets/tickets" hover-class="none"
-                wx:if="{{nbTickets > 0}}">
+            <navigator open-type="redirect" class="menu-item" url="/subpackage/tickets/tickets" hover-class="none" wx:if="{{nbTickets > 0}}">
                 <view class="cuIcon-ticket text-blue icon"></view>
                 <ln class="" key="MENU_TICKETS"></ln>
             </navigator>
-            <navigator open-type="redirect" class="menu-item" url="/subpackage_admin/account/content?content=favorite"
-                hover-class="none">
+            <navigator open-type="redirect" class="menu-item" url="/subpackage_admin/account/content?content=favorite" hover-class="none">
                 <view class="cuIcon-favorfill text-yellow icon"></view>
                 <ln class="" key="MENU_MY_FAVOTRIES_SHORT"></ln>
             </navigator>
@@ -40,15 +36,15 @@
                 <view class="peterIcon-events icon text-yellow"></view>
                 <ln key="MENU_EVENTS"></ln>
             </navigator>
-            <navigator open-type="redirect" class="menu-item" url="/pages/page/iframe?url={{groupsUrl}}"
-                hover-class="none">
+            <navigator open-type="redirect" class="menu-item" url="/pages/page/iframe?url={{groupsUrl}}" hover-class="none">
                 <view class="peterIcon-groups text-green icon"></view>
                 <ln key="MENU_GROUPS"></ln>
             </navigator>
             <navigator open-type="redirect" class="menu-item" url="/pages/arts/arts">
                 <view class="cuIcon-text icon text-purple">
-                    <view class="cu-tag menu-tag round bg-red sm" style="top: -9px;left:-5px;"
-                        wx:if="{{nbArticle > 0}}">{{nbArticle}}</view>
+                    <view class="cu-tag menu-tag round bg-red sm" style="top: -9px;left:-5px;" wx:if="{{nbArticle > 0}}">
+                        {{nbArticle}}
+                    </view>
                 </view>
                 <ln key="MENU_ARTICLES"></ln>
             </navigator>
@@ -56,47 +52,39 @@
                 <view class="cuIcon-shop icon text-marketBlue"></view>
                 Market
             </navigator>
-
             <navigator open-type="redirect" class="menu-item" url="/subpackage/reviews/reviews" hover-class="none">
                 <view class="peterIcon-reviews text-yellow icon"></view>
                 <ln key="MENU_REVIEWS"></ln>
             </navigator>
-
-            <navigator open-type="redirect" class="menu-item margin-right-xs"
-                url="/pages/classifieds/classifieds?type=friendship-language-sports-partner" hover-class="none">
+            <navigator open-type="redirect" class="menu-item margin-right-xs" url="/pages/classifieds/classifieds?type=friendship-language-sports-partner" hover-class="none">
                 <view class="peterIcon-personals icon text-red"></view>
                 <ln key="MENU_PERSONNALS"></ln>
             </navigator>
-            <navigator open-type="redirect" class="menu-item" url="/pages/classifieds/classifieds?type=roomate"
-                hover-class="none">
+            <navigator open-type="redirect" class="menu-item" url="/pages/classifieds/classifieds?type=roomate" hover-class="none">
                 <view class="peterIcon-roommate icon text-red"></view>
                 <ln key="MENU_ROOMATE"></ln>
             </navigator>
-            <navigator open-type="redirect" class="menu-item" url="/subpackage/tickets/tickets" hover-class="none"
-                wx:if="{{nbTickets == 0}}">
+            <navigator open-type="redirect" class="menu-item" url="/subpackage/tickets/tickets" hover-class="none" wx:if="{{nbTickets == 0}}">
                 <view class="cuIcon-ticket text-blue icon"></view>
                 <ln class="" key="MENU_TICKETS"></ln>
             </navigator>
         </scroll-view>
-          
         <view class="cu-list menu-avatar" bindtap="goFellow">
             <view class="cu-item bg-black">
-                <view class="cu-avatar round lg" wx:if="{{base}}"
-                    style="background-image:url({{mediasUrl}}/{{base}}_oa.png);">
-                </view>
+                <view class="cu-avatar round lg" wx:if="{{base}}" style="background-image:url({{mediasUrl}}/{{base}}_oa.png);"></view>
                 <view class="content">
                     <view class="text-grey">
                         <ln key="HOME_OFFICIAL_ACCOUNT_NAME_{{base}}"></ln>
                     </view>
                     <view class="text-gray text-sm flex">
-                        <ln key="HOME_FELLOW_US_{{base}}"><text class="cuIcon-safe text-green  margin-right-xs"></text>
+                        <ln key="HOME_FELLOW_US_{{base}}">
+                            <text class="cuIcon-safe text-green  margin-right-xs"></text>
                         </ln>
                     </view>
                 </view>
             </view>
         </view>
         <view class="separator"></view>
-
         <view class="cont">
             <view wx:if="{{events.length > 0 || eventLoading}}">
                 <view class="block_list">
@@ -105,22 +93,17 @@
                             <text class='cuIcon-titles text-yellow'></text>
                             <ln key="HOME_UPCOMING_EVENTS"></ln>
                         </view>
-                        <navigator class='action' url="/pages/events/events">
-                            More >
-                        </navigator>
+                        <navigator class='action' url="/pages/events/events">More ></navigator>
                     </view>
                     <view class="events">
                         <view class="cu-load bg-grey loadingFeed" wx:if="{{eventLoading}}">
                             <image src='/pictures/loader2.svg' class='eventLoading' mode='aspectFit'></image>
                         </view>
-
-                        <event wx:for="{{events}}" wx:key="id" wx:for-item="art" art="{{art}}" showImage="{{false}}">
-                        </event>
+                        <event wx:for="{{events}}" wx:key="id" wx:for-item="art" art="{{art}}" showImage="{{false}}"></event>
                     </view>
                 </view>
                 <view class="separator"></view>
             </view>
-
             <!-- COUPON -->
             <view wx:if='{{promos.length > 0}}' class="margin-bottom">
                 <view class="cu-bar bg-white solid-bottom">
@@ -133,20 +116,16 @@
                     </navigator>
                 </view>
                 <view>
-                    <swiper class="bg-gray swiperPromo" circular autoplay="true" interval="5000"
-                        duration="500" bindchange="cardSwiper" snap-to-edge style="height: {{promoHeight}}px;" bindchange="changePromo">
+                    <swiper class="bg-gray swiperPromo" circular autoplay="true" interval="5000" duration="500" bindchange="cardSwiper" snap-to-edge style="height: {{promoHeight}}px;" bindchange="changePromo">
                         <swiper-item wx:for="{{promos}}" wx:key="id" class="{{cardCur==index?'cur':''}}">
                             <view class="bg-gray">
-                                <promo class="promo" promo="{{item}}" home>
-                                </promo>
+                                <promo class="promo" promo="{{item}}" home></promo>
                             </view>
                         </swiper-item>
                     </swiper>
                 </view>
             </view>
-
             <gallery></gallery>
-
             <!-- FEED -->
             <view class="cu-bar bg-white solid-bottom margin-top">
                 <view class='action'>
@@ -161,7 +140,6 @@
                 <review index="{{true}}" click border wx:elif="{{f.ctype == 'review'}}" art="{{f}}"></review>
                 <event art="{{f}}" wx:elif="{{f.ctype == 'events'}}"></event>
                 <view wx:if="{{false}}"></view>
-
                 <!-- fellow official account -->
                 <view wx:elif="{{f.ctype == 'offical-account'}}" class="cu-card article fellowing" bindtap="goFellow">
                     <view class="cu-item shadow">
@@ -171,14 +149,10 @@
                             </view>
                         </view>
                         <view class="content">
-                            <video class="bg-white response"
-                                src="{{mediasUrl}}/fellowus.mp4" autoplay
-                                show-fullscreen-btn="{{false}}" loop show-progress="{{false}}"
-                                show-center-play-btn="{{false}}" show-play-btn="{{false}}"></video>
+                            <video class="bg-white response" src="{{mediasUrl}}/fellowus.mp4" autoplay show-fullscreen-btn="{{false}}" loop show-progress="{{false}}" show-center-play-btn="{{false}}" show-play-btn="{{false}}"></video>
                         </view>
                     </view>
                 </view>
-
                 <!-- change status -->
                 <view wx:elif="{{f.ctype == 'user-status'}}" class="cu-card case" bindtap="goFellow">
                     <view class="cu-item shadow">
@@ -192,22 +166,18 @@
                         </view>
                     </view>
                 </view>
-
             </view>
             <view class="separator"></view>
-
             <view class="cu-load bg-grey loadingFeed">
                 <image src='/pictures/loader2.svg' class='eventLoading' mode='aspectFit'></image>
             </view>
         </view>
     </view>
-
     <!-- MODAL OTHER APPS -->
     <view class="cu-modal {{showAppsB?'show':''}}" bindtap="onClose">
         <view class="cu-dialog" catchtap>
             <view class="cu-list menu text-left">
-                <view class="cu-item arrow" wx:for="{{apps}}" wx:key="api" bindtap="gotoApp" data-api="{{item}}"
-                    wx:if="{{item.status == 1 || user.isAdmin}}">
+                <view class="cu-item arrow" wx:for="{{apps}}" wx:key="api" bindtap="gotoApp" data-api="{{item}}" wx:if="{{item.status == 1 || user.isAdmin}}">
                     <view class="content">
                         <text class="cuIcon-location text-blue"></text>
                         <text class="text-gray">{{item.official_account}}</text>
@@ -216,17 +186,15 @@
             </view>
         </view>
     </view>
-
     <modal showModal="{{showMovingModal}}" title="CITY_CHANGE_DEFAULT_CITY" catchtap noClose>
         <view slot="content">
             <image src="/pictures/moving.png" style="width: 150px;height: 152px;"></image>
-            <view class="text-left margin-top-sm">
+            <view class="text-left margin-top-sm" wx:if="{{user.cityDisplay}}">
                 <ln class="text-lg" key="CITY_FAVORITE" params="{{[user.cityDisplay]}}"></ln>
             </view>
             <view class="text-left margin-bottom">
                 <ln class="text-lg" key="CITY_MOVE_TO" params="{{[newCityD]}}"></ln>
             </view>
-
             <checkbox-group bindchange="DontAskCity" catchtap>
                 <view class="text-sm margin-top" style="background:#f8f8f8;" class="cu-form-group bg-gray">
                     <view class="text-sm text-grey">
@@ -235,12 +203,10 @@
                     <checkbox catchtap value="yes" class="blue" />
                 </view>
             </checkbox-group>
-
             <view class="text-left text-sm text-gray">
                 <ln key="CITY_CHANGE_PROFILE"></ln>
             </view>
         </view>
-
         <view slot="footer">
             <button class="cu-btn line-red text-red margin-right" bindtap="NoVisiting">
                 <ln key="CITY_NO_VISITING"></ln>

@@ -1,4 +1,4 @@
-var userService = require('../../services/user.js')
+var userService = require('../../services/userService')
 var reviewService = require('../../services/reviewService.js')
 var app = getApp()
 

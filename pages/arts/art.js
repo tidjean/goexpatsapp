@@ -1,5 +1,5 @@
 // pages/articles/article.js
-var user = require('../../services/user.js')
+var user = require('../../services/userService')
 var articleService = require('../../services/articleService.js')
 var app = getApp()
 
@@ -21,7 +21,7 @@ Page({
     refresh() {
 
     },
-    delete: function () {
+    delete() {
         var that = this
         app.showModal({
             title: 'MODAL_CONFIRM',
@@ -29,11 +29,11 @@ Page({
             showCancel: true,
             cancelText: 'MODAL_NO',
             confirmText: 'MODAL_YES',
-            success: function (res) {
+            success(res) {
                 if (res.confirm) {
                     app.callApi({
                         url: 'content/remove&id=' + that.data.article.id,
-                        success: function () {
+                        success() {
                             app.ln('MODAL_SUCCESS', title => {
                                 wx.showToast({
                                     title: title,
@@ -41,7 +41,7 @@ Page({
                                     image: '',
                                     duration: 2000,
                                     mask: true,
-                                    success: function () {
+                                    success() {
                                         wx.reLaunch({
                                             url: '/pages/index/index',
                                         })
@@ -54,11 +54,11 @@ Page({
             }
         })
     },
-    getarticle: function (id, code) {
+    getarticle(id, code) {
         var that = this
         app.callApi({
             url: 'article/get/?id=' + id,
-            success: function (res) {
+            success(res) {
                 res.data.obj.id = id
                 that.setData({
                     article: res.data.obj,
@@ -91,7 +91,7 @@ Page({
             }
         })
     },
-    showPicture: function (e) {
+    showPicture(e) {
         var index = e.currentTarget.dataset.index
         var medias = [];
         this.data.article.medias.forEach(function (e, i) {
@@ -105,7 +105,7 @@ Page({
             current: index
         })
     },
-    goWechatDesc: function () {
+    goWechatDesc() {
         var url = encodeURIComponent(this.data.article.readmoreWechat)
         app.navigate2({
             url: '../page/iframe?url=' + url + '&title=' + this.data.article.title
@@ -140,7 +140,7 @@ Page({
                 app.loading()
                 app.callApi({
                     url: 'article/like/?id=' + that.data.article.id,
-                    success: function (res) {
+                    success(res) {
                         var tmp = that.data.article;
                         tmp.like = !(tmp.like)
                         that.setData({
@@ -153,7 +153,7 @@ Page({
                             mask: true,
                         })
                     },
-                    complete: function (res) {
+                    complete(res) {
                         app.loading(false)
                     },
                 })
@@ -215,7 +215,7 @@ Page({
             })
         })
     },
-    onLoad: function (options) {
+    onLoad(options) {
         var that = this
 
         app.onLoad()
@@ -252,49 +252,49 @@ Page({
             }
         })
     },
-    onReady: function () {
+    onReady() {
 
     },
 
     /**
      * 生命周期函数--监听页面显示
      */
-    onShow: function () {
+    onShow() {
 
     },
 
     /**
      * 生命周期函数--监听页面隐藏
      */
-    onHide: function () {
+    onHide() {
 
     },
 
     /**
      * 生命周期函数--监听页面卸载
      */
-    onUnload: function () {
+    onUnload() {
 
     },
 
     /**
      * 页面相关事件处理函数--监听用户下拉动作
      */
-    onPullDownRefresh: function () {
+    onPullDownRefresh() {
 
     },
 
     /**
      * 页面上拉触底事件的处理函数
      */
-    onReachBottom: function () {
+    onReachBottom() {
 
     },
 
     /**
      * 用户点击右上角分享
      */
-    onShareAppMessage: function () {
+    onShareAppMessage() {
         var that = this
         var path = app.getPath()
         var title = that.data.article.title
@@ -322,7 +322,7 @@ Page({
             imageUrl
         }
     },
-    onShareTimeline: function () {
+    onShareTimeline() {
         var path = app.getPath()
         //log the share
         app.logShare(path, 1)
@@ -331,8 +331,8 @@ Page({
             path,
             title: this.data.article.title,
             imageUrl: this.data.article.medias[0],
-            success: function (res) { },
-            fail: function (res) { }
+            success(res) { },
+            fail(res) { }
         }
     }
 })

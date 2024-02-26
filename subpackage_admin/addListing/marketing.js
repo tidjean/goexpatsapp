@@ -1,6 +1,6 @@
 var app = getApp()
 var galleryService = require('../../services/galleryService.js')
-var userService = require('../../services/user.js')
+var userService = require('../../services/userService')
 
 Page({
 
@@ -39,8 +39,8 @@ Page({
                 break;
             case "sell":
                 tmplIds = [app.globalData.subscription['accept'],
-                    app.globalData.subscription['message'],
-                    app.globalData.subscription['charity_sold']
+                app.globalData.subscription['message'],
+                app.globalData.subscription['charity_sold']
                 ]
                 break
             default:
@@ -249,7 +249,7 @@ Page({
     /**
      * Lifecycle function--Called when page load
      */
-    onLoad: function (options) {
+    onLoad(options) {
         var that = this
 
         this.setData({
@@ -294,49 +294,49 @@ Page({
     /**
      * Lifecycle function--Called when page is initially rendered
      */
-    onReady: function () {
+    onReady() {
 
     },
 
     /**
      * Lifecycle function--Called when page show
      */
-    onShow: function () {
+    onShow() {
 
     },
 
     /**
      * Lifecycle function--Called when page hide
      */
-    onHide: function () {
+    onHide() {
 
     },
 
     /**
      * Lifecycle function--Called when page unload
      */
-    onUnload: function () {
+    onUnload() {
 
     },
 
     /**
      * Page event handler function--Called when user drop down
      */
-    onPullDownRefresh: function () {
+    onPullDownRefresh() {
 
     },
 
     /**
      * Called when page reach bottom
      */
-    onReachBottom: function () {
+    onReachBottom() {
 
     },
 
     /**
      * Called when user click on the top right corner to share
      */
-    onShareAppMessage: function () {
+    onShareAppMessage() {
 
     }
 })

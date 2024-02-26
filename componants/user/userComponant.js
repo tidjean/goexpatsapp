@@ -1,4 +1,4 @@
-var user = require('../../services/user.js')
+var user = require('../../services/userService')
 var app = getApp()
 
 Component({

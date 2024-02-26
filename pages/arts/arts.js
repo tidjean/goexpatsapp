@@ -38,7 +38,7 @@ Page({
         app.loading()
         app.callApi({
             url: 'article/getAll/?type=' + that.data.type + '&page=' + that.data.page,
-            success: function (res) {
+            success(res) {
                 if (that.data.page == 0) {
                     var arts3 = [];
                     var arts = [];
@@ -62,7 +62,7 @@ Page({
             }
         })
     },
-    onLoad: function (options) {
+    onLoad(options) {
         var that = this
         app.onLoad()
         var api = wx.getStorageSync('api')
@@ -83,42 +83,42 @@ Page({
     /**
      * 生命周期函数--监听页面初次渲染完成
      */
-    onReady: function () {
+    onReady() {
 
     },
 
     /**
      * 生命周期函数--监听页面显示
      */
-    onShow: function () {
+    onShow() {
 
     },
 
     /**
      * 生命周期函数--监听页面隐藏
      */
-    onHide: function () {
+    onHide() {
 
     },
 
     /**
      * 生命周期函数--监听页面卸载
      */
-    onUnload: function () {
+    onUnload() {
 
     },
 
     /**
      * 页面相关事件处理函数--监听用户下拉动作
      */
-    onPullDownRefresh: function () {
+    onPullDownRefresh() {
 
     },
 
     /**
      * 页面上拉触底事件的处理函数
      */
-    onReachBottom: function (event) {
+    onReachBottom(event) {
         var that = this
         that.setData({
             page: that.data.page + 1,
@@ -139,7 +139,7 @@ Page({
 
         if (typeof that.data.shareCard == 'object') {
             path = that.data.shareCard.path
-             if (that.data.shareCard.title != '') {
+            if (that.data.shareCard.title != '') {
                 title = that.data.shareCard.title
             }
             imageUrl = that.data.shareCard.image
@@ -156,12 +156,12 @@ Page({
             imageUrl
         }
     },
-    onShareAppMessage: function () {
+    onShareAppMessage() {
         var share = this.shareFn()
         app.logShare(share.path, 0)
         return share
     },
-    onShareTimeline: function () {
+    onShareTimeline() {
         var share = this.shareFn()
         app.logShare(share.path, 0)
         return share

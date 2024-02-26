@@ -54,7 +54,8 @@
                 "banners/newAd",
                 "moderation/moderation",
                 "scan/scan",
-                "statListing/statListing"
+                "statListing/statListing",
+                "test"
             ]
         }
     ],

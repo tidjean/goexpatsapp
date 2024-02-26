@@ -17,7 +17,7 @@ Page({
     /**
      * Lifecycle function--Called when page load
      */
-    onLoad: function (options) {
+    onLoad(options) {
         var that = this
 
         user.getUser(function (user) {
@@ -28,7 +28,7 @@ Page({
                     content: "TICKET_CREATE_ACCOUNT",
                     confirmText: "TICKET_OK",
                     showCancel: false,
-                    success: function (res) {
+                    success(res) {
                         if (res.confirm) {
                             wx.redirectTo({
                                 url: '/subpackage_admin/account/account'
@@ -41,10 +41,10 @@ Page({
                     case 'scan':
                         app.callApi({
                             url: 'ticket/scan/?id=' + options.id + '&wecheck=' + options.wecheck,
-                            success: function (res) {
+                            success(res) {
                                 that.setData({
                                     message: res.data.message,
-                                    success:res.data.success
+                                    success: res.data.success
                                 })
                             }
                         })
@@ -52,10 +52,10 @@ Page({
                     case 'promoscan':
                         app.callApi({
                             url: 'promo/scan/?id=' + options.id + '&wecheck=' + options.wecheck,
-                            success: function (res) {
+                            success(res) {
                                 that.setData({
                                     message: res.data.message,
-                                    success:res.data.success
+                                    success: res.data.success
                                 })
                             }
                         })
@@ -63,14 +63,14 @@ Page({
                     case 'adduser':
                         app.callApi({
                             url: 'ticket/addUser/?id=' + options.id,
-                            success: function (res) {
+                            success(res) {
                                 if (res.data.success) {
                                     app.showModal({
                                         title: "TICKET_SUCCESS",
                                         content: res.data.message,
                                         showCancel: false,
                                         confirmText: 'MODAL_OK',
-                                        success: function () {
+                                        success() {
                                             app.navigate2({
                                                 url: '/subpackage/tickets/tickets'
                                             })
@@ -82,7 +82,7 @@ Page({
                                         content: res.data.message,
                                         showCancel: false,
                                         confirmText: "MODAL_OK",
-                                        success: function () {
+                                        success() {
                                             app.navigate2({
                                                 url: '/subpackage/tickets/tickets'
                                             })
@@ -95,14 +95,14 @@ Page({
                     case 'adduserPromo':
                         app.callApi({
                             url: 'promo/addUser/?id=' + options.id,
-                            success: function (res) {
+                            success(res) {
                                 if (res.data.success) {
                                     app.showModal({
                                         title: "TICKET_SUCCESS",
                                         content: res.data.message,
                                         showCancel: false,
                                         confirmText: 'MODAL_OK',
-                                        success: function () {
+                                        success() {
                                             app.navigate2({
                                                 url: '/subpackage/promo/promos'
                                             })
@@ -114,7 +114,7 @@ Page({
                                         content: res.data.message,
                                         showCancel: false,
                                         confirmText: "MODAL_OK",
-                                        success: function () {
+                                        success() {
                                             app.navigate2({
                                                 url: '/subpackage/promo/promos'
                                             })
@@ -134,49 +134,49 @@ Page({
     /**
      * Lifecycle function--Called when page is initially rendered
      */
-    onReady: function () {
+    onReady() {
 
     },
 
     /**
      * Lifecycle function--Called when page show
      */
-    onShow: function () {
+    onShow() {
 
     },
 
     /**
      * Lifecycle function--Called when page hide
      */
-    onHide: function () {
+    onHide() {
 
     },
 
     /**
      * Lifecycle function--Called when page unload
      */
-    onUnload: function () {
+    onUnload() {
 
     },
 
     /**
      * Page event handler function--Called when user drop down
      */
-    onPullDownRefresh: function () {
+    onPullDownRefresh() {
 
     },
 
     /**
      * Called when page reach bottom
      */
-    onReachBottom: function () {
+    onReachBottom() {
 
     },
 
     /**
      * Called when user click on the top right corner to share
      */
-    onShareAppMessage: function () {
+    onShareAppMessage() {
         return {
             title: "Scan",
             path: app.getPath()

@@ -10,12 +10,12 @@ Page({
         reviews: [],
         gal: {}
     },
-    goto: function (event) {
+    goto(event) {
         app.navigate2({
             url: '/pages/page/go?id=' + event.currentTarget.dataset.id
         })
     },
-    addReview: function () {
+    addReview() {
         wx.reLaunch({
             url: '/subpackage_admin/addListing/addListing?type=review'
         })
@@ -23,7 +23,7 @@ Page({
     /**
      * 生命周期函数--监听页面加载
      */
-    onLoad: function (options) {
+    onLoad(options) {
         app.onLoad()
 
         var that = this
@@ -31,7 +31,7 @@ Page({
 
         app.callApi({
             url: 'review/getAll/',
-            success: function (res) {
+            success(res) {
                 that.setData({
                     reviews: res.data.obj,
                 })
@@ -43,42 +43,42 @@ Page({
     /**
      * 生命周期函数--监听页面初次渲染完成
      */
-    onReady: function () {
+    onReady() {
 
     },
 
     /**
      * 生命周期函数--监听页面显示
      */
-    onShow: function () {
+    onShow() {
 
     },
 
     /**
      * 生命周期函数--监听页面隐藏
      */
-    onHide: function () {
+    onHide() {
 
     },
 
     /**
      * 生命周期函数--监听页面卸载
      */
-    onUnload: function () {
+    onUnload() {
 
     },
 
     /**
      * 页面相关事件处理函数--监听用户下拉动作
      */
-    onPullDownRefresh: function () {
+    onPullDownRefresh() {
 
     },
 
     /**
      * 页面上拉触底事件的处理函数
      */
-    onReachBottom: function () {
+    onReachBottom() {
 
     },
     shareFn() {
@@ -90,7 +90,7 @@ Page({
 
         if (typeof that.data.shareCard == 'object') {
             path = that.data.shareCard.path
-             if (that.data.shareCard.title != '') {
+            if (that.data.shareCard.title != '') {
                 title = that.data.shareCard.title
             }
             imageUrl = that.data.shareCard.image
@@ -109,10 +109,10 @@ Page({
     /**
      * 用户点击右上角分享
      */
-    onShareAppMessage: function () {
+    onShareAppMessage() {
         return this.shareFn()
     },
-    onShareTimeline: function () {
+    onShareTimeline() {
         return this.shareFn()
     }
 })

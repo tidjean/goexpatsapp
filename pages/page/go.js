@@ -1,5 +1,5 @@
 var app = getApp()
-var user = require('../../services/user.js')
+var user = require('../../services/userService')
 
 Page({
 
@@ -13,7 +13,7 @@ Page({
     /**
      * Lifecycle function--Called when page load
      */
-    onLoad: function (options) {
+    onLoad(options) {
         app.onLoad()
         app.loading()
         user.getUser(userData => {
@@ -31,7 +31,7 @@ Page({
                 }
                 app.callApi({
                     url: 'content/getRedirect/?id=' + options.id,
-                    success: function (res) {
+                    success(res) {
                         var returnData = res.data.obj;
                         var urlR = '';
                         if (typeof options.wv != 'undefined' && options.wv == 1 && returnData.readmoreWechat != '') {
@@ -64,12 +64,12 @@ Page({
                             url: urlR
                         })
                     },
-                    fail: function () {
+                    fail() {
                         wx.redirectTo({
                             url: '/subpackage_admin/account/account'
                         })
                     },
-                    complete: function (res) { },
+                    complete(res) { },
                 })
             }
         })
@@ -78,49 +78,49 @@ Page({
     /**
      * Lifecycle function--Called when page is initially rendered
      */
-    onReady: function () {
+    onReady() {
 
     },
 
     /**
      * Lifecycle function--Called when page show
      */
-    onShow: function () {
+    onShow() {
 
     },
 
     /**
      * Lifecycle function--Called when page hide
      */
-    onHide: function () {
+    onHide() {
 
     },
 
     /**
      * Lifecycle function--Called when page unload
      */
-    onUnload: function () {
+    onUnload() {
 
     },
 
     /**
      * Page event handler function--Called when user drop down
      */
-    onPullDownRefresh: function () {
+    onPullDownRefresh() {
 
     },
 
     /**
      * Called when page reach bottom
      */
-    onReachBottom: function () {
+    onReachBottom() {
 
     },
 
     /**
      * Called when user click on the top right corner to share
      */
-    onShareAppMessage: function () {
+    onShareAppMessage() {
 
     }
 })

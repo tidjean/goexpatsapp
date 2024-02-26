@@ -1,5 +1,5 @@
 // componants/ticketCom.js
-var user = require('../services/user.js')
+var user = require('../services/userService')
 var app = getApp()
 
 Component({
@@ -22,7 +22,7 @@ Component({
      * Component methods
      */
     methods: {
-        goTicket: function () {
+        goTicket() {
             var that = this
             if (that.data.ticket.id > 0) {
                 app.navigate2({

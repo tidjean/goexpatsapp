@@ -1,5 +1,5 @@
 const app = getApp()
-var userService = require('../../services/user')
+var userService = require('../../services/userService')
 
 Component({
     /**
@@ -60,7 +60,7 @@ Component({
                 data: {
                     path: that.data.card.path
                 },
-                success: function (res) {
+                success(res) {
                     app.loading(false)
                     wx.previewImage({
                         urls: [res.data.url],

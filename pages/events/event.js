@@ -1,4 +1,4 @@
-var user = require('../../services/user.js')
+var user = require('../../services/userService')
 var eventService = require('../../services/eventService.js')
 
 var app = getApp()
@@ -59,12 +59,12 @@ Page({
             })
         }
     },
-    gotoPlace: function () {
+    gotoPlace() {
         app.navigate2({
             url: '/pages/places/place?id=' + this.data.event.location.id
         })
     },
-    showPicture: function (e) {
+    showPicture(e) {
         var index = e.currentTarget.dataset.index
         var medias = [];
         this.data.event.medias.forEach(function (e, i) {
@@ -78,12 +78,12 @@ Page({
             current: index
         })
     },
-    makecall: function () {
+    makecall() {
         wx.makePhoneCall({
             phoneNumber: this.data.event.contact_tel
         })
     },
-    copyMail: function () {
+    copyMail() {
         wx.setClipboardData({
             data: this.data.event.contact_email,
         })
@@ -95,7 +95,7 @@ Page({
             })
         })
     },
-    copyWechat: function () {
+    copyWechat() {
         wx.setClipboardData({
             data: this.data.event.contact_wechat,
         })
@@ -107,7 +107,7 @@ Page({
             })
         })
     },
-    openUrl: function () {
+    openUrl() {
         wx.setClipboardData({
             data: this.data.event.contact_web,
         })
@@ -119,7 +119,7 @@ Page({
             })
         })
     },
-    GotoAddress: function (event) {
+    GotoAddress(event) {
         var where = event.currentTarget.dataset.where;
         if (where == 'home') {
             where = 'index';
@@ -128,13 +128,13 @@ Page({
             url: '../' + where + '/' + where
         })
     },
-    goWechatDesc: function () {
+    goWechatDesc() {
         var url = encodeURIComponent(this.data.event.readmoreWechat)
         app.navigate2({
             url: '../page/iframe?url=' + url
         })
     },
-    showmap: function () {
+    showmap() {
         var that = this
         var longitude = that.data.event.location.jr_longitude
         var latitude = that.data.event.location.jr_latitude
@@ -150,7 +150,7 @@ Page({
             // address: that.data.event.location.address
         })
     },
-    delete: function () {
+    delete() {
         var that = this
         app.showModal({
             title: "MODAL_CONFIRM",
@@ -158,11 +158,11 @@ Page({
             showCancel: true,
             cancelText: "MODAL_NO",
             confirmText: "MODAL_YES",
-            success: function (res) {
+            success(res) {
                 if (res.confirm) {
                     app.callApi({
                         url: 'content/remove/?id=' + that.data.event.id,
-                        success: function (res) {
+                        success(res) {
                             app.ln("MODAL_SUCCESS", str => {
                                 wx.showToast({
                                     title: str,
@@ -170,7 +170,7 @@ Page({
                                     image: '',
                                     duration: 2000,
                                     mask: true,
-                                    success: function (res) {
+                                    success(res) {
                                         wx.reLaunch({
                                             url: '/pages/index/index',
                                         })
@@ -183,11 +183,11 @@ Page({
             }
         })
     },
-    getEvent: function (id) {
+    getEvent(id) {
         var that = this
         app.callApi({
             url: 'event/get/?id=' + id,
-            success: function (res) {
+            success(res) {
                 if (res.data.success) {
                     var markers = [];
 
@@ -261,7 +261,7 @@ Page({
             }
         })
     },
-    didi: function () {
+    didi() {
         var that = this
         var longitude = that.data.event.location.jr_longitude
         var latitude = that.data.event.location.jr_latitude
@@ -274,7 +274,7 @@ Page({
             path: '/pages/index/index?tolat=' + latitude + '&tolng=' + longitude + '&channel=D7Wln'
         })
     },
-    planningGo: function () {
+    planningGo() {
         var that = this
         app.loading()
 
@@ -288,10 +288,10 @@ Page({
             } else {
                 app.callApi({
                     url: 'event/planningGo/?id=' + that.data.event.id,
-                    success: function () {
+                    success() {
                         app.callApi({
                             url: 'event/getPlanningGoApi/?id=' + that.data.event.id,
-                            success: function () {
+                            success() {
                                 that.getEvent(that.data.event.id)
                             },
                         })
@@ -301,20 +301,20 @@ Page({
         })
     },
 
-    clearListComming: function () {
+    clearListComming() {
         var that = this
         app.loading()
 
         app.callApi({
             url: 'event/planningGoClean/?id=' + this.data.event.id,
-            success: function (res) {
+            success(res) {
                 user.getUser(function (userData) {
                     that.getEvent(that.data.event.id, userData.wechatId)
                 })
             },
         })
     },
-    uncollapseAttending: function () {
+    uncollapseAttending() {
         if (this.data.classColapseAttending == 'close') {
             this.setData({
                 classColapseAttending: 'open'
@@ -344,7 +344,7 @@ Page({
                 app.loading()
                 app.callApi({
                     url: 'event/like/?id=' + that.data.event.id,
-                    success: function (res) {
+                    success(res) {
                         var tmp = that.data.event;
                         tmp.like = !(tmp.like)
                         that.setData({
@@ -366,7 +366,7 @@ Page({
                             })
                         })
                     },
-                    complete: function () {
+                    complete() {
                         app.loading(false)
                     },
                 })
@@ -378,7 +378,7 @@ Page({
         app.loading()
         app.callApi({
             url: 'listing/changeState/?id=' + that.data.event.id + '&state=' + e.currentTarget.dataset.state,
-            success: function (res) {
+            success(res) {
                 that.getEvent(that.data.event.id)
                 app.loading(false)
             }
@@ -429,7 +429,7 @@ Page({
             that.getEvent(that.data.event.id)
         })
     },
-    getReview(fnExec = () => {}) {
+    getReview(fnExec = () => { }) {
         var that = this
         eventService.getReviews(that.data.event.id, r => {
             that.data.event = {
@@ -443,7 +443,7 @@ Page({
         })
         that.collapse()
     },
-    onLoad: function (options) {
+    onLoad(options) {
         console.log('id:::', options.id)
 
         app.onLoad()
@@ -492,7 +492,7 @@ Page({
     /**
      * 生命周期函数--监听页面初次渲染完成
      */
-    onReady: function () {
+    onReady() {
         this.setData({
             load: false
         })
@@ -501,7 +501,7 @@ Page({
     /**
      * 生命周期函数--监听页面显示
      */
-    onShow: function () {
+    onShow() {
         if (!this.data.load) {
             this.getEvent(this.data.event.id)
         }
@@ -510,28 +510,28 @@ Page({
     /**
      * 生命周期函数--监听页面隐藏
      */
-    onHide: function () {
+    onHide() {
 
     },
 
     /**
      * 生命周期函数--监听页面卸载
      */
-    onUnload: function () {
+    onUnload() {
 
     },
 
     /**
      * 页面相关事件处理函数--监听用户下拉动作
      */
-    onPullDownRefresh: function () {
+    onPullDownRefresh() {
 
     },
 
     /**
      * 页面上拉触底事件的处理函数
      */
-    onReachBottom: function () {
+    onReachBottom() {
 
     },
     shareFn() {
@@ -562,7 +562,7 @@ Page({
     /**
      * 用户点击右上角分享
      */
-    onShareAppMessage: function () {
+    onShareAppMessage() {
         var share = this.shareFn()
         app.logShare(share.path, 0)
         return share

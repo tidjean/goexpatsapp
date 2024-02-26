@@ -1,4 +1,4 @@
-var user = require('../../services/user.js')
+var user = require('../../services/userService')
 var placeService = require('../../services/placeService.js')
 var app = getApp()
 
@@ -26,7 +26,7 @@ Page({
 		user: {},
 		api: ''
 	},
-	setPlaces: function (places) {
+	setPlaces(places) {
 		var first = []
 		var second = []
 		var end = 3
@@ -58,7 +58,7 @@ Page({
 		})
 		that.search(e.detail.value)
 	},
-	search: function (name) {
+	search(name) {
 		var that = this
 		var url = 'place/getAll/'
 
@@ -73,7 +73,7 @@ Page({
 		app.loading()
 		app.callApi({
 			url: url,
-			success: function (res) {
+			success(res) {
 				that.setData({
 					vote: res.data.options.votes
 				})
@@ -141,19 +141,19 @@ Page({
 			}
 		})
 	},
-	nextPage: function () {
+	nextPage() {
 		this.setData({
 			page: this.data.page + 1
 		})
 		this.search('')
 	},
-	previousPage: function () {
+	previousPage() {
 		this.setData({
 			page: this.data.page - 1
 		})
 		this.search('')
 	},
-	searchName: function (event) {
+	searchName(event) {
 		var that = this
 		app.loading()
 
@@ -165,12 +165,12 @@ Page({
 		})
 		that.search(event.detail.value)
 	},
-	selectTag: function (event) {
+	selectTag(event) {
 		wx.redirectTo({
 			url: '/pages/places/places?tag=' + event.currentTarget.dataset.value.value
 		})
 	},
-	selectTagIcone: function (event) {
+	selectTagIcone(event) {
 		var that = this
 		this.setData({
 			DrawerModalL: false,
@@ -190,7 +190,7 @@ Page({
 			tagIndex: e.currentTarget.dataset.index
 		})
 	},
-	onReachBottom: function (event) {},
+	onReachBottom(event) { },
 	showCatory() {
 		this.setData({
 			DrawerModalL: true
@@ -201,11 +201,11 @@ Page({
 			DrawerModalL: false
 		})
 	},
-	onLoad: function (options) {
+	onLoad(options) {
 		app.onLoad()
-        var that = this
-        var api = wx.getStorageSync('api')
-        
+		var that = this
+		var api = wx.getStorageSync('api')
+
 
 		that.getCenterLocation() // Good position of map view
 		app.loading()
@@ -250,11 +250,11 @@ Page({
 			}
 		})
 	},
-	getCenterLocation: function () {
+	getCenterLocation() {
 		var that = this
 		wx.getLocation({
 			type: 'wgs84',
-			success: function (res) {
+			success(res) {
 				that.setData({
 					latitude: res.latitude,
 					longitude: res.longitude
@@ -265,7 +265,7 @@ Page({
 					longitude: 117.21137531,
 				})
 			},
-			fail: function () {
+			fail() {
 				that.setData({
 					latitude: 39.13181514,
 					longitude: 117.21137531,
@@ -274,7 +274,7 @@ Page({
 
 		})
 	},
-	setMarker: function (longitude, latitude, img, id, title) {
+	setMarker(longitude, latitude, img, id, title) {
 		var that = this
 
 		function isFloat(n) {
@@ -292,7 +292,7 @@ Page({
 				height: 25,
 			}
 			if (title != '') {
-				tmp.callout =  {
+				tmp.callout = {
 					content: title,
 					padding: 15,
 					display: "BYCLICK"
@@ -306,7 +306,7 @@ Page({
 		}
 	},
 	shareFn() {
-        var api = wx.getStorageSync('api')
+		var api = wx.getStorageSync('api')
 		var that = this
 		var path = '/pages/places/places?tag=' + this.data.lastTag + '&api=' + api.api
 		var title = 'Places (' + this.data.lastTagText + ')'
@@ -314,9 +314,9 @@ Page({
 
 		if (typeof that.data.shareCard == 'object') {
 			path = that.data.shareCard.path
-			 if (that.data.shareCard.title != '') {
-                title = that.data.shareCard.title
-            }
+			if (that.data.shareCard.title != '') {
+				title = that.data.shareCard.title
+			}
 			imageUrl = that.data.shareCard.image
 		}
 		//reset the sharing card
@@ -330,14 +330,14 @@ Page({
 			imageUrl
 		}
 	},
-    onShareAppMessage: function () {
-        var share = this.shareFn()
-        app.logShare(share.path, 0)
-        return share
-    },
-    onShareTimeline() {
-        var share = this.shareFn()
-        app.logShare(share.path, 1)
-        return share
-    }
+	onShareAppMessage() {
+		var share = this.shareFn()
+		app.logShare(share.path, 0)
+		return share
+	},
+	onShareTimeline() {
+		var share = this.shareFn()
+		app.logShare(share.path, 1)
+		return share
+	}
 })

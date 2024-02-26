@@ -12,9 +12,9 @@ Page({
         typeC: '',
         title: '',
         charityOnly: false,
-        api:''
+        api: ''
     },
-    addClassified: function () {
+    addClassified() {
         if (this.data.ebay) {
             var s = {}
             s.type = 'sell'
@@ -39,7 +39,7 @@ Page({
         app.loading()
         app.callApi({
             url: 'classified/getAll/?page=0&type=' + that.data.typeC + "&charityOnly=" + that.data.charityOnly,
-            success: function (res) {
+            success(res) {
                 var c3 = [];
                 var call = [];
                 for (var i = 0; i < res.data.obj.length; i++) {
@@ -65,7 +65,7 @@ Page({
     /**
      * 生命周期函数--监听页面加载
      */
-    onLoad: function (options) {
+    onLoad(options) {
         var that = this
 
         app.onLoad()
@@ -106,48 +106,48 @@ Page({
     /**
      * 生命周期函数--监听页面初次渲染完成
      */
-    onReady: function () {
+    onReady() {
 
     },
 
     /**
      * 生命周期函数--监听页面显示
      */
-    onShow: function () {
+    onShow() {
 
     },
 
     /**
      * 生命周期函数--监听页面隐藏
      */
-    onHide: function () {
+    onHide() {
 
     },
 
     /**
      * 生命周期函数--监听页面卸载
      */
-    onUnload: function () {
+    onUnload() {
 
     },
 
     /**
      * 页面相关事件处理函数--监听用户下拉动作
      */
-    onPullDownRefresh: function () {
+    onPullDownRefresh() {
 
     },
 
     /**
      * Pagination
      */
-    onReachBottom: function () {
+    onReachBottom() {
         var that = this
         app.loading()
         app.callApi({
             url: 'classified/getAll/?page=' +
                 that.data.page + '&type=' + that.data.typeC + "&charityOnly=" + that.data.charityOnly,
-            success: function (res) {
+            success(res) {
                 that.setData({
                     page: that.data.page + 1,
                 })
@@ -172,7 +172,7 @@ Page({
 
         if (typeof that.data.shareCard == 'object') {
             path = that.data.shareCard.path
-             if (that.data.shareCard.title != '') {
+            if (that.data.shareCard.title != '') {
                 title = that.data.shareCard.title
             }
             imageUrl = that.data.shareCard.image
@@ -189,7 +189,7 @@ Page({
             imageUrl
         }
     },
-    onShareAppMessage: function () {
+    onShareAppMessage() {
         var share = this.shareFn()
         app.logShare(share.path, 0)
         return share

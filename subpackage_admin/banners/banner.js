@@ -1,5 +1,5 @@
 var galleryService = require('../../services/galleryService')
-var userService = require('../../services/user.js')
+var userService = require('../../services/userService')
 var listingService = require('../../services/listingService.js')
 import * as echarts from '../ec-canvas/echarts'
 var app = getApp()
@@ -536,7 +536,7 @@ Page({
     /**
      * Lifecycle function--Called when page load
      */
-    onLoad: function (options) {
+    onLoad(options) {
         app.onLoad()
         userService.getUser(userData => {
             galleryService.getBanner(options.id, banner => {
@@ -580,49 +580,49 @@ Page({
     /**
      * Lifecycle function--Called when page is initially rendered
      */
-    onReady: function () {
+    onReady() {
 
     },
 
     /**
      * Lifecycle function--Called when page show
      */
-    onShow: function () {
+    onShow() {
 
     },
 
     /**
      * Lifecycle function--Called when page hide
      */
-    onHide: function () {
+    onHide() {
 
     },
 
     /**
      * Lifecycle function--Called when page unload
      */
-    onUnload: function () {
+    onUnload() {
 
     },
 
     /**
      * Page event handler function--Called when user drop down
      */
-    onPullDownRefresh: function () {
+    onPullDownRefresh() {
 
     },
 
     /**
      * Called when page reach bottom
      */
-    onReachBottom: function () {
+    onReachBottom() {
 
     },
 
     /**
      * Called when user click on the top right corner to share
      */
-    onShareAppMessage: function () {
+    onShareAppMessage() {
 
     }
 })

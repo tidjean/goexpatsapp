@@ -1,5 +1,5 @@
 // componants/place.js
-var userService = require('../services/user.js')
+var userService = require('../services/userService')
 var listingService = require('../services/listingService.js')
 var placeService = require('../services/placeService.js')
 var app = getApp()
@@ -44,14 +44,14 @@ Component({
      * Component methods
      */
     methods: {
-        goto: function (event) {
+        goto(event) {
             if (!this.data.noaction) {
                 app.navigate2({
                     url: '/pages/places/place?id=' + event.currentTarget.dataset.id
                 })
             }
         },
-        showPicuresF: function (e) {
+        showPicuresF(e) {
             var index = e.currentTarget.dataset.index
             var urls = []
             this.data.art.medias.forEach(function (e, i) {
@@ -63,7 +63,7 @@ Component({
                 urls: urls // 需要预览的图片http链接列表 
             })
         },
-        voteFn: function () {
+        voteFn() {
             placeService.vote(this.data.art.id, this.data.vote.id)
         },
         moderation(e) {

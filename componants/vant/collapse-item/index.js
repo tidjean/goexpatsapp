@@ -27,12 +27,12 @@ var animate_1 = require("./animate");
     data: {
         expanded: false,
     },
-    mounted: function () {
+    mounted() {
         this.updateExpanded();
         this.mounted = true;
     },
     methods: {
-        updateExpanded: function () {
+        updateExpanded() {
             if (!this.parent) {
                 return;
             }
@@ -49,7 +49,7 @@ var animate_1 = require("./animate");
             }
             this.setData({ index: index, expanded: expanded });
         },
-        onClick: function () {
+        onClick() {
             if (this.data.disabled) {
                 return;
             }

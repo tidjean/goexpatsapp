@@ -102,7 +102,7 @@ Page({
         app.loading()
         app.callApi({
             url: "classified/getAll/?page=" + that.data.page + "&type=second-hand-sales&charityOnly=" + that.data.charityOnly + '&sort=' + that.data.sort + '&category=' + that.data.category,
-            success: function (res) {
+            success(res) {
                 var c3 = [];
                 var call = [];
                 if (that.data.page == 0) {
@@ -137,7 +137,7 @@ Page({
     /**
      * 生命周期函数--监听页面加载
      */
-    onLoad: function (options) {
+    onLoad(options) {
         var that = this
         var api = wx.getStorageSync('api')
 
@@ -166,40 +166,40 @@ Page({
     /**
      * 生命周期函数--监听页面初次渲染完成
      */
-    onReady: function () {
+    onReady() {
 
     },
 
     /**
      * 生命周期函数--监听页面显示
      */
-    onShow: function () {},
+    onShow() { },
 
     /**
      * 生命周期函数--监听页面隐藏
      */
-    onHide: function () {
+    onHide() {
 
     },
 
     /**
      * 生命周期函数--监听页面卸载
      */
-    onUnload: function () {
+    onUnload() {
 
     },
 
     /**
      * 页面相关事件处理函数--监听用户下拉动作
      */
-    onPullDownRefresh: function () {
+    onPullDownRefresh() {
 
     },
 
     /**
      * Pagination
      */
-    onReachBottom: function () {
+    onReachBottom() {
         var that = this
         if (that.data.moreProduct) {
             that.getClassified()
@@ -209,7 +209,7 @@ Page({
     /**
      * 用户点击右上角分享
      */
-    onShareAppMessage: function () {
+    onShareAppMessage() {
         var path = app.getPath()
 
         //log the share
@@ -220,7 +220,7 @@ Page({
             path
         }
     },
-    onShareTimeline: function () {
+    onShareTimeline() {
         var path = app.getPath()
 
         //log the share

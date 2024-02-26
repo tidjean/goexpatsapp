@@ -10,7 +10,7 @@ exports.link = Behavior({
         },
     },
     methods: {
-        jumpLink: function (urlKey) {
+        jumpLink(urlKey) {
             if (urlKey === void 0) { urlKey = 'url'; }
             var url = this.data[urlKey];
             if (url) {

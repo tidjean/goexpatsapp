@@ -1,4 +1,4 @@
-var user = require('../../services/user.js')
+var user = require('../../services/userService')
 var app = getApp()
 
 Page({
@@ -13,7 +13,7 @@ Page({
     /**
      * Lifecycle function--Called when page load
      */
-    onLoad: function (options) {
+    onLoad(options) {
         user.getUser(function (user) {
             if (user.account != 'registered') {
                 app.loading(false)
@@ -23,7 +23,7 @@ Page({
                     content: "TICKET_CREATE_ACCOUNT",
                     confirmText: "TICKET_OK",
                     showCancel: false,
-                    success: function (res) {
+                    success(res) {
                         if (res.confirm) {
                             wx.redirectTo({
                                 url: '/subpackage_admin/account/account'
@@ -34,14 +34,14 @@ Page({
             } else {
                 app.callApi({
                     url: 'ticket/addUser/?id=' + options.id,
-                    success: function (res) {
+                    success(res) {
                         if (res.data.success) {
                             app.showModal({
                                 title: "TICKET_SUCCESS",
                                 content: res.data.message,
                                 showCancel: false,
                                 confirmText: 'MODAL_OK',
-                                success: function () {
+                                success() {
                                     app.navigate2({
                                         url: '/subpackage/tickets/tickets'
                                     })
@@ -53,7 +53,7 @@ Page({
                                 content: res.data.message,
                                 showCancel: false,
                                 confirmText: "MODAL_OK",
-                                success: function () {
+                                success() {
                                     app.navigate2({
                                         url: '/subpackage/tickets/tickets'
                                     })
@@ -69,49 +69,49 @@ Page({
     /**
      * Lifecycle function--Called when page is initially rendered
      */
-    onReady: function () {
+    onReady() {
 
     },
 
     /**
      * Lifecycle function--Called when page show
      */
-    onShow: function () {
+    onShow() {
 
     },
 
     /**
      * Lifecycle function--Called when page hide
      */
-    onHide: function () {
+    onHide() {
 
     },
 
     /**
      * Lifecycle function--Called when page unload
      */
-    onUnload: function () {
+    onUnload() {
 
     },
 
     /**
      * Page event handler function--Called when user drop down
      */
-    onPullDownRefresh: function () {
+    onPullDownRefresh() {
 
     },
 
     /**
      * Called when page reach bottom
      */
-    onReachBottom: function () {
+    onReachBottom() {
 
     },
 
     /**
      * Called when user click on the top right corner to share
      */
-    onShareAppMessage: function () {
+    onShareAppMessage() {
 
     }
 })

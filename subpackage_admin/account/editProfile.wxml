@@ -5,7 +5,7 @@
     <view class="UCenter-bg">
         <view class="avatar">
             <image wx:if="{{user.userImg != ''}}" src='{{user.userImg}}' mode="scaleToFit"></image>
-            <image wx:if="{{user.userImg == ''}}" src='{{user.avatarUrl}}' mode="scaleToFit"></image>
+            <image wx:if="{{user.userImg == ''}}" src='{{user.userImg}}' mode="scaleToFit"></image>
             <view>
                 <button lang="en" class="cuIcon-edit cu-btn round" bindtap="onChooseAvatar">
                     <ln key="ACCOUNT_CHANGE_PICTURE"></ln>

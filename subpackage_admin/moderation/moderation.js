@@ -2,7 +2,7 @@ var app = getApp()
 var classifiedService = require('../../services/classifiedService.js')
 var listingService = require('../../services/listingService.js')
 var mediaService = require('../../services/mediaService.js')
-var userService = require('../../services/user.js')
+var userService = require('../../services/userService')
 
 Page({
 
@@ -121,7 +121,7 @@ Page({
                         content: res.data.message,
                         showCancel: false,
                         confirmText: "MODAL_OK",
-                        success: function () {
+                        success() {
                             that.getModeration()
                         }
                     })
@@ -149,7 +149,7 @@ Page({
     /**
      * Lifecycle function--Called when page load
      */
-    onLoad: function (options) {
+    onLoad(options) {
         var api = wx.getStorageSync('api')
         app.onLoad()
         this.setData({
@@ -160,47 +160,47 @@ Page({
     /**
      * Lifecycle function--Called when page is initially rendered
      */
-    onReady: function () {},
+    onReady() { },
 
     /**
      * Lifecycle function--Called when page show
      */
-    onShow: function () {
+    onShow() {
         this.getModeration()
     },
 
     /**
      * Lifecycle function--Called when page hide
      */
-    onHide: function () {
+    onHide() {
 
     },
 
     /**
      * Lifecycle function--Called when page unload
      */
-    onUnload: function () {
+    onUnload() {
 
     },
 
     /**
      * Page event handler function--Called when user drop down
      */
-    onPullDownRefresh: function () {
+    onPullDownRefresh() {
 
     },
 
     /**
      * Called when page reach bottom
      */
-    onReachBottom: function () {
+    onReachBottom() {
 
     },
 
     /**
      * Called when user click on the top right corner to share
      */
-    onShareAppMessage: function () {
+    onShareAppMessage() {
 
     }
 })

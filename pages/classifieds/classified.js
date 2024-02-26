@@ -1,5 +1,5 @@
 // pages/classifieds/classified.js
-var user = require('../../services/user.js')
+var user = require('../../services/userService')
 var classifiedService = require('../../services/classifiedService.js')
 var app = getApp()
 
@@ -46,7 +46,7 @@ Page({
             })
         }
     },
-    copyMail: function () {
+    copyMail() {
         wx.setClipboardData({
             data: this.data.classified.jr_emailci,
         })
@@ -56,7 +56,7 @@ Page({
             duration: 2000
         })
     },
-    copyWechat: function () {
+    copyWechat() {
         wx.setClipboardData({
             data: this.data.classified.jr_wechatci,
         })
@@ -68,7 +68,7 @@ Page({
             })
         })
     },
-    openUrl: function () {
+    openUrl() {
         wx.setClipboardData({
             data: this.data.classified.jr_web,
         })
@@ -80,12 +80,12 @@ Page({
             })
         })
     },
-    makecall: function () {
+    makecall() {
         wx.makePhoneCall({
             phoneNumber: this.data.classified.jr_telephoneinf
         })
     },
-    delete: function () {
+    delete() {
         var that = this
         app.showModal({
             title: "MODAL_CONFIRM",
@@ -93,10 +93,10 @@ Page({
             showCancel: true,
             cancelText: "MODAL_NO",
             confirmText: "MODAL_YES",
-            success: function (res) {
+            success(res) {
                 app.callApi({
                     url: 'content/remove&id=' + that.data.classified.id,
-                    success: function () {
+                    success() {
                         app.ln("MODAL_SUCCESS", str => {
                             wx.showToast({
                                 title: str,
@@ -104,7 +104,7 @@ Page({
                                 image: '',
                                 duration: 2000,
                                 mask: true,
-                                success: function (res) {
+                                success(res) {
                                     wx.reLaunch({
                                         url: '/pages/index/index',
                                     })
@@ -116,7 +116,7 @@ Page({
             },
         })
     },
-    getClassified: function (id) {
+    getClassified(id) {
         var that = this
         classifiedService.getClassified(id, classified => {
             that.setData({
@@ -165,7 +165,7 @@ Page({
             })
         })
     },
-    showPicture: function (e) {
+    showPicture(e) {
         var index = e.currentTarget.dataset.index
 
         var medias = [];
@@ -180,7 +180,7 @@ Page({
             current: index
         })
     },
-    goWechatDesc: function () {
+    goWechatDesc() {
         var url = encodeURIComponent(this.data.classified.readmoreWechat)
         app.navigate2({
             url: '../page/iframe?url=' + url
@@ -204,7 +204,7 @@ Page({
                 app.loading()
                 app.callApi({
                     url: 'classified/like/?id=' + that.data.classified.id,
-                    success: function (res) {
+                    success(res) {
                         var tmp = that.data.classified;
                         tmp.like = !(tmp.like)
                         that.setData({
@@ -219,7 +219,7 @@ Page({
                             })
                         })
                     },
-                    complete: function () {
+                    complete() {
                         app.loading(false)
                     },
                 })
@@ -231,7 +231,7 @@ Page({
         app.loading()
         app.callApi({
             url: 'listing/changeState/?id=' + that.data.classified.id + '&state=' + e.currentTarget.dataset.state,
-            success: function (res) {
+            success(res) {
                 that.getClassified(that.data.classified.id)
                 app.loading(false)
             }
@@ -321,7 +321,7 @@ Page({
             that.getClassified(that.data.classified.id)
         })
     },
-    onLoad: function (options) {
+    onLoad(options) {
         console.log('id:::', options.id)
 
         app.onLoad()
@@ -348,42 +348,42 @@ Page({
     /**
      * 生命周期函数--监听页面初次渲染完成
      */
-    onReady: function () {
+    onReady() {
 
     },
 
     /**
      * 生命周期函数--监听页面显示
      */
-    onShow: function () {
+    onShow() {
 
     },
 
     /**
      * 生命周期函数--监听页面隐藏
      */
-    onHide: function () {
+    onHide() {
 
     },
 
     /**
      * 生命周期函数--监听页面卸载
      */
-    onUnload: function () {
+    onUnload() {
 
     },
 
     /**
      * 页面相关事件处理函数--监听用户下拉动作
      */
-    onPullDownRefresh: function () {
+    onPullDownRefresh() {
 
     },
 
     /**
      * 页面上拉触底事件的处理函数
      */
-    onReachBottom: function () {
+    onReachBottom() {
 
     },
 
@@ -423,7 +423,7 @@ Page({
     /**
      * 用户点击右上角分享
      */
-    onShareAppMessage: function () {
+    onShareAppMessage() {
         var share = this.shareFn()
         app.logShare(share.path, 0)
         return share

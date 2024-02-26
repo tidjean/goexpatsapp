@@ -1,5 +1,5 @@
 // componants/review.js
-var userService = require('../services/user.js')
+var userService = require('../services/userService')
 var reviewService = require('../services/reviewService')
 var app = getApp()
 
@@ -63,7 +63,7 @@ Component({
                 })
             }
         },
-        click: function () {
+        click() {
             if (this.data.click) {
                 app.navigate2({
                     url: '/pages/page/go?id=' + this.data.art.idListing,
@@ -93,13 +93,13 @@ Component({
                 cancelText: "MODAL_NO",
                 confirmText: "MODAL_YES",
                 confirmColor: '',
-                success: function (res) {
+                success(res) {
                     if (res.confirm) {
                         app.loading()
 
                         app.callApi({
                             url: 'review/delete/?id=' + that.data.art.id,
-                            success: function () {
+                            success() {
                                 var pages = getCurrentPages()
                                 var page = pages[pages.length - 1];
                                 var red = "/" + page.route + "?id=" + page.options.id
@@ -115,7 +115,7 @@ Component({
                         })
                     }
                 },
-                complete: function () {
+                complete() {
                     app.loading(false)
                 },
             })
@@ -125,7 +125,7 @@ Component({
             app.loading()
             app.callApi({
                 url: 'review/validate/?id=' + that.data.art.id,
-                success: function (res) {
+                success(res) {
                     var pages = getCurrentPages()
                     var page = pages[pages.length - 1];
 
@@ -231,7 +231,7 @@ Component({
         }
     },
 
-    ready: function () {
+    ready() {
         var that = this
         userService.getUser(function (userData) {
             if (typeof that.data.art != 'undefined') {

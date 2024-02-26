@@ -1,6 +1,6 @@
 "use strict";
 var __assign = (this && this.__assign) || function () {
-    __assign = Object.assign || function(t) {
+    __assign = Object.assign || function (t) {
         for (var s, i = 1, n = arguments.length; i < n; i++) {
             s = arguments[i];
             for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
@@ -20,7 +20,7 @@ var version_1 = require("../common/version");
     props: {
         value: {
             type: Number,
-            observer: function (value) {
+            observer(value) {
                 if (value !== this.data.innerValue) {
                     this.setData({ innerValue: value });
                 }
@@ -44,7 +44,7 @@ var version_1 = require("../common/version");
         count: {
             type: Number,
             value: 5,
-            observer: function (value) {
+            observer(value) {
                 this.setData({ innerCountArray: Array.from({ length: value }) });
             },
         },
@@ -59,7 +59,7 @@ var version_1 = require("../common/version");
         innerCountArray: Array.from({ length: 5 }),
     },
     methods: {
-        onSelect: function (event) {
+        onSelect(event) {
             var _this = this;
             var data = this.data;
             var score = event.currentTarget.dataset.score;
@@ -74,7 +74,7 @@ var version_1 = require("../common/version");
                 });
             }
         },
-        onTouchMove: function (event) {
+        onTouchMove(event) {
             var _this = this;
             var touchable = this.data.touchable;
             if (!touchable)

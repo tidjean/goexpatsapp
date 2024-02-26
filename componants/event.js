@@ -33,14 +33,14 @@ Component({
      * Component methods
      */
     methods: {
-        gotoEvent: function (event) {
+        gotoEvent(event) {
             if (!this.data.noaction) {
                 app.navigate2({
                     url: '/pages/events/event?id=' + event.currentTarget.dataset.id
                 })
             }
         },
-        showPicuresF: function (e) {
+        showPicuresF(e) {
             var index = e.currentTarget.dataset.index
             var urls = []
             this.data.art.medias.forEach(function (e, i) {

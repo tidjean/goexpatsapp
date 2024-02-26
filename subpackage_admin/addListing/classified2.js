@@ -1,4 +1,4 @@
-var user = require('../../services/user.js')
+var user = require('../../services/userService')
 var classifiedService = require('../../services/classifiedService.js')
 var app = getApp()
 
@@ -25,7 +25,7 @@ Page({
     /**
      * Lifecycle function--Called when page load
      */
-    onLoad: function () {
+    onLoad() {
         var that = this
 
         app.onLoad()
@@ -49,7 +49,7 @@ Page({
         }
     },
 
-    submit: function (e) {
+    submit(e) {
         app.loading()
         var that = this
         that.setData({
@@ -78,49 +78,49 @@ Page({
     /**
      * Lifecycle function--Called when page is initially rendered
      */
-    onReady: function () {
+    onReady() {
 
     },
 
     /**
      * Lifecycle function--Called when page show
      */
-    onShow: function () {
+    onShow() {
 
     },
 
     /**
      * Lifecycle function--Called when page hide
      */
-    onHide: function () {
+    onHide() {
 
     },
 
     /**
      * Lifecycle function--Called when page unload
      */
-    onUnload: function () {
+    onUnload() {
 
     },
 
     /**
      * Page event handler function--Called when user drop down
      */
-    onPullDownRefresh: function () {
+    onPullDownRefresh() {
 
     },
 
     /**
      * Called when page reach bottom
      */
-    onReachBottom: function () {
+    onReachBottom() {
 
     },
 
     /**
      * Called when user click on the top right corner to share
      */
-    onShareAppMessage: function () {
+    onShareAppMessage() {
 
     }
 })

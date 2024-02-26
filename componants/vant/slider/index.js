@@ -27,7 +27,7 @@ var utils_1 = require("../common/utils");
         value: {
             type: null,
             value: 0,
-            observer: function (val) {
+            observer(val) {
                 if (val !== this.value) {
                     this.updateValue(val);
                 }
@@ -36,11 +36,11 @@ var utils_1 = require("../common/utils");
         vertical: Boolean,
         barHeight: null,
     },
-    created: function () {
+    created() {
         this.updateValue(this.data.value);
     },
     methods: {
-        onTouchStart: function (event) {
+        onTouchStart(event) {
             var _this = this;
             if (this.data.disabled)
                 return;
@@ -59,7 +59,7 @@ var utils_1 = require("../common/utils");
             }
             this.dragStatus = 'start';
         },
-        onTouchMove: function (event) {
+        onTouchMove(event) {
             var _this = this;
             if (this.data.disabled)
                 return;
@@ -83,7 +83,7 @@ var utils_1 = require("../common/utils");
                 _this.updateValue(_this.newValue, false, true);
             });
         },
-        onTouchEnd: function () {
+        onTouchEnd() {
             if (this.data.disabled)
                 return;
             if (this.dragStatus === 'draging') {
@@ -91,7 +91,7 @@ var utils_1 = require("../common/utils");
                 this.$emit('drag-end');
             }
         },
-        onClick: function (event) {
+        onClick(event) {
             var _this = this;
             if (this.data.disabled)
                 return;
@@ -119,17 +119,17 @@ var utils_1 = require("../common/utils");
                 }
             });
         },
-        isRange: function (val) {
+        isRange(val) {
             var range = this.data.range;
             return range && Array.isArray(val);
         },
-        handleOverlap: function (value) {
+        handleOverlap(value) {
             if (value[0] > value[1]) {
                 return value.slice(0).reverse();
             }
             return value;
         },
-        updateValue: function (value, end, drag) {
+        updateValue(value, end, drag) {
             var _this = this;
             if (this.isRange(value)) {
                 value = this.handleOverlap(value).map(function (val) { return _this.format(val); });
@@ -154,15 +154,15 @@ var utils_1 = require("../common/utils");
                 this.setData({ value: value });
             }
         },
-        getScope: function () {
+        getScope() {
             return Number(this.data.max) - Number(this.data.min);
         },
-        getRange: function () {
+        getRange() {
             var _a = this.data, max = _a.max, min = _a.min;
             return max - min;
         },
         // 计算选中条的长度百分比
-        calcMainAxis: function () {
+        calcMainAxis() {
             var value = this.value;
             var min = this.data.min;
             var scope = this.getScope();
@@ -172,7 +172,7 @@ var utils_1 = require("../common/utils");
             return "".concat(((value - Number(min)) * 100) / scope, "%");
         },
         // 计算选中条的开始位置的偏移量
-        calcOffset: function () {
+        calcOffset() {
             var value = this.value;
             var min = this.data.min;
             var scope = this.getScope();
@@ -181,7 +181,7 @@ var utils_1 = require("../common/utils");
             }
             return '0%';
         },
-        format: function (value) {
+        format(value) {
             var _a = this.data, max = _a.max, min = _a.min, step = _a.step;
             return Math.round(Math.max(min, Math.min(value, max)) / step) * step;
         },

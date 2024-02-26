@@ -1,5 +1,5 @@
 var galleryService = require('../../services/galleryService')
-var userService = require('../../services/user.js')
+var userService = require('../../services/userService')
 
 Page({
 
@@ -7,13 +7,13 @@ Page({
      * Page initial data
      */
     data: {
-        banners:[]
+        banners: []
     },
 
     /**
      * Lifecycle function--Called when page load
      */
-    onLoad: function () {
+    onLoad() {
         var that = this
         userService.getUser(userData => {
             that.setData({
@@ -25,14 +25,14 @@ Page({
     /**
      * Lifecycle function--Called when page is initially rendered
      */
-    onReady: function () {
+    onReady() {
 
     },
 
     /**
      * Lifecycle function--Called when page show
      */
-    onShow: function () {
+    onShow() {
         var that = this
         galleryService.getAdminBanners(banners => {
             that.setData({
@@ -44,35 +44,35 @@ Page({
     /**
      * Lifecycle function--Called when page hide
      */
-    onHide: function () {
+    onHide() {
 
     },
 
     /**
      * Lifecycle function--Called when page unload
      */
-    onUnload: function () {
+    onUnload() {
 
     },
 
     /**
      * Page event handler function--Called when user drop down
      */
-    onPullDownRefresh: function () {
+    onPullDownRefresh() {
 
     },
 
     /**
      * Called when page reach bottom
      */
-    onReachBottom: function () {
+    onReachBottom() {
 
     },
 
     /**
      * Called when user click on the top right corner to share
      */
-    onShareAppMessage: function () {
+    onShareAppMessage() {
 
     }
 })

@@ -7,7 +7,7 @@
     <view class="separator"></view>
     <image src="/pictures/loading.svg"></image>
 </view>
-<view class="container" wx:if="{{place.id}}" bindtouchstart="checkNotification">
+<view class="container" wx:if="{{place.id}}">
     <loading show="{{showLoading}}"></loading>
     <login display="{{login}}" content="LOGIN_LOGINMANAGEYOURCONTENT" quit />
     <view class='moderation1' bindtap='moderations' data-state="1" wx:if="{{user.isAdmin && (place.state == 0 || place.moderationL2)}}">

@@ -13,7 +13,7 @@ function onPageScroll(event) {
 }
 var pageScrollMixin = function (scroller) {
     return Behavior({
-        attached: function () {
+        attached() {
             var page = (0, utils_1.getCurrentPage)();
             if (!(0, utils_1.isDef)(page)) {
                 return;
@@ -29,7 +29,7 @@ var pageScrollMixin = function (scroller) {
             }
             page.onPageScroll = onPageScroll;
         },
-        detached: function () {
+        detached() {
             var _a;
             var page = (0, utils_1.getCurrentPage)();
             if ((0, utils_1.isDef)(page)) {

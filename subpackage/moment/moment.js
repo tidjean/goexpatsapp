@@ -11,22 +11,22 @@ Page({
         picture1: '',
         showFull: false,
         miniatures: [{
-                url: app.globalData.mediasUrl + 'qrcode/simple.jpg',
-                name: 'Simple QR'
-            },
-            {
-                url: app.globalData.mediasUrl + 'qrcode/blsquare.jpg',
-                name: 'Square Text'
-            },
+            url: app.globalData.mediasUrl + 'qrcode/simple.jpg',
+            name: 'Simple QR'
+        },
+        {
+            url: app.globalData.mediasUrl + 'qrcode/blsquare.jpg',
+            name: 'Square Text'
+        },
 
-            {
-                url: app.globalData.mediasUrl + 'qrcode/bubble.jpg',
-                name: 'Info Bubble'
-            },
-            {
-                url: app.globalData.mediasUrl + 'qrcode/insert.jpg',
-                name: 'Insert Text'
-            },
+        {
+            url: app.globalData.mediasUrl + 'qrcode/bubble.jpg',
+            name: 'Info Bubble'
+        },
+        {
+            url: app.globalData.mediasUrl + 'qrcode/insert.jpg',
+            name: 'Insert Text'
+        },
         ],
         defaultPoster: '',
         urlApi: app.globalData.urlApi,
@@ -52,7 +52,7 @@ Page({
             color: e.detail.colorData.pickerData.hex
         })
     },
-    selectStyle: function (e) {
+    selectStyle(e) {
         var that = this
         var style = e.currentTarget.dataset.style
         that.setData({
@@ -68,7 +68,7 @@ Page({
 
         app.callApi({
             url: 'poster/poster1/?style=' + that.data.style + '&id=' + that.data.id,
-            success: function (res) {
+            success(res) {
                 that.setData({
                     inputs: res.data.obj.inputs,
                     pictures: res.data.obj.medias,
@@ -89,24 +89,24 @@ Page({
 
                 app.loading(false)
             },
-            fail: function (res) {
+            fail(res) {
                 app.loading(false)
             }
         })
     },
-    selectPicture: function (e) {
+    selectPicture(e) {
         this.setData({
             image: e.currentTarget.dataset.index
         })
     },
-    reForm: function () {
+    reForm() {
         wx.pageScrollTo({
             scrollTop: 0,
             duration: 1000,
         })
     },
 
-    formSubmit: function (e) {
+    formSubmit(e) {
         var that = this
         app.loading()
         var data = {}
@@ -126,7 +126,7 @@ Page({
             url: 'poster/poster2/?style=' + that.data.style + '&id=' + that.data.id,
             method: 'POST',
             data: data,
-            success: function (res) {
+            success(res) {
                 that.setData({
                     showFull: true,
                     picture1: res.data.obj.url
@@ -139,12 +139,12 @@ Page({
             }
         })
     },
-    closeFull: function () {
+    closeFull() {
         this.setData({
             showFull: false
         })
     },
-    openFinalDesign: function () {
+    openFinalDesign() {
         this.setData({
             showFull: true
         })
@@ -159,7 +159,7 @@ Page({
             }
         })
     },
-    savePicture: function () {
+    savePicture() {
         app.loading()
         var that = this
 
@@ -185,7 +185,7 @@ Page({
                                 })
                             }
                         },
-                        complete: function (res) {
+                        complete(res) {
                             app.loading(false)
                         }
                     })
@@ -195,7 +195,7 @@ Page({
             },
         })
     },
-    openFinal: function (e) {
+    openFinal(e) {
         var urls = [
             this.data.qrcode,
             this.data.picture1,
@@ -206,7 +206,7 @@ Page({
         })
     },
 
-    showPicture: function () {
+    showPicture() {
         var urls = [
             this.data.qrcode
         ]
@@ -232,7 +232,7 @@ Page({
     /**
      * 生命周期函数--监听页面加载
      */
-    onLoad: function (options) {
+    onLoad(options) {
         var that = this
 
         //set the ratio for the color picker
@@ -246,7 +246,7 @@ Page({
 
         app.callApi({
             url: 'poster/get_poster/?id=' + options.id,
-            success: function (res) {
+            success(res) {
                 that.setData({
                     defaultPoster: res.data.obj.url
                 })
@@ -273,49 +273,49 @@ Page({
     /**
      * 生命周期函数--监听页面初次渲染完成
      */
-    onReady: function () {
+    onReady() {
 
     },
 
     /**
      * 生命周期函数--监听页面显示
      */
-    onShow: function () {
+    onShow() {
 
     },
 
     /**
      * 生命周期函数--监听页面隐藏
      */
-    onHide: function () {
+    onHide() {
 
     },
 
     /**
      * 生命周期函数--监听页面卸载
      */
-    onUnload: function () {
+    onUnload() {
 
     },
 
     /**
      * 页面相关事件处理函数--监听用户下拉动作
      */
-    onPullDownRefresh: function () {
+    onPullDownRefresh() {
 
     },
 
     /**
      * 页面上拉触底事件的处理函数
      */
-    onReachBottom: function () {
+    onReachBottom() {
 
     },
 
     /**
      * 用户点击右上角分享
      */
-    onShareAppMessage: function () {
+    onShareAppMessage() {
 
     }
 })

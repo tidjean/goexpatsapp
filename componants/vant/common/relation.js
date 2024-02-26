@@ -8,26 +8,26 @@ function useParent(name, onEffect) {
         relations: (_a = {},
             _a[path] = {
                 type: 'ancestor',
-                linked: function () {
+                linked() {
                     onEffect && onEffect.call(this);
                 },
-                linkChanged: function () {
+                linkChanged() {
                     onEffect && onEffect.call(this);
                 },
-                unlinked: function () {
+                unlinked() {
                     onEffect && onEffect.call(this);
                 },
             },
             _a),
         mixin: Behavior({
-            created: function () {
+            created() {
                 var _this = this;
                 Object.defineProperty(this, 'parent', {
-                    get: function () { return _this.getRelationNodes(path)[0]; },
+                    get() { return _this.getRelationNodes(path)[0]; },
                 });
                 Object.defineProperty(this, 'index', {
                     // @ts-ignore
-                    get: function () { var _a, _b; return (_b = (_a = _this.parent) === null || _a === void 0 ? void 0 : _a.children) === null || _b === void 0 ? void 0 : _b.indexOf(_this); },
+                    get() { var _a, _b; return (_b = (_a = _this.parent) === null || _a === void 0 ? void 0 : _a.children) === null || _b === void 0 ? void 0 : _b.indexOf(_this); },
                 });
             },
         }),
@@ -41,22 +41,22 @@ function useChildren(name, onEffect) {
         relations: (_a = {},
             _a[path] = {
                 type: 'descendant',
-                linked: function (target) {
+                linked(target) {
                     onEffect && onEffect.call(this, target);
                 },
-                linkChanged: function (target) {
+                linkChanged(target) {
                     onEffect && onEffect.call(this, target);
                 },
-                unlinked: function (target) {
+                unlinked(target) {
                     onEffect && onEffect.call(this, target);
                 },
             },
             _a),
         mixin: Behavior({
-            created: function () {
+            created() {
                 var _this = this;
                 Object.defineProperty(this, 'children', {
-                    get: function () { return _this.getRelationNodes(path) || []; },
+                    get() { return _this.getRelationNodes(path) || []; },
                 });
             },
         }),

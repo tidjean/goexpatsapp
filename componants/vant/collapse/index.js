@@ -19,12 +19,12 @@ var relation_1 = require("../common/relation");
         },
     },
     methods: {
-        updateExpanded: function () {
+        updateExpanded() {
             this.children.forEach(function (child) {
                 child.updateExpanded();
             });
         },
-        switch: function (name, expanded) {
+        switch(name, expanded) {
             var _a = this.data, accordion = _a.accordion, value = _a.value;
             var changeItem = name;
             if (!accordion) {

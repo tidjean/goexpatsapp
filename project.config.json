@@ -34,12 +34,15 @@
         "disableUseStrict": false,
         "minifyWXML": true,
         "showES6CompileOption": false,
-        "useCompilerPlugins": false,
+        "useCompilerPlugins": [
+            "typescript",
+            "less"
+        ],
         "ignoreUploadUnusedFiles": true,
         "lazyloadPlaceholderEnable": false,
         "useStaticServer": true,
         "localPlugins": false,
-        "condition": false
+        "condition": true
     },
     "compileType": "miniprogram",
     "libVersion": "2.23.4",

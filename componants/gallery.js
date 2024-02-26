@@ -1,5 +1,5 @@
 var app = getApp()
-var userService = require('../services/user.js')
+var userService = require('../services/userService')
 
 Component({
     /**
@@ -31,7 +31,7 @@ Component({
      * Component methods
      */
     methods: {
-        goTo: function () {
+        goTo() {
             var that = this
 
             var pages = getCurrentPages()
@@ -87,7 +87,7 @@ Component({
             })
         },
     },
-    ready: function () {
+    ready() {
         var app = getApp()
         var that = this
         if (!that.data.exemple) {
@@ -96,7 +96,7 @@ Component({
 
             app.callApi({
                 url: 'gallery/get/?url=' + url,
-                success: function (res) {
+                success(res) {
                     that.setData({
                         gal: res.data.obj
                     })

@@ -49,7 +49,7 @@ Component({
     isUseNewCanvas: false
   },
 
-  ready: function () {
+  ready() {
     // Disable prograssive because drawImage doesn't support DOM as parameter
     // See https://developers.weixin.qq.com/miniprogram/dev/api/canvas/CanvasContext.drawImage.html
     echarts.registerPreprocessor(option => {
@@ -77,7 +77,7 @@ Component({
   },
 
   methods: {
-    init: function (callback) {
+    init(callback) {
       const version = wx.getSystemInfoSync().SDKVersion
 
       const canUseNewCanvas = compareVersion(version, '2.9.0') >= 0;

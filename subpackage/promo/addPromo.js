@@ -1,4 +1,4 @@
-var userService = require('../../services/user.js')
+var userService = require('../../services/userService')
 var promoService = require('../../services/promoService.js')
 var listingService = require('../../services/listingService.js')
 var app = getApp()
@@ -138,7 +138,7 @@ Page({
 
         that.setData({
             showCalendar: true,
-            defaultDate : d.getTime()
+            defaultDate: d.getTime()
         })
     },
     changeSpecial(e) {
@@ -235,7 +235,7 @@ Page({
 
         app.callApi({
             url,
-            success: function (res) {
+            success(res) {
                 wx.previewImage({
                     current: '', // 当前显示图片的http链接
                     urls: [res.data.url]
@@ -254,12 +254,12 @@ Page({
             showCancel: true,
             cancelText: 'TICKET_NO',
             confirmText: 'TICKET_YES',
-            success: function (res) {
+            success(res) {
                 if (res.confirm) {
                     app.loading()
                     app.callApi({
                         url: 'promo/removeUser/?id=' + that.data.promo.id + '&uid=' + id,
-                        success: function () {
+                        success() {
                             app.loading(false)
                             app.refresh()
                         }
@@ -314,7 +314,7 @@ Page({
             showCalendar: false
         })
     },
-    onLoad: function (options) {
+    onLoad(options) {
         var that = this
         app.onLoad()
 
@@ -385,49 +385,49 @@ Page({
     /**
      * Lifecycle function--Called when page is initially rendered
      */
-    onReady: function () {
+    onReady() {
 
     },
 
     /**
      * Lifecycle function--Called when page show
      */
-    onShow: function () {
+    onShow() {
 
     },
 
     /**
      * Lifecycle function--Called when page hide
      */
-    onHide: function () {
+    onHide() {
 
     },
 
     /**
      * Lifecycle function--Called when page unload
      */
-    onUnload: function () {
+    onUnload() {
 
     },
 
     /**
      * Page event handler function--Called when user drop down
      */
-    onPullDownRefresh: function () {
+    onPullDownRefresh() {
 
     },
 
     /**
      * Called when page reach bottom
      */
-    onReachBottom: function () {
+    onReachBottom() {
 
     },
 
     /**
      * Called when user click on the top right corner to share
      */
-    onShareAppMessage: function () {
+    onShareAppMessage() {
 
     }
 })

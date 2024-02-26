@@ -1,4 +1,4 @@
-var userService = require('../../services/user.js')
+var userService = require('../../services/userService')
 var ticketService = require('../../services/ticketService.js')
 var listingService = require('../../services/listingService.js')
 var app = getApp()
@@ -296,13 +296,16 @@ Page({
         })
         this.canDelMatriceFn()
     },
-    onLoad: function (options) {
+    onLoad(options) {
         var that = this
         app.onLoad()
 
         //get the matrix information
         if (typeof options.id != 'undefined') {
             ticketService.get(options.id, ticket => {
+                //convert to boolean ticket.uniq from integer 0 or 1
+                ticket.uniq = (ticket.uniq == 1)
+
                 that.setData({
                     ticket,
                     event: ticket.event,
@@ -344,6 +347,7 @@ Page({
         if (typeof options.lid != 'undefined') {
             var ticket = that.data.ticket
             ticket.related_entry = options.lid
+
             that.setData({
                 ticket
             })
@@ -363,49 +367,49 @@ Page({
     /**
      * Lifecycle function--Called when page is initially rendered
      */
-    onReady: function () {
+    onReady() {
 
     },
 
     /**
      * Lifecycle function--Called when page show
      */
-    onShow: function () {
+    onShow() {
 
     },
 
     /**
      * Lifecycle function--Called when page hide
      */
-    onHide: function () {
+    onHide() {
 
     },
 
     /**
      * Lifecycle function--Called when page unload
      */
-    onUnload: function () {
+    onUnload() {
 
     },
 
     /**
      * Page event handler function--Called when user drop down
      */
-    onPullDownRefresh: function () {
+    onPullDownRefresh() {
 
     },
 
     /**
      * Called when page reach bottom
      */
-    onReachBottom: function () {
+    onReachBottom() {
 
     },
 
     /**
      * Called when user click on the top right corner to share
      */
-    onShareAppMessage: function () {
+    onShareAppMessage() {
         return {
             title: "Add a ticket",
             path: app.getPath()

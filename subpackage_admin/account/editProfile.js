@@ -1,5 +1,5 @@
 const languageService = require('../../services/languageService.js')
-var userService = require('../../services/user.js')
+var userService = require('../../services/userService')
 var app = getApp()
 
 Page({
@@ -27,7 +27,7 @@ Page({
     onChooseAvatar() {
         userService.saveAvatar(this.data.user.wechatId)
     },
-    showEditName: function () {
+    showEditName() {
         if (this.data.edit) {
             app.showModal({
                 title: 'MODAL_CHANGE_NAME',
@@ -40,7 +40,7 @@ Page({
             })
         }
     },
-    editName: function () {
+    editName() {
         app.showModal({
             title: "MODAL_SORRY",
             content: "MODAL_CANNOT_CHANGE_LOGIN",
@@ -48,7 +48,7 @@ Page({
             showCancel: false
         })
     },
-    formSubmit: function (e) {
+    formSubmit(e) {
         var that = this
         app.loading()
 
@@ -153,7 +153,7 @@ Page({
             }
         })
     },
-    onLoad: function () {
+    onLoad() {
         var that = this
         userService.getUser(function (userData) {
             const isAdmin = wx.getStorageSync('isAdmin') || false
@@ -171,49 +171,49 @@ Page({
     /**
      * Lifecycle function--Called when page is initially rendered
      */
-    onReady: function () {
+    onReady() {
 
     },
 
     /**
      * Lifecycle function--Called when page show
      */
-    onShow: function () {
+    onShow() {
 
     },
 
     /**
      * Lifecycle function--Called when page hide
      */
-    onHide: function () {
+    onHide() {
 
     },
 
     /**
      * Lifecycle function--Called when page unload
      */
-    onUnload: function () {
+    onUnload() {
 
     },
 
     /**
      * Page event handler function--Called when user drop down
      */
-    onPullDownRefresh: function () {
+    onPullDownRefresh() {
 
     },
 
     /**
      * Called when page reach bottom
      */
-    onReachBottom: function () {
+    onReachBottom() {
 
     },
 
     /**
      * Called when user click on the top right corner to share
      */
-    onShareAppMessage: function () {
+    onShareAppMessage() {
 
     }
 })

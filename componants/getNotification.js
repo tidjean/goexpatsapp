@@ -1,4 +1,4 @@
-var user = require('../services/user.js')
+var user = require('../services/userService')
 var app = getApp()
 
 Component({
@@ -31,7 +31,7 @@ Component({
      * Component methods
      */
     methods: {
-        notif: function (e) {
+        notif(e) {
             app.loading(false)
 
             var that = this
@@ -45,8 +45,8 @@ Component({
                 ]
             } else if (that.data.sell) {
                 tmplIds = [app.globalData.subscription['accept'],
-                    app.globalData.subscription['message'],
-                    app.globalData.subscription['charity_sold']
+                app.globalData.subscription['message'],
+                app.globalData.subscription['charity_sold']
                 ]
             } else {
                 tmplIds = [
@@ -58,11 +58,11 @@ Component({
 
             wx.requestSubscribeMessage({
                 tmplIds,
-                complete: function () {
+                complete() {
                     app.loading(false)
                     wx.reLaunch({
                         url: that.data.redirection,
-                        fail: function () {
+                        fail() {
                             if (that.data.sell) {
                                 wx.redirectTo({
                                     url: '/pages/classifieds/sells',
@@ -77,7 +77,7 @@ Component({
                 }
             })
         },
-        onClose: function () {
+        onClose() {
             if (this.data.sell) {
                 wx.redirectTo({
                     url: '/pages/classifieds/sells',
@@ -93,7 +93,7 @@ Component({
         var that = this
         user.getUser(userData => {
             that.setData({
-                user:userData
+                user: userData
             })
         })
     }

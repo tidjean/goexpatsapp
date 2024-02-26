@@ -4,7 +4,7 @@ exports.getCurrentPage = exports.toPromise = exports.groupSetData = exports.getA
 var validator_1 = require("./validator");
 var version_1 = require("./version");
 var validator_2 = require("./validator");
-Object.defineProperty(exports, "isDef", { enumerable: true, get: function () { return validator_2.isDef; } });
+Object.defineProperty(exports, "isDef", { enumerable: true, get() { return validator_2.isDef; } });
 function range(num, min, max) {
     return Math.min(Math.max(num, min), max);
 }
@@ -48,8 +48,8 @@ function requestAnimationFrame(cb) {
         .selectViewport()
         .boundingClientRect()
         .exec(function () {
-        cb();
-    });
+            cb();
+        });
 }
 exports.requestAnimationFrame = requestAnimationFrame;
 function pickExclude(obj, keys) {
@@ -71,9 +71,9 @@ function getRect(context, selector) {
             .select(selector)
             .boundingClientRect()
             .exec(function (rect) {
-            if (rect === void 0) { rect = []; }
-            return resolve(rect[0]);
-        });
+                if (rect === void 0) { rect = []; }
+                return resolve(rect[0]);
+            });
     });
 }
 exports.getRect = getRect;
@@ -84,9 +84,9 @@ function getAllRect(context, selector) {
             .selectAll(selector)
             .boundingClientRect()
             .exec(function (rect) {
-            if (rect === void 0) { rect = []; }
-            return resolve(rect[0]);
-        });
+                if (rect === void 0) { rect = []; }
+                return resolve(rect[0]);
+            });
     });
 }
 exports.getAllRect = getAllRect;

@@ -1,5 +1,5 @@
 // subpackage/tickets/ticket.js
-var userService = require('../../services/user.js')
+var userService = require('../../services/userService')
 var ticketService = require('../../services/ticketService.js')
 var app = getApp()
 
@@ -15,7 +15,7 @@ Page({
         showOAFollow: false,
         ln: {}
     },
-    showQr: function (e) {
+    showQr(e) {
         var that = this
         var index = e.currentTarget.dataset.index
         if (that.data.tickets[index].status == 1) {
@@ -47,7 +47,7 @@ Page({
 
         app.callApi({
             url,
-            success: function (res) {
+            success(res) {
                 wx.previewImage({
                     current: '', // 当前显示图片的http链接
                     urls: [res.data.url]
@@ -124,20 +124,20 @@ Page({
             showCancel: true,
             cancelText: 'TICKET_NO',
             confirmText: 'TICKET_YES',
-            success: function (res) {
+            success(res) {
                 if (res.confirm) {
                     app.loading()
                     app.callApi({
                         url: 'ticket/removeUser/?id=' + that.data.ticket.id + '&uid=' + id,
-                        success: function () {
+                        success() {
                             app.loading(false)
                             app.refresh()
                         }
                     })
                 }
             },
-            fail: function (res) {},
-            complete: function (res) {},
+            fail(res) { },
+            complete(res) { },
         })
     },
     moderations(e) {
@@ -266,7 +266,7 @@ Page({
             total
         })
     },
-    onLoad: function (options) {
+    onLoad(options) {
         var that = this
 
         that.setData({
@@ -300,7 +300,7 @@ Page({
     /**
      * 生命周期函数--监听页面初次渲染完成
      */
-    onReady: function () {
+    onReady() {
         this.setData({
             load: false
         })
@@ -309,7 +309,7 @@ Page({
     /**
      * 生命周期函数--监听页面显示
      */
-    onShow: function () {
+    onShow() {
         // var that = this
         // if (!this.data.load) {
         //     that.getTicket()
@@ -319,42 +319,42 @@ Page({
     /**
      * 生命周期函数--监听页面隐藏
      */
-    onHide: function () {
+    onHide() {
 
     },
 
     /**
      * 生命周期函数--监听页面卸载
      */
-    onUnload: function () {
+    onUnload() {
 
     },
 
     /**
      * 页面相关事件处理函数--监听用户下拉动作
      */
-    onPullDownRefresh: function () {
+    onPullDownRefresh() {
 
     },
 
     /**
      * 页面上拉触底事件的处理函数
      */
-    onReachBottom: function () {
+    onReachBottom() {
 
     },
 
     /**
      * 用户点击右上角分享
      */
-    onShareAppMessage: function () {
+    onShareAppMessage() {
         var api = wx.getStorageSync('api')
         return {
             title: 'Wallet',
             path: '/subpackage/tickets/tickets' + '?api=' + api.api,
         }
     },
-    onShareTimeline: function () {
+    onShareTimeline() {
         var api = wx.getStorageSync('api')
         return {
             title: 'Wallet',

@@ -1,6 +1,6 @@
 var messageService = require('../../services/messageService.js')
 var listingService = require('../../services/listingService.js')
-var user = require('../../services/user.js')
+var user = require('../../services/userService')
 const languageService = require('../../services/languageService.js')
 var app = getApp()
 
@@ -142,7 +142,7 @@ Page({
     /**
      * Lifecycle function--Called when page load
      */
-    onLoad: function (options) {
+    onLoad(options) {
         var that = this
 
         wx.hideShareMenu({})
@@ -187,19 +187,19 @@ Page({
     /**
      * Lifecycle function--Called when page is initially rendered
      */
-    onReady: function () {},
+    onReady() { },
 
     /**
      * Lifecycle function--Called when page show
      */
-    onShow: function () {
+    onShow() {
 
     },
 
     /**
      * Lifecycle function--Called when page hide
      */
-    onHide: function () {
+    onHide() {
         this.setData({
             doInterval: false
         })
@@ -208,7 +208,7 @@ Page({
     /**
      * Lifecycle function--Called when page unload
      */
-    onUnload: function () {
+    onUnload() {
         this.setData({
             doInterval: false
         })
@@ -217,21 +217,21 @@ Page({
     /**
      * Page event handler function--Called when user drop down
      */
-    onPullDownRefresh: function () {
+    onPullDownRefresh() {
 
     },
 
     /**
      * Called when page reach bottom
      */
-    onReachBottom: function () {
+    onReachBottom() {
 
     },
 
     /**
      * Called when user click on the top right corner to share
      */
-    onShareAppMessage: function () {
+    onShareAppMessage() {
 
     }
 })

@@ -1,4 +1,4 @@
-var user = require('../../services/user.js')
+var user = require('../../services/userService')
 var app = getApp()
 
 Component({
@@ -25,7 +25,7 @@ Component({
      * Component methods
      */
     methods: {
-        goToClassified: function (event) { // Article's details
+        goToClassified(event) { // Article's details
             if (!this.data.noaction) {
                 app.navigate2({
                     url: '/pages/classifieds/classified?id=' + event.currentTarget.dataset.id
@@ -33,7 +33,7 @@ Component({
             }
         },
     },
-    ready: function () {
+    ready() {
         var that = this
         user.getUser(userData => {
             var logged = (userData.account == 'registered') ? true : false

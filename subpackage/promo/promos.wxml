@@ -18,9 +18,7 @@
                 <button class="cu-btn round bg-red promo_member">
                     <ln key="PROMO_MEMBER"></ln>
                 </button>
-                <button class="cu-btn round bg-blue promo_until">
-                    {{member}}
-                </button>
+                <button class="cu-btn round bg-blue promo_until">{{member}}</button>
             </view>
             <image class="membership_card radius margin-tb" src="{{card.img}}"></image>
         </view>
@@ -40,18 +38,18 @@
         <promo wx:for="{{promos}}" promo="{{item}}" wx:key="id" wx:if="{{!showTabs || item.type == tab}}"></promo>
     </view>
 </view>
-
 <modal showModal="{{showModalMembership}}" title="PROMO_BUY_MEMSHIP_MODAL_TITLE" noFooter noPadding>
     <view slot="content">
         <view class="cu-list menu text-left">
             <view class="cu-item" wx:for="{{card.options}}">
                 {{item.title}} (¥{{item.price}})
-                <button class="cu-btn round lines-blue" bindtap="buyMembership" data-id="{{item.id}}">Buy</button>
+                <button class="cu-btn round lines-blue" bindtap="buyMembership" data-id="{{item.id}}">
+                    Buy
+                </button>
             </view>
         </view>
     </view>
 </modal>
-
 <!-- Menu Header -->
 <modal showModal="{{displayMenu}}" title="PROMO_MENU_MODAL" noFooter>
     <view slot="content">

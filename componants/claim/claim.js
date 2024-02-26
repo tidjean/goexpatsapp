@@ -1,4 +1,4 @@
-var user = require('../../services/user.js')
+var user = require('../../services/userService')
 var listingService = require('../../services/listingService.js')
 
 Component({

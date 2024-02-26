@@ -1,5 +1,5 @@
 const { approvedMedia } = require('../../services/mediaService.js');
-var user = require('../../services/user.js')
+var user = require('../../services/userService')
 var app = getApp()
 
 Page({
@@ -36,13 +36,13 @@ Page({
     redirectSupport() {
         var that = this
         app.navigate2({
-            url:"/subpackage/messages/message?uid=" + that.data.support
+            url: "/subpackage/messages/message?uid=" + that.data.support
         })
     },
     /**
      * Lifecycle function--Called when page load
      */
-    onLoad: function () {
+    onLoad() {
         var that = this
         var version = Math.floor((Math.random() * 10000) + 1)
         app.loading()
@@ -63,49 +63,49 @@ Page({
     /**
      * Lifecycle function--Called when page is initially rendered
      */
-    onReady: function () {
+    onReady() {
 
     },
 
     /**
      * Lifecycle function--Called when page show
      */
-    onShow: function () {
+    onShow() {
 
     },
 
     /**
      * Lifecycle function--Called when page hide
      */
-    onHide: function () {
+    onHide() {
 
     },
 
     /**
      * Lifecycle function--Called when page unload
      */
-    onUnload: function () {
+    onUnload() {
 
     },
 
     /**
      * Page event handler function--Called when user drop down
      */
-    onPullDownRefresh: function () {
+    onPullDownRefresh() {
 
     },
 
     /**
      * Called when page reach bottom
      */
-    onReachBottom: function () {
+    onReachBottom() {
 
     },
 
     /**
      * Called when user click on the top right corner to share
      */
-    onShareAppMessage: function () {
+    onShareAppMessage() {
 
     }
 })

@@ -1,4 +1,4 @@
-var userService = require('../../services/user.js')
+var userService = require('../../services/userService')
 var languageService = require('../../services/languageService.js')
 var app = getApp()
 
@@ -15,7 +15,7 @@ Page({
     /**
      * 生命周期函数--监听页面加载
      */
-    onLoad: function (options) {
+    onLoad(options) {
         var that = this
         var api = wx.getStorageSync('api')
         app.onLoad()
@@ -68,14 +68,14 @@ Page({
     /**
      * 用户点击右上角分享
      */
-    onShareAppMessage: function () {
+    onShareAppMessage() {
         var api = wx.getStorageSync('api')
         return {
             title: this.data.title,
             path: '/pages/page/iframe?url=' + encodeURIComponent(this.data.originUrl) + "&title=" + this.data.title + '&api=' + api.api
         }
     },
-    onShareTimeline: function () {
+    onShareTimeline() {
         var api = wx.getStorageSync('api')
         return {
             title: this.data.title,

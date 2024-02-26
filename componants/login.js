@@ -1,4 +1,4 @@
-var userService = require('../services/user.js')
+var userService = require('../services/userService')
 var app = getApp()
 
 Component({
@@ -26,7 +26,7 @@ Component({
         showModal: false,
         nickname: '',
         step: 1,
-        avatarUrl: ''
+        userImg: ''
     },
 
     /**
@@ -52,7 +52,7 @@ Component({
         }
     },
     methods: {
-        onClose: function () {
+        onClose() {
             var that = this
             if (this.data.quit) {
                 wx.removeStorageSync('user')
@@ -121,7 +121,7 @@ Component({
                 wx.setStorageSync('user', null)
                 var d = {
                     nickName: that.data.nickname,
-                    avatarUrl: '',
+                    userImg: '',
                     code
                 }
                 userService.createAccount(d)

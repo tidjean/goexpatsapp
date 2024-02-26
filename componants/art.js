@@ -31,12 +31,12 @@ Component({
      * Component methods
      */
     methods: {
-        goToArt: function (event) {
+        goToArt(event) {
             app.navigate2({
                 url: '/pages/arts/art?id=' + event.currentTarget.dataset.id
             })
         },
-        showPicuresF: function (e) {
+        showPicuresF(e) {
             var index = e.currentTarget.dataset.index
             var urls = []
             this.data.art.medias.forEach(function (e, i) {

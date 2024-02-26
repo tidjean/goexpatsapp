@@ -1,5 +1,5 @@
 // tickets.js
-var user = require('../../services/user.js')
+var user = require('../../services/userService')
 var ticketService = require('../../services/ticketService')
 var app = getApp()
 
@@ -31,20 +31,20 @@ Page({
         app.loading()
         app.callApi({
             url: 'ticket/getAll/',
-            success: function (resT) {
+            success(resT) {
                 that.setData({
                     tickets: resT.data.obj
                 })
                 app.loading(false)
             },
-            fail: function (res) {
+            fail(res) {
                 app.loading(false)
             },
         })
 
         app.callApi({
             url: 'ticket/getExpired/',
-            success: function (resT) {
+            success(resT) {
                 that.setData({
                     expired: resT.data.obj,
                 })
@@ -84,7 +84,7 @@ Page({
     /**
      * 生命周期函数--监听页面加载
      */
-    onLoad: function (options) {
+    onLoad(options) {
         app.onLoad()
 
         var that = this
@@ -112,7 +112,7 @@ Page({
     /**
      * 生命周期函数--监听页面初次渲染完成
      */
-    onReady: function () {
+    onReady() {
         this.setData({
             load: false
         })
@@ -121,7 +121,7 @@ Page({
     /**
      * 生命周期函数--监听页面显示
      */
-    onShow: function () {
+    onShow() {
         if (!this.data.load) {
             this.onLoad({
                 currentTab: ""
@@ -132,28 +132,28 @@ Page({
     /**
      * 生命周期函数--监听页面隐藏
      */
-    onHide: function () {
+    onHide() {
 
     },
 
     /**
      * 生命周期函数--监听页面卸载
      */
-    onUnload: function () {
+    onUnload() {
 
     },
 
     /**
      * 页面相关事件处理函数--监听用户下拉动作
      */
-    onPullDownRefresh: function () {
+    onPullDownRefresh() {
 
     },
 
     /**
      * 页面上拉触底事件的处理函数
      */
-    onReachBottom: function () {
+    onReachBottom() {
 
     },
 

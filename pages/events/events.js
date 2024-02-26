@@ -8,12 +8,12 @@ Page({
         gal: {},
         api: ''
     },
-    goto: function (event) {
+    goto(event) {
         app.navigate2({
             url: '/pages/events/event?id=' + event.currentTarget.dataset.id
         })
     },
-    setEvents: function (events) {
+    setEvents(events) {
         var first = [];
         var second = [];
         var end = 3;
@@ -31,7 +31,7 @@ Page({
             eventsSecond: second
         })
     },
-    addEvent: function () {
+    addEvent() {
         wx.reLaunch({
             url: '/subpackage_admin/addListing/addListing?type=event'
         })
@@ -39,7 +39,7 @@ Page({
     /**
      * 生命周期函数--监听页面加载
      */
-    onLoad: function () {
+    onLoad() {
         var that = this
 
         app.onLoad(1)
@@ -48,7 +48,7 @@ Page({
 
         app.callApi({
             url: 'event/getAll/',
-            success: function (res) {
+            success(res) {
                 that.setEvents(res.data.obj)
                 app.loading(false)
             }
@@ -63,42 +63,42 @@ Page({
     /**
      * 生命周期函数--监听页面初次渲染完成
      */
-    onReady: function () {
+    onReady() {
 
     },
 
     /**
      * 生命周期函数--监听页面显示
      */
-    onShow: function () {
+    onShow() {
 
     },
 
     /**
      * 生命周期函数--监听页面隐藏
      */
-    onHide: function () {
+    onHide() {
 
     },
 
     /**
      * 生命周期函数--监听页面卸载
      */
-    onUnload: function () {
+    onUnload() {
 
     },
 
     /**
      * 页面相关事件处理函数--监听用户下拉动作
      */
-    onPullDownRefresh: function () {
+    onPullDownRefresh() {
 
     },
 
     /**
      * 页面上拉触底事件的处理函数
      */
-    onReachBottom: function () {
+    onReachBottom() {
 
     },
 
@@ -132,10 +132,10 @@ Page({
         }
     },
 
-    onShareAppMessage: function () {
+    onShareAppMessage() {
         return this.shareFn()
     },
-    onShareTimeline: function () {
+    onShareTimeline() {
         return this.shareFn()
     }
 })
