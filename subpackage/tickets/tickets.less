@@ -1,0 +1,96 @@
+/* tickets.less */
+
+.container {
+    padding-left: 0px;
+    padding-right: 0px;
+}
+
+.menu_image {
+    width: 80rpx;
+    height: 55rpx;
+    margin: auto;
+    display: block;
+}
+
+.options {
+    font-size: 10px;
+    color: #ccc;
+}
+
+.gowallet {
+    width: 300rpx;
+    height: 43rpx;
+}
+
+.MuserImg {
+    position: relative;
+}
+
+.containerTickets {
+    padding: 0rpx 20rpx;
+}
+
+.nbCard {
+    font-size: 50rpx;
+}
+
+.nameCard {
+    font-size: 30rpx;
+}
+
+.titeUnderline {
+    width: 60%;
+    height: 4rpx;
+    margin: auto;
+}
+
+.active .titeUnderline {
+    background-color: white;
+}
+
+.subButton {
+    position: absolute;
+    top: 270rpx;
+    right: 20rpx;
+    text-align: center;
+    height: 220rpx;
+}
+
+.iconButton {
+    margin-bottom: 20rpx;
+}
+
+image.subShadow {
+    position: absolute;
+    top: 490rpx;
+    right: 20rpx;
+    width: 60%;
+    margin: auto;
+    height: 50rpx;
+}
+
+.money {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+
+.backgroundAccount {
+    position: fixed;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #00000090;
+    opacity: 0;
+    transition: 0.1s;
+    transform: scale(0);
+}
+
+.backgroundAccount.popupActive {
+    transition: 0.1s;
+    opacity: 1;
+    transform: scale(1);
+}

@@ -24,14 +24,14 @@ Component({
      * Component methods
      */
     methods: {
-        onFocus () {
+        onFocus() {
             this.setData({
-                ShowPlaceHolder:false
+                ShowPlaceHolder: false
             })
         },
-        onBlur () {
+        onBlur() {
             this.setData({
-                ShowPlaceHolder:true
+                ShowPlaceHolder: true
             })
         },
         changeValue(e) {
@@ -39,6 +39,20 @@ Component({
                 value: e.detail.value
             })
             this.triggerEvent('change', e.detail)
+        },
+        touchToFocus() {
+            //focus on the child element input
+            this.selectComponent('.cu-input').focus()
         }
+    },
+    ready() {
+        //get the heigth of the .cu-form-group
+        const query = this.createSelectorQuery()
+        query.select('.cu-form-group').boundingClientRect()
+        query.exec((res) => {
+            this.setData({
+                height: res[0].height
+            })
+        })
     }
 })

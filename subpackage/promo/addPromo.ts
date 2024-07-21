@@ -1,7 +1,7 @@
-var userService = require('../../services/userService')
-var promoService = require('../../services/promoService.js')
-var listingService = require('../../services/listingService.js')
-var app = getApp()
+import * as promoService from '../../services/promoService'
+import * as listingService from '../../services/listingService'
+import * as userService from '../../services/userService'
+let app = getApp<IAppOption>()
 
 Page({
 
@@ -12,8 +12,35 @@ Page({
         CustomBar: app.globalData.CustomBar,
         ln: {},
         promo: {
-            special: 'none'
+            id: 0,
+            lid: 0,
+            special: 'offert',
+            options: <any>[],
+            quantity: '',
+            image: '',
+            expire: '',
+            title: '',
+            conditions: '',
+            listing: {
+                id: 0,
+                title: '',
+                type: '',
+                image: ''
+            },
+            related_entry: '',
+            matrices: <any>[],
+            uniq: false
         },
+        listing: {
+            id: 0,
+            title: '',
+            type: '',
+            image: ''
+        },
+        roles: <any>[],
+        timesearch: 0,
+        showUserModal: false,
+        displayContent: false
     },
     formSubmit() {
         var that = this
@@ -23,40 +50,15 @@ Page({
         if (typeof promo.title == 'undefined' || promo.title == '') {
             fields.push('title')
         }
-        if (typeof promo.expire == 'undefined') {
+        if (typeof promo.expire == 'undefined' || promo.expire == '') {
             fields.push('expire')
         }
-
-        if (promo.special == 'none') {
-            if (typeof promo.expire == 'undefined' || promo.conditions == '') {
-                fields.push('conditions')
-            }
-        } else if (promo.special == 'price') {
-            if (typeof promo.expire == 'undefined' || promo.conditions == '') {
-                fields.push('conditions')
-            }
-            var test = false
-            promo.options.forEach(element => {
-                if (element.price > 0) {
-                    test = true
-                }
-            });
-            if (!test) {
-                fields.push('price')
-            }
-        } else if (promo.special == 'offert') {
-            promo.options.forEach(element => {
-                if (element.conditions != '') {
-                    test = true
-                }
-            });
-            if (!test) {
-                fields.push('conditions')
-            }
+        if (typeof promo.image == 'undefined' || promo.image === '') {
+            fields.push('Media')
         }
 
-        if (typeof promo.image == 'undefined') {
-            fields.push('Media')
+        if (typeof promo.options[0].conditions == 'undefined' || promo.options[0].conditions == '' && (typeof promo.options[1].conditions == 'undefined' || promo.options[1].conditions == '')) {
+            fields.push('conditions')
         }
 
         if (fields.length > 0) {
@@ -65,7 +67,7 @@ Page({
                     title: strs[0],
                     content: strs[1],
                     confirmText: "MODAL_OK",
-                    showCancel: false
+                    showCancel: false,
                 })
             }, [
                 [],
@@ -86,36 +88,49 @@ Page({
             })
         }
     },
-    inputChange(e) {
+    // inputChange(e: WechatMiniprogram.Input) {
+    //     var that = this
+    //     var field: keyof typeof that.data.promo = e.currentTarget.dataset.field
+    //     var value = e.detail.value
+    //     var promo: typeof that.data.promo = { ...that.data.promo } as typeof that.data.promo // Add type assertion to fix the problem
+    //     promo[field] = value
+    //     that.setData({
+    //         promo
+    //     })
+    // },
+
+    // create a fonction that can change the value of the promo object field
+    inputChange(e: WechatMiniprogram.Input) {
         var that = this
         var field = e.currentTarget.dataset.field
         var value = e.detail.value
-        var promo = that.data.promo
-        promo[field] = value
+        var promo = <any>that.data.promo  // Explicitly define the type of promo object
+        if (field in promo) {
+            promo[field] = value
+        }
         that.setData({
             promo
         })
     },
-    onChangeOption(e) {
+    onChangeOption(e: WechatMiniprogram.Input) {
         var that = this
         var field = e.currentTarget.dataset.field
         var value = e.detail.value
         var index = e.currentTarget.dataset.index
-
         var promo = that.data.promo
         promo.options[index][field] = value
         that.setData({
             promo
         })
     },
-    uniq(e) {
+    uniq(e: WechatMiniprogram.SwitchChange) {
         var promo = this.data.promo
         promo.uniq = e.detail.value
         this.setData({
             promo
         })
     },
-    onConfirmCalendar(e) {
+    onConfirmCalendar(e: any) {
         var that = this
         var promo = that.data.promo
         const d1 = new Date(e.detail)
@@ -129,19 +144,21 @@ Page({
     openCalendar() {
         var that = this
         var promo = that.data.promo
-        var d
-        if (promo.expire = '') {
+        var d = new Date()
+        if (promo.expire == '') {
             d = new Date()
         } else {
             d = new Date(promo.expire)
         }
 
+        //display d.getTime() in logs
+        let defaultDate = d.getTime()
         that.setData({
             showCalendar: true,
-            defaultDate: d.getTime()
+            defaultDate
         })
     },
-    changeSpecial(e) {
+    changeSpecial(e: WechatMiniprogram.RadioGroupChange) {
         var value = e.detail.value
         var promo = this.data.promo
         promo.special = value
@@ -158,7 +175,7 @@ Page({
             displayContent: true
         })
     },
-    search(e) {
+    search(e: WechatMiniprogram.Input) {
         var that = this
         var timesearch = Date.now()
         that.setData({
@@ -180,7 +197,7 @@ Page({
             app.loading(false)
         })
     },
-    selectListing(e) {
+    selectListing(e: WechatMiniprogram.Touch) {
         var that = this
         var item = e.currentTarget.dataset.val
 
@@ -203,17 +220,18 @@ Page({
         var that = this
         app.globalData.isChoosingImage = true
 
-        wx.chooseImage({
+        wx.chooseMedia({
             count: 1,
             sizeType: ['original', 'compressed'],
             sourceType: ['album', 'camera'],
-            success(res) {
+            mediaType: ['image'],
+            success(res: WechatMiniprogram.ChooseMediaSuccessCallbackResult) {
                 app.globalData.isChoosingImage = false
 
-                var check = app.checkImageExtension(res.tempFilePaths[0])
+                var check = app.checkImageExtension(res.tempFiles[0].tempFilePath)
                 if (check) {
                     var promo = that.data.promo
-                    promo.image = res.tempFilePaths
+                    promo.image = res.tempFiles[0].tempFilePath
                     that.setData({
                         promo
                     })
@@ -235,7 +253,7 @@ Page({
 
         app.callApi({
             url,
-            success(res) {
+            success(res: any) {
                 wx.previewImage({
                     current: '', // 当前显示图片的http链接
                     urls: [res.data.url]
@@ -244,7 +262,7 @@ Page({
             }
         })
     },
-    removeUser(e) {
+    removeUser(e: WechatMiniprogram.Touch) {
         var that = this
         var id = e.currentTarget.dataset.id
 
@@ -287,7 +305,7 @@ Page({
             showUserModal: true
         })
     },
-    searchUser(e) {
+    searchUser(e: WechatMiniprogram.Input) {
         var that = this
         userService.search(e.detail.value, results => {
             that.setData({
@@ -295,7 +313,7 @@ Page({
             })
         })
     },
-    selectUser(e) {
+    selectUser(e: WechatMiniprogram.Touch) {
         var that = this
         var uid = e.currentTarget.dataset.val
         promoService.changeOwner(that.data.promo.id, uid, () => {
@@ -314,6 +332,7 @@ Page({
             showCalendar: false
         })
     },
+    noneTap: () => function () { },
     onLoad(options) {
         var that = this
         app.onLoad()
@@ -346,7 +365,7 @@ Page({
 
             //get the matrix information
             if (typeof options.id != 'undefined') {
-                promoService.get(options.id, promo => {
+                promoService.get(parseInt(options.id), promo => {
                     that.setData({
                         promo,
                         listing: promo.listing,
@@ -362,12 +381,12 @@ Page({
 
                 if (typeof options.lid != 'undefined') {
                     var promo = that.data.promo
-                    promo.related_entry = options.lid
+                    promo.related_entry = options.lid // Convert options.lid to a number
                     promo.matrices = []
                     that.setData({
                         promo
                     })
-                    listingService.get(options.lid, obj => {
+                    listingService.get(parseInt(options.lid), obj => { // Pass the converted number as an argument
                         that.setData({
                             listing: obj,
                             displayContent: false

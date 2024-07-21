@@ -18,6 +18,7 @@
         </view>
     </view>
 </view>
+<login display="{{login}}" content="LOGIN_LOGINMANAGEYOURCONTENT" />
 <modal title="ADDLISTING_MODAL_EXTRA_REVIEW_INFOS" showModal="{{showModalMedia}}" noClose noPadding>
     <view slot="content">
         <bulle wx:if="{{user.isAdmin}}">

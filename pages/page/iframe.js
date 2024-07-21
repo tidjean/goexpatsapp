@@ -63,6 +63,7 @@ Page({
                 })
             })
         }
+        app.loading(false)
     },
 
     /**

@@ -348,12 +348,10 @@ Page({
             var ticket = that.data.ticket
             ticket.related_entry = options.lid
 
-            that.setData({
-                ticket
-            })
             listingService.get(options.lid, obj => {
+                ticket.event = obj
                 that.setData({
-                    event: obj,
+                    ticket,
                     displayContent: false
                 })
             })

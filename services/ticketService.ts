@@ -1,0 +1,408 @@
+import * as userService from './userService'
+
+
+function buy(ticket: object) {
+    let app = getApp<IAppOption>()
+    app.loading()
+
+    userService.getUser(function (userData) {
+        if (userData.account != 'registered') {
+            app.loading(false)
+
+            var page = getCurrentPages()[getCurrentPages().length - 1]
+            page.setData({
+                login: true
+            })
+        } else {
+            app.loading()
+            app.callApi({
+                url: 'ticket/prepaid/',
+                data: {
+                    ticket
+                },
+                header: {},
+                method: 'POST',
+                success(resPrepaid: any) {
+                    if (resPrepaid.data.success) {
+                        app.loading(false)
+                        wx.requestPayment({
+                            timeStamp: resPrepaid.data.obj.timeStamp,
+                            nonceStr: resPrepaid.data.obj.nonceStr,
+                            package: resPrepaid.data.obj.package,
+                            signType: 'MD5',
+                            paySign: resPrepaid.data.obj.paySign,
+                            success() {
+                                app.showModal({
+                                    title: 'MODAL_TRANSACTION_SUCCEED',
+                                    content: 'TICKET_THANK_PURCHASE_FIND_TICKET_WALLET',
+                                    showCancel: false,
+                                    confirmText: "MODAL_OK",
+                                    success() {
+                                        app.refresh()
+                                    }
+                                })
+                            }
+                        })
+                    } else {
+                        app.loading(false)
+                        app.modalError(resPrepaid.data.message)
+                    }
+                },
+                fail() {
+                    app.loading(false)
+                },
+            })
+        }
+    })
+}
+
+function save(ticket: { id: number, image: string, type: string, quantity: number }, fnExec = function (_r: any) { }) {
+    let app = getApp<IAppOption>()
+    var api = wx.getStorageSync('api')
+    app.loading()
+    if (ticket.type == 'addpoint') {
+        ticket.quantity = -1
+    }
+
+    var action = (ticket.id > 0) ? 'edit' : 'add'
+    app.callApi({
+        url: 'ticket/' + action + '/',
+        data: {
+            ticket
+        },
+        method: 'POST',
+        success(res: resGoexpatsApi) {
+            if (typeof ticket.image != 'undefined' && typeof ticket.image == 'string' && (typeof app.globalData.mediasUrl == 'string' && ticket.image.indexOf(app.globalData.mediasUrl) == -1)) {
+                wx.uploadFile({
+                    url: app.globalData.urlApi + 'ticket/addPicture/?sid=' + res.data.obj.id + '&api=' + api.api,
+                    filePath: ticket.image,
+                    name: 'file',
+                    success(resP: any) {
+                        app.loading(false)
+                        var data = JSON.parse(resP.data)
+                        if (data.success == false) {
+                            app.modalError(resP.data.message)
+                        } else {
+                            fnExec(res.data.obj)
+                        }
+                    },
+                })
+            } else {
+                app.loading(false)
+                if (res.data.success == false) {
+                    app.modalError(res.data.message)
+                } else {
+                    fnExec(res.data.obj)
+                }
+            }
+        }
+    })
+}
+
+function get(id: number, fnExec = (_r: any) => { }) {
+    let app = getApp<IAppOption>()
+
+    app.loading()
+    var url = 'ticket/get/?id=' + id
+    app.callApi({
+        url: url,
+        success(res: resGoexpatsApi) {
+            app.loading(false)
+            fnExec(res.data.obj)
+        }
+    })
+}
+
+function edit(ticket: { id: number, image: string, type: string, quantity: number }, fnExec = function (_r: any) { }) {
+    let app = getApp<IAppOption>()
+    var api = wx.getStorageSync('api')
+    app.loading()
+    if (ticket.type == 'addpoint') {
+        ticket.quantity = -1
+    }
+    app.callApi({
+        url: 'ticket/edit/',
+        data: {
+            ticket
+        },
+        method: 'POST',
+        success(res: resGoexpatsApi) {
+            wx.uploadFile({
+                url: app.globalData.urlApi + 'ticket/addPicture/?mid=' + res.data.obj.id + '&api=' + api,
+                filePath: ticket.image[0],
+                name: 'file',
+                success(resP: any) {
+                    app.loading(false)
+                    var data = JSON.parse(resP.data)
+                    if (data.success == false) {
+                        app.modalError(resP.data.message)
+                    } else {
+                        fnExec(res.data.obj)
+                    }
+                },
+            })
+        }
+    })
+}
+
+function refund(tid: any, fnExec = function () { }) {
+    let app = getApp<IAppOption>()
+    app.loading()
+    app.callApi({
+        url: 'ticket/refund/?tid=' + tid,
+        success(res: resGoexpatsApi) {
+            if (res.data.success) {
+                fnExec()
+            } else {
+                app.showModal({
+                    title: "MODAL_ERROR",
+                    content: res.data.message,
+                    showCancel: false,
+                    confirmText: "MODAL_OK",
+                })
+            }
+        },
+        complete() {
+            app.loading(false)
+        },
+    })
+}
+
+function payScannedOwner(id: number, fnExec = function () { }) {
+    let app = getApp<IAppOption>()
+    app.loading()
+    app.callApi({
+        url: 'ticket/prePayScannedOwner/?id=' + id,
+        success(res: resGoexpatsApi) {
+            app.loading(false)
+            if (res.data.success) {
+                app.showModal({
+                    cancelText: "MODAL_CANCEL",
+                    confirmText: "MODAL_OK",
+                    content: 'TICKET_YOU_PAY_OWNER',
+                    showCancel: true,
+                    title: 'Pay the owner',
+                    success: (r) => {
+                        if (r.confirm) {
+                            app.callApi({
+                                url: 'ticket/payScannedOwner/?id=' + id,
+                                success(res: resGoexpatsApi) {
+                                    app.loading(false)
+                                    if (res.data.success) {
+                                        app.ln("MODAL_SUCCESS", str => {
+                                            wx.showToast({
+                                                title: str,
+                                                icon: 'success',
+                                                duration: 2000
+                                            })
+                                        })
+                                        fnExec()
+                                    } else {
+                                        app.showModal({
+                                            title: "MODAL_ERROR",
+                                            content: res.data.message,
+                                            showCancel: false,
+                                            confirmText: "MODAL_OK",
+                                            success() {
+                                                fnExec()
+                                            },
+                                        })
+                                    }
+                                }
+                            })
+                        }
+                    }
+                }, [
+                    [],
+                    [res.data.obj.price]
+                ])
+            } else {
+                app.showModal({
+                    title: "MODAL_ERROR",
+                    content: res.data.message,
+                    showCancel: false,
+                    confirmText: "MODAL_OK",
+                    success() {
+                        app.navigate2({
+                            url: '/subpackage/tickets/tickets',
+                        })
+                    },
+                })
+            }
+        }
+    })
+}
+
+function payOnwer(id: number, fnExec = function () { }) {
+    let app = getApp<IAppOption>()
+    app.loading()
+    app.callApi({
+        url: 'ticket/prePayOwner/?id=' + id,
+        success(res: resGoexpatsApi) {
+            app.loading(false)
+            if (res.data.success) {
+                app.showModal({
+                    cancelText: "MODAL_CANCEL",
+                    confirmText: "MODAL_OK",
+                    content: 'TICKET_YOU_PAY_OWNER',
+                    showCancel: true,
+                    title: 'Pay the owner',
+                    success: (r) => {
+                        if (r.confirm) {
+                            app.callApi({
+                                url: 'ticket/PayOwner/?id=' + id,
+                                success(res: resGoexpatsApi) {
+                                    app.loading(false)
+                                    if (res.data.success) {
+                                        app.ln("MODAL_SUCCESS", str => {
+                                            wx.showToast({
+                                                title: str,
+                                                icon: 'success',
+                                                duration: 2000
+                                            })
+                                        })
+                                        fnExec()
+                                    } else {
+                                        app.showModal({
+                                            title: "MODAL_ERROR",
+                                            content: res.data.message,
+                                            showCancel: false,
+                                            confirmText: "MODAL_OK",
+                                            success() {
+                                                fnExec()
+                                            },
+                                        })
+                                    }
+                                }
+                            })
+                        }
+                    }
+                }, [
+                    [],
+                    [res.data.obj.price]
+                ])
+            } else {
+                app.showModal({
+                    title: "MODAL_ERROR",
+                    content: res.data.message,
+                    showCancel: false,
+                    confirmText: "MODAL_OK",
+                    success() {
+                        app.navigate2({
+                            url: '/subpackage/tickets/tickets',
+                        })
+                    },
+                })
+            }
+        }
+    })
+}
+
+function changeOwner(tid: number, uid: number, fnExec = function () { }) {
+    let app = getApp<IAppOption>()
+    app.loading()
+    app.callApi({
+        url: 'ticket/changeOwner/?tid=' + tid + '&uid=' + uid,
+        success(res: resGoexpatsApi) {
+            if (res.data.success) {
+                fnExec()
+            } else {
+                app.showModal({
+                    title: "MODAL_ERROR",
+                    content: res.data.message,
+                    showCancel: false,
+                    confirmText: "MODAL_OK",
+                    success() {
+                        app.navigate2({
+                            url: '/subpackage/tickets/tickets',
+                        })
+                    }
+                })
+            }
+        },
+        complete() {
+            app.loading(false)
+        },
+    })
+}
+
+function scan() {
+    let app = getApp<IAppOption>()
+    wx.scanCode({
+        onlyFromCamera: true,
+        success(res) {
+            if (typeof res.path == 'undefined') {
+                app.modalError('TICKET_SCAN_GOEXPAT_CODE')
+            } else {
+                if (res.path.indexOf('&api=') !== -1) {
+                    var pos = res.path.indexOf('&api=')
+                    var api = res.path.substring(pos + 5)
+                    wx.setStorageSync('redirection', '/' + res.path)
+                    app.changeAPI(api)
+                } else {
+                    app.navigate2({
+                        url: '/' + res.path,
+                    })
+                }
+            }
+        }
+    })
+}
+
+function delMatrice(mid: number, fnExec = function () { }) {
+    let app = getApp<IAppOption>()
+    app.loading()
+    app.callApi({
+        url: 'ticket/delMatrice/',
+        method: "POST",
+        data: {
+            mid
+        },
+        success(res: resGoexpatsApi) {
+            if (res.data.success) {
+                fnExec()
+            } else {
+                app.showModal({
+                    title: "MODAL_ERROR",
+                    content: res.data.message,
+                    showCancel: false,
+                    confirmText: "MODAL_OK",
+                    success() {
+                        app.navigate2({
+                            url: '/subpackage/tickets/tickets',
+                        })
+                    }
+                })
+            }
+        },
+        complete() {
+            app.loading(false)
+        },
+    })
+}
+
+function getUserTickets(id: number, fnExec = (_r: any) => { }) {
+    let app = getApp<IAppOption>()
+    app.loading()
+    var url = 'ticket/getUserTickets/?id=' + id
+    app.callApi({
+        url: url,
+        success(res: resGoexpatsApi) {
+            app.loading(false)
+            fnExec(res.data.obj)
+        }
+    })
+}
+
+function deleteFn(id: number, fnExec = () => { }) {
+    let app = getApp<IAppOption>()
+    var data = {
+        object: 'ticket',
+        action: 'delete',
+        extra: '?id=' + id,
+        fnExec
+    }
+    app.apiCall(data)
+}
+
+export { buy, save, get, edit, refund, payScannedOwner, payOnwer, changeOwner, scan, delMatrice, getUserTickets, deleteFn }

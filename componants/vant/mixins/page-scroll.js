@@ -1,42 +1,42 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.pageScrollMixin = void 0;
-var utils_1 = require("../common/utils");
+import { isFunction } from '../common/validator';
+import { getCurrentPage, isDef } from '../common/utils';
 function onPageScroll(event) {
-    var _a = (0, utils_1.getCurrentPage)().vanPageScroller, vanPageScroller = _a === void 0 ? [] : _a;
-    vanPageScroller.forEach(function (scroller) {
+    const { vanPageScroller = [] } = getCurrentPage();
+    vanPageScroller.forEach((scroller) => {
         if (typeof scroller === 'function') {
             // @ts-ignore
             scroller(event);
         }
     });
 }
-var pageScrollMixin = function (scroller) {
+export function pageScrollMixin(scroller) {
     return Behavior({
         attached() {
-            var page = (0, utils_1.getCurrentPage)();
-            if (!(0, utils_1.isDef)(page)) {
+            const page = getCurrentPage();
+            if (!isDef(page)) {
                 return;
             }
-            if (Array.isArray(page.vanPageScroller)) {
-                page.vanPageScroller.push(scroller.bind(this));
+            const _scroller = scroller.bind(this);
+            const { vanPageScroller = [] } = page;
+            if (isFunction(page.onPageScroll) && page.onPageScroll !== onPageScroll) {
+                vanPageScroller.push(page.onPageScroll.bind(page));
             }
-            else {
-                page.vanPageScroller =
-                    typeof page.onPageScroll === 'function'
-                        ? [page.onPageScroll.bind(page), scroller.bind(this)]
-                        : [scroller.bind(this)];
-            }
+            vanPageScroller.push(_scroller);
+            page.vanPageScroller = vanPageScroller;
             page.onPageScroll = onPageScroll;
+            this._scroller = _scroller;
         },
         detached() {
-            var _a;
-            var page = (0, utils_1.getCurrentPage)();
-            if ((0, utils_1.isDef)(page)) {
-                page.vanPageScroller =
-                    ((_a = page.vanPageScroller) === null || _a === void 0 ? void 0 : _a.filter(function (item) { return item !== scroller; })) || [];
+            const page = getCurrentPage();
+            if (!isDef(page) || !isDef(page.vanPageScroller)) {
+                return;
             }
+            const { vanPageScroller } = page;
+            const index = vanPageScroller.findIndex((v) => v === this._scroller);
+            if (index > -1) {
+                page.vanPageScroller.splice(index, 1);
+            }
+            this._scroller = undefined;
         },
     });
-};
-exports.pageScrollMixin = pageScrollMixin;
+}

@@ -17,7 +17,7 @@ Page({
                 url = '/subpackage/messages/message?uid=' + e.currentTarget.dataset.id
                 break;
             case 'ticket':
-                url = '/subpackage/tickets/ticket?mid=' + e.currentTarget.dataset.id
+                url = '/subpackage/tickets/ticket?id=' + e.currentTarget.dataset.id
                 break;
             case 'banner':
                 url = '/subpackage_admin/banners/banner?id=' + e.currentTarget.dataset.id

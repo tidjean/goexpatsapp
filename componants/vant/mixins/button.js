@@ -1,11 +1,9 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.button = void 0;
-var version_1 = require("../common/version");
-exports.button = Behavior({
+import { canIUseGetUserProfile } from '../common/version';
+export const button = Behavior({
     externalClasses: ['hover-class'],
     properties: {
         id: String,
+        buttonId: String,
         lang: String,
         businessId: Number,
         sessionFrom: String,
@@ -19,7 +17,7 @@ exports.button = Behavior({
         getUserProfileDesc: String,
     },
     data: {
-        canIUseGetUserProfile: (0, version_1.canIUseGetUserProfile)(),
+        canIUseGetUserProfile: canIUseGetUserProfile(),
     },
     methods: {
         onGetUserInfo(event) {
@@ -31,6 +29,9 @@ exports.button = Behavior({
         onGetPhoneNumber(event) {
             this.triggerEvent('getphonenumber', event.detail);
         },
+        onGetRealTimePhoneNumber(event) {
+            this.triggerEvent('getrealtimephonenumber', event.detail);
+        },
         onError(event) {
             this.triggerEvent('error', event.detail);
         },
@@ -39,6 +40,12 @@ exports.button = Behavior({
         },
         onOpenSetting(event) {
             this.triggerEvent('opensetting', event.detail);
+        },
+        onAgreePrivacyAuthorization(event) {
+            this.triggerEvent('agreeprivacyauthorization', event.detail);
+        },
+        onChooseAvatar(event) {
+            this.triggerEvent('chooseavatar', event.detail);
         },
     },
 });

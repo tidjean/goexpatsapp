@@ -1,0 +1,310 @@
+import * as mediaService from './mediaService'
+
+export { get, getModeration, claim, moderateClaim, moderation, search, getStats, publish, getReviews, getReference } from './listingService';
+
+
+function getClassified(id: number, fnExec = function (_r: any) { }) {
+    let app = getApp<IAppOption>()
+    app.callApi({
+        url: 'classified/get/?id=' + id,
+        success(res: resGoexpatsApi) {
+            if (res.data.success) {
+                res.data.obj.id = id
+                fnExec(res.data.obj)
+                app.loading(false)
+            } else {
+                app.loading(false)
+                app.modalError(res.data.message, true)
+            }
+        }
+    })
+}
+
+function getCategories(fnExec = function (_r: any) { }) {
+    let app = getApp<IAppOption>()
+    app.loading()
+    app.callApi({
+        url: 'classified/getCategories/',
+        success(res: resGoexpatsApi) {
+            app.loading(false)
+            wx.setStorageSync('categoriesSell', res.data.obj)
+            fnExec(res.data.obj)
+        }
+    })
+}
+
+function getCharities(fnExec = function (_r: any) { }) {
+    let app = getApp<IAppOption>()
+    app.loading()
+    var charities = wx.getStorageSync('charities') || []
+    if (charities.length == 0) {
+        app.callApi({
+            url: 'classified/getCharities/',
+            success(res: resGoexpatsApi) {
+                app.loading(false)
+                wx.setStorageSync('charities', res.data.obj)
+                fnExec(res.data.obj)
+            }
+        })
+    } else {
+        app.loading(false)
+        fnExec(charities)
+    }
+}
+
+function buy(id: number, fnRet = function (_r: any) { }) {
+    let app = getApp<IAppOption>()
+    app.loading()
+
+    var data = {}
+    app.callApi({
+        url: 'classified/prepaid/?id=' + id,
+        data: data,
+        header: {},
+        method: 'POST',
+        success(resPrepaid: any) {
+            app.loading(false)
+
+            if (resPrepaid.data.success) {
+                wx.requestPayment({
+                    timeStamp: resPrepaid.data.obj.timeStamp,
+                    nonceStr: resPrepaid.data.obj.nonceStr,
+                    package: resPrepaid.data.obj.package,
+                    signType: 'MD5',
+                    paySign: resPrepaid.data.obj.paySign,
+                    success(resPayed: any) {
+                        app.showModal({
+                            title: 'MODAL_TRANSACTION_SUCCEED',
+                            content: 'CLASSIFIED_THANK_YOU_PURCHASE',
+                            showCancel: false,
+                            confirmText: "MODAL_OK",
+                            success() {
+                                wx.requestSubscribeMessage({
+                                    tmplIds: [
+                                        app.globalData.subscription['message'],
+                                    ],
+                                    complete() {
+                                        fnRet(resPayed)
+                                    }
+                                })
+                            }
+                        })
+                    },
+                })
+            } else {
+                app.loading(false)
+                app.modalError(resPrepaid.data.message)
+            }
+        },
+        fail() {
+            app.loading(false)
+        },
+    })
+}
+
+function sendSold(id: number, fnExec = function (_r: any) { }) {
+    let app = getApp<IAppOption>()
+    app.loading()
+    app.callApi({
+        url: 'classified/sold/?id=' + id,
+        success(res: resGoexpatsApi) {
+            app.loading(false)
+            if (res.data.success) {
+                fnExec(res.data.obj)
+            } else {
+                app.modalError(res.data.message)
+            }
+        }
+    })
+}
+
+function sold(id: number, charity: boolean, fnExec = function (_r: any) { }) {
+    let app = getApp<IAppOption>()
+
+    if (charity) {
+        app.showModal({
+            title: 'MODAL_CHARITY',
+            content: 'MODAL_CONGRATULATION_CHARITY_SALE',
+            confirmText: "MODAL_OK",
+            showCancel: false,
+            success: () => {
+                buy(id, _r => {
+
+                })
+            }
+        })
+    } else {
+        sendSold(id, fnExec)
+    }
+}
+
+function getMyItemToSwap(fnExec = function (_r: any) { }) {
+    let app = getApp<IAppOption>()
+    app.loading()
+    app.callApi({
+        url: 'classified/getObjectSwap/',
+        success(res: resGoexpatsApi) {
+            app.loading(false)
+            if (res.data.success) {
+                fnExec(res.data.obj)
+            } else {
+                app.modalError(res.data.message)
+            }
+        }
+    })
+}
+
+function getItemToSwap(id: number, fnExec = function (_r: any) { }) {
+    let app = getApp<IAppOption>()
+    app.loading()
+    app.callApi({
+        url: 'classified/getSwap/?id=' + id,
+        success(res: resGoexpatsApi) {
+            app.loading(false)
+            if (res.data.success) {
+                fnExec(res.data.obj)
+            } else {
+                app.modalError(res.data.message)
+            }
+        }
+    })
+}
+
+function setSwapAction(id: number, toId: number, action: string, fnExec = function (_r: any) { }) {
+    let app = getApp<IAppOption>()
+    // app.loading()
+    app.callApi({
+        url: 'classified/swapAction/?from_id=' + id + '&to_id=' + toId + '&status=' + action,
+        success(res: resGoexpatsApi) {
+            app.loading(false)
+            if (res.data.success) {
+                fnExec(res.data)
+            } else {
+                app.modalError(res.data.message)
+            }
+        }
+    })
+}
+
+function changeSwapActionStatus(id: number, status: string, fnExec = function (_r: any) { }) {
+    let app = getApp<IAppOption>()
+    // app.loading()
+    app.callApi({
+        url: 'classified/changeSwapActionStatus/?id=' + id + '&status=' + status,
+        success(res: resGoexpatsApi) {
+            app.loading(false)
+            if (res.data.success) {
+                fnExec(res.data)
+            } else {
+                app.modalError(res.data.message)
+            }
+        }
+    })
+}
+
+function getClassifiedType(fnExec = function (_r: any) { }) {
+    let app = getApp<IAppOption>()
+    var types = wx.getStorageSync('classifiedTypes') || []
+    if (types.length == 0) {
+        app.callApi({
+            url: 'classified/getMainTagsAPI/',
+            success(res: resGoexpatsApi) {
+                wx.setStorageSync('classifiedTypes', res.data.obj)
+                app.loading(false)
+                fnExec(res.data.obj)
+            },
+        })
+    } else {
+        app.loading(false)
+        fnExec(types)
+    }
+}
+
+function validateCharity(id: number, fnExec = function (_r: any) { }) {
+    let app = getApp<IAppOption>()
+    app.callApi({
+        url: 'classified/validateCharitySell/?id=' + id,
+        success(res: resGoexpatsApi) {
+            app.loading(false)
+            if (res.data.success) {
+                fnExec(res.data)
+            } else {
+                app.modalError(res.data.message)
+            }
+        },
+    })
+}
+
+function cancelCharity(id: number, fnExec = function (_r: any) { }) {
+    let app = getApp<IAppOption>()
+    app.callApi({
+        url: 'classified/cancelCharitySell/?id=' + id,
+        success(res: resGoexpatsApi) {
+            app.loading(false)
+            if (res.data.success) {
+                fnExec(res.data)
+            } else {
+                app.modalError(res.data.message)
+            }
+        },
+    })
+}
+
+
+function add(fnExec = function (_r: any) { }) {
+    let app = getApp<IAppOption>()
+    app.loading()
+    //send the request
+    var url = 'classified/add/';
+    var s = wx.getStorageSync("dataPost")
+
+    app.callApi({
+        url: url,
+        data: s,
+        method: 'POST',
+        success(res: resGoexpatsApi) {
+            if (res.data.success) {
+                //upload the images if there is some
+                var medias = wx.getStorageSync('medias');
+                wx.removeStorageSync('medias');
+                if (medias.length) {
+                    mediaService.queueAddMedia(res.data.obj.id, 0, 'listing', medias, 0, () => {
+                        app.loading(false);
+                        fnExec(res.data.obj);
+                    });
+                } else {
+                    app.loading(false);
+                    fnExec(res.data.obj);
+                }
+            } else {
+                app.loading(false);
+                app.modalError(res.data.message);
+            }
+        }
+    });
+}
+
+function edit(fnExec = function () { }) {
+    let app = getApp<IAppOption>()
+    app.loading()
+    //send the request
+    var url = 'classified/edit/';
+    var s = wx.getStorageSync("dataPost")
+
+    app.callApi({
+        url: url,
+        data: s,
+        method: 'POST',
+        success(res: resGoexpatsApi) {
+            if (res.data.success) {
+                app.loading(false)
+                fnExec()
+            } else {
+                app.loading(false)
+                app.modalError(res.data.message)
+            }
+        }
+    })
+}
+
+export { getClassified, getCategories, getCharities, buy, sold, getMyItemToSwap, getItemToSwap, setSwapAction, changeSwapActionStatus, getClassifiedType, validateCharity, cancelCharity, add, edit };

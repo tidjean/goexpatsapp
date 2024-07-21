@@ -305,10 +305,10 @@
                         </view>
                     </view>
                     <view class="mapLive ">
-                        <map style="width:100%; " longitude="{{place.jr_longitude}}" latitude="{{place.jr_latitude}}" markers="{{markers}}"></map>
+                        <map style="width:100%;" longitude="{{place.jr_longitude}}" latitude="{{place.jr_latitude}}" markers="{{markers}}"></map>
                     </view>
                     <view class="text-center">
-                        <button class="mapButton " bindtap='showmap'>
+                        <button class="mapButton" bindtap="showmap">
                             <image src='/pictures/buttons/map.png'></image>
                             <ln key="COMMON_OPEN_MAP"></ln>
                         </button>

@@ -37,6 +37,12 @@
         </view>
         <promo wx:for="{{promos}}" promo="{{item}}" wx:key="id" wx:if="{{!showTabs || item.type == tab}}"></promo>
     </view>
+    <!-- Pagination -->
+    <view class="text-center bg-white" wx:if="{{pagination.count > 10}}">
+        <button class="cu-btn round bg-blue margin-right margin-bottom margin-top" bindtap="pagination" data-index="{{index}}" wx:for="{{pagination.count / 10}}" disabled="{{index == pagination.page}}">
+            {{index + 1}}
+        </button>
+    </view>
 </view>
 <modal showModal="{{showModalMembership}}" title="PROMO_BUY_MEMSHIP_MODAL_TITLE" noFooter noPadding>
     <view slot="content">

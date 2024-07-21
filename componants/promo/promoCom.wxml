@@ -5,10 +5,13 @@
     </view>
     <view class="cu-list solid-top menu padding-left margin-bottom">
         <view class="text-xl">{{promo.title}}</view>
-        <view class="text-grey">
+        <navigator class="text-grey" url="/pages/page/go?id={{promo.listing.id}}">
             <text class="cuIcon-shop"></text>
             {{promo.listing.title}}
-        </view>
+        </navigator>
+    </view>
+    <view class="padding-left solid-top margin-bottom padding-top display-inline-block">
+        <user catchtap user="{{promo.userInfos}}"></user>
     </view>
     <view class="solid-top flex flex-wrap padding-tb">
         <view class="basis-xl padding-left">
@@ -23,7 +26,7 @@
             </view>
         </view>
     </view>
-    <view class="solid-top flex flex-wrap padding-tb" wx:if="{{promo.options.length > 1 && promo.myOption.gid != 20}}">
+    <view class="solid-top flex flex-wrap padding-tb" wx:if="{{promo.options.length > 1 && promo.myOption.gid != 20 && promo.options[1].conditions != ''}}">
         <view class="basis-xl padding-left">
             <view class="text-xl">
                 <text class="text-gray padding-left-sm" wx:if="{{promo.options[1].price > 0}}">
@@ -82,7 +85,7 @@
             </view>
         </view>
     </view>
-    <modal showModal="{{showConditionModal}}" title="PROMO_CONDITIONS" no-footer>
+    <!-- <modal showModal="{{showConditionModal}}" title="PROMO_CONDITIONS" no-footer>
         <view slot="content">
             <view class="text-left justify-start">
                 {{promo.myOption.conditions}}
@@ -101,7 +104,7 @@
                 </navigator>
             </view>
         </view>
-    </modal>
+    </modal> -->
     <modal showModal="{{showListModal}}" no-footer no-padding>
         <view slot="content">
             <view class="cu-list menu">

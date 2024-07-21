@@ -23,7 +23,7 @@ Component({
     methods: {
         showModal() {
             var that = this
-            if (this.data.user.uid > 0) {
+            if (this.data.user.uid > 1) {
                 this.setData({
                     modalUser: true
                 })
@@ -72,6 +72,8 @@ Component({
             })
         },
         editGroups(a) {
+            console.log('-------------')
+
             var that = this
             var id = a.currentTarget.dataset.group
             var value = !a.currentTarget.dataset.value

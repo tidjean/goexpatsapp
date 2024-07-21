@@ -1,69 +1,67 @@
 <view class='user' bindtap="showModal">
-	<view class="cu-avatar sm round" style="background-image:url({{user.userImg}});"></view>
-	<text
-		class="ownerName text-blue padding-left-xs text-sm">{{user.name}}</text>
+    <view class="cu-avatar sm round" style="background-image:url({{user.userImg}});"></view>
+    <text class="ownerName text-blue padding-left-xs text-sm">{{user.name || "Anonymous"}}</text>
 </view>
 <login display="{{login}}" content="LOGIN_CHAT" quit />
-
 <view class="cu-modal {{modalUser?'show':''}}" catchtap="hideModal">
-	<view class="cu-dialog" id="dialog-{{user.uid}}">
-		<view class="cu-bar bg-white justify-end">
-			<view class="content">
-			</view>
-			<view class="action" bindtap="hideModal">
-				<text class="cuIcon-close text-red"></text>
-			</view>
-		</view>
-		<view>
-			<view class="cu-list menu card-menu text-left">
-				<view class="cu-item text-sm text-center">
-					<text class="ownerName text-back text-xl">{{user.name}} <text wx:if="{{isAdmin}}" class="text-back">({{user.city}})</text></text>
-					
-				</view>
-				<view class="cu-item autoscrool" wx:if="{{isAdmin}}">
-					<view class="padding-top-sm">
-						<view class="cu-tag round {{(group.in) ? 'bg-yellow':'line-yellow'}} margin-bottom-sm"
-							wx:for="{{user.groups}}" wx:key="id" wx:for-item="group" catchtap="editGroups"
-							data-group="{{group.id}}" data-value="{{group.in}}">{{group.title}}</view>
-					</view>
-				</view>
-				<view class="cu-item" wx:if="{{user.charity > 0}}">
-					{{user.charityDone}} Charity paid on {{user.charity}}
-				</view>
-				<view class="cu-item text-sm">
-					<view class="padding flex text-center text-grey bg-white" style="width: 100%;">
-						<view class="flex flex-sub flex-direction solid-right" catchtap="talk">
-							<view class="text-xxl text-green">
-								<text class="cuIcon-messagefill margin-lr-xs"></text>
-							</view>
-							<view>
-								<ln key="COMMON_CHAT"></ln>
-							</view>
-						</view>
-						<view class="flex flex-sub flex-direction solid-right" catchtap="content">
-							<view class="text-xxl text-yellow">
-								<text class="cuIcon-form margin-lr-xs"></text>
-							</view>
-							<view>
-								<ln key="USER_CONTENT"></ln>
-							</view>
-						</view>
-						<view class="flex flex-sub flex-direction" catchtap="shop">
-							<view class="text-xxl text-red">
-								<text class="cuIcon-goods margin-lr-xs"></text>
-							</view>
-							<view wx:if="{{user.hasShop}}">
-								<ln key="USER_SHOP"></ln>
-							</view>
-							<view wx:else>
-								<ln key="USER_NO_SHOP"></ln>
-							</view>
-						</view>
-					</view>
-				</view>
-			</view>
-		</view>
-	</view>
-	<view class="cu-avatar xl round pictureUser" style="background-image:url({{user.userImg}});top:{{top}}px;">
-	</view>
+    <view class="cu-dialog" id="dialog-{{user.uid}}">
+        <view class="cu-bar bg-white justify-end">
+            <view class="content"></view>
+            <view class="action" bindtap="hideModal">
+                <text class="cuIcon-close text-red"></text>
+            </view>
+        </view>
+        <view>
+            <view class="cu-list menu card-menu text-left">
+                <view class="cu-item text-sm text-center">
+                    <text class="ownerName text-back text-xl">
+                        {{user.name}}
+                        <text wx:if="{{isAdmin}}" class="text-back">({{user.city}})</text>
+                    </text>
+                </view>
+                <view class="cu-item autoscrool" wx:if="{{isAdmin}}">
+                    <view class="padding-top-sm">
+                        <view class="cu-tag round {{(group.in) ? 'bg-yellow':'line-yellow'}} margin-bottom-sm" wx:for="{{user.groups}}" wx:key="id" wx:for-item="group" catchtap="editGroups" data-group="{{group.id}}" data-value="{{group.in}}">
+                            {{group.title}}
+                        </view>
+                    </view>
+                </view>
+                <view class="cu-item" wx:if="{{user.charity > 0}}">
+                    {{user.charityDone}} Charity paid on {{user.charity}}
+                </view>
+                <view class="cu-item text-sm">
+                    <view class="padding flex text-center text-grey bg-white" style="width: 100%;">
+                        <view class="flex flex-sub flex-direction solid-right" catchtap="talk">
+                            <view class="text-xxl text-green">
+                                <text class="cuIcon-messagefill margin-lr-xs"></text>
+                            </view>
+                            <view>
+                                <ln key="COMMON_CHAT"></ln>
+                            </view>
+                        </view>
+                        <view class="flex flex-sub flex-direction solid-right" catchtap="content">
+                            <view class="text-xxl text-yellow">
+                                <text class="cuIcon-form margin-lr-xs"></text>
+                            </view>
+                            <view>
+                                <ln key="USER_CONTENT"></ln>
+                            </view>
+                        </view>
+                        <view class="flex flex-sub flex-direction" catchtap="shop">
+                            <view class="text-xxl text-red">
+                                <text class="cuIcon-goods margin-lr-xs"></text>
+                            </view>
+                            <view wx:if="{{user.hasShop}}">
+                                <ln key="USER_SHOP"></ln>
+                            </view>
+                            <view wx:else>
+                                <ln key="USER_NO_SHOP"></ln>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="cu-avatar xl round pictureUser" style="background-image:url({{user.userImg}});top:{{top}}px;"></view>
 </view>

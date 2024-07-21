@@ -1,0 +1,175 @@
+import * as userService from './userService';
+
+
+function get(id: number, fnExec = function (_r: any) { }) {
+    let app = getApp<IAppOption>()
+    app.loading()
+    app.callApi({
+        url: 'listing/get/?id=' + id,
+        success(res: resGoexpatsApi) {
+            app.loading(false)
+            fnExec(res.data.obj)
+        }
+    })
+}
+
+function getModeration(fnExec = function (_r: any) { }) {
+    let app = getApp<IAppOption>()
+    app.callApi({
+        url: 'listing/getModeration/',
+        success(res: resGoexpatsApi) {
+            app.loading(false)
+            fnExec(res.data.obj)
+        }
+    })
+}
+
+function claim(lid: number, text: string) {
+    let app = getApp<IAppOption>()
+    app.loading()
+    userService.getUser(userData => {
+        if (userData.account != 'registered') {
+            app.modalError('CLAIM_NEED_LOGIN')
+        }
+        app.callApi({
+            url: 'content/claim/?id=' + lid,
+            method: 'POST',
+            data: {
+                text: text
+            },
+            success(res: resGoexpatsApi) {
+                app.loading(false)
+
+                if (res.data.success) {
+                    var tmplIds = [
+                        app.globalData.subscription['accept'],
+                        app.globalData.subscription['reject'],
+                    ]
+                    wx.requestSubscribeMessage({
+                        tmplIds,
+                        complete() {
+                            if (res.data.success) {
+                                app.showModal({
+                                    title: 'MODAL_SUCCESS',
+                                    content: "MODAL_CLAIM_SUBMITTED",
+                                    showCancel: false,
+                                    confirmText: "MODAL_OK"
+                                })
+                            } else {
+                                app.modalError(res.data.message)
+                            }
+                        }
+                    })
+                } else {
+                    app.modalError(res.data.message)
+                }
+            }
+        })
+    })
+}
+
+function moderateClaim(claimId: number, status: number, fnExec = function (_r: any) { }) {
+    let app = getApp<IAppOption>()
+    app.loading()
+    app.callApi({
+        url: 'content/moderateClaim/?id=' + claimId + "&status=" + status,
+        success(res: resGoexpatsApi) {
+            app.loading(false)
+            if (res.data.success) {
+                fnExec(res.data.obj)
+            } else {
+                app.modalError(res.data.message)
+            }
+        }
+    })
+}
+
+function moderation(id: number, state: number, fnExec = function (_r: any) { }) {
+    let app = getApp<IAppOption>()
+    app.loading()
+    app.callApi({
+        url: 'listing/changeState/?id=' + id + '&state=' + state,
+        success(res: resGoexpatsApi) {
+            app.loading(false)
+            if (res.data.success) {
+                fnExec(res.data)
+            } else {
+                app.modalError(res.data.message)
+            }
+        }
+    })
+}
+
+function search(query: string, fnExec = function (_r: any) { }) {
+    let app = getApp<IAppOption>()
+
+    app.callApi({
+        url: 'content/search/?q=' + query,
+        success(res: resGoexpatsApi) {
+            fnExec(res.data.obj)
+        }
+    })
+}
+
+function getStats(id: number, fnExec = (_r: number) => { }) {
+    let app = getApp<IAppOption>()
+    app.callApi({
+        url: 'listing/getStats/?id=' + id,
+        success(res: resGoexpatsApi) {
+            fnExec(res.data.obj)
+        }
+    })
+}
+
+function publish(id: number, fnExec = (_r: any) => { }) {
+    let app = getApp<IAppOption>()
+    app.loading()
+    app.callApi({
+        url: 'listing/publish/?id=' + id,
+        success(res: resGoexpatsApi) {
+            fnExec(res.data.obj)
+        },
+        complete() {
+            app.loading(false)
+        },
+    })
+}
+
+function getReviews(id: number, fnExec = function (_r: number) { }) {
+    let app = getApp<IAppOption>()
+    app.callApi({
+        url: 'listing/getReviews/?id=' + id,
+        success(res: resGoexpatsApi) {
+            if (res.data.success) {
+                fnExec(res.data.obj)
+            } else {
+                app.modalError(res.data.message)
+            }
+        }
+    })
+}
+
+
+function getReference(url: string, fnExec = (_r: any) => { }) {
+    let app = getApp<IAppOption>()
+    app.loading()
+    app.callApi({
+        url: 'listing/getReference/',
+        data: {
+            url
+        },
+        method: 'POST',
+        success(res: resGoexpatsApi) {
+            app.loading(false)
+            if (res.data.success) {
+                app.loading(false)
+                fnExec(res.data.obj)
+            } else {
+                app.loading(false)
+                app.modalError(res.data.message)
+            }
+        }
+    })
+}
+
+export { get, getModeration, claim, moderateClaim, moderation, search, getStats, publish, getReviews, getReference }

@@ -110,7 +110,7 @@ Page({
         app.navigate2({
             url: '../page/iframe?url=' + url + '&title=' + this.data.article.title
         })
-        articleService.addReadmoreLog(this.data.article.id)
+        articleService.addReadmoreLog(this.data.article.id, () => { app.loading(false) })
     },
     manage() {
         var that = this
@@ -217,7 +217,7 @@ Page({
     },
     onLoad(options) {
         var that = this
-
+        console.log('asdf')
         app.onLoad()
 
         app.loading()

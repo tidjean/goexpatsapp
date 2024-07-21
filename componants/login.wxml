@@ -11,11 +11,11 @@
         </view>
         <view class="padding-xl">
             <view wx:if="{{step == 1}}">
-                <ln key="{{content}}"></ln>
+                <view class="margin-bottom">
+                    <ln key="{{content}}"></ln>
+                </view>
                 <input-go placeholder="{{lnList.COMMON_NICKNAME}}" value="{{nickname}}" bind:change="changeNickname" mandatory></input-go>
-                <button class="authorize" bindtap="createProfile">
-                    <image src="/pictures/buttons/login.svg" />
-                </button>
+                <image src="/pictures/buttons/login.svg" class="authorize" bindtap="createProfile" />
             </view>
             <view wx:if="{{step == 2}}">
                 <ln key="LOGIN_EXPLAIN_AVATAR"></ln>

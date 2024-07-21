@@ -1,11 +1,14 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-var component_1 = require("../common/component");
-var touch_1 = require("../mixins/touch");
-var version_1 = require("../common/version");
-var utils_1 = require("../common/utils");
-(0, component_1.VantComponent)({
-    mixins: [touch_1.touch],
+import { VantComponent } from '../common/component';
+import { touch } from '../mixins/touch';
+import { canIUseModel } from '../common/version';
+import { getRect, addUnit, nextTick, addNumber, clamp } from '../common/utils';
+const DRAG_STATUS = {
+    START: 'start',
+    MOVING: 'moving',
+    END: 'end',
+};
+VantComponent({
+    mixins: [touch],
     props: {
         range: Boolean,
         disabled: Boolean,
@@ -41,10 +44,9 @@ var utils_1 = require("../common/utils");
     },
     methods: {
         onTouchStart(event) {
-            var _this = this;
             if (this.data.disabled)
                 return;
-            var index = event.currentTarget.dataset.index;
+            const { index } = event.currentTarget.dataset;
             if (typeof index === 'number') {
                 this.buttonIndex = index;
             }
@@ -52,75 +54,76 @@ var utils_1 = require("../common/utils");
             this.startValue = this.format(this.value);
             this.newValue = this.value;
             if (this.isRange(this.newValue)) {
-                this.startValue = this.newValue.map(function (val) { return _this.format(val); });
+                this.startValue = this.newValue.map((val) => this.format(val));
             }
             else {
                 this.startValue = this.format(this.newValue);
             }
-            this.dragStatus = 'start';
+            this.dragStatus = DRAG_STATUS.START;
         },
         onTouchMove(event) {
-            var _this = this;
             if (this.data.disabled)
                 return;
-            if (this.dragStatus === 'start') {
+            if (this.dragStatus === DRAG_STATUS.START) {
                 this.$emit('drag-start');
             }
             this.touchMove(event);
-            this.dragStatus = 'draging';
-            (0, utils_1.getRect)(this, '.van-slider').then(function (rect) {
-                var vertical = _this.data.vertical;
-                var delta = vertical ? _this.deltaY : _this.deltaX;
-                var total = vertical ? rect.height : rect.width;
-                var diff = (delta / total) * _this.getRange();
-                if (_this.isRange(_this.startValue)) {
-                    _this.newValue[_this.buttonIndex] =
-                        _this.startValue[_this.buttonIndex] + diff;
+            this.dragStatus = DRAG_STATUS.MOVING;
+            getRect(this, '.van-slider').then((rect) => {
+                const { vertical } = this.data;
+                const delta = vertical ? this.deltaY : this.deltaX;
+                const total = vertical ? rect.height : rect.width;
+                const diff = (delta / total) * this.getRange();
+                if (this.isRange(this.startValue)) {
+                    this.newValue[this.buttonIndex] =
+                        this.startValue[this.buttonIndex] + diff;
                 }
                 else {
-                    _this.newValue = _this.startValue + diff;
+                    this.newValue = this.startValue + diff;
                 }
-                _this.updateValue(_this.newValue, false, true);
+                this.updateValue(this.newValue, false, true);
             });
         },
         onTouchEnd() {
             if (this.data.disabled)
                 return;
-            if (this.dragStatus === 'draging') {
-                this.updateValue(this.newValue, true);
-                this.$emit('drag-end');
+            if (this.dragStatus === DRAG_STATUS.MOVING) {
+                this.dragStatus = DRAG_STATUS.END;
+                nextTick(() => {
+                    this.updateValue(this.newValue, true);
+                    this.$emit('drag-end');
+                });
             }
         },
         onClick(event) {
-            var _this = this;
             if (this.data.disabled)
                 return;
-            var min = this.data.min;
-            (0, utils_1.getRect)(this, '.van-slider').then(function (rect) {
-                var vertical = _this.data.vertical;
-                var touch = event.touches[0];
-                var delta = vertical
+            const { min } = this.data;
+            getRect(this, '.van-slider').then((rect) => {
+                const { vertical } = this.data;
+                const touch = event.touches[0];
+                const delta = vertical
                     ? touch.clientY - rect.top
                     : touch.clientX - rect.left;
-                var total = vertical ? rect.height : rect.width;
-                var value = Number(min) + (delta / total) * _this.getRange();
-                if (_this.isRange(_this.value)) {
-                    var _a = _this.value, left = _a[0], right = _a[1];
-                    var middle = (left + right) / 2;
+                const total = vertical ? rect.height : rect.width;
+                const value = Number(min) + (delta / total) * this.getRange();
+                if (this.isRange(this.value)) {
+                    const [left, right] = this.value;
+                    const middle = (left + right) / 2;
                     if (value <= middle) {
-                        _this.updateValue([value, right], true);
+                        this.updateValue([value, right], true);
                     }
                     else {
-                        _this.updateValue([left, value], true);
+                        this.updateValue([left, value], true);
                     }
                 }
                 else {
-                    _this.updateValue(value, true);
+                    this.updateValue(value, true);
                 }
             });
         },
         isRange(val) {
-            var range = this.data.range;
+            const { range } = this.data;
             return range && Array.isArray(val);
         },
         handleOverlap(value) {
@@ -130,60 +133,75 @@ var utils_1 = require("../common/utils");
             return value;
         },
         updateValue(value, end, drag) {
-            var _this = this;
             if (this.isRange(value)) {
-                value = this.handleOverlap(value).map(function (val) { return _this.format(val); });
+                value = this.handleOverlap(value).map((val) => this.format(val));
             }
             else {
                 value = this.format(value);
             }
             this.value = value;
-            var vertical = this.data.vertical;
-            var mainAxis = vertical ? 'height' : 'width';
+            const { vertical } = this.data;
+            const mainAxis = vertical ? 'height' : 'width';
             this.setData({
-                wrapperStyle: "\n          background: ".concat(this.data.inactiveColor || '', ";\n          ").concat(vertical ? 'width' : 'height', ": ").concat((0, utils_1.addUnit)(this.data.barHeight) || '', ";\n        "),
-                barStyle: "\n          ".concat(mainAxis, ": ").concat(this.calcMainAxis(), ";\n          left: ").concat(vertical ? 0 : this.calcOffset(), ";\n          top: ").concat(vertical ? this.calcOffset() : 0, ";\n          ").concat(drag ? 'transition: none;' : '', "\n        "),
+                wrapperStyle: `
+          background: ${this.data.inactiveColor || ''};
+          ${vertical ? 'width' : 'height'}: ${addUnit(this.data.barHeight) || ''};
+        `,
+                barStyle: `
+          ${mainAxis}: ${this.calcMainAxis()};
+          left: ${vertical ? 0 : this.calcOffset()};
+          top: ${vertical ? this.calcOffset() : 0};
+          ${drag ? 'transition: none;' : ''}
+        `,
             });
             if (drag) {
-                this.$emit('drag', { value: value });
+                this.$emit('drag', { value });
             }
             if (end) {
                 this.$emit('change', value);
             }
-            if ((drag || end) && (0, version_1.canIUseModel)()) {
-                this.setData({ value: value });
+            if ((drag || end) && canIUseModel()) {
+                this.setData({ value });
             }
         },
         getScope() {
             return Number(this.data.max) - Number(this.data.min);
         },
         getRange() {
-            var _a = this.data, max = _a.max, min = _a.min;
+            const { max, min } = this.data;
             return max - min;
+        },
+        getOffsetWidth(current, min) {
+            const scope = this.getScope();
+            // 避免最小值小于最小step时出现负数情况
+            return `${Math.max(((current - min) * 100) / scope, 0)}%`;
         },
         // 计算选中条的长度百分比
         calcMainAxis() {
-            var value = this.value;
-            var min = this.data.min;
-            var scope = this.getScope();
+            const { value } = this;
+            const { min } = this.data;
             if (this.isRange(value)) {
-                return "".concat(((value[1] - value[0]) * 100) / scope, "%");
+                return this.getOffsetWidth(value[1], value[0]);
             }
-            return "".concat(((value - Number(min)) * 100) / scope, "%");
+            return this.getOffsetWidth(value, Number(min));
         },
         // 计算选中条的开始位置的偏移量
         calcOffset() {
-            var value = this.value;
-            var min = this.data.min;
-            var scope = this.getScope();
+            const { value } = this;
+            const { min } = this.data;
+            const scope = this.getScope();
             if (this.isRange(value)) {
-                return "".concat(((value[0] - Number(min)) * 100) / scope, "%");
+                return `${((value[0] - Number(min)) * 100) / scope}%`;
             }
             return '0%';
         },
         format(value) {
-            var _a = this.data, max = _a.max, min = _a.min, step = _a.step;
-            return Math.round(Math.max(min, Math.min(value, max)) / step) * step;
+            const min = +this.data.min;
+            const max = +this.data.max;
+            const step = +this.data.step;
+            value = clamp(value, min, max);
+            const diff = Math.round((value - min) / step) * step;
+            return addNumber(min, diff);
         },
     },
 });

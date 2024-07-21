@@ -195,7 +195,7 @@ Page({
                         that.getTicket()
                     })
                 }
-            },
+            }
         })
     },
     payOwner() {

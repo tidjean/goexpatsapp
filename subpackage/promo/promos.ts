@@ -1,7 +1,7 @@
-var promoService = require('../../services/promoService.js')
-var userService = require('../../services/userService')
+import * as promoService from '../../services/promoService'
+import * as userService from '../../services/userService'
 
-var app = getApp()
+let app = getApp<IAppOption>()
 
 Page({
 
@@ -12,9 +12,15 @@ Page({
         tab: 'deal',
         promos: [],
         card: {},
-        showModalMembership: false
+        showModalMembership: false,
+        member: null,
+        pagination: {
+            page: 0,
+            count: 0
+        },
+        history: false,
     },
-    changeTab(e) {
+    changeTab(e: WechatMiniprogram.BaseEvent) {
         this.setData({
             tab: e.currentTarget.dataset.tab
         })
@@ -26,7 +32,7 @@ Page({
             })
         }
     },
-    buyMembership(e) {
+    buyMembership(e: WechatMiniprogram.BaseEvent) {
         var id = e.currentTarget.dataset.id
         promoService.prepaidMembership(id, res => {
             wx.requestPayment({
@@ -58,13 +64,40 @@ Page({
         promoService.scan()
     },
     history() {
-        promoService.getAllHistory(promos => {
+        promoService.getAllHistory(0, (promos: any, pagination: any) => {
             this.setData({
-                promos
+                promos,
+                pagination,
+                history: true
             })
         })
     },
-    onLoad(options) {
+    pagination(e: WechatMiniprogram.TouchEvent) {
+        let page = e.currentTarget.dataset.index
+
+        if (this.data.history) {
+            promoService.getAllHistory(0, (promos: any, pagination: any) => {
+                this.setData({
+                    promos,
+                    pagination,
+                    history: true
+                })
+            })
+        } else {
+            promoService.getAll(page, (promos, pagination) => {
+                this.setData({
+                    promos,
+                    pagination
+                })
+            })
+        }
+
+        //scroll to the top
+        wx.pageScrollTo({
+            scrollTop: 0
+        })
+    },
+    onLoad() {
         app.onLoad()
 
         userService.getUser(user => {
@@ -73,23 +106,11 @@ Page({
             })
         })
 
-        promoService.getAll(promos => {
+        promoService.getAll(0, (promos, pagination) => {
             this.setData({
-                promos
+                promos,
+                pagination
             })
-            var deal = false
-            var free = false
-            promos.forEach(element => {
-                if (element.type == 'deal') {
-                    deal = true
-                }
-                if (element.type == 'free') {
-                    free = true
-                }
-                this.setData({
-                    showTabs: (deal && free) ? true : false
-                })
-            });
         })
 
         promoService.getMembershipCard(res => {

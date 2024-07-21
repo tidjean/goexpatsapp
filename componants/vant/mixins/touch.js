@@ -1,8 +1,5 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.touch = void 0;
 // @ts-nocheck
-var MIN_DISTANCE = 10;
+const MIN_DISTANCE = 10;
 function getDirection(x, y) {
     if (x > y && x > MIN_DISTANCE) {
         return 'horizontal';
@@ -12,7 +9,7 @@ function getDirection(x, y) {
     }
     return '';
 }
-exports.touch = Behavior({
+export const touch = Behavior({
     methods: {
         resetTouchStatus() {
             this.direction = '';
@@ -23,12 +20,12 @@ exports.touch = Behavior({
         },
         touchStart(event) {
             this.resetTouchStatus();
-            var touch = event.touches[0];
+            const touch = event.touches[0];
             this.startX = touch.clientX;
             this.startY = touch.clientY;
         },
         touchMove(event) {
-            var touch = event.touches[0];
+            const touch = event.touches[0];
             this.deltaX = touch.clientX - this.startX;
             this.deltaY = touch.clientY - this.startY;
             this.offsetX = Math.abs(this.deltaX);

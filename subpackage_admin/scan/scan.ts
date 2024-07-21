@@ -1,7 +1,6 @@
-var ticketService = require('../../services/ticketService')
-var user = require('../../services/user')
-
-var app = getApp()
+import * as userService from '../../services/userService.js'
+import * as ticketService from '../../services/ticketService.js'
+let app = getApp<IAppOption>()
 
 Page({
 
@@ -20,7 +19,7 @@ Page({
     onLoad(options) {
         var that = this
 
-        user.getUser(function (user) {
+        userService.getUser(function (user) {
             if (user.account != 'registered') {
                 app.loading(false)
                 app.showModal({
@@ -28,7 +27,7 @@ Page({
                     content: "TICKET_CREATE_ACCOUNT",
                     confirmText: "TICKET_OK",
                     showCancel: false,
-                    success(res) {
+                    success(res: WechatMiniprogram.ShowModalSuccessCallbackResult) {
                         if (res.confirm) {
                             wx.redirectTo({
                                 url: '/subpackage_admin/account/account'
@@ -41,7 +40,7 @@ Page({
                     case 'scan':
                         app.callApi({
                             url: 'ticket/scan/?id=' + options.id + '&wecheck=' + options.wecheck,
-                            success(res) {
+                            success(res: resGoexpatsApi) {
                                 that.setData({
                                     message: res.data.message,
                                     success: res.data.success
@@ -52,7 +51,7 @@ Page({
                     case 'promoscan':
                         app.callApi({
                             url: 'promo/scan/?id=' + options.id + '&wecheck=' + options.wecheck,
-                            success(res) {
+                            success(res: resGoexpatsApi) {
                                 that.setData({
                                     message: res.data.message,
                                     success: res.data.success
@@ -63,7 +62,7 @@ Page({
                     case 'adduser':
                         app.callApi({
                             url: 'ticket/addUser/?id=' + options.id,
-                            success(res) {
+                            success(res: resGoexpatsApi) {
                                 if (res.data.success) {
                                     app.showModal({
                                         title: "TICKET_SUCCESS",
@@ -95,7 +94,7 @@ Page({
                     case 'adduserPromo':
                         app.callApi({
                             url: 'promo/addUser/?id=' + options.id,
-                            success(res) {
+                            success(res: resGoexpatsApi) {
                                 if (res.data.success) {
                                     app.showModal({
                                         title: "TICKET_SUCCESS",

@@ -1,0 +1,49 @@
+@import "/main.wxss";
+
+
+.colorpickerMain {
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    right: 0px;
+    bottom: 0px;
+    text-align: center;
+    background-color: #80808080;
+    z-index: -1;
+    visibility: hidden;
+    padding-top: calc(100% - 170px);
+}
+
+.colorpickerSub {
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    background-color: white;
+    height: 100%;
+}
+
+.paddingPicker {
+    padding-left: 75rpx;
+}
+
+.currentColor {
+    width: 150px;
+    height: 50px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 50px;
+    border: 1px solid gray;
+}
+
+.colorpickerMain.show {
+    z-index: 9;
+    visibility: visible;
+}
+
+.bigseparator {
+    text-align: center;
+    padding-top: 20px;
+}
+
+.color-picker-container {
+    margin: auto;
+}

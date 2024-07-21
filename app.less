@@ -1,0 +1,406 @@
+@import "/main.less";
+@import "/icon.less";
+
+page {
+    font-family: "Helvetica Neue", sans-serif !important;
+    word-break: keep-all;
+    --marketBlue: #1a8098;
+    --voucher: #68a042;
+    --addpoint: #f6891f;
+    --sell: #2a3f88;
+    --discount: #c7166b;
+}
+
+.text-marketBlue,
+.line-marketBlue,
+.lines-marketBlue {
+    color: var(--marketBlue);
+}
+
+
+.container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+    overflow: hidden;
+    background: whitesmoke;
+    padding-bottom: calc(100px + (env(safe-area-inset-bottom) / 2));
+    overflow: auto;
+}
+
+.icon {
+    width: 24px;
+    height: 24px;
+}
+
+view {
+    display: block;
+    word-break: keep-all;
+}
+
+/*List article  */
+.relative {
+    position: relative;
+    padding-bottom: 10px;
+    padding-left: 10px;
+}
+
+/* Gallery  */
+.title1 {
+    padding-left: 15px;
+    color: var(--grey);
+    background-color: white;
+}
+
+.titleGo {
+    width: 100%;
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--blue);
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 10px;
+    border-top-left-radius: 25px;
+    border-top-right-radius: 25px;
+}
+
+.titleSticky {
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--grey);
+    background-color: white;
+    border-bottom: 10px solid whitesmoke;
+    padding-left: 30%;
+    padding-right: 30%;
+}
+
+/* Menu  */
+
+.mainMenu {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+}
+
+.menuTab {
+    width: 20%;
+    font-size: 12px;
+    text-align: center;
+
+    image {
+        width: 50px;
+        height: 50px;
+        display: block;
+        margin: auto;
+    }
+}
+
+.btn {
+    background: #f8f8f8;
+    width: 100%;
+    text-align: left;
+    padding: 5px 10px;
+}
+
+.separator {
+    height: 15px;
+    width: 100%;
+}
+
+#menu {
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+.menu-item {
+    width: 25%;
+    text-align: center;
+    float: left;
+
+    image {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+.center {
+    text-align: center;
+}
+
+/* Forms  */
+
+.mandatory {
+    color: red;
+}
+
+textarea {
+    width: inherit;
+    background: white;
+    word-wrap: break-word;
+    overflow: auto !important;
+}
+
+input {
+    height: 30px;
+
+    .eventLoading {
+        position: absolute;
+        top: 17px;
+        right: 30px;
+        width: 15px;
+        height: 15px;
+    }
+}
+
+
+button {
+    .disable {
+        background: gray;
+    }
+
+    image {
+        width: 15px;
+        height: 15px;
+    }
+}
+
+.form-style {
+    background: #f4f4f4;
+}
+
+.separator_form {
+    background: #f4f4f4;
+    height: 20px;
+}
+
+.form-group-title {
+    padding: 10px 0px;
+    text-align: center;
+}
+
+.showPicture {
+    position: fixed;
+}
+
+.showPicture view {
+    height: 450px;
+    width: 100%;
+}
+
+.cover_picture_swiper {
+    height: 450px;
+}
+
+swiper .art-item {
+    padding: 0px;
+}
+
+.emptySpace {
+    height: 450px;
+    width: 100%;
+    display: block;
+    background: transparent;
+}
+
+.sub_contnaire {
+    background: whitesmoke;
+    position: relative;
+    top: -25px;
+    border-top-left-radius: 25px;
+    border-top-right-radius: 25px;
+}
+
+.mapButton {
+    z-index: 9;
+    width: 50%;
+    display: inline-block;
+    border-radius: 0px;
+    color: white;
+    background: #4878c0;
+}
+
+.postItem button image {
+    width: 30px;
+    height: 30px;
+    position: relative;
+    top: 8px;
+    margin-right: 10px;
+}
+
+button.didi {
+    background: #ff7f41;
+    width: 50%;
+    display: inline-block;
+    color: white;
+    border-radius: 0px;
+
+    image {
+        width: 15px;
+        height: 15px;
+    }
+}
+
+.shareMoment {
+    width: 15px;
+    height: 35px;
+    position: fixed;
+    right: 0px;
+    bottom: 198px;
+    z-index: 9;
+}
+
+.moderation1 {
+    width: 35px;
+    height: 35px;
+    position: fixed;
+    right: 15px;
+    top: 150px;
+    z-index: 9;
+}
+
+.moderation2 {
+    width: 35px;
+    height: 35px;
+    position: fixed;
+    right: 15px;
+    top: 200px;
+    z-index: 9;
+}
+
+.shareMoment image {
+    width: 15px;
+    height: 15px;
+}
+
+.no-padding {
+    padding: 0 !important;
+}
+
+.tabs {
+    display: table;
+    flex-direction: row;
+    width: 100%;
+}
+
+.tab {
+    display: table-cell;
+    text-align: center;
+    padding: 15px 15px;
+    font-size: 12px;
+}
+
+.favorite {
+    width: 25px;
+    height: 25px;
+}
+
+.notificationSpec {
+    position: fixed !important;
+}
+
+.bg-blue {
+    background: #4878c0;
+    color: var(--white);
+}
+
+.bg-green {
+    background: var(--voucher);
+    color: var(--white);
+}
+
+.modalUser {
+    width: 100%;
+}
+
+.modalUser .cu-list.menu>.cu-item {
+    padding: 0px;
+}
+
+.notificationSettings {
+    font-size: 12px;
+    line-height: 1.5em;
+    z-index: 1000;
+    position: fixed;
+}
+
+.moderationButtonFixed {
+    position: fixed;
+    right: 10px;
+    top: 5px;
+}
+
+.desc_summary {
+    word-wrap: break-word;
+}
+
+.titleCard {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+rich-text {
+    word-break: break-word;
+}
+
+.pickerTime::after {
+    content: "\e65f" !important;
+    right: -10rpx !important;
+}
+
+.videoSwiper {
+    width: 100%;
+    height: 100%;
+}
+
+.onTop {
+    position: fixed;
+    top: 0px;
+    left: 0;
+    right: 0;
+    z-index: 999;
+}
+
+.break-all {
+    word-break: break-all;
+}
+
+.cu-form-group {
+    position: relative;
+}
+
+.placeholder {
+    position: absolute;
+    display: block;
+    /* font-size: 16px; */
+    line-height: 24px;
+    user-select: none;
+    color: var(--gray);
+    cursor: text;
+    z-index: 9;
+}
+
+.textPlaceholder {
+    top: 0px;
+    z-index: 999;
+
+}
+
+.mandatoryField::after {
+    position: relative;
+    top: -3px;
+    left: 1px;
+    display: inline-block;
+    content: "*";
+    color: #d0011b;
+}
+
+::placeholder {
+    color: red;
+    opacity: 1;
+}

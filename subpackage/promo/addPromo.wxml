@@ -1,7 +1,7 @@
 <cu-custom isCustom bgColor="bg-blue"></cu-custom>
 <loading show="{{showLoading}}"></loading>
 <view class="margin-bottom">
-    <van-calendar show="{{showCalendar}}" color="#4878c0" confirm-text="{{ln.COMMON_CALENDAR_VALID}}" confirm-disabled-text="{{ln.COMMON_CALENDAR_VALID}}" first-day-of-week="1" show-title="{{false}}" bind:close="onClose" bind:confirm="onConfirmCalendar" default-date="{{promo.expire}}" min-date="1640995200000" />
+    <van-calendar show="{{showCalendar}}" color="#4878c0" confirm-text="{{ln.COMMON_CALENDAR_VALID}}" confirm-disabled-text="{{ln.COMMON_CALENDAR_VALID}}" first-day-of-week="1" show-title="{{false}}" bind:close="onClose" bind:confirm="onConfirmCalendar" default-date="{{defaultDate}}" min-date="1640995200000" />
     <login display="{{login}}" content="LOGIN_LOGINMANAGEYOURCONTENT" quit />
     <view class="separator"></view>
     <form bindsubmit="formSubmit">
@@ -29,22 +29,6 @@
                 </view>
             </view>
         </bulle>
-        <bulle wx:if="{{user.isAdmin  || user.isCityManager}}" title1="PROMO_SPECIAL">
-            <radio-group class="block" bindchange="changeSpecial">
-                <view class="cu-form-group">
-                    <ln class="label" key="PROMO_TYPE_NONE"></ln>
-                    <radio class="blue radio" value="none" checked="{{promo.special == 'none'}}"></radio>
-                </view>
-                <view class="cu-form-group">
-                    <ln class="label" key="PROMO_TYPE_PRICE"></ln>
-                    <radio class="blue radio" value="price" checked="{{promo.special == 'price'}}"></radio>
-                </view>
-                <view class="cu-form-group">
-                    <ln class="label" key="PROMO_TYPE_OFFERT"></ln>
-                    <radio class="blue radio" value="offert" checked="{{promo.special == 'offert'}}"></radio>
-                </view>
-            </radio-group>
-        </bulle>
         <bulle>
             <input-go placeholder="{{ln.PROMO_INPUT_TITLE}}" value="{{promo.title}}" bind:change="inputChange" data-field="title" mandatory></input-go>
             <view class="cu-form-group" wx:if="{{promo.id > 0}}">
@@ -55,21 +39,39 @@
             </view>
             <input-go wx:if="{{promo.special != 'offert'}}" placeholder="{{ln.PROMO_WRITE_HERE}}" value="{{promo.conditions}}" bind:change="inputChange" data-field="conditions" data-index="{{index}}" mandatory textarea></input-go>
             <input-go type="number" placeholder="{{ln.PROMO_QTY_TOTAL}}" value="{{promo.quantity}}" bind:change="inputChange" data-field="quantity"></input-go>
-            <input-go placeholder="{{ln.PROMO_INPUT_EXPIRE_DATE}}" value="{{promo.expire}}" bindtap="openCalendar" data-icone="calendar"></input-go>
-            <input-go wx:if="{{promo.special != 'price'}}" type="number" placeholder="{{ln.PROMO_PRICE}}" value="{{promo.price}}" bind:change="inputChange" data-field="price"></input-go>
+            <input-go placeholder="{{ln.PROMO_INPUT_EXPIRE_DATE}}" value="{{promo.expire}}" bindtap="openCalendar" data-icone="calendar" mandatory></input-go>
             <view class="cu-form-group">
                 <ln class="label" key="PROMO_UNIQ"></ln>
                 <switch bindchange="uniq" class="blue round" checked="{{promo.uniq}}"></switch>
             </view>
-        </bulle>
-        <bulle wx:for="{{promo.options}}" wx:key="id" title1="{{item.title}}" mandatory wx:if="{{(user.isAdmin || user.isCityManager) && promo.special != 'none'}}">
-            <input-go wx:if="{{promo.special == 'price'}}" type="number" placeholder="{{ln.PROMO_PRICE}}" value="{{promo.quantity}}" bind:change="onChangeOption" data-index="{{index}}" data-field="price"></input-go>
-            <view class="cu-form-group" wx:else>
-                <textarea rows="3" class="padding" value="{{item.conditions}}" data-field="conditions" bindinput="onChangeOption" wx:if="{{!calendar}}" data-index="{{index}}" />
-                <label wx:if="{{!item.conditions}}" class="placeholder mandatoryField">
-                    {{ln.PROMO_WRITE_HERE}}
-                </label>
+            <view class="cu-modal {{showUserModal?'show':''}}" style="top:{{CustomBar}}px;" bindtap="onClose">
+                <view class="cu-dialog margin-bottom margin-top-xl" catchtap>
+                    <view class="cu-bar search bg-blue">
+                        <view class="search-form round">
+                            <text class="cuIcon-search"></text>
+                            <input type="text" class="text-left" placeholder="Search user" confirm-type="search" bindconfirm="searchUser"></input>
+                        </view>
+                    </view>
+                    <view class="cu-list menu-avatar text-left">
+                        <view class="cu-item" wx:for="{{resultsUser}}" wx:key="id" catchtap="selectUser" data-val="{{item.id}}">
+                            <view class="cu-avatar radius margin-left" style="background-image:url({{item.userImg}});"></view>
+                            <view class="content">
+                                <text class="text-gray">{{item.name}}</text>
+                            </view>
+                        </view>
+                        <view wx:if="{{!results || results.length == 0}}" class="cu-item">
+                            <view class="content">
+                                <text class="text-gray">
+                                    <ln key="COMMON_NO_RESUTLS"></ln>
+                                </text>
+                            </view>
+                        </view>
+                    </view>
+                </view>
             </view>
+        </bulle>
+        <bulle wx:for="{{promo.options}}" wx:key="id" title1="{{item.title}}" mandatory wx:if="{{promo.special != 'none'}}">
+            <input-go textarea mandatory placeholder="{{ln.PROMO_WRITE_HERE}}" bind:change="onChangeOption" wx:if="{{!calendar}}" data-index="{{index}}" data-field="conditions" value="{{item.conditions}}"></input-go>
         </bulle>
         <bulle title1="PROMO_BULLE_PICTURE" mandatory>
             <view class="cu-form-group">
@@ -121,7 +123,7 @@
         <view class="cu-bar search bg-blue" wx:if="{{user.isAdmin || user.isCityManager}}">
             <view class="search-form round">
                 <text class="cuIcon-search"></text>
-                <input type="text" class="text-left" placeholder="Search" confirm-type="search" bindblur="search" bindconfirm="search" auto-focus>
+                <input type="text" class="text-left" placeholder="Search" confirm-type="search" bindconfirm="search" auto-focus>
                     <image wx:if="{{searching}}" src='/pictures/loader2.svg' class='eventLoading' mode='aspectFit'></image>
                 </input>
             </view>
@@ -148,31 +150,6 @@
                 <view class="cu-avatar radius margin-left" style="background-image:url({{item.medias[0].src}});"></view>
                 <view class="content">
                     <text class="text-gray">{{item.title}}</text>
-                </view>
-            </view>
-        </view>
-    </view>
-</view>
-<view class="cu-modal {{showUserModal?'show':''}}" style="top:{{CustomBar}}px;" bindtap="onClose">
-    <view class="cu-dialog margin-bottom margin-top-xl" catchtap>
-        <view class="cu-bar search bg-blue">
-            <view class="search-form round">
-                <text class="cuIcon-search"></text>
-                <input type="text" class="text-left" placeholder="Search user" confirm-type="search" bindconfirm="searchUser"></input>
-            </view>
-        </view>
-        <view class="cu-list menu-avatar text-left">
-            <view class="cu-item" wx:for="{{resultsUser}}" wx:key="id" catchtap="selectUser" data-val="{{item.id}}">
-                <view class="cu-avatar radius margin-left" style="background-image:url({{item.userImg}});"></view>
-                <view class="content">
-                    <text class="text-gray">{{item.name}}</text>
-                </view>
-            </view>
-            <view wx:if="{{!results || results.length == 0}}" class="cu-item">
-                <view class="content">
-                    <text class="text-gray">
-                        <ln key="COMMON_NO_RESUTLS"></ln>
-                    </text>
                 </view>
             </view>
         </view>

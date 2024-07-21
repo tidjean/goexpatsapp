@@ -197,8 +197,9 @@ Page({
     addPicture() {
         var that = this
         app.globalData.isChoosingImage = true
-        wx.chooseImage({
+        wx.chooseMedia({
             count: 1,
+            mediaType: ['image'],
             sizeType: ['original', 'compressed'],
             sourceType: ['album'],
             success(res) {

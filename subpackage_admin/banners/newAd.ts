@@ -1,9 +1,12 @@
-var app = getApp()
-var galleryService = require('../../services/galleryService')
-var listingService = require('../../services/listingService.js')
-var userService = require('../../services/userService')
-import * as echarts from '../../subpackage_admin/ec-canvas/echarts'
-let chart
+const app = getApp<IAppOption>()
+
+import * as galleryService from '../../services/galleryService';
+import * as listingService from '../../services/listingService';
+import * as userService from '../../services/userService';
+import * as messageService from '../../services/messageService';
+import * as echarts from '../../subpackage_admin/ec-canvas/echarts';
+
+let chart: any
 
 Page({
     /**
@@ -11,23 +14,43 @@ Page({
      */
     data: {
         CustomBar: app.globalData.CustomBar,
-        a: {},
+        a: {
+            special: 0,
+            package: 1000,
+            media: '',
+            mediaType: '',
+            link: { id: 0, title: '' },
+            linkId: 0,
+            article: '',
+            appid: '',
+            uid: '',
+            city: '',
+            start: '',
+            end: '',
+            price: 0,
+            views: 0,
+            clicks: 0,
+            status: 0,
+            pid: 0
+        },
         isAdmin: false,
         content: [],
         cities: [],
         citiesSelected: [],
-        appUrl: app.globalData.urlApi
+        appUrl: app.globalData.urlApi,
+
     },
-    change(e) {
+    change(e: WechatMiniprogram.Input) {
         var that = this
         var field = e.currentTarget.dataset.name
         var value = e.detail.value
-        that.data.a[field] = value
+        var a = <any>that.data.a
+        a[field] = value
         that.setData({
             a: that.data.a
         })
     },
-    specialSwitch(e) {
+    specialSwitch(e: WechatMiniprogram.SwitchChange) {
         var that = this
         var value = e.detail.value
         that.data.a.special = value ? 1 : 0
@@ -35,7 +58,7 @@ Page({
             a: that.data.a
         })
     },
-    onConfirmCalendar(e) {
+    onConfirmCalendar(e: any) {
         var that = this
         var a = that.data.a
         const d1 = new Date(e.detail[0])
@@ -75,15 +98,16 @@ Page({
     addPicture() {
         var that = this
         app.globalData.isChoosingImage = true
-        wx.chooseImage({
+        wx.chooseMedia({
             count: 1,
+            mediaType: ['image'],
             sizeType: ['original', 'compressed'],
             sourceType: ['album'],
-            success(res) {
+            success(res: WechatMiniprogram.ChooseMediaSuccessCallbackResult) {
                 app.globalData.isChoosingImage = false
-                var check = app.checkImageExtension(res.tempFilePaths[0])
+                var check = app.checkImageExtension(res.tempFiles[0].tempFilePath)
                 if (check) {
-                    galleryService.previewFile(res.tempFilePaths[0], r => {
+                    galleryService.previewFile(res.tempFiles[0].tempFilePath, r => {
                         that.data.a.media = r.path
                         that.data.a.mediaType = 'image'
                         that.setData({
@@ -136,8 +160,8 @@ Page({
             }
         })
     },
-    changePackage(e) {
-        this.data.a.package = e.detail.value
+    changePackage(e: WechatMiniprogram.Input) {
+        this.data.a.package = parseInt(e.detail.value)
         this.setData({
             a: this.data.a
         })
@@ -147,7 +171,7 @@ Page({
             displayUserSearch: true
         })
     },
-    searchUser(e) {
+    searchUser(e: WechatMiniprogram.Input) {
         var that = this
         userService.search(e.detail.value, results => {
             that.setData({
@@ -155,7 +179,7 @@ Page({
             })
         })
     },
-    selectUser(e) {
+    selectUser(e: WechatMiniprogram.Touch) {
         var that = this
         var uid = e.currentTarget.dataset.val
         that.data.a.uid = uid
@@ -169,7 +193,7 @@ Page({
             displayContent: true
         })
     },
-    search(e) {
+    search(e: WechatMiniprogram.Input) {
         var that = this
         listingService.search(e.detail.value, results => {
             var r = results['places'].concat(results['events'])
@@ -178,7 +202,7 @@ Page({
             })
         })
     },
-    selectListing(e) {
+    selectListing(e: WechatMiniprogram.Touch) {
         var that = this
         var item = e.currentTarget.dataset.val
         that.data.a.link = item
@@ -205,11 +229,11 @@ Page({
         if (message != '') {
             app.modalError(message)
         } else {
-            that.data.a.linkId = (typeof that.data.a.link == 'undefined') ? '' : that.data.a.link.id
+            that.data.a.linkId = (typeof that.data.a.link == 'undefined') ? 0 : that.data.a.link.id
 
             galleryService.add(that.data.a, (r) => {
                 if (!that.data.isAdmin) {
-                    galleryService.buy(r.pid, r2 => {
+                    galleryService.buy(r.pid, () => {
                         wx.reLaunch({
                             url: '/pages/index/index',
                         })
@@ -223,7 +247,7 @@ Page({
         }
     },
 
-    initChart(canvas, width, height, dpr) {
+    initChart(canvas: any, width: number, height: number, dpr: number) {
         chart = echarts.init(canvas, null, {
             width: width,
             height: height,
@@ -270,14 +294,13 @@ Page({
         return chart;
     },
     hireDesigner() {
-        var messageService = require('../../services/messageService.js')
         messageService.sendMessage(app.globalData.support, "Hello, I would like to know more about design service for a banner", () => {
             app.navigate2({
                 url: '/subpackage/messages/message?uid=' + app.globalData.support
             })
         })
     },
-    checkboxCity(e) {
+    checkboxCity(e: WechatMiniprogram.CheckboxGroupChange) {
         var that = this
         that.data.a.city = e.detail.value.join(', ')
         that.setData({
@@ -291,7 +314,7 @@ Page({
         var that = this
         app.onLoad()
         if (typeof options.lid != 'undefined') {
-            listingService.get(options.lid, listing => {
+            listingService.get(parseInt(options.lid), listing => {
                 that.data.a.link = listing
                 that.setData({
                     a: that.data.a
@@ -300,9 +323,8 @@ Page({
         }
 
         app.loading()
-        var a = {
-            package: 1000
-        }
+        var a = that.data.a
+        a.package = 1000
 
         that.setData({
             ec: {
@@ -337,7 +359,7 @@ Page({
         var data = {
             object: 'content',
             action: 'getCities',
-            fnExec: res => {
+            fnExec: (res: any) => {
                 that.setData({
                     cities: res,
                 })
