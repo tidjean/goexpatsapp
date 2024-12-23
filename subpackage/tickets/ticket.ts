@@ -1,7 +1,7 @@
-// subpackage/tickets/ticket.js
-var userService = require('../../services/userService')
-var ticketService = require('../../services/ticketService.js')
-var app = getApp()
+import * as userService from '../../services/userService'
+import * as ticketService from '../ticketService'
+
+const app = getApp<IAppOption>()
 
 Page({
 
@@ -9,19 +9,22 @@ Page({
      * 页面的初始数据
      */
     data: {
-        ticket: null,
+        id: '',
+        tickets: <TicketDef[]>[],
+        ticket: <TicketDef>{},
         load: true,
         matrix: false,
         showOAFollow: false,
-        ln: {}
+        ln: {},
+        user: <User>{}
     },
-    showQr(e) {
+    showQr(e: WechatMiniprogram.BaseEvent) {
         var that = this
         var index = e.currentTarget.dataset.index
-        if (that.data.tickets[index].status == 1) {
-            var images = []
+        if (that.data.tickets[index].status === true) {
+            var images = <string[]>[]
             that.data.tickets.forEach(ticket => {
-                if (ticket.status == 1) {
+                if (ticket.status === true) {
                     images.push(ticket.qrcode)
                 }
             });
@@ -47,10 +50,10 @@ Page({
 
         app.callApi({
             url,
-            success(res) {
+            success(res: resGoexpatsApi) {
                 wx.previewImage({
                     current: '', // 当前显示图片的http链接
-                    urls: [res.data.url]
+                    urls: [res.data.obj.url]
                 })
                 app.loading(false)
             }
@@ -60,7 +63,7 @@ Page({
         var that = this
         var test = false
         that.data.ticket.matrices.forEach(element => {
-            if (element.nb > 0) {
+            if ((element.nb ?? 0) > 0) {
                 test = true
             }
         });
@@ -70,24 +73,30 @@ Page({
             app.modalError("TICKET_SELECT_AT_LEAST_ONE")
         }
     },
-    addNb(e) {
+    addNb(e: WechatMiniprogram.BaseEvent) {
         var that = this
         var index = e.currentTarget.dataset.index
 
         if (that.data.ticket.matrices[index].canAdd) {
-            that.data.ticket.matrices[index].nb++
+            if (that.data.ticket.matrices[index] && typeof that.data.ticket.matrices[index].nb == 'number') {
+                var nb = that.data.ticket.matrices[index].nb || 0
+                nb++
+                that.data.ticket.matrices[index].nb = nb
+            }
             this.totalFn()
             this.setData({
                 ticket: that.data.ticket
             })
         }
     },
-    lessNb(e) {
+    lessNb(e: WechatMiniprogram.BaseEvent) {
         var that = this
         var index = e.currentTarget.dataset.index
 
         if (!(that.data.ticket.matrices[index].nb == 0)) {
-            that.data.ticket.matrices[index].nb--
+            var nb = that.data.ticket.matrices[index].nb || 0
+            nb--
+            that.data.ticket.matrices[index].nb = nb
             this.totalFn()
             this.setData({
                 ticket: that.data.ticket
@@ -115,7 +124,7 @@ Page({
             },
         })
     },
-    removeUser(e) {
+    removeUser(e: WechatMiniprogram.BaseEvent) {
         var that = this
         var id = e.currentTarget.dataset.id
         app.showModal({
@@ -136,11 +145,9 @@ Page({
                     })
                 }
             },
-            fail(res) { },
-            complete(res) { },
         })
     },
-    moderations(e) {
+    moderations(e: WechatMiniprogram.BaseEvent) {
         var that = this
         app.loading()
         app.callApi({
@@ -152,12 +159,12 @@ Page({
     },
     getTicket() {
         var that = this
-        ticketService.get(this.data.id, ticket => {
+        ticketService.get(this.data.ticket.id, ticket => {
             that.setData({
                 ticket
             })
 
-            if (ticket.isOwner) {
+            if (ticket.isOwner === true) {
                 userService.isFellowingOfficialAccountPlus(function (r) {
                     if (!r.follow) {
                         that.setData({
@@ -176,12 +183,12 @@ Page({
             })
         })
     },
-    chat(e) {
+    chat(e: WechatMiniprogram.BaseEvent) {
         app.navigate2({
             url: '/subpackage/messages/message?uid=' + e.currentTarget.dataset.uid
         })
     },
-    refund(e) {
+    refund(e: WechatMiniprogram.BaseEvent) {
         app.showModal({
             cancelText: "MODAL_CANCEL",
             confirmText: "MODAL_OK",
@@ -215,7 +222,7 @@ Page({
             displayUserSearch: true
         })
     },
-    searchUser(e) {
+    searchUser(e: WechatMiniprogram.Input) {
         var that = this
         userService.search(e.detail.value, results => {
             that.setData({
@@ -223,7 +230,7 @@ Page({
             })
         })
     },
-    selectUser(e) {
+    selectUser(e: WechatMiniprogram.BaseEvent) {
         var that = this
         var uid = e.currentTarget.dataset.val
         ticketService.changeOwner(that.data.ticket.id, uid, () => {
@@ -243,23 +250,37 @@ Page({
 
         var totalTicket = 0
         that.data.ticket.matrices.forEach(matrix => {
-            totalTicket += matrix.nb
+            var nb = matrix.nb || 0
+            totalTicket += nb
         });
 
         var myBoughtTicket = 0
-        Object.keys(that.data.ticket.listTicket).forEach(key => {
-            if (that.data.ticket.listTicket[key].user.id = that.data.user.id) {
-                myBoughtTicket++
-            }
-        });
+        if (that.data.ticket.listTicket) {
+            Object.keys(that.data.ticket.listTicket).forEach((key: string) => {
+                const ticket = that.data.ticket.listTicket![key as keyof typeof that.data.ticket.listTicket];
+                if (ticket && typeof ticket === 'object' && 'user' in ticket && ticket.user.uid === that.data.user.uid) {
+                    myBoughtTicket++
+                }
+            });
+        }
         that.data.ticket.matrices.forEach((matrix, i) => {
             //calculate the total
-            total += matrix.nb * matrix.price
+            var nb = matrix.nb || 0
+            total += nb * (matrix.price ?? 0)
 
             //set the class for the +
+             console.log(totalTicket, that.data.ticket.left, that.data.ticket.matrices[i].nb, that.data.ticket.matrices[i].left)
+             console.log(totalTicket == that.data.ticket.left) //totalTicket == that.data.ticket.left 
+             console.log(that.data.ticket.matrices[i].nb == (that.data.ticket.matrices[i].left)) //that.data.ticket.matrices[i].nb == (that.data.ticket.matrices[i].left
+             console.log(that.data.ticket.uniq == false)
+             console.log(totalTicket + myBoughtTicket == 0)
+
+             console.log(!(totalTicket == that.data.ticket.left || that.data.ticket.matrices[i].nb == (that.data.ticket.matrices[i].left ?? 0)))
+             console.log( (that.data.ticket.uniq === false || (totalTicket + myBoughtTicket == 0)))
+
             that.data.ticket.matrices[i].canAdd =
-                (!(totalTicket == that.data.ticket.left || that.data.ticket.matrices[i].nb == that.data.ticket.matrices[i].left)) &&
-                (that.data.ticket.uniq == 0 || (totalTicket + myBoughtTicket == 0))
+                (!(totalTicket == that.data.ticket.left || that.data.ticket.matrices[i].nb == (that.data.ticket.matrices[i].left ?? 0))) &&
+                (that.data.ticket.uniq === false || (totalTicket + myBoughtTicket == 0))
         });
         this.setData({
             ticket: that.data.ticket,
@@ -268,9 +289,12 @@ Page({
     },
     onLoad(options) {
         var that = this
-
+        var ticket = <TicketDef>{}
+        if (options.id) {
+            ticket.id = Number(options.id)
+        }
         that.setData({
-            id: options.id
+            ticket
         })
         app.onLoad()
 

@@ -1,5 +1,5 @@
 import * as userService from '../../services/userService.js'
-import * as ticketService from '../../services/ticketService.js'
+import * as ticketService from '../../subpackage/ticketService.js'
 let app = getApp<IAppOption>()
 
 Page({

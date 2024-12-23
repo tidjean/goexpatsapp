@@ -1,4 +1,4 @@
-var galleryService = require('../../services/galleryService')
+var galleryService = require('../galleryService')
 var userService = require('../../services/userService')
 
 Page({

@@ -31,6 +31,10 @@ SOFTWARE.
 /// <reference path="../event.d.ts" />
 /// <reference path="../place.d.ts" />
 /// <reference path="../media.d.ts" />
+/// <reference path="../review.d.ts" />
+/// <reference path="../classified.d.ts" />
+/// <reference path="../article.d.ts" />
+/// <reference path="../ticket.d.ts" />
 
 declare namespace WechatMiniprogram {
     type IAnyObject = Record<string, any>

@@ -23,7 +23,8 @@ interface PlaceDef {
     state: number,
     votes: VotePlaceDef,
     like: boolean,
-    wifi: wifiDef
+    wifi: wifiDef,
+    introtext: string,
 }
 
 interface wifiDef {
@@ -35,9 +36,10 @@ interface VotePlaceDef {
 }
 
 interface LocationDef {
-    latitude: number,
-    longitude: number,
+    jr_latitude: number,
+    jr_longitude: number,
     iconPath?: string,
     errMsg?: string,
-
+    name?: string,
+    id?: number,
 }

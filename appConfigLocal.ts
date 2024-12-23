@@ -1,4 +1,5 @@
-const sub = 'www'
+const dev = false
+const sub = (dev) ? 'dev' : 'www'
 var conf = {
     "appId": "wx57d2f234802d3fda",
     "urlApi": "https://" + sub + ".goexpats.com/api/",
@@ -6,7 +7,7 @@ var conf = {
     "imagePath": "medias/",
     "development": false,
     "support": 7972,
-    "version": "5.8.5",
+    "version": "5.8.12",
     "subscription": {
         "accept": "uEtZ4sTG1piGmC5LoDESjNQ5Ap2PcKKyPJG1lvn8YJM",
         "reject": "6g2nuqtmnbXNQ4kJGtKVuVKM8NV2mjsmZ9yaBz-xI7g",

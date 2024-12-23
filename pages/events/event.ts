@@ -1,21 +1,19 @@
-var user = require('../../services/userService')
-var eventService = require('../../services/eventService.js')
+import * as eventService from '../../services/eventService'
+import * as userService from '../../services/userService'
 
-var app = getApp()
+const app = getApp<IAppOption>()
 
 Page({
     data: {
-        event: null,
+        event: <EventDef>{},
         gal: {},
-        user: {},
-        markers: [],
-        user: {},
-        event: null,
+        user: <User>{},
+        markers: <any>[],
         counterDone: true,
         classColapseAttending: 'close',
         load: true,
         cardId: 0,
-        shareCard: 0
+        shareCard: { path: '', title: '', image: '' },
     },
     copyAddress() {
         wx.setClipboardData({
@@ -32,44 +30,44 @@ Page({
         cu.share()
     },
     checkNotification() {
-        var that = this
-        if (that.data.event.owner) {
-            wx.getSetting({
-                withSubscriptions: true,
-                success(res) {
-                    if (res.subscriptionsSetting.mainSwitch == false || (typeof res.subscriptionsSetting[app.globalData.subscription['comment_received']] != 'undefined' && res.subscriptionsSetting[app.globalData.subscription['message']] == 'reject')) {
-                        that.setData({
-                            showNoNotification: true
-                        })
-                    } else {
-                        that.setData({
-                            showNoNotification: false
-                        })
-                    }
-                    if (typeof res.subscriptionsSetting[app.globalData.subscription['comment_received']] == 'undefined') {
-                        that.setData({
-                            askNotification: true
-                        })
-                    } else {
-                        that.setData({
-                            askNotification: false
-                        })
-                    }
-                }
-            })
-        }
+        // var that = this
+        // if (that.data.event.owner) {
+        //     wx.getSetting({
+        //         withSubscriptions: true,
+        //         success(res) {
+        //             if (res.subscriptionsSetting.mainSwitch == false || (typeof res.subscriptionsSetting[app.globalData.subscription['comment_received']] != 'undefined' && res.subscriptionsSetting[app.globalData.subscription['message']] == 'reject')) {
+        //                 that.setData({
+        //                     showNoNotification: true
+        //                 })
+        //             } else {
+        //                 that.setData({
+        //                     showNoNotification: false
+        //                 })
+        //             }
+        //             if (typeof res.subscriptionsSetting[app.globalData.subscription['comment_received']] == 'undefined') {
+        //                 that.setData({
+        //                     askNotification: true
+        //                 })
+        //             } else {
+        //                 that.setData({
+        //                     askNotification: false
+        //                 })
+        //             }
+        //         }
+        //     })
+        // }
     },
     gotoPlace() {
         app.navigate2({
             url: '/pages/places/place?id=' + this.data.event.location.id
         })
     },
-    showPicture(e) {
+    showPicture(e: WechatMiniprogram.BaseEvent) {
         var index = e.currentTarget.dataset.index
-        var medias = [];
-        this.data.event.medias.forEach(function (e, i) {
+        var medias: WechatMiniprogram.MediaSource[] = [];
+        this.data.event.medias.forEach(function (e: MediaDef) {
             medias.push({
-                url: e.src,
+                url: e.src || '',
                 type: e.type == 'photo' ? 'image' : 'video',
             })
         })
@@ -119,7 +117,7 @@ Page({
             })
         })
     },
-    GotoAddress(event) {
+    GotoAddress(event: WechatMiniprogram.BaseEvent) {
         var where = event.currentTarget.dataset.where;
         if (where == 'home') {
             where = 'index';
@@ -131,23 +129,18 @@ Page({
     goWechatDesc() {
         var url = encodeURIComponent(this.data.event.readmoreWechat)
         app.navigate2({
-            url: '../page/iframe?url=' + url
+            url: '../page/iframe?url=' + url + '&title=' + this.data.event.title
         })
     },
     showmap() {
         var that = this
-        var longitude = that.data.event.location.jr_longitude
-        var latitude = that.data.event.location.jr_latitude
-        if (that.data.event.jr_latitude != '' && that.data.event.jr_longitude != '') {
-            longitude = that.data.event.jr_longitude
-            latitude = that.data.event.jr_latitude
-        }
+        var longitude = Number(that.data.event.location.jr_longitude)
+        var latitude = Number(that.data.event.location.jr_latitude)
         wx.openLocation({
-            latitude: parseFloat(latitude),
-            longitude: parseFloat(longitude),
+            latitude: latitude,
+            longitude: longitude,
             scale: 28,
             name: that.data.event.location.name,
-            // address: that.data.event.location.address
         })
     },
     delete() {
@@ -162,7 +155,7 @@ Page({
                 if (res.confirm) {
                     app.callApi({
                         url: 'content/remove/?id=' + that.data.event.id,
-                        success(res) {
+                        success() {
                             app.ln("MODAL_SUCCESS", str => {
                                 wx.showToast({
                                     title: str,
@@ -170,7 +163,7 @@ Page({
                                     image: '',
                                     duration: 2000,
                                     mask: true,
-                                    success(res) {
+                                    success() {
                                         wx.reLaunch({
                                             url: '/pages/index/index',
                                         })
@@ -183,11 +176,11 @@ Page({
             }
         })
     },
-    getEvent(id) {
+    getEvent(id: number) {
         var that = this
         app.callApi({
             url: 'event/get/?id=' + id,
-            success(res) {
+            success(res: resGoexpatsApi) {
                 if (res.data.success) {
                     var markers = [];
 
@@ -197,13 +190,14 @@ Page({
                             latitude: res.data.obj.location.jr_latitude,
                             iconPath: '/pictures/infos_icons/here.png'
                         })
-                    } else if (res.data.obj.jr_latitude && res.data.obj.jr_longitude) {
-                        markers.push({
-                            longitude: res.data.obj.jr_longitude,
-                            latitude: res.data.obj.jr_latitude,
-                            iconPath: '/pictures/infos_icons/here.png'
-                        })
                     }
+                    // else if (res.data.obj.latitude && res.data.obj.longitude) {
+                    //     markers.push({
+                    //         longitude: res.data.obj.jr_longitude,
+                    //         latitude: res.data.obj.jr_latitude,
+                    //         iconPath: '/pictures/infos_icons/here.png'
+                    //     })
+                    // }
 
                     //test if the current user is the owner
                     res.data.obj.owner = (res.data.obj.created_by == that.data.user.uid) ? 1 : 0
@@ -213,7 +207,7 @@ Page({
                         markers: markers,
                     })
 
-                    if (that.data.event.state != 1) {
+                    if (Number(that.data.event.state) != 1) {
                         wx.hideShareMenu({})
                     }
 
@@ -265,10 +259,10 @@ Page({
         var that = this
         var longitude = that.data.event.location.jr_longitude
         var latitude = that.data.event.location.jr_latitude
-        if (that.data.event.jr_latitude != '' && that.data.event.jr_longitude != '') {
-            longitude = that.data.event.jr_longitude
-            latitude = that.data.event.jr_latitude
-        }
+        // if (that.data.event.latitude != '' && that.data.event.longitude != '') {
+        //     longitude = that.data.event.longitude
+        //     latitude = that.data.event.latitude
+        // }
         wx.navigateToMiniProgram({
             appId: 'wxaf35009675aa0b2a',
             path: '/pages/index/index?tolat=' + latitude + '&tolng=' + longitude + '&channel=D7Wln'
@@ -278,7 +272,7 @@ Page({
         var that = this
         app.loading()
 
-        user.getUser(function (userData) {
+        userService.getUser(function (userData) {
             if (userData.uid < 2) {
                 app.loading(false)
 
@@ -307,8 +301,8 @@ Page({
 
         app.callApi({
             url: 'event/planningGoClean/?id=' + this.data.event.id,
-            success(res) {
-                user.getUser(function (userData) {
+            success() {
+                userService.getUser(function (userData) {
                     that.getEvent(that.data.event.id, userData.wechatId)
                 })
             },
@@ -335,7 +329,7 @@ Page({
 
     like() {
         var that = this
-        user.getUser(function (userData) {
+        userService.getUser(function (userData) {
             if (userData.uid < 2) {
                 that.setData({
                     login: true
@@ -344,19 +338,12 @@ Page({
                 app.loading()
                 app.callApi({
                     url: 'event/like/?id=' + that.data.event.id,
-                    success(res) {
+                    success() {
                         var tmp = that.data.event;
                         tmp.like = !(tmp.like)
                         that.setData({
                             event: tmp
                         })
-
-                        var text = '';
-                        if (tmp.like) {
-                            text = 'Event added to favorite';
-                        } else {
-                            text = 'Event removed to favorite';
-                        }
 
                         app.ln("MODAL_COPIED", str => {
                             wx.showToast({
@@ -373,12 +360,12 @@ Page({
             }
         })
     },
-    moderations(e) {
+    moderations(e: WechatMiniprogram.BaseEvent) {
         var that = this
         app.loading()
         app.callApi({
             url: 'listing/changeState/?id=' + that.data.event.id + '&state=' + e.currentTarget.dataset.state,
-            success(res) {
+            success() {
                 that.getEvent(that.data.event.id)
                 app.loading(false)
             }
@@ -432,10 +419,7 @@ Page({
     getReview(fnExec = () => { }) {
         var that = this
         eventService.getReviews(that.data.event.id, r => {
-            that.data.event = {
-                ...that.data.event,
-                ...r
-            }
+            that.data.event = Object.assign({}, that.data.event, r);
             that.setData({
                 event: that.data.event
             })
@@ -444,15 +428,13 @@ Page({
         that.collapse()
     },
     onLoad(options) {
-        console.log('id:::', options.id)
-
         app.onLoad()
 
         var that = this
 
         if (typeof options.cardId != 'undefined') {
             that.setData({
-                cardId: options.cardId
+                cardId: Number(options.cardId)
             })
         }
 
@@ -460,7 +442,7 @@ Page({
             urlApi: app.globalData.urlApi
         })
 
-        user.getUser(function (userData) {
+        userService.getUser(function (userData) {
             that.setData({
                 user: userData,
                 customBar: app.globalData.CustomBar
@@ -468,7 +450,7 @@ Page({
             that.getEvent(options.id, userData.wechatId)
         })
     },
-    onPageScroll(e) {
+    onPageScroll() {
         var that = this
         var q = wx.createSelectorQuery()
         q.select('.sticky').boundingClientRect()
@@ -540,17 +522,16 @@ Page({
         var title = that.data.event.title
         var imageUrl = that.data.event.medias[0].src
 
-        if (that.data.shareCard != '' && that.data.shareCard != null) {
-            path = that.data.shareCard.path
-            if (that.data.shareCard.title != '') {
-                title = that.data.shareCard.title
-            }
-            imageUrl = that.data.shareCard.image
+
+        path = that.data.shareCard.path
+        if (that.data.shareCard.title != '') {
+            title = that.data.shareCard.title
         }
+        imageUrl = that.data.shareCard.image
 
         //reset the sharing card
         that.setData({
-            shareCard: null
+            shareCard: { path: '', title: '', image: '' }
         })
 
         return {

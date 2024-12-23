@@ -1,4 +1,4 @@
-import * as userService from './userService'
+import * as userService from '../services/userService'
 
 
 function buy(ticket: object) {
@@ -56,7 +56,7 @@ function buy(ticket: object) {
     })
 }
 
-function save(ticket: { id: number, image: string, type: string, quantity: number }, fnExec = function (_r: any) { }) {
+function save(ticket: TicketDef, fnExec = function (_r: any) { }) {
     let app = getApp<IAppOption>()
     var api = wx.getStorageSync('api')
     app.loading()

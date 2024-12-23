@@ -1,6 +1,7 @@
 {
     "files.associations": {
         "*.wxml": "html",
-        "*.less": "css"
+        "*.less": "css",
+        "*.wxss": "css"
     }
 }

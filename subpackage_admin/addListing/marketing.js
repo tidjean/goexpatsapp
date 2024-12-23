@@ -1,5 +1,5 @@
 var app = getApp()
-var galleryService = require('../../services/galleryService.js')
+var galleryService = require('../../subpackage_admin/galleryService')
 var userService = require('../../services/userService')
 
 Page({

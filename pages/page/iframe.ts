@@ -1,6 +1,7 @@
-var userService = require('../../services/userService')
-var languageService = require('../../services/languageService.js')
-var app = getApp()
+import * as userService from '../../services/userService'
+import * as languageService from '../../services/languageService'
+
+const app = getApp<IAppOption>()
 
 Page({
 
@@ -9,7 +10,8 @@ Page({
      */
     data: {
         url: '',
-        originUrl: ''
+        originUrl: '',
+        title: ''
     },
 
     /**
@@ -24,7 +26,7 @@ Page({
             title: api.name + ' GoExpats',
         })
 
-        var url = decodeURIComponent(options.url)
+        var url = decodeURIComponent(options.url || '')
         that.setData({
             originUrl: url
         })
@@ -38,9 +40,11 @@ Page({
                 } else {
                     userService.isMikeFriend(res => {
                         if (res === true) {
-                            this.setData({
-                                url,
-                                title: languageService.l
+                            languageService._t('GROUP_WEBVIEW_TITLE', res => {
+                                this.setData({
+                                    url,
+                                    title: res || ''
+                                })
                             })
                         } else {
                             that.setData({
@@ -53,14 +57,12 @@ Page({
                 }
             })
         } else {
-            languageService._t('GROUP_WEBVIEW_TITLE', res => {
-                this.setData({
-                    url,
-                    title: options.title
-                })
-                wx.setNavigationBarTitle({
-                    title: options.title
-                })
+            this.setData({
+                url,
+                title: options.title
+            })
+            wx.setNavigationBarTitle({
+                title: options.title || ''
             })
         }
         app.loading(false)
@@ -72,7 +74,7 @@ Page({
     onShareAppMessage() {
         var api = wx.getStorageSync('api')
         return {
-            title: this.data.title,
+            title: this.data.title || '',
             path: '/pages/page/iframe?url=' + encodeURIComponent(this.data.originUrl) + "&title=" + this.data.title + '&api=' + api.api
         }
     },

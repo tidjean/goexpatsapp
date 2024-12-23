@@ -17,7 +17,8 @@ Component({
      * Component initial data
      */
     data: {
-        ShowPlaceHolder: true
+        ShowPlaceHolder: true,
+        placeholder: ''
     },
 
     /**
@@ -29,12 +30,13 @@ Component({
                 ShowPlaceHolder: false
             })
         },
-        onBlur() {
+        onBlur(e: WechatMiniprogram.InputBlur) {
             this.setData({
                 ShowPlaceHolder: true
             })
+            this.triggerEvent('blur', e.detail)
         },
-        changeValue(e) {
+        changeValue(e: WechatMiniprogram.Input) {
             this.setData({
                 value: e.detail.value
             })

@@ -137,7 +137,7 @@ function addMediaTmp(lid: number, rid: number, type: string, image: string, medi
     })
 }
 
-function queueAddMedia(lid: number, rid: number, type: string, images: [any], i: number, fnExec = function (_r: any) { }, moderation: number = 0) {
+function queueAddMedia(lid: number, rid: number, type: string, images: MediaTmpDef[], i: number, fnExec = function (_r: any) { }, moderation: number = 0) {
     let app = getApp<IAppOption>()
     if (i == 0) {
         app.loading()

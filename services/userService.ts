@@ -8,6 +8,7 @@ function login(fnExec = function (_r: any) { }) {
 
     wx.login({
         success(resL: any) {
+            let code = resL.code
             var cityLocation = ''
             if (app.globalData.session == '') {
                 app.globalData.session = resL.code
@@ -18,9 +19,9 @@ function login(fnExec = function (_r: any) { }) {
                 altitude: true,
                 type: 'gcj02',
                 isHighAccuracy: true,
-                success(resLocation: LocationDef) {
+                success(resLocation: WechatMiniprogram.GetLocationSuccessCallbackResult) {
                     if (api == null || typeof api.id == 'undefined') {
-                        const location = <LocationDef>{ latitude: resLocation.latitude, longitude: resLocation.longitude }
+                        const location = <LocationDef>{ jr_latitude: resLocation.latitude, jr_longitude: resLocation.longitude }
                         placeService.getAddressFromGeo(location, r => {
                             if (app.globalData.development) {
                                 app.globalData.currentApi.api = 'dev'
@@ -64,13 +65,9 @@ function login(fnExec = function (_r: any) { }) {
                         })
                     }
 
-
-                },
-                complete: (resLocation) => {
-                    var code = resL.code
                     var data = {
                         code,
-                        location: resLocation,
+                        location: <LocationDef>{ jr_latitude: resLocation.latitude, jr_longitude: resLocation.longitude },
                         dontask: wx.getStorageSync('askAgain')
                     }
                     //get info from api
@@ -78,130 +75,36 @@ function login(fnExec = function (_r: any) { }) {
                     if (api != null && typeof api.id != 'undefined') {
                         api = api.api
                     }
+                    requestUser(session, api, data, fnExec)
 
-                    wx.request({
-                        url: app.globalData.urlApi + 'user/get/?session=' + session + '&api=' + api,
-                        method: 'POST',
-                        data: data,
-                        success(res2: any) {
-                            var tmp = []
-                            var user: User
-                            if (typeof res2.data == 'string' || res2.data.success === false) {
-                                user = {
-                                    nickName: 'nouser',
-                                    wechatId: 'undefined',
-                                    account: 'noPermission',
-                                    session: '',
-                                    uid: 1,
-                                    code,
-                                    location: <LocationDef>resLocation,
-                                    isAdmin: false,
-                                    userImg: '',
-                                    dontask: false,
-                                    city: ''
-                                }
-                                wx.setStorageSync('user', user)
-                                app.globalData.askUser = false
-                                checkUser(user, fnExec)
-                            } else if (typeof res2.data.obj != 'undefined' && res2.data.obj.account == 'blacklist') {
-                                user = {
-                                    account: 'blacklisted',
-                                    uid: 1,
-                                    wechatId: res2.data.obj.wechatId,
-                                    code,
-                                    session: session,
-                                    location: <LocationDef>resLocation,
-                                    nickName: '',
-                                    isAdmin: false,
-                                    userImg: '',
-                                    dontask: false,
-                                    city: ''
-                                }
-                                wx.setStorageSync('user', user)
-
-                                app.showModal({
-                                    confirmText: 'MODAL_OK',
-                                    content: 'MODAL_ACCOUNT_BLACLISTED',
-                                    showCancel: false,
-                                    title: 'MODAL_ERROR',
-                                    success: () => {
-                                        wx.previewImage({
-                                            urls: [app.globalData.urlApi + 'api//dist/pictures/mike_' + api.api + '.png']
-                                        })
-                                        checkUser(user, fnExec)
-                                    },
-                                })
-                                app.globalData.askUser = false
-                            } else {
-                                tmp = res2.data.obj
-                                tmp.location = resLocation
-                                tmp.session = session
-                                var user = tmp as User
-                                app.globalData.askUser = false
-                                checkUser(user, fnExec)
-
-                                //test if the user.userImg contain "http://tmp" or "wxfile://"
-                                if (user.userImg && user.userImg.includes('http://tmp') || user.userImg.includes('wxfile')) {
-                                    wx.downloadFile({
-                                        url: user.userImg,
-                                        success(res: WechatMiniprogram.DownloadFileSuccessCallbackResult) {
-                                            if (res.statusCode === 200) {
-                                                var api = wx.getStorageSync('api')
-                                                wx.uploadFile({
-                                                    url: app.globalData.urlApi + 'user/uploadImage/?code=' + user.wechatId + '&api=' + api.api,
-                                                    filePath: res.tempFilePath,
-                                                    name: 'file',
-                                                    formData: {
-                                                        'code': user.wechatId,
-                                                    },
-                                                    complete() {
-                                                        app.refresh()
-                                                    }
-                                                })
-                                            }
-                                        }
-                                    })
-                                } else {
-                                    wx.setStorageSync('user', user)
-                                }
-                            }
+                },
+                fail: function () {
+                    var data = {
+                        code,
+                        location: <LocationDef>{
+                            jr_latitude: 0,
+                            jr_longitude: 0
                         },
-                        fail() {
-                            var user: User
-                            user = {
-                                account: 'noregistered',
-                                uid: 1,
-                                wechatId: '',
-                                code: '',
-                                session: session,
-                                location: <LocationDef>resLocation,
-                                nickName: 'anonymous',
-                                isAdmin: false,
-                                userImg: '',
-                                dontask: false,
-                                city: ''
-                            }
-                            wx.setStorageSync('user', user)
+                        dontask: wx.getStorageSync('askAgain')
+                    }
+                    api = 'none'
+                    requestUser(session, api, data, fnExec)
 
-                            app.globalData.askUser = false
-                            checkUser(user, fnExec)
-                        }
-                    })
                 }
             })
         },
         fail() {
             var user: User
             user = {
-                nickName: 'nouser',
+                name: 'nouser',
                 wechatId: 'undefined',
                 account: 'noPermission',
                 code: '',
                 session: '',
                 uid: 1,
                 location: <LocationDef>{
-                    latitude: 0,
-                    longitude: 0
+                    jr_latitude: 0,
+                    jr_longitude: 0
                 },
                 isAdmin: false,
                 userImg: '',
@@ -212,10 +115,122 @@ function login(fnExec = function (_r: any) { }) {
 
             app.globalData.askUser = false
             checkUser(user, fnExec)
-
             wx.showToast({
                 title: 'finished',
             })
+        },
+    })
+}
+
+function requestUser(session: string, api: string, data: { code: string, location: LocationDef }, fnExec = function (_r: any) { }) {
+    let app = getApp<IAppOption>()
+    api = 'none'
+    wx.request({
+        url: app.globalData.urlApi + 'user/get/?session=' + session + '&api=none',
+        method: 'POST',
+        data: data,
+        success(res2: any) {
+            var tmp = []
+            var user: User
+            if (typeof res2.data == 'string' || res2.data.success === false) {
+                user = {
+                    name: 'nouser',
+                    wechatId: 'undefined',
+                    account: 'noPermission',
+                    session: '',
+                    uid: 1,
+                    code: data['code'],
+                    location: <LocationDef>{ jr_latitude: data['location'].jr_latitude, jr_longitude: data['location'].jr_longitude },
+                    isAdmin: false,
+                    userImg: '',
+                    dontask: false,
+                    city: ''
+                }
+                wx.setStorageSync('user', user)
+                app.globalData.askUser = false
+                checkUser(user, fnExec)
+            } else if (typeof res2.data.obj != 'undefined' && res2.data.obj.account == 'blacklist') {
+                user = {
+                    account: 'blacklisted',
+                    uid: 1,
+                    wechatId: res2.data.obj.wechatId,
+                    code: data['code'],
+                    session: session,
+                    location: <LocationDef>{ jr_latitude: data['location'].jr_latitude, jr_longitude: data['location'].jr_longitude },
+                    name: '',
+                    isAdmin: false,
+                    userImg: '',
+                    dontask: false,
+                    city: ''
+                }
+                wx.setStorageSync('user', user)
+
+                app.showModal({
+                    confirmText: 'MODAL_OK',
+                    content: 'MODAL_ACCOUNT_BLACLISTED',
+                    showCancel: false,
+                    title: 'MODAL_ERROR',
+                    success: () => {
+                        wx.previewImage({
+                            urls: [app.globalData.urlApi + 'api//dist/pictures/mike_' + api + '.png']
+                        })
+                        checkUser(user, fnExec)
+                    },
+                })
+                app.globalData.askUser = false
+            } else {
+                tmp = res2.data.obj
+                tmp.location = <LocationDef>{ jr_latitude: data['location'].jr_latitude, jr_longitude: data['location'].jr_longitude }
+                tmp.session = session
+                var user = tmp as User
+                app.globalData.askUser = false
+                checkUser(user, fnExec)
+
+                //test if the user.userImg contain "http://tmp" or "wxfile://"
+                if (user.userImg && user.userImg.includes('http://tmp') || user.userImg.includes('wxfile')) {
+                    wx.downloadFile({
+                        url: user.userImg,
+                        success(res: WechatMiniprogram.DownloadFileSuccessCallbackResult) {
+                            if (res.statusCode === 200) {
+                                var api = wx.getStorageSync('api')
+                                wx.uploadFile({
+                                    url: app.globalData.urlApi + 'user/uploadImage/?code=' + user.wechatId + '&api=' + api.api,
+                                    filePath: res.tempFilePath,
+                                    name: 'file',
+                                    formData: {
+                                        'code': user.wechatId,
+                                    },
+                                    complete() {
+                                        app.refresh()
+                                    }
+                                })
+                            }
+                        }
+                    })
+                } else {
+                    wx.setStorageSync('user', user)
+                }
+            }
+        },
+        fail() {
+            var user: User
+            user = {
+                account: 'noregistered',
+                uid: 1,
+                wechatId: '',
+                code: '',
+                session: session,
+                location: <LocationDef>{ jr_latitude: 0, jr_longitude: 0 },
+                name: 'anonymous',
+                isAdmin: false,
+                userImg: '',
+                dontask: false,
+                city: ''
+            }
+            wx.setStorageSync('user', user)
+
+            app.globalData.askUser = false
+            checkUser(user, fnExec)
         }
     })
 }
@@ -322,7 +337,7 @@ function createAccount(userData: User) {
             var code = resL.code
             var data = {
                 code: code,
-                alias: userData.nickName,
+                alias: userData.name,
                 img: userData.userImg
             }
             app.loading()

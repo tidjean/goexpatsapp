@@ -3,11 +3,11 @@
         <view class="padding-top padding-left">
             <user catchtap user="{{user}}"></user>
         </view>
-        <van-divider wx:if="{{user.isAdmin}}" />
+        <!-- <van-divider wx:if="{{user.isAdmin}}" />
         <view wx:if="{{user.isAdmin}}" class="bg-white justify-start ">
             <ln key="REVIEW_NEW_TAG_TEXT_GENERATOR"></ln>
         </view>
-        <van-divider />
+        <van-divider /> -->
         <view class="cu-form-group" bindtap="tapWrittingReview">
             <textarea placeholder="{{placeholder}}" bindinput="changeText" value="{{data.comment}}" maxlength="550"></textarea>
         </view>
@@ -21,7 +21,7 @@
 <login display="{{login}}" content="LOGIN_LOGINMANAGEYOURCONTENT" />
 <modal title="ADDLISTING_MODAL_EXTRA_REVIEW_INFOS" showModal="{{showModalMedia}}" noClose noPadding>
     <view slot="content">
-        <bulle wx:if="{{user.isAdmin}}">
+        <!-- <bulle wx:if="{{user.isAdmin}}">
             <view class="padding-top">
                 <ln key="REVIEW_NEW_TEXT_GENERATED"></ln>
             </view>
@@ -29,7 +29,7 @@
             <view class="cu-form-group" bindtap="tapWrittingReview">
                 <textarea placeholder="{{placeholder}}" bindinput="changeTextAI" value="{{commentAI}}" maxlength="550"></textarea>
             </view>
-        </bulle>
+        </bulle> -->
         <bulle padding>
             <view class="response text-left margin-bottom">
                 <ln key="ADDLISTING_WANT_ADD_MEDIA"></ln>
@@ -59,7 +59,7 @@
         </bulle>
     </view>
     <view slot="footer">
-        <view wx:if="{{user.isAdmin}}">
+        <!-- <view wx:if="{{user.isAdmin}}">
             <button class="cu-btn line-red text-red margin-right margin-bottom" bindtap="pass">
                 <ln key="REVIEW_PASS_STEP2" />
             </button>
@@ -69,8 +69,8 @@
             <button class="cu-btn line-blue text-red margin-right cuIcone-cameraadd margin-bottom" bindtap="next2" data-ai="0">
                 <ln key="REVIEW_CONFIRM_WITHOUT_NEW_TEXT" />
             </button>
-        </view>
-        <view wx:else>
+        </view> -->
+        <view>
             <button class="cu-btn line-red text-red margin-right margin-bottom" bindtap="pass">
                 <ln key="REVIEW_PASS_STEP2" />
             </button>

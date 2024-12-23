@@ -1,4 +1,4 @@
-import * as userService from './userService'
+import * as userService from '../services/userService'
 
 
 function getConversations(fnExec = function (_r: any) { }) {

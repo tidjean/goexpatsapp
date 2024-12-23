@@ -1,5 +1,5 @@
-var userService = require('../services/userService')
-var app = getApp()
+import * as userService from '../services/userService'
+let app = getApp<IAppOption>()
 
 Component({
     /**
@@ -26,7 +26,8 @@ Component({
         showModal: false,
         nickname: '',
         step: 1,
-        userImg: ''
+        userImg: '',
+        accept: false
     },
 
     /**
@@ -53,6 +54,7 @@ Component({
     },
     methods: {
         onClose() {
+            let app = getApp<IAppOption>()
             var that = this
             if (this.data.quit) {
                 wx.removeStorageSync('user')
@@ -62,7 +64,7 @@ Component({
                         delta: 1,
                         success() {
                             if (that.data.step == 2) {
-                                user.login(app.refresh())
+                                userService.login()
                             }
                         }
                     })
@@ -71,7 +73,7 @@ Component({
                         url: '/pages/index/index',
                         success() {
                             if (that.data.step == 2) {
-                                user.login(app.refresh())
+                                userService.login()
                             }
                         }
                     })
@@ -81,57 +83,52 @@ Component({
                     showModal: false
                 })
                 if (that.data.step == 2) {
-                    user.login(app.refresh())
+                    userService.login()
                 }
             }
         },
         goTAndC() {
-            var urlApi = app.globalData.urlApi
-            wx.redirectTo({
-                url: '/pages/page/iframe?url=' + urlApi + '/terms-and-conditions',
-            })
-        },
-        translate(key = this.data.content) {
-            var app = getApp()
-            var str = app.ln(key)
+            wx.openPrivacyContract({})
 
-            if (str == null) {
-                setTimeout(() => {
-                    this.translate(key)
-                }, 500);
-            }
-            this.setData({
-                contentD: str
-            })
         },
         createProfile() {
             var that = this
-            if (this.data.nickname == '') {
-                wx.showModal({
+            if (that.data.accept == false) {
+                app.showModal({
                     confirmText: 'OK',
-                    content: 'LOGIN_ENTER_NICKNAME_MODAL',
+                    content: 'LOGIN_ACCEPT_TERMS_MODAL',
                     showCancel: false,
-                    title: 'ERROR_NO_NICKNAME'
+                    title: 'ERROR_TERMS'
                 })
+                return
             } else {
-                app.loading()
-                var user = wx.getStorageSync('user') || null
-                var code = user.code
+                if (this.data.nickname == '') {
+                    app.showModal({
+                        confirmText: 'OK',
+                        content: 'LOGIN_ENTER_NICKNAME_MODAL',
+                        showCancel: false,
+                        title: 'ERROR_NO_NICKNAME'
+                    })
+                } else {
+                    app.loading()
+                    var user = wx.getStorageSync('user') || null
+                    var code = user.code
 
-                wx.setStorageSync('user', null)
-                var d = {
-                    nickName: that.data.nickname,
-                    userImg: '',
-                    code
+                    wx.setStorageSync('user', null)
+                    var d = <User>{
+                        name: that.data.nickname,
+                        userImg: '',
+                        code
+                    }
+                    userService.createAccount(d)
+                    that.setData({
+                        step: 2
+                    })
+                    app.loading(false)
                 }
-                userService.createAccount(d)
-                that.setData({
-                    step: 2
-                })
-                app.loading(false)
             }
         },
-        changeNickname(e) {
+        changeNickname(e: WechatMiniprogram.Input) {
             let nickname = e.detail.value
             this.setData({
                 nickname
@@ -140,7 +137,12 @@ Component({
         onChooseAvatar() {
             var user = wx.getStorageSync('user') || null
             userService.saveAvatar(user.wechatId)
-        }
+        },
+        acceptTerms(e: WechatMiniprogram.CheckboxGroupChange) {
+            this.setData({
+                accept: (e.detail.value[0] == 'true') ? true : false
+            })
+        },
     },
     ready() {
         //get the strings

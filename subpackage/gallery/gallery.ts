@@ -1,17 +1,19 @@
-var user = require('../../services/userService')
-var mediaService = require('../../services/mediaService.js')
-var app = getApp()
+import * as mediaService from '../../services/mediaService'
+
+const app = getApp<IAppOption>()
 
 Page({
 
     /**
      * Page initial data
      */
+
     data: {
-        medias: [],
-        lid: 0
+        medias: [] as MediaDef[],
+        lid: 0,
+        rid: 0
     },
-    order(e) {
+    order(e: WechatMiniprogram.Touch) {
         var that = this
         var order = e.currentTarget.dataset.order
         var id = e.currentTarget.dataset.id
@@ -34,7 +36,7 @@ Page({
 
         //set the medias list empty
         that.setData({
-            medias: {}
+            medias: []
         })
 
         //send the request to switch the order
@@ -44,10 +46,10 @@ Page({
                 medias: [media1, media2]
             },
             method: 'POST',
-            success(res) {
+            success() {
                 that.getmedias()
             },
-            complete(res) {
+            complete() {
                 app.loading(false)
             },
         })
@@ -59,17 +61,17 @@ Page({
 
         app.callApi({
             url: 'content/getGallery/?id=' + that.data.lid + '&rid=' + that.data.rid,
-            success(res) {
+            success(res: resGoexpatsApi) {
                 that.setData({
                     medias: res.data.obj
                 })
             },
-            complete(res) {
+            complete() {
                 app.loading(false)
             },
         })
     },
-    preview(e) {
+    preview(e: WechatMiniprogram.Touch) {
         var that = this
         var urls = [];
         for (var i = 0; i < that.data.medias.length; i++) {
@@ -77,16 +79,16 @@ Page({
         }
         wx.previewImage({
             current: urls[e.currentTarget.dataset.index],
-            urls: urls,
+            urls: urls.filter((url): url is string => url !== undefined),
         })
     },
-    deletemedia(e) {
+    deletemedia(e: WechatMiniprogram.Touch) {
         var that = this
         var id = e.currentTarget.dataset.id
 
         //set the medias list empty
         that.setData({
-            medias: {}
+            medias: []
         })
 
         mediaService.deletedMedia(id, function () {
@@ -103,7 +105,7 @@ Page({
 
         //set the medias list empty
         that.setData({
-            medias: {}
+            medias: []
         })
         app.globalData.isChoosingImage = true
 
@@ -115,7 +117,7 @@ Page({
             success(res) {
                 app.globalData.isChoosingImage = false
 
-                var medias = []
+                var medias = [] as MediaTmpDef[]
                 res.tempFiles.forEach(file => {
                     medias.push({
                         type: res.type,
@@ -124,16 +126,12 @@ Page({
                 })
 
                 //send to the server
-                var mediaService = require('../../services/mediaService.js')
                 mediaService.queueAddMedia(that.data.lid, that.data.rid, 'listing', medias, 0, () => {
                     setTimeout(() => {
                         app.loading(false)
                         that.getmedias()
                     }, 1000);
                 }, 1)
-            },
-            complete(r) {
-                consolelog(r)
             }
         })
     },
@@ -142,14 +140,14 @@ Page({
      */
     onLoad(options) {
         if (typeof options.rid == 'undefined') {
-            options.rid = 0
+            options.rid = '0'
         }
         if (typeof options.id == 'undefined') {
-            options.id = 0
+            options.id = '0'
         }
         this.setData({
-            lid: options.id,
-            rid: options.rid
+            lid: Number(options.id),
+            rid: Number(options.rid)
         })
         this.getmedias()
     },

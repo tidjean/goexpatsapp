@@ -12,7 +12,11 @@ Page({
     data: {
         id: 0,
         gal: {},
-        markers: [] as LocationDef[],
+        markers: [] as {
+            longitude: number,
+            latitude: number,
+            iconPath: string
+        }[],
         place: <PlaceDef>{},
         user: <User>{},
         load: true,
@@ -72,8 +76,8 @@ Page({
     showmap() {
         var that = this
         wx.openLocation({
-            latitude: parseFloat(that.data.place.jr_latitude),
-            longitude: parseFloat(that.data.place.jr_longitude),
+            latitude: that.data.place.jr_latitude,
+            longitude: that.data.place.jr_longitude,
             scale: 28,
             name: that.data.place.jr_englishname,
             address: that.data.place.jr_localaddress,
@@ -211,7 +215,7 @@ Page({
     goWechatDesc() {
         var url = encodeURIComponent(this.data.place.readmoreWechat)
         app.navigate2({
-            url: '../page/iframe?url=' + url
+            url: '../page/iframe?url=' + url + '&title=' + this.data.place.title
         })
     },
     getPlace(id = 0) {

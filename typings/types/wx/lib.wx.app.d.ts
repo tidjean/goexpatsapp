@@ -381,7 +381,7 @@ declare namespace WechatMiniprogram.App {
         navigate2: (fx: any) => void
         checkImageExtension: (file: string) => boolean
         checkVideoExtension: (file: string) => boolean
-        showModal: (params: { title: string, content: string, cancelText?: string | undefined, confirmText: string, extra?: string, showCancel?: boolean, success?: (res: any) => void, complete?: (res: any) => void }, d?: Array<any>) => void
+        showModal: (params: { title: string, content: string, cancelText?: string | undefined, confirmText: string, extra?: string, showCancel?: boolean, success?: (res: any) => void, complete?: (res: any) => void, placeholderText?: string }, d?: Array<any>) => void
         modalError: (content: string, redirect?: boolean) => void
         getPath: () => string
         changeAPI: (api: any) => void

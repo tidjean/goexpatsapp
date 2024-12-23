@@ -29,9 +29,7 @@ function getTags(fnExec = function (_r: any) { }) {
 function getAddressFromGeo(location: LocationDef | null, fnExec = function (_r: any) { }) {
     let app = getApp<IAppOption>()
     var api = wx.getStorageSync('api')
-    if (location !== null && typeof api !== null && (typeof location.latitude === 'undefined' || typeof location.longitude === 'undefined'))
-    //    || (location.latitude === api.latitude && location.longitude === api.longitude)
-    {
+    if (location !== null && typeof api !== null && (typeof location.jr_latitude === 'undefined' || typeof location.jr_longitude === 'undefined')) {
         app.modalError('MODAL_ERROR_GEOLOCATION')
         return
     } else {
@@ -40,7 +38,7 @@ function getAddressFromGeo(location: LocationDef | null, fnExec = function (_r: 
 
         app.loading()
         app.callApi({
-            url: 'place/getAddress/?lat=' + location.latitude + '&long=' + location.longitude,
+            url: 'place/getAddress/?lat=' + location.jr_latitude + '&long=' + location.jr_longitude,
             success(res: resGoexpatsApi) {
                 app.loading(false)
                 if (res.data.success) {

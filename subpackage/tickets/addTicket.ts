@@ -1,7 +1,8 @@
-var userService = require('../../services/userService')
-var ticketService = require('../../services/ticketService.js')
-var listingService = require('../../services/listingService.js')
-var app = getApp()
+import * as userService from '../../services/userService'
+import * as ticketService from '../ticketService'
+import * as listingService from '../../services/listingService'
+
+const app = getApp<IAppOption>()
 
 Page({
 
@@ -10,20 +11,17 @@ Page({
      */
     data: {
         CustomBar: app.globalData.CustomBar,
-        ticket: {
-            type: '',
-            image: '',
-            event: {
-                title: 'Preview'
-            }
-        },
+        ticket: <TicketDef>{},
         date: '',
         ln: {},
         displayContent: false,
-        showOAFollow: false
+        showOAFollow: false,
+        currentIndex: 0,
+        user: <User>{},
+        timesearch: 0 // Initialize with a valid number
     },
 
-    openCalendar(e) {
+    openCalendar(e: WechatMiniprogram.TouchEvent) {
         var that = this
         const ticket = that.data.ticket
         const index = e.currentTarget.dataset.index
@@ -41,7 +39,7 @@ Page({
         })
     },
 
-    onConfirmCalendar(e) {
+    onConfirmCalendar(e: any) {
         var that = this
         var ticket = that.data.ticket
         const index = that.data.currentIndex
@@ -59,31 +57,31 @@ Page({
             showCalendar: false
         })
     },
-    inputChange(e) {
+    inputChange(e: WechatMiniprogram.Input) {
         var that = this
-        var field = e.currentTarget.dataset.field
+        var field = e.currentTarget.dataset.field as keyof TicketDef
         var value = e.detail.value
-        var ticket = that.data.ticket
+        var ticket: any = that.data.ticket
         ticket[field] = value
 
         that.setData({
             ticket
         })
     },
-    onChangeMatrix(e) {
+    onChangeMatrix(e: WechatMiniprogram.Input) {
         var that = this
         var field = e.currentTarget.dataset.field
         var value = e.detail.value
         var index = e.currentTarget.dataset.index
 
-        var ticket = that.data.ticket
+        var ticket: any = that.data.ticket
         ticket.matrices[index][field] = value
 
         that.setData({
             ticket
         })
     },
-    uniqSwitch(e) {
+    uniqSwitch(e: WechatMiniprogram.SwitchChange) {
         var ticket = this.data.ticket
         ticket.uniq = e.detail.value
         this.setData({
@@ -104,7 +102,7 @@ Page({
                 var check = app.checkImageExtension(res.tempFilePaths[0])
                 if (check) {
                     var ticket = that.data.ticket
-                    ticket.image = res.tempFilePaths
+                    ticket.image = res.tempFilePaths[0]
                     that.setData({
                         ticket
                     })
@@ -124,7 +122,7 @@ Page({
             displayContent: true
         })
     },
-    search(e) {
+    search(e: WechatMiniprogram.Input) {
         var that = this
         var timesearch = Date.now()
         app.loading()
@@ -134,7 +132,7 @@ Page({
             timesearch
         })
         listingService.search(e.detail.value, results => {
-            if (that.data.user.isAdmin || user.isCityManager) {
+            if (that.data.user.isAdmin || that.data.user.isCityManager) {
                 var r = results['places'].concat(results['events'])
             } else {
                 var r = results['events']
@@ -151,7 +149,7 @@ Page({
             app.loading(false)
         })
     },
-    selectListing(e) {
+    selectListing(e: WechatMiniprogram.Touch) {
         var that = this
         var ticket = that.data.ticket
         ticket.event = e.currentTarget.dataset.val
@@ -195,7 +193,7 @@ Page({
             if (matrice.conditions == '') {
                 fields.push('conditions')
             }
-            if (matrice.price == '' || matrice.price < 1) {
+            if (typeof matrice.price === 'undefined' || matrice.price < 1) {
                 fields.push('price')
             }
         });
@@ -212,7 +210,7 @@ Page({
                 [],
                 [fields.join(', ')]
             ])
-        } else if (ticket.quantity != '' && ticket.quantity != -1 && parseInt(ticket.quantity_user) > parseInt(ticket.quantity)) {
+        } else if (ticket.quantity != -1 && ticket.quantity_user > ticket.quantity) {
             app.modalError("MODAL_QTY_CONNOT_SUP_TOTAL")
         } else {
             app.loading()
@@ -249,15 +247,7 @@ Page({
             url: '/pages/page/iframe?url=' + domane,
         })
     },
-    onChangeOption(e) {
-        var index = e.currentTarget.dataset.index
-        var field = e.currentTarget.dataset.field
-        this.data.ticket.options[index][field] = e.detail.value
-        this.setData({
-            ticket: this.data.ticket
-        })
-    },
-    delMatrix(e) {
+    delMatrix(e: WechatMiniprogram.Touch) {
         var index = e.currentTarget.dataset.index
 
         //delete from the database
@@ -275,7 +265,7 @@ Page({
     canDelMatriceFn() {
         var c = 0;
         this.data.ticket.matrices.forEach(m => {
-            if (m.status == 1) {
+            if (m.status === true) {
                 c++
             }
         })
@@ -288,8 +278,10 @@ Page({
         ticket.matrices.push({
             title: '',
             conditions: '',
-            price: '',
-            status: 1
+            status: true,
+            expire: '',
+            mid: 0,
+            id: 0,
         })
         this.setData({
             ticket
@@ -302,7 +294,7 @@ Page({
 
         //get the matrix information
         if (typeof options.id != 'undefined') {
-            ticketService.get(options.id, ticket => {
+            ticketService.get(Number(options.id), ticket => {
                 //convert to boolean ticket.uniq from integer 0 or 1
                 ticket.uniq = (ticket.uniq == 1)
 
@@ -315,7 +307,7 @@ Page({
             })
         } else {
             var ticket = that.data.ticket
-            ticket.related_entry = options.lid
+            ticket.related_entry = options.lid ? Number(options.lid) : 0
             ticket.matrices = []
             that.setData({
                 ticket
@@ -346,9 +338,9 @@ Page({
 
         if (typeof options.lid != 'undefined') {
             var ticket = that.data.ticket
-            ticket.related_entry = options.lid
+            ticket.related_entry = options.lid ? Number(options.lid) : 0
 
-            listingService.get(options.lid, obj => {
+            listingService.get(options.lid ? Number(options.lid) : 0, obj => {
                 ticket.event = obj
                 that.setData({
                     ticket,

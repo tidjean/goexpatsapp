@@ -321,10 +321,11 @@ Component({
                         hasBanner: userData.hasBanner,
                         accountImg: url,
                         uid: userData.uid,
-                        userName: userData.nickName,
+                        userName: userData.name,
                         connected,
                     })
                 }
+
                 userService.userGetNbNotification(function (nb) {
                     var moderation: { db: string, nb: number }[] = [];
                     if (typeof nb.moderation == 'object') {

@@ -1,7 +1,6 @@
-// tickets.js
-var user = require('../../services/userService')
-var ticketService = require('../../services/ticketService')
-var app = getApp()
+import * as userService from '../../services/userService'
+import * as ticketService from '../ticketService'
+const app = getApp<IAppOption>()
 
 Page({
 
@@ -31,20 +30,20 @@ Page({
         app.loading()
         app.callApi({
             url: 'ticket/getAll/',
-            success(resT) {
+            success(resT: resGoexpatsApi) {
                 that.setData({
                     tickets: resT.data.obj
                 })
                 app.loading(false)
             },
-            fail(res) {
+            fail() {
                 app.loading(false)
             },
         })
 
         app.callApi({
             url: 'ticket/getExpired/',
-            success(resT) {
+            success(resT: resGoexpatsApi) {
                 that.setData({
                     expired: resT.data.obj,
                 })
@@ -68,15 +67,15 @@ Page({
     },
     withdraw() {
         var that = this
-        user.withdraw(res => {
-            user.getAmountMoney(amount => {
+        userService.withdraw(() => {
+            userService.getAmountMoney(amount => {
                 that.setData({
                     amount
                 })
             })
         })
     },
-    onChangeAccordion(e) {
+    onChangeAccordion(e: WechatMiniprogram.CustomEvent) {
         this.setData({
             activeNames: e.detail,
         });
@@ -84,12 +83,12 @@ Page({
     /**
      * 生命周期函数--监听页面加载
      */
-    onLoad(options) {
+    onLoad() {
         app.onLoad()
 
         var that = this
 
-        user.getUser(function (userData) {
+        userService.getUser(function (userData) {
             that.setData({
                 user: userData
             })
@@ -100,7 +99,7 @@ Page({
                 })
             } else {
                 that.loggin()
-                user.getAmountMoney(amount => {
+                userService.getAmountMoney(amount => {
                     that.setData({
                         amount
                     })

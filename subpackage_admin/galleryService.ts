@@ -1,4 +1,4 @@
-import * as userService from './userService';
+import * as userService from '../services/userService';
 
 function getMaxnb_views(fnExec = (_r: any) => { }) {
     let app = getApp<IAppOption>()

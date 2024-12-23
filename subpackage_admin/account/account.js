@@ -38,7 +38,7 @@ Page({
             that.setData({
                 user: userData
             })
-            if (userData.nickName == 'nouser') {
+            if (userData.name == 'nouser') {
                 that.setData({
                     action: 'askPermission'
                 })

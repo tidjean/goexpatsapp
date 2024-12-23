@@ -15,7 +15,10 @@
                     <ln key="{{content}}"></ln>
                 </view>
                 <input-go placeholder="{{lnList.COMMON_NICKNAME}}" value="{{nickname}}" bind:change="changeNickname" mandatory></input-go>
-                <image src="/pictures/buttons/login.svg" class="authorize" bindtap="createProfile" />
+                <!-- <image src="/pictures/buttons/login.svg" class="authorize" bindtap="createProfile" /> -->
+                <button lang="en" class="margin-top avatar-wrapper cu-btn round {{accept? 'bg-blue':'bg-gray'}} cuIcon-camera" bindtap="createProfile">
+                    <ln key="LOGIN_LOGIN"></ln>
+                </button>
             </view>
             <view wx:if="{{step == 2}}">
                 <ln key="LOGIN_EXPLAIN_AVATAR"></ln>
@@ -29,8 +32,17 @@
         <view class="bg-white justify-end padding">
             <view class="content">
                 <view class="termsConditions text-left text-sm padding-sm">
-                    <ln key="LOGIN_ACCEPT1"></ln>
-                    <ln bindtap="goTAndC" class="text-blue" key="LOGIN_ACCEPT2"></ln>
+                    <checkbox-group bindchange="acceptTerms" catchtap>
+                        <view class="text-sm margin-top" style="background:#f8f8f8;" class="cu-form-group bg-gray">
+                            <view class="text-sm text-grey">
+                                <ln key="LOGIN_ACCEPT1"></ln>
+                                <ln bindtap="goTAndC" class="text-blue" key="LOGIN_ACCEPT2"></ln>
+                                 <!-- & 
+                                <ln bindtap="goPrivacy" class="text-blue" key="LOGIN_PRIVACY"></ln> -->
+                            </view>
+                            <checkbox catchtap value="{{true}}" class="blue" />
+                        </view>
+                    </checkbox-group>
                 </view>
             </view>
         </view>

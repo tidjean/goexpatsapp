@@ -28,6 +28,14 @@ Page({
         newCity: { api: '', name: '' },
         forceApp: false,
         shareCard: <ShareCard>{},
+        showPrivacy: false
+    },
+    handleOpenPrivacyContract() {
+        // 打开隐私协议页面
+        wx.openPrivacyContract({})
+    },
+    handleAgreePrivacyAuthorization() {
+        app.refresh()
     },
     search(event: WechatMiniprogram.InputConfirm) {
         wx.redirectTo({
@@ -145,6 +153,19 @@ Page({
         var that = this
         app.onLoad()
         var api = wx.getStorageSync('api')
+
+
+        //#region privacy
+        wx.getPrivacySetting({
+            success: res => {
+                if (res.needAuthorization) {
+                    this.setData({
+                        showPrivacy: true
+                    })
+                }
+            },
+        })
+        //#endregion
 
         if (api == null || typeof api.id == 'undefined') {
             that.showApps()

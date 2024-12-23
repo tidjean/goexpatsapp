@@ -126,20 +126,35 @@
                 </view>
             </view>
             <gallery></gallery>
+            <!-- PRIVACY -->
+            <bulle title1="PRIVACY_CONTRACT_TITLE" wx:if="{{showPrivacy}}">
+                <view class="padding border-bottom">
+                    <ln key="PRIVACY_CONTRACT_DESC"></ln>
+                    <button bindtap="handleOpenPrivacyContract" class="cu-btn round bg-blue margin-top">
+                        <ln key="PRIVACY_CONTRACT"></ln>
+                    </button>
+                    <view class="separator"></view>
+                    <view class="text-center">
+                        <button open-type="agreePrivacyAuthorization" bindagreeprivacyauthorization="handleAgreePrivacyAuthorization" class="cu-btn round bg-blue margin-top">
+                            <ln key="PRIVACY_AGREE"></ln>
+                        </button>
+                    </view>
+                </view>
+            </bulle>
             <!-- FEED -->
-            <view class="cu-bar bg-white solid-bottom margin-top">
+            <view class="cu-bar bg-white solid-bottom">
                 <view class='action'>
                     <text class='cuIcon-titles text-orange '></text>
                     <ln key="HOME_FEED" params="{{[appTitle]}}"></ln>
                 </view>
             </view>
+            <!-- FEED -->
             <view wx:for="{{feed}}" wx:key="id" wx:for-item="f">
                 <place index wx:if="{{f.ctype == 'places'}}" art="{{f}}"></place>
                 <classified index wx:elif="{{f.ctype == 'classifieds'}}" art="{{f}}"></classified>
                 <art index wx:elif="{{f.ctype == 'articles'}}" art="{{f}}"></art>
                 <review index="{{true}}" click border wx:elif="{{f.ctype == 'review'}}" art="{{f}}"></review>
                 <event art="{{f}}" wx:elif="{{f.ctype == 'events'}}"></event>
-                <view wx:if="{{false}}"></view>
                 <!-- fellow official account -->
                 <view wx:elif="{{f.ctype == 'offical-account'}}" class="cu-card article fellowing" bindtap="goFellow">
                     <view class="cu-item shadow">

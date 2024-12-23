@@ -37,44 +37,46 @@ Page({
         mainTags: Array<any>(),
         map: { lat: 0, long: 0, scale: 18 },
         showMap: false,
-        s: {} as EventDef,
-        image: ''
+        s: {} as EventDef | PlaceDef | ClassifiedDef | ReviewDef | ArticleDef,
+        image: '',
+        type: ''
     },
     formSubmit(e: WechatMiniprogram.FormSubmit) {
         var that = this
         var s = wx.getStorageSync('dataPost')
-        if ((typeof s.title == 'undefined' || s.title == '') && s.type != 'review') {
+        let type = that.data.type
+        if ((typeof s.title == 'undefined' || s.title == '') && type != 'review') {
             app.modalError("ADDLISTING_ADD_TITLE")
-        } else if (s.type == 'classified' && (typeof s.jr_typeclas == 'undefined' || s.jr_typeclas == '')) {
+        } else if (type == 'classified' && (typeof s.jr_typeclas == 'undefined' || s.jr_typeclas == '')) {
             app.modalError("ADDLISTING_ADD_CLASSIFIED_TYPE")
-        } else if (s.type == 'sell' && e.detail.value.alias == '') {
+        } else if (type == 'sell' && e.detail.value.alias == '') {
             app.modalError("ADDLISTING_ADD_SPEUDO")
-        } else if (s.type == 'sell' && (typeof s.jr_categorysell == 'undefined' || s.jr_categorysell == '')) {
+        } else if (type == 'sell' && (typeof s.jr_categorysell == 'undefined' || s.jr_categorysell == '')) {
             app.modalError("ADDLISTING_ADD_CATEGORY")
-        } else if (s.type == 'sell' && typeof s.charity != 'undefined' && s.charity.activated && (typeof s.jr_classifiedprice == 'undefined' || s.jr_classifiedprice == '')) {
+        } else if (type == 'sell' && typeof s.charity != 'undefined' && s.charity.activated && (typeof s.jr_classifiedprice == 'undefined' || s.jr_classifiedprice == '')) {
             app.modalError("ADDLISTING_ADD_PRICE")
-        } else if (s.type == 'sell' && that.data.medias.length == 0 && !that.data.edit) {
+        } else if (type == 'sell' && that.data.medias.length == 0 && !that.data.edit) {
             app.modalError("ADDLISTING_ADD_IMAGE")
-        } else if (s.type == 'place' && typeof s.jr_businesstype == 'undefined') {
+        } else if (type == 'place' && typeof s.jr_businesstype == 'undefined') {
             app.modalError("ADDLISTING_ADD_MAIN_TAG")
-        } else if (s.type == 'place' && typeof s.jr_status == 'undefined') {
+        } else if (type == 'place' && typeof s.jr_status == 'undefined') {
             app.modalError("ADDLISTING_ADD_LOCATION")
-        } else if (s.type == 'event' && typeof s.jr_eventday == 'undefined') {
+        } else if (type == 'event' && typeof s.jr_eventday == 'undefined') {
             app.modalError("ADDLISTING_ADD_DATE")
-        } else if (s.type == 'event' && (typeof s.jr_timestart == 'undefined' || s.jr_timestart == '')) {
+        } else if (type == 'event' && (typeof s.jr_timestart == 'undefined' || s.jr_timestart == '')) {
             app.modalError("ADDLISTING_ADD_TIME")
         } else if (that.data.user.account != 'registered' && e.detail.value.alias == '') {
             app.modalError("ADDLISTING_ADD_SPEUDO")
-        } else if (s.type == 'review' && (typeof s.introtext == 'undefined' || s.introtext == '')) {
+        } else if (type == 'review' && (typeof s.introtext == 'undefined' || s.introtext == '')) {
             app.modalError("ADDLISTING_ADD_COMMENT")
-        } else if (s.type == 'review' && typeof s.ref == 'undefined') {
+        } else if (type == 'review' && typeof s.ref == 'undefined') {
             app.modalError("ADDLISTING_ADD_LISTING_REVIEW_REF")
-        } else if (s.type == 'article' && typeof s.tag == 'undefined') {
+        } else if (type == 'article' && typeof s.tag == 'undefined') {
             app.modalError("ADDLISTING_ADD_LISTING_ARTICLE_TAG")
         } else {
 
             //clean event information
-            if (s.type == 'review') {
+            if (type == 'review') {
                 var s = wx.getStorageSync('dataPost')
                 reviewService.postReview(s, (id) => {
                     wx.reLaunch({
@@ -82,7 +84,7 @@ Page({
                     })
                 })
             } else {
-                if (s.type == 'event') {
+                if (type == 'event') {
                     s.jr_eventday = s.jr_eventday.replace(/\//g, '-')
                     switch (s.jr_multidayevent) {
                         case 'no':
@@ -114,7 +116,7 @@ Page({
                 }
                 //ask type of content
                 var s = wx.getStorageSync('dataPost')
-                that.afterFirstStep(s.type)
+                that.afterFirstStep(type)
                 wx.setStorageSync('dataPost', s)
             }
         }
@@ -464,7 +466,7 @@ Page({
         var s = wx.getStorageSync('dataPost')
         s.jr_typeclas = e.detail.value;
         if (s.jr_typeclas == 'second-hand-sales') {
-            s.type = 'sell'
+            that.data.type = 'sell'
         }
         wx.setStorageSync('dataPost', s)
 
@@ -588,13 +590,13 @@ Page({
                 if (typeof that.data.map == 'undefined' || typeof that.data.map.lat == 'undefined' || typeof that.data.map.long == 'undefined') {
                     var lat
                     var long
-                    if (typeof user.location == 'undefined' || user.location.errMsg != 'getLocation:ok') {
+                    if (user.location.jr_latitude === 0 && user.location.jr_longitude === 0 || 1) {
                         var api = wx.getStorageSync('api')
                         lat = api.latitude
                         long = api.longitude
                     } else {
-                        lat = user.location.latitude
-                        long = user.location.longitude
+                        lat = user.location.jr_latitude
+                        long = user.location.jr_longitude
                     }
                     that.setData({
                         map: {
@@ -618,10 +620,11 @@ Page({
             ctx.getCenterLocation({
                 success(loc) {
                     s.location = {
-                        latitude: loc.latitude,
-                        longitude: loc.longitude,
+                        jr_latitude: loc.latitude,
+                        jr_longitude: loc.longitude,
                     }
                     wx.setStorageSync('dataPost', s)
+                    that.setData({ s })
 
                     //set the variable showgetaddress to true
                     that.setData({
@@ -675,11 +678,12 @@ Page({
         this.setData({
             s
         })
+        this.openCalendar()
     },
     onConfirmCalendar(e: any) {
         var that = this
         var date = e.detail
-        var s = that.data.s
+        var s = that.data.s as EventDef
 
         function parseDate(d: any) {
             const d1 = new Date(d)
@@ -748,7 +752,7 @@ Page({
     openCalendar() {
         var that = this
         var defaultDate: Array<number> | number;
-        var s = that.data.s
+        var s = that.data.s as EventDef
         app.loading()
         if (s.jr_eventday) {
             defaultDate = []
@@ -907,7 +911,7 @@ Page({
         var s = wx.getStorageSync('dataPost')
 
         s.ref = item
-        if (s.type == 'event') {
+        if (that.data.type == 'event') {
             if (item == 'online') {
                 l._t('ADDLISTING_ONLINE_EVENT', str => {
                     s.ref = {
@@ -941,12 +945,12 @@ Page({
     },
     getWechatAd() {
         var that = this
-        var s = wx.getStorageSync('dataPost')
-        listingService.getReference(that.data.s.readmoreWechat, (data: any) => {
+        var s: ArticleDef = wx.getStorageSync('dataPost') || {} as ArticleDef;
+        listingService.getReference((that.data.s as ArticleDef).readmoreWechat, (data: any) => {
             s.title = data.title
             s.introtext = data.introtext
             that.data.medias = [data.image as never]
-            s.media = data.image
+            s.medias[0] = data.image
             that.setData({
                 s,
                 medias: [data.image as never]
@@ -969,13 +973,13 @@ Page({
     },
     getReference() {
         var that = this
-        var s = wx.getStorageSync('dataPost')
+        var s = wx.getStorageSync('dataPost') as ArticleDef
 
-        listingService.getReference(that.data.s.reference, (data: any) => {
+        listingService.getReference((that.data.s as ArticleDef).reference, (data: any) => {
             s.title = data.title
             s.introtext = data.introtext
             that.data.medias = [data.image as never]
-            s.media = data.image
+            s.medias[0] = data.image
             that.setData({
                 s,
                 medias: [data.image as never]
@@ -999,10 +1003,10 @@ Page({
         var that = this
         that.onClose()
         var s = wx.getStorageSync('dataPost')
-        s.ref = {
-            id: null,
-            title: that.data.s.jr_localaddress
-        }
+        // s.ref = {
+        //     id: null,
+        //     title: that.data.s.jr_localaddress
+        // }
         s.jr_eventlocation = 0
         wx.setStorageSync('dataPost', s)
         that.setData({
@@ -1027,8 +1031,8 @@ Page({
                         lat = api.latitude
                         long = api.longitude
                     } else {
-                        lat = user.location.latitude
-                        long = user.location.longitude
+                        lat = user.location.jr_latitude
+                        long = user.location.jr_longitude
                     }
                     that.setData({
                         map: {
@@ -1049,13 +1053,9 @@ Page({
     onLoad(options) {
         var that = this
         var api = wx.getStorageSync('api')
-
         app.onLoad()
 
-
-        console.log(options, options.type)
         if (options.type == 'article') {
-            console.log('-------------oui')
             articleService.getMainTags((tags: any) => {
                 that.setData({
                     tagsArticle: tags
@@ -1067,6 +1067,7 @@ Page({
             var lat
             var long
             that.setData({
+                type: options.type,
                 user: user
             })
             if (user.account == 'registered') {
@@ -1092,7 +1093,7 @@ Page({
                         reviewService.getReviewListing(Number(options.id), res => {
                             var s = <EventDef>{}
                             s.ref = res.data.obj
-                            s.type = 'review'
+                            that.data.type = 'review'
                             wx.setStorageSync('dataPost', s)
                             that.setData({
                                 s,
@@ -1108,9 +1109,12 @@ Page({
                         success: (res: resGoexpatsApi) => {
                             if (res.data.success == true) {
                                 var s = res.data.obj
+                                that.setData({
+                                    type: s.type
+                                })
                                 wx.setStorageSync('dataPost', s)
 
-                                if (s.type == 'classified') {
+                                if (that.data.type == 'classified') {
                                     var typeclass = ''
                                     classifiedService.getClassifiedType(types => {
                                         types.forEach((e: any) => {
@@ -1122,18 +1126,18 @@ Page({
                                             typeclass
                                         })
                                     })
-                                } else if (typeof options != 'undefined' && (options.type == 'sell' || s.type == 'sell')) {
+                                } else if (typeof options != 'undefined' && (options.type == 'sell' || that.data.type == 'sell')) {
                                     that.getCategoryName(s.jr_categorysell)
                                     if (typeof s.charity != 'undefined' && typeof s.charity.percentage != 'undefined') {
                                         that.setData({
                                             minChartiry: s.charity.percentage
                                         })
                                     }
-                                } else if (typeof options != 'undefined' && (options.type == 'place' || s.type == 'place')) {
-                                    if (typeof options.event_id != undefined) {
-                                        s.event_id = options.event_id
-                                        wx.setStorageSync('dataPost', s)
-                                    }
+                                } else if (typeof options != 'undefined' && (options.type == 'place' || that.data.type == 'place')) {
+                                    // if (typeof options.event_id != undefined) {
+                                    //     s.event_id = options.event_id
+                                    //     wx.setStorageSync('dataPost', s)
+                                    // }
                                     placeService.getTags(tags => {
                                         var s = wx.getStorageSync('dataPost')
 
@@ -1178,8 +1182,8 @@ Page({
                                             delivery: true
                                         })
                                     }
-                                    //} else if (typeof options != 'undefined' && (options.type == 'event' || s.type == 'event')) {
-                                } else if (typeof options !== 'undefined' && (options.type === 'article' || s.type === 'article')) {
+                                    //} else if (typeof options != 'undefined' && (options.type == 'event' || that.data.type == 'event')) {
+                                } else if (typeof options !== 'undefined' && (options.type === 'article' || that.data.type === 'article')) {
                                     articleService.getMainTags(tags => {
                                         tags.forEach((t: any, i: number) => {
                                             if (t.value === s.tag) {
@@ -1205,13 +1209,12 @@ Page({
                         }
                     })
                 } else {
-                    var s = <EventDef>{}
                     if (typeof user.location == 'undefined' || user.location.errMsg != 'getLocation:ok') {
                         lat = api.lat
                         long = api.long
                     } else {
-                        lat = user.location.latitude
-                        long = user.location.longitude
+                        lat = user.location.jr_latitude
+                        long = user.location.jr_longitude
                     }
 
                     that.setData({
@@ -1222,19 +1225,48 @@ Page({
                         }
                     })
 
-                    if (typeof options != 'undefined' && typeof options.type != 'undefined') {
-                        s.type = options.type
+                    var s: EventDef | PlaceDef | ClassifiedDef | ReviewDef | ArticleDef;
+                    switch (options.type) {
+                        case 'place':
+                            s = {} as PlaceDef;
+                            // if (typeof options.event_id != undefined) {
+                            //     s.event_id = Number(options.event_id)
+                            //     wx.setStorageSync('dataPost', s)
+                            // }
 
-                        if (s.type == 'event') {
-                            s.jr_multidayevent = 'single'
-                        }
-
-                        if (s.type == 'review' || s.type == 'event') {
+                            break;
+                        case 'event':
+                            s = {} as EventDef;
+                            if ((s as EventDef).jr_multidayevent !== undefined) {
+                                (s as EventDef).jr_multidayevent = 'single';
+                            }
                             that.setData({
                                 displayContent: true
-                            })
-                        }
+                            });
 
+                            // if ((s as EventDef).location && (typeof (s as EventDef).location.jr_latitude != 'undefined' || typeof (s as EventDef).location.jr_longitude != 'undefined')) {
+                            //     placeService.getAddressFromGeo(s.location, r => {
+                            //         s.jr_localaddress = r.address
+                            //         s.jr_englishaddress = r.pinyin
+                            //         wx.setStorageSync('dataPost', s)
+                            //         that.setData({
+                            //             s
+                            //         })
+                            //     })
+                            // }
+                            break;
+                        case 'review':
+                            s = {} as ReviewDef;
+                            that.setData({
+                                displayContent: true
+                            });
+                        default:
+                            // console.log(options.type);
+                            s = {} as EventDef | PlaceDef | ClassifiedDef | ReviewDef | ArticleDef;
+                            break;
+                    }
+
+                    if (typeof options != 'undefined' && typeof options.type != 'undefined') {
                         if (!user.isAdmin && !user.isCityManager) {
                             userService.getContent(user.uid, resC => {
                                 that.setData({
@@ -1245,27 +1277,13 @@ Page({
                         wx.setStorageSync('dataPost', s)
                     }
 
-                    if (typeof options.event_id != undefined) {
-                        s.event_id = options.event_id
-                        wx.setStorageSync('dataPost', s)
-                    }
-
                     that.setData({
                         s,
                         edit: false,
                         loading: false
                     })
 
-                    if (typeof s.location != 'undefined' && (typeof s.location.latitude != 'undefined') || typeof s.location.longitude != 'undefined') {
-                        placeService.getAddressFromGeo(s.location, r => {
-                            s.jr_localaddress = r.address
-                            s.jr_englishaddress = r.pinyin
-                            wx.setStorageSync('dataPost', s)
-                            that.setData({
-                                s
-                            })
-                        })
-                    }
+
 
                     wx.setStorageSync('dataPost', s)
                 }

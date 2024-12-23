@@ -1,21 +1,21 @@
-// events.js
-var app = getApp()
+const app = getApp<IAppOption>()
 
 Page({
     data: {
-        eventsFirst: [],
-        eventsSecond: [],
+        eventsFirst: <any>[],
+        eventsSecond: <any>[],
         gal: {},
-        api: ''
+        api: '',
+        shareCard: { path: '', title: '', image: '' }
     },
-    goto(event) {
+    goto(event: WechatMiniprogram.BaseEvent) {
         app.navigate2({
             url: '/pages/events/event?id=' + event.currentTarget.dataset.id
         })
     },
-    setEvents(events) {
-        var first = [];
-        var second = [];
+    setEvents(events: EventDef[]) {
+        var first: EventDef[] = [];
+        var second: EventDef[] = [];
         var end = 3;
         if (events.length < 3) {
             end = events.length;
@@ -42,13 +42,13 @@ Page({
     onLoad() {
         var that = this
 
-        app.onLoad(1)
+        app.onLoad(true)
 
         app.loading()
 
         app.callApi({
             url: 'event/getAll/',
-            success(res) {
+            success(res: resGoexpatsApi) {
                 that.setEvents(res.data.obj)
                 app.loading(false)
             }
@@ -112,17 +112,14 @@ Page({
         var title = 'Events in ' + api.name
         var imageUrl = '';
 
-        if (typeof that.data.shareCard == 'object') {
-            path = that.data.shareCard.path
-            if (that.data.shareCard.title != '') {
-                title = that.data.shareCard.title
-            }
-            imageUrl = that.data.shareCard.image
+        if (that.data.shareCard.title != '') {
+            title = that.data.shareCard.title
         }
+        imageUrl = that.data.shareCard.image
 
         //reset the sharing card
         that.setData({
-            shareCard: null
+            shareCard: { path: '', title: '', image: '' }
         })
 
         return {

@@ -1,6 +1,6 @@
 //declare an interface of type User for typescript
 interface EventDef {
-    event_id: number | string | undefined,
+    id: number,
     jr_multidayevent: string,
     jr_eventday: string,
     jr_day2: string,
@@ -15,8 +15,13 @@ interface EventDef {
     ref: Object,
     type: string,
     location: LocationDef,
-    latitude: string,
-    longitude: string,
-
-
+    title: string,
+    owner: number,
+    medias: MediaDef[],
+    contact_tel: string,
+    contact_email: string,
+    contact_wechat: string,
+    contact_web: string,
+    state: boolean,
+    like?: boolean,
 }

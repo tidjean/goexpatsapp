@@ -92,7 +92,12 @@
             </view>
         </view>
     </bulle>
-    <bulle title1="Purshase your tickets now">
+    <bulle wx:if="{{ticket.left <= 0}}">
+        <view class="content padding text-justify">
+            <ln key="TICKET_SOLD_OUT"></ln>
+        </view>
+    </bulle>
+    <bulle title1="Purshase your tickets now" wx:else>
         <view class="cu-list menu text-grey">
             <view class="cu-item">Total: ¥{{total}}</view>
             <view class="cu-item justify-center" bindtap="buy">

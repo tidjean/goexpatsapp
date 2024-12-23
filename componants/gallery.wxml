@@ -1,11 +1,7 @@
 <view wx:if="{{gal}}" class="gal" data-url="{{gal.link}}" bindtap="goTo" bindlongtap="adminGal">
-    <view class="bar bg-white text-center">
-        {{gal.title}}
-    </view>
+    <view class="bar bg-white text-center">{{gal.title}}</view>
     <view>
-        <video class="gal-image" src="{{gal.media}}" autoplay show-fullscreen-btn="{{false}}" loop
-            show-progress="{{false}}" show-center-play-btn="{{false}}" show-play-btn="{{false}}" muted
-            wx:if="{{gal.mediaType == 'video'}}"></video>
+        <video class="gal-image" src="{{gal.media}}" autoplay show-fullscreen-btn="{{false}}" loop show-progress="{{false}}" show-center-play-btn="{{false}}" show-play-btn="{{false}}" muted wx:if="{{gal.mediaType == 'video'}}"></video>
         <image class="gal-image" src="{{gal.media}}" wx:else></image>
     </view>
     <view class="bar2 bg-white text-right ">
@@ -14,7 +10,6 @@
                 <ln key="BANNER_SPONSERED" class="text-gray"></ln>
             </button>
         </view>
-
         <view class="fr" catchtap="addBanner">
             <button class="cu-btn line-blue sm round text-sm">
                 <ln key="BANNER_CREATE_CAMPAIN"></ln>
@@ -22,4 +17,4 @@
         </view>
     </view>
 </view>
-<view class="separator"></view>
+<view wx:if="{{gal}}" class="separator"></view>

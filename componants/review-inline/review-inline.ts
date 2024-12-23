@@ -80,32 +80,32 @@ Component({
             } else {
                 if (typeof data.comment != 'undefined' && data.comment != '') {
                     //TODO remove the test of user when the call of api OpenAI is validated
-                    if (that.data.user.isAdmin) {
-                        reviewService.getReviewAI(that.data.data.comment, this.data.lid, (res: any) => {
-                            that.setData({
-                                commentAI: res
-                            })
-                            reviewService.postReview(data, (res: any) => {
-                                data.rid = res
-                                data.id = res
-                                that.setData({
-                                    showModalMedia: true,
-                                    data
-                                })
-                                app.loading(false)
-                            })
-                        });
-                    } else {
-                        reviewService.postReview(data, (res: any) => {
-                            data.rid = res
-                            data.id = res
-                            that.setData({
-                                showModalMedia: true,
-                                data
-                            })
-                            app.loading(false)
+                    // if (that.data.user.isAdmin) {
+                    //     reviewService.getReviewAI(that.data.data.comment, this.data.lid, (res: any) => {
+                    //         that.setData({
+                    //             commentAI: res
+                    //         })
+                    //         reviewService.postReview(data, (res: any) => {
+                    //             data.rid = res
+                    //             data.id = res
+                    //             that.setData({
+                    //                 showModalMedia: true,
+                    //                 data
+                    //             })
+                    //             app.loading(false)
+                    //         })
+                    //     });
+                    // } else {
+                    reviewService.postReview(data, (res: any) => {
+                        data.rid = res
+                        data.id = res
+                        that.setData({
+                            showModalMedia: true,
+                            data
                         })
-                    }
+                        app.loading(false)
+                    })
+                    // }
                 } else {
                     app.loading(false)
                     app.showModal({
@@ -128,11 +128,9 @@ Component({
             reviewService.postReview(data, () => {
                 that.pass()
                 app.loading(false)
-                console.log('fini@')
             })
         },
         pass() {
-            console.log('pass')
             this.setData({
                 showModalMedia: false,
                 data: {

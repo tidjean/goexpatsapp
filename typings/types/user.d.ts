@@ -1,7 +1,7 @@
 //declare an interface of type User for typescript
 interface User {
     uid: number,
-    nickName: string,
+    name: string,
     account: string,
     wechatId: string,
     session: string,

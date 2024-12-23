@@ -1,9 +1,9 @@
 const app = getApp<IAppOption>()
 
-import * as galleryService from '../../services/galleryService';
+import * as galleryService from '../galleryService';
 import * as listingService from '../../services/listingService';
 import * as userService from '../../services/userService';
-import * as messageService from '../../services/messageService';
+import * as messageService from '../../subpackage/messageService';
 import * as echarts from '../../subpackage_admin/ec-canvas/echarts';
 
 let chart: any
