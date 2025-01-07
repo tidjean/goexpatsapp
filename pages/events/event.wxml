@@ -5,7 +5,7 @@
 <reviewNotification showNoNotification="{{showNoNotification}}" askNotification="{{askNotification}}"></reviewNotification>
 <view class="loading" wx:if="{{event==null}}">
     <view class="separator"></view>
-    <image src="/pictures/loading.svg"></image>
+    <image src="/pictures/loading.svg" class="loading"></image>
 </view>
 <view class="container" wx:else bindtouchstart="checkNotification">
     <login display="{{login}}" content="LOGIN_LOGINMANAGEYOURCONTENT" quit />

@@ -191,13 +191,6 @@ Page({
                             iconPath: '/pictures/infos_icons/here.png'
                         })
                     }
-                    // else if (res.data.obj.latitude && res.data.obj.longitude) {
-                    //     markers.push({
-                    //         longitude: res.data.obj.jr_longitude,
-                    //         latitude: res.data.obj.jr_latitude,
-                    //         iconPath: '/pictures/infos_icons/here.png'
-                    //     })
-                    // }
 
                     //test if the current user is the owner
                     res.data.obj.owner = (res.data.obj.created_by == that.data.user.uid) ? 1 : 0
@@ -302,9 +295,7 @@ Page({
         app.callApi({
             url: 'event/planningGoClean/?id=' + this.data.event.id,
             success() {
-                userService.getUser(function (userData) {
-                    that.getEvent(that.data.event.id, userData.wechatId)
-                })
+                that.getEvent(that.data.event.id)
             },
         })
     },
@@ -447,7 +438,7 @@ Page({
                 user: userData,
                 customBar: app.globalData.CustomBar
             })
-            that.getEvent(options.id, userData.wechatId)
+            that.getEvent(Number(options.id))
         })
     },
     onPageScroll() {
@@ -516,41 +507,13 @@ Page({
     onReachBottom() {
 
     },
-    shareFn() {
-        var that = this
-        var path = app.getPath()
-        var title = that.data.event.title
-        var imageUrl = that.data.event.medias[0].src
-
-
-        path = that.data.shareCard.path
-        if (that.data.shareCard.title != '') {
-            title = that.data.shareCard.title
-        }
-        imageUrl = that.data.shareCard.image
-
-        //reset the sharing card
-        that.setData({
-            shareCard: { path: '', title: '', image: '' }
-        })
-
-        return {
-            title,
-            path,
-            imageUrl
-        }
-    },
     /**
      * 用户点击右上角分享
      */
     onShareAppMessage() {
-        var share = this.shareFn()
-        app.logShare(share.path, 0)
-        return share
+        return app.share()
     },
     onShareTimeline() {
-        var share = this.shareFn()
-        app.logShare(share.path, 1)
-        return share
+        return app.share()
     }
 })

@@ -565,4 +565,29 @@ App<IAppOption>({
             }
         }, noUser)
     },
+    share() {
+        var app = getApp()
+        var page = getCurrentPages()[getCurrentPages().length - 1]
+        var img = ''
+        var card = { medias: [] as MediaDef[], path: '', title: '' }
+        Object.keys(page.data).forEach(key => {
+            const prop = page.data[key];
+            if (prop && typeof prop === 'object' && Array.isArray(prop.medias)) {
+                prop.medias.forEach((element: MediaDef) => {
+                    if (element.type == 'photo') {
+                        img = element.src || ''
+                    }
+                });
+            }
+        });
+
+        if (img == '') {
+            img = app.globalData.mediasUrl + '/reviews/photos/defaultImage2.jpg2'
+        }
+        return {
+            path: card.path,
+            title: card.title,
+            imageUrl: img
+        }
+    }
 })

@@ -365,9 +365,7 @@ Page({
         app.callApi({
             url: 'place/planningGoClean/?id=' + that.data.place.id,
             success() {
-                user.getUser(function (userData) {
-                    that.getPlace(that.data.place.id, userData.wechatId)
-                })
+                that.getPlace(Number(that.data.place.id))
             },
         })
     },
@@ -624,12 +622,12 @@ Page({
                 user: userData,
                 customBar: app.globalData.CustomBar
             })
-            that.getPlace(options.id)
+            that.getPlace(Number(options.id))
         })
 
         if (typeof options.cardId != 'undefined') {
             that.setData({
-                cardId: parseInt(options.cardId) // Fix: Convert options.cardId to number
+                cardId: parseInt(options.cardId || '0') // Fix: Convert options.cardId to number
             })
         }
 
@@ -678,34 +676,10 @@ Page({
      * 页面上拉触底事件的处理函数
      */
     onReachBottom() { },
-    shareFn() {
-        var that = this
-        var path = app.getPath()
-        var title = that.data.place.title
-        var imageUrl = that.data.place.medias[0].src
-
-
-        path = that.data.shareCard.path
-        if (that.data.shareCard.title != '') {
-            title = that.data.shareCard.title
-        }
-        imageUrl = that.data.shareCard.image
-
-        //reset the sharing card
-        that.setData({
-            shareCard: { path: '', title: '', image: '' }
-        })
-
-        return {
-            title,
-            path,
-            imageUrl
-        }
-    },
     onShareAppMessage() {
-        return this.shareFn()
+        return app.share()
     },
     onShareTimeline() {
-        return this.shareFn()
+        return app.share()
     }
 })

@@ -3,7 +3,7 @@
 <login display="{{login}}" content="LOGIN_ACCESS_WALLET" />
 <view class="loading" wx:if="{{ticket.id == null}}">
     <view class="separator"></view>
-    <image src="/pictures/loading.svg"></image>
+    <image src="/pictures/loading.svg" class="loading"></image>
 </view>
 <view class="container" wx:else>
     <oa-follow show="{{showOAFollow}}"></oa-follow>
@@ -53,7 +53,7 @@
     <bulle>
         <event art="{{ticket.event}}"></event>
     </bulle>
-    <bulle title1="TICKET_YOUR_TICKETS" title2="TICKET_P_CLICK_OPEN_P" wx:if="{{tickets.length > 0}}">
+    <bulle title1="TICKET_YOUR_TICKETS" title2="TICKET_P_CLICK_OPEN_P" wx:if="{{nb_user_ticket}}">
         <view class="grid col-3 grid-square padding-top">
             <view class="bg-img" style="background-image: url({{item.qrcode}});" wx:for="{{tickets}}" wx:key="*this" bindtap="showQr" data-index="{{index}}">
                 <ln class="cu-tag badge {{item.status == 1?'green':'red'}}" key="{{item.status == 1?'Good':(item.status == '-3')?'Refund':'Used'}}"></ln>
@@ -61,7 +61,7 @@
             </view>
         </view>
     </bulle>
-    <bulle wx:for="{{ticket.matrices}}" wx:key="mid" title1="{{item.title}}" wx:if="{{item.canAdd || item.nb > 0}}">
+    <bulle wx:for="{{ticket.matrices}}" wx:key="mid" title1="{{item.title}}" wx:if="{{(item.canAdd || item.nb > 0) && !(ticket.left <= 0 && ticket.left != -1) && !(ticket.uniq && nb_user_ticket)}}">
         <view class="cu-list menu text-grey">
             <view class="cu-item" wx:if="{{item.conditions}}">
                 <text class="padding-bottom-sm">{{item.conditions}}</text>
@@ -76,11 +76,12 @@
             </view>
             <view class="cu-item" wx:if="{{item.quantity > 0}}">
                 <ln key="TICKET_QUANTITY"></ln>
-                <ln wx:if="{{ticket.left == 0}}" key="TICKET_SOLD_OUT"></ln>
+                <ln wx:if="{{ticket.left <= 0 && ticket.left != -1}}" key="TICKET_SOLD_OUT"></ln>
                 <text wx:else>{{item.left}}</text>
             </view>
             <view wx:if="{{item.status}}" class="cu-item text-center justify-center">
-                <view class="addLess">
+                <ln wx:if="{{ticket.left <= 0 && ticket.left != -1}}" key="TICKET_SOLD_OUT"></ln>
+                <view class="addLess" wx:else>
                     <button class="cu-btn {{item.nb >0?'lines-blue':''}}" bindtap="lessNb" data-index="{{index}}">
                         -
                     </button>
@@ -92,12 +93,12 @@
             </view>
         </view>
     </bulle>
-    <bulle wx:if="{{ticket.left <= 0}}">
+    <bulle wx:if="{{ticket.left <= 0 && ticket.left != -1 || (ticket.uniq && nb_user_ticket)}}">
         <view class="content padding text-justify">
             <ln key="TICKET_SOLD_OUT"></ln>
         </view>
     </bulle>
-    <bulle title1="Purshase your tickets now" wx:else>
+    <bulle wx:else title1="Purshase your tickets now" wx:else>
         <view class="cu-list menu text-grey">
             <view class="cu-item">Total: ¥{{total}}</view>
             <view class="cu-item justify-center" bindtap="buy">

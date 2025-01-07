@@ -77,6 +77,11 @@ Component({
 				})
 			}
 		},
+		hideModal() {
+			this.setData({
+				showShareMenu: false
+			})
+		}
 
 	},
 	ready() {

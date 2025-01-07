@@ -7,8 +7,8 @@
 </cu-custom>
 <menu></menu>
 <loading show="{{showLoading}}"></loading>
-<view wx:if="{{loading}}" class="loading">
-    <image src="/pictures/loading.svg"></image>
+<view wx:if="{{loading}}">
+    <image src="/pictures/loading.svg" class="loading"></image>
 </view>
 <view wx:else>
     <view class="container container-index">

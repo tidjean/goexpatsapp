@@ -11,7 +11,7 @@
 </scroll-view>
 <view class="loading" wx:if="{{ !banners }}">
     <view class="separator"></view>
-    <image src="/pictures/loading.svg"></image>
+    <image src="/pictures/loading.svg" class="loading"></image>
 </view>
 <view class="" wx:else>
     <view class="cu-list menu">

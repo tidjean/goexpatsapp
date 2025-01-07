@@ -29,7 +29,7 @@
 
 <view class="loading" wx:if="{{ classified == null }}">
     <view class="separator"></view>
-    <image src="/pictures/loading.svg"></image>
+    <image src="/pictures/loading.svg" class="loading"></image>
 </view>
 <view class="cont_classified" wx:else bindtouchstart="checkNotification">
     <login display="{{login}}" content="Please login to be abble to make purchases." quit />

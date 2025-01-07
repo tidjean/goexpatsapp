@@ -389,6 +389,7 @@ declare namespace WechatMiniprogram.App {
         logShare: (path: any, moment: any) => void
         onLoad: (redirectApi?: boolean) => void
         apiCall: (data: any, noUser?: boolean) => void
+        share: () => void
     }
 
     type Instance<T extends IAnyObject> = Option & T

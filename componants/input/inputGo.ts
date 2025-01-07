@@ -45,6 +45,11 @@ Component({
         touchToFocus() {
             //focus on the child element input
             this.selectComponent('.cu-input').focus()
+        },
+        removePlaceHolder(){
+            this.setData({
+                ShowPlaceHolder: false
+            })
         }
     },
     ready() {

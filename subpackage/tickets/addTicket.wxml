@@ -61,7 +61,7 @@
             </input-go>
             <input-go wx:if="{{!calendar}}" placeholder="{{ln.TICKET_WRITE_HERE}}" value="{{item.conditions}}" bind:change="onChangeMatrix" data-field="conditions" data-index="{{index}}" mandatory textarea></input-go>
             <input-go type="number" placeholder="{{ln.TICKET_QTY_TOTAL}}" value="{{item.quantity}}" bind:change="onChangeMatrix" data-field="quantity" data-index="{{index}}" wx:if="{{ticket.matrices.length > 1}}"></input-go>
-            <input-go wx:if="{{ticket.matrices.length > 1}}" placeholder="{{ln.TICKET_INPUT_EXPIRE_DATE}}" value="{{item.expire}}" bindtap="openCalendar" data-index="{{index}}" data-icone="calendar" mandatory disable></input-go>
+            <input-go wx:if="{{ticket.matrices.length > 1}}" placeholder="{{ln.TICKET_INPUT_EXPIRE_DATE}}" value="{{item.expire}}" bindtap="openCalendar" data-index="{{index}}" data-icone="calendar" disable></input-go>
             <input-go type="number" placeholder="{{ln.TICKET_PRICE}}" value="{{item.price}}" bind:change="onChangeMatrix" data-field="price" data-index="{{index}}" mandatory></input-go>
         </bulle>
         <view class="btn-area text-center margin-bottom">

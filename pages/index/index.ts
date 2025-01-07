@@ -154,7 +154,6 @@ Page({
         app.onLoad()
         var api = wx.getStorageSync('api')
 
-
         //#region privacy
         wx.getPrivacySetting({
             success: res => {

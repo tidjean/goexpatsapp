@@ -5,7 +5,7 @@
 
 <view class="loading" wx:if="{{ !entries }}">
 	<view class="separator"></view>
-	<image src="/pictures/loading.svg"></image>
+	<image src="/pictures/loading.svg" class="loading"></image>
 </view>
 
 <view class="container" wx:else>

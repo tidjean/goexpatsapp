@@ -386,51 +386,13 @@ Page({
     onReachBottom() {
 
     },
-
-    shareFn() {
-        var that = this
-        var title = this.data.classified.title
-        var path = app.getPath()
-
-        if (this.data.classified.jr_typeclas == 'second-hand-sales') {
-            if (this.data.classified.isCharity) {
-                title = "Charity sale: \"" + title + "\""
-            } else {
-                title = "Sale: \"" + title + "\""
-            }
-        }
-        var imageUrl = that.data.classified.medias[0].src
-
-        if (that.data.shareCard != '' && that.data.shareCard != null) {
-            path = that.data.shareCard.path
-            if (that.data.shareCard.title != '') {
-                title = that.data.shareCard.title
-            }
-            imageUrl = that.data.shareCard.image
-        }
-
-        //reset the sharing card
-        that.setData({
-            shareCard: null
-        })
-
-        return {
-            title,
-            path,
-            imageUrl
-        }
-    },
     /**
      * 用户点击右上角分享
      */
     onShareAppMessage() {
-        var share = this.shareFn()
-        app.logShare(share.path, 0)
-        return share
+        return app.share()
     },
     onShareTimeline() {
-        var share = this.shareFn()
-        app.logShare(share.path, 1)
-        return share
+        return app.share()
     }
 })

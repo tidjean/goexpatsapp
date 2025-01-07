@@ -16,15 +16,16 @@ Page({
         matrix: false,
         showOAFollow: false,
         ln: {},
-        user: <User>{}
+        user: <User>{},
+        nb_user_ticket: 0
     },
     showQr(e: WechatMiniprogram.BaseEvent) {
         var that = this
         var index = e.currentTarget.dataset.index
-        if (that.data.tickets[index].status === true) {
+        if (that.data.tickets[index].status == 1) {
             var images = <string[]>[]
             that.data.tickets.forEach(ticket => {
-                if (ticket.status === true) {
+                if (ticket.status == 1) {
                     images.push(ticket.qrcode)
                 }
             });
@@ -177,8 +178,15 @@ Page({
             that.totalFn()
 
             ticketService.getUserTickets(ticket.id, tickets => {
+                var nb_user_ticket = 0
+                tickets.forEach((t:TicketDef) => {
+                    if (t.status != -3) {
+                        nb_user_ticket++
+                    }
+                });
                 that.setData({
-                    tickets
+                    tickets,
+                    nb_user_ticket
                 })
             })
         })
@@ -269,16 +277,7 @@ Page({
             total += nb * (matrix.price ?? 0)
 
             //set the class for the +
-             console.log(totalTicket, that.data.ticket.left, that.data.ticket.matrices[i].nb, that.data.ticket.matrices[i].left)
-             console.log(totalTicket == that.data.ticket.left) //totalTicket == that.data.ticket.left 
-             console.log(that.data.ticket.matrices[i].nb == (that.data.ticket.matrices[i].left)) //that.data.ticket.matrices[i].nb == (that.data.ticket.matrices[i].left
-             console.log(that.data.ticket.uniq == false)
-             console.log(totalTicket + myBoughtTicket == 0)
-
-             console.log(!(totalTicket == that.data.ticket.left || that.data.ticket.matrices[i].nb == (that.data.ticket.matrices[i].left ?? 0)))
-             console.log( (that.data.ticket.uniq === false || (totalTicket + myBoughtTicket == 0)))
-
-            that.data.ticket.matrices[i].canAdd =
+           that.data.ticket.matrices[i].canAdd =
                 (!(totalTicket == that.data.ticket.left || that.data.ticket.matrices[i].nb == (that.data.ticket.matrices[i].left ?? 0))) &&
                 (that.data.ticket.uniq === false || (totalTicket + myBoughtTicket == 0))
         });
@@ -376,6 +375,7 @@ Page({
         return {
             title: 'Wallet',
             path: '/subpackage/tickets/tickets' + '?api=' + api.api,
+            imageUrl: this.data.ticket.image
         }
     },
     onShareTimeline() {
@@ -383,6 +383,7 @@ Page({
         return {
             title: 'Wallet',
             path: '/subpackage/tickets/tickets' + '?api=' + api.api,
+            imageUrl: this.data.ticket.image
         }
     }
 })

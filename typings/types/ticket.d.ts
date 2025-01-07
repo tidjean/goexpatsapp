@@ -7,7 +7,7 @@ interface TicketDef {
     quantity: number,
     related_entry: number,
     uniq: boolean,
-    status: boolean,
+    status: number,
     qrcode: string,
     listing: { id: number },
     user?: User,
@@ -19,11 +19,11 @@ interface TicketDef {
         title: string,
         conditions: string,
         price?: number,
-        status: boolean,
+        status: number,
         expire: string,
         nb?: number,
         canAdd?: boolean,
-        left?: number
+        left?: number,
 
     }[],
     listTicket?: {

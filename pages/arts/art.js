@@ -295,44 +295,9 @@ Page({
      * 用户点击右上角分享
      */
     onShareAppMessage() {
-        var that = this
-        var path = app.getPath()
-        var title = that.data.article.title
-        var imageUrl = that.data.article.medias[0].src
-
-        if (that.data.shareCard != '' && that.data.shareCard != null) {
-            path = that.data.shareCard.path
-            if (that.data.shareCard.title != '') {
-                title = that.data.shareCard.title
-            }
-            imageUrl = that.data.shareCard.image
-        }
-
-        //reset the sharing card
-        that.setData({
-            shareCard: null
-        })
-
-        //log the share
-        app.logShare(path, 0)
-
-        return {
-            title,
-            path,
-            imageUrl
-        }
+        return app.share()
     },
     onShareTimeline() {
-        var path = app.getPath()
-        //log the share
-        app.logShare(path, 1)
-
-        return {
-            path,
-            title: this.data.article.title,
-            imageUrl: this.data.article.medias[0],
-            success(res) { },
-            fail(res) { }
-        }
+        return app.share()
     }
 })

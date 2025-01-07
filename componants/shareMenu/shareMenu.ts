@@ -1,6 +1,7 @@
-const app = getApp()
-var userService = require('../../services/userService')
+import * as userService from '../../services/userService'
+import * as mediaService from '../../services/mediaService'
 
+const app = getApp<IAppOption>()
 Component({
     /**
      * Component properties
@@ -22,6 +23,10 @@ Component({
                 isListing: false,
                 lid: 0,
             }
+        },
+        isCard: {
+            type: Boolean,
+            default: false
         }
     },
 
@@ -60,7 +65,7 @@ Component({
                 data: {
                     path: that.data.card.path
                 },
-                success(res) {
+                success(res: any) {
                     app.loading(false)
                     wx.previewImage({
                         urls: [res.data.url],
@@ -74,7 +79,7 @@ Component({
             wx.showModal({
                 cancelText: 'Close',
                 confirmText: 'Copy',
-                content: path + ' - appId:' + app.globalData.appId,
+                content: path,
                 showCancel: true,
                 title: 'Link',
                 success(res) {
@@ -86,7 +91,7 @@ Component({
         },
         copyLink() {
             wx.setClipboardData({
-                data: this.data.card.path + ' - appId:' + app.globalData.appId,
+                data: this.data.card.path,
             })
             wx.showToast({
                 title: 'Copied.',
@@ -94,31 +99,31 @@ Component({
                 duration: 2000
             })
         },
-        share(img) {
-            var that = this
-            var page = getCurrentPages()[getCurrentPages().length - 1]
-            var img = ''
-            that.data.card.medias.forEach((element, i) => {
-                if (element.type == 'photo') {
-                    img = that.data.card.medias[i].src
-                }
-            });
+        // share() {
+        //     var that = this
+        //     var page = getCurrentPages()[getCurrentPages().length - 1]
+        //     var img = ''
+        //     that.data.card.medias.forEach((element: any, i:number) => {
+        //         if (element.type == 'photo') {
+        //             img = that.data.card.medias[i].src
+        //         }
+        //     });
 
-            if (img == '') {
-                img = app.globalData.urlApi + '/api//dist/pictures/defaultPicture.png'
-            }
-            page.setData({
-                shareCard: {
-                    path: that.data.card.path,
-                    title: that.data.card.title,
-                    image: img
-                }
-            })
+        //     if (img == '') {
+        //         img = app.globalData.urlApi + '/api//dist/pictures/defaultPicture.png'
+        //     }
+        //     page.setData({
+        //         shareCard: {
+        //             path: that.data.card.path,
+        //             title: that.data.card.title,
+        //             image: img
+        //         }
+        //     })
 
-            this.setData({
-                modalShare: true
-            })
-        },
+        //     this.setData({
+        //         modalShare: true
+        //     })
+        // },
         shareNewImage() {
             var that = this
             wx.chooseMedia({
@@ -127,7 +132,6 @@ Component({
                 sizeType: ['original', 'compressed'],
                 sourceType: ['album'],
                 success: (file) => {
-                    var mediaService = require('../../services/mediaService.js')
                     var src = file.tempFiles[0].tempFilePath
 
                     mediaService.addOneMedia(0, 0, 'listing', src, 'photo', (res) => {
