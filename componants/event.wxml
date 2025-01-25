@@ -61,8 +61,8 @@
 						<view>{{art.date2}}</view>
 					</view>
 				</view>
-                <button class="cu-btn cuIcon-share margin-left-sm text-blue control" catchtap="share">
-                </button>
+                <!-- <button class="cu-btn cuIcon-share margin-left-sm text-blue control" catchtap="share">
+                </button> -->
 			</view>
 		</view>
 	</view>

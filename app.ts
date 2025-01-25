@@ -570,6 +570,7 @@ App<IAppOption>({
         var page = getCurrentPages()[getCurrentPages().length - 1]
         var img = ''
         var card = { medias: [] as MediaDef[], path: '', title: '' }
+
         Object.keys(page.data).forEach(key => {
             const prop = page.data[key];
             if (prop && typeof prop === 'object' && Array.isArray(prop.medias)) {
@@ -578,14 +579,19 @@ App<IAppOption>({
                         img = element.src || ''
                     }
                 });
+
+                //test if prop is title
+                card.title = prop.title
             }
+
         });
 
         if (img == '') {
             img = app.globalData.mediasUrl + '/reviews/photos/defaultImage2.jpg2'
         }
+
         return {
-            path: card.path,
+            path: app.getPath(),
             title: card.title,
             imageUrl: img
         }

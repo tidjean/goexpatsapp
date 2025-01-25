@@ -27,8 +27,8 @@
 							<text class="cuIcon-messagefill margin-lr-xs text-green" wx:if="{{art.reviews > 0}}">
 								<text class="text-gray">{{art.reviews}}</text>
 							</text>
-							<button class="cu-btn cuIcon-share margin-left-sm text-blue control" catchtap="share">
-							</button>
+							<!-- <button class="cu-btn cuIcon-share margin-left-sm text-blue control" catchtap="share">
+							</button> -->
 						</view>
 					</view>
 				</view>

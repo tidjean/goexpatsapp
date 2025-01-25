@@ -1,4 +1,4 @@
-var messageService = require('../../services/messageService.js')
+var messageService = require('../messageService.js')
 var listingService = require('../../services/listingService.js')
 var user = require('../../services/userService')
 const languageService = require('../../services/languageService.js')
