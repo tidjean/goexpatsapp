@@ -1,10 +1,9 @@
 const app = getApp<IAppOption>()
 
-import * as galleryService from '../galleryService';
-import * as listingService from '../../services/listingService';
-import * as userService from '../../services/userService';
-import * as messageService from '../../subpackage/messageService'
-import * as echarts from '../../ec-canvas/echarts'
+import * as galleryService from '../galleryService'
+import * as listingService from '../../services/listingService'
+import * as userService from '../../services/userService'
+import * as messageService from '../../services/messageService'
 
 let chart: any
 
@@ -246,53 +245,6 @@ Page({
             })
         }
     },
-
-    initChart(canvas: any, width: number, height: number, dpr: number) {
-        chart = echarts.init(canvas, null, {
-            width: width,
-            height: height,
-            devicePixelRatio: dpr // new
-        });
-        canvas.setChart(chart);
-
-        var option = {
-            title: {
-                text: 'Views available',
-                left: 'center'
-            },
-            color: ["#37A2DA"],
-            grid: {
-                containLabel: true
-            },
-            tooltip: {
-                show: true,
-                trigger: 'axis'
-            },
-            xAxis: {
-                type: 'category',
-                boundaryGap: false,
-                data: [1, 1, 1]
-            },
-            yAxis: {
-                x: 'center',
-                type: 'value',
-                splitLine: {
-                    lineStyle: {
-                        type: 'dashed'
-                    }
-                }
-            },
-            series: [{
-                name: 'NB views',
-                type: 'line',
-                smooth: true,
-                data: [1, 2, 1]
-            }]
-        };
-
-        chart.setOption(option)
-        return chart;
-    },
     hireDesigner() {
         messageService.sendMessage(app.globalData.support, "Hello, I would like to know more about design service for a banner", () => {
             app.navigate2({
@@ -326,11 +278,11 @@ Page({
         var a = that.data.a
         a.package = 1000
 
-        that.setData({
-            ec: {
-                onInit: that.initChart
-            }
-        })
+        // that.setData({
+        //     ec: {
+        //         onInit: that.initChart
+        //     }
+        // })
         userService.getUser(userData => {
             var isAdmin = userData.isAdmin
 

@@ -1,7 +1,6 @@
 var galleryService = require('../galleryService')
 var userService = require('../../services/userService')
 var listingService = require('../../services/listingService.js')
-// var messageService = require('../../subpackage/messageService')
 
 import * as echarts from '../ec-canvas/echarts'
 var app = getApp()
