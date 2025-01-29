@@ -10,7 +10,7 @@ import * as l from "../../services/languageService";
 const app = getApp<IAppOption>()
 
 Page({
-    editorCtx: <WechatMiniprogram.IAnyObject>{},
+    editorCtx: <WechatMiniprogram.AnyObject>{},
     /**
      * 页面的初始数据
      */

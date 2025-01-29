@@ -16,6 +16,6 @@ export declare function groupSetData(context: WechatMiniprogram.Component.Trivia
 export declare function toPromise(promiseLike: Promise<unknown> | unknown): Promise<unknown>;
 export declare function addNumber(num1: any, num2: any): number;
 export declare const clamp: (num: any, min: any, max: any) => number;
-export declare function getCurrentPage<T>(): T & WechatMiniprogram.OptionalInterface<WechatMiniprogram.Page.ILifetime> & WechatMiniprogram.Page.InstanceProperties & WechatMiniprogram.Page.InstanceMethods<WechatMiniprogram.IAnyObject> & WechatMiniprogram.Page.Data<WechatMiniprogram.IAnyObject> & WechatMiniprogram.IAnyObject;
+export declare function getCurrentPage<T>(): T & WechatMiniprogram.OptionalInterface<WechatMiniprogram.Page.ILifetime> & WechatMiniprogram.Page.InstanceProperties & WechatMiniprogram.Page.InstanceMethods<WechatMiniprogram.AnyObject> & WechatMiniprogram.Page.Data<WechatMiniprogram.AnyObject> & WechatMiniprogram.AnyObject;
 export declare const isPC: boolean;
 export declare const isWxWork: boolean;

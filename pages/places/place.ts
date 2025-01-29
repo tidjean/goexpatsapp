@@ -76,11 +76,14 @@ Page({
     showmap() {
         var that = this
         wx.openLocation({
-            latitude: that.data.place.jr_latitude,
-            longitude: that.data.place.jr_longitude,
+            latitude: Number(that.data.place.jr_latitude),
+            longitude: Number(that.data.place.jr_longitude),
             scale: 28,
             name: that.data.place.jr_englishname,
             address: that.data.place.jr_localaddress,
+            complete(res) {
+                console.log(res)
+            }
         })
     },
     makecall() {

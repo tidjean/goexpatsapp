@@ -7,7 +7,7 @@ var conf = {
     "imagePath": "medias/",
     "development": dev,
     "support": 7972,
-    "version": "5.8.14",
+    "version": "5.8.15",
     "subscription": {
         "accept": "uEtZ4sTG1piGmC5LoDESjNQ5Ap2PcKKyPJG1lvn8YJM",
         "reject": "6g2nuqtmnbXNQ4kJGtKVuVKM8NV2mjsmZ9yaBz-xI7g",

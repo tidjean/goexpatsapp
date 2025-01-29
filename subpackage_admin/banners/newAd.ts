@@ -3,8 +3,8 @@ const app = getApp<IAppOption>()
 import * as galleryService from '../galleryService';
 import * as listingService from '../../services/listingService';
 import * as userService from '../../services/userService';
-import * as messageService from '../../subpackage/messageService';
-import * as echarts from '../../subpackage_admin/ec-canvas/echarts';
+import * as messageService from '../../subpackage/messageService'
+import * as echarts from '../../ec-canvas/echarts'
 
 let chart: any
 

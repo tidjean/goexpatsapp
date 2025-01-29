@@ -1,18 +1,26 @@
 import * as jConf from './appConfigLocal';
 import * as l from "./services/languageService";
 import * as userService from './services/userService';
+import * as messageService from './services/messageService';
 
 //app.ts
 
 App<IAppOption>({
     globalData: {
-        subscription: {},
+        StatusBar: 0,
+        Custom: {},
+        CustomBar: 0,
+        askUserFirst: false,
+        urlApi: '',
         session: '',
-        currentApi: {},
+        mediasUrl: '',
+        askedLn: false,
+        subscription: {},
+        currentApi: '',
         support: ''
     },
 
-    onLaunch(l) {
+    onLaunch() {
         //load the cloud
         // wx.cloud.init({
         //     env: 'cloud1-5g21jdhja55d9a7c'
@@ -21,7 +29,7 @@ App<IAppOption>({
         if (wx.canIUse('getUpdateManager')) {
             const updateManager = wx.getUpdateManager()
             if (typeof updateManager != 'undefined') {
-                updateManager.onCheckForUpdate(function (res) {
+                updateManager.onCheckForUpdate(function (res: any) {
                     if (res.hasUpdate) {
                         updateManager.onUpdateReady(function () {
                             wx.showModal({
@@ -29,7 +37,7 @@ App<IAppOption>({
                                 content: 'Update the app to get the last functionalities',
                                 showCancel: false,
                                 confirmText: "OK",
-                                success(res) {
+                                success(res:any) {
                                     if (res.confirm) {
                                         updateManager.applyUpdate()
                                     }
@@ -44,7 +52,7 @@ App<IAppOption>({
 
         setTimeout(() => {
             wx.getSystemInfo({
-                success: e => {
+                success: (e: WechatMiniprogram.SystemInfo) => {
                     this.globalData.StatusBar = e.statusBarHeight
                     let capsule = wx.getMenuButtonBoundingClientRect()
                     if (capsule) {
@@ -85,7 +93,7 @@ App<IAppOption>({
 
         wx.request({
             url: this.globalData.urlApi + 'content/getLanguageHash/?ln=en',
-            success(res) {
+            success(res: WechatMiniprogram.RequestSuccessCallbackResult) {
                 const data = typeof res.data === 'string' ? JSON.parse(res.data) : res.data;
                 if (data.obj.hash != wx.getStorageSync('ln_hash')) {
                     wx.setStorageSync('ln_hash', data.obj.hash)
@@ -130,7 +138,7 @@ App<IAppOption>({
         }, 100);
     },
 
-    onPageNotFound(res) {
+    onPageNotFound(res: any) {
         var url = ''
         switch (res.path) {
             case 'subpackage/reviews/review_post':
@@ -157,13 +165,15 @@ App<IAppOption>({
         })
     },
 
-    ln(key, fnExec: (str: string) => void, params: string[][] = []) {
+    ln(key: string | { [key: string]: string; } | string[], fnExec: (str: string) => void, params: any[] = []) {
         l._t(key, (_r: string) => fnExec(_r), params);
     },
 
     //call api
-    callApi(data, noUser = false) {
-        var app = getApp()
+    callApi(data: any, noUser = false) {
+        const app = getApp<IAppOption>()
+
+        // var app = getApp()
         var base = app.globalData.urlApi
         var api = wx.getStorageSync('api')
         if (api == null) {
@@ -595,5 +605,8 @@ App<IAppOption>({
             title: card.title,
             imageUrl: img
         }
+    },
+    sendMessage(uid: any, message: string, fnExec = function (_r: any) { }) {
+        messageService.sendMessage(uid, message, fnExec)
     }
 })

@@ -16,6 +16,8 @@
         "noUnusedParameters": true,
         "strict": true,
         "strictPropertyInitialization": true,
+        "diagnostics": true, // Enable diagnostic logging
+        "traceResolution": true, // Enable module resolution tracing
         "lib": [
             "ES2020"
         ],

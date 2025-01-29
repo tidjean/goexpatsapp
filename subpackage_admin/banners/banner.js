@@ -1,6 +1,8 @@
-var galleryService = require('../../services/galleryService')
+var galleryService = require('../galleryService')
 var userService = require('../../services/userService')
 var listingService = require('../../services/listingService.js')
+// var messageService = require('../../subpackage/messageService')
+
 import * as echarts from '../ec-canvas/echarts'
 var app = getApp()
 let chart
@@ -287,8 +289,7 @@ Page({
     },
 
     hireDesigner() {
-        var messageService = require('../../services/messageService.js')
-        messageService.sendMessage(app.globalData.support, "Hello, I would like to know more about design service for a banner", () => {
+        app.sendMessage(app.globalData.support, "Hello, I would like to know more about design service for a banner", () => {
             app.navigate2({
                 url: '/subpackage/messages/message?uid=' + app.globalData.support
             })

@@ -1,6 +1,7 @@
 var classifiedService = require('../../services/classifiedService.js')
 var user = require('../../services/userService')
 var messageService = require('../../services/messageService.js')
+
 var app = getApp()
 
 
