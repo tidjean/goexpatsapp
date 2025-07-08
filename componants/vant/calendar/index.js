@@ -1,14 +1,19 @@
-import { VantComponent } from '../common/component';
-import { ROW_HEIGHT, getPrevDay, getNextDay, getToday, compareDay, copyDates, calcDateNum, formatMonthTitle, compareMonth, getMonths, getDayByOffset, } from './utils';
-import Toast from '../toast/toast';
-import { requestAnimationFrame } from '../common/utils';
-const initialMinDate = getToday().getTime();
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const component_2 = require("../common/component");
+const utils_1 = require("./utils");
+const toast_1 = __importDefault(require("../toast/toast"));
+const utils_2 = require("../common/utils");
+const initialMinDate = (0, utils_1.getToday)().getTime();
 const initialMaxDate = (() => {
-    const now = getToday();
+    const now = (0, utils_1.getToday)();
     return new Date(now.getFullYear(), now.getMonth() + 6, now.getDate()).getTime();
 })();
 const getTime = (date) => date instanceof Date ? date.getTime() : date;
-VantComponent({
+(0, component_2.VantComponent)({
     props: {
         title: {
             type: String,
@@ -40,7 +45,7 @@ VantComponent({
         },
         defaultDate: {
             type: null,
-            value: getToday().getTime(),
+            value: (0, utils_1.getToday)().getTime(),
             observer(val) {
                 this.setData({ currentDate: val });
                 this.scrollIntoView();
@@ -66,7 +71,7 @@ VantComponent({
         },
         rowHeight: {
             type: null,
-            value: ROW_HEIGHT,
+            value: utils_1.ROW_HEIGHT,
         },
         round: {
             type: Boolean,
@@ -159,18 +164,17 @@ VantComponent({
             contentObserver.relativeTo('.van-calendar__body');
             contentObserver.observe('.month', (res) => {
                 if (res.boundingClientRect.top <= res.relativeRect.top) {
-                    // @ts-ignore
-                    this.setData({ subtitle: formatMonthTitle(res.dataset.date) });
+                    this.setData({ subtitle: (0, utils_1.formatMonthTitle)(res.dataset.date) });
                 }
             });
         },
         limitDateRange(date, minDate = null, maxDate = null) {
             minDate = minDate || this.data.minDate;
             maxDate = maxDate || this.data.maxDate;
-            if (compareDay(date, minDate) === -1) {
+            if ((0, utils_1.compareDay)(date, minDate) === -1) {
                 return minDate;
             }
-            if (compareDay(date, maxDate) === 1) {
+            if ((0, utils_1.compareDay)(date, maxDate) === 1) {
                 return maxDate;
             }
             return date;
@@ -179,16 +183,16 @@ VantComponent({
             const { type, minDate, maxDate, allowSameDay } = this.data;
             if (!defaultDate)
                 return [];
-            const now = getToday().getTime();
+            const now = (0, utils_1.getToday)().getTime();
             if (type === 'range') {
                 if (!Array.isArray(defaultDate)) {
                     defaultDate = [];
                 }
                 const [startDay, endDay] = defaultDate || [];
                 const startDate = getTime(startDay || now);
-                const start = this.limitDateRange(startDate, minDate, allowSameDay ? startDate : getPrevDay(new Date(maxDate)).getTime());
+                const start = this.limitDateRange(startDate, minDate, allowSameDay ? startDate : (0, utils_1.getPrevDay)(new Date(maxDate)).getTime());
                 const date = getTime(endDay || now);
-                const end = this.limitDateRange(date, allowSameDay ? date : getNextDay(new Date(minDate)).getTime());
+                const end = this.limitDateRange(date, allowSameDay ? date : (0, utils_1.getNextDay)(new Date(minDate)).getTime());
                 return [start, end];
             }
             if (type === 'multiple') {
@@ -203,19 +207,18 @@ VantComponent({
             return this.limitDateRange(defaultDate);
         },
         scrollIntoView() {
-            requestAnimationFrame(() => {
+            (0, utils_2.requestAnimationFrame)(() => {
                 const { currentDate, type, show, poppable, minDate, maxDate } = this.data;
                 if (!currentDate)
                     return;
-                // @ts-ignore
                 const targetDate = type === 'single' ? currentDate : currentDate[0];
                 const displayed = show || !poppable;
                 if (!targetDate || !displayed) {
                     return;
                 }
-                const months = getMonths(minDate, maxDate);
+                const months = (0, utils_1.getMonths)(minDate, maxDate);
                 months.some((month, index) => {
-                    if (compareMonth(month, targetDate) === 0) {
+                    if ((0, utils_1.compareMonth)(month, targetDate) === 0) {
                         this.setData({ scrollIntoView: `month${index}` });
                         return true;
                     }
@@ -242,10 +245,9 @@ VantComponent({
             let { date } = event.detail;
             const { type, currentDate, allowSameDay } = this.data;
             if (type === 'range') {
-                // @ts-ignore
                 const [startDay, endDay] = currentDate;
                 if (startDay && !endDay) {
-                    const compareToStart = compareDay(date, startDay);
+                    const compareToStart = (0, utils_1.compareDay)(date, startDay);
                     if (compareToStart === 1) {
                         const { days } = this.selectComponent('.month').data;
                         days.some((day, index) => {
@@ -272,22 +274,19 @@ VantComponent({
             }
             else if (type === 'multiple') {
                 let selectedIndex;
-                // @ts-ignore
                 const selected = currentDate.some((dateItem, index) => {
-                    const equal = compareDay(dateItem, date) === 0;
+                    const equal = (0, utils_1.compareDay)(dateItem, date) === 0;
                     if (equal) {
                         selectedIndex = index;
                     }
                     return equal;
                 });
                 if (selected) {
-                    // @ts-ignore
                     const cancelDate = currentDate.splice(selectedIndex, 1);
                     this.setData({ currentDate });
                     this.unselect(cancelDate);
                 }
                 else {
-                    // @ts-ignore
                     this.select([...currentDate, date]);
                 }
             }
@@ -298,18 +297,17 @@ VantComponent({
         unselect(dateArray) {
             const date = dateArray[0];
             if (date) {
-                this.$emit('unselect', copyDates(date));
+                this.$emit('unselect', (0, utils_1.copyDates)(date));
             }
         },
         select(date, complete) {
             if (complete && this.data.type === 'range') {
                 const valid = this.checkRange(date);
                 if (!valid) {
-                    // auto selected to max range if showConfirm
                     if (this.data.showConfirm) {
                         this.emit([
                             date[0],
-                            getDayByOffset(date[0], this.data.maxRange - 1),
+                            (0, utils_1.getDayByOffset)(date[0], this.data.maxRange - 1),
                         ]);
                     }
                     else {
@@ -327,13 +325,13 @@ VantComponent({
             this.setData({
                 currentDate: Array.isArray(date) ? date.map(getTime) : getTime(date),
             });
-            this.$emit('select', copyDates(date));
+            this.$emit('select', (0, utils_1.copyDates)(date));
         },
         checkRange(date) {
             const { maxRange, rangePrompt, showRangePrompt } = this.data;
-            if (maxRange && calcDateNum(date) > maxRange) {
+            if (maxRange && (0, utils_1.calcDateNum)(date) > maxRange) {
                 if (showRangePrompt) {
-                    Toast({
+                    (0, toast_1.default)({
                         context: this,
                         message: rangePrompt || `选择天数不能超过 ${maxRange} 天`,
                     });
@@ -349,8 +347,7 @@ VantComponent({
                 return;
             }
             wx.nextTick(() => {
-                // @ts-ignore
-                this.$emit('confirm', copyDates(this.data.currentDate));
+                this.$emit('confirm', (0, utils_1.copyDates)(this.data.currentDate));
             });
         },
         onClickSubtitle(event) {

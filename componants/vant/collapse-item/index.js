@@ -1,9 +1,11 @@
-import { VantComponent } from '../common/component';
-import { useParent } from '../common/relation';
-import { setContentAnimate } from './animate';
-VantComponent({
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const component_2 = require("../common/component");
+const relation_2 = require("../common/relation");
+const animate_1 = require("./animate");
+(0, component_2.VantComponent)({
     classes: ['title-class', 'content-class'],
-    relation: useParent('collapse'),
+    relation: (0, relation_2.useParent)('collapse'),
     props: {
         size: String,
         name: null,
@@ -43,7 +45,7 @@ VantComponent({
                 ? value === currentName
                 : (value || []).some((name) => name === currentName);
             if (expanded !== this.data.expanded) {
-                setContentAnimate(this, expanded, this.mounted);
+                (0, animate_1.setContentAnimate)(this, expanded, this.mounted);
             }
             this.setData({ index, expanded });
         },

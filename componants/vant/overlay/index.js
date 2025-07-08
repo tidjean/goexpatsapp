@@ -1,5 +1,7 @@
-import { VantComponent } from '../common/component';
-VantComponent({
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const component_2 = require("../common/component");
+(0, component_2.VantComponent)({
     props: {
         show: Boolean,
         customStyle: String,
@@ -24,7 +26,6 @@ VantComponent({
         onClick() {
             this.$emit('click');
         },
-        // for prevent touchmove
         noop() { },
     },
 });

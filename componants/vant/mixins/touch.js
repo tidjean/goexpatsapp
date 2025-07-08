@@ -1,4 +1,6 @@
-// @ts-nocheck
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.touch = void 0;
 const MIN_DISTANCE = 10;
 function getDirection(x, y) {
     if (x > y && x > MIN_DISTANCE) {
@@ -9,7 +11,7 @@ function getDirection(x, y) {
     }
     return '';
 }
-export const touch = Behavior({
+exports.touch = Behavior({
     methods: {
         resetTouchStatus() {
             this.direction = '';

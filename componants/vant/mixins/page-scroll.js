@@ -1,24 +1,26 @@
-import { isFunction } from '../common/validator';
-import { getCurrentPage, isDef } from '../common/utils';
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.pageScrollMixin = pageScrollMixin;
+const validator_1 = require("../common/validator");
+const utils_1 = require("../common/utils");
 function onPageScroll(event) {
-    const { vanPageScroller = [] } = getCurrentPage();
+    const { vanPageScroller = [] } = (0, utils_1.getCurrentPage)();
     vanPageScroller.forEach((scroller) => {
         if (typeof scroller === 'function') {
-            // @ts-ignore
             scroller(event);
         }
     });
 }
-export function pageScrollMixin(scroller) {
+function pageScrollMixin(scroller) {
     return Behavior({
         attached() {
-            const page = getCurrentPage();
-            if (!isDef(page)) {
+            const page = (0, utils_1.getCurrentPage)();
+            if (!(0, utils_1.isDef)(page)) {
                 return;
             }
             const _scroller = scroller.bind(this);
             const { vanPageScroller = [] } = page;
-            if (isFunction(page.onPageScroll) && page.onPageScroll !== onPageScroll) {
+            if ((0, validator_1.isFunction)(page.onPageScroll) && page.onPageScroll !== onPageScroll) {
                 vanPageScroller.push(page.onPageScroll.bind(page));
             }
             vanPageScroller.push(_scroller);
@@ -27,8 +29,8 @@ export function pageScrollMixin(scroller) {
             this._scroller = _scroller;
         },
         detached() {
-            const page = getCurrentPage();
-            if (!isDef(page) || !isDef(page.vanPageScroller)) {
+            const page = (0, utils_1.getCurrentPage)();
+            if (!(0, utils_1.isDef)(page) || !(0, utils_1.isDef)(page.vanPageScroller)) {
                 return;
             }
             const { vanPageScroller } = page;

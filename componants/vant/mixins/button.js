@@ -1,5 +1,8 @@
-import { canIUseGetUserProfile } from '../common/version';
-export const button = Behavior({
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.button = void 0;
+const version_1 = require("../common/version");
+exports.button = Behavior({
     externalClasses: ['hover-class'],
     properties: {
         id: String,
@@ -17,7 +20,7 @@ export const button = Behavior({
         getUserProfileDesc: String,
     },
     data: {
-        canIUseGetUserProfile: canIUseGetUserProfile(),
+        canIUseGetUserProfile: (0, version_1.canIUseGetUserProfile)(),
     },
     methods: {
         onGetUserInfo(event) {

@@ -1,6 +1,8 @@
-import { link } from '../mixins/link';
-import { VantComponent } from '../common/component';
-VantComponent({
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const link_1 = require("../mixins/link");
+const component_2 = require("../common/component");
+(0, component_2.VantComponent)({
     classes: [
         'title-class',
         'label-class',
@@ -8,7 +10,7 @@ VantComponent({
         'right-icon-class',
         'hover-class',
     ],
-    mixins: [link],
+    mixins: [link_1.link],
     props: {
         title: null,
         value: null,

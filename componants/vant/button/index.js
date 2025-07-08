@@ -1,11 +1,13 @@
-import { VantComponent } from '../common/component';
-import { button } from '../mixins/button';
-import { canIUseFormFieldButton } from '../common/version';
-const mixins = [button];
-if (canIUseFormFieldButton()) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const component_2 = require("../common/component");
+const button_1 = require("../mixins/button");
+const version_1 = require("../common/version");
+const mixins = [button_1.button];
+if ((0, version_1.canIUseFormFieldButton)()) {
     mixins.push('wx://form-field-button');
 }
-VantComponent({
+(0, component_2.VantComponent)({
     mixins,
     classes: ['hover-class', 'loading-class'],
     data: {

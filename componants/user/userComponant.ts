@@ -1,0 +1,113 @@
+// Converted from JS to TS
+// TODO: Add proper TypeScript types
+
+var user = require('../../services/userService')
+var app = getApp()
+
+Component({
+    /**
+     * Component properties
+     */
+    properties: {
+        user: Object,
+    },
+
+    /**
+     * Component initial data
+     */
+    data: {
+        modalUser: false,
+        groups: {}
+    },
+
+    /**
+     * Component methods
+     */
+    methods: {
+        showModal() {
+            var that = this
+            if (this.data.user.uid > 1) {
+                this.setData({
+                    modalUser: true
+                })
+            }
+            var q = wx.createSelectorQuery().in(that)
+            q.select('#dialog-' + this.data.user.uid).boundingClientRect()
+            q.exec((restRect) => {
+                if (restRect.length > 0 && restRect[0] != null) {
+                    that.setData({
+                        top: restRect[0].top - 16
+                    })
+                }
+            })
+        },
+        hideModal() {
+            this.setData({
+                modalUser: false
+            })
+        },
+        talk() {
+            var that = this
+            user.getUser(userData => {
+                var logged = (userData.account == 'registered') ? true : false
+                if (logged) {
+                    app.navigate2({
+                        url: '/subpackage/messages/message?uid=' + that.data.user.uid
+                    })
+                } else {
+                    this.setData({
+                        login: true
+                    })
+                }
+            })
+        },
+        shop() {
+            var that = this
+            if (that.data.user.hasShop) {
+                app.navigate2({
+                    url: '/subpackage_admin/account/shop?id=' + that.data.user.uid
+                })
+            }
+        },
+        content() {
+            app.navigate2({
+                url: '/subpackage_admin/account/content?content=content&id=' + this.data.user.uid
+            })
+        },
+        editGroups(a) {
+            console.log('-------------')
+
+            var that = this
+            var id = a.currentTarget.dataset.group
+            var value = !a.currentTarget.dataset.value
+
+            that.selectGroup(id, value)
+            user.saveGroups(that.data.user.uid, that.data.user.groups)
+        },
+        selectGroup(id, t) {
+            var that = this
+            that.data.user.groups.forEach((v, i) => {
+                if (v.id == id) {
+                    that.data.user.groups[i].in = t
+                    that.setData({
+                        user: that.data.user
+                    })
+                    if (t && v.parent_id != 1) {
+                        return that.selectGroup(v.parent_id, true)
+                    } else {
+                        return true
+                    }
+                }
+            })
+        }
+    },
+    ready() {
+        var that = this
+
+        user.getUser(userData => {
+            that.setData({
+                isAdmin: userData.isAdmin
+            })
+        })
+    }
+})

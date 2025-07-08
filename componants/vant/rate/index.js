@@ -1,7 +1,9 @@
-import { getAllRect } from '../common/utils';
-import { VantComponent } from '../common/component';
-import { canIUseModel } from '../common/version';
-VantComponent({
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const utils_1 = require("../common/utils");
+const component_2 = require("../common/component");
+const version_1 = require("../common/version");
+(0, component_2.VantComponent)({
     field: true,
     classes: ['icon-class'],
     props: {
@@ -51,7 +53,7 @@ VantComponent({
             const { score } = event.currentTarget.dataset;
             if (!data.disabled && !data.readonly) {
                 this.setData({ innerValue: score + 1 });
-                if (canIUseModel()) {
+                if ((0, version_1.canIUseModel)()) {
                     this.setData({ value: score + 1 });
                 }
                 wx.nextTick(() => {
@@ -65,7 +67,7 @@ VantComponent({
             if (!touchable)
                 return;
             const { clientX } = event.touches[0];
-            getAllRect(this, '.van-rate__icon').then((list) => {
+            (0, utils_1.getAllRect)(this, '.van-rate__icon').then((list) => {
                 const target = list
                     .sort((cur, next) => cur.dataset.score - next.dataset.score)
                     .find((item) => clientX >= item.left && clientX <= item.right);

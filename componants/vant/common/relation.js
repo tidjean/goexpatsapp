@@ -1,4 +1,8 @@
-export function useParent(name, onEffect) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.useParent = useParent;
+exports.useChildren = useChildren;
+function useParent(name, onEffect) {
     const path = `../${name}/index`;
     return {
         relations: {
@@ -21,14 +25,13 @@ export function useParent(name, onEffect) {
                     get: () => this.getRelationNodes(path)[0],
                 });
                 Object.defineProperty(this, 'index', {
-                    // @ts-ignore
                     get: () => { var _a, _b; return (_b = (_a = this.parent) === null || _a === void 0 ? void 0 : _a.children) === null || _b === void 0 ? void 0 : _b.indexOf(this); },
                 });
             },
         }),
     };
 }
-export function useChildren(name, onEffect) {
+function useChildren(name, onEffect) {
     const path = `../${name}/index`;
     return {
         relations: {

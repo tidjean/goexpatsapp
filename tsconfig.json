@@ -1,34 +1,46 @@
 {
     "compilerOptions": {
-        "strictNullChecks": true,
-        "noImplicitAny": true,
+        "target": "ES2015",
         "module": "CommonJS",
-        "target": "ES2020",
+        "lib": ["ES2015"],
         "allowJs": true,
-        "allowSyntheticDefaultImports": true,
+        "checkJs": false,
+        "declaration": false,
+        "outDir": "./",
+        "rootDir": "./",
+        "removeComments": true,
+        "strict": false,
+        "noImplicitAny": false,
+        "strictNullChecks": false,
+        "strictFunctionTypes": false,
+        "noImplicitThis": false,
+        "noImplicitReturns": false,
+        "noUnusedLocals": false,
+        "noUnusedParameters": false,
+        "exactOptionalPropertyTypes": false,
+        "moduleResolution": "node",
+        "baseUrl": "./",
+        "paths": {
+            "@/*": ["./*"],
+            "@/services/*": ["services/*"],
+            "@/utils/*": ["utils/*"],
+            "@/components/*": ["componants/*"]
+        },
         "esModuleInterop": true,
+        "forceConsistentCasingInFileNames": true,
+        "skipLibCheck": true,
+        "resolveJsonModule": true,
+        "incremental": true,
         "experimentalDecorators": true,
-        "noImplicitThis": true,
-        "noImplicitReturns": true,
-        "alwaysStrict": true,
-        "noFallthroughCasesInSwitch": true,
-        "noUnusedLocals": true,
-        "noUnusedParameters": true,
-        "strict": true,
-        "strictPropertyInitialization": true,
-        "diagnostics": true, // Enable diagnostic logging
-        "traceResolution": true, // Enable module resolution tracing
-        "lib": [
-            "ES2020"
-        ],
-        "typeRoots": [
-            "./typings"
-        ]
+        "types": ["miniprogram-api-typings"]
     },
     "include": [
-        "./**/*.ts"
+        "**/*.ts",
+        "typings/**/*.d.ts"
     ],
     "exclude": [
-        "node_modules"
+        "node_modules",
+        "**/*.test.ts",
+        "**/*.spec.ts"
     ]
 }

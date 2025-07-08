@@ -1,4 +1,6 @@
-import { isObj } from '../common/validator';
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const validator_1 = require("../common/validator");
 const defaultOptions = {
     type: 'text',
     mask: false,
@@ -14,7 +16,7 @@ const defaultOptions = {
 let queue = [];
 let currentOptions = Object.assign({}, defaultOptions);
 function parseOptions(message) {
-    return isObj(message) ? message : { message };
+    return (0, validator_1.isObj)(message) ? message : { message };
 }
 function getContext() {
     const pages = getCurrentPages();
@@ -65,4 +67,4 @@ Toast.setDefaultOptions = (options) => {
 Toast.resetDefaultOptions = () => {
     currentOptions = Object.assign({}, defaultOptions);
 };
-export default Toast;
+exports.default = Toast;

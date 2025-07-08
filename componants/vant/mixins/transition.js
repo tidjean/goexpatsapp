@@ -1,23 +1,23 @@
-// @ts-nocheck
-import { requestAnimationFrame } from '../common/utils';
-import { isObj } from '../common/validator';
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.transition = transition;
+const utils_1 = require("../common/utils");
+const validator_1 = require("../common/validator");
 const getClassNames = (name) => ({
     enter: `van-${name}-enter van-${name}-enter-active enter-class enter-active-class`,
     'enter-to': `van-${name}-enter-to van-${name}-enter-active enter-to-class enter-active-class`,
     leave: `van-${name}-leave van-${name}-leave-active leave-class leave-active-class`,
     'leave-to': `van-${name}-leave-to van-${name}-leave-active leave-to-class leave-active-class`,
 });
-export function transition(showDefaultValue) {
+function transition(showDefaultValue) {
     return Behavior({
         properties: {
             customStyle: String,
-            // @ts-ignore
             show: {
                 type: Boolean,
                 value: showDefaultValue,
                 observer: 'observeShow',
             },
-            // @ts-ignore
             duration: {
                 type: null,
                 value: 300,
@@ -50,13 +50,13 @@ export function transition(showDefaultValue) {
                 this.enterFinishedPromise = new Promise((resolve) => {
                     const { duration, name } = this.data;
                     const classNames = getClassNames(name);
-                    const currentDuration = isObj(duration) ? duration.enter : duration;
+                    const currentDuration = (0, validator_1.isObj)(duration) ? duration.enter : duration;
                     if (this.status === 'enter') {
                         return;
                     }
                     this.status = 'enter';
                     this.$emit('before-enter');
-                    requestAnimationFrame(() => {
+                    (0, utils_1.requestAnimationFrame)(() => {
                         if (this.status !== 'enter') {
                             return;
                         }
@@ -67,7 +67,7 @@ export function transition(showDefaultValue) {
                             classes: classNames.enter,
                             currentDuration,
                         });
-                        requestAnimationFrame(() => {
+                        (0, utils_1.requestAnimationFrame)(() => {
                             if (this.status !== 'enter') {
                                 return;
                             }
@@ -87,10 +87,10 @@ export function transition(showDefaultValue) {
                     }
                     const { duration, name } = this.data;
                     const classNames = getClassNames(name);
-                    const currentDuration = isObj(duration) ? duration.leave : duration;
+                    const currentDuration = (0, validator_1.isObj)(duration) ? duration.leave : duration;
                     this.status = 'leave';
                     this.$emit('before-leave');
-                    requestAnimationFrame(() => {
+                    (0, utils_1.requestAnimationFrame)(() => {
                         if (this.status !== 'leave') {
                             return;
                         }
@@ -99,7 +99,7 @@ export function transition(showDefaultValue) {
                             classes: classNames.leave,
                             currentDuration,
                         });
-                        requestAnimationFrame(() => {
+                        (0, utils_1.requestAnimationFrame)(() => {
                             if (this.status !== 'leave') {
                                 return;
                             }

@@ -1,0 +1,110 @@
+// Converted from JS to TS
+// TODO: Add proper TypeScript types
+
+// componants/place.js
+var userService = require('../services/userService')
+var listingService = require('../services/listingService.js')
+var placeService = require('../services/placeService.js')
+var app = getApp()
+
+Component({
+    /**
+     * Component properties
+     */
+    properties: {
+        art: Object,
+        noaction: {
+            type: Boolean,
+            default: false
+        },
+        index: {
+            type: Boolean,
+            value: false
+        },
+        vote: {
+            type: Object,
+            value: false
+        }
+    },
+
+    /**
+     * Component initial data
+     */
+    data: {
+        showShareMenu: false,
+        user: {},
+        card: {
+            isCard: true,
+            path: '',
+            title: '',
+            type: 'place',
+            isListing: true,
+            lid: 0
+        }
+    },
+
+    /**
+     * Component methods
+     */
+    methods: {
+        goto(event) {
+            if (!this.data.noaction) {
+                app.navigate2({
+                    url: '/pages/places/place?id=' + event.currentTarget.dataset.id
+                })
+            }
+        },
+        showPicuresF(e) {
+            var index = e.currentTarget.dataset.index
+            var urls = []
+            this.data.art.medias.forEach(function (e, i) {
+                // http simple, not https
+                urls.push(e)
+            })
+            wx.previewImage({
+                current: urls[index], // 当前显示图片的http链接
+                urls: urls // 需要预览的图片http链接列表 
+            })
+        },
+        voteFn() {
+            placeService.vote(this.data.art.id, this.data.vote.id)
+        },
+        moderation(e) {
+            var that = this
+            listingService.moderation(that.data.art.id, e.currentTarget.dataset.state, () => {
+                var pages = getCurrentPages()
+                var page = pages[pages.length - 1]
+                if (page.route.includes('moderation')) {
+                    page.getModeration()
+                } else {
+                    app.refresh()
+                }
+            })
+        },
+        chat() {
+            app.navigate2({
+                url: '/subpackage/messages/message?uid=' + this.data.art.userid
+            })
+        },
+        share() {
+            var that = this
+            var path = '/pages/page/go?id=' + that.data.art.id + '&api=' + app.getApi()
+            that.data.card.path = path
+            that.data.card.title = that.data.art.title
+            that.data.card.medias = that.data.art.medias
+            that.data.card.lid = that.data.art.id
+
+            that.setData({
+                showShareMenu: true,
+                card: that.data.card
+            })
+        },
+    },
+    ready() {
+        userService.getUser(user => {
+            this.setData({
+                user
+            })
+        })
+    }
+})

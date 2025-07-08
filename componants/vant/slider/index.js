@@ -1,14 +1,16 @@
-import { VantComponent } from '../common/component';
-import { touch } from '../mixins/touch';
-import { canIUseModel } from '../common/version';
-import { getRect, addUnit, nextTick, addNumber, clamp } from '../common/utils';
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const component_2 = require("../common/component");
+const touch_1 = require("../mixins/touch");
+const version_1 = require("../common/version");
+const utils_1 = require("../common/utils");
 const DRAG_STATUS = {
     START: 'start',
     MOVING: 'moving',
     END: 'end',
 };
-VantComponent({
-    mixins: [touch],
+(0, component_2.VantComponent)({
+    mixins: [touch_1.touch],
     props: {
         range: Boolean,
         disabled: Boolean,
@@ -69,7 +71,7 @@ VantComponent({
             }
             this.touchMove(event);
             this.dragStatus = DRAG_STATUS.MOVING;
-            getRect(this, '.van-slider').then((rect) => {
+            (0, utils_1.getRect)(this, '.van-slider').then((rect) => {
                 const { vertical } = this.data;
                 const delta = vertical ? this.deltaY : this.deltaX;
                 const total = vertical ? rect.height : rect.width;
@@ -89,7 +91,7 @@ VantComponent({
                 return;
             if (this.dragStatus === DRAG_STATUS.MOVING) {
                 this.dragStatus = DRAG_STATUS.END;
-                nextTick(() => {
+                (0, utils_1.nextTick)(() => {
                     this.updateValue(this.newValue, true);
                     this.$emit('drag-end');
                 });
@@ -99,7 +101,7 @@ VantComponent({
             if (this.data.disabled)
                 return;
             const { min } = this.data;
-            getRect(this, '.van-slider').then((rect) => {
+            (0, utils_1.getRect)(this, '.van-slider').then((rect) => {
                 const { vertical } = this.data;
                 const touch = event.touches[0];
                 const delta = vertical
@@ -145,7 +147,7 @@ VantComponent({
             this.setData({
                 wrapperStyle: `
           background: ${this.data.inactiveColor || ''};
-          ${vertical ? 'width' : 'height'}: ${addUnit(this.data.barHeight) || ''};
+          ${vertical ? 'width' : 'height'}: ${(0, utils_1.addUnit)(this.data.barHeight) || ''};
         `,
                 barStyle: `
           ${mainAxis}: ${this.calcMainAxis()};
@@ -160,7 +162,7 @@ VantComponent({
             if (end) {
                 this.$emit('change', value);
             }
-            if ((drag || end) && canIUseModel()) {
+            if ((drag || end) && (0, version_1.canIUseModel)()) {
                 this.setData({ value });
             }
         },
@@ -173,10 +175,8 @@ VantComponent({
         },
         getOffsetWidth(current, min) {
             const scope = this.getScope();
-            // 避免最小值小于最小step时出现负数情况
             return `${Math.max(((current - min) * 100) / scope, 0)}%`;
         },
-        // 计算选中条的长度百分比
         calcMainAxis() {
             const { value } = this;
             const { min } = this.data;
@@ -185,7 +185,6 @@ VantComponent({
             }
             return this.getOffsetWidth(value, Number(min));
         },
-        // 计算选中条的开始位置的偏移量
         calcOffset() {
             const { value } = this;
             const { min } = this.data;
@@ -199,9 +198,9 @@ VantComponent({
             const min = +this.data.min;
             const max = +this.data.max;
             const step = +this.data.step;
-            value = clamp(value, min, max);
+            value = (0, utils_1.clamp)(value, min, max);
             const diff = Math.round((value - min) / step) * step;
-            return addNumber(min, diff);
+            return (0, utils_1.addNumber)(min, diff);
         },
     },
 });

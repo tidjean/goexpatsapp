@@ -1,6 +1,8 @@
-import { VantComponent } from '../common/component';
-import { transition } from '../mixins/transition';
-VantComponent({
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const component_2 = require("../common/component");
+const transition_1 = require("../mixins/transition");
+(0, component_2.VantComponent)({
     classes: [
         'enter-class',
         'enter-active-class',
@@ -9,5 +11,5 @@ VantComponent({
         'leave-active-class',
         'leave-to-class',
     ],
-    mixins: [transition(true)],
+    mixins: [(0, transition_1.transition)(true)],
 });

@@ -1,4 +1,7 @@
-import { basic } from '../mixins/basic';
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.VantComponent = VantComponent;
+const basic_1 = require("../mixins/basic");
 function mapKeys(source, target, map) {
     Object.keys(map).forEach((key) => {
         if (source[key]) {
@@ -20,27 +23,21 @@ function VantComponent(vantOptions) {
         destroyed: 'detached',
         classes: 'externalClasses',
     });
-    // add default externalClasses
     options.externalClasses = options.externalClasses || [];
     options.externalClasses.push('custom-class');
-    // add default behaviors
     options.behaviors = options.behaviors || [];
-    options.behaviors.push(basic);
-    // add relations
+    options.behaviors.push(basic_1.basic);
     const { relation } = vantOptions;
     if (relation) {
         options.relations = relation.relations;
         options.behaviors.push(relation.mixin);
     }
-    // map field to form-field behavior
     if (vantOptions.field) {
         options.behaviors.push('wx://form-field');
     }
-    // add default options
     options.options = {
         multipleSlots: true,
         addGlobalClass: true,
     };
     Component(options);
 }
-export { VantComponent };

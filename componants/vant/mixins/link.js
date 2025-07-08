@@ -1,4 +1,7 @@
-export const link = Behavior({
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.link = void 0;
+exports.link = Behavior({
     properties: {
         url: String,
         linkType: {

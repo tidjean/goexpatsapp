@@ -1,5 +1,15 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.getSystemInfoSync = getSystemInfoSync;
+exports.canIUseModel = canIUseModel;
+exports.canIUseFormFieldButton = canIUseFormFieldButton;
+exports.canIUseAnimate = canIUseAnimate;
+exports.canIUseGroupSetData = canIUseGroupSetData;
+exports.canIUseNextTick = canIUseNextTick;
+exports.canIUseCanvas2d = canIUseCanvas2d;
+exports.canIUseGetUserProfile = canIUseGetUserProfile;
 let systemInfo;
-export function getSystemInfoSync() {
+function getSystemInfoSync() {
     if (systemInfo == null) {
         systemInfo = wx.getSystemInfoSync();
     }
@@ -31,19 +41,19 @@ function gte(version) {
     const system = getSystemInfoSync();
     return compareVersion(system.SDKVersion, version) >= 0;
 }
-export function canIUseModel() {
+function canIUseModel() {
     return gte('2.9.3');
 }
-export function canIUseFormFieldButton() {
+function canIUseFormFieldButton() {
     return gte('2.10.3');
 }
-export function canIUseAnimate() {
+function canIUseAnimate() {
     return gte('2.9.0');
 }
-export function canIUseGroupSetData() {
+function canIUseGroupSetData() {
     return gte('2.4.0');
 }
-export function canIUseNextTick() {
+function canIUseNextTick() {
     try {
         return wx.canIUse('nextTick');
     }
@@ -51,9 +61,9 @@ export function canIUseNextTick() {
         return gte('2.7.1');
     }
 }
-export function canIUseCanvas2d() {
+function canIUseCanvas2d() {
     return gte('2.9.0');
 }
-export function canIUseGetUserProfile() {
+function canIUseGetUserProfile() {
     return !!wx.getUserProfile;
 }

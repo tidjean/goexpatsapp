@@ -1,12 +1,28 @@
-import { isDef, isNumber, isPlainObject, isPromise } from './validator';
-import { canIUseGroupSetData, canIUseNextTick, getSystemInfoSync, } from './version';
-export { isDef } from './validator';
-export { getSystemInfoSync } from './version';
-export function range(num, min, max) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.isWxWork = exports.isPC = exports.clamp = exports.getSystemInfoSync = exports.isDef = void 0;
+exports.range = range;
+exports.nextTick = nextTick;
+exports.addUnit = addUnit;
+exports.requestAnimationFrame = requestAnimationFrame;
+exports.pickExclude = pickExclude;
+exports.getRect = getRect;
+exports.getAllRect = getAllRect;
+exports.groupSetData = groupSetData;
+exports.toPromise = toPromise;
+exports.addNumber = addNumber;
+exports.getCurrentPage = getCurrentPage;
+const validator_1 = require("./validator");
+const version_1 = require("./version");
+var validator_2 = require("./validator");
+Object.defineProperty(exports, "isDef", { enumerable: true, get: function () { return validator_2.isDef; } });
+var version_2 = require("./version");
+Object.defineProperty(exports, "getSystemInfoSync", { enumerable: true, get: function () { return version_2.getSystemInfoSync; } });
+function range(num, min, max) {
     return Math.min(Math.max(num, min), max);
 }
-export function nextTick(cb) {
-    if (canIUseNextTick()) {
+function nextTick(cb) {
+    if ((0, version_1.canIUseNextTick)()) {
         wx.nextTick(cb);
     }
     else {
@@ -15,20 +31,20 @@ export function nextTick(cb) {
         }, 1000 / 30);
     }
 }
-export function addUnit(value) {
-    if (!isDef(value)) {
+function addUnit(value) {
+    if (!(0, validator_1.isDef)(value)) {
         return undefined;
     }
     value = String(value);
-    return isNumber(value) ? `${value}px` : value;
+    return (0, validator_1.isNumber)(value) ? `${value}px` : value;
 }
-export function requestAnimationFrame(cb) {
+function requestAnimationFrame(cb) {
     return setTimeout(() => {
         cb();
     }, 1000 / 30);
 }
-export function pickExclude(obj, keys) {
-    if (!isPlainObject(obj)) {
+function pickExclude(obj, keys) {
+    if (!(0, validator_1.isPlainObject)(obj)) {
         return {};
     }
     return Object.keys(obj).reduce((prev, key) => {
@@ -38,7 +54,7 @@ export function pickExclude(obj, keys) {
         return prev;
     }, {});
 }
-export function getRect(context, selector) {
+function getRect(context, selector) {
     return new Promise((resolve) => {
         wx.createSelectorQuery()
             .in(context)
@@ -47,7 +63,7 @@ export function getRect(context, selector) {
             .exec((rect = []) => resolve(rect[0]));
     });
 }
-export function getAllRect(context, selector) {
+function getAllRect(context, selector) {
     return new Promise((resolve) => {
         wx.createSelectorQuery()
             .in(context)
@@ -56,31 +72,29 @@ export function getAllRect(context, selector) {
             .exec((rect = []) => resolve(rect[0]));
     });
 }
-export function groupSetData(context, cb) {
-    if (canIUseGroupSetData()) {
+function groupSetData(context, cb) {
+    if ((0, version_1.canIUseGroupSetData)()) {
         context.groupSetData(cb);
     }
     else {
         cb();
     }
 }
-export function toPromise(promiseLike) {
-    if (isPromise(promiseLike)) {
+function toPromise(promiseLike) {
+    if ((0, validator_1.isPromise)(promiseLike)) {
         return promiseLike;
     }
     return Promise.resolve(promiseLike);
 }
-// 浮点数精度处理
-export function addNumber(num1, num2) {
+function addNumber(num1, num2) {
     const cardinal = Math.pow(10, 10);
     return Math.round((num1 + num2) * cardinal) / cardinal;
 }
-// 限制value在[min, max]之间
-export const clamp = (num, min, max) => Math.min(Math.max(num, min), max);
-export function getCurrentPage() {
+const clamp = (num, min, max) => Math.min(Math.max(num, min), max);
+exports.clamp = clamp;
+function getCurrentPage() {
     const pages = getCurrentPages();
     return pages[pages.length - 1];
 }
-export const isPC = ['mac', 'windows'].includes(getSystemInfoSync().platform);
-// 是否企业微信
-export const isWxWork = getSystemInfoSync().environment === 'wxwork';
+exports.isPC = ['mac', 'windows'].includes((0, version_1.getSystemInfoSync)().platform);
+exports.isWxWork = (0, version_1.getSystemInfoSync)().environment === 'wxwork';

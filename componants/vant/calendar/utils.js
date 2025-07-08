@@ -1,11 +1,25 @@
-export const ROW_HEIGHT = 64;
-export function formatMonthTitle(date) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.ROW_HEIGHT = void 0;
+exports.formatMonthTitle = formatMonthTitle;
+exports.compareMonth = compareMonth;
+exports.compareDay = compareDay;
+exports.getDayByOffset = getDayByOffset;
+exports.getPrevDay = getPrevDay;
+exports.getNextDay = getNextDay;
+exports.getToday = getToday;
+exports.calcDateNum = calcDateNum;
+exports.copyDates = copyDates;
+exports.getMonthEndDay = getMonthEndDay;
+exports.getMonths = getMonths;
+exports.ROW_HEIGHT = 64;
+function formatMonthTitle(date) {
     if (!(date instanceof Date)) {
         date = new Date(date);
     }
     return `${date.getFullYear()}年${date.getMonth() + 1}月`;
 }
-export function compareMonth(date1, date2) {
+function compareMonth(date1, date2) {
     if (!(date1 instanceof Date)) {
         date1 = new Date(date1);
     }
@@ -21,7 +35,7 @@ export function compareMonth(date1, date2) {
     }
     return year1 > year2 ? 1 : -1;
 }
-export function compareDay(day1, day2) {
+function compareDay(day1, day2) {
     if (!(day1 instanceof Date)) {
         day1 = new Date(day1);
     }
@@ -36,28 +50,28 @@ export function compareDay(day1, day2) {
     }
     return compareMonthResult;
 }
-export function getDayByOffset(date, offset) {
+function getDayByOffset(date, offset) {
     date = new Date(date);
     date.setDate(date.getDate() + offset);
     return date;
 }
-export function getPrevDay(date) {
+function getPrevDay(date) {
     return getDayByOffset(date, -1);
 }
-export function getNextDay(date) {
+function getNextDay(date) {
     return getDayByOffset(date, 1);
 }
-export function getToday() {
+function getToday() {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
     return today;
 }
-export function calcDateNum(date) {
+function calcDateNum(date) {
     const day1 = new Date(date[0]).getTime();
     const day2 = new Date(date[1]).getTime();
     return (day2 - day1) / (1000 * 60 * 60 * 24) + 1;
 }
-export function copyDates(dates) {
+function copyDates(dates) {
     if (Array.isArray(dates)) {
         return dates.map((date) => {
             if (date === null) {
@@ -68,10 +82,10 @@ export function copyDates(dates) {
     }
     return new Date(dates);
 }
-export function getMonthEndDay(year, month) {
+function getMonthEndDay(year, month) {
     return 32 - new Date(year, month - 1, 32).getDate();
 }
-export function getMonths(minDate, maxDate) {
+function getMonths(minDate, maxDate) {
     const months = [];
     const cursor = new Date(minDate);
     cursor.setDate(1);

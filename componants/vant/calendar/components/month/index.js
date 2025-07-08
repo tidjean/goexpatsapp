@@ -1,6 +1,8 @@
-import { VantComponent } from '../../../common/component';
-import { getMonthEndDay, compareDay, getPrevDay, getNextDay, } from '../../utils';
-VantComponent({
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const component_2 = require("../../../common/component");
+const utils_1 = require("../../utils");
+(0, component_2.VantComponent)({
     props: {
         date: {
             type: null,
@@ -54,7 +56,7 @@ VantComponent({
             const startDate = new Date(this.data.date);
             const year = startDate.getFullYear();
             const month = startDate.getMonth();
-            const totalDay = getMonthEndDay(startDate.getFullYear(), startDate.getMonth() + 1);
+            const totalDay = (0, utils_1.getMonthEndDay)(startDate.getFullYear(), startDate.getMonth() + 1);
             for (let day = 1; day <= totalDay; day++) {
                 const date = new Date(year, month, day);
                 const type = this.getDayType(date);
@@ -76,10 +78,10 @@ VantComponent({
             if (!Array.isArray(currentDate)) {
                 return '';
             }
-            const isSelected = (date) => currentDate.some((item) => compareDay(item, date) === 0);
+            const isSelected = (date) => currentDate.some((item) => (0, utils_1.compareDay)(item, date) === 0);
             if (isSelected(day)) {
-                const prevDay = getPrevDay(day);
-                const nextDay = getNextDay(day);
+                const prevDay = (0, utils_1.getPrevDay)(day);
+                const nextDay = (0, utils_1.getNextDay)(day);
                 const prevSelected = isSelected(prevDay);
                 const nextSelected = isSelected(nextDay);
                 if (prevSelected && nextSelected) {
@@ -101,11 +103,11 @@ VantComponent({
             if (!startDay) {
                 return '';
             }
-            const compareToStart = compareDay(day, startDay);
+            const compareToStart = (0, utils_1.compareDay)(day, startDay);
             if (!endDay) {
                 return compareToStart === 0 ? 'start' : '';
             }
-            const compareToEnd = compareDay(day, endDay);
+            const compareToEnd = (0, utils_1.compareDay)(day, endDay);
             if (compareToStart === 0 && compareToEnd === 0 && allowSameDay) {
                 return 'start-end';
             }
@@ -122,16 +124,15 @@ VantComponent({
         },
         getDayType(day) {
             const { type, minDate, maxDate, currentDate } = this.data;
-            if (compareDay(day, minDate) < 0 || compareDay(day, maxDate) > 0) {
+            if ((0, utils_1.compareDay)(day, minDate) < 0 || (0, utils_1.compareDay)(day, maxDate) > 0) {
                 return 'disabled';
             }
             if (type === 'single') {
-                return compareDay(day, currentDate) === 0 ? 'selected' : '';
+                return (0, utils_1.compareDay)(day, currentDate) === 0 ? 'selected' : '';
             }
             if (type === 'multiple') {
                 return this.getMultipleDayType(day);
             }
-            /* istanbul ignore else */
             if (type === 'range') {
                 return this.getRangeDayType(day);
             }
