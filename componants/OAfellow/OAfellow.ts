@@ -1,8 +1,6 @@
 // Converted from JS to TS
 // TODO: Add proper TypeScript types
 
-var app = getApp()
-
 Component({
     /**
      * Component properties
@@ -15,7 +13,7 @@ Component({
      * Component initial data
      */
     data: {
-        api: app.globalData.mediasUrl
+        api: getApp<IAppOption>().globalData.mediasUrl
     },
 
     /**

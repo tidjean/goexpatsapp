@@ -1,7 +1,6 @@
 // Converted from JS to TS
 // TODO: Add proper TypeScript types
 
-var app = getApp()
 var userService = require('../services/userService')
 
 Component({
@@ -40,14 +39,14 @@ Component({
             var pages = getCurrentPages()
             that.data.gal.url = pages[pages.length - 1].route
 
-            app.callApi({
+            getApp<IAppOption>().callApi({
                 url: 'gallery/clicked/',
                 method: "POST",
                 data: that.data.gal
             })
 
             if (this.data.gal.appid) {
-                var p = {
+                var p: any = {
                     appId: this.data.gal.appid,
                 }
                 if (this.data.gal.link != '' && this.data.gal.link != null) {
@@ -55,7 +54,7 @@ Component({
                 }
                 wx.navigateToMiniProgram(p)
             } else {
-                app.navigate2({
+                getApp<IAppOption>().navigate2({
                     url: this.data.gal.link
                 })
             }
@@ -78,14 +77,14 @@ Component({
             var that = this
             userService.getUser(userData => {
                 if (userData.isAdmin) {
-                    app.navigate2({
+                    getApp<IAppOption>().navigate2({
                         url: "/subpackage_admin/banners/banner?id=" + that.data.gal.id
                     })
                 }
             })
         },
         addBanner() {
-            app.navigate2({
+            getApp<IAppOption>().navigate2({
                 url: "/subpackage_admin/addListing/marketing?m=1"
             })
         },
@@ -97,7 +96,7 @@ Component({
             var pages = getCurrentPages()
             var url = pages[pages.length - 1].route
 
-            app.callApi({
+            getApp<IAppOption>().callApi({
                 url: 'gallery/get/?url=' + url,
                 success(res) {
                     that.setData({

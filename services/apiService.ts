@@ -1,185 +1,241 @@
-// Converted from JS to TS
-// TODO: Add proper TypeScript types
-
-"use strict";
-var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
-    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
-    return new (P || (P = Promise))(function (resolve, reject) {
-        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
-        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
-        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
-        step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-};
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.apiOptimizedService = exports.apiService = exports.ApiService = void 0;
+// Service centralisé pour optimiser les requêtes API
 class ApiService {
-    constructor() {
-        this.requestCache = new Map();
-        this.pendingRequests = new Map();
-        this.baseUrl = 'https://api.goexpats.com';
-        this.debouncedSearch = this.debounce((query, callback) => {
-            this.cachedRequest(`search?q=${query}`)
-                .then(callback)
-                .catch(console.error);
-        }, 300);
+  private static instance: ApiService;
+  private requestCache = new Map<string, any>();
+  private pendingRequests = new Map<string, Promise<any>>();
+  private baseUrl: string = 'https://api.goexpats.com';
+
+  public static getInstance(): ApiService {
+    if (!ApiService.instance) {
+      ApiService.instance = new ApiService();
     }
-    static getInstance() {
-        if (!ApiService.instance) {
-            ApiService.instance = new ApiService();
+    return ApiService.instance;
+  }
+
+  // Debounce fonction pour éviter trop d'appels
+  private debounce<T extends (...args: any[]) => void>(
+    func: T,
+    delay: number
+  ): (...args: Parameters<T>) => void {
+    let timeoutId: any;
+    return (...args: Parameters<T>) => {
+      clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => func(...args), delay);
+    };
+  }
+
+  // Cache des requêtes pour éviter les appels redondants
+  public async cachedRequest(url: string, options: any = {}, cacheTime: number = 300000): Promise<any> {
+    const app = getApp<IAppOption>();
+    let fullUrl = url.startsWith('http') ? url : (app.globalData.urlApi + url);
+    const cacheKey = fullUrl + JSON.stringify(options);
+
+    // Get user authentication data
+    let wechatCode = '';
+    let userSession = '';
+
+    // Try to get stored user data first
+    try {
+      const userData = wx.getStorageSync('user');
+      if (userData && userData.code) {
+        wechatCode = userData.code;
+      }
+      if (userData && userData.session) {
+        userSession = userData.session;
+      }
+    } catch (error) {
+      console.warn('Could not get stored user data:', error);
+    }
+
+    // If no stored code, get fresh WeChat code
+    if (!wechatCode) {
+      try {
+        const loginResult = await this.getWeChatCode();
+        wechatCode = loginResult.code;
+      } catch (error) {
+        console.warn('Could not get WeChat code:', error);
+      }
+    }
+
+    // Append authentication data to request
+    try {
+      if (options.method === 'POST' && options.data) {
+        if (wechatCode) {
+          options.data = { ...options.data, code: wechatCode };
         }
-        return ApiService.instance;
+        if (userSession) {
+          options.data = { ...options.data, session: userSession };
+        }
+      }
+    } catch (error) {
+      console.warn('Could not append auth data:', error);
     }
-    debounce(func, delay) {
-        let timeoutId;
-        return (...args) => {
-            clearTimeout(timeoutId);
-            timeoutId = setTimeout(() => func(...args), delay);
-        };
+
+    // Check cache first
+    const cached = this.requestCache.get(cacheKey);
+    if (cached && (Date.now() - cached.timestamp < cacheTime)) {
+      return cached.data;
     }
-    cachedRequest(url_1) {
-        return __awaiter(this, arguments, void 0, function* (url, options = {}, cacheTime = 300000) {
-            const app = getApp();
-            let fullUrl = url.startsWith('http') ? url : (app.globalData.urlApi + url);
-            const cacheKey = fullUrl + JSON.stringify(options);
-            let wechatCode = '';
-            let userSession = '';
-            try {
-                const userData = wx.getStorageSync('user');
-                if (userData && userData.code) {
-                    wechatCode = userData.code;
-                }
-                if (userData && userData.session) {
-                    userSession = userData.session;
-                }
-            }
-            catch (error) {
-                console.warn('Could not get stored user data:', error);
-            }
-            if (!wechatCode) {
-                try {
-                    const loginRes = yield new Promise((resolve, reject) => {
-                        wx.login({
-                            success: resolve,
-                            fail: reject
-                        });
-                    });
-                    wechatCode = loginRes.code;
-                }
-                catch (error) {
-                    console.warn('Could not get WeChat login code:', error);
-                }
-            }
-            const apiData = wx.getStorageSync('api');
-            const api = (apiData && apiData.api) ? apiData.api : 'none';
-            if (!fullUrl.includes('?')) {
-                fullUrl += `?api=${api}`;
-            }
-            else {
-                fullUrl += `&api=${api}`;
-            }
-            if (wechatCode) {
-                fullUrl += `&code=${wechatCode}`;
-            }
-            if (userSession) {
-                fullUrl += `&session=${userSession}`;
-            }
-            if (options.method === 'POST' && options.data) {
-                if (wechatCode) {
-                    options.data = Object.assign(Object.assign({}, options.data), { code: wechatCode });
-                }
-                if (userSession) {
-                    options.data = Object.assign(Object.assign({}, options.data), { session: userSession });
-                }
-            }
-            if (this.requestCache.has(cacheKey)) {
-                const cached = this.requestCache.get(cacheKey);
-                if (Date.now() - cached.timestamp < cacheTime) {
-                    return cached.data;
-                }
-            }
-            if (this.pendingRequests.has(cacheKey)) {
-                return this.pendingRequests.get(cacheKey);
-            }
-            const requestPromise = new Promise((resolve, reject) => {
-                wx.request(Object.assign(Object.assign({ url: fullUrl }, options), { success: (res) => {
-                        const data = res.data;
-                        this.requestCache.set(cacheKey, {
-                            data,
-                            timestamp: Date.now()
-                        });
-                        this.pendingRequests.delete(cacheKey);
-                        resolve(data);
-                    }, fail: (error) => {
-                        this.pendingRequests.delete(cacheKey);
-                        reject(error);
-                    } }));
-            });
-            this.pendingRequests.set(cacheKey, requestPromise);
-            return requestPromise;
-        });
+
+    // Check if request is already pending
+    const pending = this.pendingRequests.get(cacheKey);
+    if (pending) {
+      return pending;
     }
-    request(endpoint_1) {
-        return __awaiter(this, arguments, void 0, function* (endpoint, options = {}) {
-            const url = `${this.baseUrl}${endpoint}`;
-            return new Promise((resolve, reject) => {
-                wx.request({
-                    url,
-                    method: options.method || 'GET',
-                    data: options.data,
-                    header: Object.assign({ 'Content-Type': 'application/json' }, options.header),
-                    success: (response) => {
-                        if (response.statusCode === 200) {
-                            resolve(response.data);
-                        }
-                        else {
-                            reject(new Error(`API Error: ${response.statusCode}`));
-                        }
-                    },
-                    fail: (error) => {
-                        reject(error);
-                    }
-                });
-            });
-        });
+
+    // Make the request
+    const requestPromise = new Promise((resolve, reject) => {
+      wx.request({
+        url: fullUrl,
+        method: options.method || 'GET',
+        data: options.data,
+        header: { 'Content-Type': 'application/json', ...options.header },
+        success: (res) => {
+          // Cache the response
+          this.requestCache.set(cacheKey, {
+            data: res.data,
+            timestamp: Date.now()
+          });
+          resolve(res.data);
+        },
+        fail: (error) => {
+          console.error('API request failed:', error);
+          reject(error);
+        }
+      });
+    });
+
+    // Store pending request
+    this.pendingRequests.set(cacheKey, requestPromise);
+
+    try {
+      const result = await requestPromise;
+      return result;
+    } finally {
+      // Remove from pending requests
+      this.pendingRequests.delete(cacheKey);
     }
-    authenticate(code) {
-        return __awaiter(this, void 0, void 0, function* () {
-            return this.request('/auth/wechat', {
-                method: 'POST',
-                data: { code }
-            });
-        });
-    }
-    getListings(filters) {
-        return __awaiter(this, void 0, void 0, function* () {
-            let query = '';
-            if (filters) {
-                const params = [];
-                for (const key in filters) {
-                    if (filters[key] !== undefined) {
-                        params.push(`${key}=${encodeURIComponent(filters[key])}`);
-                    }
-                }
-                query = params.length > 0 ? `?${params.join('&')}` : '';
-            }
-            return this.request(`/listings${query}`);
-        });
-    }
-    getCities() {
-        return __awaiter(this, void 0, void 0, function* () {
-            return this.request('/cities');
-        });
-    }
-    batchRequests(requests) {
-        const promises = requests.map(req => this.cachedRequest(req.url, req.options));
-        return Promise.all(promises);
-    }
-    clearCache() {
-        this.requestCache.clear();
-    }
+  }
+
+  // Get WeChat code
+  private getWeChatCode(): Promise<any> {
+    return new Promise((resolve, reject) => {
+      wx.login({
+        success: resolve,
+        fail: reject
+      });
+    });
+  }
+
+  // Search with debounce
+  public searchWithDebounce = this.debounce(this.performSearch.bind(this), 300);
+
+  private performSearch(query: string, callback: (results: any[]) => void): void {
+    this.cachedRequest('search', { method: 'POST', data: { q: query } })
+      .then(callback)
+      .catch(error => {
+        console.error('Search failed:', error);
+        callback([]);
+      });
+  }
+
+  // Batch requests
+  public async batchRequests(requests: Array<{ url: string; options?: any }>): Promise<any[]> {
+    const promises = requests.map(req => this.cachedRequest(req.url, req.options));
+    return Promise.all(promises);
+  }
+
+  // Clear cache
+  public clearCache(): void {
+    this.requestCache.clear();
+  }
+
+  // Authenticate user
+  public async authenticate(code: string): Promise<any> {
+    const app = getApp<IAppOption>();
+    return new Promise((resolve, reject) => {
+      app.callApi({
+        url: 'auth/authenticate',
+        method: 'POST',
+        data: { code },
+        success: resolve,
+        fail: reject
+      });
+    });
+  }
+
+  // Generic API call method
+  public async call(url: string, options: any = {}): Promise<any> {
+    return this.cachedRequest(url, options);
+  }
+
+  // Upload file
+  public async uploadFile(filePath: string, name: string, formData: any = {}): Promise<any> {
+    const app = getApp<IAppOption>();
+    return new Promise((resolve, reject) => {
+      wx.uploadFile({
+        url: app.globalData.urlApi + 'upload',
+        filePath: filePath,
+        name: name,
+        formData: formData,
+        success: resolve,
+        fail: reject
+      });
+    });
+  }
+
+  // Download file
+  public async downloadFile(url: string): Promise<any> {
+    return new Promise((resolve, reject) => {
+      wx.downloadFile({
+        url: url,
+        success: resolve,
+        fail: reject
+      });
+    });
+  }
+
+  // Get statistics
+  public async getStats(): Promise<any> {
+    return this.cachedRequest('stats', { method: 'GET' });
+  }
+
+  // Send notification
+  public async sendNotification(data: any): Promise<any> {
+    return this.cachedRequest('notification/send', { method: 'POST', data });
+  }
+
+  // Get user notifications
+  public async getNotifications(userId: string): Promise<any> {
+    return this.cachedRequest(`notification/user/${userId}`, { method: 'GET' });
+  }
+
+  // Mark notification as read
+  public async markNotificationRead(notificationId: string): Promise<any> {
+    return this.cachedRequest(`notification/${notificationId}/read`, { method: 'POST' });
+  }
+
+  // Get user profile
+  public async getUserProfile(userId: string): Promise<any> {
+    return this.cachedRequest(`user/profile/${userId}`, { method: 'GET' });
+  }
+
+  // Update user profile
+  public async updateUserProfile(userId: string, data: any): Promise<any> {
+    return this.cachedRequest(`user/profile/${userId}`, { method: 'PUT', data });
+  }
+
+  // Get content feed
+  public async getContentFeed(page: number = 1, limit: number = 20): Promise<any> {
+    return this.cachedRequest(`content/feed?page=${page}&limit=${limit}`, { method: 'GET' });
+  }
+
+  // Search content
+  public async searchContent(query: string, filters: any = {}): Promise<any> {
+    return this.cachedRequest('content/search', { method: 'POST', data: { query, filters } });
+  }
 }
-exports.ApiService = ApiService;
-exports.apiService = ApiService.getInstance();
-exports.apiOptimizedService = exports.apiService;
-exports.default = exports.apiService;
+
+// Export singleton instance
+export const apiService = ApiService.getInstance();
+export default apiService;

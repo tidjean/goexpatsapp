@@ -1,7 +1,6 @@
 // Converted from JS to TS
 // TODO: Add proper TypeScript types
 
-var app = getApp()
 
 Page({
 
@@ -39,8 +38,8 @@ Page({
     },
     getClassified() {
         var that = this
-        app.loading()
-        app.callApi({
+        getApp<IAppOption>().loading()
+        getApp<IAppOption>().callApi({
             url: 'classified/getAll/?page=0&type=' + that.data.typeC + "&charityOnly=" + that.data.charityOnly,
             success(res) {
                 var c3 = [];
@@ -56,12 +55,12 @@ Page({
                     classifieds: call,
                     classifieds3: c3
                 })
-                app.loading(false)
+                getApp<IAppOption>().loading(false)
             }
         })
     },
     swap() {
-        app.navigate2({
+        getApp<IAppOption>().navigate2({
             url: './swap'
         })
     },
@@ -71,9 +70,9 @@ Page({
     onLoad(options) {
         var that = this
 
-        app.onLoad()
+        getApp<IAppOption>().onLoad()
 
-        app.loading()
+        getApp<IAppOption>().loading()
 
         var title = ""
         var ebay = false
@@ -146,8 +145,8 @@ Page({
      */
     onReachBottom() {
         var that = this
-        app.loading()
-        app.callApi({
+        getApp<IAppOption>().loading()
+        getApp<IAppOption>().callApi({
             url: 'classified/getAll/?page=' +
                 that.data.page + '&type=' + that.data.typeC + "&charityOnly=" + that.data.charityOnly,
             success(res) {
@@ -159,7 +158,7 @@ Page({
                         classifieds: that.data.classifieds.concat(res.data.obj),
                     })
                 }
-                app.loading(false)
+                getApp<IAppOption>().loading(false)
             }
         })
     },
@@ -169,7 +168,7 @@ Page({
      */
     shareFn() {
         var that = this
-        var path = app.getPath()
+        var path = getApp<IAppOption>().getPath()
         var title = 'Classifieds - ' + this.data.title
         var imageUrl = '';
 
@@ -194,12 +193,12 @@ Page({
     },
     onShareAppMessage() {
         var share = this.shareFn()
-        app.logShare(share.path, 0)
+        getApp<IAppOption>().logShare(share.path, 0)
         return share
     },
     onShareTimeline() {
         var share = this.shareFn()
-        app.logShare(share.path, 1)
+        getApp<IAppOption>().logShare(share.path, 1)
         return share
     }
 })

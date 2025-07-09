@@ -3,7 +3,6 @@
 
 var classifiedService = require('../../services/classifiedService.js')
 var user = require('../../services/userService')
-var app = getApp()
 
 Page({
 
@@ -11,7 +10,7 @@ Page({
      * Page initial data
      */
     data: {
-        customBar: app.globalData.CustomBar,
+        customBar: getApp<IAppOption>().globalData.CustomBar,
         displayItemsList: false,
         moveX: 0,
         // centerX: 10,
@@ -58,8 +57,8 @@ Page({
 
         wx.requestSubscribeMessage({
             tmplIds: [
-                app.globalData.subscription['swap'],
-                app.globalData.subscription['message']
+                getApp<IAppOption>().globalData.subscription['swap'],
+                getApp<IAppOption>().globalData.subscription['message']
             ],
             complete: res => {
                 classifiedService.getItemToSwap(id, items => {
@@ -291,7 +290,7 @@ Page({
                 })
                 break;
             case 'discuss':
-                app.navigate2({
+                getApp<IAppOption>().navigate2({
                     url: '/subpackage/messages/message?uid=' + this.data.match.user.id,
                 })
                 break;

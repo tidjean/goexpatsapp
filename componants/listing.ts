@@ -2,7 +2,6 @@
 // TODO: Add proper TypeScript types
 
 // componants/listing.js
-var app = getApp()
 
 Component({
         /**
@@ -24,7 +23,7 @@ Component({
          */
         methods: {
                 goTo() {
-                        app.navigate2({
+                        getApp<IAppOption>().navigate2({
                                 url: '/pages/page/go?id=' + this.data.art.id,
                         })
                 }

@@ -5,7 +5,6 @@ var messageService = require('../../services/messageService.js')
 var listingService = require('../../services/listingService.js')
 var user = require('../../services/userService')
 const languageService = require('../../services/languageService.js')
-var app = getApp()
 
 Page({
 
@@ -13,7 +12,7 @@ Page({
      * Page initial data
      */
     data: {
-        CustomBar: app.globalData.CustomBar,
+        CustomBar: getApp<IAppOption>().globalData.CustomBar,
         messages: [],
         message: "",
         doInterval: true,
@@ -39,13 +38,13 @@ Page({
         })
 
         wx.requestSubscribeMessage({
-            tmplIds: [app.globalData.subscription['message']]
+            tmplIds: [getApp<IAppOption>().globalData.subscription['message']]
         })
 
         wx.getSetting({
             withSubscriptions: true,
             success(res) {
-                if (res.subscriptionsSetting.mainSwitch == false || (typeof res.subscriptionsSetting[app.globalData.subscription['message']] != 'undefined' && res.subscriptionsSetting[app.globalData.subscription['message']] == 'reject')) {
+                if (res.subscriptionsSetting.mainSwitch == false || (typeof res.subscriptionsSetting[getApp<IAppOption>().globalData.subscription['message']] != 'undefined' && res.subscriptionsSetting[getApp<IAppOption>().globalData.subscription['message']] == 'reject')) {
                     that.setData({
                         showNoNotification: true
                     })
@@ -138,7 +137,7 @@ Page({
     },
     goShare(e) {
         var lid = e.currentTarget.dataset.id
-        app.navigate2({
+        getApp<IAppOption>().navigate2({
             url: "/pages/page/go?id=" + lid
         })
     },

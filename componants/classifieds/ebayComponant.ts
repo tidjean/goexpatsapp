@@ -2,7 +2,6 @@
 // TODO: Add proper TypeScript types
 
 var user = require('../../services/userService')
-var app = getApp()
 
 Component({
     /**
@@ -30,7 +29,7 @@ Component({
     methods: {
         goToClassified(event) { // Article's details
             if (!this.data.noaction) {
-                app.navigate2({
+                getApp<IAppOption>().navigate2({
                     url: '/pages/classifieds/classified?id=' + event.currentTarget.dataset.id
                 })
             }

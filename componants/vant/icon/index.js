@@ -1,23 +1,30 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-const component_2 = require("../common/component");
-(0, component_2.VantComponent)({
-    classes: ['info-class'],
-    props: {
-        dot: Boolean,
-        info: null,
-        size: null,
-        color: String,
-        customStyle: String,
-        classPrefix: {
-            type: String,
-            value: 'van-icon',
-        },
-        name: String,
+Component({
+  externalClasses: ['custom-class'],
+  
+  properties: {
+    info: {
+      type: null,
+      observer: 'setData'
     },
-    methods: {
-        onClick() {
-            this.$emit('click');
-        },
+    name: String,
+    size: String,
+    color: String,
+    customStyle: String,
+    classPrefix: {
+      type: String,
+      value: 'van-icon'
+    }
+  },
+
+  methods: {
+    onClick() {
+      this.triggerEvent('click');
     },
+
+    setData() {
+      this.setData({
+        isImageName: this.data.name.indexOf('/') !== -1
+      });
+    }
+  }
 });

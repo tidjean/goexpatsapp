@@ -2,7 +2,6 @@
 // TODO: Add proper TypeScript types
 
 // componants/ownerReviewNotification.js
-var app = getApp()
 
 Component({
     /**
@@ -23,7 +22,7 @@ Component({
      * Component initial data
      */
     data: {
-        CustomBar: app.globalData.CustomBar,
+        CustomBar: getApp<IAppOption>().globalData.CustomBar,
     },
 
     /**
@@ -32,7 +31,7 @@ Component({
     methods: {
         ask(){
             wx.requestSubscribeMessage({
-                tmplIds: [app.globalData.subscription['comment_received']]
+                tmplIds: [getApp<IAppOption>().globalData.subscription['comment_received']]
             })
         }
     }

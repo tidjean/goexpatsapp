@@ -4,7 +4,6 @@
 // subpackage_admin/account/account.js
 var user = require('../../services/userService')
 
-var app = getApp()
 
 Page({
     data: {

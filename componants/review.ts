@@ -4,7 +4,6 @@
 // componants/review.js
 var userService = require('../services/userService')
 var reviewService = require('../services/reviewService')
-var app = getApp()
 
 Component({
     /**
@@ -61,14 +60,14 @@ Component({
                 })
             } else {
                 //go to the listing if we dont open the pictures
-                app.navigate2({
+                getApp<IAppOption>().navigate2({
                     url: '/pages/page/go?id=' + this.data.art.idListing,
                 })
             }
         },
         click() {
             if (this.data.click) {
-                app.navigate2({
+                getApp<IAppOption>().navigate2({
                     url: '/pages/page/go?id=' + this.data.art.idListing,
                 })
             }
@@ -82,14 +81,14 @@ Component({
 
         edit() {
             var that = this
-            app.navigate2({
+            getApp<IAppOption>().navigate2({
                 url: '/subpackage_admin/addListing/addListing?review=' + that.data.art.isReview + '&rid=' + that.data.art.id,
             })
         },
 
         delete() {
             var that = this
-            app.showModal({
+            getApp<IAppOption>().showModal({
                 title: 'MODAL_DELETE',
                 content: 'MODAL_ARE_YOU_SURE',
                 showCancel: true,
@@ -98,9 +97,9 @@ Component({
                 confirmColor: '',
                 success(res) {
                     if (res.confirm) {
-                        app.loading()
+                        getApp<IAppOption>().loading()
 
-                        app.callApi({
+                        getApp<IAppOption>().callApi({
                             url: 'review/delete/?id=' + that.data.art.id,
                             success() {
                                 var pages = getCurrentPages()
@@ -119,14 +118,14 @@ Component({
                     }
                 },
                 complete() {
-                    app.loading(false)
+                    getApp<IAppOption>().loading(false)
                 },
             })
         },
         validate() {
             var that = this
-            app.loading()
-            app.callApi({
+            getApp<IAppOption>().loading()
+            getApp<IAppOption>().callApi({
                 url: 'review/validate/?id=' + that.data.art.id,
                 success(res) {
                     var pages = getCurrentPages()
@@ -135,14 +134,14 @@ Component({
                     if (page.route.indexOf('moderation') != -1) {
                         page.getModeration()
                     } else {
-                        app.refresh()
+                        getApp<IAppOption>().refresh()
                     }
                 },
             })
         },
         share() {
             var that = this
-            var path = '/pages/page/go?id=' + that.data.art.idListing + '&cardId=' + that.data.art.id + '&api=' + app.getApi()
+            var path = '/pages/page/go?id=' + that.data.art.idListing + '&cardId=' + that.data.art.id + '&api=' + getApp<IAppOption>().getApi()
             that.data.card.path = path
             that.data.card.title = that.data.art.user.shareName + '\'s review: ' + that.data.art.titleListing
             that.data.card.medias = that.data.art.medias
@@ -155,7 +154,7 @@ Component({
             var that = this
             var reply = e.detail.value
             if (reply == '') {
-                app.showModal({
+                getApp<IAppOption>().showModal({
                     title: "MODAL_ERROR",
                     content: "MODAL_REPLY_EMPTY",
                     showCancel: false,
@@ -167,7 +166,7 @@ Component({
                     if (userData.account == 'blacklisted') {
                         userService.showMikeModal()
                     } else if (userData.account != 'registered') {
-                        app.showModal({
+                        getApp<IAppOption>().showModal({
                             confirmText: 'MODAL_OK',
                             content: 'LOGIN_TO_REPLY',
                             showCancel: false,
@@ -213,7 +212,7 @@ Component({
                 if (page.route.includes('moderation')) {
                     page.getModeration()
                 } else {
-                    app.refresh()
+                    getApp<IAppOption>().refresh()
                 }
             })
         },

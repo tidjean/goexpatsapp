@@ -1,4 +1,4 @@
-const dev = false
+const dev = true
 const sub = (dev) ? 'dev' : 'www'
 var conf = {
     "appId": "wx57d2f234802d3fda",

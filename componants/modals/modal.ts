@@ -1,7 +1,6 @@
 // Converted from JS to TS
 // TODO: Add proper TypeScript types
 
-var app = getApp()
 
 Component({
     options: {
@@ -34,7 +33,7 @@ Component({
      * Component initial data
      */
     data: {
-        CustomBar: app.globalData.CustomBar,
+        CustomBar: getApp<IAppOption>().globalData.CustomBar,
     },
 
     /**

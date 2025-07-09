@@ -4,7 +4,6 @@
 // pages/classifieds/classified.js
 var user = require('../../services/userService')
 var classifiedService = require('../../services/classifiedService.js')
-var app = getApp()
 
 Page({
 
@@ -27,7 +26,7 @@ Page({
             wx.getSetting({
                 withSubscriptions: true,
                 success(res) {
-                    if (res.subscriptionsSetting.mainSwitch == false || (typeof res.subscriptionsSetting[app.globalData.subscription['comment_received']] != 'undefined' && res.subscriptionsSetting[app.globalData.subscription['message']] == 'reject')) {
+                    if (res.subscriptionsSetting.mainSwitch == false || (typeof res.subscriptionsSetting[getApp<IAppOption>().globalData.subscription['comment_received']] != 'undefined' && res.subscriptionsSetting[getApp<IAppOption>().globalData.subscription['message']] == 'reject')) {
                         that.setData({
                             showNoNotification: true
                         })
@@ -36,7 +35,7 @@ Page({
                             showNoNotification: false
                         })
                     }
-                    if (typeof res.subscriptionsSetting[app.globalData.subscription['comment_received']] == 'undefined') {
+                    if (typeof res.subscriptionsSetting[getApp<IAppOption>().globalData.subscription['comment_received']] == 'undefined') {
                         that.setData({
                             askNotification: true
                         })
@@ -63,7 +62,7 @@ Page({
         wx.setClipboardData({
             data: this.data.classified.jr_wechatci,
         })
-        app.ln("MODAL_COPIED", str => {
+        getApp<IAppOption>().ln("MODAL_COPIED", str => {
             wx.showToast({
                 title: str,
                 icon: 'success',
@@ -75,7 +74,7 @@ Page({
         wx.setClipboardData({
             data: this.data.classified.jr_web,
         })
-        app.ln("MODAL_COPIED", str => {
+        getApp<IAppOption>().ln("MODAL_COPIED", str => {
             wx.showToast({
                 title: str,
                 icon: 'success',
@@ -90,17 +89,17 @@ Page({
     },
     delete() {
         var that = this
-        app.showModal({
+        getApp<IAppOption>().showModal({
             title: "MODAL_CONFIRM",
             content: "MODAL_DELETE_CONTENT",
             showCancel: true,
             cancelText: "MODAL_NO",
             confirmText: "MODAL_YES",
             success(res) {
-                app.callApi({
+                getApp<IAppOption>().callApi({
                     url: 'content/remove&id=' + that.data.classified.id,
                     success() {
-                        app.ln("MODAL_SUCCESS", str => {
+                        getApp<IAppOption>().ln("MODAL_SUCCESS", str => {
                             wx.showToast({
                                 title: str,
                                 icon: 'success',
@@ -135,7 +134,7 @@ Page({
             }
 
             if (that.data.classified.sold == 1) {
-                app.showModal({
+                getApp<IAppOption>().showModal({
                     confirmText: 'MODAL_OK',
                     content: 'CLASSIFIED_ITEM_ALREADY_SOLD',
                     showCancel: false,
@@ -185,7 +184,7 @@ Page({
     },
     goWechatDesc() {
         var url = encodeURIComponent(this.data.classified.readmoreWechat)
-        app.navigate2({
+        getApp<IAppOption>().navigate2({
             url: '../page/iframe?url=' + url
         })
     },
@@ -204,8 +203,8 @@ Page({
                     login: true
                 })
             } else {
-                app.loading()
-                app.callApi({
+                getApp<IAppOption>().loading()
+                getApp<IAppOption>().callApi({
                     url: 'classified/like/?id=' + that.data.classified.id,
                     success(res) {
                         var tmp = that.data.classified;
@@ -214,7 +213,7 @@ Page({
                             classified: tmp
                         })
 
-                        app.ln("MODAL_SUCCESS", str => {
+                        getApp<IAppOption>().ln("MODAL_SUCCESS", str => {
                             wx.showToast({
                                 title: str,
                                 duration: 2000,
@@ -223,7 +222,7 @@ Page({
                         })
                     },
                     complete() {
-                        app.loading(false)
+                        getApp<IAppOption>().loading(false)
                     },
                 })
             }
@@ -231,12 +230,12 @@ Page({
     },
     moderations(e) {
         var that = this
-        app.loading()
-        app.callApi({
+        getApp<IAppOption>().loading()
+        getApp<IAppOption>().callApi({
             url: 'listing/changeState/?id=' + that.data.classified.id + '&state=' + e.currentTarget.dataset.state,
             success(res) {
                 that.getClassified(that.data.classified.id)
-                app.loading(false)
+                getApp<IAppOption>().loading(false)
             }
         })
     },
@@ -268,7 +267,7 @@ Page({
         })
     },
     talk(e) {
-        app.navigate2({
+        getApp<IAppOption>().navigate2({
             url: '/subpackage/messages/message?uid=' + e.currentTarget.dataset.uid,
         })
     },
@@ -296,7 +295,7 @@ Page({
                 })
                 break;
             case 'discuss':
-                app.navigate2({
+                getApp<IAppOption>().navigate2({
                     url: '/subpackage/messages/message?uid=' + this.data.classified.swap.match.user.id,
                 })
                 break;
@@ -327,11 +326,11 @@ Page({
     onLoad(options) {
         console.log('id:::', options.id)
 
-        app.onLoad()
+        getApp<IAppOption>().onLoad()
 
         var that = this
         that.setData({
-            urlApi: app.globalData.urlApi
+            urlApi: getApp<IAppOption>().globalData.urlApi
         })
 
         if (typeof options.cardId != 'undefined') {
@@ -343,7 +342,7 @@ Page({
         user.getUser(function (userData) {
             that.setData({
                 user: userData,
-                customBar: app.globalData.CustomBar
+                customBar: getApp<IAppOption>().globalData.CustomBar
             })
             that.getClassified(options.id)
         })
@@ -393,9 +392,9 @@ Page({
      * 用户点击右上角分享
      */
     onShareAppMessage() {
-        return app.share()
+        return getApp<IAppOption>().share()
     },
     onShareTimeline() {
-        return app.share()
+        return getApp<IAppOption>().share()
     }
 })

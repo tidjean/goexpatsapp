@@ -1,3 +1,4 @@
+/// <reference types="miniprogram-api-typings" />
 /// <reference path="./types/index.d.ts" />
 /// <reference path="./types/user.d.ts" />
 /// <reference path="./types/event.d.ts" />
@@ -8,6 +9,45 @@
 /// <reference path="./types/article.d.ts" />
 /// <reference path="./types/ticket.d.ts" />
 /// <reference path="./types/resGoexpats.d.ts" />
+
+/**
+ * WeChat mini program global types (fallback)
+ */
+declare namespace wx {
+  interface UserInfo {
+    nickName: string;
+    avatarUrl: string;
+    gender: number;
+    city: string;
+    province: string;
+    country: string;
+    language: string;
+  }
+
+  interface LaunchOptionsApp {
+    path: string;
+    query: any;
+    scene: number;
+    shareTicket?: string;
+    referrerInfo?: any;
+  }
+
+  interface CustomEvent {
+    detail: any;
+    currentTarget: any;
+    target: any;
+  }
+
+  interface LoginSuccessCallbackResult {
+    code: string;
+    errMsg: string;
+  }
+
+  function getSystemInfoSync(): any;
+  function login(options: any): void;
+  function request(options: any): void;
+}
+
 /**
  * Interface representing the application options.
  */
@@ -97,12 +137,12 @@ interface IAppOption {
     isChoosingImage?: boolean,
 
     /**
-     * Flag indicating if the application is in development mode.
+     * Development flag.
      */
     development?: boolean,
 
     /**
-     * Current API data.
+     * Current API configuration.
      */
     currentApi: any,
 
@@ -115,6 +155,72 @@ interface IAppOption {
      * Support information.
      */
     support: string,
-  }
-  userInfoReadyCallback?: WechatMiniprogram.GetUserInfoSuccessCallback
+
+    /**
+     * Application version.
+     */
+    version?: string,
+
+    /**
+     * Optional image path.
+     */
+    imagePath?: string,
+
+    /**
+     * Marketing data.
+     */
+    marketing?: any,
+
+    /**
+     * Application environment.
+     */
+    env?: string,
+
+    /**
+     * API configuration.
+     */
+    api?: {
+      baseUrl: string,
+      timeout: number
+    }
+  },
+
+  /**
+   * Custom initialization method.
+   */
+  initializeApp(): void,
+
+  /**
+   * Setup system information.
+   */
+  setupSystemInfo(): void,
+
+  /**
+   * Setup authentication.
+   */
+  setupAuthentication(): void
 }
+
+/**
+ * Extended Page interface with custom methods
+ */
+interface PageOptions<TData = any, TCustom = any> extends WechatMiniprogram.Page.Options<TData, TCustom> {
+  initPage?(): void;
+  loadData?(): Promise<void>;
+  loadCities?(): Promise<void>;
+}
+
+/**
+ * Override Page function to use custom interface
+ */
+declare function Page<TData = any, TCustom = any>(options: PageOptions<TData, TCustom>): void;
+
+/**
+ * Current application instance
+ */
+declare const app: IAppOption;
+
+/**
+ * Get the current application instance
+ */
+declare function getApp(): IAppOption;

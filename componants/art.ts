@@ -1,7 +1,6 @@
 // Converted from JS to TS
 // TODO: Add proper TypeScript types
 
-var app = getApp()
 
 Component({
     /**
@@ -35,7 +34,7 @@ Component({
      */
     methods: {
         goToArt(event) {
-            app.navigate2({
+            getApp<IAppOption>().navigate2({
                 url: '/pages/arts/art?id=' + event.currentTarget.dataset.id
             })
         },
@@ -54,7 +53,7 @@ Component({
 
         share() {
             var that = this
-            var path = '/pages/page/go?id=' + that.data.art.id + '&api=' + app.getApi()
+            var path = '/pages/page/go?id=' + that.data.art.id + '&api=' + getApp<IAppOption>().getApi()
             var card = that.data.card
             card.path = path
             card.title = that.data.art.title

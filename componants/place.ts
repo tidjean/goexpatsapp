@@ -5,7 +5,6 @@
 var userService = require('../services/userService')
 var listingService = require('../services/listingService.js')
 var placeService = require('../services/placeService.js')
-var app = getApp()
 
 Component({
     /**
@@ -49,7 +48,7 @@ Component({
     methods: {
         goto(event) {
             if (!this.data.noaction) {
-                app.navigate2({
+                getApp<IAppOption>().navigate2({
                     url: '/pages/places/place?id=' + event.currentTarget.dataset.id
                 })
             }
@@ -77,18 +76,18 @@ Component({
                 if (page.route.includes('moderation')) {
                     page.getModeration()
                 } else {
-                    app.refresh()
+                    getApp<IAppOption>().refresh()
                 }
             })
         },
         chat() {
-            app.navigate2({
+            getApp<IAppOption>().navigate2({
                 url: '/subpackage/messages/message?uid=' + this.data.art.userid
             })
         },
         share() {
             var that = this
-            var path = '/pages/page/go?id=' + that.data.art.id + '&api=' + app.getApi()
+            var path = '/pages/page/go?id=' + that.data.art.id + '&api=' + getApp<IAppOption>().getApi()
             that.data.card.path = path
             that.data.card.title = that.data.art.title
             that.data.card.medias = that.data.art.medias

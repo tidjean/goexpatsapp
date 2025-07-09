@@ -1,7 +1,6 @@
 // Converted from JS to TS
 // TODO: Add proper TypeScript types
 
-var app = getApp()
 var listingService = require('../../services/listingService.js')
 
 Page({
@@ -19,12 +18,12 @@ Page({
     },
     searchF() {
         var that = this
-        app.loading()
+        getApp<IAppOption>().loading()
         listingService.search(that.data.query, results => {
             that.setData({
                 results
             })
-            app.loading(false)
+            getApp<IAppOption>().loading(false)
         })
     },
     searchE(event) {
@@ -42,7 +41,7 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad(options) {
-        app.onLoad()
+        getApp<IAppOption>().onLoad()
 
         this.setData({
             query: options.q

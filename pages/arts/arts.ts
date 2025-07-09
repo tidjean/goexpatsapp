@@ -2,7 +2,6 @@
 // TODO: Add proper TypeScript types
 
 // pages/arts/arts.js
-var app = getApp()
 var articleService = require('../../services/articleService.js')
 
 Page({
@@ -38,8 +37,8 @@ Page({
     },
     getArticles() {
         var that = this
-        app.loading()
-        app.callApi({
+        getApp<IAppOption>().loading()
+        getApp<IAppOption>().callApi({
             url: 'article/getAll/?type=' + that.data.type + '&page=' + that.data.page,
             success(res) {
                 if (that.data.page == 0) {
@@ -61,13 +60,13 @@ Page({
                         arts: that.data.arts.concat(res.data.obj)
                     })
                 }
-                app.loading(false)
+                getApp<IAppOption>().loading(false)
             }
         })
     },
     onLoad(options) {
         var that = this
-        app.onLoad()
+        getApp<IAppOption>().onLoad()
         var api = wx.getStorageSync('api')
 
         that.setData({
@@ -161,12 +160,12 @@ Page({
     },
     onShareAppMessage() {
         var share = this.shareFn()
-        app.logShare(share.path, 0)
+        getApp<IAppOption>().logShare(share.path, 0)
         return share
     },
     onShareTimeline() {
         var share = this.shareFn()
-        app.logShare(share.path, 0)
+        getApp<IAppOption>().logShare(share.path, 0)
         return share
     }
 })

@@ -3,7 +3,6 @@
 
 const { approvedMedia } = require('../../services/mediaService.js');
 var user = require('../../services/userService')
-var app = getApp()
 
 Page({
 
@@ -11,7 +10,7 @@ Page({
      * Page initial data
      */
     data: {
-        support: app.globalData.support
+        support: getApp<IAppOption>().globalData.support
     },
     goNotificaion(e) {
         var url = '';
@@ -32,13 +31,13 @@ Page({
                 url = '../../pages/page/go?id=' + e.currentTarget.dataset.id
                 break;
         }
-        app.navigate2({
+        getApp<IAppOption>().navigate2({
             url
         })
     },
     redirectSupport() {
         var that = this
-        app.navigate2({
+        getApp<IAppOption>().navigate2({
             url: "/subpackage/messages/message?uid=" + that.data.support
         })
     },
@@ -48,7 +47,7 @@ Page({
     onLoad() {
         var that = this
         var version = Math.floor((Math.random() * 10000) + 1)
-        app.loading()
+        getApp<IAppOption>().loading()
 
         user.getUser((userData) => {
             that.setData({

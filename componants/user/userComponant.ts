@@ -2,7 +2,6 @@
 // TODO: Add proper TypeScript types
 
 var user = require('../../services/userService')
-var app = getApp()
 
 Component({
     /**
@@ -51,7 +50,7 @@ Component({
             user.getUser(userData => {
                 var logged = (userData.account == 'registered') ? true : false
                 if (logged) {
-                    app.navigate2({
+                    getApp<IAppOption>().navigate2({
                         url: '/subpackage/messages/message?uid=' + that.data.user.uid
                     })
                 } else {
@@ -64,13 +63,13 @@ Component({
         shop() {
             var that = this
             if (that.data.user.hasShop) {
-                app.navigate2({
+                getApp<IAppOption>().navigate2({
                     url: '/subpackage_admin/account/shop?id=' + that.data.user.uid
                 })
             }
         },
         content() {
-            app.navigate2({
+            getApp<IAppOption>().navigate2({
                 url: '/subpackage_admin/account/content?content=content&id=' + this.data.user.uid
             })
         },

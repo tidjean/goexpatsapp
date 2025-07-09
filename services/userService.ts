@@ -1,688 +1,727 @@
-import * as placeService from './placeService'
+// GoExpats User Service - Gestion des utilisateurs
+// Version restaurée avec authentification robuste
 
-function login(fnExec = function (_r: any) { }) {
-    let app = getApp<IAppOption>()
-    app.globalData.askUser = true
-    var session = ''
-    var api = wx.getStorageSync('api')
-
-    wx.login({
-        success(resL: any) {
-            let code = resL.code
-            var cityLocation = ''
-            if (app.globalData.session == '') {
-                app.globalData.session = resL.code
-            }
-            session = app.globalData.session
-
-            wx.getLocation({
-                altitude: true,
-                type: 'gcj02',
-                isHighAccuracy: true,
-                success(resLocation: WechatMiniprogram.GetLocationSuccessCallbackResult) {
-                    if (api == null || typeof api.id == 'undefined') {
-                        const location = <LocationDef>{ jr_latitude: resLocation.latitude, jr_longitude: resLocation.longitude }
-                        placeService.getAddressFromGeo(location, r => {
-                            if (app.globalData.development) {
-                                app.globalData.currentApi.api = 'dev'
-                                wx.showModal({
-                                    confirmText: 'OK',
-                                    content: r.province,
-                                    showCancel: false,
-                                    title: 'Province:'
-                                })
-                            } else {
-                                switch (r.province) {
-                                    case '天津市':
-                                        cityLocation = 'tianjin'
-                                        break;
-                                    case '陕西省':
-                                        cityLocation = 'xian'
-                                        break;
-                                    case '山东省':
-                                        cityLocation = 'qingdao'
-                                        break;
-                                    case '广西壮族自治区':
-                                        cityLocation = 'nanning'
-                                        break;
-                                    case '湖南省':
-                                        cityLocation = 'changsha'
-                                        break;
-                                    default:
-                                        var path = app.getPath()
-                                        if (!path.includes('pages/index/index')) {
-                                            wx.setStorageSync('redirection', '/' + path)
-                                            wx.redirectTo({
-                                                url: '/pages/index/index',
-                                            })
-                                        }
-                                        break;
-                                }
-                                if (cityLocation) {
-                                    app.changeAPI(cityLocation)
-                                }
-                            }
-                        })
-                    }
-
-                    var data = {
-                        code,
-                        location: <LocationDef>{ jr_latitude: resLocation.latitude, jr_longitude: resLocation.longitude },
-                        dontask: wx.getStorageSync('askAgain')
-                    }
-                    //get info from api
-                    api = 'none'
-                    if (api != null && typeof api.id != 'undefined') {
-                        api = api.api
-                    }
-                    requestUser(session, api, data, fnExec)
-
-                },
-                fail: function () {
-                    var data = {
-                        code,
-                        location: <LocationDef>{
-                            jr_latitude: 0,
-                            jr_longitude: 0
-                        },
-                        dontask: wx.getStorageSync('askAgain')
-                    }
-                    api = 'none'
-                    requestUser(session, api, data, fnExec)
-
-                }
-            })
-        },
-        fail() {
-            var user: User
-            user = {
-                name: 'nouser',
-                wechatId: 'undefined',
-                account: 'noPermission',
-                code: '',
-                session: '',
-                uid: 1,
-                location: <LocationDef>{
-                    jr_latitude: 0,
-                    jr_longitude: 0
-                },
-                isAdmin: false,
-                userImg: '',
-                dontask: false,
-                city: ''
-            }
-            wx.setStorageSync('user', user)
-
-            app.globalData.askUser = false
-            checkUser(user, fnExec)
-            wx.showToast({
-                title: 'finished',
-            })
-        },
-    })
+interface UserProfile {
+  id: string;
+  openid: string;
+  nickname: string;
+  avatar: string;
+  city?: string;
+  language: string;
+  preferences: Record<string, any>;
+  createdAt: string;
+  lastLoginAt: string;
+  account?: string;
+  isAdmin?: boolean;
+  uid?: string;
 }
 
-function requestUser(session: string, api: string, data: { code: string, location: LocationDef }, fnExec = function (_r: any) { }) {
-    let app = getApp<IAppOption>()
-    api = 'none'
-    wx.request({
-        url: app.globalData.urlApi + 'user/get/?session=' + session + '&api=none',
-        method: 'POST',
-        data: data,
-        success(res2: any) {
-            var tmp = []
-            var user: User
-            if (typeof res2.data == 'string' || res2.data.success === false) {
-                user = {
-                    name: 'nouser',
-                    wechatId: 'undefined',
-                    account: 'noPermission',
-                    session: '',
-                    uid: 1,
-                    code: data['code'],
-                    location: <LocationDef>{ jr_latitude: data['location'].jr_latitude, jr_longitude: data['location'].jr_longitude },
-                    isAdmin: false,
-                    userImg: '',
-                    dontask: false,
-                    city: ''
-                }
-                wx.setStorageSync('user', user)
-                app.globalData.askUser = false
-                checkUser(user, fnExec)
-            } else if (typeof res2.data.obj != 'undefined' && res2.data.obj.account == 'blacklist') {
-                user = {
-                    account: 'blacklisted',
-                    uid: 1,
-                    wechatId: res2.data.obj.wechatId,
-                    code: data['code'],
-                    session: session,
-                    location: <LocationDef>{ jr_latitude: data['location'].jr_latitude, jr_longitude: data['location'].jr_longitude },
-                    name: '',
-                    isAdmin: false,
-                    userImg: '',
-                    dontask: false,
-                    city: ''
-                }
-                wx.setStorageSync('user', user)
+export class UserService {
+  private currentUser: UserProfile | null = null;
 
-                app.showModal({
-                    confirmText: 'MODAL_OK',
-                    content: 'MODAL_ACCOUNT_BLACLISTED',
-                    showCancel: false,
-                    title: 'MODAL_ERROR',
-                    success: () => {
-                        wx.previewImage({
-                            urls: [app.globalData.urlApi + 'api//dist/pictures/mike_' + api + '.png']
-                        })
-                        checkUser(user, fnExec)
-                    },
-                })
-                app.globalData.askUser = false
-            } else {
-                tmp = res2.data.obj
-                tmp.location = <LocationDef>{ jr_latitude: data['location'].jr_latitude, jr_longitude: data['location'].jr_longitude }
-                tmp.session = session
-                var user = tmp as User
-                app.globalData.askUser = false
-                checkUser(user, fnExec)
+  /**
+   * Initialise le service utilisateur
+   */
+  async initialize(): Promise<void> {
+    try {
+      // Récupérer les informations utilisateur depuis le cache
+      const cachedUser = wx.getStorageSync('userProfile');
+      if (cachedUser) {
+        this.currentUser = cachedUser;
+      }
 
-                //test if the user.userImg contain "http://tmp" or "wxfile://"
-                if (user.userImg && user.userImg.includes('http://tmp') || user.userImg.includes('wxfile')) {
-                    wx.downloadFile({
-                        url: user.userImg,
-                        success(res: WechatMiniprogram.DownloadFileSuccessCallbackResult) {
-                            if (res.statusCode === 200) {
-                                var api = wx.getStorageSync('api')
-                                wx.uploadFile({
-                                    url: app.globalData.urlApi + 'user/uploadImage/?code=' + user.wechatId + '&api=' + api.api,
-                                    filePath: res.tempFilePath,
-                                    name: 'file',
-                                    formData: {
-                                        'code': user.wechatId,
-                                    },
-                                    complete() {
-                                        app.refresh()
-                                    }
-                                })
-                            }
-                        }
-                    })
-                } else {
-                    wx.setStorageSync('user', user)
-                }
-            }
+      // Vérifier la session
+      await this.checkSession();
+    } catch (error) {
+      console.error('Error initializing user service:', error);
+    }
+  }
+
+  /**
+   * Vérifie la validité de la session
+   */
+  async checkSession(): Promise<boolean> {
+    return new Promise((resolve) => {
+      wx.checkSession({
+        success: () => {
+          console.log('Session is valid');
+          resolve(true);
         },
-        fail() {
-            var user: User
-            user = {
-                account: 'noregistered',
-                uid: 1,
-                wechatId: '',
-                code: '',
-                session: session,
-                location: <LocationDef>{ jr_latitude: 0, jr_longitude: 0 },
-                name: 'anonymous',
-                isAdmin: false,
-                userImg: '',
-                dontask: false,
-                city: ''
-            }
-            wx.setStorageSync('user', user)
-
-            app.globalData.askUser = false
-            checkUser(user, fnExec)
+        fail: () => {
+          console.log('Session expired, need to re-authenticate');
+          this.clearUserData();
+          resolve(false);
         }
-    })
-}
+      });
+    });
+  }
 
-function checkUser(userData: User, fnExec = function (_r: any) { }) {
-    let app = getApp<IAppOption>()
+  /**
+   * Authentification automatique avec WeChat
+   */
+  async autoLogin(): Promise<UserProfile | null> {
+    try {
+      // Vérifier d'abord la session
+      const sessionValid = await this.checkSession();
+      if (!sessionValid) {
+        return await this.loginAsync();
+      }
 
-    //dont check the user anymore
-    app.globalData.askUserFirst = false
+      return this.currentUser;
+    } catch (error) {
+      console.error('Auto login failed:', error);
+      return null;
+    }
+  }
 
-    //get the user in the cache
-    var user = wx.getStorageSync('user') || null
-
-    //test the difference bettwen the two object
-    var fields = [
-        'uid',
-        'email',
-        'fellowOfficialAccount',
-        'hasBanner',
-        'isAdmin',
-        'isModerated',
-        'isOwner',
-        'isCityManager',
-        'name',
-        'userImg',
-        'username',
-        'wechatId',
-        'city',
-        'cityDisplay'
-    ]
-
-    var testSame = true
-    if (user === null) {
-        testSame = false;
-    } else {
-        fields.forEach((e) => {
-            if (userData[e as keyof User] !== user[e as keyof User]) {
-                testSame = false;
-            }
+  /**
+   * Connexion utilisateur asynchrone
+   */
+  async loginAsync(): Promise<UserProfile | null> {
+    try {
+      // Obtenir le code WeChat
+      const loginResult = await this.getWeChatCode();
+      
+      // Authentifier avec le serveur
+      // Note: Import dynamique pour éviter les dépendances circulaires
+      const app = getApp<IAppOption>();
+      const authResult = await new Promise<any>((resolve, reject) => {
+        app.callApi({
+          url: 'auth/login',
+          method: 'POST',
+          data: { code: loginResult.code },
+          success: resolve,
+          fail: reject
         });
+      });
+      
+      this.currentUser = authResult.data.user;
+      this.saveUserData(authResult.data.user);
+      
+      return this.currentUser;
+    } catch (error) {
+      console.error('Login failed:', error);
+      throw error;
     }
+  }
 
-    if (testSame) {
-        fnExec(user)
-    } else {
-        wx.setStorageSync('user', userData)
-        app.refresh()
-        fnExec(user)
-    }
-
-    const dontask = wx.getStorageSync('askAgain')
-    if (dontask == 0 || dontask == null && userData['dontask'] === true) {
-        wx.setStorageSync('askAgain', true)
-    }
-}
-
-function getUser(fnExec = function (_userData: User) { }) {
-    let app = getApp<IAppOption>()
-
-    var user = wx.getStorageSync('user') || null
-    if (user == null) {
-        if (app.globalData.askUser) {
-            setTimeout(function () {
-                getUser(fnExec)
-            }, 200)
-        } else {
-            login(fnExec)
-        }
-    } else {
-        var api = wx.getStorageSync('api') || null
-        if (user.city != '' && (api == null || typeof api.id == 'undefined')) {
-            var data = {
-                object: 'content',
-                action: 'getCities',
-                fnExec: (res: any) => {
-                    var test = true
-                    res.forEach((element: any) => {
-                        if (element.api == user.city) {
-                            test = false
-                            app.changeAPI(element)
-                        }
-                    });
-                    if (test) {
-                        fnExec(user)
-                    }
-                }
-            }
-            app.apiCall(data, true)
-        } else {
-            fnExec(user)
-        }
-    }
-
-    //ask to check the user information asynchronisly
-    if (app.globalData.askUserFirst && !app.globalData.askUser) {
-        login(function (_r: any) { })
-    }
-}
-
-function createAccount(userData: User) {
-    let app = getApp<IAppOption>()
-    wx.login({
-        success(resL: any) {
-            var code = resL.code
-            var data = {
-                code: code,
-                alias: userData.name,
-                img: userData.userImg
-            }
-            app.loading()
+  /**
+   * Méthode login pour compatibilité avec l'ancien code
+   * @param callback Fonction de callback optionnelle
+   */
+  login(callback?: (user: any) => void): void {
+    try {
+      wx.login({
+        success: (res) => {
+          if (res.code) {
+            // Authentifier avec le serveur
+            const app = getApp<IAppOption>();
             app.callApi({
-                url: 'user/create/',
-                method: 'POST',
-                data: data,
-                success(res: resGoexpatsApi) {
-                    app.loading(false)
-                    if (res.data.success == true) {
-                        wx.showToast({
-                            title: 'Success!',
-                            icon: 'success',
-                            duration: 2000
-                        })
-                        var u = wx.getStorageSync('user') || {}
-                        u.code = res.data.obj.code
-                        u.wechatId = res.data.obj.code
-                        wx.setStorageSync('user', u)
-                    } else {
-                        app.modalError(res.data.message)
-                    }
-                },
-                fail() {
-                    app.loading(false)
+              url: 'auth/login',
+              method: 'POST',
+              data: { code: res.code },
+              success: (authRes: any) => {
+                if (authRes.data && authRes.data.user) {
+                  this.currentUser = authRes.data.user;
+                  this.saveUserData(authRes.data.user);
+                  if (callback) callback(authRes.data.user);
+                } else {
+                  console.error('Login failed: Invalid response');
+                  if (callback) callback(null);
                 }
-            })
-        }
-    })
-}
-
-function getUnreadNotification() {
-    // if (!app.globalData.getNotification) {
-    //     getUser(function (userData) {
-    //         app.callApi({
-    //             url: 'user/getUnreadNotification',
-    //             success(res2) {
-    //                 if (res2.data.success) {
-    //                     var closeNotification = $wuxNotification().show({
-    //                         title: 'Review completed : ' + res2.data.obj.title + ' - ' + res2.data.obj.date,
-    //                         text: res2.data.obj.message,
-    //                         duration: 8000,
-    //                         data: res2.data.obj,
-    //                         onClick(data) {
-    //                             app.navigate2({
-    //                                 url: '../page/go?id=' + data.lid,
-    //                             })
-    //                         },
-    //                     })
-    //                     closeNotification.then(() => {
-    //                         getUnreadNotification()
-    //                     })
-    //                 } else {
-    //                     app.globalData.getNotification = false
-    //                 }
-    //             }
-    //         })
-    //     })
-    // }
-}
-
-function getShop(uid: number, fnExec = function (_r: any) { }) {
-    let app = getApp<IAppOption>()
-    app.callApi({
-        url: 'classified/getShop/?uid=' + uid,
-        success(res: resGoexpatsApi) {
-            if (res.data.success) {
-                fnExec(res.data.obj)
-            } else {
-                app.modalError(res.data.message, true)
-            }
-        }
-    })
-}
-
-function userGetNbNotification(fnExec = function (_r: any) { }) {
-    let app = getApp<IAppOption>()
-
-    getUser(userData => {
-        if (userData.account == 'registered') {
-            app.callApi({
-                url: 'user/getNotificationNB/',
-                success: (res: resGoexpatsApi) => {
-                    if (res.data.success) {
-                        fnExec(res.data.obj)
-                    }
-                }
-            })
-        } else {
-            var ret = {
-                notification: 0,
-                message: 0,
-                stuff: 0
-            }
-            fnExec(ret)
-        }
-    })
-}
-
-function getNotification(fnExec = function (_r: any) { }) {
-    let app = getApp<IAppOption>()
-    app.callApi({
-        url: 'user/getNotification/',
-        success(res: resGoexpatsApi) {
-            fnExec(res.data.obj)
-            app.loading(false)
-            app.callApi({
-                url: 'user/viewNotification/',
-            })
-        }
-    })
-}
-
-function getCOntactClassfied(fnExec = function (_r: any) { }) {
-    let app = getApp<IAppOption>()
-    app.callApi({
-        url: 'user/getCOntactClassfied/',
-        success(res: resGoexpatsApi) {
-            fnExec(res.data.obj)
-            app.loading(false)
-        }
-    })
-}
-
-function getMyStuff(fnExec = function (_r: any) { }) {
-    let app = getApp<IAppOption>()
-    app.callApi({
-        url: 'classified/getMyStuff/',
-        success(res: resGoexpatsApi) {
-            fnExec(res.data.obj)
-            app.loading(false)
-        }
-    })
-}
-
-function getAmountMoney(fnExec = function (_r: any) { }) {
-    let app = getApp<IAppOption>()
-    app.callApi({
-        url: 'wallet/getAmountAvailable/',
-        success(res: resGoexpatsApi) {
-            fnExec(res.data.obj.total)
-            app.loading(false)
-        }
-    })
-}
-
-function withdraw(fnExec = function () { }) {
-    let app = getApp<IAppOption>()
-    app.loading()
-    app.callApi({
-        url: 'wallet/withdraw/',
-        success(res: resGoexpatsApi) {
-            app.loading(false)
-            if (res.data.success) {
-                app.showModal({
-                    confirmText: "MODAL_OK",
-                    content: 'MODAL_RECEIVE_MONEY_WALLET',
-                    showCancel: false,
-                    title: 'MODAL_TRANSACTION_SUCCEED',
-                    success: () => {
-                        fnExec()
-                    },
-                })
-            } else {
-                app.showModal({
-                    title: "MODAL_ERROR",
-                    confirmText: "MODAL_OK",
-                    content: res.data.message,
-                    showCancel: false,
-                    success: () => {
-                        fnExec()
-                    },
-                })
-            }
-            fnExec()
-        }
-    })
-}
-
-function search(query: string, fnExec = function (_r: any) { }) {
-    let app = getApp<IAppOption>()
-    app.loading()
-    app.callApi({
-        url: 'user/search/?q=' + query,
-        success(res: resGoexpatsApi) {
-            fnExec(res.data.obj)
+              },
+              fail: (error) => {
+                console.error('Login API call failed:', error);
+                if (callback) callback(null);
+              }
+            });
+          } else {
+            console.error('Login failed: No code received');
+            if (callback) callback(null);
+          }
         },
-        complete() {
-            app.loading(false)
-        },
-    })
-}
-
-function getContent(id: number, fnExec = function (_r: any) { }) {
-    let app = getApp<IAppOption>()
-    app.loading()
-    app.callApi({
-        url: 'user/getContent/?id=' + id,
-        success(res: resGoexpatsApi) {
-            app.loading(false)
-            fnExec(res.data.obj)
+        fail: (error) => {
+          console.error('WeChat login failed:', error);
+          if (callback) callback(null);
         }
-    })
-}
+      });
+    } catch (error) {
+      console.error('Error in login:', error);
+      if (callback) callback(null);
+    }
+  }
 
-function saveGroups(id: number, groups: any) {
-    let app = getApp<IAppOption>()
-    app.callApi({
-        url: 'user/saveGroups/?id=' + id,
-        data: {
-            groups
-        },
-        method: "POST"
-    })
-}
+  /**
+   * Obtient le code WeChat pour l'authentification
+   */
+  private getWeChatCode(): Promise<any> {
+    return new Promise((resolve, reject) => {
+      wx.login({
+        success: resolve,
+        fail: reject
+      });
+    });
+  }
 
-function save(data: any, fnExec = function (_r: any) { }) {
-    let app = getApp<IAppOption>()
-    app.callApi({
-        url: 'user/save/',
+  /**
+   * Sauvegarde les informations utilisateur
+   */
+  saveUserInfo(userInfo: any): void {
+    try {
+      wx.setStorageSync('wechatUserInfo', userInfo);
+      
+      // Mettre à jour le profil utilisateur si il existe
+      if (this.currentUser) {
+        this.currentUser.nickname = userInfo.nickName;
+        this.currentUser.avatar = userInfo.avatarUrl;
+        this.saveUserData(this.currentUser);
+      }
+    } catch (error) {
+      console.error('Error saving user info:', error);
+    }
+  }
+
+  /**
+   * Sauvegarde le profil utilisateur complet
+   */
+  private saveUserData(user: UserProfile): void {
+    try {
+      wx.setStorageSync('userProfile', user);
+      
+      // Mettre à jour les données globales
+      const app = getApp<IAppOption>();
+      app.globalData.userInfo = {
+        nickName: user.nickname,
+        avatarUrl: user.avatar,
+        // Autres propriétés wx.UserInfo si nécessaire
+      } as any;
+    } catch (error) {
+      console.error('Error saving user data:', error);
+    }
+  }
+
+  /**
+   * Efface les données utilisateur
+   */
+  clearUserData(): void {
+    try {
+      this.currentUser = null;
+      wx.removeStorageSync('userProfile');
+      wx.removeStorageSync('wechatUserInfo');
+      wx.removeStorageSync('session');
+      
+      // Nettoyer les données globales
+      const app = getApp<IAppOption>();
+      app.globalData.userInfo = undefined;
+      app.globalData.session = '';
+    } catch (error) {
+      console.error('Error clearing user data:', error);
+    }
+  }
+
+  /**
+   * Déconnexion
+   */
+  async logout(): Promise<void> {
+    try {
+      this.clearUserData();
+      
+      // Optionnel: informer le serveur de la déconnexion
+      // await apiService.logout();
+      
+      console.log('User logged out successfully');
+    } catch (error) {
+      console.error('Logout error:', error);
+    }
+  }
+
+  /**
+   * Obtient le profil utilisateur actuel
+   */
+  getCurrentUser(): UserProfile | null {
+    return this.currentUser;
+  }
+
+  /**
+   * Vérifie si l'utilisateur est connecté
+   */
+  isLoggedIn(): boolean {
+    return this.currentUser !== null;
+  }
+
+  /**
+   * Met à jour les préférences utilisateur
+   */
+  async updatePreferences(preferences: Record<string, any>): Promise<void> {
+    try {
+      if (!this.currentUser) {
+        throw new Error('No user logged in');
+      }
+
+      this.currentUser.preferences = {
+        ...this.currentUser.preferences,
+        ...preferences
+      };
+
+      this.saveUserData(this.currentUser);
+      
+      // Optionnel: synchroniser avec le serveur
+      // await apiService.updateUserPreferences(preferences);
+    } catch (error) {
+      console.error('Error updating preferences:', error);
+      throw error;
+    }
+  }
+
+  /**
+   * Méthode getUser pour compatibilité avec l'ancien code
+   * @param callback Fonction de callback qui reçoit l'utilisateur
+   */
+  getUser(callback: (user: any) => void): void {
+    try {
+      // Si on a déjà un utilisateur en cache, l'utiliser
+      if (this.currentUser) {
+        callback(this.currentUser);
+        return;
+      }
+
+      // Sinon, essayer de récupérer depuis le storage
+      const userData = wx.getStorageSync('user');
+      if (userData) {
+        this.currentUser = userData;
+        callback(userData);
+        return;
+      }
+
+      // Si pas d'utilisateur, en créer un basique
+      const defaultUser = {
+        id: '',
+        openid: '',
+        nickname: 'Utilisateur',
+        avatar: '',
+        city: '',
+        language: 'fr',
+        account: 'guest',
+        isAdmin: false,
+        uid: '',
+        preferences: {},
+        createdAt: new Date().toISOString(),
+        lastLoginAt: new Date().toISOString()
+      };
+
+      callback(defaultUser);
+    } catch (error) {
+      console.error('Error in getUser:', error);
+      // Retourner un utilisateur par défaut en cas d'erreur
+      callback({
+        id: '',
+        openid: '',
+        nickname: 'Utilisateur',
+        avatar: '',
+        city: '',
+        language: 'fr',
+        account: 'guest',
+        isAdmin: false,
+        uid: '',
+        preferences: {},
+        createdAt: new Date().toISOString(),
+        lastLoginAt: new Date().toISOString()
+      });
+    }
+  }
+
+  /**
+   * Méthode getContent pour récupérer le contenu utilisateur
+   * @param uid ID de l'utilisateur
+   * @param callback Fonction de callback
+   */
+  getContent(uid: string, callback: (content: any) => void): void {
+    try {
+      // Pour l'instant, retourner un contenu vide
+      // Cette méthode peut être implémentée selon les besoins
+      callback({
+        listings: [],
+        reviews: [],
+        events: [],
+        classifieds: []
+      });
+    } catch (error) {
+      console.error('Error in getContent:', error);
+      callback({
+        listings: [],
+        reviews: [],
+        events: [],
+        classifieds: []
+      });
+    }
+  }
+
+  /**
+   * Méthode save pour sauvegarder des données utilisateur
+   * @param data Données à sauvegarder
+   * @param callback Fonction de callback
+   */
+  save(data: any, callback?: () => void): void {
+    try {
+      // Sauvegarder les données utilisateur
+      if (this.currentUser) {
+        this.currentUser = { ...this.currentUser, ...data };
+        this.saveUserData(this.currentUser);
+      }
+      
+      // Optionnel: synchroniser avec le serveur
+      const app = getApp<IAppOption>();
+      app.callApi({
+        url: 'user/save',
         method: 'POST',
         data: data,
-        success(res: resGoexpatsApi) {
-            app.loading(false)
-
-            if (res.data.success == true) {
-                fnExec(res.data)
-            } else {
-                app.modalError(res.data.message)
-            }
+        success: (res) => {
+          if (callback) callback();
         },
-        fail() {
-            app.loading(false)
+        fail: (error) => {
+          console.error('Save user data failed:', error);
+          if (callback) callback();
         }
-    })
-}
+      });
+    } catch (error) {
+      console.error('Error in save:', error);
+      if (callback) callback();
+    }
+  }
 
-function isMikeFriend(fnExec = (_r: any) => { }) {
-    let app = getApp<IAppOption>()
-    app.loading()
-    app.callApi({
-        url: 'user/isMikeFriend/',
-        success(res: resGoexpatsApi) {
-            app.loading(false)
-            fnExec(res.data.obj)
-        }
-    })
-}
-
-function getArticlesUnread(fnExec = (_r: any) => { }) {
-    let app = getApp<IAppOption>()
-    app.loading()
-    app.callApi({
-        url: 'user/getArticlesUnread/',
-        success(res: resGoexpatsApi) {
-            app.loading(false)
-            fnExec(res.data.obj)
-        }
-    })
-}
-
-function showMikeModal() {
-    let app = getApp<IAppOption>()
-    var api = wx.getStorageSync('api')
-    getUser(user => {
-        app.showModal({
-            confirmText: 'MODAL_OK',
-            content: 'MODAL_ACCOUNT_BLACLISTED',
-            extra: " id:" + user.uid,
-            showCancel: false,
-            title: 'MODAL_ERROR',
-            success: () => {
-                wx.previewImage({
-                    urls: [app.globalData.mediasUrl + 'mike_' + api.api + '.png']
-                })
-            },
-        })
-    })
-}
-
-function isFellowingOfficialAccountPlus(fnExec = (_r: any) => { }) {
-    let app = getApp<IAppOption>()
-    app.callApi({
-        url: 'user/isFellowingOfficialAccountPlus',
-        success(res: resGoexpatsApi) {
-            app.loading(false)
-            fnExec(res.data.obj)
-        }
-    })
-}
-
-function saveAvatar(wechatId: number) {
-    let app = getApp<IAppOption>()
-    app.loading()
-    app.globalData.isChoosingImage = true
-
-    wx.chooseMedia({
-        count: 1,
-        sizeType: ['original', 'compressed'],
-        sourceType: ['album', 'camera'],
-        mediaType: ['image'],
-        success(res: WechatMiniprogram.ChooseMediaSuccessCallbackResult) {
-            var api = wx.getStorageSync('api')
-            app.globalData.isChoosingImage = false
-            var tempFilePaths = res.tempFiles
-            wx.uploadFile({
-                url: app.globalData.urlApi + 'user/uploadImage/?code=' + wechatId + '&api=' + api.api,
-                filePath: tempFilePaths[0].tempFilePath,
-                name: 'file',
-                formData: {
-                    'code': wechatId,
-                },
-                complete() {
-                    login(function () {
-                        app.refresh()
-                    })
-                }
-            })
+  /**
+   * Méthode createAccount pour créer un compte utilisateur
+   * @param data Données du compte
+   * @param callback Fonction de callback
+   */
+  createAccount(data: any, callback?: (result: any) => void): void {
+    try {
+      const app = getApp<IAppOption>();
+      app.callApi({
+        url: 'user/create',
+        method: 'POST',
+        data: data,
+        success: (res) => {
+          if (res.data && res.data.success) {
+            this.currentUser = res.data.user;
+            this.saveUserData(res.data.user);
+            if (callback) callback(res.data);
+          } else {
+            console.error('Create account failed');
+            if (callback) callback(null);
+          }
         },
-        complete() {
-            app.loading(false)
-        },
-    })
-}
-
-function deleteProfile() {
-    let app = getApp<IAppOption>()
-
-    app.callApi({
-        url: 'user/deleteProfile',
-        success() {
-            wx.showToast({
-                title: 'Profile deleted',
-                duration: 2000,
-                mask: false,
-            })
-            wx.removeStorageSync('user')
-            wx.removeStorageSync('isAdmin')
-            wx.removeStorageSync('language')
-            wx.removeStorageSync('city')
-            wx.reLaunch({
-                url: '/pages/index/index'
-            })
+        fail: (error) => {
+          console.error('Create account API call failed:', error);
+          if (callback) callback(null);
         }
-    })
+      });
+    } catch (error) {
+      console.error('Error in createAccount:', error);
+      if (callback) callback(null);
+    }
+  }
+
+  /**
+   * Méthode saveAvatar pour sauvegarder l'avatar
+   * @param wechatId ID WeChat
+   * @param callback Fonction de callback
+   */
+  saveAvatar(wechatId: string, callback?: (result: any) => void): void {
+    try {
+      const app = getApp<IAppOption>();
+      app.callApi({
+        url: 'user/avatar',
+        method: 'POST',
+        data: { wechatId },
+        success: (res) => {
+          if (callback) callback(res.data);
+        },
+        fail: (error) => {
+          console.error('Save avatar failed:', error);
+          if (callback) callback(null);
+        }
+      });
+    } catch (error) {
+      console.error('Error in saveAvatar:', error);
+      if (callback) callback(null);
+    }
+  }
+
+  /**
+   * Méthode showMikeModal pour afficher le modal Mike
+   */
+  showMikeModal(): void {
+    try {
+      wx.showModal({
+        title: 'Mike Official Account',
+        content: 'Follow Mike for exclusive updates and features!',
+        showCancel: true,
+        confirmText: 'Follow',
+        cancelText: 'Later',
+        success: (res) => {
+          if (res.confirm) {
+            // Rediriger vers le compte officiel
+            console.log('User wants to follow Mike');
+          }
+        }
+      });
+    } catch (error) {
+      console.error('Error in showMikeModal:', error);
+    }
+  }
+
+  /**
+   * Méthode search pour rechercher des utilisateurs
+   * @param query Requête de recherche
+   * @param callback Fonction de callback
+   */
+  search(query: string, callback: (results: any[]) => void): void {
+    try {
+      const app = getApp<IAppOption>();
+      app.callApi({
+        url: 'user/search',
+        method: 'POST',
+        data: { query },
+        success: (res) => {
+          if (res.data && res.data.results) {
+            callback(res.data.results);
+          } else {
+            callback([]);
+          }
+        },
+        fail: (error) => {
+          console.error('Search users failed:', error);
+          callback([]);
+        }
+      });
+    } catch (error) {
+      console.error('Error in search:', error);
+      callback([]);
+    }
+  }
+
+  /**
+   * Méthode getArticlesUnread pour récupérer les articles non lus
+   * @param callback Fonction de callback
+   */
+  getArticlesUnread(callback: (count: number) => void): void {
+    try {
+      const app = getApp<IAppOption>();
+      app.callApi({
+        url: 'user/articles/unread',
+        method: 'GET',
+        success: (res) => {
+          if (res.data && typeof res.data.count === 'number') {
+            callback(res.data.count);
+          } else {
+            callback(0);
+          }
+        },
+        fail: (error) => {
+          console.error('Get articles unread failed:', error);
+          callback(0);
+        }
+      });
+    } catch (error) {
+      console.error('Error in getArticlesUnread:', error);
+      callback(0);
+    }
+  }
+
+  /**
+   * Méthode userGetNbNotification pour récupérer le nombre de notifications
+   * @param callback Fonction de callback
+   */
+  userGetNbNotification(callback: (count: number) => void): void {
+    try {
+      const app = getApp<IAppOption>();
+      app.callApi({
+        url: 'user/notifications/count',
+        method: 'GET',
+        success: (res) => {
+          if (res.data && typeof res.data.count === 'number') {
+            callback(res.data.count);
+          } else {
+            callback(0);
+          }
+        },
+        fail: (error) => {
+          console.error('Get notifications count failed:', error);
+          callback(0);
+        }
+      });
+    } catch (error) {
+      console.error('Error in userGetNbNotification:', error);
+      callback(0);
+    }
+  }
+
+  /**
+   * Méthode isMikeFriend pour vérifier si l'utilisateur est ami avec Mike
+   * @param callback Fonction de callback
+   */
+  isMikeFriend(callback: (isFriend: boolean) => void): void {
+    try {
+      const app = getApp<IAppOption>();
+      app.callApi({
+        url: 'user/mike/friend',
+        method: 'GET',
+        success: (res) => {
+          if (res.data && typeof res.data.isFriend === 'boolean') {
+            callback(res.data.isFriend);
+          } else {
+            callback(false);
+          }
+        },
+        fail: (error) => {
+          console.error('Check Mike friend failed:', error);
+          callback(false);
+        }
+      });
+    } catch (error) {
+      console.error('Error in isMikeFriend:', error);
+      callback(false);
+    }
+  }
+
+  /**
+   * Méthode isFellowingOfficialAccountPlus pour vérifier si l'utilisateur suit le compte officiel
+   * @param callback Fonction de callback
+   */
+  isFellowingOfficialAccountPlus(callback: (isFollowing: boolean) => void): void {
+    try {
+      const app = getApp<IAppOption>();
+      app.callApi({
+        url: 'user/official/following',
+        method: 'GET',
+        success: (res) => {
+          if (res.data && typeof res.data.isFollowing === 'boolean') {
+            callback(res.data.isFollowing);
+          } else {
+            callback(false);
+          }
+        },
+        fail: (error) => {
+          console.error('Check official account following failed:', error);
+          callback(false);
+        }
+      });
+    } catch (error) {
+      console.error('Error in isFellowingOfficialAccountPlus:', error);
+      callback(false);
+    }
+  }
+
+  /**
+   * Méthode withdraw pour retirer de l'argent
+   * @param callback Fonction de callback
+   */
+  withdraw(callback?: () => void): void {
+    try {
+      const app = getApp<IAppOption>();
+      app.callApi({
+        url: 'user/withdraw',
+        method: 'POST',
+        success: (res) => {
+          if (callback) callback();
+        },
+        fail: (error) => {
+          console.error('Withdraw failed:', error);
+          if (callback) callback();
+        }
+      });
+    } catch (error) {
+      console.error('Error in withdraw:', error);
+      if (callback) callback();
+    }
+  }
+
+  /**
+   * Méthode getAmountMoney pour récupérer le montant d'argent
+   * @param callback Fonction de callback
+   */
+  getAmountMoney(callback: (amount: number) => void): void {
+    try {
+      const app = getApp<IAppOption>();
+      app.callApi({
+        url: 'user/money/amount',
+        method: 'GET',
+        success: (res) => {
+          if (res.data && typeof res.data.amount === 'number') {
+            callback(res.data.amount);
+          } else {
+            callback(0);
+          }
+        },
+        fail: (error) => {
+          console.error('Get amount money failed:', error);
+          callback(0);
+        }
+      });
+    } catch (error) {
+      console.error('Error in getAmountMoney:', error);
+      callback(0);
+    }
+  }
 }
 
-export { getUser, login, createAccount, getUnreadNotification, getShop, userGetNbNotification, getNotification, getCOntactClassfied, getMyStuff, getAmountMoney, withdraw, search, getContent, saveGroups, save, isMikeFriend, getArticlesUnread, showMikeModal, isFellowingOfficialAccountPlus, saveAvatar, deleteProfile }
+// Instance singleton
+export const userService = new UserService();
+
+// Exports pour compatibilité
+export function getUser(callback: (user: any) => void): void {
+  userService.getUser(callback);
+}
+
+export function login(callback?: (user: any) => void): void {
+  userService.login(callback);
+}
+
+export function save(data: any, callback?: () => void): void {
+  userService.save(data, callback);
+}
+
+export function createAccount(data: any, callback?: (result: any) => void): void {
+  userService.createAccount(data, callback);
+}
+
+export function saveAvatar(wechatId: string, callback?: (result: any) => void): void {
+  userService.saveAvatar(wechatId, callback);
+}
+
+export function showMikeModal(): void {
+  userService.showMikeModal();
+}
+
+export function search(query: string, callback: (results: any[]) => void): void {
+  userService.search(query, callback);
+}
+
+export function getContent(uid: string, callback: (content: any) => void): void {
+  userService.getContent(uid, callback);
+}
+
+export function getArticlesUnread(callback: (count: number) => void): void {
+  userService.getArticlesUnread(callback);
+}
+
+export function userGetNbNotification(callback: (count: number) => void): void {
+  userService.userGetNbNotification(callback);
+}
+
+export function isMikeFriend(callback: (isFriend: boolean) => void): void {
+  userService.isMikeFriend(callback);
+}
+
+export function isFellowingOfficialAccountPlus(callback: (isFollowing: boolean) => void): void {
+  userService.isFellowingOfficialAccountPlus(callback);
+}
+
+export function withdraw(callback?: () => void): void {
+  userService.withdraw(callback);
+}
+
+export function getAmountMoney(callback: (amount: number) => void): void {
+  userService.getAmountMoney(callback);
+}

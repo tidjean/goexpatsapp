@@ -1,7 +1,6 @@
 // Converted from JS to TS
 // TODO: Add proper TypeScript types
 
-var app = getApp()
 var galleryService = require('../../subpackage_admin/galleryService')
 var userService = require('../../services/userService')
 
@@ -12,7 +11,7 @@ Page({
      */
     data: {
         form: true,
-        marketing: app.globalData.marketing,
+        marketing: getApp<IAppOption>().globalData.marketing,
         type: '',
         id: 0,
         notification: false,
@@ -35,22 +34,22 @@ Page({
         switch (this.data.type) {
             case "review":
                 tmplIds = [
-                    app.globalData.subscription['accept_comment'],
-                    app.globalData.subscription['reject_comment'],
-                    app.globalData.subscription['message']
+                    getApp<IAppOption>().globalData.subscription['accept_comment'],
+                    getApp<IAppOption>().globalData.subscription['reject_comment'],
+                    getApp<IAppOption>().globalData.subscription['message']
                 ]
                 break;
             case "sell":
-                tmplIds = [app.globalData.subscription['accept'],
-                app.globalData.subscription['message'],
-                app.globalData.subscription['charity_sold']
+                tmplIds = [getApp<IAppOption>().globalData.subscription['accept'],
+                getApp<IAppOption>().globalData.subscription['message'],
+                getApp<IAppOption>().globalData.subscription['charity_sold']
                 ]
                 break
             default:
                 tmplIds = [
-                    app.globalData.subscription['accept'],
-                    app.globalData.subscription['comment_received'],
-                    app.globalData.subscription['message']
+                    getApp<IAppOption>().globalData.subscription['accept'],
+                    getApp<IAppOption>().globalData.subscription['comment_received'],
+                    getApp<IAppOption>().globalData.subscription['message']
                 ]
                 break;
         }
@@ -64,7 +63,7 @@ Page({
         })
     },
     addBanner() {
-        app.navigate2({
+        getApp<IAppOption>().navigate2({
             url: "/subpackage_admin/banners/newAd?lid=" + this.data.id
         })
     },
@@ -98,7 +97,7 @@ Page({
             minDate,
             closeOnSelect: false,
             onDayClick: (year, month, day) => {
-                app.loading()
+                getApp<IAppOption>().loading()
                 month = month + 1
                 if (month < 10) {
                     month = '0' + month
@@ -111,14 +110,14 @@ Page({
     prepaid(date) {
         var that = this
 
-        app.loading()
-        app.callApi({
+        getApp<IAppOption>().loading()
+        getApp<IAppOption>().callApi({
             "url": "Listing/checkDateMoment/?date=" + date + "&lid=" + that.data.id,
             success(resPrepaid) {
-                app.loading(false)
+                getApp<IAppOption>().loading(false)
                 if (resPrepaid.data.success) {
-                    app.loading(false)
-                    app.showModal({
+                    getApp<IAppOption>().loading(false)
+                    getApp<IAppOption>().showModal({
                         confirmText: 'MODAL_OK',
                         showCancel: false,
                         content: 'MARKETING_MODAL2_CONTENT',
@@ -133,14 +132,14 @@ Page({
                                 signType: 'MD5',
                                 paySign: resPrepaid.data.obj.prepaid.paySign,
                                 success() {
-                                    app.showModal({
+                                    getApp<IAppOption>().showModal({
                                         confirmColor: 'confirmColor',
                                         confirmText: 'MODAL_OK',
                                         content: 'MARKETING_THX_BUYING_MOMENT',
                                         showCancel: false,
                                         title: 'title',
                                         success: () => {
-                                            app.navigate2({
+                                            getApp<IAppOption>().navigate2({
                                                 url: '/subpackage_admin/addListing/marketing?id='.that.data.id
                                             })
                                         },
@@ -150,7 +149,7 @@ Page({
                         }
                     })
                 } else {
-                    app.modalError(resPrepaid.data.message)
+                    getApp<IAppOption>().modalError(resPrepaid.data.message)
                 }
             }
         })
@@ -192,7 +191,7 @@ Page({
         galleryService.initAdd(gallery, (r) => {
             if (!that.data.isAdmin) {
                 galleryService.buy(r.pid, () => {
-                    app.showModal({
+                    getApp<IAppOption>().showModal({
                         confirmText: 'MODAL_OK',
                         content: 'BANNER_ADD_MIKE_TO_SEND_CONTENT',
                         placeholderText: 'placeholderText',
@@ -200,7 +199,7 @@ Page({
                         title: 'BANNER_MODAL_MIKE',
                         success: () => {
                             wx.previewImage({
-                                urls: [app.globalData.urlApi + 'api//dist/pictures/mike_' + api.api + '.png'],
+                                urls: [getApp<IAppOption>().globalData.urlApi + 'api//dist/pictures/mike_' + api.api + '.png'],
                                 success() {
                                     wx.reLaunch({
                                         url: '/subpackage_admin/banners/banner?id=' + r.aid
@@ -220,18 +219,18 @@ Page({
     mike() {
         var api = wx.getStorageSync('api')
         wx.previewImage({
-            urls: [app.globalData.urlApi + 'api//dist/pictures/mike_' + api + '.png'],
+            urls: [getApp<IAppOption>().globalData.urlApi + 'api//dist/pictures/mike_' + api + '.png'],
         })
     },
     findOutMore() {
-        var urlApi = app.globalData.urlApi
-        app.navigate2({
+        var urlApi = getApp<IAppOption>().globalData.urlApi
+        getApp<IAppOption>().navigate2({
             url: '/pages/page/iframe?url=' + urlApi + '/marketing',
         })
     },
     later() {
         var that = this
-        app.navigate2({
+        getApp<IAppOption>().navigate2({
             url: "/pages/page/go?id=" + that.data.id
         })
     },
@@ -245,7 +244,7 @@ Page({
         })
     },
     goListing() {
-        app.navigate2({
+        getApp<IAppOption>().navigate2({
             url: '/pages/page/go?id=' + this.data.id
         })
     },
@@ -283,7 +282,7 @@ Page({
                         r.push(rEntries.entries['events'][i])
                     }
                     if (r.length == 0) {
-                        app.modalError("MODAL_NO_CONTENT")
+                        getApp<IAppOption>().modalError("MODAL_NO_CONTENT")
                     }
                     that.setData({
                         results: r,

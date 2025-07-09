@@ -1,7 +1,6 @@
 // Converted from JS to TS
 // TODO: Add proper TypeScript types
 
-var app = getApp()
 var listingService = require('../services/listingService.js')
 
 Component({
@@ -38,7 +37,7 @@ Component({
     methods: {
         gotoEvent(event) {
             if (!this.data.noaction) {
-                app.navigate2({
+                getApp<IAppOption>().navigate2({
                     url: '/pages/events/event?id=' + event.currentTarget.dataset.id
                 })
             }
@@ -63,18 +62,18 @@ Component({
                 if (page.route.includes('moderation')) {
                     page.getModeration()
                 } else {
-                    app.refresh()
+                    getApp<IAppOption>().refresh()
                 }
             })
         },
         chat() {
-            app.navigate2({
+            getApp<IAppOption>().navigate2({
                 url: '/subpackage/messages/message?uid=' + this.data.art.userid
             })
         },
         share() {
             var that = this
-            var path = '/pages/page/go?id=' + that.data.art.id + '&api=' + app.getApi()
+            var path = '/pages/page/go?id=' + that.data.art.id + '&api=' + getApp<IAppOption>().getApi()
             that.data.card.path = path
             that.data.card.title = that.data.art.title
             that.data.card.medias = that.data.art.medias

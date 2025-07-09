@@ -1,7 +1,6 @@
 // Converted from JS to TS
 // TODO: Add proper TypeScript types
 
-var app = getApp()
 
 Page({
 
@@ -9,30 +8,30 @@ Page({
      * 页面的初始数据
      */
     data: {
-        CustomBar: app.globalData.CustomBar,
+        CustomBar: getApp<IAppOption>().globalData.CustomBar,
         qrcode: '',
         picture1: '',
         showFull: false,
         miniatures: [{
-            url: app.globalData.mediasUrl + 'qrcode/simple.jpg',
+            url: getApp<IAppOption>().globalData.mediasUrl + 'qrcode/simple.jpg',
             name: 'Simple QR'
         },
         {
-            url: app.globalData.mediasUrl + 'qrcode/blsquare.jpg',
+            url: getApp<IAppOption>().globalData.mediasUrl + 'qrcode/blsquare.jpg',
             name: 'Square Text'
         },
 
         {
-            url: app.globalData.mediasUrl + 'qrcode/bubble.jpg',
+            url: getApp<IAppOption>().globalData.mediasUrl + 'qrcode/bubble.jpg',
             name: 'Info Bubble'
         },
         {
-            url: app.globalData.mediasUrl + 'qrcode/insert.jpg',
+            url: getApp<IAppOption>().globalData.mediasUrl + 'qrcode/insert.jpg',
             name: 'Insert Text'
         },
         ],
         defaultPoster: '',
-        urlApi: app.globalData.urlApi,
+        urlApi: getApp<IAppOption>().globalData.urlApi,
         miniature: 9,
         color: '#4878c0',
         rpxRatio: 1,
@@ -62,14 +61,14 @@ Page({
             miniature: style,
             style: e.currentTarget.dataset.style
         })
-        app.loading()
+        getApp<IAppOption>().loading()
         if (e.currentTarget.dataset.form) {
             that.setData({
                 form: true
             })
         }
 
-        app.callApi({
+        getApp<IAppOption>().callApi({
             url: 'poster/poster1/?style=' + that.data.style + '&id=' + that.data.id,
             success(res) {
                 that.setData({
@@ -90,10 +89,10 @@ Page({
                     })
                 })
 
-                app.loading(false)
+                getApp<IAppOption>().loading(false)
             },
             fail(res) {
-                app.loading(false)
+                getApp<IAppOption>().loading(false)
             }
         })
     },
@@ -111,7 +110,7 @@ Page({
 
     formSubmit(e) {
         var that = this
-        app.loading()
+        getApp<IAppOption>().loading()
         var data = {}
         data.title = e.detail.value.input1
         data.place = e.detail.value.input4
@@ -125,7 +124,7 @@ Page({
         data.description = e.detail.value.input2
         data.selectedColor = that.data.color
 
-        app.callApi({
+        getApp<IAppOption>().callApi({
             url: 'poster/poster2/?style=' + that.data.style + '&id=' + that.data.id,
             method: 'POST',
             data: data,
@@ -134,7 +133,7 @@ Page({
                     showFull: true,
                     picture1: res.data.obj.url
                 })
-                app.loading(false)
+                getApp<IAppOption>().loading(false)
                 wx.pageScrollTo({
                     scrollTop: 99999999999,
                     duration: 1000,
@@ -163,7 +162,7 @@ Page({
         })
     },
     savePicture() {
-        app.loading()
+        getApp<IAppOption>().loading()
         var that = this
 
         wx.downloadFile({
@@ -173,7 +172,7 @@ Page({
                     wx.saveImageToPhotosAlbum({
                         filePath: res.tempFilePath,
                         success() {
-                            app.ln("MODAL_SAVED_ALBUM", str => {
+                            getApp<IAppOption>().ln("MODAL_SAVED_ALBUM", str => {
                                 wx.showToast({
                                     title: str,
                                     duration: 1000,
@@ -189,11 +188,11 @@ Page({
                             }
                         },
                         complete(res) {
-                            app.loading(false)
+                            getApp<IAppOption>().loading(false)
                         }
                     })
                 } else {
-                    app.loading(false)
+                    getApp<IAppOption>().loading(false)
                 }
             },
         })
@@ -247,7 +246,7 @@ Page({
             }
         })
 
-        app.callApi({
+        getApp<IAppOption>().callApi({
             url: 'poster/get_poster/?id=' + options.id,
             success(res) {
                 that.setData({
@@ -257,13 +256,13 @@ Page({
         })
 
         that.setData({
-            urlApi: app.globalData.urlApi,
+            urlApi: getApp<IAppOption>().globalData.urlApi,
             id: options.id,
             onChangeColor: that.onChangeColor
         })
 
         //get the qrcode
-        app.callApi({
+        getApp<IAppOption>().callApi({
             url: 'poster/qrcode/?id=' + options.id,
             success: res => {
                 that.setData({

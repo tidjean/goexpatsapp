@@ -1,16 +1,11 @@
-import * as userService from '../../services/userService';
-import * as classifiedService from '../../services/classifiedService';
-import * as placeService from '../../services/placeService';
-import * as reviewService from '../../services/reviewService';
-import * as listingService from '../../services/listingService';
-import * as articleService from '../../services/articleService';
-import * as mediaService from '../../services/mediaService';
-import * as l from "../../services/languageService";
+import { userService } from '../../services/userService';
+import { apiService } from '../../services/apiService';
+import { mediaService } from '../../services/mediaService';
 
 const app = getApp<IAppOption>()
 
 Page({
-    editorCtx: <WechatMiniprogram.AnyObject>{},
+    editorCtx: <any>{},
     /**
      * 页面的初始数据
      */
@@ -39,7 +34,58 @@ Page({
         showMap: false,
         s: {} as EventDef | PlaceDef | ClassifiedDef | ReviewDef | ArticleDef,
         image: '',
-        type: ''
+        type: '',
+        
+        // Modal system for different listing types
+        showCategoryModal: false,
+        showPlaceModal: false,
+        showEventModal: false,
+        showClassifiedModal: false,
+        showSellModal: false,
+        selectedCategory: '',
+        
+        // Modal content data
+        placeCategories: [
+            { key: 'restaurant', name: 'ADDLISTING_PLACE_RESTAURANT' },
+            { key: 'bar', name: 'ADDLISTING_PLACE_BAR' },
+            { key: 'hotel', name: 'ADDLISTING_PLACE_HOTEL' },
+            { key: 'shop', name: 'ADDLISTING_PLACE_SHOP' },
+            { key: 'service', name: 'ADDLISTING_PLACE_SERVICE' },
+            { key: 'health', name: 'ADDLISTING_PLACE_HEALTH' },
+            { key: 'education', name: 'ADDLISTING_PLACE_EDUCATION' },
+            { key: 'entertainment', name: 'ADDLISTING_PLACE_ENTERTAINMENT' }
+        ],
+        
+        eventCategories: [
+            { key: 'cultural', name: 'ADDLISTING_EVENT_CULTURAL' },
+            { key: 'sports', name: 'ADDLISTING_EVENT_SPORTS' },
+            { key: 'business', name: 'ADDLISTING_EVENT_BUSINESS' },
+            { key: 'social', name: 'ADDLISTING_EVENT_SOCIAL' },
+            { key: 'educational', name: 'ADDLISTING_EVENT_EDUCATIONAL' },
+            { key: 'charity', name: 'ADDLISTING_EVENT_CHARITY' },
+            { key: 'festival', name: 'ADDLISTING_EVENT_FESTIVAL' },
+            { key: 'workshop', name: 'ADDLISTING_EVENT_WORKSHOP' }
+        ],
+        
+        classifiedCategories: [
+            { key: 'housing', name: 'ADDLISTING_CLASSIFIED_HOUSING' },
+            { key: 'jobs', name: 'ADDLISTING_CLASSIFIED_JOBS' },
+            { key: 'services', name: 'ADDLISTING_CLASSIFIED_SERVICES' },
+            { key: 'community', name: 'ADDLISTING_CLASSIFIED_COMMUNITY' },
+            { key: 'personals', name: 'ADDLISTING_CLASSIFIED_PERSONALS' },
+            { key: 'discussion', name: 'ADDLISTING_CLASSIFIED_DISCUSSION' }
+        ],
+        
+        sellCategories: [
+            { key: 'electronics', name: 'ADDLISTING_SELL_ELECTRONICS' },
+            { key: 'furniture', name: 'ADDLISTING_SELL_FURNITURE' },
+            { key: 'clothing', name: 'ADDLISTING_SELL_CLOTHING' },
+            { key: 'books', name: 'ADDLISTING_SELL_BOOKS' },
+            { key: 'sports', name: 'ADDLISTING_SELL_SPORTS' },
+            { key: 'vehicles', name: 'ADDLISTING_SELL_VEHICLES' },
+            { key: 'home', name: 'ADDLISTING_SELL_HOME' },
+            { key: 'other', name: 'ADDLISTING_SELL_OTHER' }
+        ]
     },
     formSubmit(e: WechatMiniprogram.FormSubmit) {
         var that = this
@@ -269,7 +315,13 @@ Page({
             showCalendar: false,
             focus: false,
             showPinModal: false,
-            hasMovedMap: false
+            hasMovedMap: false,
+            // New modals
+            showCategoryModal: false,
+            showPlaceModal: false,
+            showEventModal: false,
+            showClassifiedModal: false,
+            showSellModal: false
         })
     },
     /**
@@ -1067,7 +1119,7 @@ Page({
             var lat
             var long
             that.setData({
-                type: options.type,
+                type: options.type || '', // Allow empty type for category selection
                 user: user
             })
             if (user.account == 'registered') {
@@ -1361,5 +1413,154 @@ Page({
         return {
             path
         }
-    }
+    },
+
+    // Modal system methods
+    showCategorySelection() {
+        this.setData({
+            showCategoryModal: true
+        });
+    },
+
+    hideCategoryModal() {
+        this.setData({
+            showCategoryModal: false
+        });
+    },
+
+    selectListingType(e: WechatMiniprogram.BaseEvent) {
+        const type = e.currentTarget.dataset.type;
+        this.setData({
+            selectedCategory: type,
+            type: type,
+            showCategoryModal: false
+        });
+
+        // Show specific modal based on type
+        switch (type) {
+            case 'place':
+                this.showPlaceModal();
+                break;
+            case 'event':
+                this.showEventModal();
+                break;
+            case 'classified':
+                this.showClassifiedModal();
+                break;
+            case 'sell':
+                this.showSellModal();
+                break;
+        }
+    },
+
+    // Place modal methods
+    showPlaceModal() {
+        this.setData({
+            showPlaceModal: true
+        });
+    },
+
+    hidePlaceModal() {
+        this.setData({
+            showPlaceModal: false
+        });
+    },
+
+    selectPlaceCategory(e: WechatMiniprogram.BaseEvent) {
+        const category = e.currentTarget.dataset.category;
+        let s = wx.getStorageSync('dataPost') || {};
+        s.jr_businesstype = category;
+        wx.setStorageSync('dataPost', s);
+        
+        this.setData({
+            s: s,
+            showPlaceModal: false
+        });
+    },
+
+    // Event modal methods
+    showEventModal() {
+        this.setData({
+            showEventModal: true
+        });
+    },
+
+    hideEventModal() {
+        this.setData({
+            showEventModal: false
+        });
+    },
+
+    selectEventCategory(e: WechatMiniprogram.BaseEvent) {
+        const category = e.currentTarget.dataset.category;
+        let s = wx.getStorageSync('dataPost') || {};
+        s.jr_eventtype = category;
+        wx.setStorageSync('dataPost', s);
+        
+        this.setData({
+            s: s,
+            showEventModal: false
+        });
+    },
+
+    // Classified modal methods
+    showClassifiedModal() {
+        this.setData({
+            showClassifiedModal: true
+        });
+    },
+
+    hideClassifiedModal() {
+        this.setData({
+            showClassifiedModal: false
+        });
+    },
+
+    selectClassifiedCategory(e: WechatMiniprogram.BaseEvent) {
+        const category = e.currentTarget.dataset.category;
+        let s = wx.getStorageSync('dataPost') || {};
+        s.jr_typeclas = category;
+        wx.setStorageSync('dataPost', s);
+        
+        this.setData({
+            s: s,
+            showClassifiedModal: false
+        });
+    },
+
+    // Sell modal methods
+    showSellModal() {
+        this.setData({
+            showSellModal: true
+        });
+    },
+
+    hideSellModal() {
+        this.setData({
+            showSellModal: false
+        });
+    },
+
+    selectSellCategory(e: WechatMiniprogram.BaseEvent) {
+        const category = e.currentTarget.dataset.category;
+        let s = wx.getStorageSync('dataPost') || {};
+        s.jr_categorysell = category;
+        wx.setStorageSync('dataPost', s);
+        
+        this.setData({
+            s: s,
+            showSellModal: false
+        });
+    },
+
+    // Close all modals
+    closeAllModals() {
+        this.setData({
+            showCategoryModal: false,
+            showPlaceModal: false,
+            showEventModal: false,
+            showClassifiedModal: false,
+            showSellModal: false
+        });
+    },
 })

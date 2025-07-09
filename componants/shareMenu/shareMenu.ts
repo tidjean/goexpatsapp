@@ -18,7 +18,7 @@ Component({
         card: {
             type: Object,
             default: {
-                path: app.getPath(),
+                path: '',
                 isCard: false,
                 isListing: false,
                 lid: 0,

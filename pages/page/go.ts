@@ -1,7 +1,6 @@
 // Converted from JS to TS
 // TODO: Add proper TypeScript types
 
-var app = getApp()
 var user = require('../../services/userService')
 
 Page({
@@ -17,8 +16,8 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad(options) {
-        app.onLoad()
-        app.loading()
+        getApp<IAppOption>().onLoad()
+        getApp<IAppOption>().loading()
         user.getUser(userData => {
             if (options.id == -1) {
                 wx.redirectTo({
@@ -32,14 +31,14 @@ Page({
                 if (typeof options.scene == 'string') {
                     options.id = options.scene
                 }
-                app.callApi({
+                getApp<IAppOption>().callApi({
                     url: 'content/getRedirect/?id=' + options.id,
                     success(res) {
                         var returnData = res.data.obj;
                         var urlR = '';
                         if (typeof options.wv != 'undefined' && options.wv == 1 && returnData.readmoreWechat != '') {
                             var url = encodeURIComponent(returnData.readmoreWechat)
-                            app.navigate2({
+                            getApp<IAppOption>().navigate2({
                                 url: '../page/iframe?url=' + url + '&title=' + returnData.title
                             })
                         }

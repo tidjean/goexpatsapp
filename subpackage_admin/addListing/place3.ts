@@ -2,7 +2,6 @@
 // TODO: Add proper TypeScript types
 
 var placeService = require('../../services/placeService.js')
-var app = getApp()
 
 Page({
 
@@ -36,9 +35,9 @@ Page({
         })
 
         var tmplIds = [
-            app.globalData.subscription['accept'],
-            app.globalData.subscription['reject'],
-            app.globalData.subscription['message']
+            getApp<IAppOption>().globalData.subscription['accept'],
+            getApp<IAppOption>().globalData.subscription['reject'],
+            getApp<IAppOption>().globalData.subscription['message']
         ]
 
         wx.requestSubscribeMessage({
@@ -73,7 +72,7 @@ Page({
     onLoad() {
         var that = this
 
-        app.onLoad()
+        getApp<IAppOption>().onLoad()
 
         var s = wx.getStorageSync('dataPost')
         that.setData({

@@ -6,7 +6,6 @@ var userService = require('../../services/userService')
 var listingService = require('../../services/listingService.js')
 
 import * as echarts from '../ec-canvas/echarts'
-var app = getApp()
 let chart
 
 Page({
@@ -19,7 +18,7 @@ Page({
         periodIndex: 0,
         showMarketing: false,
         cities: [],
-        appUrl: app.globalData.urlApi
+        appUrl: getApp<IAppOption>().globalData.urlApi
     },
 
     initChart(canvas, width, height, dpr) {
@@ -200,17 +199,17 @@ Page({
     },
     addPicture() {
         var that = this
-        app.globalData.isChoosingImage = true
+        getApp<IAppOption>().globalData.isChoosingImage = true
         wx.chooseMedia({
             count: 1,
             mediaType: ['image'],
             sizeType: ['original', 'compressed'],
             sourceType: ['album'],
             success(res) {
-                app.globalData.isChoosingImage = false
-                var check = app.checkImageExtension(res.tempFilePaths[0])
+                getApp<IAppOption>().globalData.isChoosingImage = false
+                var check = getApp<IAppOption>().checkImageExtension(res.tempFilePaths[0])
                 if (check) {
-                    app.loading()
+                    getApp<IAppOption>().loading()
                     var a = {}
                     a.bid = that.data.banner.id
                     a.media = res.tempFilePaths[0]
@@ -224,7 +223,7 @@ Page({
                                     onInit: that.initChart
                                 }
                             })
-                            app.loading(false)
+                            getApp<IAppOption>().loading(false)
                         })
                     })
                 } else {
@@ -242,23 +241,23 @@ Page({
 
     addVideo() {
         var that = this
-        app.globalData.isChoosingImage = true
+        getApp<IAppOption>().globalData.isChoosingImage = true
 
         wx.chooseVideo({
             compressed: false,
             sourceType: ['album'],
             success(res) {
-                app.globalData.isChoosingImage = false
+                getApp<IAppOption>().globalData.isChoosingImage = false
 
-                var check = app.checkVideoExtension(res.tempFilePath)
+                var check = getApp<IAppOption>().checkVideoExtension(res.tempFilePath)
                 wx.getFileInfo({
                     filePath: res.tempFilePath,
                     success: (result) => {
                         if (result.size > 1500000) {
-                            app.modalError("BANNER_VIDEO_TOO_BIG")
+                            getApp<IAppOption>().modalError("BANNER_VIDEO_TOO_BIG")
                         } else {
                             if (check) {
-                                app.loading()
+                                getApp<IAppOption>().loading()
                                 var a = {}
                                 a.bid = that.data.banner.id
                                 a.media = res.tempFilePath
@@ -272,7 +271,7 @@ Page({
                                                 onInit: that.initChart
                                             }
                                         })
-                                        app.loading(false)
+                                        getApp<IAppOption>().loading(false)
                                     })
                                 })
                             } else {
@@ -291,9 +290,9 @@ Page({
     },
 
     hireDesigner() {
-        app.sendMessage(app.globalData.support, "Hello, I would like to know more about design service for a banner", () => {
-            app.navigate2({
-                url: '/subpackage/messages/message?uid=' + app.globalData.support
+        getApp<IAppOption>().sendMessage(getApp<IAppOption>().globalData.support, "Hello, I would like to know more about design service for a banner", () => {
+            getApp<IAppOption>().navigate2({
+                url: '/subpackage/messages/message?uid=' + getApp<IAppOption>().globalData.support
             })
         })
     },
@@ -496,7 +495,7 @@ Page({
                             periodIndex: banner.periods.length - 1
                         })
                         var api = wx.getStorageSync('api')
-                        app.showModal({
+                        getApp<IAppOption>().showModal({
                             confirmText: 'MODAL_OK',
                             content: 'BANNER_ADD_MIKE_TO_SEND_CONTENT',
                             placeholderText: 'placeholderText',
@@ -504,7 +503,7 @@ Page({
                             title: 'BANNER_MODAL_MIKE',
                             success: () => {
                                 wx.previewImage({
-                                    urls: [app.globalData.urlApi + 'api//dist/pictures/mike_' + api.api + '.png']
+                                    urls: [getApp<IAppOption>().globalData.urlApi + 'api//dist/pictures/mike_' + api.api + '.png']
                                 })
                             }
                         })
@@ -541,7 +540,7 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad(options) {
-        app.onLoad()
+        getApp<IAppOption>().onLoad()
         userService.getUser(userData => {
             galleryService.getBanner(options.id, banner => {
 
@@ -564,7 +563,7 @@ Page({
                         })
                     }
                 }
-                app.apiCall(data)
+                getApp<IAppOption>().apiCall(data)
 
                 that.setData({
                     isAdmin: userData.isAdmin,

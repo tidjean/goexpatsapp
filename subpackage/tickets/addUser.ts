@@ -2,7 +2,6 @@
 // TODO: Add proper TypeScript types
 
 var user = require('../../services/userService')
-var app = getApp()
 
 Page({
 
@@ -19,9 +18,9 @@ Page({
     onLoad(options) {
         user.getUser(function (user) {
             if (user.account != 'registered') {
-                app.loading(false)
+                getApp<IAppOption>().loading(false)
 
-                app.showModal({
+                getApp<IAppOption>().showModal({
                     title: "TICKET_ADDUSER_NO_ACCOUNT",
                     content: "TICKET_CREATE_ACCOUNT",
                     confirmText: "TICKET_OK",
@@ -35,29 +34,29 @@ Page({
                     }
                 })
             } else {
-                app.callApi({
+                getApp<IAppOption>().callApi({
                     url: 'ticket/addUser/?id=' + options.id,
                     success(res) {
                         if (res.data.success) {
-                            app.showModal({
+                            getApp<IAppOption>().showModal({
                                 title: "TICKET_SUCCESS",
                                 content: res.data.message,
                                 showCancel: false,
                                 confirmText: 'MODAL_OK',
                                 success() {
-                                    app.navigate2({
+                                    getApp<IAppOption>().navigate2({
                                         url: '/subpackage/tickets/tickets'
                                     })
                                 }
                             })
                         } else {
-                            app.showModal({
+                            getApp<IAppOption>().showModal({
                                 title: 'TICKET_ERROR',
                                 content: res.data.message,
                                 showCancel: false,
                                 confirmText: "MODAL_OK",
                                 success() {
-                                    app.navigate2({
+                                    getApp<IAppOption>().navigate2({
                                         url: '/subpackage/tickets/tickets'
                                     })
                                 },

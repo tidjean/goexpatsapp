@@ -2,7 +2,6 @@
 // TODO: Add proper TypeScript types
 
 // reviews.js
-var app = getApp()
 
 Page({
 
@@ -14,7 +13,7 @@ Page({
         gal: {}
     },
     goto(event) {
-        app.navigate2({
+        getApp<IAppOption>().navigate2({
             url: '/pages/page/go?id=' + event.currentTarget.dataset.id
         })
     },
@@ -27,18 +26,18 @@ Page({
      * 生命周期函数--监听页面加载
      */
     onLoad(options) {
-        app.onLoad()
+        getApp<IAppOption>().onLoad()
 
         var that = this
-        app.loading()
+        getApp<IAppOption>().loading()
 
-        app.callApi({
+        getApp<IAppOption>().callApi({
             url: 'review/getAll/',
             success(res) {
                 that.setData({
                     reviews: res.data.obj,
                 })
-                app.loading(false)
+                getApp<IAppOption>().loading(false)
             }
         })
     },
@@ -88,7 +87,7 @@ Page({
         var that = this
 
         var title = 'Reviews'
-        var path = app.getPath()
+        var path = getApp<IAppOption>().getPath()
         var imageUrl = ''
 
         if (typeof that.data.shareCard == 'object') {

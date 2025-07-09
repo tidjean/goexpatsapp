@@ -1,7 +1,6 @@
 // Converted from JS to TS
 // TODO: Add proper TypeScript types
 
-const app = getApp()
 Component({
 	/**
 	 * 组件的一些选项
@@ -44,9 +43,9 @@ Component({
 	 * 组件的初始数据
 	 */
 	data: {
-		StatusBar: app.globalData.StatusBar,
-		CustomBar: app.globalData.CustomBar,
-		Custom: app.globalData.Custom,
+		StatusBar: getApp<IAppOption>().globalData.StatusBar,
+		CustomBar: getApp<IAppOption>().globalData.CustomBar,
+		Custom: getApp<IAppOption>().globalData.Custom,
 		showShareMenu: false,
 		noHome: true
 	},
@@ -90,12 +89,12 @@ Component({
 	ready() {
 		var that = this
 
-		var path = app.getPath()
+		var path = getApp<IAppOption>().getPath()
 
 		that.setData({
-			StatusBar: app.globalData.StatusBar,
-			CustomBar: app.globalData.CustomBar,
-			Custom: app.globalData.Custom,
+			StatusBar: getApp<IAppOption>().globalData.StatusBar,
+			CustomBar: getApp<IAppOption>().globalData.CustomBar,
+			Custom: getApp<IAppOption>().globalData.Custom,
 			path
 		})
 	}

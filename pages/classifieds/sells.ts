@@ -2,7 +2,6 @@
 // TODO: Add proper TypeScript types
 
 var classifiedService = require('../../services/classifiedService.js')
-var app = getApp()
 
 Page({
 
@@ -10,7 +9,7 @@ Page({
      * 页面的初始数据
      */
     data: {
-        CustomBar: app.globalData.CustomBar,
+        CustomBar: getApp<IAppOption>().globalData.CustomBar,
         page: 0,
         classifieds3: [],
         classifieds: [],
@@ -23,7 +22,7 @@ Page({
         DrawerModalR: false,
         moreProduct: true,
         appTitle: '',
-        apps: app.globalData.appGoexpats
+        apps: getApp<IAppOption>().globalData.appGoexpats
     },
     showApps() {
         var that = this
@@ -41,11 +40,11 @@ Page({
                 })
             }
         }
-        app.apiCall(data)
+        getApp<IAppOption>().apiCall(data)
     },
     gotoApp(e) {
         var api = e.currentTarget.dataset.api
-        app.changeAPI(api)
+        getApp<IAppOption>().changeAPI(api)
     },
     onClose() {
         this.setData({
@@ -102,8 +101,8 @@ Page({
     },
     getClassified() {
         var that = this
-        app.loading()
-        app.callApi({
+        getApp<IAppOption>().loading()
+        getApp<IAppOption>().callApi({
             url: "classified/getAll/?page=" + that.data.page + "&type=second-hand-sales&charityOnly=" + that.data.charityOnly + '&sort=' + that.data.sort + '&category=' + that.data.category,
             success(res) {
                 var c3 = [];
@@ -133,7 +132,7 @@ Page({
                 that.setData({
                     page: that.data.page + 1
                 })
-                app.loading(false)
+                getApp<IAppOption>().loading(false)
             }
         })
     },
@@ -144,9 +143,9 @@ Page({
         var that = this
         var api = wx.getStorageSync('api')
 
-        app.onLoad()
+        getApp<IAppOption>().onLoad()
 
-        app.loading()
+        getApp<IAppOption>().loading()
 
         if (typeof options.tag != 'undefined') {
             that.setData({
@@ -213,10 +212,10 @@ Page({
      * 用户点击右上角分享
      */
     onShareAppMessage() {
-        var path = app.getPath()
+        var path = getApp<IAppOption>().getPath()
 
         //log the share
-        app.logShare(path, 0)
+        getApp<IAppOption>().logShare(path, 0)
 
         return {
             title: this.data.appTitle + ' market',
@@ -224,10 +223,10 @@ Page({
         }
     },
     onShareTimeline() {
-        var path = app.getPath()
+        var path = getApp<IAppOption>().getPath()
 
         //log the share
-        app.logShare(path, 1)
+        getApp<IAppOption>().logShare(path, 1)
 
         return {
             title: this.data.appTitle + ' market',

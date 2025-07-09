@@ -4,7 +4,6 @@
 // pages/articles/article.js
 var user = require('../../services/userService')
 var articleService = require('../../services/articleService.js')
-var app = getApp()
 
 Page({
 
@@ -26,7 +25,7 @@ Page({
     },
     delete() {
         var that = this
-        app.showModal({
+        getApp<IAppOption>().showModal({
             title: 'MODAL_CONFIRM',
             content: 'MODAL_DELETE_CONTENT',
             showCancel: true,
@@ -34,10 +33,10 @@ Page({
             confirmText: 'MODAL_YES',
             success(res) {
                 if (res.confirm) {
-                    app.callApi({
+                    getApp<IAppOption>().callApi({
                         url: 'content/remove&id=' + that.data.article.id,
                         success() {
-                            app.ln('MODAL_SUCCESS', title => {
+                            getApp<IAppOption>().ln('MODAL_SUCCESS', title => {
                                 wx.showToast({
                                     title: title,
                                     icon: 'success',
@@ -59,7 +58,7 @@ Page({
     },
     getarticle(id, code) {
         var that = this
-        app.callApi({
+        getApp<IAppOption>().callApi({
             url: 'article/get/?id=' + id,
             success(res) {
                 res.data.obj.id = id
@@ -67,7 +66,7 @@ Page({
                     article: res.data.obj,
                 })
                 that.collapse()
-                app.loading(false)
+                getApp<IAppOption>().loading(false)
 
                 if (res.data.obj.reference != '') {
                     articleService.generateQrcode(that.data.article.id, res => {
@@ -110,10 +109,10 @@ Page({
     },
     goWechatDesc() {
         var url = encodeURIComponent(this.data.article.readmoreWechat)
-        app.navigate2({
+        getApp<IAppOption>().navigate2({
             url: '../page/iframe?url=' + url + '&title=' + this.data.article.title
         })
-        articleService.addReadmoreLog(this.data.article.id, () => { app.loading(false) })
+        articleService.addReadmoreLog(this.data.article.id, () => { getApp<IAppOption>().loading(false) })
     },
     manage() {
         var that = this
@@ -140,8 +139,8 @@ Page({
                     login: true
                 })
             } else {
-                app.loading()
-                app.callApi({
+                getApp<IAppOption>().loading()
+                getApp<IAppOption>().callApi({
                     url: 'article/like/?id=' + that.data.article.id,
                     success(res) {
                         var tmp = that.data.article;
@@ -157,7 +156,7 @@ Page({
                         })
                     },
                     complete(res) {
-                        app.loading(false)
+                        getApp<IAppOption>().loading(false)
                     },
                 })
             }
@@ -221,15 +220,15 @@ Page({
     onLoad(options) {
         var that = this
         console.log('asdf')
-        app.onLoad()
+        getApp<IAppOption>().onLoad()
 
-        app.loading()
+        getApp<IAppOption>().loading()
         console.log('id:::', options.id)
 
         user.getUser(function (userData) {
             that.setData({
                 user: userData,
-                customBar: app.globalData.CustomBar
+                customBar: getApp<IAppOption>().globalData.CustomBar
             })
             that.getarticle(options.id)
         })
@@ -298,9 +297,9 @@ Page({
      * 用户点击右上角分享
      */
     onShareAppMessage() {
-        return app.share()
+        return getApp<IAppOption>().share()
     },
     onShareTimeline() {
-        return app.share()
+        return getApp<IAppOption>().share()
     }
 })

@@ -3,7 +3,6 @@
 
 const languageService = require('../../services/languageService.js')
 var userService = require('../../services/userService')
-var app = getApp()
 
 Page({
 
@@ -11,7 +10,7 @@ Page({
      * Page initial data
      */
     data: {
-        version: app.globalData.version,
+        version: getApp<IAppOption>().globalData.version,
         apps: [],
         languages: [{
             text: 'English',
@@ -32,7 +31,7 @@ Page({
     },
     showEditName() {
         if (this.data.edit) {
-            app.showModal({
+            getApp<IAppOption>().showModal({
                 title: 'MODAL_CHANGE_NAME',
                 content: 'MODAL_CHOOSE_CANNOT_CHANGE',
                 confirmText: "MODAL_OK",
@@ -44,7 +43,7 @@ Page({
         }
     },
     editName() {
-        app.showModal({
+        getApp<IAppOption>().showModal({
             title: "MODAL_SORRY",
             content: "MODAL_CANNOT_CHANGE_LOGIN",
             confirmText: "MODAL_OK",
@@ -53,7 +52,7 @@ Page({
     },
     formSubmit(e) {
         var that = this
-        app.loading()
+        getApp<IAppOption>().loading()
 
         var that = this
 
@@ -92,7 +91,7 @@ Page({
                 })
             }
         }
-        app.apiCall(data)
+        getApp<IAppOption>().apiCall(data)
     },
     onClose() {
         this.setData({
@@ -124,7 +123,7 @@ Page({
                     mask: false,
                 })
                 wx.removeStorageSync('user')
-                app.changeAPI(that.data.city)
+                getApp<IAppOption>().changeAPI(that.data.city)
             })
         } else {
             that.setData({
@@ -143,7 +142,7 @@ Page({
     },
     deleteProfile() {
         var that = this
-        app.showModal({
+        getApp<IAppOption>().showModal({
             title: 'MODAL_DELETE_PROFILE',
             content: 'MODAL_DELETE_PROFILE_CONFIRM',
             confirmText: "MODAL_DELETE",

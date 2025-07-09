@@ -135,7 +135,33 @@
         </view>
     </bulle>
     <form bindsubmit="formSubmit">
-        <bulle title1="ADDLISTING_BULLE_TITLE_DESCRIPTION">
+        <!-- Category Selection Button -->
+        <bulle title1="ADDLISTING_SELECT_CATEGORY" wx:if="{{type == ''}}">
+            <view class="padding">
+                <button class="cu-btn block bg-blue" bindtap="showCategorySelection">
+                    <text class="cuIcon-add margin-right-xs"></text>
+                    <ln key="ADDLISTING_SELECT_CATEGORY"></ln>
+                </button>
+            </view>
+        </bulle>
+        
+        <!-- Show selected category -->
+        <bulle title1="ADDLISTING_SELECTED_CATEGORY" wx:if="{{type != '' && type != 'review'}}">
+            <view class="cu-list menu">
+                <view class="cu-item">
+                    <view class="content">
+                        <ln key="ADDLISTING_CATEGORY_{{type | uppercase}}"></ln>
+                    </view>
+                    <view class="action">
+                        <button class="cu-btn sm" bindtap="showCategorySelection">
+                            <ln key="COMMON_CHANGE"></ln>
+                        </button>
+                    </view>
+                </view>
+            </view>
+        </bulle>
+
+        <bulle title1="ADDLISTING_BULLE_TITLE_DESCRIPTION" wx:if="{{type != ''}}">
             <view class="separator"></view>
             <input-go wx:if="{{type != 'review'}}" placeholder="{{ln.ADDLISTING_TITLE}}" value="{{s.title}}"
                 bind:change="inputChange" data-field="title" mandatory style=""></input-go>
@@ -593,4 +619,147 @@
             </text>
         </view>
     </form>
+</view>
+<!-- Category Selection Modal -->
+<view class="cu-modal {{showCategoryModal ? 'show' : ''}}" bindtap="hideCategoryModal">
+    <view class="cu-dialog" catchtap>
+        <view class="cu-bar bg-blue">
+            <view class="content">
+                <ln key="ADDLISTING_SELECT_CATEGORY"></ln>
+            </view>
+            <view class="action">
+                <button class="cu-btn" bindtap="hideCategoryModal">
+                    <text class="cuIcon-close"></text>
+                </button>
+            </view>
+        </view>
+        <view class="padding">
+            <view class="cu-list menu">
+                <view class="cu-item arrow" bindtap="selectListingType" data-type="place">
+                    <view class="content">
+                        <text class="cuIcon-location text-blue"></text>
+                        <ln key="ADDLISTING_CATEGORY_PLACE"></ln>
+                    </view>
+                </view>
+                <view class="cu-item arrow" bindtap="selectListingType" data-type="event">
+                    <view class="content">
+                        <text class="cuIcon-calendar text-green"></text>
+                        <ln key="ADDLISTING_CATEGORY_EVENT"></ln>
+                    </view>
+                </view>
+                <view class="cu-item arrow" bindtap="selectListingType" data-type="classified">
+                    <view class="content">
+                        <text class="cuIcon-list text-orange"></text>
+                        <ln key="ADDLISTING_CATEGORY_CLASSIFIED"></ln>
+                    </view>
+                </view>
+                <view class="cu-item arrow" bindtap="selectListingType" data-type="sell">
+                    <view class="content">
+                        <text class="cuIcon-tag text-red"></text>
+                        <ln key="ADDLISTING_CATEGORY_SELL"></ln>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>
+
+<!-- Place Categories Modal -->
+<view class="cu-modal {{showPlaceModal ? 'show' : ''}}" bindtap="hidePlaceModal">
+    <view class="cu-dialog" catchtap>
+        <view class="cu-bar bg-blue">
+            <view class="content">
+                <ln key="ADDLISTING_PLACE_CATEGORIES"></ln>
+            </view>
+            <view class="action">
+                <button class="cu-btn" bindtap="hidePlaceModal">
+                    <text class="cuIcon-close"></text>
+                </button>
+            </view>
+        </view>
+        <view class="padding">
+            <view class="cu-list menu">
+                <view wx:for="{{placeCategories}}" wx:key="key" class="cu-item arrow" bindtap="selectPlaceCategory" data-category="{{item.key}}">
+                    <view class="content">
+                        <ln key="{{item.name}}"></ln>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>
+
+<!-- Event Categories Modal -->
+<view class="cu-modal {{showEventModal ? 'show' : ''}}" bindtap="hideEventModal">
+    <view class="cu-dialog" catchtap>
+        <view class="cu-bar bg-blue">
+            <view class="content">
+                <ln key="ADDLISTING_EVENT_CATEGORIES"></ln>
+            </view>
+            <view class="action">
+                <button class="cu-btn" bindtap="hideEventModal">
+                    <text class="cuIcon-close"></text>
+                </button>
+            </view>
+        </view>
+        <view class="padding">
+            <view class="cu-list menu">
+                <view wx:for="{{eventCategories}}" wx:key="key" class="cu-item arrow" bindtap="selectEventCategory" data-category="{{item.key}}">
+                    <view class="content">
+                        <ln key="{{item.name}}"></ln>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>
+
+<!-- Classified Categories Modal -->
+<view class="cu-modal {{showClassifiedModal ? 'show' : ''}}" bindtap="hideClassifiedModal">
+    <view class="cu-dialog" catchtap>
+        <view class="cu-bar bg-blue">
+            <view class="content">
+                <ln key="ADDLISTING_CLASSIFIED_CATEGORIES"></ln>
+            </view>
+            <view class="action">
+                <button class="cu-btn" bindtap="hideClassifiedModal">
+                    <text class="cuIcon-close"></text>
+                </button>
+            </view>
+        </view>
+        <view class="padding">
+            <view class="cu-list menu">
+                <view wx:for="{{classifiedCategories}}" wx:key="key" class="cu-item arrow" bindtap="selectClassifiedCategory" data-category="{{item.key}}">
+                    <view class="content">
+                        <ln key="{{item.name}}"></ln>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>
+
+<!-- Sell Categories Modal -->
+<view class="cu-modal {{showSellModal ? 'show' : ''}}" bindtap="hideSellModal">
+    <view class="cu-dialog" catchtap>
+        <view class="cu-bar bg-blue">
+            <view class="content">
+                <ln key="ADDLISTING_SELL_CATEGORIES"></ln>
+            </view>
+            <view class="action">
+                <button class="cu-btn" bindtap="hideSellModal">
+                    <text class="cuIcon-close"></text>
+                </button>
+            </view>
+        </view>
+        <view class="padding">
+            <view class="cu-list menu">
+                <view wx:for="{{sellCategories}}" wx:key="key" class="cu-item arrow" bindtap="selectSellCategory" data-category="{{item.key}}">
+                    <view class="content">
+                        <ln key="{{item.name}}"></ln>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
 </view>

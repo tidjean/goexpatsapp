@@ -1,8 +1,3 @@
 {
-    "usingComponents": {
-        "review": "/componants/review",
-        "art": "/componants/art",
-        "gallery": "/componants/gallery",
-        "ticket": "/componants/ticketCom"
-    }
+    "usingComponents": {}
 }

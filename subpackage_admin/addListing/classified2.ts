@@ -3,7 +3,6 @@
 
 var user = require('../../services/userService')
 var classifiedService = require('../../services/classifiedService.js')
-var app = getApp()
 
 Page({
 
@@ -31,10 +30,10 @@ Page({
     onLoad() {
         var that = this
 
-        app.onLoad()
+        getApp<IAppOption>().onLoad()
 
         var s = wx.getStorageSync('dataPost')
-        app.loading()
+        getApp<IAppOption>().loading()
         if (typeof s.contactInfoDl == 'undefined' && typeof s.id == 'undefined') {
             user.getCOntactClassfied(ret => {
                 s = Object.assign(s, ret)
@@ -45,7 +44,7 @@ Page({
                 wx.setStorageSync('dataPost', s)
             })
         } else {
-            app.loading(false)
+            getApp<IAppOption>().loading(false)
             that.setData({
                 s
             })
@@ -53,7 +52,7 @@ Page({
     },
 
     submit(e) {
-        app.loading()
+        getApp<IAppOption>().loading()
         var that = this
         that.setData({
             showButton: false

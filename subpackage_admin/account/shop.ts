@@ -5,7 +5,6 @@ var classifiedService = require('../../services/classifiedService.js')
 var user = require('../../services/userService')
 var messageService = require('../../services/messageService.js')
 
-var app = getApp()
 
 
 Page({
@@ -41,7 +40,7 @@ Page({
     },
     changeSwap(e) {
         var that = this
-        app.loading()
+        getApp<IAppOption>().loading()
         var status = e.currentTarget.dataset.status
         var id = e.currentTarget.dataset.sid
         classifiedService.changeSwapActionStatus(id, status, (r) => {
@@ -52,17 +51,17 @@ Page({
                     purchases: ret.purchases,
                     sales: ret.sales
                 })
-                app.loading(false)
+                getApp<IAppOption>().loading(false)
             })
         })
     },
     report(e) {
         var that = this
         var tmpItem = that.data.purchases[e.currentTarget.dataset.index]
-        var support = app.globalData.support
+        var support = getApp<IAppOption>().globalData.support
         var message = "I want to report the item: " + tmpItem.title + "(id:" + tmpItem.id + ") from the user: " + tmpItem.userid
         messageService.sendMessage(support, message, r => {
-            app.navigate2({
+            getApp<IAppOption>().navigate2({
                 url: '/subpackage/messages/message?uid=' + support,
             })
         })
@@ -96,7 +95,7 @@ Page({
                     id
                 })
                 if (products.length == 0) {
-                    app.showModal({
+                    getApp<IAppOption>().showModal({
                         cancelText: "MODAL_NO",
                         confirmText: "MODAL_OK",
                         content: 'You have nothing in your shop now, why don’t you sell something now',
@@ -198,10 +197,10 @@ Page({
         } else {
             title = that.data.products[0].user.name + '\'s shop. (' + nb + ' products)'
         }
-        console.log(app.globalData.urlApi + "../" + app.globalData.imagePath + 'marketpic/' + that.data.id + '/thumb.jpg')
+        console.log(getApp<IAppOption>().globalData.urlApi + "../" + getApp<IAppOption>().globalData.imagePath + 'marketpic/' + that.data.id + '/thumb.jpg')
         return {
             title,
-            imageUrl: app.globalData.urlApi + "../" + app.globalData.imagePath + 'marketpic/' + that.data.id + '/thumb.jpg',
+            imageUrl: getApp<IAppOption>().globalData.urlApi + "../" + getApp<IAppOption>().globalData.imagePath + 'marketpic/' + that.data.id + '/thumb.jpg',
         }
     },
     onShareTimeline() {
@@ -223,7 +222,7 @@ Page({
         }
         return {
             title,
-            imageUrl: app.globalData.urlApi + 'media/marketpic/' + that.data.id + '/thumb.jpg',
+            imageUrl: getApp<IAppOption>().globalData.urlApi + 'media/marketpic/' + that.data.id + '/thumb.jpg',
         }
     }
 })

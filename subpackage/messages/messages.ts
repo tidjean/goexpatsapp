@@ -3,7 +3,6 @@
 
 var messageService = require('../../services/messageService.js')
 
-var app = getApp()
 
 Page({
 
@@ -16,9 +15,9 @@ Page({
     },
     goConversation(e) {
         wx.requestSubscribeMessage({
-            tmplIds: [app.globalData.subscription['message']],
+            tmplIds: [getApp<IAppOption>().globalData.subscription['message']],
             complete() {
-                app.navigate2({
+                getApp<IAppOption>().navigate2({
                     url: './message?uid=' + e.currentTarget.dataset.uid,
                 })
             }

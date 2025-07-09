@@ -3,7 +3,6 @@
 
 // componants/ticketCom.js
 var user = require('../services/userService')
-var app = getApp()
 
 Component({
     /**
@@ -28,7 +27,7 @@ Component({
         goTicket() {
             var that = this
             if (that.data.ticket.id > 0) {
-                app.navigate2({
+                getApp<IAppOption>().navigate2({
                     url: '/subpackage/tickets/ticket?id=' + that.data.ticket.id,
                 })
             }

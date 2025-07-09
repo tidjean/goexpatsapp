@@ -1,7 +1,6 @@
 // Converted from JS to TS
 // TODO: Add proper TypeScript types
 
-var app = getApp()
 var classifiedService = require('../../services/classifiedService.js')
 var listingService = require('../../services/listingService.js')
 var mediaService = require('../../services/mediaService.js')
@@ -13,7 +12,7 @@ Page({
      * Page initial data
      */
     data: {
-        version: app.globalData.version,
+        version: getApp<IAppOption>().globalData.version,
         api: '',
         entries: {
             places: [],
@@ -35,7 +34,7 @@ Page({
         wx.setClipboardData({
             data: e.currentTarget.dataset.infos,
         })
-        app.ln("MODAL_COPIED", str => {
+        getApp<IAppOption>().ln("MODAL_COPIED", str => {
             wx.showToast({
                 title: str,
                 icon: 'success',
@@ -48,7 +47,7 @@ Page({
         var id = e.currentTarget.dataset.id
         classifiedService.validateCharity(id, res => {
             if (res.success) {
-                app.loading(true)
+                getApp<IAppOption>().loading(true)
                 that.getModeration()
             }
         })
@@ -58,7 +57,7 @@ Page({
         var id = e.currentTarget.dataset.id
         classifiedService.cancelCharity(id, res => {
             if (res.success) {
-                app.loading(true)
+                getApp<IAppOption>().loading(true)
                 that.getModeration()
             }
         })
@@ -111,15 +110,15 @@ Page({
     refoundMoment(e) {
         var that = this
         var tid = e.currentTarget.dataset.tid
-        app.loading()
-        app.callApi({
+        getApp<IAppOption>().loading()
+        getApp<IAppOption>().callApi({
             url: 'listing/refoundMoment/?tid=' + tid,
             success(res) {
-                app.loading(false)
+                getApp<IAppOption>().loading(false)
                 if (res.data.success) {
                     that.getModeration()
                 } else {
-                    app.showModal({
+                    getApp<IAppOption>().showModal({
                         title: "MODAL_ERROR",
                         content: res.data.message,
                         showCancel: false,
@@ -135,11 +134,11 @@ Page({
     confirmMoment(e) {
         var that = this
         var id = e.currentTarget.dataset.id
-        app.loading()
-        app.callApi({
+        getApp<IAppOption>().loading()
+        getApp<IAppOption>().callApi({
             url: 'listing/confirmMoment/?id=' + id,
             success(res) {
-                app.loading(false)
+                getApp<IAppOption>().loading(false)
                 that.getModeration()
             }
         })
@@ -154,7 +153,7 @@ Page({
      */
     onLoad(options) {
         var api = wx.getStorageSync('api')
-        app.onLoad()
+        getApp<IAppOption>().onLoad()
         this.setData({
             api: api.name
         })

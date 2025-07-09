@@ -3,11 +3,10 @@
 
 var user = require('../../services/userService')
 var placeService = require('../../services/placeService.js')
-var app = getApp()
 
 Page({
 	data: {
-		CustomBar: app.globalData.CustomBar,
+		CustomBar: getApp<IAppOption>().globalData.CustomBar,
 		markers: [],
 		points: [],
 		placesFirst: [],
@@ -73,8 +72,8 @@ Page({
 			url = url + '?tag=' + that.data.lastTag + '&page=' + that.data.page
 		}
 
-		app.loading()
-		app.callApi({
+		getApp<IAppOption>().loading()
+		getApp<IAppOption>().callApi({
 			url: url,
 			success(res) {
 				that.setData({
@@ -121,7 +120,7 @@ Page({
 					scrollTop: 0,
 					duration: 500,
 				})
-				app.loading(false)
+				getApp<IAppOption>().loading(false)
 
 				//get all others markers
 				var dataMarker = {}
@@ -158,7 +157,7 @@ Page({
 	},
 	searchName(event) {
 		var that = this
-		app.loading()
+		getApp<IAppOption>().loading()
 
 		that.setData({
 			page: 0,
@@ -205,13 +204,13 @@ Page({
 		})
 	},
 	onLoad(options) {
-		app.onLoad()
+		getApp<IAppOption>().onLoad()
 		var that = this
 		var api = wx.getStorageSync('api')
 
 
 		that.getCenterLocation() // Good position of map view
-		app.loading()
+		getApp<IAppOption>().loading()
 
 		user.getUser(function (userData) {
 			that.setData({
@@ -335,12 +334,12 @@ Page({
 	},
 	onShareAppMessage() {
 		var share = this.shareFn()
-		app.logShare(share.path, 0)
+		getApp<IAppOption>().logShare(share.path, 0)
 		return share
 	},
 	onShareTimeline() {
 		var share = this.shareFn()
-		app.logShare(share.path, 1)
+		getApp<IAppOption>().logShare(share.path, 1)
 		return share
 	}
 })
