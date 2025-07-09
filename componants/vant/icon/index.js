@@ -1,30 +1,21 @@
-Component({
-  externalClasses: ['custom-class'],
-  
-  properties: {
-    info: {
-      type: null,
-      observer: 'setData'
+import { VantComponent } from '../common/component';
+VantComponent({
+    classes: ['info-class'],
+    props: {
+        dot: Boolean,
+        info: null,
+        size: null,
+        color: String,
+        customStyle: String,
+        classPrefix: {
+            type: String,
+            value: 'van-icon',
+        },
+        name: String,
     },
-    name: String,
-    size: String,
-    color: String,
-    customStyle: String,
-    classPrefix: {
-      type: String,
-      value: 'van-icon'
-    }
-  },
-
-  methods: {
-    onClick() {
-      this.triggerEvent('click');
+    methods: {
+        onClick() {
+            this.$emit('click');
+        },
     },
-
-    setData() {
-      this.setData({
-        isImageName: this.data.name.indexOf('/') !== -1
-      });
-    }
-  }
 });

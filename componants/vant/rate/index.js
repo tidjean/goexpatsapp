@@ -1,88 +1,78 @@
-Component({
-  externalClasses: ['custom-class'],
-  
-  properties: {
-    value: {
-      type: Number,
-      value: 0
+import { getAllRect } from '../common/utils';
+import { VantComponent } from '../common/component';
+import { canIUseModel } from '../common/version';
+VantComponent({
+    field: true,
+    classes: ['icon-class'],
+    props: {
+        value: {
+            type: Number,
+            observer(value) {
+                if (value !== this.data.innerValue) {
+                    this.setData({ innerValue: value });
+                }
+            },
+        },
+        readonly: Boolean,
+        disabled: Boolean,
+        allowHalf: Boolean,
+        size: null,
+        icon: {
+            type: String,
+            value: 'star',
+        },
+        voidIcon: {
+            type: String,
+            value: 'star-o',
+        },
+        color: String,
+        voidColor: String,
+        disabledColor: String,
+        count: {
+            type: Number,
+            value: 5,
+            observer(value) {
+                this.setData({ innerCountArray: Array.from({ length: value }) });
+            },
+        },
+        gutter: null,
+        touchable: {
+            type: Boolean,
+            value: true,
+        },
     },
-    readonly: {
-      type: Boolean,
-      value: false
+    data: {
+        innerValue: 0,
+        innerCountArray: Array.from({ length: 5 }),
     },
-    disabled: {
-      type: Boolean,
-      value: false
+    methods: {
+        onSelect(event) {
+            const { data } = this;
+            const { score } = event.currentTarget.dataset;
+            if (!data.disabled && !data.readonly) {
+                this.setData({ innerValue: score + 1 });
+                if (canIUseModel()) {
+                    this.setData({ value: score + 1 });
+                }
+                wx.nextTick(() => {
+                    this.$emit('input', score + 1);
+                    this.$emit('change', score + 1);
+                });
+            }
+        },
+        onTouchMove(event) {
+            const { touchable } = this.data;
+            if (!touchable)
+                return;
+            const { clientX } = event.touches[0];
+            getAllRect(this, '.van-rate__icon').then((list) => {
+                const target = list
+                    .sort((cur, next) => cur.dataset.score - next.dataset.score)
+                    .find((item) => clientX >= item.left && clientX <= item.right);
+                if (target != null) {
+                    this.onSelect(Object.assign(Object.assign({}, event), { currentTarget: target }));
+                }
+            });
+        },
     },
-    allowHalf: {
-      type: Boolean,
-      value: false
-    },
-    size: {
-      type: Number,
-      value: 20
-    },
-    icon: {
-      type: String,
-      value: 'star'
-    },
-    voidIcon: {
-      type: String,
-      value: 'star-o'
-    },
-    color: {
-      type: String,
-      value: '#ffd21e'
-    },
-    voidColor: {
-      type: String,
-      value: '#c7c7c7'
-    },
-    disabledColor: {
-      type: String,
-      value: '#bdbdbd'
-    },
-    count: {
-      type: Number,
-      value: 5
-    },
-    gutter: {
-      type: Number,
-      value: 4
-    },
-    touchable: {
-      type: Boolean,
-      value: true
-    }
-  },
-
-  data: {
-    innerValue: 0
-  },
-
-  methods: {
-    onSelect(event) {
-      const { score } = event.currentTarget.dataset;
-      if (!this.data.disabled && !this.data.readonly) {
-        this.setData({ innerValue: score });
-        this.triggerEvent('input', score);
-        this.triggerEvent('change', score);
-      }
-    },
-
-    onTouchMove(event) {
-      if (!this.data.touchable) return;
-      
-      const { touches } = event;
-      if (!touches[0]) return;
-      
-      // Handle touch move logic here
-    }
-  },
-
-  observers: {
-    value(val) {
-      this.setData({ innerValue: val });
-    }
-  }
 });

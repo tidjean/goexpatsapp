@@ -1,68 +1,60 @@
-Component({
-  externalClasses: ['custom-class'],
-  
-  properties: {
-    name: {
-      type: String,
-      value: ''
+import { VantComponent } from '../common/component';
+import { useParent } from '../common/relation';
+import { setContentAnimate } from './animate';
+VantComponent({
+    classes: ['title-class', 'content-class'],
+    relation: useParent('collapse'),
+    props: {
+        size: String,
+        name: null,
+        title: null,
+        value: null,
+        icon: String,
+        label: String,
+        disabled: Boolean,
+        clickable: Boolean,
+        border: {
+            type: Boolean,
+            value: true,
+        },
+        isLink: {
+            type: Boolean,
+            value: true,
+        },
     },
-    title: {
-      type: String,
-      value: ''
+    data: {
+        expanded: false,
     },
-    icon: {
-      type: String,
-      value: ''
+    mounted() {
+        this.updateExpanded();
+        this.mounted = true;
     },
-    disabled: {
-      type: Boolean,
-      value: false
+    methods: {
+        updateExpanded() {
+            if (!this.parent) {
+                return;
+            }
+            const { value, accordion } = this.parent.data;
+            const { children = [] } = this.parent;
+            const { name } = this.data;
+            const index = children.indexOf(this);
+            const currentName = name == null ? index : name;
+            const expanded = accordion
+                ? value === currentName
+                : (value || []).some((name) => name === currentName);
+            if (expanded !== this.data.expanded) {
+                setContentAnimate(this, expanded, this.mounted);
+            }
+            this.setData({ index, expanded });
+        },
+        onClick() {
+            if (this.data.disabled) {
+                return;
+            }
+            const { name, expanded } = this.data;
+            const index = this.parent.children.indexOf(this);
+            const currentName = name == null ? index : name;
+            this.parent.switch(currentName, !expanded);
+        },
     },
-    clickable: {
-      type: Boolean,
-      value: true
-    },
-    border: {
-      type: Boolean,
-      value: true
-    },
-    isLink: {
-      type: Boolean,
-      value: true
-    }
-  },
-
-  data: {
-    expanded: false,
-    animation: null
-  },
-
-  methods: {
-    onClick() {
-      if (this.data.disabled) return;
-      
-      const { expanded } = this.data;
-      this.setData({ expanded: !expanded });
-      
-      const parent = this.getRelationNodes('../collapse/index')[0];
-      if (parent) {
-        parent.switch({
-          detail: {
-            name: this.data.name,
-            expanded: !expanded
-          }
-        });
-      }
-    },
-
-    setExpanded(expanded) {
-      this.setData({ expanded });
-    }
-  },
-
-  relations: {
-    '../collapse/index': {
-      type: 'parent'
-    }
-  }
 });

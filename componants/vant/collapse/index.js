@@ -1,47 +1,48 @@
-Component({
-  externalClasses: ['custom-class'],
-  
-  properties: {
-    value: {
-      type: Array,
-      value: []
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+var component_1 = require("../common/component");
+var relation_1 = require("../common/relation");
+(0, component_1.VantComponent)({
+    relation: (0, relation_1.useChildren)('collapse-item'),
+    props: {
+        value: {
+            type: null,
+            observer: 'updateExpanded',
+        },
+        accordion: {
+            type: Boolean,
+            observer: 'updateExpanded',
+        },
+        border: {
+            type: Boolean,
+            value: true,
+        },
     },
-    accordion: {
-      type: Boolean,
-      value: false
+    methods: {
+        updateExpanded() {
+            this.children.forEach(function (child) {
+                child.updateExpanded();
+            });
+        },
+        switch(name, expanded) {
+            var _a = this.data, accordion = _a.accordion, value = _a.value;
+            var changeItem = name;
+            if (!accordion) {
+                name = expanded
+                    ? (value || []).concat(name)
+                    : (value || []).filter(function (activeName) { return activeName !== name; });
+            }
+            else {
+                name = expanded ? name : '';
+            }
+            if (expanded) {
+                this.$emit('open', changeItem);
+            }
+            else {
+                this.$emit('close', changeItem);
+            }
+            this.$emit('change', name);
+            this.$emit('input', name);
+        },
     },
-    border: {
-      type: Boolean,
-      value: true
-    }
-  },
-
-  data: {
-    
-  },
-
-  methods: {
-    switch(event) {
-      const { name, expanded } = event.detail;
-      const { accordion, value } = this.data;
-      
-      if (!accordion) {
-        if (expanded) {
-          value.push(name);
-        } else {
-          const index = value.indexOf(name);
-          if (index !== -1) {
-            value.splice(index, 1);
-          }
-        }
-      } else {
-        this.setData({
-          value: expanded ? [name] : []
-        });
-      }
-      
-      this.triggerEvent('input', this.data.value);
-      this.triggerEvent('change', this.data.value);
-    }
-  }
 });
