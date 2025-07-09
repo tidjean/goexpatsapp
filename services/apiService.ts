@@ -234,6 +234,16 @@ class ApiService {
   public async searchContent(query: string, filters: any = {}): Promise<any> {
     return this.cachedRequest('content/search', { method: 'POST', data: { query, filters } });
   }
+
+  // Get listings/content
+  public async getListings(page: number = 1, limit: number = 20): Promise<any> {
+    return this.cachedRequest(`content/getAll?page=${page}&limit=${limit}`, { method: 'GET' });
+  }
+
+  // Get cities
+  public async getCities(): Promise<any> {
+    return this.cachedRequest('city/getAll', { method: 'GET' });
+  }
 }
 
 // Export singleton instance

@@ -18,7 +18,7 @@ Page({
     },
     addClassified() {
         if (this.data.ebay) {
-            var s = {}
+            var s: any = {}
             s.type = 'sell'
             wx.setStorageSync('dataPost', s)
             wx.reLaunch({

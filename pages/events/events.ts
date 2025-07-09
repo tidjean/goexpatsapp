@@ -1,4 +1,4 @@
-const app = getApp<IAppOption>()
+const appInstance = getApp<IAppOption>()
 
 Page({
     data: {
@@ -9,7 +9,7 @@ Page({
         shareCard: { path: '', title: '', image: '' }
     },
     goto(event: WechatMiniprogram.BaseEvent) {
-        app.navigate2({
+        appInstance.navigate2({
             url: '/pages/events/event?id=' + event.currentTarget.dataset.id
         })
     },
@@ -42,15 +42,15 @@ Page({
     onLoad() {
         var that = this
 
-        app.onLoad(true)
+        appInstance.onLoad(true)
 
-        app.loading()
+        appInstance.loading()
 
-        app.callApi({
+        appInstance.callApi({
             url: 'event/getAll/',
             success(res: resGoexpatsApi) {
                 that.setEvents(res.data.obj)
-                app.loading(false)
+                appInstance.loading(false)
             }
         })
 
@@ -107,7 +107,7 @@ Page({
      */
     shareFn() {
         var that = this
-        var path = app.getPath()
+        var path = appInstance.getPath()
         var api = wx.getStorageSync('api')
         var title = 'Events in ' + api.name
         var imageUrl = '';

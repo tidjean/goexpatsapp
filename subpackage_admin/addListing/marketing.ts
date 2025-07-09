@@ -133,14 +133,13 @@ Page({
                                 paySign: resPrepaid.data.obj.prepaid.paySign,
                                 success() {
                                     getApp<IAppOption>().showModal({
-                                        confirmColor: 'confirmColor',
                                         confirmText: 'MODAL_OK',
                                         content: 'MARKETING_THX_BUYING_MOMENT',
                                         showCancel: false,
                                         title: 'title',
                                         success: () => {
                                             getApp<IAppOption>().navigate2({
-                                                url: '/subpackage_admin/addListing/marketing?id='.that.data.id
+                                                url: '/subpackage_admin/addListing/marketing?id=' + that.data.id
                                             })
                                         },
                                     })

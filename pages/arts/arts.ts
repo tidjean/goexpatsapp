@@ -120,7 +120,7 @@ Page({
     /**
      * 页面上拉触底事件的处理函数
      */
-    onReachBottom(event) {
+    onReachBottom() {
         var that = this
         that.setData({
             page: that.data.page + 1,

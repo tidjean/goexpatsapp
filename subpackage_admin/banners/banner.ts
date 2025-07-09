@@ -5,8 +5,7 @@ var galleryService = require('../galleryService')
 var userService = require('../../services/userService')
 var listingService = require('../../services/listingService.js')
 
-import * as echarts from '../ec-canvas/echarts'
-let chart
+let bannerChart
 
 Page({
 
@@ -24,12 +23,12 @@ Page({
     initChart(canvas, width, height, dpr) {
         var that = this
         var m = that.data.banner.periods[that.data.periodIndex].data[that.data.currentMonth]
-        chart = echarts.init(canvas, null, {
+        bannerChart = echarts.init(canvas, null, {
             width: width,
             height: height,
             devicePixelRatio: dpr
         });
-        canvas.setChart(chart);
+        canvas.setChart(bannerChart);
 
         var series = [{
             name: 'NB views',
@@ -87,8 +86,8 @@ Page({
             series
         };
 
-        chart.setOption(option)
-        return chart;
+        bannerChart.setOption(option)
+        return bannerChart;
     },
     next() {
         var that = this
@@ -128,7 +127,7 @@ Page({
             })
         }
 
-        chart.setOption({
+        bannerChart.setOption({
             title: {
                 text: m.title,
                 left: 'center'
@@ -181,7 +180,7 @@ Page({
                 data: m.realClicks.values,
             })
         }
-        chart.setOption({
+        bannerChart.setOption({
             title: {
                 text: m.title,
                 left: 'center'
@@ -207,12 +206,12 @@ Page({
             sourceType: ['album'],
             success(res) {
                 getApp<IAppOption>().globalData.isChoosingImage = false
-                var check = getApp<IAppOption>().checkImageExtension(res.tempFilePaths[0])
+                var check = getApp<IAppOption>().checkImageExtension(res.tempFiles[0].tempFilePath)
                 if (check) {
                     getApp<IAppOption>().loading()
-                    var a = {}
+                    var a: any = {}
                     a.bid = that.data.banner.id
-                    a.media = res.tempFilePaths[0]
+                    a.media = res.tempFiles[0].tempFilePath
                     a.mediaType = 'image'
                     galleryService.editBanner(a, () => {
                         galleryService.getBanner(that.data.banner.id, banner => {
@@ -258,7 +257,7 @@ Page({
                         } else {
                             if (check) {
                                 getApp<IAppOption>().loading()
-                                var a = {}
+                                var a: any = {}
                                 a.bid = that.data.banner.id
                                 a.media = res.tempFilePath
                                 a.mediaType = 'video'
@@ -449,7 +448,7 @@ Page({
             })
         }
 
-        chart.setOption({
+        bannerChart.setOption({
             title: {
                 text: m.title,
                 left: 'center'

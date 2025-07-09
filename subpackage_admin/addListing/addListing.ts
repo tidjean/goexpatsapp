@@ -3,6 +3,7 @@ import { apiService } from '../../services/apiService';
 import { mediaService } from '../../services/mediaService';
 
 const app = getApp<IAppOption>()
+const l = require('../../services/languageService.js')
 
 Page({
     editorCtx: <any>{},
@@ -1122,6 +1123,16 @@ Page({
                 type: options.type || '', // Allow empty type for category selection
                 user: user
             })
+            
+            // Show category selection modal if no type is provided
+            if (!options.type || options.type === '') {
+                that.setData({
+                    showCategoryModal: true,
+                    loading: false
+                });
+                return;
+            }
+            
             if (user.account == 'registered') {
                 if (typeof options != 'undefined' && typeof options.review != 'undefined') {
                     if (options.review !== "1" && options.review !== "0") {

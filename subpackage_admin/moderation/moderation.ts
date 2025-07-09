@@ -7,13 +7,22 @@ var mediaService = require('../../services/mediaService.js')
 var userService = require('../../services/userService')
 
 Page({
-
     /**
      * Page initial data
      */
     data: {
         version: getApp<IAppOption>().globalData.version,
         api: '',
+        classifieds: [],
+        articles: [],
+        reviews: [],
+        promos: [],
+        charities: [],
+        claim: [],
+        media: [],
+        moments: [],
+        ticket: [],
+        ticketsToPay: [],
         entries: {
             places: [],
             events: [],
@@ -25,7 +34,6 @@ Page({
             claim: [],
             media: [],
             moments: [],
-            classifieds: [],
             ticket: [],
             ticketsToPay: []
         }

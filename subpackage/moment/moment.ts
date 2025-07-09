@@ -111,7 +111,7 @@ Page({
     formSubmit(e) {
         var that = this
         getApp<IAppOption>().loading()
-        var data = {}
+        var data: any = {}
         data.title = e.detail.value.input1
         data.place = e.detail.value.input4
         data.month = e.detail.value.input5

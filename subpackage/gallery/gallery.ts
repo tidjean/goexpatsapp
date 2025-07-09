@@ -118,20 +118,22 @@ Page({
                 app.globalData.isChoosingImage = false
 
                 var medias = [] as MediaTmpDef[]
+                var mediaPaths = [] as string[]
                 res.tempFiles.forEach(file => {
                     medias.push({
                         type: res.type,
                         src: file.tempFilePath
                     })
+                    mediaPaths.push(file.tempFilePath)
                 })
 
                 //send to the server
-                mediaService.queueAddMedia(that.data.lid, that.data.rid, 'listing', medias, 0, () => {
+                mediaService.queueAddMedia(that.data.lid, that.data.rid, 'listing', mediaPaths, 0, () => {
                     setTimeout(() => {
                         app.loading(false)
                         that.getmedias()
                     }, 1000);
-                }, 1)
+                })
             }
         })
     },

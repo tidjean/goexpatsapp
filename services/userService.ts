@@ -533,27 +533,59 @@ export class UserService {
    * Méthode userGetNbNotification pour récupérer le nombre de notifications
    * @param callback Fonction de callback
    */
-  userGetNbNotification(callback: (count: number) => void): void {
+  userGetNbNotification(callback: (notifications: any) => void): void {
     try {
       const app = getApp<IAppOption>();
       app.callApi({
-        url: 'user/notifications/count',
+        url: 'user/notifications/all',
         method: 'GET',
         success: (res) => {
-          if (res.data && typeof res.data.count === 'number') {
-            callback(res.data.count);
+          if (res.data && res.data.obj) {
+            callback(res.data.obj);
           } else {
-            callback(0);
+            // Fallback object with default values
+            callback({
+              notification: 0,
+              message: 0,
+              stuff: 0,
+              moderation: {},
+              moderationBanner: 0,
+              banner: 0,
+              moderationTotal: 0,
+              articles: 0,
+              tickets: 0
+            });
           }
         },
         fail: (error) => {
           console.error('Get notifications count failed:', error);
-          callback(0);
+          // Return default object on error
+          callback({
+            notification: 0,
+            message: 0,
+            stuff: 0,
+            moderation: {},
+            moderationBanner: 0,
+            banner: 0,
+            moderationTotal: 0,
+            articles: 0,
+            tickets: 0
+          });
         }
       });
     } catch (error) {
       console.error('Error in userGetNbNotification:', error);
-      callback(0);
+      callback({
+        notification: 0,
+        message: 0,
+        stuff: 0,
+        moderation: {},
+        moderationBanner: 0,
+        banner: 0,
+        moderationTotal: 0,
+        articles: 0,
+        tickets: 0
+      });
     }
   }
 
@@ -706,7 +738,7 @@ export function getArticlesUnread(callback: (count: number) => void): void {
   userService.getArticlesUnread(callback);
 }
 
-export function userGetNbNotification(callback: (count: number) => void): void {
+export function userGetNbNotification(callback: (notifications: any) => void): void {
   userService.userGetNbNotification(callback);
 }
 

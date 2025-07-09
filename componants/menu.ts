@@ -268,7 +268,7 @@ Component({
 
         if (typeof that.data.ln === 'object') {
             Object.entries(that.data.ln).map(item => {
-                l._t(item[1], r => {
+                l._t(item[1] as string, r => {
                     var ln: { [key: string]: any } = that.data.ln
                     ln[item[0]] = r
                     this.setData({
@@ -326,9 +326,9 @@ Component({
                     })
                 }
 
-                userService.userGetNbNotification(function (nb) {
+                userService.userGetNbNotification(function (nb: any) {
                     var moderation: { db: string, nb: number }[] = [];
-                    if (typeof nb.moderation == 'object') {
+                    if (nb.moderation && typeof nb.moderation == 'object') {
                         Object.keys(nb.moderation).map(key => {
                             moderation.push({
                                 db: key,
@@ -337,14 +337,14 @@ Component({
                         });
                     }
                     that.setData({
-                        nbNotic: parseInt(nb.notification) + parseInt(nb.message) + parseInt(nb.stuff),
-                        nbMessage: parseInt(nb.message),
-                        nbStuff: parseInt(nb.stuff),
-                        nbNotification: parseInt(nb.notification),
-                        nbmoderationBanner: parseInt(nb.moderationBanner),
-                        nbBanner: parseInt(nb.banner),
-                        nbModerationTotal: parseInt(nb.moderationTotal),
-                        nbArticle: nb.articles,
+                        nbNotic: (parseInt(nb.notification) || 0) + (parseInt(nb.message) || 0) + (parseInt(nb.stuff) || 0),
+                        nbMessage: parseInt(nb.message) || 0,
+                        nbStuff: parseInt(nb.stuff) || 0,
+                        nbNotification: parseInt(nb.notification) || 0,
+                        nbmoderationBanner: parseInt(nb.moderationBanner) || 0,
+                        nbBanner: parseInt(nb.banner) || 0,
+                        nbModerationTotal: parseInt(nb.moderationTotal) || 0,
+                        nbArticle: nb.articles || 0,
                         moderation
                     })
 
@@ -352,7 +352,7 @@ Component({
                     var page = pages[pages.length - 1]
                     if (page.route == 'pages/index/index') {
                         page.setData({
-                            nbTickets: nb.tickets
+                            nbTickets: nb.tickets || 0
                         })
                     }
                 })

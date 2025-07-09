@@ -1,10 +1,10 @@
 // Converted from JS to TS
 // TODO: Add proper TypeScript types
 
+var userService = require('../../services/userService')
 var listingService = require('../../services/listingService.js')
-import * as echarts from '../ec-canvas/echarts'
 
-let chart
+let statChart
 
 Page({
 
@@ -17,12 +17,12 @@ Page({
     initChart(canvas, width, height, dpr) {
         var that = this
         var m = that.data.graph
-        chart = echarts.init(canvas, null, {
+        statChart = echarts.init(canvas, null, {
             width: width,
             height: height,
             devicePixelRatio: dpr // new
         });
-        canvas.setChart(chart);
+        canvas.setChart(statChart);
 
         var series = [{
             name: 'NB views',
@@ -60,8 +60,8 @@ Page({
             series
         };
 
-        chart.setOption(option)
-        return chart;
+        statChart.setOption(option)
+        return statChart;
     },
 
     onLoad(options) {

@@ -158,7 +158,7 @@ Page({
             displayContent: false
         })
         userService.isFellowingOfficialAccountPlus(function (r) {
-            if (!r.follow) {
+            if (!r) {
                 that.setData({
                     showOAFollow: true
                 })

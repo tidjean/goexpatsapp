@@ -94,7 +94,6 @@ Component({
                 showCancel: true,
                 cancelText: "MODAL_NO",
                 confirmText: "MODAL_YES",
-                confirmColor: '',
                 success(res) {
                     if (res.confirm) {
                         getApp<IAppOption>().loading()

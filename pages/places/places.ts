@@ -107,7 +107,7 @@ Page({
 					})
 				} else if (res.data.obj.length == 0 && name != '') {
 					that.setData({
-						page
+						page: that.data.page
 					})
 				}
 
@@ -123,7 +123,7 @@ Page({
 				getApp<IAppOption>().loading(false)
 
 				//get all others markers
-				var dataMarker = {}
+				var dataMarker: any = {}
 				if (name != '' && name != undefined) {
 					dataMarker.name = name
 				} else {
@@ -192,7 +192,7 @@ Page({
 			tagIndex: e.currentTarget.dataset.index
 		})
 	},
-	onReachBottom(event) { },
+	onReachBottom() { },
 	showCatory() {
 		this.setData({
 			DrawerModalL: true
@@ -284,7 +284,7 @@ Page({
 		}
 
 		if (latitude != 0 && longitude != 0 && isFloat(latitude) && isFloat(longitude)) {
-			var tmp = {
+			var tmp: any = {
 				id: id,
 				title: title,
 				iconPath: img,

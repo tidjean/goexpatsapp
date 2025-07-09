@@ -159,7 +159,7 @@ Component({
                         this.setData({
                             modalShare: true
                         })
-                    }, 1)
+                    })
                 }
             })
         }

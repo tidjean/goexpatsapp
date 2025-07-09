@@ -197,7 +197,7 @@ Component({
         })
         if (typeof that.data.ln === 'object') {
             Object.entries(that.data.ln).map(item => {
-                l._t(item[1], r => {
+                l._t(item[1] as string, r => {
                     var ln: { [key: string]: any } = that.data.ln
                     ln[item[0]] = r
                     this.setData({

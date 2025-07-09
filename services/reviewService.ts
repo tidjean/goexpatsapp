@@ -7,7 +7,7 @@ function postReview(data: any, fnExec = function (_r: any) { }) {
 
     //test if the cureent user is logged
     console.log(app)
-    if (!app.globalData.userInfo && app.globalData.userInfo == 'noPermission') {
+    if (!app.globalData.userInfo) {
         app.loading(false)
         app.modalError('MODAL_NEED_REGISTER')
         return

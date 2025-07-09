@@ -20,9 +20,6 @@ Page({
             data: this.data.article.title,
         })
     },
-    refresh() {
-
-    },
     delete() {
         var that = this
         getApp<IAppOption>().showModal({

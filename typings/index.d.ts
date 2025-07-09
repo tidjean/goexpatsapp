@@ -188,17 +188,17 @@ interface IAppOption {
   /**
    * Custom initialization method.
    */
-  initializeApp(): void,
+  initializeApp?(): void,
 
   /**
    * Setup system information.
    */
-  setupSystemInfo(): void,
+  setupSystemInfo?(): void,
 
   /**
    * Setup authentication.
    */
-  setupAuthentication(): void
+  setupAuthentication?(): void
 }
 
 /**
@@ -216,11 +216,19 @@ interface PageOptions<TData = any, TCustom = any> extends WechatMiniprogram.Page
 declare function Page<TData = any, TCustom = any>(options: PageOptions<TData, TCustom>): void;
 
 /**
- * Current application instance
- */
-declare const app: IAppOption;
-
-/**
  * Get the current application instance
  */
 declare function getApp(): IAppOption;
+
+/**
+ * Wux Calendar component
+ */
+declare function $wuxCalendar(): {
+  open: (options: any) => void;
+  close: () => void;
+};
+
+/**
+ * Echarts component (loaded from external modules)
+ */
+declare const echarts: any;

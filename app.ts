@@ -606,7 +606,20 @@ App<IAppOption>({
             imageUrl: img
         }
     },
-    sendMessage(uid: any, message: string, fnExec = function (_r: any) { }) {
-        messageService.sendMessage(uid, message, fnExec)
+    sendMessage(uid: any, message: string, fnExec?: (_r: any) => void): void {
+        messageService.sendMessage(uid, message, fnExec || function (_r: any) { })
+    },
+    
+    // Optional methods required by IAppOption interface
+    initializeApp() {
+        // Optional initialization method
+    },
+    
+    setupSystemInfo() {
+        // Optional system info setup method  
+    },
+    
+    setupAuthentication() {
+        // Optional authentication setup method
     }
 })
