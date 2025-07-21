@@ -10,7 +10,12 @@ Component({
     properties: {
         user: {
             type: Object,
-            value: {}
+            value: {},
+            observer: function(newVal: any) {
+                if (newVal == null || newVal == undefined || typeof newVal !== 'object') {
+                    this.setData({ user: {} });
+                }
+            }
         },
     },
 

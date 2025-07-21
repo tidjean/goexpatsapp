@@ -1,3 +1,4 @@
+<wxs src="/utils/helpers.wxs" module="helpers" />
 <view class="cu-card article {{isCard?'no-card':''}}" data-id="{{art.id}}" data-type="{{art.catid}}"
     bindtap="goToClassified">
     <view class="cu-item shadow">
@@ -37,7 +38,7 @@
             <view class="cu-item">
                 <view class="content subCard flex-sub text-left" catchtap>
 
-                    <user user="{{art.user}}"></user>
+                    <user user="{{helpers.safeObject(art.user)}}"></user>
                     <view class="text-gray text-sm flex justify-between">
                         <view class="text-grey">{{art.date}}</view>
                         <view class="text-gray text-sm">

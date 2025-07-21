@@ -1,0 +1,32 @@
+/* Style pour le champ catégorie */
+.field-container {
+  margin-bottom: 20rpx;
+}
+
+.category-selector {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx;
+  border: 1px solid #e0e0e0;
+  border-radius: 8rpx;
+  background-color: #fff;
+}
+
+.category-display {
+  flex: 1;
+  color: #333;
+}
+
+.arrow {
+  color: #999;
+}
+
+.category-item {
+  padding: 30rpx 20rpx;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.category-item:last-child {
+  border-bottom: none;
+}

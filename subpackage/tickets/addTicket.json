@@ -3,6 +3,6 @@
         "ticket": "/componants/ticketCom",
         "van-calendar": "/componants/vant/calendar/index",
         "oa-follow": "/componants/OAfellow/OAfellow",
-        "input-go": "/componants/input/inputGo"
+        "input-go": "/componants/input-go/inputGo"
     }
 }

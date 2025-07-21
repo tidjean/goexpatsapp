@@ -1,0 +1,8 @@
+/* Style pour le champ date */
+.field-container {
+  margin-bottom: 20rpx;
+}
+
+.date-field, .time-field {
+  margin-bottom: 15rpx;
+}

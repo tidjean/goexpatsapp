@@ -1,5 +1,4 @@
 import { userService } from '../../services/userService';
-import { apiService } from '../../services/apiService';
 import { mediaService } from '../../services/mediaService';
 
 const app = getApp<IAppOption>()
@@ -1290,10 +1289,12 @@ Page({
                             fields = [
                                 {
                                     field: 'title',
+                                    title: that.data.ln.ADDLISTING_TITLE,
                                     mandatory: true
                                 },
                                 {
                                     field: 'introtext',
+                                    title: that.data.ln.ADDLISTING_DESCRIPTION,
                                     mandatory: true,
                                 }
                             ]
@@ -1528,6 +1529,13 @@ Page({
         // Simuler la sauvegarde
         this.setData({ saving: true });
         
+        //save the listing
+        listingService.saveListing(this.data.s, (res) => {
+            if (!res.success) {
+                app.modalError(res.message);
+            }
+        });
+
         // Passer à l'étape suivante ou fermer la modal
         if (this.data.stepModal < this.data.fields.length - 1) {
             // Étape suivante

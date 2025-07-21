@@ -1,0 +1,5 @@
+<view class="field-container">
+  <input-go placeholder="{{ln.ADDLISTING_DESCRIPTION}}" value="{{value}}" bind:change="handleChange" style="{{style}}"
+    type="textarea">
+  </input-go>
+</view>

@@ -1,3 +1,4 @@
+<wxs src="/utils/helpers.wxs" module="helpers" />
 <!--  -->
 <view class="cu-modal {{showModal?'show':''}}">
     <view class="cu-dialog">
@@ -14,16 +15,20 @@
                 <view class="margin-bottom">
                     <ln key="{{content}}"></ln>
                 </view>
-                <input-go placeholder="{{lnList.COMMON_NICKNAME}}" value="{{nickname}}" bind:change="changeNickname" mandatory></input-go>
+                <input-go placeholder="{{helpers.safeString(lnList.COMMON_NICKNAME)}}"
+                    value="{{helpers.safeString(nickname)}}" bind:change="changeNickname" mandatory></input-go>
                 <!-- <image src="/pictures/buttons/login.svg" class="authorize" bindtap="createProfile" /> -->
-                <button lang="en" class="margin-top avatar-wrapper cu-btn round {{accept? 'bg-blue':'bg-gray'}} cuIcon-camera" bindtap="createProfile">
+                <button lang="en"
+                    class="margin-top avatar-wrapper cu-btn round {{accept? 'bg-blue':'bg-gray'}} cuIcon-camera"
+                    bindtap="createProfile">
                     <ln key="LOGIN_LOGIN"></ln>
                 </button>
             </view>
             <view wx:if="{{step == 2}}">
                 <ln key="LOGIN_EXPLAIN_AVATAR"></ln>
                 <view>
-                    <button lang="en" class="avatar-wrapper cu-btn round bg-blue cuIcon-camera" bindtap="onChooseAvatar">
+                    <button lang="en" class="avatar-wrapper cu-btn round bg-blue cuIcon-camera"
+                        bindtap="onChooseAvatar">
                         <ln key="LOGIN_CHOOSE_AVATAR"></ln>
                     </button>
                 </view>
@@ -37,7 +42,7 @@
                             <view class="text-sm text-grey">
                                 <ln key="LOGIN_ACCEPT1"></ln>
                                 <ln bindtap="goTAndC" class="text-blue" key="LOGIN_ACCEPT2"></ln>
-                                 <!-- & 
+                                <!-- & 
                                 <ln bindtap="goPrivacy" class="text-blue" key="LOGIN_PRIVACY"></ln> -->
                             </view>
                             <checkbox catchtap value="{{true}}" class="blue" />

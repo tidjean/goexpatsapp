@@ -1,0 +1,37 @@
+/* Style pour le champ tags */
+.field-container {
+  margin-bottom: 20rpx;
+}
+
+.tags-display {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx;
+  border: 1px solid #e0e0e0;
+  border-radius: 8rpx;
+  background-color: #fff;
+}
+
+.display-value {
+  flex: 1;
+  color: #333;
+}
+
+.arrow {
+  color: #999;
+}
+
+.sub-tags {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 15rpx;
+}
+
+.sub-tag {
+  background-color: #f0f0f0;
+  padding: 10rpx 20rpx;
+  margin: 5rpx;
+  border-radius: 20rpx;
+  font-size: 28rpx;
+}

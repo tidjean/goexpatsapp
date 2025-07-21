@@ -1,3 +1,4 @@
+<wxs src="/utils/helpers.wxs" module="helpers" />
 <cu-custom bgColor="bg-blue" isCustom>
     <view slot="content">Add campain</view>
 </cu-custom>
@@ -6,7 +7,8 @@
 <view class="separator"></view>
 <van-calendar show="{{showCalendar}}" color="#4878c0" confirm-text="{{ln.COMMON_CALENDAR_VALID}}"
     confirm-disabled-text="{{ln.COMMON_CALENDAR_VALID}}" first-day-of-week="1" show-title="{{false}}"
-    bind:close="onClose" bind:confirm="onConfirmCalendar" type="range"  default-date="{{defaultDate}}" min-date="1640995200000" />
+    bind:close="onClose" bind:confirm="onConfirmCalendar" type="range" default-date="{{defaultDate}}"
+    min-date="1640995200000" />
 <view class="container">
     <bulle title1="Title:">
         <view class="cu-form-group" wx:if="{{isAdmin}}">
@@ -161,7 +163,7 @@
         </view>
     </view>
 
-    <gallery gal="{{a}}" exemple></gallery>
+    <gallery gal="{{helpers.safeObject(a)}}" exemple></gallery>
 
     <view class="separator"></view>
     <view class="text-center">

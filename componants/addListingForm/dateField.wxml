@@ -1,0 +1,22 @@
+<view class="field-container">
+  <view wx:if="{{showEventDate}}" class="date-field">
+    <input-go placeholder="{{ln.ADDLISTING_DATE}}" value="{{eventDate}}" bindtap="openCalendar" disable="true"
+      icone="calendar" mandatory="true">
+    </input-go>
+  </view>
+
+  <view wx:if="{{showStartTime}}" class="time-field">
+    <input-go placeholder="{{ln.ADDLISTING_START_TIME}}" value="{{startTime}}" bind:change="handleTimeChange"
+      data-field="jr_timestart" mandatory="true">
+    </input-go>
+  </view>
+
+  <view wx:if="{{showEndTime}}" class="time-field">
+    <input-go placeholder="{{ln.ADDLISTING_END_TIME}}" value="{{endTime}}" bind:change="handleTimeChange"
+      data-field="jr_timeend">
+    </input-go>
+  </view>
+
+  <van-calendar show="{{showCalendar}}" bind:close="closeCalendar" bind:confirm="onConfirmCalendar">
+  </van-calendar>
+</view>

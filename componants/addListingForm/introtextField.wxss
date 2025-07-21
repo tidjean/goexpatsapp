@@ -1,0 +1,4 @@
+/* Style pour le champ introtext */
+.field-container {
+  margin-bottom: 20rpx;
+}

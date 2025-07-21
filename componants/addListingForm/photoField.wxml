@@ -1,0 +1,15 @@
+<!-- Composant réutilisable pour les photos -->
+<view class="photo-field" wx:if="{{!(listingId > 0)}}">
+  <view class="grid col-3 grid-square flex-sub">
+    <view class="bg-img" wx:for="{{medias}}" wx:key="index" bindtap="viewImage" data-i="{{item}}">
+      <image src="{{item.src}}" mode="aspectFill" wx:if="{{item.type == 'image'}}"></image>
+      <video style="width:107px;height: 107px;" src="{{item.src}}" show-progress="{{false}}" wx:else></video>
+      <view class="cu-tag bg-red" catchtap="delImg" data-i="{{index}}">
+        <text class="cuIcon-close"></text>
+      </view>
+    </view>
+    <view class="solids" bindtap="addMedia" wx:if="{{medias.length < 9}}">
+      <text class="cuIcon-cameraadd"></text>
+    </view>
+  </view>
+</view>

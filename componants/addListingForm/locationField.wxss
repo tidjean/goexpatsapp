@@ -1,0 +1,31 @@
+/* Style pour le champ localisation */
+.field-container {
+  margin-bottom: 20rpx;
+}
+
+.location-options {
+  margin-bottom: 20rpx;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15rpx;
+}
+
+.option text {
+  margin-left: 20rpx;
+}
+
+.map-container {
+  margin: 20rpx 0;
+}
+
+.map-container map {
+  width: 100%;
+  height: 300rpx;
+}
+
+.address-fields > view {
+  margin-bottom: 15rpx;
+}

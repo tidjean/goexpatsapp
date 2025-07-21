@@ -1,3 +1,5 @@
+// Converted from JS to TS
+// TODO: Add proper TypeScript types
 // Composant réutilisable pour le champ prix
 Component({
     properties: {
@@ -23,7 +25,7 @@ Component({
         }
     },
     methods: {
-        handleChange(e) {
+        handleChange: function (e) {
             this.triggerEvent('change', {
                 field: this.data.field,
                 value: e.detail.value,

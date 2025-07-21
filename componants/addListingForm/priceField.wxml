@@ -1,0 +1,5 @@
+<view class="field-container">
+  <input-go placeholder="{{ln.ADDLISTING_PRICE || 'Prix'}}" value="{{value}}" bind:change="handleChange"
+    style="{{style}}" mandatory="{{mandatory}}" type="number">
+  </input-go>
+</view>

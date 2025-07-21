@@ -1,3 +1,5 @@
+// Converted from JS to TS
+// TODO: Add proper TypeScript types
 // Composant réutilisable pour le champ titre
 Component({
     properties: {
@@ -12,14 +14,10 @@ Component({
         ln: {
             type: Object,
             value: {}
-        },
-        style: {
-            type: String,
-            value: ''
         }
     },
     methods: {
-        handleChange(e) {
+        handleChange: function (e) {
             // Transmettre l'événement au parent avec le bon field
             this.triggerEvent('change', {
                 field: 'title',

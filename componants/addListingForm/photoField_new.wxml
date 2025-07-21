@@ -1,0 +1,16 @@
+<view class="field-container">
+  <!-- Version améliorée du composant photo -->
+  <view class="photos-grid-new">
+    <view wx:for="{{medias}}" wx:key="index" class="photo-item-new">
+      <image src="{{item.src}}" bindtap="viewImage" data-i="{{item}}" mode="aspectFill" />
+      <view class="delete-btn-new" bindtap="delImg" data-i="{{index}}">
+        <text class="cuIcon-close"></text>
+      </view>
+    </view>
+
+    <view class="add-photo-btn-new" bindtap="addMedia">
+      <text class="cuIcon-add"></text>
+      <text class="add-text-new">{{ln.ADDLISTING_ADD_PHOTO || 'Ajouter'}}</text>
+    </view>
+  </view>
+</view>

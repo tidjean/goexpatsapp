@@ -1,0 +1,4 @@
+/* Style pour le champ prix */
+.field-container {
+  margin-bottom: 20rpx;
+}

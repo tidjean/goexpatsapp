@@ -3,6 +3,14 @@
         "van-calendar": "/componants/vant/calendar/index",
         "van-slider": "/componants/vant/slider/index",
         "van-rate": "/componants/vant/rate/index",
-        "input-go": "/componants/input/inputGo"
+        "input-go": "/componants/input-go/inputGo",
+        "title-field": "/componants/addListingForm/titleField",
+        "introtext-field": "/componants/addListingForm/introtextField",
+        "price-field": "/componants/addListingForm/priceField",
+        "category-field": "/componants/addListingForm/categoryField",
+        "photo-field": "/componants/addListingForm/photoField",
+        "date-field": "/componants/addListingForm/dateField",
+        "location-field": "/componants/addListingForm/locationField",
+        "main-tags-field": "/componants/addListingForm/mainTagsField"
     }
 }

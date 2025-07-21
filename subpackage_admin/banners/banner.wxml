@@ -1,3 +1,4 @@
+<wxs src="/utils/helpers.wxs" module="helpers" />
 <cu-custom bgColor="bg-blue" isCustom>
     <view slot="content">
         {{banner.title}}
@@ -6,7 +7,7 @@
 <loading show="{{showLoading}}"></loading>
 
 <view wx:if="{{banner.media != 'media'}}">
-    <gallery gal="{{banner}}" exemple></gallery>
+    <gallery gal="{{helpers.safeObject(banner)}}" exemple></gallery>
 </view>
 <view class="separator"></view>
 <view class="container">
@@ -280,7 +281,7 @@
     </bulle>
 
     <bulle padding wx:if="{{isAdmin}}">
-        <user user="{{banner.owner}}"></user>
+        <user user="{{helpers.safeObject(banner.owner)}}"></user>
     </bulle>
     <!-- <bulle padding>
             <button class="cu-btn round bg-blue response margin-tb" bindtap="confirmEdit">Save changes</button>

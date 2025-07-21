@@ -1,3 +1,4 @@
+<wxs src="/utils/helpers.wxs" module="helpers" />
 <cu-custom id="cu-custom" bgColor="{{sticky?'bg-blue':''}}" isCustom isFull noShare="{{classified.state}}">
     <view slot="content" class="titleCard" wx:if="{{sticky}}">{{classified.title}}</view>
 </cu-custom>
@@ -109,7 +110,7 @@
 
         <bulle>
             <view class="margin-left padding-top">
-                <user user="{{classified.userOwner}}"></user>
+                <user user="{{helpers.safeObject(classified.userOwner)}}"></user>
             </view>
             <van-divider />
             <view wx:if="{{classified.jr_typeclas == 'second-hand-sales'}}">

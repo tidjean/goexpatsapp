@@ -72,6 +72,10 @@ Component({
         },
         changeGal(v) {
             var that = this
+            // Handle null or undefined values
+            if (v == null || v == undefined || typeof v !== 'object') {
+                v = {}
+            }
             that.data.gal = v
             that.setData({
                 gal: that.data.gal

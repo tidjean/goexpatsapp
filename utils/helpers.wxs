@@ -1,0 +1,44 @@
+// utils/helpers.wxs - Helper functions for WXML templates
+
+function safeString(value, defaultValue) {
+  if (value == null || value == undefined) {
+    return defaultValue || '';
+  }
+  return value;
+}
+
+function safeObject(value, defaultValue) {
+  if (value == null || value == undefined || typeof value !== 'object') {
+    return defaultValue || {};
+  }
+  return value;
+}
+
+function safeArray(value, defaultValue) {
+  if (value == null || value == undefined || !Array.isArray(value)) {
+    return defaultValue || [];
+  }
+  return value;
+}
+
+function safeNumber(value, defaultValue) {
+  if (value == null || value == undefined || isNaN(value)) {
+    return defaultValue || 0;
+  }
+  return value;
+}
+
+function safeBool(value, defaultValue) {
+  if (value == null || value == undefined) {
+    return defaultValue || false;
+  }
+  return !!value;
+}
+
+module.exports = {
+  safeString: safeString,
+  safeObject: safeObject,
+  safeArray: safeArray,
+  safeNumber: safeNumber,
+  safeBool: safeBool
+};

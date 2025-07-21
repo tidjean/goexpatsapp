@@ -10,11 +10,21 @@ Component({
         },
         placeholder: {
             type: String,
-            value: ''
+            value: '',
+            observer: function(newVal: string) {
+                if (newVal == null || newVal == undefined) {
+                    this.setData({ placeholder: '' });
+                }
+            }
         },
         value: {
             type: String,
-            value: ''
+            value: '',
+            observer: function(newVal: string) {
+                if (newVal == null || newVal == undefined) {
+                    this.setData({ value: '' });
+                }
+            }
         },
         type: {
             type: String,

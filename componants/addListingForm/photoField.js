@@ -1,3 +1,5 @@
+// Converted from JS to TS
+// TODO: Add proper TypeScript types
 // Composant réutilisable pour les photos
 Component({
     properties: {
@@ -15,16 +17,16 @@ Component({
         }
     },
     methods: {
-        addMedia() {
+        addMedia: function () {
             this.triggerEvent('addmedia');
         },
-        viewImage(e) {
-            const item = e.currentTarget.dataset.i;
-            this.triggerEvent('viewimage', { item });
+        viewImage: function (e) {
+            var item = e.currentTarget.dataset.i;
+            this.triggerEvent('viewimage', { item: item });
         },
-        delImg(e) {
-            const index = e.currentTarget.dataset.i;
-            this.triggerEvent('delimg', { index });
+        delImg: function (e) {
+            var index = e.currentTarget.dataset.i;
+            this.triggerEvent('delimg', { index: index });
         }
     }
 });

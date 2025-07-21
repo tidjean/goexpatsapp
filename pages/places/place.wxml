@@ -1,8 +1,10 @@
+<wxs src="/utils/helpers.wxs" module="helpers" />
 <cu-custom id="cu-custom" bgColor="{{sticky?'bg-blue':''}}" isCustom isFull noShare="{{place.state}}">
     <view slot="content" class="titleCard" wx:if="{{sticky}}">{{place.title}}</view>
 </cu-custom>
 <menu></menu>
-<reviewNotification showNoNotification="{{showNoNotification}}" askNotification="{{askNotification}}"></reviewNotification>
+<reviewNotification showNoNotification="{{showNoNotification}}" askNotification="{{askNotification}}">
+</reviewNotification>
 <view class="loading" wx:if="{{ place == null }}">
     <view class="separator"></view>
     <image src="/pictures/loading.svg" class="loading"></image>
@@ -10,23 +12,29 @@
 <view class="container" wx:if="{{place.id}}">
     <loading show="{{showLoading}}"></loading>
     <login display="{{login}}" content="LOGIN_LOGINMANAGEYOURCONTENT" quit />
-    <view class='moderation1' bindtap='moderations' data-state="1" wx:if="{{user.isAdmin && (place.state == 0 || place.moderationL2)}}">
+    <view class='moderation1' bindtap='moderations' data-state="1"
+        wx:if="{{user.isAdmin && (place.state == 0 || place.moderationL2)}}">
         <view class="cu-btn round">
             <text class="cuIcon-roundcheck text-green"></text>
         </view>
     </view>
-    <view class='moderation2' bindtap='moderations' data-state="-2" wx:if="{{user.isAdmin && (place.state == 0 || place.moderationL2)}}">
+    <view class='moderation2' bindtap='moderations' data-state="-2"
+        wx:if="{{user.isAdmin && (place.state == 0 || place.moderationL2)}}">
         <view class="cu-btn round">
             <text class="cuIcon-roundclose text-red"></text>
         </view>
     </view>
     <view style="width:100%" wx:if="{{place.medias.length}}" class="showPicture">
-        <swiper autoplay class="cover_picture_swiper  screen-swiper square-dot" au1toplay circular interval="8000" duration="750" indicator-dots="true" easing-function="easeInOutCubic" indicator-color="white" indicator-active-color="white">
-            <swiper-item wx:for="{{place.medias}}" wx:key='$index' wx:for-item="media" bindtap="showPicture" data-index="{{index}}">
+        <swiper autoplay class="cover_picture_swiper  screen-swiper square-dot" au1toplay circular interval="8000"
+            duration="750" indicator-dots="true" easing-function="easeInOutCubic" indicator-color="white"
+            indicator-active-color="white">
+            <swiper-item wx:for="{{place.medias}}" wx:key='$index' wx:for-item="media" bindtap="showPicture"
+                data-index="{{index}}">
                 <view wx:if="{{media.type == 'photo'}}">
                     <image src="{{media.src}}" mode="aspectFill" class="bg-black"></image>
                 </view>
-                <video src="{{media.src}}" wx:else class="videoSwiper" autoplay muted loop show-progress="{{false}}" show-center-play-btn="{{false}}" show-play-btn="{{false}}" show-fullscreen-btn="{{false}}"></video>
+                <video src="{{media.src}}" wx:else class="videoSwiper" autoplay muted loop show-progress="{{false}}"
+                    show-center-play-btn="{{false}}" show-play-btn="{{false}}" show-fullscreen-btn="{{false}}"></video>
             </swiper-item>
         </swiper>
     </view>
@@ -37,12 +45,14 @@
             <view class="titleGo" wx:if="{{!sticky}}" bindtap="copyTitle">
                 <text>{{place.title}}</text>
             </view>
-            <view class="titleSticky" style="height:{{customBar}}px;line-height:{{customBar}}px;" bindtap="copyTitle" wx:else>
+            <view class="titleSticky" style="height:{{customBar}}px;line-height:{{customBar}}px;" bindtap="copyTitle"
+                wx:else>
                 <text>{{place.title}}</text>
             </view>
             <view class="flex text-center text-grey bg-white padding-tb solid-bottom">
                 <!-- Views -->
-                <navigator class="flex flex-sub flex-direction solid-right" wx:if="{{user.isAdmin}}" url="/subpackage_admin/statListing/statListing?id={{place.id}}">
+                <navigator class="flex flex-sub flex-direction solid-right" wx:if="{{user.isAdmin}}"
+                    url="/subpackage_admin/statListing/statListing?id={{place.id}}">
                     <view class="text-xxl text-red">
                         <text class="cuIcon-attentionfill margin-lr-xs"></text>
                     </view>
@@ -52,7 +62,8 @@
                 <view class="flex flex-sub flex-direction solid-right" bindtap="planningGo">
                     <view class="text-xxl text-blue">
                         <text class="text-df">{{place.userComming.length}}</text>
-                        <text class="{{place.IUserComming ? 'cuIcon-appreciatefill' :'cuIcon-appreciate'}} margin-lr-xs"></text>
+                        <text
+                            class="{{place.IUserComming ? 'cuIcon-appreciatefill' :'cuIcon-appreciate'}} margin-lr-xs"></text>
                     </view>
                     <view>
                         <ln key="PLACE_LIKES"></ln>
@@ -90,12 +101,14 @@
         </view>
         <bulle>
             <view class="text-center" wx:if="{{place.user_rating > 0}}" bindtap="goreviews">
-                <van-rate value="{{ place.user_rating }}" wx:if="{{place.user_rating > 0.0}}" disabled-color="#fbbd08" disabled />
+                <van-rate value="{{ place.user_rating }}" wx:if="{{place.user_rating > 0.0}}" disabled-color="#fbbd08"
+                    disabled />
                 <text class="text-sm padding-left-sm">{{place.user_rating}}/5</text>
             </view>
             <van-divider />
             <view class="tags padding-lr" wx:if="{{place.tags}}">
-                <view data-value="{{tag.value}}" wx:for="{{place.tags}}" wx:key="value" wx:for-item="tag" class="cu-tag radius margin-bottom-xs bg-blue" bindtap='searchTag'>
+                <view data-value="{{tag.value}}" wx:for="{{place.tags}}" wx:key="value" wx:for-item="tag"
+                    class="cu-tag radius margin-bottom-xs bg-blue" bindtap='searchTag'>
                     #{{tag.text}}
                 </view>
             </view>
@@ -105,7 +118,7 @@
                     <view class="flex-sub padding-left">Contact</view>
                     <view class="flex-twice margin-left-sm">
                         <view class="infos" wx:if="{{place.created_by > 0}}">
-                            <user user="{{place.userOwner}}"></user>
+                            <user user="{{helpers.safeObject(place.userOwner)}}"></user>
                         </view>
                         <view class="infos" wx:if="{{place.created_by > 0}}" bindtap="talk">
                             <text class="cuIcon-message margin-lr-xs text-green"></text>
@@ -155,7 +168,8 @@
                             <button class="cu-btn round lines-blue" bindtap="connectWifi">
                                 <ln key="PLACE_CONNECT_WIFI" />
                             </button>
-                            <button class="cu-btn round bg-blue cuIcon-edit margin-left" wx:if="{{place.owner || user.isAdmin}}" bindtap="insertWifi"></button>
+                            <button class="cu-btn round bg-blue cuIcon-edit margin-left"
+                                wx:if="{{place.owner || user.isAdmin}}" bindtap="insertWifi"></button>
                         </view>
                         <view class="infos" wx:else>
                             <button class="cu-btn round lines-blue" bindtap="insertWifi">
@@ -171,7 +185,9 @@
                         <text>{{place.votes.title}}</text>
                     </view>
                     <view class="flex-twice">
-                        <button class="cu-btn cuIcon-selection margin-left-xs {{place.votes.myvote.listing_id == place.id?'bg-blue':'text-blue'}}" catchtap="voteFn">
+                        <button
+                            class="cu-btn cuIcon-selection margin-left-xs {{place.votes.myvote.listing_id == place.id?'bg-blue':'text-blue'}}"
+                            catchtap="voteFn">
                             <ln key="PLACE_VOTE_BUTTON"></ln>
                         </button>
                     </view>
@@ -182,7 +198,8 @@
                 <claim lid="{{place.id}}"></claim>
                 <van-divider />
             </view>
-            <view class="flex text-center text-grey bg-white padding-bottom solid-bottom" wx:if="{{place.owner || user.isAdmin}}">
+            <view class="flex text-center text-grey bg-white padding-bottom solid-bottom"
+                wx:if="{{place.owner || user.isAdmin}}">
                 <view class="flex flex-sub flex-direction solid-right" bindtap="manage">
                     <view class="text-xxl text-blue">
                         <text class="cuIcon-settingsfill margin-lr-xs"></text>
@@ -215,12 +232,15 @@
         </view>
         <view wx:if="{{place.tickets.length}}" class="separator"></view>
         <view wx:if="{{place.userComming.length > 0}}" bindtap="uncollapseAttending">
-            <bulle title1="PLACE_MEMBER_FAN" params1="{{[place.userComming.length]}}" title2="{{(classColapseAttending)?'EVENT_EXPEND_LIST':'EVENT_INPEND_LIST'}}" padding>
+            <bulle title1="PLACE_MEMBER_FAN" params1="{{[place.userComming.length]}}"
+                title2="{{(classColapseAttending)?'EVENT_EXPEND_LIST':'EVENT_INPEND_LIST'}}" padding>
                 <view class="cu-avatar-group" wx:if="{{classColapseAttending == 'close'}}">
-                    <view wx:for="{{place.userComming}}" wx:key="id" wx:for-item="userc" class="cu-avatar round lg" style="background-image:url({{userc.userImg}});"></view>
+                    <view wx:for="{{place.userComming}}" wx:key="id" wx:for-item="userc" class="cu-avatar round lg"
+                        style="background-image:url({{userc.userImg}});"></view>
                 </view>
-                <view catchtap wx:for="{{place.userComming}}" wx:key="id" wx:for-item="userc" wx:if="{{classColapseAttending != 'close'}}">
-                    <user user="{{userc}}"></user>
+                <view catchtap wx:for="{{place.userComming}}" wx:key="id" wx:for-item="userc"
+                    wx:if="{{classColapseAttending != 'close'}}">
+                    <user user="{{helpers.safeObject(userc)}}"></user>
                     <view class="separator"></view>
                 </view>
             </bulle>
@@ -229,7 +249,8 @@
             <view wx:for="{{place.votes}}" wx:for-item="vote" wx:key="id" class="padding-left">
                 <ln key="PLACE_VOTE_FOR"></ln>
                 : {{vote.title}}
-                <button catchtap='vote' wx:if="{{vote.myvote == null}}" data-id='{{vote.id}}' class="cu-btn round bg-blue">
+                <button catchtap='vote' wx:if="{{vote.myvote == null}}" data-id='{{vote.id}}'
+                    class="cu-btn round bg-blue">
                     <image src="/pictures/buttons/vote.png"></image>
                     <ln key="PLACE_VOTE"></ln>
                 </button>
@@ -242,7 +263,8 @@
             </view>
         </bulle>
         <view class="infos_cont">
-            <bulle title1="PLACE_BULLE_NAME" title2="COMMON_CLICK_COPY" wx:if="{{place.jr_localname || place.jr_pinyinname || place.jr_englishname}}">
+            <bulle title1="PLACE_BULLE_NAME" title2="COMMON_CLICK_COPY"
+                wx:if="{{place.jr_localname || place.jr_pinyinname || place.jr_englishname}}">
                 <view class="cu-list menu text-grey">
                     <view wx:if="{{place.jr_localname}}" class="cu-item arrow" bindtap="copylocalname">
                         <view class="content">
@@ -264,7 +286,8 @@
                     </view>
                 </view>
             </bulle>
-            <bulle title1="PLACE_BULLE_CONTACT" title2="COMMON_CLICK_COPY" wx:if="{{place.jr_websiteurl || place.jr_email}}">
+            <bulle title1="PLACE_BULLE_CONTACT" title2="COMMON_CLICK_COPY"
+                wx:if="{{place.jr_websiteurl || place.jr_email}}">
                 <view class="cu-list menu text-grey">
                     <view wx:if="{{place.jr_websiteurl}}" class="cu-item arrow" bindtap="openUrl">
                         <view class="content">
@@ -280,7 +303,8 @@
                     </view>
                 </view>
             </bulle>
-            <bulle title1="PLACE_BULLE_ADDRESS" title2="COMMON_CLICK_COPY" wx:if='{{place.jr_englishaddress || place.jr_localaddress}}'>
+            <bulle title1="PLACE_BULLE_ADDRESS" title2="COMMON_CLICK_COPY"
+                wx:if='{{place.jr_englishaddress || place.jr_localaddress}}'>
                 <view class="cu-list menu text-grey">
                     <view wx:if="{{place.jr_nearestsubway && place.jr_nearestsubway != ' '}}" class="cu-item">
                         <view class="content">
@@ -305,7 +329,8 @@
                         </view>
                     </view>
                     <view class="mapLive ">
-                        <map style="width:100%;" longitude="{{place.jr_longitude}}" latitude="{{place.jr_latitude}}" markers="{{markers}}"></map>
+                        <map style="width:100%;" longitude="{{place.jr_longitude}}" latitude="{{place.jr_latitude}}"
+                            markers="{{markers}}"></map>
                     </view>
                     <view class="text-center">
                         <button class="mapButton" bindtap="showmap">
@@ -365,7 +390,8 @@
             <review-inline lid="{{place.id}}" review wx:if="{{!place.reviewed}}" />
             <view class="separator"></view>
             <view class="">
-                <review wx:for="{{place.reviews}}" id="reviewid-{{review.id}}" wx:key="id" wx:for-item="review" art="{{review}}"></review>
+                <review wx:for="{{place.reviews}}" id="reviewid-{{review.id}}" wx:key="id" wx:for-item="review"
+                    art="{{review}}"></review>
             </view>
             <view class="separator"></view>
         </view>
@@ -429,7 +455,8 @@
                 +
             </view>
             <view class="cu-form-group" bindtap="showCategories">
-                <input placeholder="{{ln.PLACE_WIFI_PASSWORD}}" type="password" name="password" value="{{catName}}"></input>
+                <input placeholder="{{ln.PLACE_WIFI_PASSWORD}}" type="password" name="password"
+                    value="{{catName}}"></input>
             </view>
             <button class="cu-btn bg-blue margin-top" form-type="submit" catchtap>
                 <ln key="MODAL_PLACE_CONNECT_&_SAVE_WIFI"></ln>

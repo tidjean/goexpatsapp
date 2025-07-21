@@ -1,3 +1,5 @@
+// Converted from JS to TS
+// TODO: Add proper TypeScript types
 // Composant réutilisable pour le champ introtext
 Component({
     properties: {
@@ -15,7 +17,7 @@ Component({
         }
     },
     methods: {
-        handleChange(e) {
+        handleChange: function (e) {
             this.triggerEvent('change', {
                 field: 'introtext',
                 value: e.detail.value,
