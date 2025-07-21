@@ -1,0 +1,77 @@
+// Converted from JS to TS
+// TODO: Add proper TypeScript types
+var listingService = require('../services/listingService.js');
+Component({
+    /**
+     * Component properties
+     */
+    properties: {
+        art: Object,
+        noaction: Boolean,
+        index: {
+            type: Boolean,
+            value: false
+        },
+    },
+    /**
+     * Component initial data
+     */
+    data: {
+        showShareMenu: false,
+        card: {
+            isCard: true,
+            path: '',
+            title: '',
+            type: 'classified',
+            isListing: true,
+            lid: 0
+        }
+    },
+    /**
+     * Component methods
+     */
+    methods: {
+        goToClassified(event) {
+            if (!this.data.noaction) {
+                getApp().navigate2({
+                    url: '/pages/classifieds/classified?id=' + event.currentTarget.dataset.id
+                });
+            }
+        },
+        showFullImage() {
+            wx.previewImage({
+                urls: [this.data.art.medias[0]] // 需要预览的图片http链接列表 
+            });
+        },
+        moderation(e) {
+            var that = this;
+            listingService.moderation(that.data.art.id, e.currentTarget.dataset.state, () => {
+                var pages = getCurrentPages();
+                var page = pages[pages.length - 1];
+                if (page.route.includes('moderation')) {
+                    page.getModeration();
+                }
+                else {
+                    getApp().refresh();
+                }
+            });
+        },
+        chat() {
+            getApp().navigate2({
+                url: '/subpackage/messages/message?uid=' + this.data.art.userid
+            });
+        },
+        share() {
+            var that = this;
+            var path = '/pages/page/go?id=' + that.data.art.id + '&api=' + getApp().getApi();
+            that.data.card.path = path;
+            that.data.card.title = that.data.art.title;
+            that.data.card.medias = that.data.art.medias;
+            that.data.card.lid = that.data.art.id;
+            that.setData({
+                showShareMenu: true,
+                card: that.data.card
+            });
+        },
+    }
+});

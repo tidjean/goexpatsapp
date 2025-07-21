@@ -227,7 +227,7 @@ class ApiService {
 
   // Get content feed
   public async getContentFeed(page: number = 1, limit: number = 20): Promise<any> {
-    return this.cachedRequest(`content/feed?page=${page}&limit=${limit}`, { method: 'GET' });
+    return this.cachedRequest(`feed/get?page=${page}&limit=${limit}`, { method: 'GET' });
   }
 
   // Search content
@@ -237,7 +237,12 @@ class ApiService {
 
   // Get listings/content
   public async getListings(page: number = 1, limit: number = 20): Promise<any> {
-    return this.cachedRequest(`content/getAll?page=${page}&limit=${limit}`, { method: 'GET' });
+    return this.cachedRequest(`feed/get?page=${page}&limit=${limit}`, { method: 'GET' });
+  }
+
+  // Alias for compatibility
+  public async getFeed(page: number = 1, limit: number = 20): Promise<any> {
+    return this.getContentFeed(page, limit);
   }
 
   // Get cities

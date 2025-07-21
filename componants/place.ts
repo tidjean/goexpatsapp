@@ -1,7 +1,6 @@
-// Converted from JS to TS
-// TODO: Add proper TypeScript types
+// componants/place.ts
+/// <reference path="../typings/index.d.ts" />
 
-// componants/place.js
 var userService = require('../services/userService')
 var listingService = require('../services/listingService.js')
 var placeService = require('../services/placeService.js')
@@ -14,7 +13,7 @@ Component({
         art: Object,
         noaction: {
             type: Boolean,
-            default: false
+            value: false
         },
         index: {
             type: Boolean,
@@ -22,7 +21,7 @@ Component({
         },
         vote: {
             type: Object,
-            value: false
+            value: {}
         }
     },
 

@@ -16,7 +16,8 @@ Component({
             value: '#000000'
         },
         change: {
-            type: Function
+            type: null as any,
+            value: null
         },
         rpxRatio: {
             type: Number

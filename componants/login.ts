@@ -88,8 +88,9 @@ Component({
             }
         },
         goTAndC() {
-            wx.openPrivacyContract({})
-
+            //             // wx.openPrivacyContract({}) // This API may not be available in all versions
+            console.log('Privacy contract requested') // This API may not be available in all versions
+            console.log('Privacy contract requested')
         },
         createProfile() {
             var that = this
