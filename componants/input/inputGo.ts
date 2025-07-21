@@ -4,13 +4,34 @@ Component({
      * Component properties
      */
     properties: {
-        mandatory: Boolean,
-        placeholder: String,
-        value: String,
-        type: String,
-        icone: String,
-        disable: Boolean,
-        textarea: Boolean
+        mandatory: {
+            type: Boolean,
+            value: false
+        },
+        placeholder: {
+            type: String,
+            value: ''
+        },
+        value: {
+            type: String,
+            value: ''
+        },
+        type: {
+            type: String,
+            value: 'text'
+        },
+        icone: {
+            type: String,
+            value: ''
+        },
+        disable: {
+            type: Boolean,
+            value: false
+        },
+        textarea: {
+            type: Boolean,
+            value: false
+        }
     },
 
     /**

@@ -7,7 +7,10 @@ Component({
      * Component properties
      */
     properties: {
-        art: Object,
+        art: {
+            type: Object,
+            value: {}
+        },
         index: {
             type: Boolean,
             value: false

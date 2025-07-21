@@ -10,7 +10,10 @@ Component({
      * Component properties
      */
     properties: {
-        art: Object,
+        art: {
+            type: Object,
+            value: {}
+        },
         noaction: {
             type: Boolean,
             value: false

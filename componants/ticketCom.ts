@@ -9,8 +9,14 @@ Component({
      * Component properties
      */
     properties: {
-        ticket: Object,
-        home: Boolean
+        ticket: {
+            type: Object,
+            value: {}
+        },
+        home: {
+            type: Boolean,
+            value: false
+        }
     },
 
     /**

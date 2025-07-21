@@ -8,8 +8,14 @@ Component({
      * Component properties
      */
     properties: {
-        art: Object,
-        noaction: Boolean,
+        art: {
+            type: Object,
+            value: {}
+        },
+        noaction: {
+            type: Boolean,
+            value: false
+        },
         index: {
             type: Boolean,
             value: false

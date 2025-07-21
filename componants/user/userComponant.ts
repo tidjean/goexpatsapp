@@ -8,7 +8,10 @@ Component({
      * Component properties
      */
     properties: {
-        user: Object,
+        user: {
+            type: Object,
+            value: {}
+        },
     },
 
     /**

@@ -10,9 +10,13 @@ Component({
     properties: {
         gal: {
             type: Object,
+            value: {},
             observer: 'changeGal'
         },
-        title: String,
+        title: {
+            type: String,
+            value: ''
+        },
         media: {
             type: String,
             value: '',
