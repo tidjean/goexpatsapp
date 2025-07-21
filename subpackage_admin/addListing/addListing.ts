@@ -11,82 +11,35 @@ Page({
      * 页面的初始数据
      */
     data: {
-        CustomBar: app.globalData.CustomBar,
-        basicEditor: false,
-        user: <User>{},
-        medias: [],
-        dataPost: {},
         action: 'main',
-        items: null,
-        displayjr_businesstype: false,
-        loading: true,
-        minChartiry: 20,
-        showCalendar: false,
-        forceCharity: false,
         api: '',
-        showPinModal: false,
-        showGetAddress: false,
-        hasMovedMap: false,
-        ln: {},
+        basicEditor: false,
+        CustomBar: app.globalData.CustomBar,
+        dataPost: {},
+        displayjr_businesstype: false,
+        displayModalForm: false,
         edit: false,
-        subTags: Array<any>(),
-        mainTags: Array<any>(),
-        map: { lat: 0, long: 0, scale: 18 },
-        showMap: false,
-        s: {} as EventDef | PlaceDef | ClassifiedDef | ReviewDef | ArticleDef,
+        fields: Array<Object>,
+        forceCharity: false,
+        hasMovedMap: false,
         image: '',
+        items: null,
+        ln: {},
+        loading: true,
+        mainTags: Array<any>(),
+        map: { lat: 39.9042, long: 116.4074, scale: 18 }, // Default to Beijing coordinates to avoid 0,0
+        medias: [],
+        minChartiry: 20,
+        s: {} as EventDef | PlaceDef | ClassifiedDef | ReviewDef | ArticleDef,
+        saving: false,
+        showCalendar: false,
+        showGetAddress: false,
+        showMap: false,
+        showPinModal: false,
+        stepModal: 0,
+        subTags: Array<any>(),
         type: '',
-        
-        // Modal system for different listing types
-        showCategoryModal: false,
-        showPlaceModal: false,
-        showEventModal: false,
-        showClassifiedModal: false,
-        showSellModal: false,
-        selectedCategory: '',
-        
-        // Modal content data
-        placeCategories: [
-            { key: 'restaurant', name: 'ADDLISTING_PLACE_RESTAURANT' },
-            { key: 'bar', name: 'ADDLISTING_PLACE_BAR' },
-            { key: 'hotel', name: 'ADDLISTING_PLACE_HOTEL' },
-            { key: 'shop', name: 'ADDLISTING_PLACE_SHOP' },
-            { key: 'service', name: 'ADDLISTING_PLACE_SERVICE' },
-            { key: 'health', name: 'ADDLISTING_PLACE_HEALTH' },
-            { key: 'education', name: 'ADDLISTING_PLACE_EDUCATION' },
-            { key: 'entertainment', name: 'ADDLISTING_PLACE_ENTERTAINMENT' }
-        ],
-        
-        eventCategories: [
-            { key: 'cultural', name: 'ADDLISTING_EVENT_CULTURAL' },
-            { key: 'sports', name: 'ADDLISTING_EVENT_SPORTS' },
-            { key: 'business', name: 'ADDLISTING_EVENT_BUSINESS' },
-            { key: 'social', name: 'ADDLISTING_EVENT_SOCIAL' },
-            { key: 'educational', name: 'ADDLISTING_EVENT_EDUCATIONAL' },
-            { key: 'charity', name: 'ADDLISTING_EVENT_CHARITY' },
-            { key: 'festival', name: 'ADDLISTING_EVENT_FESTIVAL' },
-            { key: 'workshop', name: 'ADDLISTING_EVENT_WORKSHOP' }
-        ],
-        
-        classifiedCategories: [
-            { key: 'housing', name: 'ADDLISTING_CLASSIFIED_HOUSING' },
-            { key: 'jobs', name: 'ADDLISTING_CLASSIFIED_JOBS' },
-            { key: 'services', name: 'ADDLISTING_CLASSIFIED_SERVICES' },
-            { key: 'community', name: 'ADDLISTING_CLASSIFIED_COMMUNITY' },
-            { key: 'personals', name: 'ADDLISTING_CLASSIFIED_PERSONALS' },
-            { key: 'discussion', name: 'ADDLISTING_CLASSIFIED_DISCUSSION' }
-        ],
-        
-        sellCategories: [
-            { key: 'electronics', name: 'ADDLISTING_SELL_ELECTRONICS' },
-            { key: 'furniture', name: 'ADDLISTING_SELL_FURNITURE' },
-            { key: 'clothing', name: 'ADDLISTING_SELL_CLOTHING' },
-            { key: 'books', name: 'ADDLISTING_SELL_BOOKS' },
-            { key: 'sports', name: 'ADDLISTING_SELL_SPORTS' },
-            { key: 'vehicles', name: 'ADDLISTING_SELL_VEHICLES' },
-            { key: 'home', name: 'ADDLISTING_SELL_HOME' },
-            { key: 'other', name: 'ADDLISTING_SELL_OTHER' }
-        ]
+        user: <User>{}
     },
     formSubmit(e: WechatMiniprogram.FormSubmit) {
         var that = this
@@ -221,9 +174,17 @@ Page({
             basicEditor: !v
         })
     },
-    changeDesc(e: WechatMiniprogram.TextareaInput) {
+    changeDesc(e: any) {
         var s = wx.getStorageSync('dataPost')
-        s.introtext = e.detail.value
+        
+        // Support pour les événements des composants personnalisés
+        if (e.detail && e.detail.field) {
+            s[e.detail.field] = e.detail.value
+        } else {
+            // Support pour les événements WeChat standards
+            s.introtext = e.detail.value
+        }
+        
         wx.setStorageSync('dataPost', s)
         this.setData({
             s,
@@ -316,13 +277,7 @@ Page({
             showCalendar: false,
             focus: false,
             showPinModal: false,
-            hasMovedMap: false,
-            // New modals
-            showCategoryModal: false,
-            showPlaceModal: false,
-            showEventModal: false,
-            showClassifiedModal: false,
-            showSellModal: false
+            hasMovedMap: false
         })
     },
     /**
@@ -337,10 +292,20 @@ Page({
             });
         });
     },
-    inputChange(e: WechatMiniprogram.Input) {
+    inputChange(e: any) {
         let s = wx.getStorageSync('dataPost')
-        const field = e.currentTarget.dataset.field
-        const value = e.detail.value
+        let field: string
+        let value: any
+
+        // Support pour les événements des composants personnalisés
+        if (e.detail && e.detail.field) {
+            field = e.detail.field
+            value = e.detail.value
+        } else {
+            // Support pour les événements WeChat standards
+            field = e.currentTarget.dataset.field
+            value = e.detail.value
+        }
 
         s[field] = value
         wx.setStorageSync('dataPost', s)
@@ -645,12 +610,20 @@ Page({
                     var long
                     if (user.location.jr_latitude === 0 && user.location.jr_longitude === 0 || 1) {
                         var api = wx.getStorageSync('api')
-                        lat = api.latitude
-                        long = api.longitude
+                        lat = api.latitude || 39.9042  // Default to Beijing if API lat is invalid
+                        long = api.longitude || 116.4074  // Default to Beijing if API long is invalid
                     } else {
                         lat = user.location.jr_latitude
                         long = user.location.jr_longitude
                     }
+                    
+                    // Validate coordinates before setting
+                    if (typeof lat !== 'number' || typeof long !== 'number' || isNaN(lat) || isNaN(long)) {
+                        console.warn('Invalid coordinates detected, using default Beijing coordinates');
+                        lat = 39.9042;
+                        long = 116.4074;
+                    }
+                    
                     that.setData({
                         map: {
                             lat,
@@ -668,16 +641,28 @@ Page({
     mapChange(e: WechatMiniprogram.CustomEvent) {
         var that = this
         var s = wx.getStorageSync('dataPost')
+        
+        // Ensure map data is valid before proceeding
+        if (!that.data.map || typeof that.data.map.lat === 'undefined' || typeof that.data.map.long === 'undefined') {
+            console.warn('Map data is invalid, skipping mapChange operation');
+            return;
+        }
+        
         var ctx = wx.createMapContext('map')
         if (e.type == 'end' && (that.data.showMap || that.data.showPinModal)) {
             ctx.getCenterLocation({
                 success(loc) {
-                    s.location = {
-                        jr_latitude: loc.latitude,
-                        jr_longitude: loc.longitude,
+                    // Validate location data before using it
+                    if (loc && typeof loc.latitude === 'number' && typeof loc.longitude === 'number') {
+                        s.location = {
+                            jr_latitude: loc.latitude,
+                            jr_longitude: loc.longitude,
+                        }
+                        wx.setStorageSync('dataPost', s)
+                        that.setData({ s })
+                    } else {
+                        console.warn('Invalid location data received from map');
                     }
-                    wx.setStorageSync('dataPost', s)
-                    that.setData({ s })
 
                     //set the variable showgetaddress to true
                     that.setData({
@@ -1066,7 +1051,7 @@ Page({
             s
         })
 
-        if (s.jr_latitude && s.jr_longitude) {
+        if (s.jr_latitude && s.jr_longitude && typeof s.jr_latitude === 'number' && typeof s.jr_longitude === 'number' && !isNaN(s.jr_latitude) && !isNaN(s.jr_longitude)) {
             that.setData({
                 map: {
                     lat: s.jr_latitude,
@@ -1081,12 +1066,20 @@ Page({
                     var long
                     if (typeof user.location == 'undefined' || user.location.errMsg != 'getLocation:ok') {
                         var api = wx.getStorageSync('api')
-                        lat = api.latitude
-                        long = api.longitude
+                        lat = api.latitude || 39.9042  // Default to Beijing if API lat is invalid
+                        long = api.longitude || 116.4074  // Default to Beijing if API long is invalid
                     } else {
                         lat = user.location.jr_latitude
                         long = user.location.jr_longitude
                     }
+                    
+                    // Validate coordinates before setting
+                    if (typeof lat !== 'number' || typeof long !== 'number' || isNaN(lat) || isNaN(long)) {
+                        console.warn('Invalid coordinates detected, using default Beijing coordinates');
+                        lat = 39.9042;
+                        long = 116.4074;
+                    }
+                    
                     that.setData({
                         map: {
                             lat,
@@ -1123,16 +1116,7 @@ Page({
                 type: options.type || '', // Allow empty type for category selection
                 user: user
             })
-            
-            // Show category selection modal if no type is provided
-            if (!options.type || options.type === '') {
-                that.setData({
-                    showCategoryModal: true,
-                    loading: false
-                });
-                return;
-            }
-            
+
             if (user.account == 'registered') {
                 if (typeof options != 'undefined' && typeof options.review != 'undefined') {
                     if (options.review !== "1" && options.review !== "0") {
@@ -1230,12 +1214,15 @@ Page({
                                     })
 
                                     if (s.jr_status.includes('physical-store')) {
+                                        var lat = (typeof s.jr_latitude === 'number' && !isNaN(s.jr_latitude)) ? s.jr_latitude : 39.9042;
+                                        var long = (typeof s.jr_longitude === 'number' && !isNaN(s.jr_longitude)) ? s.jr_longitude : 116.4074;
+                                        
                                         that.setData({
                                             physicalStore: true,
                                             showMap: true,
                                             map: {
-                                                lat: s.jr_latitude,
-                                                long: s.jr_longitude,
+                                                lat: lat,
+                                                long: long,
                                                 scale: 18
                                             }
                                         })
@@ -1282,13 +1269,14 @@ Page({
 
                     that.setData({
                         map: {
-                            lat,
-                            long,
+                            lat: (typeof lat === 'number' && !isNaN(lat)) ? lat : 39.9042,
+                            long: (typeof long === 'number' && !isNaN(long)) ? long : 116.4074,
                             scale: 18
                         }
                     })
 
                     var s: EventDef | PlaceDef | ClassifiedDef | ReviewDef | ArticleDef;
+                    let fields = <Object>[]
                     switch (options.type) {
                         case 'place':
                             s = {} as PlaceDef;
@@ -1296,7 +1284,19 @@ Page({
                             //     s.event_id = Number(options.event_id)
                             //     wx.setStorageSync('dataPost', s)
                             // }
-
+                            that.setData({
+                                displayModalForm: true
+                            })
+                            fields = [
+                                {
+                                    field: 'title',
+                                    mandatory: true
+                                },
+                                {
+                                    field: 'introtext',
+                                    mandatory: true,
+                                }
+                            ]
                             break;
                         case 'event':
                             s = {} as EventDef;
@@ -1304,9 +1304,20 @@ Page({
                                 (s as EventDef).jr_multidayevent = 'single';
                             }
                             that.setData({
+                                displayModalForm: true,
                                 displayContent: true
                             });
 
+                            fields = [
+                                {
+                                    field: 'title',
+                                    mandatory: true
+                                },
+                                {
+                                    field: 'introtext',
+                                    mandatory: true,
+                                }
+                            ]
                             // if ((s as EventDef).location && (typeof (s as EventDef).location.jr_latitude != 'undefined' || typeof (s as EventDef).location.jr_longitude != 'undefined')) {
                             //     placeService.getAddressFromGeo(s.location, r => {
                             //         s.jr_localaddress = r.address
@@ -1328,7 +1339,9 @@ Page({
                             s = {} as EventDef | PlaceDef | ClassifiedDef | ReviewDef | ArticleDef;
                             break;
                     }
-
+                    that.setData({
+                        fields
+                    })
                     if (typeof options != 'undefined' && typeof options.type != 'undefined') {
                         if (!user.isAdmin && !user.isCityManager) {
                             userService.getContent(user.uid, resC => {
@@ -1426,43 +1439,6 @@ Page({
         }
     },
 
-    // Modal system methods
-    showCategorySelection() {
-        this.setData({
-            showCategoryModal: true
-        });
-    },
-
-    hideCategoryModal() {
-        this.setData({
-            showCategoryModal: false
-        });
-    },
-
-    selectListingType(e: WechatMiniprogram.BaseEvent) {
-        const type = e.currentTarget.dataset.type;
-        this.setData({
-            selectedCategory: type,
-            type: type,
-            showCategoryModal: false
-        });
-
-        // Show specific modal based on type
-        switch (type) {
-            case 'place':
-                this.showPlaceModal();
-                break;
-            case 'event':
-                this.showEventModal();
-                break;
-            case 'classified':
-                this.showClassifiedModal();
-                break;
-            case 'sell':
-                this.showSellModal();
-                break;
-        }
-    },
 
     // Place modal methods
     showPlaceModal() {
@@ -1482,7 +1458,7 @@ Page({
         let s = wx.getStorageSync('dataPost') || {};
         s.jr_businesstype = category;
         wx.setStorageSync('dataPost', s);
-        
+
         this.setData({
             s: s,
             showPlaceModal: false
@@ -1507,7 +1483,7 @@ Page({
         let s = wx.getStorageSync('dataPost') || {};
         s.jr_eventtype = category;
         wx.setStorageSync('dataPost', s);
-        
+
         this.setData({
             s: s,
             showEventModal: false
@@ -1532,46 +1508,44 @@ Page({
         let s = wx.getStorageSync('dataPost') || {};
         s.jr_typeclas = category;
         wx.setStorageSync('dataPost', s);
-        
+
         this.setData({
             s: s,
             showClassifiedModal: false
         });
     },
 
-    // Sell modal methods
-    showSellModal() {
-        this.setData({
-            showSellModal: true
-        });
-    },
-
-    hideSellModal() {
-        this.setData({
-            showSellModal: false
-        });
-    },
-
-    selectSellCategory(e: WechatMiniprogram.BaseEvent) {
-        const category = e.currentTarget.dataset.category;
-        let s = wx.getStorageSync('dataPost') || {};
-        s.jr_categorysell = category;
-        wx.setStorageSync('dataPost', s);
+    nextStep() {
+        const currentField = this.data.fields[this.data.stepModal];
+        const fieldValue = this.data.s[currentField.field];
         
-        this.setData({
-            s: s,
-            showSellModal: false
-        });
-    },
+        // Vérifier si le champ mandatory est rempli
+        if (currentField.mandatory && (!fieldValue || fieldValue.toString().trim() === '')) {
+            app.modalError("ADDLISTING_FIELD_REQUIRED");
+            return;
+        }
 
-    // Close all modals
-    closeAllModals() {
-        this.setData({
-            showCategoryModal: false,
-            showPlaceModal: false,
-            showEventModal: false,
-            showClassifiedModal: false,
-            showSellModal: false
-        });
-    },
+        // Simuler la sauvegarde
+        this.setData({ saving: true });
+        
+        // Passer à l'étape suivante ou fermer la modal
+        if (this.data.stepModal < this.data.fields.length - 1) {
+            // Étape suivante
+            setTimeout(() => {
+                this.setData({
+                    stepModal: this.data.stepModal + 1,
+                    saving: false
+                });
+            }, 500);
+        } else {
+            // Fin de la modal
+            setTimeout(() => {
+                this.setData({
+                    displayModalForm: false,
+                    stepModal: 0,
+                    saving: false
+                });
+            }, 500);
+        }
+    }
 })
