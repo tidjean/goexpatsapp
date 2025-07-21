@@ -1,12 +1,10 @@
 import { userService } from '../../services/userService';
-import { mediaService } from '../../services/mediaService';
 import * as listingService from '../../services/listingService';
 
 const app = getApp<IAppOption>()
 const l = require('../../services/languageService.js')
 
 Page({
-    editorCtx: <any>{},
     /**
      * 页面的初始数据
      */
@@ -167,13 +165,6 @@ Page({
                 break;
         }
     },
-    editor(e: WechatMiniprogram.SwitchChange) {
-        var that = this
-        var v = e.detail.value
-        that.setData({
-            basicEditor: !v
-        })
-    },
     changeDesc(e: any) {
         var s = wx.getStorageSync('dataPost')
         
@@ -186,6 +177,12 @@ Page({
         }
         
         wx.setStorageSync('dataPost', s)
+        
+        // SOLUTION DRASTIQUE : Ne plus synchroniser automatiquement
+        // Laisser les composants désynchronisés temporairement pour préserver le curseur
+        // La synchronisation se fera seulement quand l'utilisateur change de composant
+        
+        // Mettre à jour SEULEMENT les données, sans toucher aux éditeurs
         this.setData({
             s,
         })
@@ -833,81 +830,6 @@ Page({
         app.loading(false)
     },
 
-    ////////EDITOR
-    onEditorReady() {
-        const that = this
-        wx.createSelectorQuery().select('#editor').context(function (res) {
-            that.editorCtx = res.context
-            if (typeof that.data.s != 'undefined') {
-                that.editorCtx.setContents({
-                    html: that.data.s.introtext
-                })
-            }
-        }).exec()
-    },
-
-    undo() {
-        this.editorCtx.undo()
-    },
-    redo() {
-        this.editorCtx.redo()
-    },
-
-    format(e: WechatMiniprogram.BaseEvent) {
-        let {
-            name,
-            value
-        } = e.target.dataset
-        if (!name) return
-        this.editorCtx.format(name, value)
-    },
-    onStatusChange(e: any) {
-        const formats = e.detail
-        this.setData({
-            formats
-        })
-    },
-    insertDivider() {
-        this.editorCtx.insertDivider({})
-    },
-    clear() {
-        this.editorCtx.clear({})
-    },
-    removeFormat() {
-        this.editorCtx.removeFormat()
-    },
-    insertDate() {
-        const date = new Date()
-        const formatDate = `${date.getFullYear()}/${date.getMonth() + 1}/${date.getDate()}`
-        this.editorCtx.insertText({
-            text: formatDate
-        })
-    },
-    insertImage() {
-        const that = this
-        app.globalData.isChoosingImage = true
-        wx.chooseMedia({
-            count: 1,
-            mediaType: ['image'],
-            success(images: WechatMiniprogram.ChooseMediaSuccessCallbackResult) {
-                app.globalData.isChoosingImage = false
-                var s = wx.getStorageSync('dataPost')
-
-                var lid = 0
-                var rid = 0
-                var type = 'listing'
-                if (s.id > 0) {
-                    lid = s.id
-                }
-                mediaService.addMediaTmp(lid, rid, type, images.tempFiles[0].tempFilePath, 'photo', (r) => {
-                    app.loading(false)
-                    that.editorCtx.insertImage({
-                        src: r.url,
-                    })
-                })
-            }
-        })
-    },
     bindchangeStars(e: any) {
         var that = this
         var s = wx.getStorageSync('dataPost')
@@ -1518,6 +1440,22 @@ Page({
             showClassifiedModal: false
         });
     },
+    
+    // Méthode utilitaire pour synchroniser les composants introtext
+    syncIntrotextComponents() {
+        const s = wx.getStorageSync('dataPost');
+        const newContent = s.introtext || '';
+        
+        const modalComponent = this.selectComponent('#introtext-modal');
+        const mainComponent = this.selectComponent('#introtext-main');
+        
+        if (modalComponent) {
+            modalComponent.syncContent(newContent, false);
+        }
+        if (mainComponent) {
+            mainComponent.syncContent(newContent, false);
+        }
+    },
 
     nextStep() {
         const currentField = this.data.fields[this.data.stepModal];
@@ -1545,9 +1483,31 @@ Page({
                     stepModal: this.data.stepModal + 1,
                     saving: false
                 });
+                
+                // Si la prochaine étape est introtext, synchroniser les composants
+                const nextField = this.data.fields[this.data.stepModal + 1];
+                if (nextField && nextField.field === 'introtext') {
+                    setTimeout(() => {
+                        this.syncIntrotextComponents();
+                    }, 100);
+                }
             }, 500);
         } else {
-            // Fin de la modal
+            // Fin de la modal - synchroniser les composants maintenant
+            const s = wx.getStorageSync('dataPost');
+            const newContent = s.introtext || '';
+            
+            // Synchroniser tous les composants maintenant que la modale se ferme
+            const modalComponent = this.selectComponent('#introtext-modal');
+            const mainComponent = this.selectComponent('#introtext-main');
+            
+            if (modalComponent) {
+                modalComponent.syncContent(newContent, false);
+            }
+            if (mainComponent) {
+                mainComponent.syncContent(newContent, false);
+            }
+            
             setTimeout(() => {
                 this.setData({
                     displayModalForm: false,

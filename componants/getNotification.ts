@@ -25,8 +25,9 @@ Component({
      * Component initial data
      */
     data: {
-        display: true,
-        anonymous: false
+        // display et anonymous sont maintenant gérés par les properties
+        showNotification: true,
+        isAnonymousUser: false
     },
 
     /**

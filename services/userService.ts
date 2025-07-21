@@ -81,7 +81,7 @@ export class UserService {
     try {
       // Obtenir le code WeChat
       const loginResult = await this.getWeChatCode();
-      
+
       // Authentifier avec le serveur
       // Note: Import dynamique pour éviter les dépendances circulaires
       const app = getApp<IAppOption>();
@@ -94,10 +94,10 @@ export class UserService {
           fail: reject
         });
       });
-      
+
       this.currentUser = authResult.data.user;
       this.saveUserData(authResult.data.user);
-      
+
       return this.currentUser;
     } catch (error) {
       console.error('Login failed:', error);
@@ -169,7 +169,7 @@ export class UserService {
   saveUserInfo(userInfo: any): void {
     try {
       wx.setStorageSync('wechatUserInfo', userInfo);
-      
+
       // Mettre à jour le profil utilisateur si il existe
       if (this.currentUser) {
         this.currentUser.nickname = userInfo.nickName;
@@ -187,7 +187,7 @@ export class UserService {
   private saveUserData(user: UserProfile): void {
     try {
       wx.setStorageSync('userProfile', user);
-      
+
       // Mettre à jour les données globales
       const app = getApp<IAppOption>();
       app.globalData.userInfo = {
@@ -209,7 +209,7 @@ export class UserService {
       wx.removeStorageSync('userProfile');
       wx.removeStorageSync('wechatUserInfo');
       wx.removeStorageSync('session');
-      
+
       // Nettoyer les données globales
       const app = getApp<IAppOption>();
       app.globalData.userInfo = undefined;
@@ -225,10 +225,10 @@ export class UserService {
   async logout(): Promise<void> {
     try {
       this.clearUserData();
-      
+
       // Optionnel: informer le serveur de la déconnexion
       // await apiService.logout();
-      
+
       console.log('User logged out successfully');
     } catch (error) {
       console.error('Logout error:', error);
@@ -264,7 +264,7 @@ export class UserService {
       };
 
       this.saveUserData(this.currentUser);
-      
+
       // Optionnel: synchroniser avec le serveur
       // await apiService.updateUserPreferences(preferences);
     } catch (error) {
@@ -368,7 +368,7 @@ export class UserService {
         this.currentUser = { ...this.currentUser, ...data };
         this.saveUserData(this.currentUser);
       }
-      
+
       // Optionnel: synchroniser avec le serveur
       const app = getApp<IAppOption>();
       app.callApi({
@@ -696,6 +696,14 @@ export class UserService {
       callback(0);
     }
   }
+
+  /**
+   * Vérifie si l'utilisateur actuel est un administrateur
+   * @returns true si l'utilisateur est admin, false sinon
+   */
+  isAdmin(): boolean {
+    return this.currentUser?.isAdmin === true;
+  }
 }
 
 // Instance singleton
@@ -756,4 +764,8 @@ export function withdraw(callback?: () => void): void {
 
 export function getAmountMoney(callback: (amount: number) => void): void {
   userService.getAmountMoney(callback);
+}
+
+export function isAdmin(): boolean {
+  return userService.isAdmin();
 }

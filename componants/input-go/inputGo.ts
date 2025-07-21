@@ -49,7 +49,8 @@ Component({
      */
     data: {
         ShowPlaceHolder: true,
-        placeholder: ''
+        // placeholder est géré par les properties
+        inputPlaceholder: ''
     },
 
     /**

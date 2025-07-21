@@ -6,7 +6,12 @@ Component({
     properties: {
         value: {
             type: String,
-            value: ''
+            value: '',
+            observer: function(newVal) {
+                this.setData({
+                    inputValue: newVal || ''
+                });
+            }
         },
         type: {
             type: String,
@@ -16,6 +21,10 @@ Component({
             type: Object,
             value: {}
         }
+    },
+    
+    data: {
+        inputValue: ''
     },
     methods: {
         handleChange(e: any) {

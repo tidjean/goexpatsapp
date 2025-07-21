@@ -10,12 +10,21 @@ Component({
         },
         listingId: {
             type: Number,
-            value: 0
+            value: 0,
+            observer: function(newVal) {
+                this.setData({
+                    currentListingId: typeof newVal === 'number' ? newVal : 0
+                });
+            }
         },
         ln: {
             type: Object,
             value: {}
         }
+    },
+    
+    data: {
+        currentListingId: 0
     },
     methods: {
         addMedia() {
