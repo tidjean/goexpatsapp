@@ -1,5 +1,6 @@
 import { userService } from '../../services/userService';
 import { mediaService } from '../../services/mediaService';
+import * as listingService from '../../services/listingService';
 
 const app = getApp<IAppOption>()
 const l = require('../../services/languageService.js')
@@ -1312,10 +1313,12 @@ Page({
                             fields = [
                                 {
                                     field: 'title',
+                                    title: that.data.ln.ADDLISTING_TITLE,
                                     mandatory: true
                                 },
                                 {
                                     field: 'introtext',
+                                    title: that.data.ln.ADDLISTING_DESCRIPTION,
                                     mandatory: true,
                                 }
                             ]
@@ -1530,11 +1533,9 @@ Page({
         this.setData({ saving: true });
         
         //save the listing
-        listingService.saveListing(this.data.s, (res) => {
-            if (!res.success) {
-                app.modalError(res.message);
-            }
-        });
+        let data = this.data.s
+        data.type = this.data.type
+        listingService.save(data);
 
         // Passer à l'étape suivante ou fermer la modal
         if (this.data.stepModal < this.data.fields.length - 1) {

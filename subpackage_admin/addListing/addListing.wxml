@@ -143,8 +143,8 @@
                     <title-field wx:if="{{fields[stepModal].field == 'title'}}" value="{{s.title}}" ln="{{ln}}"
                         bind:change="inputChange">
                     </title-field>
-                    <introtext-field wx:if="{{field == 'introtext'}}" value="{{s.introtext}}" ln="{{ln}}"
-                        bind:change="changeDesc">
+                    <introtext-field wx:if="{{fields[stepModal].field == 'introtext'}}" value="{{s.introtext}}"
+                        ln="{{ln}}" bind:change="changeDesc">
                     </introtext-field>
                 </view>
             </view>

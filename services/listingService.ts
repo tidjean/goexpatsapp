@@ -172,4 +172,28 @@ function getReference(url: string, fnExec = (_r: any) => { }) {
     })
 }
 
-export { get, getModeration, claim, moderateClaim, moderation, search, getStats, publish, getReviews, getReference }
+function save (data: any) {
+    let app = getApp<IAppOption>()
+    app.loading()
+    app.callApi({
+        url: 'listing/save/',
+        method: 'POST',
+        data,
+        success(res: resGoexpatsApi) {
+            app.loading(false)
+            if (res.data.success) {
+                wx.showToast({
+                    title: 'Listing saved successfully',
+                    icon: 'success'
+                })
+            } else {
+                app.modalError(res.data.message)
+            }
+        },
+        fail() {
+            app.loading(false)
+            app.modalError('Failed to save listing')
+        }
+    })
+}
+export { get, getModeration, claim, moderateClaim, moderation, search, getStats, publish, getReviews, getReference, save }
