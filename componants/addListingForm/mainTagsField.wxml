@@ -1,41 +1,42 @@
 <!-- Composant réutilisable pour les tags principaux -->
 <view class="main-tags-field">
-  <!-- Modal de sélection des tags principaux -->
-  <modal showModal="{{showModal}}" title="ADDLISTING_MAIN_CATEGORIES">
-    <view slot="content">
-      <radio-group class="block" bindchange="onMainTagChange">
-        <view class="cu-list menu text-left">
-          <view class="cu-item" wx:for="{{mainTags}}" wx:key="*this">
-            <label class="flex justify-between align-center flex-sub">
-              <view class="flex-sub">{{item.text}}</view>
-              <radio class="round" value="{{item.value}}" checked="{{item.checked}}" color="#4878c0" class="blue">
-              </radio>
-            </label>
-          </view>
+    <!-- Modal de sélection des tags principaux -->
+    <modal showModal="{{showModal}}" title="ADDLISTING_MAIN_CATEGORIES">
+        <view slot="content">
+            <radio-group class="block" bindchange="onMainTagChange">
+                <view class="cu-list menu text-left">
+                    <view class="cu-item" wx:for="{{mainTags}}" wx:key="*this">
+                        <label class="flex justify-between align-center flex-sub">
+                            <view class="flex-sub">{{item.text}}</view>
+                            <radio class="round" value="{{item.value}}" checked="{{item.checked}}" color="#4878c0"
+                                class="blue">
+                            </radio>
+                        </label>
+                    </view>
+                </view>
+            </radio-group>
         </view>
-      </radio-group>
-    </view>
-    <view slot="footer">
-      <button class="cu-btn line-red text-red" bindtap="closeModal">
-        <ln key="COMMON_CLOSE"></ln>
-      </button>
-    </view>
-  </modal>
+        <view slot="footer">
+            <button class="cu-btn line-red text-red" bindtap="closeModal">
+                <ln key="COMMON_CLOSE"></ln>
+            </button>
+        </view>
+    </modal>
 
-  <!-- Champ de sélection -->
-  <view class="cu-form-group" catchtap="showMainTags">
-    <input disabled value="{{displayValue}}" bindtap="showMainTags"></input>
-    <label wx:if="{{!displayValue}}" class="placeholder mandatoryField">
-      {{ln.ADDLISTING_MAIN_TAGS}}
-    </label>
-    <text class="cuIcon-right text-gray"></text>
-  </view>
-
-  <!-- Tags secondaires -->
-  <view class="cu-form-group tags" wx:if="{{displayValue && subTags.length > 0}}">
-    <view data-vindex="{{index}}" wx:for="{{subTags}}" wx:key="value" wx:for-item="tag"
-      class="cu-tag {{tag.checked ? 'bg-blue' : 'line-blue'}} round margin-bottom-xs" bindtap="onSubTagSelect">
-      {{tag.text}}
+    <!-- Champ de sélection -->
+    <view class="cu-form-group" catchtap="showMainTags">
+        <input disabled value="{{displayValue}}" bindtap="showMainTags"></input>
+        <label wx:if="{{!displayValue}}" class="placeholder mandatoryField">
+            {{ln.ADDLISTING_MAIN_TAGS}}
+        </label>
+        <text class="cuIcon-right text-gray"></text>
     </view>
-  </view>
+
+    <!-- Tags secondaires -->
+    <view class="cu-form-group tags" wx:if="{{subTags.length > 0}}">
+        <view data-vindex="{{index}}" wx:for="{{subTags}}" wx:key="*this" wx:for-item="tag"
+            class="cu-tag {{tag.checked ? 'bg-blue' : 'line-blue'}} round margin-bottom-xs" bindtap="onSubTagSelect">
+            {{tag.text}}
+        </view>
+    </view>
 </view>

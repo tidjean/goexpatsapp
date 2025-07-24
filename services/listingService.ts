@@ -172,7 +172,7 @@ function getReference(url: string, fnExec = (_r: any) => { }) {
     })
 }
 
-function save (data: any) {
+function save (data: any, callback = (_r: any) => { }) {
     let app = getApp<IAppOption>()
     app.loading()
     app.callApi({
@@ -186,6 +186,7 @@ function save (data: any) {
                     title: 'Listing saved successfully',
                     icon: 'success'
                 })
+                callback(res.data.obj)
             } else {
                 app.modalError(res.data.message)
             }

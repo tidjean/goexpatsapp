@@ -143,13 +143,38 @@
                     <title-field wx:if="{{fields[stepModal].field == 'title'}}" value="{{s.title}}" ln="{{ln}}"
                         bind:change="inputChange">
                     </title-field>
-                    <introtext-field id="introtext-modal" data-component-id="modal" wx:if="{{fields[stepModal].field == 'introtext'}}" value="{{s.introtext}}"
-                        ln="{{ln}}" bind:change="changeDesc">
+                    <introtext-field id="introtext-modal" data-component-id="modal"
+                        wx:if="{{fields[stepModal].field == 'introtext'}}" value="{{s.introtext}}" ln="{{ln}}"
+                        bind:change="changeDesc">
                     </introtext-field>
+
+                    <photo-field wx:if="{{fields[stepModal].field == 'photo'}}" value="{{medias}}" medias="{{medias}}"
+                        listingId="{{s.id}}" ln="{{ln}}" bind:change="handleMediaChange" bind:viewimage="ViewImage"
+                        bind:delimg="DelImg" bind:add="addMedia">
+                    </photo-field>
+
+                    <main-tags-field wx:if="{{fields[stepModal].field == 'tags'}}" value="{{s.jr_businesstype}}"
+                        mainTags="{{mainTags}}" subTags="{{subTags}}" displayValue="{{mainTagsPlace}}"
+                        showModal="{{displayMainTags}}" ln="{{ln}}" bind:change="handleMainTagsChange"
+                        bind:maintagschange="handleMainTagsChange_new" bind:subtagschange="handleSubTagsChange"
+                        bind:displayvaluechange="handleDisplayValueChange" bind:showmodalchange="handleShowModalChange"
+                        bind:subtagselect="selectTag">
+                    </main-tags-field>
+
+                    <location-field wx:if="{{fields[stepModal].field == 'location'}}" value="{{s}}"
+                        delivery="{{delivery}}" physicalStore="{{physicalStore}}" showMap="{{showMap}}" map="{{map}}"
+                        localAddress="{{s.jr_localaddress}}" englishAddress="{{s.jr_englishaddress}}" ln="{{ln}}"
+                        bind:change="handleLocationChange" bind:mapchange="handleMapChange" bind:showmapchange="handleShowMapChange"
+                        bind:deliverychange="handleDeliveryChange" bind:physicalstorechange="handlePhysicalStoreChange"
+                        bind:addresschange="inputChange" bind:getaddress="getAddressFromPin">
+                    </location-field>
                 </view>
             </view>
             <view slot="footer">
-                <button class="cu-btn round bg-blue" bindtap="nextStep"
+                <button class="cu-btn round bg-gray" bindtap="backStep" disabled="{{stepModal == 0}}">
+                    <ln key="COMMON_BACK"></ln>
+                </button>
+                <button class="cu-btn round bg-blue margin-left" bindtap="nextStep"
                     disabled="{{saving || (fields[stepModal].mandatory && !s[fields[stepModal].field])}}">
                     <ln key="COMMON_NEXT"></ln>
                 </button>
@@ -162,20 +187,23 @@
                 bind:change="inputChange">
             </title-field>
 
-            <introtext-field id="introtext-main" data-component-id="main" value="{{s.introtext}}" ln="{{ln}}" bind:change="changeDesc">
+            <introtext-field id="introtext-main" data-component-id="main" value="{{s.introtext}}" ln="{{ln}}"
+                bind:change="changeDesc">
             </introtext-field>
+            <view wx:if="{{!(s.id > 0 || s.id > 0)}}">
+                <bulle title1="COMMON_9_PICTURES" padding>
+                    <photo-field value="{{medias}}" medias="{{medias}}" listingId="{{s.id}}" ln="{{ln}}"
+                        bind:change="handleMediaChange" bind:viewimage="ViewImage" bind:delimg="DelImg"
+                        bind:add="addMedia">
+                    </photo-field>
+                </bulle>
+            </view>
 
         </bulle>
-        <view wx:if="{{!(s.id > 0 || s.id > 0)}}">
-            <bulle title1="COMMON_9_PICTURES" padding>
-                <photo-field medias="{{medias}}" listingId="{{s.id}}" ln="{{ln}}" bind:addmedia="addMedia"
-                    bind:viewimage="ViewImage" bind:delimg="DelImg">
-                </photo-field>
-            </bulle>
-        </view>
+
         <!-- PLACE FIELDS -->
         <view wx:if="{{type == 'place'}}">
-            <modal showModal="{{displayMainTags}}" title="ADDLISTING_MAIN_CATEGORIES">
+            <!-- <modal showModal="{{displayMainTags}}" title="ADDLISTING_MAIN_CATEGORIES">
                 <view slot="content">
                     <radio-group class="block" bindchange="checkboxChangeMainTag">
                         <view class="cu-list menu text-left">
@@ -194,17 +222,21 @@
                         <ln key="COMMON_CLOSE"></ln>
                     </button>
                 </view>
-            </modal>
+            </modal> -->
             <bulle title1="ADDLISTING_BULLE_TAGS">
-                <main-tags-field mainTags="{{mainTags}}" subTags="{{subTags}}" displayValue="{{mainTagsPlace}}"
-                    showModal="{{displayMainTags}}" ln="{{ln}}" bind:maintagchange="checkboxChangeMainTag"
-                    bind:subtagselect="selectTag">
+                <main-tags-field id="main-tags-main" value="{{s.jr_businesstype}}" mainTags="{{mainTags}}" subTags="{{subTags}}"
+                    displayValue="{{mainTagsPlace}}" showModal="{{displayMainTags}}" ln="{{ln}}"
+                    bind:change="handleMainTagsChange" bind:maintagschange="handleMainTagsChange_new" 
+                    bind:subtagschange="handleSubTagsChange" bind:displayvaluechange="handleDisplayValueChange"
+                    bind:showmodalchange="handleShowModalChange" bind:subtagselect="selectTag">
                 </main-tags-field>
             </bulle>
             <bulle title1="ADDLISTING_BULLE_LOCATION">
-                <location-field delivery="{{delivery}}" physicalStore="{{physicalStore}}" showMap="{{showMap}}"
-                    map="{{map}}" localAddress="{{s.jr_localaddress}}" englishAddress="{{s.jr_englishaddress}}"
-                    ln="{{ln}}" bind:locationchange="locationSwitch" bind:mapchange="mapChange"
+                <location-field id="location-main" value="{{s}}" delivery="{{delivery}}" physicalStore="{{physicalStore}}"
+                    showMap="{{showMap}}" map="{{map}}" localAddress="{{s.jr_localaddress}}"
+                    englishAddress="{{s.jr_englishaddress}}" ln="{{ln}}" bind:change="handleLocationChange"
+                    bind:mapchange="handleMapChange" bind:showmapchange="handleShowMapChange"
+                    bind:deliverychange="handleDeliveryChange" bind:physicalstorechange="handlePhysicalStoreChange"
                     bind:addresschange="inputChange" bind:getaddress="getAddressFromPin">
                 </location-field>
             </bulle>

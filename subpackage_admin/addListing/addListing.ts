@@ -1,5 +1,9 @@
 import { userService } from '../../services/userService';
 import * as listingService from '../../services/listingService';
+import * as placeService from '../../services/placeService';
+import * as classifiedService from '../../services/classifiedService';
+import * as reviewService from '../../services/reviewService';
+import * as articleService from '../../services/articleService';
 
 const app = getApp<IAppOption>()
 const l = require('../../services/languageService.js')
@@ -15,6 +19,7 @@ Page({
         CustomBar: app.globalData.CustomBar,
         dataPost: {},
         displayjr_businesstype: false,
+        displayMainTags: false,
         displayModalForm: false,
         edit: false,
         fields: Array<Object>,
@@ -25,9 +30,11 @@ Page({
         ln: {},
         loading: true,
         mainTags: Array<any>(),
+        mainTagsPlace: '',
         map: { lat: 39.9042, long: 116.4074, scale: 18 }, // Default to Beijing coordinates to avoid 0,0
         medias: [],
         minChartiry: 20,
+        refreshKey: 0, // Pour forcer le refresh des composants
         s: {} as EventDef | PlaceDef | ClassifiedDef | ReviewDef | ArticleDef,
         saving: false,
         showCalendar: false,
@@ -37,11 +44,78 @@ Page({
         stepModal: 0,
         subTags: Array<any>(),
         type: '',
-        user: <User>{}
+        user: <User>{},
+        delivery: false,
+        physicalStore: false
     },
+    // Utilitaire pour synchroniser avec le storage seulement quand nécessaire
+    syncToStorage() {
+        wx.setStorageSync('dataPost', this.data.s);
+    },
+
+    // Synchroniser les états delivery et physicalStore depuis les données s.jr_status
+    syncLocationStates() {
+        // const s = this.data.s;
+        // let delivery = false;
+        // let physicalStore = false;
+        // let showMap = false;
+        // let map = this.data.map;
+
+        // console.log('syncLocationStates - Current s.jr_status:', s.jr_status);
+        // console.log('syncLocationStates - Current s.location:', s.location);
+        // console.log('syncLocationStates - Current map:', this.data.map);
+
+        // if (s.jr_status && Array.isArray(s.jr_status)) {
+        //     delivery = s.jr_status.includes('online-service-delivery');
+        //     physicalStore = s.jr_status.includes('physical-store');
+        //     showMap = physicalStore; // Afficher la carte si physical store est activé
+        // }
+
+        // // Si physicalStore est activé et qu'on a des coordonnées dans s.location, les utiliser
+        // if (physicalStore && s.location && 
+        //     typeof s.location.jr_latitude === 'number' && 
+        //     typeof s.location.jr_longitude === 'number' &&
+        //     !isNaN(s.location.jr_latitude) && 
+        //     !isNaN(s.location.jr_longitude)) {
+            
+        //     map = {
+        //         lat: s.location.jr_latitude,
+        //         long: s.location.jr_longitude,
+        //         scale: 18
+        //     };
+        //     console.log('Using coordinates from s.location:', map.lat, map.long);
+        // }
+
+        // console.log('syncLocationStates - Setting:', { delivery, physicalStore, showMap, map });
+
+        // this.setData({
+        //     delivery,
+        //     physicalStore,
+        //     showMap,
+        //     map
+        // });
+    },
+
+    // Charger depuis le storage au début (seulement au chargement de la page)
+    loadFromStorage() {
+        const storageData = wx.getStorageSync('dataPost');
+        const storageMedias = wx.getStorageSync('medias') || [];
+        
+        if (storageData) {
+            this.setData({
+                s: storageData,
+                medias: storageMedias
+            });
+            // Synchroniser les états de localisation après avoir chargé les données
+            this.syncLocationStates();
+        }
+    },
+
     formSubmit(e: WechatMiniprogram.FormSubmit) {
         var that = this
-        var s = wx.getStorageSync('dataPost')
+        // Synchroniser avec le storage avant validation car on peut naviguer
+        this.syncToStorage()
+        var s = this.data.s
         let type = that.data.type
         if ((typeof s.title == 'undefined' || s.title == '') && type != 'review') {
             app.modalError("ADDLISTING_ADD_TITLE")
@@ -75,8 +149,9 @@ Page({
 
             //clean event information
             if (type == 'review') {
-                var s = wx.getStorageSync('dataPost')
-                reviewService.postReview(s, (id) => {
+                // Synchroniser avec le storage avant navigation
+                this.syncToStorage()
+                reviewService.postReview(this.data.s, (id) => {
                     wx.reLaunch({
                         url: '/subpackage_admin/addListing/marketing?type=review&id=' + id
                     })
@@ -113,9 +188,8 @@ Page({
                     }
                 }
                 //ask type of content
-                var s = wx.getStorageSync('dataPost')
                 that.afterFirstStep(type)
-                wx.setStorageSync('dataPost', s)
+                // Pas besoin de storage ici, on reste sur la même page
             }
         }
     },
@@ -166,54 +240,48 @@ Page({
         }
     },
     changeDesc(e: any) {
-        var s = wx.getStorageSync('dataPost')
-        
         // Support pour les événements des composants personnalisés
         if (e.detail && e.detail.field) {
-            s[e.detail.field] = e.detail.value
+            this.data.s[e.detail.field] = e.detail.value
         } else {
             // Support pour les événements WeChat standards
-            s.introtext = e.detail.value
+            this.data.s.introtext = e.detail.value
         }
-        
-        wx.setStorageSync('dataPost', s)
-        
+
+        // Travailler directement avec this.data.s - pas de storage nécessaire
+
         // SOLUTION DRASTIQUE : Ne plus synchroniser automatiquement
         // Laisser les composants désynchronisés temporairement pour préserver le curseur
         // La synchronisation se fera seulement quand l'utilisateur change de composant
-        
+
         // Mettre à jour SEULEMENT les données, sans toucher aux éditeurs
         this.setData({
-            s,
+            s: this.data.s,
         })
     },
     changeDescHTML(e: WechatMiniprogram.EditorInput) {
-        var s = wx.getStorageSync('dataPost')
-        s.introtext = e.detail.html
-        wx.setStorageSync('dataPost', s)
+        this.data.s.introtext = e.detail.html
         this.setData({
-            s,
+            s: this.data.s,
         })
     },
     changeAnonymous(e: WechatMiniprogram.Input) {
-        var s = wx.getStorageSync('dataPost')
-        s.alias = e.detail.value
-        wx.setStorageSync('dataPost', s)
+        this.data.s.alias = e.detail.value
         this.setData({
-            s,
+            s: this.data.s,
         })
     },
     isAnonymous(e: WechatMiniprogram.SwitchChange) {
-        var s = wx.getStorageSync('dataPost')
-        s.anonymous = e.detail.value
-        wx.setStorageSync('dataPost', s)
+        this.data.s.anonymous = e.detail.value
         this.setData({
-            s,
+            s: this.data.s,
         })
     },
 
     //add picture to the librairie
     addMedia() {
+        console.log('changePage')
+
         var that = this
         app.globalData.isChoosingImage = true
         wx.chooseMedia({
@@ -290,7 +358,7 @@ Page({
         });
     },
     inputChange(e: any) {
-        let s = wx.getStorageSync('dataPost')
+        // Travailler directement avec this.data.s
         let field: string
         let value: any
 
@@ -304,10 +372,9 @@ Page({
             value = e.detail.value
         }
 
-        s[field] = value
-        wx.setStorageSync('dataPost', s)
+        this.data.s[field] = value
         this.setData({
-            s,
+            s: this.data.s,
         })
     },
     getCategoryName(val: string) {
@@ -322,62 +389,53 @@ Page({
         })
     },
     selectCategory(e: WechatMiniprogram.BaseEvent) {
-        var s = wx.getStorageSync('dataPost')
-        s.jr_categorysell = e.currentTarget.dataset.val
+        this.data.s.jr_categorysell = e.currentTarget.dataset.val
         this.getCategoryName(e.currentTarget.dataset.val)
-        wx.setStorageSync('dataPost', s)
         this.setData({
-            s,
+            s: this.data.s,
             displayCategories: false,
         })
     },
     onCharity() {
-        var s = wx.getStorageSync('dataPost')
-
-        if (typeof s.charity != 'undefined' && typeof s.charity.activated && 'undefined' && s.charity.activated) {
+        if (typeof this.data.s.charity != 'undefined' && typeof this.data.s.charity.activated && 'undefined' && this.data.s.charity.activated) {
             classifiedService.getCharities(charities => {
-                if (typeof s.charity == 'undefined' || typeof s.charity.cid == 'undefined') {
-                    s.charity.cid = charities[0].id
+                if (typeof this.data.s.charity == 'undefined' || typeof this.data.s.charity.cid == 'undefined') {
+                    this.data.s.charity.cid = charities[0].id
                 }
-                wx.setStorageSync('dataPost', s)
                 this.setData({
-                    s,
+                    s: this.data.s,
                     charities,
-                    displayCharity: s.charity.activated
+                    displayCharity: this.data.s.charity.activated
                 })
             })
         }
     },
     onChangeCharity(e: WechatMiniprogram.SwitchChange) {
-        var s = wx.getStorageSync('dataPost')
-
-        if (typeof s.charity == 'undefined') {
-            s.charity = {
+        if (typeof this.data.s.charity == 'undefined') {
+            this.data.s.charity = {
                 activated: e.detail.value,
                 percentage: 50,
                 cid: 0
             }
         }
-        if (typeof s.charity.csid == 'undefined') {
-            s.charity.activated = e.detail.value
+        if (typeof this.data.s.charity.csid == 'undefined') {
+            this.data.s.charity.activated = e.detail.value
         }
-        if (s.charity.activated) {
+        if (this.data.s.charity.activated) {
             classifiedService.getCharities(charities => {
-                if (typeof s.charity == 'undefined' || typeof s.charity.cid == 'undefined' || s.charity.cid == 0) {
-                    s.charity.cid = charities[0].id
+                if (typeof this.data.s.charity == 'undefined' || typeof this.data.s.charity.cid == 'undefined' || this.data.s.charity.cid == 0) {
+                    this.data.s.charity.cid = charities[0].id
                 }
-                wx.setStorageSync('dataPost', s)
                 this.setData({
-                    s,
+                    s: this.data.s,
                     charities,
-                    displayCharity: s.charity.activated
+                    displayCharity: this.data.s.charity.activated
                 })
             })
         } else {
-            wx.setStorageSync('dataPost', s)
             this.setData({
-                s,
-                displayCharity: s.charity.activated
+                s: this.data.s,
+                displayCharity: this.data.s.charity.activated
             })
         }
     },
@@ -435,25 +493,20 @@ Page({
         } else {
             s.swap.cids.splice(index, 1)
         }
-        wx.setStorageSync('dataPost', s)
         this.setData({
-            s
+            s: this.data.s
         })
     },
     selectCharity(e: WechatMiniprogram.RadioGroupChange) {
-        var s = wx.getStorageSync('dataPost')
-        s.charity.cid = e.detail.value
-        wx.setStorageSync('dataPost', s)
+        this.data.s.charity.cid = e.detail.value
         this.setData({
-            s
+            s: this.data.s
         })
     },
     charityPercentage(e: any) {
-        var s = wx.getStorageSync('dataPost')
-        s.charity.percentage = e.detail.value
-        wx.setStorageSync('dataPost', s)
+        this.data.s.charity.percentage = e.detail.value
         this.setData({
-            s
+            s: this.data.s
         })
     },
     showClassifiedTypes() {
@@ -527,7 +580,7 @@ Page({
     //checkbox of the place type
     checkboxChangeMainTag(e: WechatMiniprogram.CheckboxGroupChange) {
         var that = this
-
+        console.log(e)
         for (var i = 0; i < that.data.mainTags.length; i++) {
             if (e.detail.value == that.data.mainTags[i].value) {
                 that.setData({
@@ -613,14 +666,14 @@ Page({
                         lat = user.location.jr_latitude
                         long = user.location.jr_longitude
                     }
-                    
+
                     // Validate coordinates before setting
                     if (typeof lat !== 'number' || typeof long !== 'number' || isNaN(lat) || isNaN(long)) {
                         console.warn('Invalid coordinates detected, using default Beijing coordinates');
                         lat = 39.9042;
                         long = 116.4074;
                     }
-                    
+
                     that.setData({
                         map: {
                             lat,
@@ -638,13 +691,13 @@ Page({
     mapChange(e: WechatMiniprogram.CustomEvent) {
         var that = this
         var s = wx.getStorageSync('dataPost')
-        
+
         // Ensure map data is valid before proceeding
         if (!that.data.map || typeof that.data.map.lat === 'undefined' || typeof that.data.map.long === 'undefined') {
             console.warn('Map data is invalid, skipping mapChange operation');
             return;
         }
-        
+
         var ctx = wx.createMapContext('map')
         if (e.type == 'end' && (that.data.showMap || that.data.showPinModal)) {
             ctx.getCenterLocation({
@@ -704,6 +757,143 @@ Page({
             })
         })
     },
+
+    // Gestionnaires d'événements pour les nouveaux composants
+    handleMainTagsChange(e: any) {
+        const data = e.detail;
+        if (data && data.value) {
+            // Mettre à jour directement this.data.s
+            if (data.value.mainTagValue) {
+                this.data.s.jr_businesstype = data.value.mainTagValue;
+            }
+
+            // Mettre à jour les sous-tags sélectionnés
+            if (data.value.subTags) {
+                this.data.s.jr_keywords = data.value.subTags.map((tag: any) => tag.value || tag.id).filter((val: any) => val);
+            }
+
+            this.setData({
+                s: this.data.s,
+                mainTagsPlace: data.displayValue || ''
+            });
+
+            // Synchroniser les composants de la page principale si on n'est pas en modal
+            if (!this.data.displayModalForm) {
+                this.syncMainPageComponents();
+            }
+        }
+    },
+
+    // Gestionnaires pour les propriétés du composant main-tags-field
+    handleMainTagsChange_new(e: any) {
+        const data = e.detail;
+        if (data && data.value) {
+            console.log('MainTags change received:', data.value);
+            this.setData({ 
+                mainTags: data.value
+            });
+        }
+    },
+
+    handleSubTagsChange(e: any) {
+        const data = e.detail;
+        if (data && data.value) {
+            console.log('SubTags change received:', data.value);
+            this.setData({ 
+                subTags: data.value
+            });
+        }
+    },
+
+    handleDisplayValueChange(e: any) {
+        const data = e.detail;
+        if (data && typeof data.value === 'string' && data.value !== this.data.mainTagsPlace) {
+            console.log('DisplayValue change received:', data.value);
+            this.setData({ 
+                mainTagsPlace: data.value
+            });
+        }
+    },
+
+    handleShowModalChange(e: any) {
+        const data = e.detail;
+        if (data && typeof data.value === 'boolean' && data.value !== this.data.displayMainTags) {
+            console.log('ShowModal change received:', data.value);
+            this.setData({ 
+                displayMainTags: data.value
+            });
+        }
+    },
+
+    handleLocationChange(e: any) {
+        const data = e.detail;
+        if (data && data.value) {
+            // Fusionner les données de localisation directement dans this.data.s
+            Object.assign(this.data.s, data.value);
+
+            this.setData({ s: this.data.s });
+
+            // Synchroniser les composants de la page principale si on n'est pas en modal
+            if (!this.data.displayModalForm) {
+                this.syncMainPageComponents();
+            }
+        }
+    },
+
+    // Gestionnaire pour les changements de propriétés map depuis le composant location-field
+    handleMapChange(e: any) {
+        const data = e.detail;
+        if (data && data.value && JSON.stringify(data.value) !== JSON.stringify(this.data.map)) {
+            console.log('Map change received:', data.value);
+            this.setData({ 
+                map: data.value
+            });
+        }
+    },
+
+    // Gestionnaire pour l'affichage/masquage de la carte
+    handleShowMapChange(e: any) {
+        const data = e.detail;
+        if (data && typeof data.value === 'boolean' && data.value !== this.data.showMap) {
+            console.log('ShowMap change received:', data.value);
+            this.setData({ 
+                showMap: data.value
+            });
+        }
+    },
+
+    // Gestionnaire pour les changements de delivery
+    handleDeliveryChange(e: any) {
+        const data = e.detail;
+        if (data && typeof data.value === 'boolean' && data.value !== this.data.delivery) {
+            console.log('Delivery change received:', data.value);
+            this.setData({ 
+                delivery: data.value
+            });
+        }
+    },
+
+    // Gestionnaire pour les changements de physical store
+    handlePhysicalStoreChange(e: any) {
+        const data = e.detail;
+        if (data && typeof data.value === 'boolean' && data.value !== this.data.physicalStore) {
+            console.log('Physical store change received:', data.value);
+            this.setData({ 
+                physicalStore: data.value
+            });
+        }
+    },
+
+    handleMediaChange(e: any) {
+        const data = e.detail;
+        if (data && data.value) {
+            // Mettre à jour les médias
+            this.setData({
+                medias: data.value
+            });
+        }
+    },
+
     //EVENT
     changeDayEventType(e: WechatMiniprogram.RadioGroupChange) {
         var value = e.detail.value
@@ -994,14 +1184,14 @@ Page({
                         lat = user.location.jr_latitude
                         long = user.location.jr_longitude
                     }
-                    
+
                     // Validate coordinates before setting
                     if (typeof lat !== 'number' || typeof long !== 'number' || isNaN(lat) || isNaN(long)) {
                         console.warn('Invalid coordinates detected, using default Beijing coordinates');
                         lat = 39.9042;
                         long = 116.4074;
                     }
-                    
+
                     that.setData({
                         map: {
                             lat,
@@ -1022,6 +1212,9 @@ Page({
         var that = this
         var api = wx.getStorageSync('api')
         app.onLoad()
+
+        // Charger les données existantes depuis le storage si elles existent
+        this.loadFromStorage()
 
         if (options.type == 'article') {
             articleService.getMainTags((tags: any) => {
@@ -1136,9 +1329,8 @@ Page({
                                     })
 
                                     if (s.jr_status.includes('physical-store')) {
-                                        var lat = (typeof s.jr_latitude === 'number' && !isNaN(s.jr_latitude)) ? s.jr_latitude : 39.9042;
-                                        var long = (typeof s.jr_longitude === 'number' && !isNaN(s.jr_longitude)) ? s.jr_longitude : 116.4074;
-                                        
+                                        var lat = (typeof s.jr_latitude === 'number' && !isNaN(s.jr_latitude)) ? s.jr_latitude : parseFloat(s.jr_latitude);
+                                        var long = (typeof s.jr_longitude === 'number' && !isNaN(s.jr_longitude)) ? s.jr_longitude : parseFloat(s.jr_longitude);
                                         that.setData({
                                             physicalStore: true,
                                             showMap: true,
@@ -1202,10 +1394,6 @@ Page({
                     switch (options.type) {
                         case 'place':
                             s = {} as PlaceDef;
-                            // if (typeof options.event_id != undefined) {
-                            //     s.event_id = Number(options.event_id)
-                            //     wx.setStorageSync('dataPost', s)
-                            // }
                             that.setData({
                                 displayModalForm: true
                             })
@@ -1219,6 +1407,21 @@ Page({
                                     field: 'introtext',
                                     title: that.data.ln.ADDLISTING_DESCRIPTION,
                                     mandatory: true,
+                                },
+                                {
+                                    field: 'photo',
+                                    title: that.data.ln.ADDLISTING_PHOTO,
+                                    mandatory: false,
+                                },
+                                {
+                                    field: 'tags',
+                                    title: that.data.ln.ADDLISTING_BULLE_TAGS,
+                                    mandatory: false,
+                                },
+                                {
+                                    field: 'location',
+                                    title: that.data.ln.ADDLISTING_BULLE_LOCATION,
+                                    mandatory: false,
                                 }
                             ]
                             break;
@@ -1244,16 +1447,6 @@ Page({
                                     mandatory: true,
                                 }
                             ]
-                            // if ((s as EventDef).location && (typeof (s as EventDef).location.jr_latitude != 'undefined' || typeof (s as EventDef).location.jr_longitude != 'undefined')) {
-                            //     placeService.getAddressFromGeo(s.location, r => {
-                            //         s.jr_localaddress = r.address
-                            //         s.jr_englishaddress = r.pinyin
-                            //         wx.setStorageSync('dataPost', s)
-                            //         that.setData({
-                            //             s
-                            //         })
-                            //     })
-                            // }
                             break;
                         case 'review':
                             s = {} as ReviewDef;
@@ -1261,7 +1454,6 @@ Page({
                                 displayContent: true
                             });
                         default:
-                            // console.log(options.type);
                             s = {} as EventDef | PlaceDef | ClassifiedDef | ReviewDef | ArticleDef;
                             break;
                     }
@@ -1284,10 +1476,7 @@ Page({
                         edit: false,
                         loading: false
                     })
-
-
-
-                    wx.setStorageSync('dataPost', s)
+                    // Pas besoin de storage, on travaille maintenant uniquement avec this.data.s
                 }
             } else {
                 that.setData({
@@ -1440,15 +1629,15 @@ Page({
             showClassifiedModal: false
         });
     },
-    
+
     // Méthode utilitaire pour synchroniser les composants introtext
     syncIntrotextComponents() {
         const s = wx.getStorageSync('dataPost');
         const newContent = s.introtext || '';
-        
+
         const modalComponent = this.selectComponent('#introtext-modal');
         const mainComponent = this.selectComponent('#introtext-main');
-        
+
         if (modalComponent) {
             modalComponent.syncContent(newContent, false);
         }
@@ -1456,11 +1645,16 @@ Page({
             mainComponent.syncContent(newContent, false);
         }
     },
-
+    backStep() {
+        this.setData({
+            stepModal: this.data.stepModal - 1
+        });
+    },
     nextStep() {
+        let that = this
         const currentField = this.data.fields[this.data.stepModal];
         const fieldValue = this.data.s[currentField.field];
-        
+
         // Vérifier si le champ mandatory est rempli
         if (currentField.mandatory && (!fieldValue || fieldValue.toString().trim() === '')) {
             app.modalError("ADDLISTING_FIELD_REQUIRED");
@@ -1469,13 +1663,38 @@ Page({
 
         // Simuler la sauvegarde
         this.setData({ saving: true });
-        
-        //save the listing
-        let data = this.data.s
-        data.type = this.data.type
-        listingService.save(data);
 
-        // Passer à l'étape suivante ou fermer la modal
+       if (currentField.field === 'photo') {
+            // Étape photos : envoyer les photos à l'API
+            if (this.data.medias && this.data.medias.length > 0) {
+                this.setData({
+                    saving: true
+                });
+                this.uploadPhotos(() => {
+                    that.proceedToNextStep();
+                });
+            } else {
+                that.proceedToNextStep();
+            }
+        } else {
+            // Première étape : créer le listing de base
+            let data = this.data.s
+            data.type = this.data.type
+            this.syncToStorage(); // Synchroniser avant sauvegarde
+            
+            listingService.save(data, (obj) => {
+                that.data.s.id = obj.id
+                that.setData({
+                    s: that.data.s
+                })
+                that.proceedToNextStep();
+            });
+        }
+        
+        app.loading(false);
+    },
+
+    proceedToNextStep() {
         if (this.data.stepModal < this.data.fields.length - 1) {
             // Étape suivante
             setTimeout(() => {
@@ -1483,7 +1702,7 @@ Page({
                     stepModal: this.data.stepModal + 1,
                     saving: false
                 });
-                
+
                 // Si la prochaine étape est introtext, synchroniser les composants
                 const nextField = this.data.fields[this.data.stepModal + 1];
                 if (nextField && nextField.field === 'introtext') {
@@ -1491,23 +1710,28 @@ Page({
                         this.syncIntrotextComponents();
                     }, 100);
                 }
+
+                // Synchroniser les composants de la page principale après chaque étape
+                this.syncMainPageComponents();
             }, 500);
         } else {
             // Fin de la modal - synchroniser les composants maintenant
-            const s = wx.getStorageSync('dataPost');
-            const newContent = s.introtext || '';
-            
+            const newContent = this.data.s.introtext || '';
+
             // Synchroniser tous les composants maintenant que la modale se ferme
             const modalComponent = this.selectComponent('#introtext-modal');
             const mainComponent = this.selectComponent('#introtext-main');
-            
+
             if (modalComponent) {
                 modalComponent.syncContent(newContent, false);
             }
             if (mainComponent) {
                 mainComponent.syncContent(newContent, false);
             }
-            
+
+            // Synchroniser tous les composants de la page principale
+            this.syncMainPageComponents();
+
             setTimeout(() => {
                 this.setData({
                     displayModalForm: false,
@@ -1516,5 +1740,92 @@ Page({
                 });
             }, 500);
         }
+    },
+
+    // Synchroniser tous les composants de la page principale
+    syncMainPageComponents() {
+        
+        // Forcer la mise à jour des données pour tous les composants
+        this.setData({
+            s: this.data.s,
+            mainTags: this.data.mainTags,
+            subTags: this.data.subTags,
+            mainTagsPlace: this.data.mainTagsPlace,
+            medias: this.data.medias,
+            delivery: this.data.delivery,
+            physicalStore: this.data.physicalStore,
+            showMap: this.data.showMap,
+            map: this.data.map
+        });
+
+        // Force une actualisation complète des composants en les "secouant"
+        setTimeout(() => {
+            // Déclencher un refresh en forçant un changement de propriété
+            this.setData({
+                refreshKey: Date.now() // Timestamp pour forcer le refresh
+            });
+        }, 50);
+    },
+
+    // Fonction pour envoyer les photos à l'API
+    uploadPhotos(callback: () => void) {
+        let that = this;
+        let uploadedCount = 0;
+        let totalPhotos = this.data.medias.length;
+
+        if (totalPhotos === 0) {
+            callback();
+            return;
+        }
+
+        this.data.medias.forEach((media: any, index: number) => {
+            // Utiliser l'API d'upload de photos existante
+            wx.uploadFile({
+                url: `${wx.getStorageSync('api').url}/upload/media`,
+                filePath: media.src, // Utiliser media.src comme dans addMedia()
+                name: 'file',
+                formData: {
+                    'listing_id': that.data.s.id.toString(),
+                    'type': that.data.type,
+                    'order': index.toString(),
+                    'media_type': media.type || 'image'
+                },
+                header: {
+                    'Authorization': `Bearer ${wx.getStorageSync('token')}`
+                },
+                success: (res) => {
+                    uploadedCount++;
+                    
+                    try {
+                        const responseData = JSON.parse(res.data);
+                        if (responseData.success) {
+                            // Mettre à jour le média avec l'URL du serveur si disponible
+                            if (responseData.url) {
+                                that.data.medias[index].serverUrl = responseData.url;
+                            }
+                        }
+                    } catch (e) {
+                        console.log('Réponse serveur non JSON:', res.data);
+                    }
+                    
+                    if (uploadedCount === totalPhotos) {
+                        // Mettre à jour le storage avec les URLs serveur
+                        wx.setStorageSync('medias', that.data.medias);
+                        that.setData({
+                            medias: that.data.medias
+                        });
+                        callback();
+                    }
+                },
+                fail: (error) => {
+                    console.error(`Erreur envoi photo ${index + 1}:`, error);
+                    uploadedCount++;
+                    
+                    if (uploadedCount === totalPhotos) {
+                        callback();
+                    }
+                }
+            });
+        });
     }
 })

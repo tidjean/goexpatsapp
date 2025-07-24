@@ -1,5 +1,5 @@
 {
-    "name": "GoExpatsPlus",
+    "name": "goexpatsplus",
     "version": "6.0.0",
     "description": "Documentation : http://open.wechat.com/cgi-bin/newreadtemplate?t=overseas_open/docs/mini-programs/development/brief-tutorial#development_brief-tutorial",
     "main": "app.js",
@@ -10,7 +10,7 @@
     },
     "devDependencies": {
         "@types/node": "^20.9.4",
-        "miniprogram-api-typings": "^2.12.0"
+        "miniprogram-api-typings": "^4.1.10"
     },
     "scripts": {
         "test": "echo \"Error: no test specified\" && exit 1"

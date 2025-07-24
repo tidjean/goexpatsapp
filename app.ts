@@ -51,18 +51,20 @@ App<IAppOption>({
         }
 
         setTimeout(() => {
-            wx.getSystemInfo({
-                success: (e: WechatMiniprogram.SystemInfo) => {
-                    this.globalData.StatusBar = e.statusBarHeight
-                    let capsule = wx.getMenuButtonBoundingClientRect()
-                    if (capsule) {
-                        this.globalData.Custom = capsule
-                        this.globalData.CustomBar = capsule.bottom + capsule.top - e.statusBarHeight
-                    } else {
-                        this.globalData.CustomBar = e.statusBarHeight + 50
-                    }
+            try {
+                // Use getSystemInfoSync for better compatibility
+                const systemInfo = wx.getSystemInfoSync()
+                this.globalData.StatusBar = systemInfo.statusBarHeight
+                let capsule = wx.getMenuButtonBoundingClientRect()
+                if (capsule) {
+                    this.globalData.Custom = capsule
+                    this.globalData.CustomBar = capsule.bottom + capsule.top - systemInfo.statusBarHeight
+                } else {
+                    this.globalData.CustomBar = systemInfo.statusBarHeight + 50
                 }
-            })
+            } catch (error) {
+                console.error('Error getting system info:', error)
+            }
         }, 100);
 
         this.globalData = Object.assign(this.globalData, jConf.conf);
@@ -123,18 +125,19 @@ App<IAppOption>({
     },
     testApi() {
         setTimeout(() => {
-            wx.getSystemInfo({
-                success: e => {
-                    this.globalData.StatusBar = e.statusBarHeight
-                    let capsule = wx.getMenuButtonBoundingClientRect()
-                    if (capsule) {
-                        this.globalData.Custom = capsule
-                        this.globalData.CustomBar = capsule.bottom + capsule.top - e.statusBarHeight
-                    } else {
-                        this.globalData.CustomBar = e.statusBarHeight + 50
-                    }
+            try {
+                const systemInfo = wx.getSystemInfoSync()
+                this.globalData.StatusBar = systemInfo.statusBarHeight
+                let capsule = wx.getMenuButtonBoundingClientRect()
+                if (capsule) {
+                    this.globalData.Custom = capsule
+                    this.globalData.CustomBar = capsule.bottom + capsule.top - systemInfo.statusBarHeight
+                } else {
+                    this.globalData.CustomBar = systemInfo.statusBarHeight + 50
                 }
-            })
+            } catch (error) {
+                console.error('Error getting system info in testApi:', error)
+            }
         }, 100);
     },
 
@@ -496,18 +499,19 @@ App<IAppOption>({
 
         setTimeout(() => {
             if (typeof app.globalData.StatusBar == 'undefined' || this.globalData.StatusBar == 0) {
-                wx.getSystemInfo({
-                    success: e => {
-                        this.globalData.StatusBar = e.statusBarHeight
-                        let capsule = wx.getMenuButtonBoundingClientRect()
-                        if (capsule) {
-                            this.globalData.Custom = capsule
-                            this.globalData.CustomBar = capsule.bottom + capsule.top - e.statusBarHeight
-                        } else {
-                            this.globalData.CustomBar = e.statusBarHeight + 50
-                        }
+                try {
+                    const systemInfo = wx.getSystemInfoSync()
+                    this.globalData.StatusBar = systemInfo.statusBarHeight
+                    let capsule = wx.getMenuButtonBoundingClientRect()
+                    if (capsule) {
+                        this.globalData.Custom = capsule
+                        this.globalData.CustomBar = capsule.bottom + capsule.top - systemInfo.statusBarHeight
+                    } else {
+                        this.globalData.CustomBar = systemInfo.statusBarHeight + 50
                     }
-                })
+                } catch (error) {
+                    console.error('Error getting system info in onLoad:', error)
+                }
             }
         }, 100)
 

@@ -17,7 +17,6 @@
         "noImplicitReturns": false,
         "noUnusedLocals": false,
         "noUnusedParameters": false,
-        "exactOptionalPropertyTypes": false,
         "moduleResolution": "node",
         "baseUrl": "./",
         "paths": {
