@@ -927,6 +927,53 @@ Page({
         this.getReference();
     },
 
+    // Event-specific handlers
+    handleEventPlaceChange(e: any) {
+        const data = e.detail;
+        if (data && typeof data.value !== 'undefined') {
+            console.log('Event place change received:', data.value);
+            (this.data.s as EventDef).ref = data.value;
+            this.syncToStorage();
+        }
+    },
+
+    handleEventTypeChange(e: any) {
+        const data = e.detail;
+        if (data && typeof data.value !== 'undefined') {
+            console.log('Event type change received:', data.value);
+            (this.data.s as EventDef).jr_multidayevent = data.value;
+            this.syncToStorage();
+        }
+    },
+
+    handleDateChange(e: any) {
+        const data = e.detail;
+        if (data && data.field && typeof data.value !== 'undefined') {
+            console.log('Date change received:', data.field, data.value);
+            this.data.s[data.field] = data.value;
+            this.syncToStorage();
+        }
+    },
+
+    // Classified-specific handlers
+    handleClassifiedTypeChange(e: any) {
+        const data = e.detail;
+        if (data && typeof data.value !== 'undefined') {
+            console.log('Classified type change received:', data.value);
+            (this.data.s as any).jr_businesstype = data.value;
+            this.syncToStorage();
+        }
+    },
+
+    handlePriceChange(e: any) {
+        const data = e.detail;
+        if (data && typeof data.value !== 'undefined') {
+            console.log('Price change received:', data.value);
+            this.data.s[data.field || 'jr_classifiedprice'] = data.value;
+            this.syncToStorage();
+        }
+    },
+
     //EVENT
     changeDayEventType(e: WechatMiniprogram.RadioGroupChange) {
         var value = e.detail.value
@@ -1478,6 +1525,61 @@ Page({
                                     field: 'introtext',
                                     title: that.data.ln.ADDLISTING_DESCRIPTION,
                                     mandatory: true,
+                                },
+                                {
+                                    field: 'photo',
+                                    title: that.data.ln.ADDLISTING_PHOTO,
+                                    mandatory: false,
+                                },
+                                {
+                                    field: 'eventplace',
+                                    title: that.data.ln.ADDLISTING_EVENT_LOCATION,
+                                    mandatory: true,
+                                },
+                                {
+                                    field: 'eventtype',
+                                    title: that.data.ln.ADDLISTING_EVENT_TYPE,
+                                    mandatory: true,
+                                },
+                                {
+                                    field: 'dates',
+                                    title: that.data.ln.ADDLISTING_EVENT_DATES,
+                                    mandatory: true,
+                                }
+                            ]
+                            break;
+                        case 'classified':
+                        case 'sell':
+                            s = {} as ClassifiedDef;
+                            that.setData({
+                                displayModalForm: true
+                            });
+
+                            fields = [
+                                {
+                                    field: 'title',
+                                    title: that.data.ln.ADDLISTING_TITLE,
+                                    mandatory: true
+                                },
+                                {
+                                    field: 'introtext',
+                                    title: that.data.ln.ADDLISTING_DESCRIPTION,
+                                    mandatory: true,
+                                },
+                                {
+                                    field: 'photo',
+                                    title: that.data.ln.ADDLISTING_PHOTO,
+                                    mandatory: false,
+                                },
+                                {
+                                    field: 'classifiedtype',
+                                    title: that.data.ln.ADDLISTING_BULLE_CLASSIFIED_TYPE,
+                                    mandatory: true,
+                                },
+                                {
+                                    field: 'price',
+                                    title: that.data.ln.ADDLISTING_PRICE,
+                                    mandatory: false,
                                 }
                             ]
                             break;

@@ -181,6 +181,31 @@
                     <readmore-field wx:if="{{fields[stepModal].field == 'readmore'}}" value="{{s.readmoreWechat}}" 
                         ln="{{ln}}" bind:change="handleReadmoreChange">
                     </readmore-field>
+
+                    <!-- Event-specific fields -->
+                    <event-place-field wx:if="{{fields[stepModal].field == 'eventplace'}}" value="{{s.ref}}" 
+                        ln="{{ln}}" bind:change="handleEventPlaceChange" bind:showcontent="showContent" 
+                        bind:createplace="createPlace" bind:pin="pin" bind:search="searchPlace">
+                    </event-place-field>
+
+                    <event-type-field wx:if="{{fields[stepModal].field == 'eventtype'}}" value="{{s.jr_multidayevent}}" 
+                        ln="{{ln}}" bind:change="handleEventTypeChange">
+                    </event-type-field>
+
+                    <date-field wx:if="{{fields[stepModal].field == 'dates'}}" 
+                        eventDate="{{s.jr_eventday}}" startTime="{{s.jr_timestart}}" endTime="{{s.jr_timeend}}"
+                        showCalendar="{{showCalendar}}" showEventDate="{{true}}" showStartTime="{{true}}"
+                        showEndTime="{{true}}" ln="{{ln}}" bind:change="handleDateChange">
+                    </date-field>
+
+                    <!-- Classified-specific fields -->
+                    <classified-type-field wx:if="{{fields[stepModal].field == 'classifiedtype'}}" 
+                        value="{{s.jr_businesstype}}" items="{{items}}" ln="{{ln}}" bind:change="handleClassifiedTypeChange">
+                    </classified-type-field>
+
+                    <price-field wx:if="{{fields[stepModal].field == 'price'}}" 
+                        value="{{s.jr_classifiedprice}}" field="jr_classifiedprice" ln="{{ln}}" bind:change="handlePriceChange">
+                    </price-field>
                 </view>
             </view>
             <view slot="footer">
@@ -188,7 +213,7 @@
                     <ln key="COMMON_BACK"></ln>
                 </button>
                 <button class="cu-btn round bg-blue margin-left" bindtap="nextStep"
-                    disabled="{{saving || (fields[stepModal].mandatory && ((fields[stepModal].field == 'tags' && type == 'article' && !s.tag) || (fields[stepModal].field != 'tags' && !s[fields[stepModal].field]) || (fields[stepModal].field == 'tags' && type != 'article' && !s[fields[stepModal].field])))}}">
+                    disabled="{{saving || (fields[stepModal].mandatory && ((fields[stepModal].field == 'tags' && type == 'article' && !s.tag) || (fields[stepModal].field == 'eventplace' && !s.ref) || (fields[stepModal].field == 'classifiedtype' && !s.jr_businesstype) || (fields[stepModal].field != 'tags' && fields[stepModal].field != 'eventplace' && fields[stepModal].field != 'classifiedtype' && !s[fields[stepModal].field]) || (fields[stepModal].field == 'tags' && type != 'article' && !s[fields[stepModal].field])))}}">
                     <ln key="COMMON_NEXT"></ln>
                 </button>
             </view>
@@ -254,125 +279,10 @@
                 </location-field>
             </bulle>
         </view>
-        <!-- EVENT FIELDS -->
-        <view wx:if="{{type == 'event'}}">
-            <view>
-                <van-calendar wx:if="{{showCalendar}}" show="{{showCalendar}}" color="#4878c0"
-                    confirm-text="{{ln.COMMON_CALENDAR_VALID}}" confirm-disabled-text="{{ln.COMMON_CALENDAR_VALID}}"
-                    first-day-of-week="1" show-title="{{false}}" bind:close="onClose" bind:confirm="onConfirmCalendar"
-                    type="{{s.jr_multidayevent}}" default-date="{{defaultDate}}" min-date="1640995200000" />
-            </view>
-            <!-- Modal map -->
-            <modal showModal="{{showPinModal}}" title="ADDLISTING_PIN">
-                <view slot="content" catchtap>
-                    <map id="map" latitude="{{map.lat}}" longitude="{{map.long}}" scale="{{map.scale}}"
-                        bindregionchange="mapChange" style="width: 100%; height: 275px;">
-                        <cover-image wx:if="{{showPinModal}}" class="mapCover"
-                            src="/pictures/infos_icons/pin.png"></cover-image>
-                    </map>
-                    <view class="text-center text-gray text-sm">
-                        <ln key="ADDLISTING_PUT_PIN"></ln>
-                    </view>
-                    <view class="separator"></view>
-                    <view class="cu-form-group">
-                        <textarea placeholder="{{ln.ADDLISTING_CHINESE_ADDRESS}}" bindinput="inputChange"
-                            data-field="jr_localaddress" value="{{s.jr_localaddress}}"></textarea>
-                        <button class="cu-btn round bg-blue" bindtap="getAddressFromPin">
-                            <text class="cuIcon-location">
-                                {{ln('ADDLISTING_GET_ADDRESS_BUTTON')}}
-                            </text>
-                        </button>
-                    </view>
-                </view>
-                <view slot="footer">
-                    <button class="cu-btn bg-blue margin-left" catchtap="onClose"
-                        wx:if="{{s.jr_localaddress && s.location.jr_longitude && s.location.jr_latitude }}">
-                        <ln key="MODAL_OK"></ln>
-                    </button>
-                    <button class="cu-btn bg-gray margin-left" wx:else disabled>
-                        <ln key="MODAL_OK"></ln>
-                    </button>
-                </view>
-            </modal>
-            <bulle title1="ADDLISTING_BULLE_DATE_TIME">
-                <radio-group class="block" bindchange="changeDayEventType">
-                    <view class="cu-form-group margin-top">
-                        <view class="title">
-                            <ln key="ADDLISTING_ONETIME_EVENT"></ln>
-                        </view>
-                        <radio class="round" value="single" checked="{{s.jr_multidayevent == 'single'}}" color="#4878c0"
-                            class="blue"></radio>
-                    </view>
-                    <view class="cu-form-group">
-                        <view class="title">
-                            <ln key="ADDLISTING_REPEATING_EVENT"></ln>
-                        </view>
-                        <radio class="round" value="multiple" checked="{{s.jr_multidayevent == 'multiple'}}"
-                            color="#4878c0" class="blue"></radio>
-                    </view>
-                    <view class="cu-form-group">
-                        <view class="title">
-                            <ln key="ADDLISTING_ONGOIN_EVENT"></ln>
-                        </view>
-                        <radio class="round" value="range" checked="{{s.jr_multidayevent == 'range'}}" color="#4878c0"
-                            class="blue"></radio>
-                    </view>
-                </radio-group>
-                <van-divider contentPosition="center">
-                    <ln key="ADDLISTING_DAY1"></ln>
-                </van-divider>
-                <date-field eventDate="{{s.jr_eventday}}" startTime="{{s.jr_timestart}}" endTime="{{s.jr_timeend}}"
-                    showCalendar="{{showCalendar}}" showEventDate="{{true}}" showStartTime="{{true}}"
-                    showEndTime="{{true}}" ln="{{ln}}" bind:datechange="inputChange" bind:timechange="inputChange">
-                </date-field>
-                <view class="cu-form-group" wx:if="{{s.jr_multidayevent == 'range'}}">
-                    <input placeholder="{{ln.ADDLISTING_DATE_END}}" disabled value="{{s.jr_repeatingdays}}"
-                        bindtap="openCalendar" data-field="jr_repeatingdays"></input>
-                    <text class="cuIcon-calendar text-gray"></text>
-                </view>
-                <view wx:if="{{s.jr_multidayevent == 'multiple'}}">
-                    <van-divider contentPosition="center">
-                        <ln key="ADDLISTING_DAY2"></ln>
-                    </van-divider>
-                    <input-go placeholder="{{ln.ADDLISTING_DATE_EVENT_2}}" value="{{s.jr_day2}}" bindtap="openCalendar"
-                        data-field="jr_day2" icone="calendar" mandatory disable></input-go>
-                    <input-go placeholder="{{ln.ADDLISTING_START_DATE}}" value="{{s.jr_timestart2}}"
-                        bind:change="inputChange" data-field="jr_timestart2" mandatory></input-go>
-                    <input-go placeholder="{{ln.ADDLISTING_END_TIME}}" value="{{s.jr_timeend2}}"
-                        bind:change="inputChange" data-field="jr_timeend2"></input-go>
-                    <van-divider contentPosition="center">
-                        <ln key="ADDLISTING_DAY3"></ln>
-                    </van-divider>
-                    <input-go placeholder="{{ln.ADDLISTING_DATE_EVENT_3}}" value="{{s.jr_day3}}" bindtap="openCalendar"
-                        data-field="jr_day3" icone="calendar" mandatory disable></input-go>
-                    <input-go placeholder="{{ln.ADDLISTING_START_DATE}}" value="{{s.jr_timestart3}}"
-                        bind:change="inputChange" data-field="jr_timestart3" mandatory></input-go>
-                    <input-go placeholder="{{ln.ADDLISTING_END_TIME}}" value="{{s.jr_timeend3}}"
-                        bind:change="inputChange" data-field="jr_timeend3"></input-go>
-                </view>
-            </bulle>
+        <!-- EVENT AND CLASSIFIED FIELDS NOW IN MODAL -->
+        <view wx:if="{{type == 'event' || type == 'classified' || type == 'sell'}}">
+            <!-- These fields are now handled by the modal system -->
         </view>
-        <!-- CLASSIFIED FIELDS -->
-        <view wx:if="{{type == 'classified'}}">
-            <view class="cu-modal {{displayjr_businesstype?'show':''}}">
-                <view class="cu-dialog">
-                    <view class="cu-bar bg-white justify-end">
-                        <view class="content">
-                            <ln key="ADDLISTING_CLASSIFIED_TYPE"></ln>
-                        </view>
-                        <view class="action" bindtap="onClose">
-                            <text class="cuIcon-close text-red"></text>
-                        </view>
-                    </view>
-                    <view class="padding-xl">
-                        <radio-group class="radio-group" bindchange="classifiedRadioChange" class="wux-text--left">
-                            <view wx:for="{{items}}" wx:key="*this" class="checkbox text-left">
-                                <label class="radio">
-                                    <radio value="{{item.value}}" checked="{{item.checked}}" class="blue" />
-                                    {{item.text}}
-                                </label>
-                            </view>
-                        </radio-group>
                     </view>
                     <view class="bg-white justify-end padding">
                         <view class="content">

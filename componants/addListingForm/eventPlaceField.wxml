@@ -1,0 +1,75 @@
+<view class="event-place-container">
+    <view class="place-selector">
+        <button bindtap="showContent" class="cu-btn round bg-blue cuIcon-searchlist">
+            <ln key="ADDLISTING_EVENT_SELECT_PLACE"></ln>
+        </button>
+    </view>
+    
+    <view class="selected-place" wx:if="{{selectedPlace && selectedPlace.title}}">
+        <view class="place-item">
+            <view class="place-avatar {{selectedPlace.id == null ? 'cuIcon-service text-red' : ''}}"
+                style="background-image:url({{selectedPlace.medias[0].src}});">
+            </view>
+            <view class="place-info">
+                <text class="place-title">{{selectedPlace.title}}</text>
+            </view>
+        </view>
+    </view>
+
+    <!-- Search Modal -->
+    <view class="cu-modal {{displayContent ? 'show' : ''}}" bindtap="hideContent">
+        <view class="cu-dialog" catchtap>
+            <view class="cu-bar search bg-blue">
+                <view class="search-form round">
+                    <text class="cuIcon-search"></text>
+                    <input 
+                        type="text" 
+                        class="text-left" 
+                        placeholder="{{ln.ADD_LISTING_SEARCH_PLACEHOLDER}}"
+                        confirm-type="search" 
+                        bindconfirm="searchPlace" 
+                        auto-focus
+                    />
+                </view>
+                <view class="action">
+                    <button class="cu-btn bg-green shadow-blur round margin-right">
+                        <ln key="SEARCH_SEARCH"></ln>
+                    </button>
+                </view>
+            </view>
+            <view class="place-options">
+                <view class="place-option" catchtap="selectListing" data-val="online">
+                    <view class="option-icon cuIcon-service text-red"></view>
+                    <view class="option-text">
+                        <ln key="ADDLISTING_ONLINE_EVENT"></ln>
+                    </view>
+                </view>
+                <view class="place-option" catchtap="createPlace">
+                    <view class="option-icon cuIcon-add text-blue"></view>
+                    <view class="option-text">
+                        <ln key="ADDLISTING_CREATE_LOCATION"></ln>
+                    </view>
+                </view>
+                <view class="place-option" catchtap="pin">
+                    <view class="option-icon cuIcon-location text-yellow"></view>
+                    <view class="option-text">
+                        <ln key="ADDLISTING_PIN_LOCATION"></ln>
+                    </view>
+                </view>
+                <view 
+                    class="place-option" 
+                    wx:for="{{results}}" 
+                    wx:key="*this" 
+                    catchtap="selectListing"
+                    data-val="{{item}}"
+                >
+                    <view class="place-avatar" style="background-image:url({{item.medias[0].src}});">
+                    </view>
+                    <view class="option-text">
+                        <text>{{item.title}}</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

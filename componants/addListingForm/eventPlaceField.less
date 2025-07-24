@@ -1,0 +1,121 @@
+.event-place-container {
+    padding: 20rpx;
+}
+
+.place-selector {
+    margin-bottom: 20rpx;
+}
+
+.selected-place {
+    margin-top: 20rpx;
+}
+
+.place-item {
+    display: flex;
+    align-items: center;
+    padding: 20rpx;
+    border: 2rpx solid #e5e5e5;
+    border-radius: 10rpx;
+    background-color: #f9f9f9;
+}
+
+.place-avatar {
+    width: 80rpx;
+    height: 80rpx;
+    border-radius: 50%;
+    background-size: cover;
+    background-position: center;
+    margin-right: 20rpx;
+    background-color: #e5e5e5;
+}
+
+.place-info {
+    flex: 1;
+}
+
+.place-title {
+    font-size: 28rpx;
+    color: #333;
+    font-weight: 500;
+}
+
+.cu-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+    display: none;
+    
+    &.show {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+.cu-dialog {
+    background-color: white;
+    border-radius: 20rpx;
+    width: 90%;
+    max-height: 80vh;
+    overflow: hidden;
+}
+
+.cu-bar {
+    padding: 20rpx;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    
+    &.search {
+        background-color: #007AFF;
+        color: white;
+    }
+}
+
+.search-form {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    background-color: white;
+    border-radius: 50rpx;
+    padding: 10rpx 20rpx;
+    margin-right: 20rpx;
+}
+
+.place-options {
+    padding: 20rpx;
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.place-option {
+    display: flex;
+    align-items: center;
+    padding: 20rpx;
+    border-bottom: 1rpx solid #e5e5e5;
+    
+    &:last-child {
+        border-bottom: none;
+    }
+}
+
+.option-icon {
+    width: 60rpx;
+    height: 60rpx;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 20rpx;
+    font-size: 32rpx;
+}
+
+.option-text {
+    flex: 1;
+    font-size: 28rpx;
+    color: #333;
+}

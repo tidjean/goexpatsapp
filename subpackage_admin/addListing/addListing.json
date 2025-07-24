@@ -14,6 +14,9 @@
         "main-tags-field": "/componants/addListingForm/mainTagsField",
         "article-tags-field": "/componants/addListingForm/articleTagsField",
         "reference-field": "/componants/addListingForm/referenceField",
-        "readmore-field": "/componants/addListingForm/readmoreField"
+        "readmore-field": "/componants/addListingForm/readmoreField",
+        "event-type-field": "/componants/addListingForm/eventTypeField",
+        "event-place-field": "/componants/addListingForm/eventPlaceField",
+        "classified-type-field": "/componants/addListingForm/classifiedTypeField"
     }
 }

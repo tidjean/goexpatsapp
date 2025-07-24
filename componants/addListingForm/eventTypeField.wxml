@@ -1,0 +1,40 @@
+<view class="event-type-container">
+    <view class="title">
+        <ln key="ADDLISTING_EVENT_TYPE"></ln>
+    </view>
+    <radio-group class="radio-group" bindchange="onTypeChange">
+        <view class="radio-item">
+            <radio 
+                class="round" 
+                value="single" 
+                checked="{{selectedType == 'single'}}" 
+                color="#4878c0"
+            />
+            <text class="radio-text">
+                <ln key="ADDLISTING_ONETIME_EVENT"></ln>
+            </text>
+        </view>
+        <view class="radio-item">
+            <radio 
+                class="round" 
+                value="multiple" 
+                checked="{{selectedType == 'multiple'}}" 
+                color="#4878c0"
+            />
+            <text class="radio-text">
+                <ln key="ADDLISTING_REPEATING_EVENT"></ln>
+            </text>
+        </view>
+        <view class="radio-item">
+            <radio 
+                class="round" 
+                value="range" 
+                checked="{{selectedType == 'range'}}" 
+                color="#4878c0"
+            />
+            <text class="radio-text">
+                <ln key="ADDLISTING_ONGOIN_EVENT"></ln>
+            </text>
+        </view>
+    </radio-group>
+</view>

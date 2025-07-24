@@ -1,0 +1,24 @@
+<view class="classified-type-container">
+    <view class="title">
+        <ln key="ADDLISTING_CLASSIFIED_TYPE"></ln>
+    </view>
+    
+    <view class="selected-type" wx:if="{{displayValue}}">
+        <text class="selected-text">{{displayValue}}</text>
+    </view>
+    
+    <radio-group class="radio-group" bindchange="onTypeChange">
+        <view 
+            class="type-item" 
+            wx:for="{{items}}" 
+            wx:key="*this"
+        >
+            <radio 
+                class="blue" 
+                value="{{item.value}}" 
+                checked="{{selectedType == item.value}}"
+            />
+            <text class="type-text">{{item.text}}</text>
+        </view>
+    </radio-group>
+</view>
