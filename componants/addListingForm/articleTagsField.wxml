@@ -1,0 +1,23 @@
+<view class="article-tags-container">
+    <view class="title">
+        <ln key="ADDLISTING_ARTICLE_MAIN_CATEGORIES"></ln>
+    </view>
+    <view class="tags-list">
+        <view 
+            class="tag-item {{selectedTag == tag.tag ? 'selected' : ''}}" 
+            wx:for="{{tags}}" 
+            wx:key="id" 
+            wx:for-item="tag"
+            data-tag="{{tag.tag}}"
+            bindtap="selectTag"
+        >
+            <radio 
+                checked="{{selectedTag == tag.tag}}" 
+                color="#007AFF"
+                data-tag="{{tag.tag}}"
+                bindtap="selectTag"
+            />
+            <text class="tag-name">{{tag.name}}</text>
+        </view>
+    </view>
+</view>

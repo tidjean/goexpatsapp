@@ -1,0 +1,6 @@
+{
+    "component": true,
+    "usingComponents": {
+        "ln": "/componants/ln/ln"
+    }
+}

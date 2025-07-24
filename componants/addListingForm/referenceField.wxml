@@ -1,0 +1,17 @@
+<view class="cu-form-group">
+    <view class="title">
+        <ln key="ADDLISTING_ARTICLE_REFERENCE"></ln>
+    </view>
+    <input 
+        type="text" 
+        value="{{localValue}}" 
+        placeholder="Reference" 
+        bindinput="onInput"
+    />
+</view>
+
+<view class="cu-form-group justify-center">
+    <button class="cu-btn round lines-blue" bindtap="onGetInfo">
+        Get infos
+    </button>
+</view>

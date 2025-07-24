@@ -894,6 +894,39 @@ Page({
         }
     },
 
+    // Article-specific handlers
+    handleArticleTagsChange(e: any) {
+        const data = e.detail;
+        if (data && typeof data.value !== 'undefined') {
+            console.log('Article tags change received:', data.value);
+            this.data.s.tag = data.value;
+            this.syncToStorage();
+        }
+    },
+
+    handleReferenceChange(e: any) {
+        const data = e.detail;
+        if (data && typeof data.value !== 'undefined') {
+            console.log('Reference change received:', data.value);
+            (this.data.s as ArticleDef).reference = data.value;
+            this.syncToStorage();
+        }
+    },
+
+    handleReadmoreChange(e: any) {
+        const data = e.detail;
+        if (data && typeof data.value !== 'undefined') {
+            console.log('Readmore change received:', data.value);
+            (this.data.s as ArticleDef).readmoreWechat = data.value;
+            this.syncToStorage();
+        }
+    },
+
+    handleGetReference(e: any) {
+        console.log('Get reference requested');
+        this.getReference();
+    },
+
     //EVENT
     changeDayEventType(e: WechatMiniprogram.RadioGroupChange) {
         var value = e.detail.value
@@ -1453,6 +1486,45 @@ Page({
                             that.setData({
                                 displayContent: true
                             });
+                            break;
+                        case 'article':
+                            s = {} as ArticleDef;
+                            that.setData({
+                                displayModalForm: true
+                            });
+                            fields = [
+                                {
+                                    field: 'title',
+                                    title: that.data.ln.ADDLISTING_TITLE,
+                                    mandatory: true
+                                },
+                                {
+                                    field: 'introtext',
+                                    title: that.data.ln.ADDLISTING_DESCRIPTION,
+                                    mandatory: true,
+                                },
+                                {
+                                    field: 'photo',
+                                    title: that.data.ln.ADDLISTING_PHOTO,
+                                    mandatory: false,
+                                },
+                                {
+                                    field: 'tags',
+                                    title: that.data.ln.ADDLISTING_ARTICLE_MAIN_CATEGORIES,
+                                    mandatory: true,
+                                },
+                                {
+                                    field: 'reference',
+                                    title: that.data.ln.ADDLISTING_ARTICLE_REFERENCE,
+                                    mandatory: false,
+                                },
+                                {
+                                    field: 'readmore',
+                                    title: that.data.ln.ADDLISTING_ARTICLE_READMORE,
+                                    mandatory: false,
+                                }
+                            ]
+                            break;
                         default:
                             s = {} as EventDef | PlaceDef | ClassifiedDef | ReviewDef | ArticleDef;
                             break;

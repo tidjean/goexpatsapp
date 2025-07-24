@@ -11,6 +11,9 @@
         "photo-field": "/componants/addListingForm/photoField",
         "date-field": "/componants/addListingForm/dateField",
         "location-field": "/componants/addListingForm/locationField",
-        "main-tags-field": "/componants/addListingForm/mainTagsField"
+        "main-tags-field": "/componants/addListingForm/mainTagsField",
+        "article-tags-field": "/componants/addListingForm/articleTagsField",
+        "reference-field": "/componants/addListingForm/referenceField",
+        "readmore-field": "/componants/addListingForm/readmoreField"
     }
 }

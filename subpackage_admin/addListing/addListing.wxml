@@ -168,6 +168,19 @@
                         bind:deliverychange="handleDeliveryChange" bind:physicalstorechange="handlePhysicalStoreChange"
                         bind:addresschange="inputChange" bind:getaddress="getAddressFromPin">
                     </location-field>
+
+                    <!-- Article-specific fields -->
+                    <article-tags-field wx:if="{{fields[stepModal].field == 'tags' && type == 'article'}}" 
+                        value="{{s.tag}}" tags="{{tagsArticle}}" ln="{{ln}}" bind:change="handleArticleTagsChange">
+                    </article-tags-field>
+
+                    <reference-field wx:if="{{fields[stepModal].field == 'reference'}}" value="{{s.reference}}" 
+                        ln="{{ln}}" bind:change="handleReferenceChange" bind:getinfo="handleGetReference">
+                    </reference-field>
+
+                    <readmore-field wx:if="{{fields[stepModal].field == 'readmore'}}" value="{{s.readmoreWechat}}" 
+                        ln="{{ln}}" bind:change="handleReadmoreChange">
+                    </readmore-field>
                 </view>
             </view>
             <view slot="footer">
@@ -175,7 +188,7 @@
                     <ln key="COMMON_BACK"></ln>
                 </button>
                 <button class="cu-btn round bg-blue margin-left" bindtap="nextStep"
-                    disabled="{{saving || (fields[stepModal].mandatory && !s[fields[stepModal].field])}}">
+                    disabled="{{saving || (fields[stepModal].mandatory && ((fields[stepModal].field == 'tags' && type == 'article' && !s.tag) || (fields[stepModal].field != 'tags' && !s[fields[stepModal].field]) || (fields[stepModal].field == 'tags' && type != 'article' && !s[fields[stepModal].field])))}}">
                     <ln key="COMMON_NEXT"></ln>
                 </button>
             </view>
@@ -337,17 +350,6 @@
                     <input-go placeholder="{{ln.ADDLISTING_END_TIME}}" value="{{s.jr_timeend3}}"
                         bind:change="inputChange" data-field="jr_timeend3"></input-go>
                 </view>
-            </bulle>
-        </view>
-        <!-- ARTICLE FIELD -->
-        <view wx:if="{{type == 'article'}}">
-            <bulle title1="ADDLISTING_ARTICLE_MAIN_CATEGORIES">
-                <radio-group class="block" bindchange="tagsArtcileRadioChange">
-                    <view class="cu-form-group" wx:for="{{tagsArticle}}" wx:key="id" wx:for-item="tag">
-                        <view class="title">{{tag.text}}</view>
-                        <radio class="blue" value="{{tag.value}}" checked="{{tag.checked}}"></radio>
-                    </view>
-                </radio-group>
             </bulle>
         </view>
         <!-- CLASSIFIED FIELDS -->
@@ -518,14 +520,7 @@
         </view>
         <!-- EXTERNAL SOURCE -->
         <bulle title1="ADDLISTING_ARTICLE_REFERENCE"
-            wx:if="{{user.isAdmin && type != 'classified' && type != 'sell' && type != 'review' }}">
-            <view class="cu-form-group" wx:if="{{type == 'article'}}">
-                <input type="text" value="{{s.reference}}" placeholder="Reference" bindinput="editReference"></input>
-            </view>
-            <view class="cu-form-group justify-center" wx:if="{{type == 'article'}}">
-                <button class="cu-btn round lines-blue " bindtap="getReference">Get infos</button>
-            </view>
-            <view class="separator" wx:if="{{type == 'article'}}"></view>
+            wx:if="{{user.isAdmin && type != 'classified' && type != 'sell' && type != 'review' && type != 'article' }}">
             <view>
                 <view class="cu-form-group">
                     <input type="text" value="{{s.readmoreWechat}}" placeholder="wechat article link"

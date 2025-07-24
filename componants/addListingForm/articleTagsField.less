@@ -1,0 +1,36 @@
+.article-tags-container {
+    padding: 20rpx;
+}
+
+.title {
+    font-weight: bold;
+    margin-bottom: 20rpx;
+    color: #333;
+    font-size: 32rpx;
+}
+
+.tags-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20rpx;
+}
+
+.tag-item {
+    display: flex;
+    align-items: center;
+    padding: 20rpx;
+    border-radius: 10rpx;
+    border: 2rpx solid #e5e5e5;
+    transition: all 0.3s ease;
+    
+    &.selected {
+        border-color: #007AFF;
+        background-color: #f0f8ff;
+    }
+}
+
+.tag-name {
+    margin-left: 20rpx;
+    font-size: 28rpx;
+    color: #333;
+}
