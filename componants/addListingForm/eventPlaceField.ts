@@ -1,3 +1,5 @@
+import * as listingService from '../../services/listingService';
+
 Component({
     /**
      * 组件的属性列表
@@ -10,6 +12,14 @@ Component({
         ln: {
             type: Object,
             value: {}
+        },
+        CustomBar: {
+            type: Number,
+            value: 0
+        },
+        results: {
+            type: Array,
+            value: []
         }
     },
 
@@ -23,7 +33,7 @@ Component({
     },
 
     observers: {
-        'value': function(newValue: any) {
+        'value': function (newValue: any) {
             if (newValue !== this.data.selectedPlace) {
                 this.setData({
                     selectedPlace: newValue
@@ -37,10 +47,17 @@ Component({
      */
     methods: {
         showContent() {
+            console.log('showContent');
             this.setData({
                 displayContent: true
             });
             this.triggerEvent('showcontent');
+        },
+
+        hideContent() {
+            this.setData({
+                displayContent: false
+            });
         },
 
         selectListing(e: WechatMiniprogram.BaseEvent) {
@@ -49,7 +66,7 @@ Component({
                 selectedPlace: value,
                 displayContent: false
             });
-            
+
             this.triggerEvent('change', {
                 field: 'ref',
                 value: value
@@ -64,11 +81,21 @@ Component({
             this.triggerEvent('pin');
         },
 
+        // searchPlace(e: WechatMiniprogram.Input) {
+        //     const query = e.detail.value;
+        //     this.triggerEvent('search', {
+        //         query: query
+        //     });
+        // }
         searchPlace(e: WechatMiniprogram.Input) {
-            const query = e.detail.value;
-            this.triggerEvent('search', {
-                query: query
-            });
-        }
+            var that = this
+            listingService.search(e.detail.value, results => {
+                var r = results['places']
+                that.setData({
+                    results: r,
+                    query: e.detail.value
+                })
+            })
+        },
     }
 });

@@ -44,6 +44,17 @@ Component({
                 field: 'jr_multidayevent',
                 value: value
             });
+        },
+        onTypeChangeLabel(e: WechatMiniprogram.BaseEvent) {
+            const value = e.currentTarget.dataset.value;
+            this.setData({
+                selectedType: value
+            });
+            
+            this.triggerEvent('change', {
+                field: 'jr_multidayevent',
+                value: value
+            });
         }
     }
 });

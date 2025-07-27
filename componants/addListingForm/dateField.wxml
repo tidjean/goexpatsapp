@@ -17,6 +17,7 @@
     </input-go>
   </view>
 
-  <van-calendar show="{{showCalendar}}" bind:close="closeCalendar" bind:confirm="onConfirmCalendar">
+  <van-calendar show="{{showCalendar}}" bind:close="closeCalendar" bind:confirm="onConfirmCalendar" color="#4878c0" confirm-text="{{ln.COMMON_CALENDAR_VALID}}" confirm-disabled-text="{{ln.COMMON_CALENDAR_VALID}}" first-day-of-week="1" show-title="{{false}}"
+    default-date="{{defaultDate}}">
   </van-calendar>
 </view>

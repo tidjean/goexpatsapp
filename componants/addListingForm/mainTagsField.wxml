@@ -8,8 +8,7 @@
                     <view class="cu-item" wx:for="{{mainTags}}" wx:key="*this">
                         <label class="flex justify-between align-center flex-sub">
                             <view class="flex-sub">{{item.text}}</view>
-                            <radio class="round" value="{{item.value}}" checked="{{item.checked}}" color="#4878c0"
-                                class="blue">
+                            <radio class="round blue" value="{{item.value}}" checked="{{item.checked}}" color="#4878c0">
                             </radio>
                         </label>
                     </view>

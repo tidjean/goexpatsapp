@@ -1,40 +1,34 @@
 <view class="event-type-container">
-    <view class="title">
-        <ln key="ADDLISTING_EVENT_TYPE"></ln>
-    </view>
-    <radio-group class="radio-group" bindchange="onTypeChange">
-        <view class="radio-item">
+    <radio-group class="block" bindchange="onTypeChange">
+        <view class="cu-form-group">
             <radio 
-                class="round" 
-                value="single" 
-                checked="{{selectedType == 'single'}}" 
-                color="#4878c0"
+            class="radio blue" 
+            value="single" 
+            checked="{{selectedType == 'single'}}" 
             />
-            <text class="radio-text">
+            <view class="cu-form-label" data-value="single" catchtap="onTypeChangeLabel">
                 <ln key="ADDLISTING_ONETIME_EVENT"></ln>
-            </text>
+            </view>
         </view>
-        <view class="radio-item">
+        <view class="cu-form-group">
             <radio 
-                class="round" 
+                class="radio blue" 
                 value="multiple" 
                 checked="{{selectedType == 'multiple'}}" 
-                color="#4878c0"
             />
-            <text class="radio-text">
+            <view class="cu-form-label" data-value="multiple" catchtap="onTypeChangeLabel">
                 <ln key="ADDLISTING_REPEATING_EVENT"></ln>
-            </text>
+            </view>
         </view>
-        <view class="radio-item">
+        <view class="cu-form-group">
             <radio 
-                class="round" 
+                class="radio blue" 
                 value="range" 
                 checked="{{selectedType == 'range'}}" 
-                color="#4878c0"
             />
-            <text class="radio-text">
+            <view class="cu-form-label" data-value="range" catchtap="onTypeChangeLabel">
                 <ln key="ADDLISTING_ONGOIN_EVENT"></ln>
-            </text>
+            </view>
         </view>
     </radio-group>
 </view>

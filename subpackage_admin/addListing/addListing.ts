@@ -27,6 +27,7 @@ Page({
         hasMovedMap: false,
         image: '',
         items: null,
+        isNew: true,
         ln: {},
         loading: true,
         mainTags: Array<any>(),
@@ -94,21 +95,6 @@ Page({
         //     showMap,
         //     map
         // });
-    },
-
-    // Charger depuis le storage au début (seulement au chargement de la page)
-    loadFromStorage() {
-        const storageData = wx.getStorageSync('dataPost');
-        const storageMedias = wx.getStorageSync('medias') || [];
-        
-        if (storageData) {
-            this.setData({
-                s: storageData,
-                medias: storageMedias
-            });
-            // Synchroniser les états de localisation après avoir chargé les données
-            this.syncLocationStates();
-        }
     },
 
     formSubmit(e: WechatMiniprogram.FormSubmit) {
@@ -577,37 +563,7 @@ Page({
     /**
      * PLACES
      */
-    //checkbox of the place type
-    checkboxChangeMainTag(e: WechatMiniprogram.CheckboxGroupChange) {
-        var that = this
-        console.log(e)
-        for (var i = 0; i < that.data.mainTags.length; i++) {
-            if (e.detail.value == that.data.mainTags[i].value) {
-                that.setData({
-                    mainTagsPlace: that.data.mainTags[i].text,
-                    subTags: that.data.mainTags[i].subTags,
-                })
-            }
-        }
-
-        var s = wx.getStorageSync('dataPost')
-        s.jr_businesstype = e.detail.value;
-        s.jr_keywords = [];
-        wx.setStorageSync('dataPost', s)
-        that.setData({
-            s,
-            displayMainTags: false
-        })
-    },
-    showMainTagPlace() {
-        var that = this
-        placeService.getTags((tags: any) => {
-            that.setData({
-                mainTags: tags,
-                displayMainTags: true
-            })
-        })
-    },
+  
     selectTag(e: WechatMiniprogram.BaseEvent) {
         var i = e.currentTarget.dataset.vindex
         var that = this
@@ -983,7 +939,6 @@ Page({
         this.setData({
             s
         })
-        this.openCalendar()
     },
     onConfirmCalendar(e: any) {
         var that = this
@@ -1055,49 +1010,49 @@ Page({
         wx.setStorageSync('dataPost', s)
     },
     openCalendar() {
-        var that = this
-        var defaultDate: Array<number> | number;
-        var s = that.data.s as EventDef
-        app.loading()
-        if (s.jr_eventday) {
-            defaultDate = []
-            var d1 = new Date(s.jr_eventday.replace(/\-/g, '/'))
+        // var that = this
+        // var defaultDate: Array<number> | number;
+        // var s = that.data.s as EventDef
+        // app.loading()
+        // if (s.jr_eventday) {
+        //     defaultDate = []
+        //     var d1 = new Date(s.jr_eventday.replace(/\-/g, '/'))
 
-            if (s.jr_multidayevent == 'single') {
-                defaultDate = [d1.getTime()]
-            } else if (s.jr_multidayevent == 'multiple') {
-                defaultDate.push(d1.getTime())
-                if (s.jr_day2) {
-                    var d2 = new Date(s.jr_day2.replace(/\-/g, '/'))
-                    defaultDate.push(d2.getTime())
-                }
-                if (s.jr_day3) {
-                    var d3 = new Date(s.jr_day3.replace(/\-/g, '/'))
-                    defaultDate.push(d3.getTime())
-                }
-            } else if (s.jr_multidayevent == 'range') {
-                defaultDate.push(d1.getTime())
-                if (s.jr_repeatingdays) {
-                    var d4 = new Date(s.jr_repeatingdays.replace(/\-/g, '/'))
-                    defaultDate.push(d4.getTime())
-                } else {
-                    var d4 = new Date()
-                    defaultDate.push(d4.getTime())
-                }
-            }
-        } else {
-            var d = new Date()
-            if (s.jr_multidayevent == 'single') {
-                defaultDate = d.getTime()
-            } else {
-                defaultDate = [d.getTime()]
-            }
-        }
-        that.setData({
-            showCalendar: true,
-            defaultDate
-        })
-        app.loading(false)
+        //     if (s.jr_multidayevent == 'single') {
+        //         defaultDate = [d1.getTime()]
+        //     } else if (s.jr_multidayevent == 'multiple') {
+        //         defaultDate.push(d1.getTime())
+        //         if (s.jr_day2) {
+        //             var d2 = new Date(s.jr_day2.replace(/\-/g, '/'))
+        //             defaultDate.push(d2.getTime())
+        //         }
+        //         if (s.jr_day3) {
+        //             var d3 = new Date(s.jr_day3.replace(/\-/g, '/'))
+        //             defaultDate.push(d3.getTime())
+        //         }
+        //     } else if (s.jr_multidayevent == 'range') {
+        //         defaultDate.push(d1.getTime())
+        //         if (s.jr_repeatingdays) {
+        //             var d4 = new Date(s.jr_repeatingdays.replace(/\-/g, '/'))
+        //             defaultDate.push(d4.getTime())
+        //         } else {
+        //             var d4 = new Date()
+        //             defaultDate.push(d4.getTime())
+        //         }
+        //     }
+        // } else {
+        //     var d = new Date()
+        //     if (s.jr_multidayevent == 'single') {
+        //         defaultDate = d.getTime()
+        //     } else {
+        //         defaultDate = [d.getTime()]
+        //     }
+        // }
+        // that.setData({
+        //     showCalendar: true,
+        //     defaultDate
+        // })
+        // app.loading(false)
     },
 
     bindchangeStars(e: any) {
@@ -1122,16 +1077,6 @@ Page({
             that.setData({
                 results: r,
                 query: e.detail.value,
-            })
-        })
-    },
-    searchPlace(e: WechatMiniprogram.Input) {
-        var that = this
-        listingService.search(e.detail.value, results => {
-            var r = results['places']
-            that.setData({
-                results: r,
-                query: e.detail.value
             })
         })
     },
@@ -1293,9 +1238,6 @@ Page({
         var api = wx.getStorageSync('api')
         app.onLoad()
 
-        // Charger les données existantes depuis le storage si elles existent
-        this.loadFromStorage()
-
         if (options.type == 'article') {
             articleService.getMainTags((tags: any) => {
                 that.setData({
@@ -1352,7 +1294,8 @@ Page({
                             if (res.data.success == true) {
                                 var s = res.data.obj
                                 that.setData({
-                                    type: s.type
+                                    type: s.type,
+                                    isNew: false,
                                 })
                                 wx.setStorageSync('dataPost', s)
 
@@ -1527,25 +1470,25 @@ Page({
                                     mandatory: true,
                                 },
                                 {
-                                    field: 'photo',
-                                    title: that.data.ln.ADDLISTING_PHOTO,
-                                    mandatory: false,
-                                },
-                                {
                                     field: 'eventplace',
                                     title: that.data.ln.ADDLISTING_EVENT_LOCATION,
-                                    mandatory: true,
+                                    mandatory: false,
                                 },
                                 {
                                     field: 'eventtype',
                                     title: that.data.ln.ADDLISTING_EVENT_TYPE,
-                                    mandatory: true,
+                                    mandatory: false,
                                 },
                                 {
                                     field: 'dates',
                                     title: that.data.ln.ADDLISTING_EVENT_DATES,
-                                    mandatory: true,
-                                }
+                                    mandatory: false,
+                                },
+                                {
+                                    field: 'photo',
+                                    title: that.data.ln.ADDLISTING_PHOTO,
+                                    mandatory: false,
+                                },
                             ]
                             break;
                         case 'classified':
@@ -1614,16 +1557,6 @@ Page({
                                     field: 'tags',
                                     title: that.data.ln.ADDLISTING_ARTICLE_MAIN_CATEGORIES,
                                     mandatory: true,
-                                },
-                                {
-                                    field: 'reference',
-                                    title: that.data.ln.ADDLISTING_ARTICLE_REFERENCE,
-                                    mandatory: false,
-                                },
-                                {
-                                    field: 'readmore',
-                                    title: that.data.ln.ADDLISTING_ARTICLE_READMORE,
-                                    mandatory: false,
                                 }
                             ]
                             break;
@@ -1855,13 +1788,13 @@ Page({
             let data = this.data.s
             data.type = this.data.type
             this.syncToStorage(); // Synchroniser avant sauvegarde
+            that.proceedToNextStep();
             
             listingService.save(data, (obj) => {
                 that.data.s.id = obj.id
                 that.setData({
                     s: that.data.s
                 })
-                that.proceedToNextStep();
             });
         }
         
