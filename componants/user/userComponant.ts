@@ -12,7 +12,7 @@ Component({
             type: Object,
             value: {},
             observer: function(newVal: any) {
-                if (newVal == null || newVal == undefined || typeof newVal !== 'object') {
+                if (newVal == null || typeof newVal !== 'object') {
                     this.setData({ user: {} });
                 }
             }
@@ -33,15 +33,15 @@ Component({
     methods: {
         showModal() {
             var that = this
-            if (this.data.user.uid > 1) {
+            if (this.data.user && this.data.user.uid > 1) {
                 this.setData({
                     modalUser: true
                 })
             }
             var q = wx.createSelectorQuery().in(that)
-            q.select('#dialog-' + this.data.user.uid).boundingClientRect()
+            q.select('#dialog-' + (this.data.user?.uid || '0')).boundingClientRect()
             q.exec((restRect) => {
-                if (restRect.length > 0 && restRect[0] != null) {
+                if (Array.isArray(restRect) && restRect.length > 0 && restRect[0] != null) {
                     that.setData({
                         top: restRect[0].top - 16
                     })
@@ -59,7 +59,7 @@ Component({
                 var logged = (userData.account == 'registered') ? true : false
                 if (logged) {
                     getApp<IAppOption>().navigate2({
-                        url: '/subpackage/messages/message?uid=' + that.data.user.uid
+                        url: '/subpackage/messages/message?uid=' + (that.data.user?.uid || '')
                     })
                 } else {
                     this.setData({
@@ -70,15 +70,15 @@ Component({
         },
         shop() {
             var that = this
-            if (that.data.user.hasShop) {
+            if (that.data.user && that.data.user.hasShop) {
                 getApp<IAppOption>().navigate2({
-                    url: '/subpackage_admin/account/shop?id=' + that.data.user.uid
+                    url: '/subpackage_admin/account/shop?id=' + (that.data.user?.uid || '')
                 })
             }
         },
         content() {
             getApp<IAppOption>().navigate2({
-                url: '/subpackage_admin/account/content?content=content&id=' + this.data.user.uid
+                url: '/subpackage_admin/account/content?content=content&id=' + (this.data.user?.uid || '')
             })
         },
         editGroups(a) {
@@ -89,10 +89,13 @@ Component({
             var value = !a.currentTarget.dataset.value
 
             that.selectGroup(id, value)
-            user.saveGroups(that.data.user.uid, that.data.user.groups)
+            if (that.data.user && Array.isArray(that.data.user.groups)) {
+                user.saveGroups(that.data.user.uid, that.data.user.groups)
+            }
         },
         selectGroup(id, t) {
             var that = this
+            if (!(that.data.user && Array.isArray(that.data.user.groups))) return
             that.data.user.groups.forEach((v, i) => {
                 if (v.id == id) {
                     that.data.user.groups[i].in = t

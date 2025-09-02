@@ -1,3 +1,4 @@
+<wxs src="/utils/helpers.wxs" module="helpers" />
 <view class="cu-card dynamic {{border?'margin':'marginT'}} {{art.medias.length > 0 ? 'roundcorner':''}}" bindtap="click">
     <view class="image" wx:if="{{art.medias.length > 0}}">
         <swiper class="screen-swiper  square-dot" indicator-dots="true" indicator-color="#fff" indicator-active-color="#ccc">
@@ -10,7 +11,7 @@
     <view class="cu-list menu-avatar comment">
         <view class="cu-item">
             <view class="content">
-                <user catchtap user="{{art.user}}"></user>
+                <user catchtap user="{{helpers.safeObject(art.user)}}"></user>
                 <van-divider />
                 <view class="text-grey text-content margin-top-sm" wx:if="{{index}}">
                     {{art.titleListing}}
@@ -26,7 +27,7 @@
                 </view>
                 <view class="padding-left text-sm margin-left-xl" style="position: relative;" wx:for="{{art.replies}}" wx:key="id">
                     <view class="margin-top-sm padding-sm repliesRound bg-gray ">
-                        <user catchtap user="{{item.user}}" class="bg-white"></user>
+                        <user catchtap user="{{helpers.safeObject(item.user)}}" class="bg-white"></user>
                         {{item.text}}
                         <view class="text-xl flex text-left solid-top padding-top">
                             <button class="bg-green cuIcon-roundcheck " wx:if="{{item.status == 0 && art.isAdmin}}" catchtap="moderationReply" data-id="{{item.id}}"></button>

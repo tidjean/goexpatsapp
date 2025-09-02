@@ -10,6 +10,7 @@ Component({
     properties: {
         gal: {
             type: Object,
+            // optionalTypes removed to avoid runtime type errors in WeChat engine
             value: {},
             observer: 'changeGal'
         },
@@ -41,44 +42,46 @@ Component({
             var that = this
 
             var pages = getCurrentPages()
-            that.data.gal.url = pages[pages.length - 1].route
+            // ensure gal is an object before mutation
+            const gal: any = (that.data.gal && typeof that.data.gal === 'object') ? that.data.gal : {}
+            gal.url = pages[pages.length - 1].route
 
             getApp<IAppOption>().callApi({
                 url: 'gallery/clicked/',
                 method: "POST",
-                data: that.data.gal
+                data: gal
             })
 
-            if (this.data.gal.appid) {
+            if ((gal as any).appid) {
                 var p: any = {
-                    appId: this.data.gal.appid,
+                    appId: (gal as any).appid,
                 }
-                if (this.data.gal.link != '' && this.data.gal.link != null) {
-                    p.path = this.data.gal.link
+                if ((gal as any).link != '' && (gal as any).link != null) {
+                    p.path = (gal as any).link
                 }
                 wx.navigateToMiniProgram(p)
-            } else {
+            } else if ((gal as any).link) {
                 getApp<IAppOption>().navigate2({
-                    url: this.data.gal.link
+                    url: (gal as any).link
                 })
             }
         },
         changeImg(v) {
             var that = this
-            that.data.gal.media = v
+            // guard in case gal isn't an object yet
+            const gal = (that.data.gal && typeof that.data.gal === 'object') ? that.data.gal : {}
+            ;(gal as any).media = v
             that.setData({
-                gal: that.data.gal
+                gal
             })
         },
         changeGal(v) {
-            var that = this
-            // Handle null or undefined values
-            if (v == null || v == undefined || typeof v !== 'object') {
+            // Handle null or primitive values: coerce to object
+            if (v == null || typeof v !== 'object') {
                 v = {}
             }
-            that.data.gal = v
-            that.setData({
-                gal: that.data.gal
+            this.setData({
+                gal: v
             })
         },
         adminGal() {
@@ -86,7 +89,7 @@ Component({
             userService.getUser(userData => {
                 if (userData.isAdmin) {
                     getApp<IAppOption>().navigate2({
-                        url: "/subpackage_admin/banners/banner?id=" + that.data.gal.id
+                        url: "/subpackage_admin/banners/banner?id=" + (that.data.gal && (that.data.gal as any).id || '')
                     })
                 }
             })
@@ -98,7 +101,6 @@ Component({
         },
     },
     ready() {
-        var app = getApp()
         var that = this
         if (!that.data.exemple) {
             var pages = getCurrentPages()
@@ -107,8 +109,12 @@ Component({
             getApp<IAppOption>().callApi({
                 url: 'gallery/get/?url=' + url,
                 success(res) {
+                    // Ensure an object is provided to the property to satisfy the framework
+                    const obj = res && res.data && typeof res.data.obj === 'object' && res.data.obj !== null
+                        ? res.data.obj
+                        : {}
                     that.setData({
-                        gal: res.data.obj
+                        gal: obj
                     })
                 }
             })

@@ -1,7 +1,8 @@
+<wxs src="/utils/helpers.wxs" module="helpers" />
 <view class="container">
     <view class="bg-white margin-lr">
         <view class="padding-top padding-left">
-            <user catchtap user="{{user}}"></user>
+            <user catchtap user="{{helpers.safeObject(user)}}"></user>
         </view>
         <!-- <van-divider wx:if="{{user.isAdmin}}" />
         <view wx:if="{{user.isAdmin}}" class="bg-white justify-start ">

@@ -183,8 +183,17 @@
                 </view>
             </view>
             <view class="separator"></view>
-            <view class="cu-load bg-grey loadingFeed">
+            
+            <!-- Loading more indicator -->
+            <view class="cu-load bg-grey loadingFeed" wx:if="{{loadingMore}}">
                 <image src='/pictures/loader2.svg' class='eventLoading' mode='aspectFit'></image>
+            </view>
+            
+            <!-- No more data indicator -->
+            <view class="cu-load bg-grey text-center padding" wx:elif="{{!hasMoreData && feed.length > 0}}">
+                <view class="text-gray text-sm">
+                    No more content
+                </view>
             </view>
         </view>
     </view>

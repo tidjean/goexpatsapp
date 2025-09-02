@@ -23,6 +23,9 @@ interface IndexData {
   nbTickets: number;
   nbArticle: number;
   groupsUrl: string;
+  currentPage: number;
+  hasMoreData: boolean;
+  loadingMore: boolean;
 }
 
 Page({
@@ -44,7 +47,10 @@ Page({
     newCityD: '',
     nbTickets: 0,
     nbArticle: 0,
-    groupsUrl: ''
+    groupsUrl: '',
+    currentPage: 0,
+    hasMoreData: true,
+    loadingMore: false
   },
 
   onLoad() {
@@ -69,6 +75,11 @@ Page({
     this.loadData().then(() => {
       wx.stopPullDownRefresh();
     });
+  },
+
+  onReachBottom() {
+    // Load more data when reaching the bottom of the page
+    this.loadMoreData();
   },
 
   initPage() {
@@ -98,10 +109,21 @@ Page({
   },
 
   async loadData() {
-    this.setData({ loading: true });
+    this.setData({ 
+      loading: true,
+      currentPage: 0,
+      hasMoreData: true
+    });
+    
     try {
-      const listings = await apiService.getContentFeed();
-      this.setData({ feed: listings.obj || listings });
+      const response = await apiService.getContentFeed(0, 20);
+      const listings = response.obj || response || [];
+      
+      this.setData({ 
+        feed: listings,
+        currentPage: 0,
+        hasMoreData: listings.length >= 20
+      });
     } catch (error) {
       console.error('Error loading data:', error);
       wx.showToast({
@@ -113,25 +135,52 @@ Page({
     }
   },
 
+  async loadMoreData() {
+    if (this.data.loadingMore || !this.data.hasMoreData) {
+      return;
+    }
+
+    this.setData({ loadingMore: true });
+    
+    try {
+      const nextPage = this.data.currentPage + 1;
+      const response = await apiService.getContentFeed(nextPage, 20);
+      const newListings = response.obj || response || [];
+      
+      if (newListings.length > 0) {
+        const updatedFeed = [...this.data.feed, ...newListings];
+        this.setData({
+          feed: updatedFeed,
+          currentPage: nextPage,
+          hasMoreData: newListings.length >= 20
+        });
+      } else {
+        this.setData({ hasMoreData: false });
+      }
+    } catch (error) {
+      console.error('Error loading more data:', error);
+      wx.showToast({
+        title: 'Erreur de chargement',
+        icon: 'none',
+        duration: 2000
+      });
+    } finally {
+      this.setData({ loadingMore: false });
+    }
+  },
+
   async loadCities() {
     try {
       const response = await apiService.getCities();
-      console.log('Cities API response type:', typeof response);
-      console.log('Cities API response:', response);
-      console.log('Is response an array?', Array.isArray(response));
       
       // Vérifier la structure de la réponse de l'API
       let citiesData = response;
       if (response && response.success && response.obj) {
         citiesData = response.obj;
-        console.log('Using response.obj:', citiesData);
       } else if (response && Array.isArray(response)) {
         citiesData = response;
-        console.log('Using response directly as array:', citiesData);
       } else {
         // Si la réponse n'est pas dans le format attendu, utiliser des villes par défaut
-        console.warn('Unexpected cities response format, using default cities');
-        console.log('Response was:', response);
         citiesData = this.getDefaultCities();
       }
       
@@ -234,7 +283,9 @@ Page({
     this.setData({
       appTitle: app.displayName || app.official_account,
       selectedCity: app.api,
-      showAppsB: false
+      showAppsB: false,
+      currentPage: 0,
+      hasMoreData: true
     });
 
     // Changer l'API dans l'app

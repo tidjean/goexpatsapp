@@ -1,3 +1,4 @@
+<wxs src="/utils/helpers.wxs" module="helpers" />
 <cu-custom isCustom bgColor="bg-blue"></cu-custom>
 <loading show="{{showLoading}}"></loading>
 <view class="margin-bottom">
@@ -32,7 +33,7 @@
         <bulle>
             <input-go placeholder="{{ln.PROMO_INPUT_TITLE}}" value="{{promo.title}}" bind:change="inputChange" data-field="title" mandatory></input-go>
             <view class="cu-form-group" wx:if="{{promo.id > 0}}">
-                <user user="{{promo.userInfos}}"></user>
+                <user user="{{helpers.safeObject(promo.userInfos)}}"></user>
                 <button class="cu-btn bg-blue shadow cuIcon-search" bindtap="ShowsearchUser">
                     <ln key="COMMON_CHANGE_OWNER"></ln>
                 </button>
@@ -113,7 +114,7 @@
                 <ln key="TICKET_DEL_STAFF"></ln>
             </view>
             <view class="cu-item" wx:for="{{promo.employes}}" wx:key="id" wx:for-item="userc">
-                <user user="{{userc}}" catchtap="removeUser" data-id="{{userc.id}}"></user>
+                <user user="{{helpers.safeObject(userc)}}" catchtap="removeUser" data-id="{{userc.id}}"></user>
             </view>
         </view>
     </bulle>

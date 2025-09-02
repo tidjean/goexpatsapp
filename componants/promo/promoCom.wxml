@@ -1,3 +1,4 @@
+<wxs src="/utils/helpers.wxs" module="helpers" />
 <view class="bg-white margin-bottom" style="position: relative;">
     <image mode="aspectFill" class="promoImage" src="{{promo.image}}"></image>
     <view class="cu-tag bg-purple tagPromo" wx:if="{{promo.quantity > 0 && promo.left < 6}}">
@@ -11,7 +12,7 @@
         </navigator>
     </view>
     <view class="padding-left solid-top margin-bottom padding-top display-inline-block">
-        <user catchtap user="{{promo.userInfos}}"></user>
+    <user catchtap user="{{helpers.safeObject(promo.userInfos)}}"></user>
     </view>
     <view class="solid-top flex flex-wrap padding-tb">
         <view class="basis-xl padding-left">
@@ -95,7 +96,7 @@
             </view>
             <view class="solid-top bg-white margin-top padding justify-start">
                 <view class="display-inline-block">
-                    <user catchtap user="{{promo.userInfos}}"></user>
+                    <user catchtap user="{{helpers.safeObject(promo.userInfos)}}"></user>
                 </view>
                 <navigator url="/subpackage/messages/message?uid={{promo.user}}" class="display-inline-block">
                     <button class="cu-btn bg-green cuIcon-messagefill round margin-left margin-right">
@@ -109,7 +110,7 @@
         <view slot="content">
             <view class="cu-list menu">
                 <view class="cu-item justify-start" wx:for="{{promo.uses}}" wx:key="id">
-                    <user catchtap user="{{item.user}}"></user>
+                    <user catchtap user="{{helpers.safeObject(item.user)}}"></user>
                     <view class="padding-tb">
                         <view class="cu-tag round bg-{{item.color}}" wx:if="{{item.transaction}}">
                             {{item.statusLetter}}

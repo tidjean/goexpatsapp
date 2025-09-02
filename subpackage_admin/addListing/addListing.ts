@@ -784,10 +784,33 @@ Page({
     handleLocationChange(e: any) {
         const data = e.detail;
         if (data && data.value) {
+            console.log('Location change received:', data.value);
+            
             // Fusionner les données de localisation directement dans this.data.s
             Object.assign(this.data.s, data.value);
 
+            // Si des coordonnées sont dans data.value.location, les extraire vers le niveau racine
+            if (data.value.location && 
+                typeof data.value.location.jr_latitude === 'number' && 
+                typeof data.value.location.jr_longitude === 'number') {
+                
+                this.data.s.jr_latitude = data.value.location.jr_latitude;
+                this.data.s.jr_longitude = data.value.location.jr_longitude;
+                
+                console.log('Updated coordinates:', this.data.s.jr_latitude, this.data.s.jr_longitude);
+                
+                // Mettre à jour la carte avec les nouvelles coordonnées
+                this.setData({
+                    map: {
+                        lat: this.data.s.jr_latitude,
+                        long: this.data.s.jr_longitude,
+                        scale: 18
+                    }
+                });
+            }
+
             this.setData({ s: this.data.s });
+            this.syncToStorage();
 
             // Synchroniser les composants de la page principale si on n'est pas en modal
             if (!this.data.displayModalForm) {

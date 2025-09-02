@@ -1,3 +1,4 @@
+<wxs src="/utils/helpers.wxs" module="helpers" />
 <cu-custom isCustom bgColor="bg-blue"></cu-custom>
 <menu></menu>
 <login display="{{login}}" content="LOGIN_ACCESS_WALLET" />
@@ -28,7 +29,7 @@
                 </text>
             </view>
             <view class="cu-item">
-                <user user="{{ticket.contact.owner}}"></user>
+                <user user="{{helpers.safeObject(ticket.contact.owner)}}"></user>
             </view>
             <view class="cu-item" wx:if="{{isAdmin}}">
                 <button class="cu-btn bg-blue shadow" bindtap="ShowsearchUser" wx:if="{{isAdmin}}">
@@ -117,7 +118,7 @@
                 <ln key="TICKET_DEL_STAFF"></ln>
             </view>
             <view class="cu-item" wx:for="{{ticket.listUser}}" wx:key="*this" wx:for-item="userc">
-                <user user="{{userc}}" catchtap="removeUser" data-id="{{userc.id}}"></user>
+                <user user="{{helpers.safeObject(userc)}}" catchtap="removeUser" data-id="{{userc.id}}"></user>
             </view>
         </view>
     </bulle>
@@ -150,7 +151,7 @@
             <view class="cu-item shadow">
                 <view class="title">
                     <view class="">
-                        <user user="{{item.user}}"></user>
+                        <user user="{{helpers.safeObject(item.user)}}"></user>
                         NB: {{item.quantity}}
                         <ln wx:if="{{item.status == -3}}" class="cu-tag round bg-red" key="TICKET_REFOUNDED"></ln>
                         <ln wx:if="{{item.paid == 1}}" class="cu-tag round bg-green" key="TICKET_PAID"></ln>
