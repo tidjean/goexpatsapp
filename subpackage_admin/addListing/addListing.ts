@@ -205,6 +205,9 @@ Page({
         })
     },
     afterFirstStep(val: string) {
+        // Synchroniser les données avant navigation
+        this.syncToStorage();
+        
         switch (val) {
             case 'place':
                 app.navigate2({
