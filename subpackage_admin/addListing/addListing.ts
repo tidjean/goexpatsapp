@@ -799,6 +799,8 @@ Page({
 
     handleLocationChange(e: any) {
         const data = e.detail;
+        console.log('AddListing handleLocationChange called with:', data);
+        
         if (data && data.value) {
             console.log('Location change received:', data.value);
             
@@ -825,6 +827,7 @@ Page({
                 });
             }
 
+            console.log('Final s object after location change:', JSON.stringify(this.data.s));
             this.setData({ s: this.data.s });
             this.syncToStorage();
 

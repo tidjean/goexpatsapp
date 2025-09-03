@@ -109,6 +109,8 @@ Component({
             let delivery = false;
             let physicalStore = false;
             
+            console.log('LocationField updateLocationState called with data:', data);
+            
             if (data.jr_status && Array.isArray(data.jr_status)) {
                 delivery = data.jr_status.includes('online-service-delivery');
                 physicalStore = data.jr_status.includes('physical-store');
@@ -116,6 +118,9 @@ Component({
             
             // Les propriétés sont maintenant passées depuis le parent
             // Pas besoin de setData ici car ce sont des properties
+            
+            // Déclencher le changement pour notifier le parent des modifications
+            this.triggerChange();
         },
         
         // Gérer le changement des switches de localisation
@@ -295,20 +300,35 @@ Component({
             const currentDataString = JSON.stringify(this.data.locationData);
             const lastDataString = JSON.stringify(this.data.lastSentData);
             
+            console.log('LocationField triggerChange called');
+            console.log('Current data:', currentDataString);
+            console.log('Last sent data:', lastDataString);
+            console.log('Data changed:', currentDataString !== lastDataString);
+            
             if (currentDataString !== lastDataString) {
                 this.setData({
                     lastSentData: JSON.parse(currentDataString) // Deep copy
                 });
                 
+                console.log('Triggering location change event with:', this.data.locationData);
                 this.triggerEvent('change', {
                     field: 'location',
                     value: this.data.locationData
                 });
+            } else {
+                console.log('LocationField: No change detected, event not triggered');
             }
         }
     },
     
     ready() {
+        console.log('LocationField ready, initializing with value:', this.properties.value);
+        
+        // Initialiser lastSentData pour éviter les problèmes de comparaison
+        this.setData({
+            lastSentData: {}
+        });
+        
         // Initialiser l'état au chargement du composant
         this.updateLocationState();
         
