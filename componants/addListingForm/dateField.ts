@@ -49,7 +49,8 @@ Component({
         eventDate: '',
         startTime: '',
         endTime: '',
-        showCalendar: false
+        showCalendar: false,
+        calendarType: 'single'
     },
 
     methods: {
@@ -58,6 +59,11 @@ Component({
             const data = this.data.dateData;
             const s = this.data.s as EventDef;
             const eventType = s.jr_multidayevent || 'single';
+            
+            // Mettre à jour le type de calendrier
+            this.setData({
+                calendarType: eventType
+            });
             
             let eventDate = '';
             let startTime = '';
@@ -288,7 +294,7 @@ Component({
     },
 
     ready() {
-        // Initialiser les valeurs affichées au chargement
+        console.log('DateField ready, initializing calendar type');
         this.updateDisplayValues();
     }
 });
