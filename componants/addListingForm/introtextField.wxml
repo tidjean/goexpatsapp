@@ -30,7 +30,7 @@
         <editor id="editor" class="ql-container" showImgSize showImgToolbar showImgResize
             bindstatuschange="onStatusChange" bindready="onEditorReady" bindinput="changeDescHTML">
         </editor>
-        <label wx:if="{{!s.introtext}}" class="placeholder mandatoryField">
+        <label wx:if="{{!s.introtext || !typing}}" class="placeholder mandatoryField">
             {{ln.ADDLISTING_CONTENT}}
         </label>
     </view>

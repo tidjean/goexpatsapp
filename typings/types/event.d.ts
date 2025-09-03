@@ -3,6 +3,8 @@ interface EventDef {
     id: number,
     jr_multidayevent: string,
     jr_eventday: string,
+    jr_timestart: string,
+    jr_timeend: string,
     jr_day2: string,
     jr_day3: string,
     jr_repeatingdays: string,

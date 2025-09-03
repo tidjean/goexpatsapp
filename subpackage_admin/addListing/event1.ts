@@ -93,7 +93,17 @@ Page({
     /**
      * Lifecycle function--Called when page show
      */
-    onShow() { },
+    onShow() { 
+        console.log('Event1 - onShow called');
+        const dataPost = wx.getStorageSync('dataPost');
+        const medias = wx.getStorageSync('medias');
+        console.log('Event1 - Storage dataPost:', JSON.stringify(dataPost));
+        console.log('Event1 - Storage medias:', medias);
+        console.log('Event1 - Date fields check:');
+        console.log('  jr_eventday:', dataPost?.jr_eventday);
+        console.log('  jr_timestart:', dataPost?.jr_timestart);
+        console.log('  jr_timeend:', dataPost?.jr_timeend);
+    },
 
     /**
      * Lifecycle function--Called when page hide

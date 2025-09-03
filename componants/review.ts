@@ -238,7 +238,7 @@ Component({
     ready() {
         var that = this
         userService.getUser(function (userData) {
-            if (typeof that.data.art != 'undefined') {
+            if (that.data.art && typeof that.data.art === 'object') {
                 that.data.art.isAdmin = userData.isAdmin
                 that.setData({
                     art: that.data.art

@@ -2,11 +2,12 @@
     <radio-group class="block" bindchange="onTypeChange">
         <view class="cu-form-group">
             <radio 
-            class="radio blue" 
+            class="radio blue"  
+            color="#cccccc"
             value="single" 
             checked="{{selectedType == 'single'}}" 
             />
-            <view class="cu-form-label" data-value="single" catchtap="onTypeChangeLabel">
+            <view class="cu-form-label">
                 <ln key="ADDLISTING_ONETIME_EVENT"></ln>
             </view>
         </view>
@@ -14,9 +15,10 @@
             <radio 
                 class="radio blue" 
                 value="multiple" 
+                color="#cccccc"
                 checked="{{selectedType == 'multiple'}}" 
             />
-            <view class="cu-form-label" data-value="multiple" catchtap="onTypeChangeLabel">
+            <view class="cu-form-label">
                 <ln key="ADDLISTING_REPEATING_EVENT"></ln>
             </view>
         </view>
@@ -26,7 +28,7 @@
                 value="range" 
                 checked="{{selectedType == 'range'}}" 
             />
-            <view class="cu-form-label" data-value="range" catchtap="onTypeChangeLabel">
+            <view class="cu-form-label">
                 <ln key="ADDLISTING_ONGOIN_EVENT"></ln>
             </view>
         </view>

@@ -4,6 +4,7 @@ import * as placeService from '../../services/placeService';
 import * as classifiedService from '../../services/classifiedService';
 import * as reviewService from '../../services/reviewService';
 import * as articleService from '../../services/articleService';
+import * as mediaService from '../../services/mediaService';
 
 const app = getApp<IAppOption>()
 const l = require('../../services/languageService.js')
@@ -144,34 +145,46 @@ Page({
                 })
             } else {
                 if (type == 'event') {
-                    s.jr_eventday = s.jr_eventday.replace(/\//g, '-')
-                    switch (s.jr_multidayevent) {
-                        case 'no':
-                            s.jr_day2 = ''
-                            s.jr_timestart2 = ''
-                            s.jr_timeend2 = ''
-                            s.jr_day3 = ''
-                            s.jr_timestart3 = ''
-                            s.jr_timeend3 = ''
-                            s.jr_repeatingdays = ''
+                    console.log('Post Event - Data before processing:', JSON.stringify(this.data.s));
+                    if (this.data.s.jr_eventday) {
+                        this.data.s.jr_eventday = this.data.s.jr_eventday.replace(/\//g, '-')
+                    }
+                    console.log('Post Event - jr_multidayevent:', this.data.s.jr_multidayevent);
+                    switch (this.data.s.jr_multidayevent) {
+                        case 'single':
+                            this.data.s.jr_day2 = ''
+                            this.data.s.jr_timestart2 = ''
+                            this.data.s.jr_timeend2 = ''
+                            this.data.s.jr_day3 = ''
+                            this.data.s.jr_timestart3 = ''
+                            this.data.s.jr_timeend3 = ''
+                            this.data.s.jr_repeatingdays = ''
                             break;
-                        case 'yes':
-                            s.jr_day2 = s.jr_day2.replace(/\//g, '-')
-                            s.jr_day3 = s.jr_day3.replace(/\//g, '-')
-                            s.jr_repeatingdays = ''
+                        case 'multiple':
+                            if (this.data.s.jr_day2) this.data.s.jr_day2 = this.data.s.jr_day2.replace(/\//g, '-')
+                            if (this.data.s.jr_day3) this.data.s.jr_day3 = this.data.s.jr_day3.replace(/\//g, '-')
+                            this.data.s.jr_repeatingdays = ''
                             break;
-                        case 'repeat':
-                            s.jr_day2 = ''
-                            s.jr_timestart2 = ''
-                            s.jr_timeend2 = ''
-                            s.jr_day3 = ''
-                            s.jr_timestart3 = ''
-                            s.jr_timeend3 = ''
-                            s.jr_repeatingdays = s.jr_repeatingdays.replace(/\//g, '-')
+                        case 'range':
+                            this.data.s.jr_day2 = ''
+                            this.data.s.jr_timestart2 = ''
+                            this.data.s.jr_timeend2 = ''
+                            this.data.s.jr_day3 = ''
+                            this.data.s.jr_timestart3 = ''
+                            this.data.s.jr_timeend3 = ''
+                            if (this.data.s.jr_repeatingdays) this.data.s.jr_repeatingdays = this.data.s.jr_repeatingdays.replace(/\//g, '-')
                             break;
                         default:
                             break;
                     }
+                    console.log('Post Event - Data after processing:', JSON.stringify(this.data.s));
+                    console.log('Post Event - Medias:', this.data.medias);
+                    
+                    // Mettre à jour s avec les données modifiées
+                    s = this.data.s;
+                    // Sauvegarder les données et médias avant navigation
+                    wx.setStorageSync('dataPost', s);
+                    wx.setStorageSync('medias', this.data.medias);
                 }
                 //ask type of content
                 that.afterFirstStep(type)
@@ -921,15 +934,34 @@ Page({
         if (data && typeof data.value !== 'undefined') {
             console.log('Event type change received:', data.value);
             (this.data.s as EventDef).jr_multidayevent = data.value;
+            this.setData({ s: this.data.s }); // Ajouter setData pour mettre à jour l'affichage
             this.syncToStorage();
         }
     },
 
     handleDateChange(e: any) {
+        console.log('handleDateChange called with:', e.detail);
         const data = e.detail;
         if (data && data.field && typeof data.value !== 'undefined') {
             console.log('Date change received:', data.field, data.value);
-            this.data.s[data.field] = data.value;
+            
+            if (data.field === 'dateFields') {
+                // Traitement spécial pour les champs de date multiples
+                const dateValues = data.value;
+                Object.keys(dateValues).forEach(key => {
+                    if (dateValues[key] !== '') {
+                        this.data.s[key] = dateValues[key];
+                        console.log('Updated', key, 'to', dateValues[key]);
+                    }
+                });
+            } else {
+                // Traitement normal pour un champ individuel
+                this.data.s[data.field] = data.value;
+                console.log('Updated', data.field, 'to', data.value);
+            }
+            
+            console.log('Final s object:', JSON.stringify(this.data.s));
+            this.setData({ s: this.data.s });
             this.syncToStorage();
         }
     },
@@ -954,15 +986,6 @@ Page({
     },
 
     //EVENT
-    changeDayEventType(e: WechatMiniprogram.RadioGroupChange) {
-        var value = e.detail.value
-        var s = wx.getStorageSync('dataPost')
-        s.jr_multidayevent = value
-        wx.setStorageSync('dataPost', s)
-        this.setData({
-            s
-        })
-    },
     onConfirmCalendar(e: any) {
         var that = this
         var date = e.detail
@@ -1008,7 +1031,7 @@ Page({
                 }
                 break;
             case 'range':
-                if (date.lenth < 2) {
+                if (date.length < 2) {
                     app.showModal({
                         confirmText: 'MODAL_OK',
                         content: 'CALENDAR_CHOOSE_START_AND_END',
@@ -1033,49 +1056,49 @@ Page({
         wx.setStorageSync('dataPost', s)
     },
     openCalendar() {
-        // var that = this
-        // var defaultDate: Array<number> | number;
-        // var s = that.data.s as EventDef
-        // app.loading()
-        // if (s.jr_eventday) {
-        //     defaultDate = []
-        //     var d1 = new Date(s.jr_eventday.replace(/\-/g, '/'))
+        var that = this
+        var defaultDate: Array<number> | number;
+        var s = that.data.s as EventDef
+        app.loading()
+        if (s.jr_eventday) {
+            defaultDate = []
+            var d1 = new Date(s.jr_eventday.replace(/\-/g, '/'))
 
-        //     if (s.jr_multidayevent == 'single') {
-        //         defaultDate = [d1.getTime()]
-        //     } else if (s.jr_multidayevent == 'multiple') {
-        //         defaultDate.push(d1.getTime())
-        //         if (s.jr_day2) {
-        //             var d2 = new Date(s.jr_day2.replace(/\-/g, '/'))
-        //             defaultDate.push(d2.getTime())
-        //         }
-        //         if (s.jr_day3) {
-        //             var d3 = new Date(s.jr_day3.replace(/\-/g, '/'))
-        //             defaultDate.push(d3.getTime())
-        //         }
-        //     } else if (s.jr_multidayevent == 'range') {
-        //         defaultDate.push(d1.getTime())
-        //         if (s.jr_repeatingdays) {
-        //             var d4 = new Date(s.jr_repeatingdays.replace(/\-/g, '/'))
-        //             defaultDate.push(d4.getTime())
-        //         } else {
-        //             var d4 = new Date()
-        //             defaultDate.push(d4.getTime())
-        //         }
-        //     }
-        // } else {
-        //     var d = new Date()
-        //     if (s.jr_multidayevent == 'single') {
-        //         defaultDate = d.getTime()
-        //     } else {
-        //         defaultDate = [d.getTime()]
-        //     }
-        // }
-        // that.setData({
-        //     showCalendar: true,
-        //     defaultDate
-        // })
-        // app.loading(false)
+            if (s.jr_multidayevent == 'single') {
+                defaultDate = [d1.getTime()]
+            } else if (s.jr_multidayevent == 'multiple') {
+                defaultDate.push(d1.getTime())
+                if (s.jr_day2) {
+                    var d2 = new Date(s.jr_day2.replace(/\-/g, '/'))
+                    defaultDate.push(d2.getTime())
+                }
+                if (s.jr_day3) {
+                    var d3 = new Date(s.jr_day3.replace(/\-/g, '/'))
+                    defaultDate.push(d3.getTime())
+                }
+            } else if (s.jr_multidayevent == 'range') {
+                defaultDate.push(d1.getTime())
+                if (s.jr_repeatingdays) {
+                    var d4 = new Date(s.jr_repeatingdays.replace(/\-/g, '/'))
+                    defaultDate.push(d4.getTime())
+                } else {
+                    var d4 = new Date()
+                    defaultDate.push(d4.getTime())
+                }
+            }
+        } else {
+            var d = new Date()
+            if (s.jr_multidayevent == 'single') {
+                defaultDate = [d.getTime()]
+            } else {
+                defaultDate = [d.getTime()]
+            }
+        }
+        that.setData({
+            showCalendar: true,
+            defaultDate
+        })
+        app.loading(false)
     },
 
     bindchangeStars(e: any) {
@@ -1473,9 +1496,17 @@ Page({
                             break;
                         case 'event':
                             s = {} as EventDef;
-                            if ((s as EventDef).jr_multidayevent !== undefined) {
-                                (s as EventDef).jr_multidayevent = 'single';
-                            }
+                            // Initialiser avec les valeurs par défaut
+                            (s as EventDef).jr_multidayevent = 'single';
+                            (s as EventDef).jr_eventday = '';
+                            (s as EventDef).jr_timestart = '';
+                            (s as EventDef).jr_timeend = '';
+                            (s as EventDef).jr_day2 = '';
+                            (s as EventDef).jr_day3 = '';
+                            (s as EventDef).jr_repeatingdays = '';
+                            
+                            console.log('Event initialized with default values:', s);
+                            
                             that.setData({
                                 displayModalForm: true,
                                 displayContent: true
@@ -1633,7 +1664,24 @@ Page({
      * 生命周期函数--监听页面显示
      */
     onShow() {
-
+        // Récupérer les données depuis le storage quand on revient sur la page
+        const storedData = wx.getStorageSync('dataPost');
+        const storedMedias = wx.getStorageSync('medias') || [];
+        
+        if (storedData && Object.keys(storedData).length > 0) {
+            this.setData({
+                s: storedData
+            });
+        }
+        
+        if (storedMedias.length > 0) {
+            this.setData({
+                medias: storedMedias
+            });
+        }
+        
+        console.log('onShow - Recovered data:', storedData);
+        console.log('onShow - Recovered medias:', storedMedias);
     },
 
     /**
@@ -1795,17 +1843,9 @@ Page({
         this.setData({ saving: true });
 
        if (currentField.field === 'photo') {
-            // Étape photos : envoyer les photos à l'API
-            if (this.data.medias && this.data.medias.length > 0) {
-                this.setData({
-                    saving: true
-                });
-                this.uploadPhotos(() => {
-                    that.proceedToNextStep();
-                });
-            } else {
-                that.proceedToNextStep();
-            }
+            // Étape photos : les photos sont maintenant gérées par le composant photoField
+            // Passer directement à l'étape suivante
+            that.proceedToNextStep();
         } else {
             // Première étape : créer le listing de base
             let data = this.data.s
@@ -1897,65 +1937,15 @@ Page({
         }, 50);
     },
 
-    // Fonction pour envoyer les photos à l'API
-    uploadPhotos(callback: () => void) {
-        let that = this;
-        let uploadedCount = 0;
-        let totalPhotos = this.data.medias.length;
+    // Nouveaux handlers pour le composant photoField
+    handlePhotoUploaded(e: any) {
+        console.log('Photos uploadées depuis le composant:', e.detail);
+        // Les photos sont automatiquement gérées par le composant
+        // Optionnel: rafraîchir les médias depuis le serveur
+    },
 
-        if (totalPhotos === 0) {
-            callback();
-            return;
-        }
-
-        this.data.medias.forEach((media: any, index: number) => {
-            // Utiliser l'API d'upload de photos existante
-            wx.uploadFile({
-                url: `${wx.getStorageSync('api').url}/upload/media`,
-                filePath: media.src, // Utiliser media.src comme dans addMedia()
-                name: 'file',
-                formData: {
-                    'listing_id': that.data.s.id.toString(),
-                    'type': that.data.type,
-                    'order': index.toString(),
-                    'media_type': media.type || 'image'
-                },
-                header: {
-                    'Authorization': `Bearer ${wx.getStorageSync('token')}`
-                },
-                success: (res) => {
-                    uploadedCount++;
-                    
-                    try {
-                        const responseData = JSON.parse(res.data);
-                        if (responseData.success) {
-                            // Mettre à jour le média avec l'URL du serveur si disponible
-                            if (responseData.url) {
-                                that.data.medias[index].serverUrl = responseData.url;
-                            }
-                        }
-                    } catch (e) {
-                        console.log('Réponse serveur non JSON:', res.data);
-                    }
-                    
-                    if (uploadedCount === totalPhotos) {
-                        // Mettre à jour le storage avec les URLs serveur
-                        wx.setStorageSync('medias', that.data.medias);
-                        that.setData({
-                            medias: that.data.medias
-                        });
-                        callback();
-                    }
-                },
-                fail: (error) => {
-                    console.error(`Erreur envoi photo ${index + 1}:`, error);
-                    uploadedCount++;
-                    
-                    if (uploadedCount === totalPhotos) {
-                        callback();
-                    }
-                }
-            });
-        });
+    handlePhotoDeleted(e: any) {
+        console.log('Photo supprimée depuis le composant:', e.detail);
+        // La photo a été supprimée du serveur par le composant
     }
 })

@@ -13,129 +13,23 @@ Page({
         lid: 0,
         rid: 0
     },
-    order(e: WechatMiniprogram.Touch) {
-        var that = this
-        var order = e.currentTarget.dataset.order
-        var id = e.currentTarget.dataset.id
-        var newOrder = e.detail.value
-        var media1, media2;
-
-        for (var i = 0; i < that.data.medias.length; i++) {
-            if (that.data.medias[i].order == newOrder) {
-                that.data.medias[i].order = order;
-                media1 = that.data.medias[i]
-            }
-        }
-        for (var i = 0; i < that.data.medias.length; i++) {
-            if (that.data.medias[i].id == id) {
-                that.data.medias[i].order = newOrder;
-                media2 = that.data.medias[i];
-            }
-        }
-        app.loading()
-
-        //set the medias list empty
-        that.setData({
-            medias: []
-        })
-
-        //send the request to switch the order
-        app.callApi({
-            url: 'media/changeOrder/',
-            data: {
-                medias: [media1, media2]
-            },
-            method: 'POST',
-            success() {
-                that.getmedias()
-            },
-            complete() {
-                app.loading(false)
-            },
-        })
-    },
+    
     getmedias() {
         var that = this
 
-        app.loading()
+        // app.loading()
 
-        app.callApi({
-            url: 'content/getGallery/?id=' + that.data.lid + '&rid=' + that.data.rid,
-            success(res: resGoexpatsApi) {
-                that.setData({
-                    medias: res.data.obj
-                })
-            },
-            complete() {
-                app.loading(false)
-            },
-        })
-    },
-    preview(e: WechatMiniprogram.Touch) {
-        var that = this
-        var urls = [];
-        for (var i = 0; i < that.data.medias.length; i++) {
-            urls.push(that.data.medias[i].url)
-        }
-        wx.previewImage({
-            current: urls[e.currentTarget.dataset.index],
-            urls: urls.filter((url): url is string => url !== undefined),
-        })
-    },
-    deletemedia(e: WechatMiniprogram.Touch) {
-        var that = this
-        var id = e.currentTarget.dataset.id
-
-        //set the medias list empty
-        that.setData({
-            medias: []
-        })
-
-        mediaService.deletedMedia(id, function () {
-            that.getmedias()
-        })
-    },
-    back() {
-        wx.navigateBack({
-            delta: 1,
-        })
-    },
-    uploadmedias() {
-        var that = this
-
-        //set the medias list empty
-        that.setData({
-            medias: []
-        })
-        app.globalData.isChoosingImage = true
-
-        wx.chooseMedia({
-            count: 9,
-            sizeType: ['original', 'compressed'],
-            mediaType: ['image', 'video'],
-            sourceType: ['album', 'camera'],
-            success(res) {
-                app.globalData.isChoosingImage = false
-
-                var medias = [] as MediaTmpDef[]
-                var mediaPaths = [] as string[]
-                res.tempFiles.forEach(file => {
-                    medias.push({
-                        type: res.type,
-                        src: file.tempFilePath
-                    })
-                    mediaPaths.push(file.tempFilePath)
-                })
-
-                //send to the server
-                mediaService.queueAddMedia(that.data.lid, that.data.rid, 'listing', mediaPaths, 0, () => {
-                    setTimeout(() => {
-                        app.loading(false)
-                        that.getmedias()
-                    }, 1000);
-                })
-            }
-        })
+        // app.callApi({
+        //     url: 'content/getGallery/?id=' + that.data.lid + '&rid=' + that.data.rid,
+        //     success(res: resGoexpatsApi) {
+        //         that.setData({
+        //             medias: res.data.obj
+        //         })
+        //     },
+        //     complete() {
+        //         app.loading(false)
+        //     },
+        // })
     },
     /**
      * Lifecycle function--Called when page load
@@ -201,5 +95,28 @@ Page({
      */
     onShareAppMessage() {
 
+    },
+
+    // Nouveaux handlers pour le composant photoField
+    handleMediaChange(e: any) {
+        const data = e.detail;
+        if (data && data.value) {
+            // Mettre à jour la liste des médias
+            this.setData({
+                medias: data.value
+            });
+        }
+    },
+
+    handlePhotoUploaded(e: any) {
+        console.log('Photos uploadées depuis le composant:', e.detail);
+        // Rafraîchir les médias depuis le serveur
+        this.getmedias();
+    },
+
+    handlePhotoDeleted(e: any) {
+        console.log('Photo supprimée depuis le composant:', e.detail);
+        // Rafraîchir les médias depuis le serveur
+        this.getmedias();
     }
 })

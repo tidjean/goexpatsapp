@@ -287,7 +287,7 @@ export class UserService {
 
       // Sinon, essayer de récupérer depuis le storage
       const userData = wx.getStorageSync('user');
-      if (userData) {
+      if (userData && typeof userData === 'object') {
         this.currentUser = userData;
         callback(userData);
         return;
@@ -309,11 +309,12 @@ export class UserService {
         lastLoginAt: new Date().toISOString()
       };
 
+      this.currentUser = defaultUser;
       callback(defaultUser);
     } catch (error) {
       console.error('Error in getUser:', error);
       // Retourner un utilisateur par défaut en cas d'erreur
-      callback({
+      const fallbackUser = {
         id: '',
         openid: '',
         nickname: 'Utilisateur',
@@ -326,7 +327,8 @@ export class UserService {
         preferences: {},
         createdAt: new Date().toISOString(),
         lastLoginAt: new Date().toISOString()
-      });
+      };
+      callback(fallbackUser);
     }
   }
 
@@ -537,7 +539,7 @@ export class UserService {
     try {
       const app = getApp<IAppOption>();
       app.callApi({
-        url: 'user/notifications/all',
+        url: 'user/getNotificationNB',
         method: 'GET',
         success: (res) => {
           if (res.data && res.data.obj) {
@@ -711,7 +713,28 @@ export const userService = new UserService();
 
 // Exports pour compatibilité
 export function getUser(callback: (user: any) => void): void {
-  userService.getUser(callback);
+  userService.getUser((user) => {
+    // Ensure we never pass null or undefined
+    if (user && typeof user === 'object') {
+      callback(user);
+    } else {
+      // Fallback to default user
+      callback({
+        id: '',
+        openid: '',
+        nickname: 'Utilisateur',
+        avatar: '',
+        city: '',
+        language: 'fr',
+        account: 'guest',
+        isAdmin: false,
+        uid: '',
+        preferences: {},
+        createdAt: new Date().toISOString(),
+        lastLoginAt: new Date().toISOString()
+      });
+    }
+  });
 }
 
 export function login(callback?: (user: any) => void): void {

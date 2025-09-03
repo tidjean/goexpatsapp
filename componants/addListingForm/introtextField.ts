@@ -26,26 +26,27 @@ Component({
             value: ''
         }
     },
+    data: {
+        typing: false,
+        inputValue: '',
+        basicEditor: false,
+        isAdmin: false,
+        editorCtx: <any>{},
+        currentEditorContent: ''
+    },
     methods: {
         handleChange(e: any) {
-            // Marquer comme étant en édition active pour l'éditeur basique aussi
+            //change the typing value
             this.setData({
-                isActivelyEditing: true
+                typing: e.detail.value !== ''
             });
-            
+
             this.triggerEvent('change', {
                 field: 'introtext',
                 value: e.detail.value,
                 originalEvent: e,
                 sourceComponentId: this.dataset.componentId || 'unknown'
             });
-            
-            // Remettre le flag à false après un délai plus long
-            setTimeout(() => {
-                this.setData({
-                    isActivelyEditing: false
-                });
-            }, 500);
         },
         editor(e: WechatMiniprogram.SwitchChange) {
             var that = this
@@ -142,7 +143,7 @@ Component({
         // Méthode pour synchroniser manuellement le contenu depuis l'extérieur
         syncContent(newContent: string, respectEditingFlag: boolean = true) {
             // Si respectEditingFlag est false, on force la synchronisation
-            if (respectEditingFlag && this.data.isActivelyEditing) {
+            if (respectEditingFlag && this.data.typing) {
                 return; // Ne pas synchroniser si ce composant est en cours d'édition
             }
             
@@ -162,7 +163,7 @@ Component({
             
             // Marquer ce composant comme étant en édition active pour une durée plus longue
             this.setData({
-                isActivelyEditing: true,
+                typing: newContent !== '',
                 currentEditorContent: newContent
             });
             
@@ -172,23 +173,7 @@ Component({
                 originalEvent: e,
                 sourceComponentId: this.dataset.componentId || 'unknown' // Identifier la source
             });
-            
-            // Remettre le flag à false après un délai plus long
-            setTimeout(() => {
-                this.setData({
-                    isActivelyEditing: false
-                });
-            }, 500); // Augmenté à 500ms
         }
-    },
-
-    data: {
-        inputValue: '',
-        basicEditor: false,
-        isAdmin: false,
-        editorCtx: <any>{},
-        currentEditorContent: '',
-        isActivelyEditing: false
     },
     ready() {
         // Récupérer l'utilisateur et vérifier s'il est admin

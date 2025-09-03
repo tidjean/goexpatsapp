@@ -86,8 +86,9 @@
                     </introtext-field>
 
                     <photo-field wx:if="{{fields[stepModal].field == 'photo'}}" value="{{medias}}" medias="{{medias}}"
-                        listingId="{{s.id}}" ln="{{ln}}" bind:change="handleMediaChange" bind:viewimage="ViewImage"
-                        bind:delimg="DelImg" bind:add="addMedia">
+                        listingId="{{s.id}}" type="{{type}}" autoUpload="{{true}}" ln="{{ln}}" 
+                        bind:change="handleMediaChange" bind:viewimage="ViewImage" bind:delimg="DelImg" 
+                        bind:add="addMedia" bind:uploaded="handlePhotoUploaded" bind:deleted="handlePhotoDeleted">
                     </photo-field>
 
                     <main-tags-field wx:if="{{fields[stepModal].field == 'tags'}}" value="{{s.jr_businesstype}}"
@@ -130,10 +131,9 @@
                         ln="{{ln}}" bind:change="handleEventTypeChange">
                     </event-type-field>
 
-                    <date-field wx:if="{{fields[stepModal].field == 'dates'}}" eventDate="{{s.jr_eventday}}"
-                        startTime="{{s.jr_timestart}}" endTime="{{s.jr_timeend}}" showCalendar="{{showCalendar}}"
-                        showEventDate="{{true}}" showStartTime="{{true}}" showEndTime="{{true}}" ln="{{ln}}"
-                        bind:change="handleDateChange" s="{{s}}">
+                    <date-field wx:if="{{fields[stepModal].field == 'dates'}}" value="{{s}}"
+                        showCalendar="{{showCalendar}}" showEventDate="{{true}}" showStartTime="{{true}}"
+                        showEndTime="{{true}}" ln="{{ln}}" bind:change="handleDateChange" s="{{s}}">
                     </date-field>
 
                     <!-- Classified-specific fields -->
@@ -169,13 +169,13 @@
             </introtext-field>
             <view wx:if="{{isNew}}">
                 <bulle title1="COMMON_9_PICTURES" padding>
-                    <photo-field value="{{medias}}" medias="{{medias}}" listingId="{{s.id}}" ln="{{ln}}"
-                        bind:change="handleMediaChange" bind:viewimage="ViewImage" bind:delimg="DelImg"
-                        bind:add="addMedia">
+                    <photo-field value="{{medias}}" medias="{{medias}}" listingId="{{s.id}}" type="{{type}}" 
+                        autoUpload="{{true}}" ln="{{ln}}" bind:change="handleMediaChange" bind:viewimage="ViewImage" 
+                        bind:delimg="DelImg" bind:add="addMedia" bind:uploaded="handlePhotoUploaded" 
+                        bind:deleted="handlePhotoDeleted">
                     </photo-field>
                 </bulle>
             </view>
-
         </bulle>
 
         <!-- PLACE FIELDS -->
@@ -203,23 +203,20 @@
         <view wx:if="{{type == 'event'}}">
 
             <bulle title1="ADDLISTING_EVENT_LOCATION">
-                <event-place-field value="{{s.ref}}" ln="{{ln}}"
-                    bind:change="handleEventPlaceChange" bind:showcontent="showContent" bind:createplace="createPlace"
-                    bind:pin="pin" bind:search="searchPlace">
+                <event-place-field value="{{s.ref}}" ln="{{ln}}" bind:change="handleEventPlaceChange"
+                    bind:showcontent="showContent" bind:createplace="createPlace" bind:pin="pin"
+                    bind:search="searchPlace">
                 </event-place-field>
             </bulle>
 
             <bulle title1="ADDLISTING_EVENT_TYPE">
-                <event-type-field value="{{s.jr_multidayevent}}" ln="{{ln}}" bind:change="changeDayEventType">
+                <event-type-field value="{{s.jr_multidayevent}}" ln="{{ln}}" bind:change="handleEventTypeChange">
                 </event-type-field>
             </bulle>
             <bulle title1="ADDLISTING_EVENT_DATE_TIME">
-                <date-field eventDate="{{s.jr_eventday}}" day2="{{s.jr_day2}}" day3="{{s.jr_day3}}"
-                    repeatingDays="{{s.jr_repeatingdays}}" startTime="{{s.jr_timestart}}"
-                    startTime2="{{s.jr_timestart2}}" startTime3="{{s.jr_timestart3}}" endTime="{{s.jr_timeend}}"
-                    endTime2="{{s.jr_timeend2}}" endTime3="{{s.jr_timeend3}}" showCalendar="{{showCalendar}}"
-                    multidayType="{{s.jr_multidayevent}}" ln="{{ln}}" bind:change="inputChange"
-                    bind:opencalendar="openCalendar">
+                <date-field value="{{s}}" showCalendar="{{showCalendar}}" showEventDate="{{true}}"
+                    showStartTime="{{true}}" showEndTime="{{true}}" ln="{{ln}}" bind:change="handleDateChange"
+                    s="{{s}}">
                 </date-field>
             </bulle>
         </view>

@@ -44,16 +44,23 @@ Component({
                 field: 'jr_multidayevent',
                 value: value
             });
-        },
-        onTypeChangeLabel(e: WechatMiniprogram.BaseEvent) {
-            const value = e.currentTarget.dataset.value;
+        }
+    },
+
+    /**
+     * 生命周期函数--监听组件初始化
+     */
+    ready() {
+        // Définir la valeur par défaut si aucune valeur n'est fournie
+        if (!this.data.value || this.data.value === '') {
             this.setData({
-                selectedType: value
+                selectedType: 'single'
             });
             
+            // Déclencher l'événement pour initialiser la valeur dans le parent
             this.triggerEvent('change', {
                 field: 'jr_multidayevent',
-                value: value
+                value: 'single'
             });
         }
     }

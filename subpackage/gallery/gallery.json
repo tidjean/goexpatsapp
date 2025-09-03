@@ -1,5 +1,6 @@
 {
     "usingComponents": {
-        "input-go": "/componants/input-go/inputGo"
+        "input-go": "/componants/input-go/inputGo",
+        "photo-field": "/componants/addListingForm/photoField"
     }
 }

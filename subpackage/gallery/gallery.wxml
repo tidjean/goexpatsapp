@@ -6,55 +6,18 @@
 </cu-custom>
 <view class="container">
     <view class="separator"></view>
-    <view wx:if="{{medias.length > 0}}">
-        <view class="flex  p-xs margin-bottom-sm mb-sm">
-            <view class="flex-treble bg-blue padding-sm margin-xs radius">
-                <ln key="GALLERY_TITLE_IMAGE"></ln>
-            </view>
-            <view class="flex-sub bg-blue padding-sm margin-xs radius">
-                <ln key="GALLERY_TITLE_ORDER"></ln>
-            </view>
-            <view class="flex-sub bg-blue padding-sm margin-xs radius">
-                <ln key="GALLERY_TITLE_DELETE"></ln>
-            </view>
-        </view>
-        <view class="separator"></view>
-        <view class="flex p-xs margin-bottom-sm mb-sm v-center" wx:for="{{medias}}" wx:for-item="media" wx:key="index">
-            <view class="flex-treble padding-sm margin-xs radius">
-                <image class="image" src="{{media.url}}" wx:if="{{media.type == 'photo'}}" />
-                <video class="image" src="{{media.url}}" wx:else></video>
-                <view class="cu-tag bg-red round margin-top" wx:if="{{media.moderation == 0}}">
-                    <ln key="GALLERY_PENDING_MODERATION"></ln>
-                </view>
-            </view>
-            <view class="flex-sub padding-sm margin-xs radius">
-                <input-go type="number" bind:blur="order" data-id="{{media.id}}" data-order="{{media.order}}" value="{{media.order}}"></input-go>
-                <!-- <input class="bg-grey radius" type="number" bindblur="order" data-id="{{media.id}}" data-order="{{media.order}}" value="{{media.order}}"></input> -->
-            </view>
-            <view class="flex-sub padding-sm margin-xs radius">
-                <view bindtap="deletemedia" data-id="{{media.id}}">
-                    <button class="cu-btn bg-grey cuIcon-delete"></button>
-                </view>
-            </view>
-        </view>
-        <view class="separator"></view>
-    </view>
-    <van-divider />
-    <!-- add images -->
-    <view class="flex p-xs margin-bottom-sm mb-sm" bindtap="uploadmedias">
-        <view class="flex-treble padding-sm margin-xs radius">
-            <button class="cu-btn bg-grey cuIcon-cameraadd text-xl"></button>
-        </view>
-        <view class="flex-sub padding-sm margin-xs radius">
-            <button class="cu-btn bg-grey">
-                <ln key="GALLERY_ADD"></ln>
-            </button>
-        </view>
-        <view class="flex-sub padding-sm margin-xs radius">
-            <button class="cu-btn bg-grey cuIcon-add"></button>
-        </view>
-    </view>
-    <view class="separator"></view>
+    
+    <!-- Utilisation du composant photoField pour la gestion des médias -->
+    <photo-field 
+        value="{{medias}}" 
+        listingId="{{lid}}" 
+        type="listing" 
+        autoUpload="{{true}}" 
+        bind:change="handleMediaChange"
+        bind:uploaded="handlePhotoUploaded" 
+        bind:deleted="handlePhotoDeleted">
+    </photo-field>
+    
     <van-divider bindtap="back" contentPosition="center">
         <ln key="COMMON_BACK"></ln>
     </van-divider>

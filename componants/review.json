@@ -1,5 +1,6 @@
 {
     "component": true,
+    "styleIsolation": "apply-shared",
     "usingComponents": {
         "van-rate": "/componants/vant/rate/index",
         "shareMenu": "/componants/shareMenu/shareMenu"
