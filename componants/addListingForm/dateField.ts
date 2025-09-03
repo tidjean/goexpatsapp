@@ -136,19 +136,9 @@ Component({
                 if (eventType == 'single') {
                     defaultDate = [d1.getTime()]
                 } else if (eventType == 'multiple') {
-                    // Pour le mode multiple, ne pas sélectionner de date par défaut
-                    // sauf si des dates existent déjà
-                    if (s.jr_eventday) {
-                        defaultDate.push(d1.getTime())
-                    }
-                    if (s.jr_day2) {
-                        var d2 = new Date(s.jr_day2.replace(/\-/g, '/'))
-                        defaultDate.push(d2.getTime())
-                    }
-                    if (s.jr_day3) {
-                        var d3 = new Date(s.jr_day3.replace(/\-/g, '/'))
-                        defaultDate.push(d3.getTime())
-                    }
+                    // Pour le mode multiple, JAMAIS de date par défaut
+                    // L'utilisateur doit faire une nouvelle sélection complète
+                    defaultDate = []
                 } else if (eventType == 'range') {
                     defaultDate.push(d1.getTime())
                     if (s.jr_repeatingdays) {
