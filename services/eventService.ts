@@ -76,19 +76,45 @@ function edit(fnExec = function (_r: any) { }) {
     //send the request
     var url = 'event/edit/';
     var s = wx.getStorageSync("dataPost")
+    var images = wx.getStorageSync('medias') || []
+    
+    console.log('EventService.edit - Data to send:', JSON.stringify(s));
+    console.log('EventService.edit - Images to upload:', images);
 
     app.callApi({
         url: url,
         data: s,
         method: 'POST',
         success(res: resGoexpatsApi) {
+            console.log('EventService.edit - API Response:', res.data);
             if (res.data.success) {
-                app.loading(false)
-                fnExec(res.data)
+                // Upload des images si il y en a
+                wx.removeStorageSync('medias')
+
+                if (images.length > 0) {
+                    console.log('EventService.edit - Uploading', images.length, 'images');
+                    // Extraire les chemins de fichiers des objets média  
+                    const filePaths = images.map((media: any) => media.src || media.tempFilePath);
+                    console.log('EventService.edit - File paths:', filePaths);
+                    mediaService.queueAddMedia(res.data.obj.id || s.id, 0, 'listing', filePaths, 0, () => {
+                        app.loading(false)
+                        fnExec(res.data)
+                    })
+                } else {
+                    console.log('EventService.edit - No images to upload');
+                    app.loading(false)
+                    fnExec(res.data)
+                }
             } else {
+                console.log('EventService.edit - Error:', res.data.message);
                 app.loading(false)
                 app.modalError(res.data.message)
             }
+        },
+        fail(error) {
+            console.log('EventService.edit - Request failed:', error);
+            app.loading(false)
+            app.modalError('Network error: ' + JSON.stringify(error))
         }
     })
 }
