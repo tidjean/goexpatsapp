@@ -943,7 +943,26 @@ Page({
                 if (typeof location.jr_latitude === 'number' && typeof location.jr_longitude === 'number') {
                     (this.data.s as EventDef).jr_latitude = location.jr_latitude;
                     (this.data.s as EventDef).jr_longitude = location.jr_longitude;
+                    
+                    // IMPORTANT: Mettre à jour s.location aussi !
+                    if (!(this.data.s as EventDef).location) {
+                        (this.data.s as EventDef).location = {} as LocationDef;
+                    }
+                    (this.data.s as EventDef).location.jr_latitude = location.jr_latitude;
+                    (this.data.s as EventDef).location.jr_longitude = location.jr_longitude;
+                    
                     console.log('Updated event coordinates:', location.jr_latitude, location.jr_longitude);
+                    console.log('Updated s.location:', (this.data.s as EventDef).location);
+                    
+                    // Mettre à jour aussi l'objet map pour l'affichage de la carte
+                    this.setData({
+                        map: {
+                            lat: location.jr_latitude,
+                            long: location.jr_longitude,
+                            scale: 18
+                        }
+                    });
+                    console.log('Updated map object:', this.data.map);
                 }
                 
                 // Update address information if available
@@ -952,6 +971,14 @@ Page({
                 }
                 if (location.jr_englishaddress) {
                     (this.data.s as EventDef).jr_englishaddress = location.jr_englishaddress;
+                }
+                
+                // Copy additional location properties if they exist
+                if (location.name) {
+                    (this.data.s as EventDef).location.name = location.name;
+                }
+                if (location.id) {
+                    (this.data.s as EventDef).location.id = location.id;
                 }
             }
             
