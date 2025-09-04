@@ -14,6 +14,8 @@ interface EventDef {
     reference: string,
     jr_localaddress: string,
     jr_englishaddress: string,
+    jr_latitude?: number,
+    jr_longitude?: number,
     ref: Object,
     type: string,
     location: LocationDef,

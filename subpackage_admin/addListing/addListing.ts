@@ -928,10 +928,36 @@ Page({
     // Event-specific handlers
     handleEventPlaceChange(e: any) {
         const data = e.detail;
+        console.log('AddListing handleEventPlaceChange called with:', data);
+        
         if (data && typeof data.value !== 'undefined') {
             console.log('Event place change received:', data.value);
             (this.data.s as EventDef).ref = data.value;
-            this.syncToStorage();
+            
+            // Extract location data if the selected place has location information
+            if (data.value && data.value.location) {
+                const location = data.value.location;
+                console.log('Extracting location data:', location);
+                
+                // Update latitude and longitude if available
+                if (typeof location.jr_latitude === 'number' && typeof location.jr_longitude === 'number') {
+                    (this.data.s as EventDef).jr_latitude = location.jr_latitude;
+                    (this.data.s as EventDef).jr_longitude = location.jr_longitude;
+                    console.log('Updated event coordinates:', location.jr_latitude, location.jr_longitude);
+                }
+                
+                // Update address information if available
+                if (location.jr_localaddress) {
+                    (this.data.s as EventDef).jr_localaddress = location.jr_localaddress;
+                }
+                if (location.jr_englishaddress) {
+                    (this.data.s as EventDef).jr_englishaddress = location.jr_englishaddress;
+                }
+            }
+            
+            console.log('Final s object after event place change:', JSON.stringify(this.data.s));
+            this.setData({ s: this.data.s }); // Update local state
+            this.syncToStorage(); // Sync to storage
         }
     },
 

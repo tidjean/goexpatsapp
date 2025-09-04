@@ -62,11 +62,15 @@ Component({
 
         selectListing(e: WechatMiniprogram.BaseEvent) {
             const value = e.currentTarget.dataset.val;
+            console.log('EventPlaceField selectListing called with:', value);
+            
             this.setData({
                 selectedPlace: value,
                 displayContent: false
             });
 
+            // Ensure we pass the complete place object with location data
+            console.log('Triggering event place change with value:', value);
             this.triggerEvent('change', {
                 field: 'ref',
                 value: value
