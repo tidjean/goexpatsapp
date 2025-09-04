@@ -84,12 +84,19 @@ Page({
 
   initPage() {
     const app = getApp<IAppOption>();
-    if (app.globalData.userInfo) {
-      this.setData({
-        userInfo: app.globalData.userInfo,
-        hasUserInfo: true
-      });
-    }
+    
+    // Utiliser userService.getUser() au lieu de app.globalData.userInfo
+    userService.getUser(userData => {
+      if (userData && userData.account == 'registered') {
+        this.setData({
+          userInfo: {
+            nickName: userData.nickname,
+            avatarUrl: userData.avatar
+          },
+          hasUserInfo: true
+        });
+      }
+    });
     
     // Vérifier si une ville est sélectionnée
     const api = wx.getStorageSync('api');

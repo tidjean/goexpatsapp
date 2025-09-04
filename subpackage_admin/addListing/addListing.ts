@@ -932,7 +932,15 @@ Page({
         
         if (data && typeof data.value !== 'undefined') {
             console.log('Event place change received:', data.value);
+            
+            // Store the place reference (for display purposes)
             (this.data.s as EventDef).ref = data.value;
+            
+            // Set jr_eventlocation to the place ID (required by API)
+            if (data.value && data.value.id) {
+                (this.data.s as EventDef).jr_eventlocation = data.value.id;
+                console.log('Set jr_eventlocation to:', data.value.id);
+            }
             
             // Extract location data if the selected place has location information
             if (data.value && data.value.location) {
@@ -941,18 +949,19 @@ Page({
                 
                 // Update latitude and longitude if available
                 if (typeof location.jr_latitude === 'number' && typeof location.jr_longitude === 'number') {
-                    (this.data.s as EventDef).jr_latitude = location.jr_latitude;
-                    (this.data.s as EventDef).jr_longitude = location.jr_longitude;
-                    
-                    // IMPORTANT: Mettre à jour s.location aussi !
+                    // API expects $_POST['location']['jr_latitude'] and $_POST['location']['jr_longitude']
                     if (!(this.data.s as EventDef).location) {
                         (this.data.s as EventDef).location = {} as LocationDef;
                     }
                     (this.data.s as EventDef).location.jr_latitude = location.jr_latitude;
                     (this.data.s as EventDef).location.jr_longitude = location.jr_longitude;
                     
-                    console.log('Updated event coordinates:', location.jr_latitude, location.jr_longitude);
-                    console.log('Updated s.location:', (this.data.s as EventDef).location);
+                    // Also set individual fields as fallback for API compatibility
+                    (this.data.s as EventDef).jr_latitude = location.jr_latitude;
+                    (this.data.s as EventDef).jr_longitude = location.jr_longitude;
+                    
+                    console.log('Updated event coordinates in s.location:', location.jr_latitude, location.jr_longitude);
+                    console.log('Updated s.location object:', (this.data.s as EventDef).location);
                     
                     // Mettre à jour aussi l'objet map pour l'affichage de la carte
                     this.setData({

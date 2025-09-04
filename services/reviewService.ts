@@ -1,49 +1,53 @@
 import * as mediaService from './mediaService'
+import * as userService from './userService'
 
 
 function postReview(data: any, fnExec = function (_r: any) { }) {
     let app = getApp<IAppOption>()
     app.loading()
 
-    //test if the cureent user is logged
-    console.log(app)
-    if (!app.globalData.userInfo) {
-        app.loading(false)
-        app.modalError('MODAL_NEED_REGISTER')
-        return
-    }
-    if (typeof data.rid && data.rid > 0) {
-        var url = 'review/edit/';
-        data.id = data.rid
-    } else {
-        var url = 'review/add/';
-    }
-    app.callApi({
-        url: url,
-        data,
-        method: 'POST',
-        success(res: resGoexpatsApi) {
-            var returnData = res.data.obj;
-            if (res.data.success) {
+    //test if the current user is logged
+    userService.getUser(userData => {
+        var logged = (userData.account == 'registered') ? true : false
+        if (!logged) {
+            app.loading(false)
+            app.modalError('MODAL_NEED_REGISTER!')
+            return
+        }
+        
+        if (typeof data.rid && data.rid > 0) {
+            var url = 'review/edit/';
+            data.id = data.rid
+        } else {
+            var url = 'review/add/';
+        }
+        app.callApi({
+            url: url,
+            data,
+            method: 'POST',
+            success(res: resGoexpatsApi) {
+                var returnData = res.data.obj;
+                if (res.data.success) {
 
-                //upload the images if there is some
-                var medias = wx.getStorageSync('medias')
-                wx.removeStorageSync('medias')
+                    //upload the images if there is some
+                    var medias = wx.getStorageSync('medias')
+                    wx.removeStorageSync('medias')
 
-                if (medias.length) {
-                    mediaService.queueAddMedia(returnData.return.id, returnData.id, 'listing', medias, 0, () => {
+                    if (medias.length) {
+                        mediaService.queueAddMedia(returnData.return.id, returnData.id, 'listing', medias, 0, () => {
+                            app.loading(false)
+                            fnExec(res.data.obj)
+                        })
+                    } else {
                         app.loading(false)
-                        fnExec(res.data.obj)
-                    })
+                        fnExec(returnData.id)
+                    }
                 } else {
                     app.loading(false)
-                    fnExec(returnData.id)
+                    app.modalError(res.data.message)
                 }
-            } else {
-                app.loading(false)
-                app.modalError(res.data.message)
-            }
-        },
+            },
+        })
     })
 }
 
