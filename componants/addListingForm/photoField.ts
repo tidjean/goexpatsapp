@@ -37,6 +37,15 @@ Component({
                 });
             }
         },
+        reviewId: {
+            type: Number,
+            value: 0,
+            observer: function(newVal) {
+                this.setData({
+                    currentReviewId: typeof newVal === 'number' ? newVal : 0
+                });
+            }
+        },
         type: {
             type: String,
             value: 'listing'
@@ -53,6 +62,7 @@ Component({
     
     data: {
         currentListingId: 0,
+        currentReviewId: 0,
         currentMedias: [] as any[],
         uploading: false
     },
@@ -118,7 +128,7 @@ Component({
             // Uploader les photos
             mediaService.queueAddMedia(
                 this.data.currentListingId, // listing ID
-                0, // rid (0 pour les listings)
+                this.data.currentReviewId, // rid (review ID)
                 this.properties.type, // type de listing
                 filePaths, // array des chemins de fichiers
                 0, // index de départ
@@ -228,15 +238,16 @@ Component({
         getMediaList() {
             const that = this;
             const listingId = this.data.currentListingId;
+            const reviewId = this.data.currentReviewId;
             
-            console.log('getMediaList called with listingId:', listingId);
+            console.log('getMediaList called with listingId:', listingId, 'reviewId:', reviewId);
             
             if (!listingId || listingId <= 0) {
                 console.log('Invalid listing ID, skipping media list fetch');
                 return;
             }
             
-            mediaService.getMediaList(listingId, 0, function(mediaList) {
+            mediaService.getMediaList(listingId, reviewId, function(mediaList) {
                 console.log('Liste des médias récupérée:', mediaList);
                 const medias = mediaList || [];
                 that.setData({
@@ -247,7 +258,7 @@ Component({
         }
     },
     ready() {
-        console.log('PhotoField ready, listingId:', this.data.currentListingId);
+        console.log('PhotoField ready, listingId:', this.data.currentListingId, 'reviewId:', this.data.currentReviewId);
         if (this.data.currentListingId > 0) {
             this.getMediaList();
         } else {

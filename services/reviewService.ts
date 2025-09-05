@@ -15,7 +15,7 @@ function postReview(data: any, fnExec = function (_r: any) { }) {
             return
         }
         
-        if (typeof data.rid && data.rid > 0) {
+        if (typeof data.rid !== 'undefined' && data.rid > 0) {
             var url = 'review/edit/';
             data.id = data.rid
         } else {
@@ -30,11 +30,16 @@ function postReview(data: any, fnExec = function (_r: any) { }) {
                 if (res.data.success) {
 
                     //upload the images if there is some
-                    var medias = wx.getStorageSync('medias')
+                    var medias = data.medias || wx.getStorageSync('medias') || []
                     wx.removeStorageSync('medias')
 
                     if (medias.length) {
-                        mediaService.queueAddMedia(returnData.return.id, returnData.id, 'listing', medias, 0, () => {
+                        // Convertir les médias en array de chemins si nécessaire
+                        var mediaPaths = medias.map((media: any) => {
+                            return media.src || media;
+                        });
+                        
+                        mediaService.queueAddMedia(returnData.return.id, returnData.id, 'listing', mediaPaths, 0, () => {
                             app.loading(false)
                             fnExec(res.data.obj)
                         })
@@ -75,15 +80,25 @@ function getReviewListing(id: number, fnExec = function (_r: any) { }) {
     })
 }
 
-function reply(id: number, reply: string, fnExec = function (_r: any) { }) {
+function reply(id: number, reply: string, listingId?: number, fnExec = function (_r: any) { }) {
     let app = getApp<IAppOption>()
     app.loading()
+    
+    let requestData: any = {
+        text: reply
+    }
+    
+    // Ajouter le paramètre ref si listingId est fourni
+    if (listingId) {
+        requestData.ref = {
+            id: listingId
+        }
+    }
+    
     app.callApi({
         url: 'review/reply/?id=' + id,
         method: 'POST',
-        data: {
-            text: reply
-        },
+        data: requestData,
         success(res: resGoexpatsApi) {
             if (!res.data.success) {
                 app.modalError(res.data.message)

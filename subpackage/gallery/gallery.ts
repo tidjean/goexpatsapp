@@ -11,7 +11,8 @@ Page({
     data: {
         medias: [] as MediaDef[],
         lid: 0,
-        rid: 0
+        rid: 0,
+        type: 'listing', // 'listing' ou 'review'
     },
     
     getmedias() {
@@ -37,7 +38,12 @@ Page({
     onLoad(options) {
         if (typeof options.rid == 'undefined') {
             options.rid = '0'
+        } else if (options.rid > 0) {
+            this.setData({
+                type: 'review'
+            })
         }
+        
         if (typeof options.id == 'undefined') {
             options.id = '0'
         }

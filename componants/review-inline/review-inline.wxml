@@ -1,6 +1,6 @@
 <wxs src="/utils/helpers.wxs" module="helpers" />
-<view class="container">
-    <view class="bg-white margin-lr">
+<view >
+    <view class="bg-white">
         <view class="padding-top padding-left">
             <user catchtap user="{{helpers.safeObject(user)}}"></user>
         </view>

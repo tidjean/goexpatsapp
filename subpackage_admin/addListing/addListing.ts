@@ -1373,19 +1373,35 @@ Page({
                     if (options.review !== "1" && options.review !== "0") {
                         options.review = "0"
                     }
+                    // Définir le type comme 'review' quand le paramètre review est présent
                     that.setData({
                         isReview: options.review,
+                        type: 'review'
                     })
                     if (typeof options != 'undefined' && typeof options.rid != 'undefined') {
                         reviewService.getReview(Number(options.rid), (res) => {
-                            var s = res.data.obj
-                            s.rid = options.rid
-                            wx.setStorageSync('dataPost', s)
-                            that.setData({
-                                s,
-                                edit: true,
-                                loading: false
-                            })
+                            if (res && res.data && res.data.success && res.data.obj) {
+                                var s = res.data.obj
+                                s.rid = options.rid
+                                // Assurer que les propriétés nécessaires sont définies pour l'affichage
+                                s.type = 'review'
+                                // Si pas de propriété isReview, la définir basée sur le contexte
+                                if (typeof s.isReview === 'undefined' && s.ref) {
+                                    s.isReview = true // On est en mode édition de review
+                                }
+                                wx.setStorageSync('dataPost', s)
+                                that.setData({
+                                    s,
+                                    edit: true,
+                                    loading: false
+                                })
+                            } else {
+                                // Gestion d'erreur si la review n'est pas trouvée
+                                that.setData({
+                                    loading: false
+                                })
+                                app.modalError('Review not found or access denied', true)
+                            }
                         })
                     } else if (typeof options != 'undefined' && typeof options.id != 'undefined') {
                         reviewService.getReviewListing(Number(options.id), res => {

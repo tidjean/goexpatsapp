@@ -158,7 +158,7 @@
             </view>
         </modal>
 
-        <bulle title1="ADDLISTING_BULLE_TITLE_DESCRIPTION" wx:if="{{type != ''}}">
+        <bulle title1="ADDLISTING_BULLE_TITLE_DESCRIPTION" wx:if="{{type != '' && type != 'review'}}">
             <view class="separator"></view>
             <title-field wx:if="{{type != 'review'}}" type="{{type}}" value="{{s.title}}" ln="{{ln}}"
                 bind:change="inputChange">
@@ -257,13 +257,23 @@
         <!-- REVIEWS -->
         <!-- SELL FIELDS NOW HANDLED BY MODAL SYSTEM -->
         <view wx:if="{{type == 'review'}}">
+            <!-- REVIEW TITLE FIELD -->
+            <bulle title1="ADDLISTING_REVIEW_TITLE">
+                <title-field value="{{s.title}}" ln="{{ln}}" bind:change="inputChange">
+                </title-field>
+            </bulle>
+            <!-- REVIEW CONTENT FIELD -->
+            <bulle title1="ADDLISTING_REVIEW_CONTENT">
+                <introtext-field value="{{s.introtext}}" ln="{{ln}}" bind:change="inputChange">
+                </introtext-field>
+            </bulle>
             <!-- REVIEW -->
-            <bulle wx:if="{{s.ref.isReview || s.isReview}}" title1="ADDLISTING_RATING">
+            <bulle wx:if="{{s.ref.isReview || s.isReview || type == 'review'}}" title1="ADDLISTING_RATING">
                 <view class="text-center">
                     <van-rate value="{{ s.rating }}" color="#fbbd08" bind:change="bindchangeStars" allow-half />
                 </view>
             </bulle>
-            <bulle wx:if="{{s.ref.isReview || s.isReview}}" title1="ADDLISTING_AVERAGE_PRICE">
+            <bulle wx:if="{{s.ref.isReview || s.isReview || type == 'review'}}" title1="ADDLISTING_AVERAGE_PRICE">
                 <price-field value="{{s.average_price}}" field="average_price" ln="{{ln}}" bind:change="inputChange">
                 </price-field>
             </bulle>
@@ -301,7 +311,7 @@
                 <ln key="COMMON_NEXT"></ln>
                 1/2
             </button>
-            <button form-type='submit' bindtap="postReview" class="cu-btn round bg-blue response" wx:else>
+            <button form-type='submit' class="cu-btn round bg-blue response" wx:else>
                 <ln key="ADDLISTING_POST_REVIEW"></ln>
             </button>
         </view>

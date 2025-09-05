@@ -36,7 +36,7 @@ Component({
             ref: {
                 id: 0
             },
-            rating: '',
+            rating: 0,
             average_price: ''
         },
         ln: {}
@@ -124,6 +124,10 @@ Component({
             if (e.currentTarget.dataset.ai == 1) {
                 data.comment = this.data.commentAI
             }
+            
+            // Ajouter les médias aux données avant l'envoi
+            data.medias = this.data.medias
+            
             wx.setStorageSync('medias', this.data.medias)
             reviewService.postReview(data, () => {
                 that.pass()
@@ -141,7 +145,7 @@ Component({
                     ref: {
                         id: 0
                     },
-                    rating: '',
+                    rating: 0,
                     average_price: ''
                 },
                 medias: [],
@@ -171,9 +175,9 @@ Component({
                 }
             })
         },
-        bindchangeStars(e: WechatMiniprogram.Input) {
+        bindchangeStars(e: any) {
             var that = this
-            that.data.data.rating = e.detail.value
+            that.data.data.rating = e.detail
             that.setData({
                 data: that.data.data
             })

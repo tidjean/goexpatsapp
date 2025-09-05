@@ -9,10 +9,10 @@
     
     <!-- Utilisation du composant photoField pour la gestion des médias -->
     <photo-field 
-        value="{{medias}}" 
         listingId="{{lid}}" 
-        type="listing" 
-        autoUpload="{{true}}" 
+        reviewId="{{rid}}"
+        type="{{type}}"
+        value="{{medias}}"
         bind:change="handleMediaChange"
         bind:uploaded="handlePhotoUploaded" 
         bind:deleted="handlePhotoDeleted">
