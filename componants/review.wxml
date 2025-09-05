@@ -13,7 +13,7 @@
             <view class="content">
                 <user catchtap user="{{helpers.safeObject(art.user)}}"></user>
                 <van-divider />
-                <view class="text-grey text-content margin-top-sm" wx:if="{{index}}">
+                <view class="text-grey text-content margin-top-sm" wx:if="{{index && art.titleListing && art.titleListing !== 'null'}}">
                     {{art.titleListing}}
                 </view>
                 <view wx:if="{{art.rating && art.rating != 0.0 && art.rating != 0}}">
