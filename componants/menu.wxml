@@ -51,12 +51,6 @@
                     <ln class="text-grey" key="MEMU_ADD_EVENT"></ln>
                 </navigator>
             </view>
-            <view class="cu-item text-center">
-                <navigator class="content" url="/subpackage_admin/addListing/addListing?type=review">
-                    <text class="cuIcon-commentfill text-yellow"></text>
-                    <ln class="text-grey" key="MEMU_ADD_REVIEW"></ln>
-                </navigator>
-            </view>
             <view class="cu-item text-center text-red">
                 <navigator url="/subpackage/tickets/addTicket">
                     <text class="cuIcon-ticket text-blue"></text>
