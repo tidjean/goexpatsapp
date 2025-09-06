@@ -72,6 +72,18 @@ function save(ticket: TicketDef, fnExec = function (_r: any) { }) {
         },
         method: 'POST',
         success(res: resGoexpatsApi) {
+            if (!res.data.success) {
+                app.loading(false)
+                app.modalError(res.data.message)
+                return
+            }
+            
+            if (!res.data.obj) {
+                app.loading(false)
+                app.modalError('Erreur: réponse du serveur invalide')
+                return
+            }
+
             if (typeof ticket.image != 'undefined' && typeof ticket.image == 'string' && (typeof app.globalData.mediasUrl == 'string' && ticket.image.indexOf(app.globalData.mediasUrl) == -1)) {
                 wx.uploadFile({
                     url: app.globalData.urlApi + 'ticket/addPicture/?sid=' + res.data.obj.id + '&api=' + api.api,
@@ -89,11 +101,7 @@ function save(ticket: TicketDef, fnExec = function (_r: any) { }) {
                 })
             } else {
                 app.loading(false)
-                if (res.data.success == false) {
-                    app.modalError(res.data.message)
-                } else {
-                    fnExec(res.data.obj)
-                }
+                fnExec(res.data.obj)
             }
         }
     })
@@ -108,7 +116,11 @@ function get(id: number, fnExec = (_r: any) => { }) {
         url: url,
         success(res: resGoexpatsApi) {
             app.loading(false)
-            fnExec(res.data.obj)
+            if (res.data.success && res.data.obj) {
+                fnExec(res.data.obj)
+            } else {
+                app.modalError(res.data.message || 'Erreur lors de la récupération du ticket')
+            }
         }
     })
 }
@@ -127,6 +139,18 @@ function edit(ticket: { id: number, image: string, type: string, quantity: numbe
         },
         method: 'POST',
         success(res: resGoexpatsApi) {
+            if (!res.data.success) {
+                app.loading(false)
+                app.modalError(res.data.message)
+                return
+            }
+            
+            if (!res.data.obj) {
+                app.loading(false)
+                app.modalError('Erreur: réponse du serveur invalide')
+                return
+            }
+
             wx.uploadFile({
                 url: app.globalData.urlApi + 'ticket/addPicture/?mid=' + res.data.obj.id + '&api=' + api,
                 filePath: ticket.image[0],
@@ -389,7 +413,11 @@ function getUserTickets(id: number, fnExec = (_r: any) => { }) {
         url: url,
         success(res: resGoexpatsApi) {
             app.loading(false)
-            fnExec(res.data.obj)
+            if (res.data.success && res.data.obj) {
+                fnExec(res.data.obj)
+            } else {
+                app.modalError(res.data.message || 'Erreur lors de la récupération des tickets utilisateur')
+            }
         }
     })
 }

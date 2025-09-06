@@ -50,7 +50,9 @@ Page({
     groupsUrl: '',
     currentPage: 0,
     hasMoreData: true,
-    loadingMore: false
+    loadingMore: false,
+    base: '',
+    mediasUrl: getApp<IAppOption>().globalData.mediasUrl || ''
   },
 
   // Méthodes pour la modal de déménagement
@@ -80,6 +82,14 @@ Page({
     }
   },
 
+  goFellow() {
+    const app = getApp<IAppOption>();
+    var api = wx.getStorageSync('api')
+    app.navigate2({
+      url: '/pages/page/iframe?url=' + app.globalData.urlApi + 'follow-us-' + api.api
+    })
+  },
+  
   goToClassifieds() {
     wx.navigateTo({
       url: '/pages/classifieds/classifieds'
@@ -130,7 +140,7 @@ Page({
 
   initPage() {
     const app = getApp<IAppOption>();
-    
+
     // Utiliser userService.getUser() au lieu de app.globalData.userInfo
     userService.getUser(userData => {
       if (userData && userData.account == 'registered') {
@@ -143,7 +153,7 @@ Page({
         });
       }
     });
-    
+
     // Vérifier si une ville est sélectionnée
     const api = wx.getStorageSync('api');
     if (!api || !api.name) {
@@ -157,14 +167,14 @@ Page({
         selectedCity: api.name
       });
     }
-    
+
     this.loadCities();
   },
 
   async loadCities() {
     try {
       const response = await apiService.getCities();
-      
+
       // Vérifier la structure de la réponse de l'API
       let citiesData = response;
       if (response && response.success && response.obj) {
@@ -175,12 +185,12 @@ Page({
         // Si la réponse n'est pas dans le format attendu, utiliser des villes par défaut
         citiesData = this.getDefaultCities();
       }
-      
+
       // S'assurer que citiesData est un tableau
       if (!Array.isArray(citiesData)) {
         throw new Error('Cities data is not an array');
       }
-      
+
       // Transformer les villes pour correspondre au format attendu par le WXML
       const apps = citiesData.map((city: any) => ({
         api: city.api,
@@ -190,8 +200,8 @@ Page({
         status: city.active ? 1 : 0,
         active: city.active
       }));
-      
-      this.setData({ 
+
+      this.setData({
         cities: citiesData,
         apps
       });
@@ -199,7 +209,7 @@ Page({
       console.error('Error loading cities:', error);
       // En cas d'erreur, utiliser des villes par défaut
       const defaultCities = this.getDefaultCities();
-      
+
       const apps = defaultCities.map((city: any) => ({
         api: city.api,
         name: city.name,
@@ -208,8 +218,8 @@ Page({
         status: city.active ? 1 : 0,
         active: city.active
       }));
-      
-      this.setData({ 
+
+      this.setData({
         cities: defaultCities,
         apps
       });
@@ -217,18 +227,18 @@ Page({
   },
 
   async loadData() {
-    this.setData({ 
+    this.setData({
       loading: true,
       currentPage: 0,
       hasMoreData: true
     });
-    
+
     try {
       const response = await apiService.getContentFeed(0, 20);
       const responseEvent = await apiService.getEventFeed();
       const listings = response.obj || response || [];
-      
-      this.setData({ 
+
+      this.setData({
         feed: listings,
         events: responseEvent.obj || responseEvent || [],
         currentPage: 0,
@@ -251,12 +261,12 @@ Page({
     }
 
     this.setData({ loadingMore: true });
-    
+
     try {
       const nextPage = this.data.currentPage + 1;
       const response = await apiService.getContentFeed(nextPage, 20);
       const newListings = response.obj || response || [];
-      
+
       if (newListings.length > 0) {
         const updatedFeed = [...this.data.feed, ...newListings];
         this.setData({
@@ -295,15 +305,16 @@ Page({
 
   onLoad() {
     console.log('Index page loaded');
-    
+
     // Initialize appTitle immediately
     const api = wx.getStorageSync('api');
     if (api && (api.display_name || api.name)) {
       this.setData({
-        appTitle: api.display_name || api.name || 'GoExpats'
+        appTitle: api.display_name || api.name || 'GoExpats',
+        base: api.api
       });
     }
-    
+
     this.initPage();
   },
 
