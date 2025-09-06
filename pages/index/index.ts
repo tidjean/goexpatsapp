@@ -53,33 +53,79 @@ Page({
     loadingMore: false
   },
 
-  onLoad() {
-    console.log('Index page loaded');
-    
-    // Initialize appTitle immediately
-    const api = wx.getStorageSync('api');
-    if (api && (api.display_name || api.name)) {
+  // Méthodes pour la modal de déménagement
+  DontAskCity() {
+    // Gérer la case "Ne plus demander"
+  },
+
+  // Méthode de fallback pour les villes par défaut
+  getDefaultCities() {
+    return [
+      { api: 'tianjin', name: 'Tianjin', displayName: 'Tianjin', active: true },
+      { api: 'nanning', name: 'Nanning', displayName: 'Nanning', active: true },
+      { api: 'qingdao', name: 'Qingdao', displayName: 'Qingdao', active: true },
+      { api: 'changsha', name: 'Changsha', displayName: 'Changsha', active: true },
+      { api: 'xian', name: 'Xian', displayName: 'Xian', active: true }
+    ];
+  },
+
+  getUserInfo(e: any) {
+    const { userInfo } = e.detail;
+    if (userInfo) {
       this.setData({
-        appTitle: api.display_name || api.name || 'GoExpats'
+        userInfo,
+        hasUserInfo: true
       });
+      userService.saveUserInfo(userInfo);
     }
-    
-    this.initPage();
   },
 
-  onShow() {
-    this.loadData();
-  },
-
-  onPullDownRefresh() {
-    this.loadData().then(() => {
-      wx.stopPullDownRefresh();
+  goToClassifieds() {
+    wx.navigateTo({
+      url: '/pages/classifieds/classifieds'
     });
   },
 
-  onReachBottom() {
-    // Load more data when reaching the bottom of the page
-    this.loadMoreData();
+  goToEvents() {
+    wx.navigateTo({
+      url: '/pages/events/events'
+    });
+  },
+
+  goToPlaces() {
+    wx.navigateTo({
+      url: '/pages/places/places'
+    });
+  },
+
+  gotoApp(e: any) {
+    const app = e.currentTarget.dataset.api;
+    if (!app) return;
+
+    // Sauvegarder la ville sélectionnée
+    wx.setStorageSync('api', {
+      name: app.api,
+      display_name: app.displayName || app.official_account,
+      active: app.active
+    });
+
+    // Mettre à jour l'interface
+    this.setData({
+      appTitle: app.displayName || app.official_account,
+      selectedCity: app.api,
+      showAppsB: false,
+      currentPage: 0,
+      hasMoreData: true
+    });
+
+    // Changer l'API dans l'app
+    const appInstance = getApp<IAppOption>();
+    if (appInstance.changeAPI) {
+      appInstance.changeAPI(app.api);
+    }
+
+    // Recharger les données pour la nouvelle ville
+    this.loadData();
   },
 
   initPage() {
@@ -113,67 +159,6 @@ Page({
     }
     
     this.loadCities();
-  },
-
-  async loadData() {
-    this.setData({ 
-      loading: true,
-      currentPage: 0,
-      hasMoreData: true
-    });
-    
-    try {
-      const response = await apiService.getContentFeed(0, 20);
-      const listings = response.obj || response || [];
-      
-      this.setData({ 
-        feed: listings,
-        currentPage: 0,
-        hasMoreData: listings.length >= 20
-      });
-    } catch (error) {
-      console.error('Error loading data:', error);
-      wx.showToast({
-        title: 'Erreur de chargement',
-        icon: 'none'
-      });
-    } finally {
-      this.setData({ loading: false });
-    }
-  },
-
-  async loadMoreData() {
-    if (this.data.loadingMore || !this.data.hasMoreData) {
-      return;
-    }
-
-    this.setData({ loadingMore: true });
-    
-    try {
-      const nextPage = this.data.currentPage + 1;
-      const response = await apiService.getContentFeed(nextPage, 20);
-      const newListings = response.obj || response || [];
-      
-      if (newListings.length > 0) {
-        const updatedFeed = [...this.data.feed, ...newListings];
-        this.setData({
-          feed: updatedFeed,
-          currentPage: nextPage,
-          hasMoreData: newListings.length >= 20
-        });
-      } else {
-        this.setData({ hasMoreData: false });
-      }
-    } catch (error) {
-      console.error('Error loading more data:', error);
-      wx.showToast({
-        title: 'Erreur de chargement',
-        icon: 'none',
-        duration: 2000
-      });
-    } finally {
-      this.setData({ loadingMore: false });
-    }
   },
 
   async loadCities() {
@@ -231,92 +216,110 @@ Page({
     }
   },
 
-  onCityChange(e: any) {
-    const selectedCity = e.detail.value;
-    this.setData({ selectedCity });
-    this.loadData();
-  },
-
-  getUserInfo(e: any) {
-    const { userInfo } = e.detail;
-    if (userInfo) {
-      this.setData({
-        userInfo,
-        hasUserInfo: true
-      });
-      userService.saveUserInfo(userInfo);
-    }
-  },
-
-  goToClassifieds() {
-    wx.navigateTo({
-      url: '/pages/classifieds/classifieds'
-    });
-  },
-
-  goToEvents() {
-    wx.navigateTo({
-      url: '/pages/events/events'
-    });
-  },
-
-  goToPlaces() {
-    wx.navigateTo({
-      url: '/pages/places/places'
-    });
-  },
-
-  // Méthodes pour la modal de choix de ville/app
-  showApps() {
-    this.setData({ showAppsB: true });
-  },
-
-  onClose() {
-    this.setData({ showAppsB: false });
-  },
-
-  gotoApp(e: any) {
-    const app = e.currentTarget.dataset.api;
-    if (!app) return;
-
-    // Sauvegarder la ville sélectionnée
-    wx.setStorageSync('api', {
-      name: app.api,
-      display_name: app.displayName || app.official_account,
-      active: app.active
-    });
-
-    // Mettre à jour l'interface
-    this.setData({
-      appTitle: app.displayName || app.official_account,
-      selectedCity: app.api,
-      showAppsB: false,
+  async loadData() {
+    this.setData({ 
+      loading: true,
       currentPage: 0,
       hasMoreData: true
     });
-
-    // Changer l'API dans l'app
-    const appInstance = getApp<IAppOption>();
-    if (appInstance.changeAPI) {
-      appInstance.changeAPI(app.api);
+    
+    try {
+      const response = await apiService.getContentFeed(0, 20);
+      const responseEvent = await apiService.getEventFeed();
+      const listings = response.obj || response || [];
+      
+      this.setData({ 
+        feed: listings,
+        events: responseEvent.obj || responseEvent || [],
+        currentPage: 0,
+        hasMoreData: listings.length >= 20
+      });
+    } catch (error) {
+      console.error('Error loading data:', error);
+      wx.showToast({
+        title: 'Erreur de chargement',
+        icon: 'none'
+      });
+    } finally {
+      this.setData({ loading: false });
     }
-
-    // Recharger les données pour la nouvelle ville
-    this.loadData();
   },
 
-  // Méthodes pour la modal de déménagement
-  DontAskCity() {
-    // Gérer la case "Ne plus demander"
+  async loadMoreData() {
+    if (this.data.loadingMore || !this.data.hasMoreData) {
+      return;
+    }
+
+    this.setData({ loadingMore: true });
+    
+    try {
+      const nextPage = this.data.currentPage + 1;
+      const response = await apiService.getContentFeed(nextPage, 20);
+      const newListings = response.obj || response || [];
+      
+      if (newListings.length > 0) {
+        const updatedFeed = [...this.data.feed, ...newListings];
+        this.setData({
+          feed: updatedFeed,
+          currentPage: nextPage,
+          hasMoreData: newListings.length >= 20
+        });
+      } else {
+        this.setData({ hasMoreData: false });
+      }
+    } catch (error) {
+      console.error('Error loading more data:', error);
+      wx.showToast({
+        title: 'Erreur de chargement',
+        icon: 'none',
+        duration: 2000
+      });
+    } finally {
+      this.setData({ loadingMore: false });
+    }
   },
 
   NoVisiting() {
     this.setData({ showMovingModal: false });
   },
 
-  yesMoving() {
-    this.setData({ showMovingModal: false });
-    // Traiter le déménagement
+  onCityChange(e: any) {
+    const selectedCity = e.detail.value;
+    this.setData({ selectedCity });
+    this.loadData();
+  },
+
+  onClose() {
+    this.setData({ showAppsB: false });
+  },
+
+  onLoad() {
+    console.log('Index page loaded');
+    
+    // Initialize appTitle immediately
+    const api = wx.getStorageSync('api');
+    if (api && (api.display_name || api.name)) {
+      this.setData({
+        appTitle: api.display_name || api.name || 'GoExpats'
+      });
+    }
+    
+    this.initPage();
+  },
+
+  onPullDownRefresh() {
+    this.loadData().then(() => {
+      wx.stopPullDownRefresh();
+    });
+  },
+
+  onReachBottom() {
+    // Load more data when reaching the bottom of the page
+    this.loadMoreData();
+  },
+
+  onShow() {
+    this.loadData();
   },
 
   search(e: any) {
@@ -328,14 +331,13 @@ Page({
     }
   },
 
-  // Méthode de fallback pour les villes par défaut
-  getDefaultCities() {
-    return [
-      { api: 'tianjin', name: 'Tianjin', displayName: 'Tianjin', active: true },
-      { api: 'nanning', name: 'Nanning', displayName: 'Nanning', active: true },
-      { api: 'qingdao', name: 'Qingdao', displayName: 'Qingdao', active: true },
-      { api: 'changsha', name: 'Changsha', displayName: 'Changsha', active: true },
-      { api: 'xian', name: 'Xian', displayName: 'Xian', active: true }
-    ];
+  // Méthodes pour la modal de choix de ville/app
+  showApps() {
+    this.setData({ showAppsB: true });
+  },
+
+  yesMoving() {
+    this.setData({ showMovingModal: false });
+    // Traiter le déménagement
   }
 });

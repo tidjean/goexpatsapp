@@ -230,6 +230,11 @@ class ApiService {
     return this.cachedRequest(`feed/get?page=${page}&limit=${limit}`, { method: 'GET' });
   }
 
+  // Get content feed
+  public async getEventFeed(): Promise<any> {
+    return this.cachedRequest(`feed/get2`, { method: 'GET' });
+  }
+
   // Search content
   public async searchContent(query: string, filters: any = {}): Promise<any> {
     return this.cachedRequest('content/search', { method: 'POST', data: { query, filters } });
