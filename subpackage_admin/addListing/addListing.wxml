@@ -86,8 +86,8 @@
                     </introtext-field>
 
                     <photo-field wx:if="{{fields[stepModal].field == 'photo'}}" value="{{medias}}" medias="{{medias}}"
-                        listingId="{{s.id}}" type="{{type}}" autoUpload="{{true}}" ln="{{ln}}" 
-                        bind:change="handleMediaChange" bind:viewimage="ViewImage" bind:delimg="DelImg" 
+                        listingId="{{s.id}}" type="{{type}}" autoUpload="{{true}}" ln="{{ln}}"
+                        bind:change="handleMediaChange" bind:viewimage="ViewImage" bind:delimg="DelImg"
                         bind:add="addMedia" bind:uploaded="handlePhotoUploaded" bind:deleted="handlePhotoDeleted">
                     </photo-field>
 
@@ -145,6 +145,24 @@
                     <price-field wx:if="{{fields[stepModal].field == 'price'}}" value="{{s.jr_classifiedprice}}"
                         field="jr_classifiedprice" ln="{{ln}}" bind:change="handlePriceChange">
                     </price-field>
+
+                    <!-- Sells-specific fields -->
+                    <category-field value="{{s.jr_categorysell}}" displayValue="{{catName}}" ln="{{ln}}"
+                        bind:change="selectCategory" bind:show="showCategories"
+                        wx:if="{{fields[stepModal].field == 'selltype'}}">
+                    </category-field>
+
+                    <price-field wx:if="{{fields[stepModal].field == 'price'}}" value="{{s.jr_classifiedprice}}"
+                        field="jr_classifiedprice" ln="{{ln}}" bind:change="handlePriceChange">
+                    </price-field>
+
+                    <price-field value="{{s.jr_classifiedprice}}" field="jr_classifiedprice" ln="{{ln}}"
+                        bind:change="inputChange" wx:if="{{fields[stepModal].field == 'price'}}">
+                    </price-field>
+
+                    <swap-field value="{{s.swap}}" categories="{{categories}}" ln="{{ln}}" bind:change="onChangeSwap"
+                        bind:selectcategory="selectSwapCategory" wx:if="{{fields[stepModal].field == 'swap'}}">
+                    </swap-field>
                 </view>
             </view>
             <view slot="footer">
@@ -169,9 +187,9 @@
             </introtext-field>
             <view wx:if="{{isNew}}">
                 <bulle title1="COMMON_9_PICTURES" padding>
-                    <photo-field value="{{medias}}" medias="{{medias}}" listingId="{{s.id}}" type="{{type}}" 
-                        autoUpload="{{true}}" ln="{{ln}}" bind:change="handleMediaChange" bind:viewimage="ViewImage" 
-                        bind:delimg="DelImg" bind:add="addMedia" bind:uploaded="handlePhotoUploaded" 
+                    <photo-field value="{{medias}}" medias="{{medias}}" listingId="{{s.id}}" type="{{type}}"
+                        autoUpload="{{true}}" ln="{{ln}}" bind:change="handleMediaChange" bind:viewimage="ViewImage"
+                        bind:delimg="DelImg" bind:add="addMedia" bind:uploaded="handlePhotoUploaded"
                         bind:deleted="handlePhotoDeleted">
                     </photo-field>
                 </bulle>
@@ -233,8 +251,8 @@
         <!-- SELL FIELDS -->
         <view wx:if="{{type == 'sell'}}">
             <bulle title1="ADDLISTING_SELL_CATEGORY">
-                <category-field value="{{s.jr_categorysell}}" categories="{{categories}}" displayValue="{{catName}}"
-                    ln="{{ln}}" bind:change="selectCategory" bind:show="showCategories">
+                <category-field value="{{s.jr_categorysell}}" displayValue="{{catName}}" ln="{{ln}}"
+                    bind:change="selectCategory" bind:show="showCategories">
                 </category-field>
             </bulle>
             <bulle title1="ADDLISTING_PRICE">

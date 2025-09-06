@@ -3,6 +3,7 @@
 
 import { apiService } from '../../services/apiService';
 import { userService } from '../../services/userService';
+import * as promoService from '../../services/promoService';
 
 interface IndexData {
   userInfo: any | null;
@@ -52,7 +53,8 @@ Page({
     hasMoreData: true,
     loadingMore: false,
     base: '',
-    mediasUrl: getApp<IAppOption>().globalData.mediasUrl || ''
+    mediasUrl: getApp<IAppOption>().globalData.mediasUrl || '',
+    promos: []
   },
 
   // Méthodes pour la modal de déménagement
@@ -237,6 +239,9 @@ Page({
       const response = await apiService.getContentFeed(0, 20);
       const responseEvent = await apiService.getEventFeed();
       const listings = response.obj || response || [];
+      promoService.getAll(0, (r: any) => {
+        this.setData({ promos: r });
+      });
 
       this.setData({
         feed: listings,
@@ -304,8 +309,6 @@ Page({
   },
 
   onLoad() {
-    console.log('Index page loaded');
-
     // Initialize appTitle immediately
     const api = wx.getStorageSync('api');
     if (api && (api.display_name || api.name)) {

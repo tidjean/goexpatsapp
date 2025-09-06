@@ -58,18 +58,6 @@
                 </navigator>
             </view>
             <view class="cu-item text-center">
-                <navigator class="content" url="/subpackage/promo/addPromo">
-                    <text class="cuIcon-present text-purple"></text>
-                    <ln class="text-grey" key="MEMU_ADD_PROMO"></ln>
-                </navigator>
-            </view>
-            <view class="cu-item text-center">
-                <navigator class="content" url="/subpackage_admin/addListing/marketing?m=1">
-                    <text class="cuIcon-picfill text-orange"></text>
-                    <ln class="text-grey" key="MEMU_ADD_BANNER"></ln>
-                </navigator>
-            </view>
-            <view class="cu-item text-center">
                 <navigator class="content" url="/subpackage_admin/addListing/addListing?type=classified">
                     <text class="cuIcon-tagfill text-red"></text>
                     <ln class="text-grey" key="MEMU_ADD_CLASSIFIED"></ln>
@@ -81,10 +69,22 @@
                     <ln class="text-grey" key="MEMU_ADD_SELL"></ln>
                 </navigator>
             </view>
+            <view class="cu-item text-center">
+                <navigator class="content" url="/subpackage/promo/addPromo">
+                    <text class="cuIcon-present text-purple"></text>
+                    <ln class="text-grey" key="MEMU_ADD_PROMO"></ln>
+                </navigator>
+            </view>
             <view class="cu-item text-center" wx:if="{{isAdmin}}">
                 <navigator class="content" url="/subpackage_admin/addListing/addListing?type=article">
                     <text class="cuIcon-picfill text-orange"></text>
                     <ln class="text-grey" key="MEMU_ADD_ARTICLE"></ln>
+                </navigator>
+            </view>
+            <view class="cu-item text-center">
+                <navigator class="content" url="/subpackage_admin/addListing/marketing?m=1">
+                    <text class="cuIcon-picfill text-orange"></text>
+                    <ln class="text-grey" key="MEMU_ADD_BANNER"></ln>
                 </navigator>
             </view>
         </view>

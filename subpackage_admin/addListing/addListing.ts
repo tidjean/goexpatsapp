@@ -1630,7 +1630,6 @@ Page({
                             ]
                             break;
                         case 'classified':
-                        case 'sell':
                             s = {} as ClassifiedDef;
                             that.setData({
                                 displayModalForm: true
@@ -1655,7 +1654,36 @@ Page({
                                 {
                                     field: 'classifiedtype',
                                     title: that.data.ln.ADDLISTING_BULLE_CLASSIFIED_TYPE,
+                                    mandatory: false,
+                                }
+                            ]
+                            break;
+                        case 'sell':
+                            s = {} as ClassifiedDef;
+                            that.setData({
+                                displayModalForm: true
+                            });
+
+                            fields = [
+                                {
+                                    field: 'title',
+                                    title: that.data.ln.ADDLISTING_TITLE,
+                                    mandatory: true
+                                },
+                                {
+                                    field: 'introtext',
+                                    title: that.data.ln.ADDLISTING_DESCRIPTION,
                                     mandatory: true,
+                                },
+                                {
+                                    field: 'photo',
+                                    title: that.data.ln.ADDLISTING_PHOTO,
+                                    mandatory: false,
+                                },
+                                {
+                                    field: 'selltype',
+                                    title: that.data.ln.ADDLISTING_BULLE_CLASSIFIED_TYPE,
+                                    mandatory: false,
                                 },
                                 {
                                     field: 'price',

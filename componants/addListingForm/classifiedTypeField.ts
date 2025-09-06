@@ -1,3 +1,6 @@
+import * as classifiedService from '../../services/classifiedService';
+const app = getApp<IAppOption>();
+
 Component({
     /**
      * 组件的属性列表
@@ -26,7 +29,7 @@ Component({
     },
 
     observers: {
-        'value': function(newValue: string) {
+        'value': function (newValue: string) {
             if (newValue !== this.data.selectedType) {
                 this.setData({
                     selectedType: newValue || ''
@@ -46,7 +49,7 @@ Component({
                 selectedType: value
             });
             this.updateDisplayValue(value);
-            
+
             this.triggerEvent('change', {
                 field: 'jr_businesstype',
                 value: value
@@ -57,10 +60,28 @@ Component({
             const items = this.data.items;
             const selectedItem = items.find((item: any) => item.value === value);
             const displayValue = selectedItem ? selectedItem.text : '';
-            
+
             this.setData({
                 displayValue: displayValue
             });
         }
+    },
+    ready() {
+        var that = this;
+        classifiedService.getClassifiedType(types => {
+            var s = wx.getStorageSync('dataPost')
+
+            if (typeof s.jr_typeclas != 'undefined') {
+                for (var i = 0; i < types.length; i++) {
+                    if (s.jr_typeclas.includes(types[i].value)) {
+                        types[i].checked = true
+                    }
+                }
+            }
+
+            that.setData({
+                items: types,
+            });
+        });
     }
 });
