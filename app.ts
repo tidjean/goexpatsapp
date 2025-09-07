@@ -81,7 +81,6 @@ App<IAppOption>({
         this.globalData.askUserFirst = true
 
         // Initialize user service to check session and load user data
-        console.log('=== STARTING USER SERVICE INITIALIZATION ===');
         userService.userService.initialize().then(() => {
             console.log('=== USER SERVICE INITIALIZED SUCCESSFULLY ===');
         }).catch((error) => {
@@ -257,38 +256,29 @@ App<IAppOption>({
             wx.request(data)
         } else if (isUserGetCall) {
             // Pour les appels user/get, récupérer directement l'utilisateur (même temporaire)
-            console.log('=== PROCESSING USER/GET CALL ===');
             const cachedUser = wx.getStorageSync('user');
-            console.log('=== CACHED USER FOR USER/GET ===', cachedUser);
             
             let userCode = '';
             if (cachedUser && cachedUser.wechatId) {
                 userCode = cachedUser.wechatId;
-                console.log('=== FOUND wechatId ===', userCode);
             } else if (cachedUser && cachedUser.code) {
                 userCode = cachedUser.code;
-                console.log('=== FOUND code ===', userCode);
             } else {
                 console.log('=== NO CODE FOUND IN CACHED USER ===', cachedUser);
             }
             
-            console.log('=== USING CODE FOR USER/GET ===', userCode);
             const sym = data.url.includes('?') ? '&' : '?'
             data.url = base + data.url + sym + 'code=' + userCode + '&session=' + app.globalData.session + '&api=' + api.api
-            console.log('=== FINAL USER/GET URL ===', data.url);
             wx.request(data)
         } else
             userService.getUser(function (userData: User) {
-                console.log('callApi: userData received:', userData);
                 if (userData == null) {
                     userData = <User>{
                         wechatId: ''
                     }
                 }
-                console.log('callApi: using wechatId as code:', userData.wechatId);
                 const sym = data.url.includes('?') ? '&' : '?'
                 data.url = base + data.url + sym + 'code=' + userData.wechatId + '&session=' + app.globalData.session + '&api=' + api.api
-                console.log('callApi: final URL:', data.url);
                 wx.request(data)
             })
     },

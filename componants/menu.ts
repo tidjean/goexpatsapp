@@ -278,9 +278,9 @@ Component({
             })
         }
 
-        var url = app.globalData.mediasUrl + 'profile/anonymous.png'
+        const user = userService.getUserAsync();
         that.setData({
-            accountImg: url,
+            user: user,
             offset: -1000,
             height: 0,
             submenuH: 0
@@ -311,51 +311,35 @@ Component({
                 },
             })
 
-            userService.getUser(userData => {
-                if (userData.account == 'registered') {
-                    var url = userData.userImg
-                    var connected = 'connected'
-                    that.setData({
-                        isAdmin: userData.isAdmin,
-                        isOwner: userData.isOwner,
-                        hasBanner: userData.hasBanner,
-                        accountImg: url,
-                        uid: userData.uid,
-                        userName: userData.name,
-                        connected,
+            userService.userGetNbNotification(function (nb: any) {
+                var moderation: { db: string, nb: number }[] = [];
+                if (nb.moderation && typeof nb.moderation == 'object') {
+                    Object.keys(nb.moderation).map(key => {
+                        moderation.push({
+                            db: key,
+                            nb: nb.moderation[key]
+                        })
+                    });
+                }
+                that.setData({
+                    nbNotic: (parseInt(nb.notification) || 0) + (parseInt(nb.message) || 0) + (parseInt(nb.stuff) || 0),
+                    nbMessage: parseInt(nb.message) || 0,
+                    nbStuff: parseInt(nb.stuff) || 0,
+                    nbNotification: parseInt(nb.notification) || 0,
+                    nbmoderationBanner: parseInt(nb.moderationBanner) || 0,
+                    nbBanner: parseInt(nb.banner) || 0,
+                    nbModerationTotal: parseInt(nb.moderationTotal) || 0,
+                    nbArticle: nb.articles || 0,
+                    moderation
+                })
+
+                var pages = getCurrentPages()
+                var page = pages[pages.length - 1]
+                if (page.route == 'pages/index/index') {
+                    page.setData({
+                        nbTickets: nb.tickets || 0
                     })
                 }
-
-                userService.userGetNbNotification(function (nb: any) {
-                    var moderation: { db: string, nb: number }[] = [];
-                    if (nb.moderation && typeof nb.moderation == 'object') {
-                        Object.keys(nb.moderation).map(key => {
-                            moderation.push({
-                                db: key,
-                                nb: nb.moderation[key]
-                            })
-                        });
-                    }
-                    that.setData({
-                        nbNotic: (parseInt(nb.notification) || 0) + (parseInt(nb.message) || 0) + (parseInt(nb.stuff) || 0),
-                        nbMessage: parseInt(nb.message) || 0,
-                        nbStuff: parseInt(nb.stuff) || 0,
-                        nbNotification: parseInt(nb.notification) || 0,
-                        nbmoderationBanner: parseInt(nb.moderationBanner) || 0,
-                        nbBanner: parseInt(nb.banner) || 0,
-                        nbModerationTotal: parseInt(nb.moderationTotal) || 0,
-                        nbArticle: nb.articles || 0,
-                        moderation
-                    })
-
-                    var pages = getCurrentPages()
-                    var page = pages[pages.length - 1]
-                    if (page.route == 'pages/index/index') {
-                        page.setData({
-                            nbTickets: nb.tickets || 0
-                        })
-                    }
-                })
             })
         })
 
