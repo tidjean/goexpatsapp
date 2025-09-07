@@ -10,7 +10,10 @@ Component({
                 this.setData({
                     selectedValue: newVal || ''
                 });
-                this.updateDisplayValue();
+                // Mettre à jour l'affichage après avoir chargé les catégories
+                if (this.data.categories.length > 0) {
+                    this.updateDisplayValue();
+                }
             }
         },
         ln: {
@@ -51,7 +54,25 @@ Component({
                 that.setData({
                     categories: categories || []
                 });
+                // Mettre à jour l'affichage après avoir chargé les catégories
+                that.updateDisplayValue();
             });
+        },
+        
+        // Sélectionner une catégorie via radio button
+        onCategoryChange(e: WechatMiniprogram.RadioGroupChange) {
+            const value = e.detail.value;
+            const category = this.data.categories.find((cat: any) => 
+                cat.value === value || cat.id === value
+            );
+            
+            this.setData({
+                selectedValue: value,
+                selectedCategory: category || null
+            });
+            
+            this.updateDisplayValue();
+            this.triggerChange();
         },
         
         // Sélectionner une catégorie
@@ -100,7 +121,7 @@ Component({
         // Déclencher l'événement de changement vers le parent
         triggerChange() {
             this.triggerEvent('change', {
-                field: 'category',
+                field: 'jr_categorysell',
                 value: this.data.selectedValue,
                 category: this.data.selectedCategory,
                 displayValue: this.data.displayValue
@@ -111,7 +132,5 @@ Component({
     ready() {
         // Charger les catégories au démarrage
         this.loadCategories();
-        // Initialiser la valeur affichée
-        this.updateDisplayValue();
     }
 });

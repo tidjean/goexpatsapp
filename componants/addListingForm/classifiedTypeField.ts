@@ -51,7 +51,7 @@ Component({
             this.updateDisplayValue(value);
 
             this.triggerEvent('change', {
-                field: 'jr_businesstype',
+                field: 'jr_typeclas',
                 value: value
             });
         },

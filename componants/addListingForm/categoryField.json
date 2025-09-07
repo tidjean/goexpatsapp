@@ -1,4 +1,7 @@
 {
     "component": true,
-    "usingComponents": {}
+    "styleIsolation": "apply-shared",
+    "usingComponents": {
+        "ln": "/componants/ln/ln"
+    }
 }

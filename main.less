@@ -257,6 +257,56 @@ radio-group {
     display: inline-block;
 }
 
+/* Styles centralisés pour les composants de formulaire avec radio buttons */
+.radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15rpx;
+}
+
+.type-item {
+    display: flex;
+    align-items: center;
+    padding: 15rpx 0;
+    border-bottom: 1rpx solid #e5e5e5;
+    
+    &:last-child {
+        border-bottom: none;
+    }
+}
+
+.type-text {
+    margin-left: 20rpx;
+    font-size: 28rpx;
+    color: #333;
+    flex: 1;
+}
+
+.form-container {
+    padding: 20rpx;
+}
+
+.form-title {
+    font-weight: bold;
+    margin-bottom: 20rpx;
+    color: #333;
+    font-size: 32rpx;
+}
+
+.selected-type {
+    padding: 20rpx;
+    background-color: #f0f8ff;
+    border: 2rpx solid #007AFF;
+    border-radius: 10rpx;
+    margin-bottom: 20rpx;
+}
+
+.selected-text {
+    font-size: 28rpx;
+    color: #007AFF;
+    font-weight: 500;
+}
+
 
 
 switch.radius .wx-switch-input::after,

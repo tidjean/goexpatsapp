@@ -138,27 +138,19 @@
 
                     <!-- Classified-specific fields -->
                     <classified-type-field wx:if="{{fields[stepModal].field == 'classifiedtype'}}"
-                        value="{{s.jr_businesstype}}" items="{{items}}" ln="{{ln}}"
-                        bind:change="handleClassifiedTypeChange">
+                        value="{{s.jr_typeclas}}" items="{{items}}" ln="{{ln}}"
+                        bind:change="classifiedRadioChange">
                     </classified-type-field>
 
                     <price-field wx:if="{{fields[stepModal].field == 'price'}}" value="{{s.jr_classifiedprice}}"
-                        field="jr_classifiedprice" ln="{{ln}}" bind:change="handlePriceChange">
+                        field="jr_classifiedprice" ln="{{ln}}" bind:change="inputChange">
                     </price-field>
 
                     <!-- Sells-specific fields -->
                     <category-field value="{{s.jr_categorysell}}" displayValue="{{catName}}" ln="{{ln}}"
-                        bind:change="selectCategory" bind:show="showCategories"
+                        bind:change="inputChange" bind:show="showCategories"
                         wx:if="{{fields[stepModal].field == 'selltype'}}">
                     </category-field>
-
-                    <price-field wx:if="{{fields[stepModal].field == 'price'}}" value="{{s.jr_classifiedprice}}"
-                        field="jr_classifiedprice" ln="{{ln}}" bind:change="handlePriceChange">
-                    </price-field>
-
-                    <price-field value="{{s.jr_classifiedprice}}" field="jr_classifiedprice" ln="{{ln}}"
-                        bind:change="inputChange" wx:if="{{fields[stepModal].field == 'price'}}">
-                    </price-field>
 
                     <swap-field value="{{s.swap}}" categories="{{categories}}" ln="{{ln}}" bind:change="onChangeSwap"
                         bind:selectcategory="selectSwapCategory" wx:if="{{fields[stepModal].field == 'swap'}}">
@@ -252,7 +244,7 @@
         <view wx:if="{{type == 'sell'}}">
             <bulle title1="ADDLISTING_SELL_CATEGORY">
                 <category-field value="{{s.jr_categorysell}}" displayValue="{{catName}}" ln="{{ln}}"
-                    bind:change="selectCategory" bind:show="showCategories">
+                    bind:change="inputChange" bind:show="showCategories">
                 </category-field>
             </bulle>
             <bulle title1="ADDLISTING_PRICE">

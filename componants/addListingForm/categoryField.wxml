@@ -1,26 +1,10 @@
 <!-- Composant réutilisable pour le champ catégorie -->
-<view class="category-field">
-	<input-go placeholder="{{ln.ADDLISTING_CATEGORY}}" value="{{displayValue}}" bind:tap="openCategoryModal"
-		data-field="category" mandatory disable icone="unfold" style="{{style}}">
-	</input-go>
-
-	<!-- Modal de sélection de catégorie -->
-	<view class="cu-modal {{showModal ? 'show' : ''}}" bindtap="closeModal">
-		<view class="cu-dialog" catchtap>
-			<view class="cu-bar bg-blue text-white">
-				<view class="title">{{ln.ADDLISTING_SELECT_CATEGORY}}</view>
-				<view class="action" bindtap="closeModal">
-					<text class="cuIcon-close"></text>
-				</view>
-			</view>
-			<view class="cu-list menu">
-				<view class="cu-item arrow" wx:for="{{categories}}" wx:key="id" bindtap="selectCategory"
-					data-category="{{item}}">
-					<view class="content">
-						<text>{{item.name}}</text>
-					</view>
-				</view>
-			</view>
+<view class="form-container">
+	<!-- Mode radio buttons pour les catégories -->
+	<radio-group class="radio-group" bindchange="onCategoryChange">
+		<view class="type-item" wx:for="{{categories}}" wx:key="*this">
+			<radio class="blue" value="{{item.value}}" checked="{{selectedValue == item.value}}" />
+			<text class="type-text">{{item.text}}</text>
 		</view>
-	</view>
+	</radio-group>
 </view>

@@ -82,7 +82,6 @@ Component({
             })
         },
         editGroups(a) {
-            console.log('-------------')
 
             var that = this
             var id = a.currentTarget.dataset.group

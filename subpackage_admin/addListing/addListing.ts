@@ -145,11 +145,9 @@ Page({
                 })
             } else {
                 if (type == 'event') {
-                    console.log('Post Event - Data before processing:', JSON.stringify(this.data.s));
                     if (this.data.s.jr_eventday) {
                         this.data.s.jr_eventday = this.data.s.jr_eventday.replace(/\//g, '-')
                     }
-                    console.log('Post Event - jr_multidayevent:', this.data.s.jr_multidayevent);
                     switch (this.data.s.jr_multidayevent) {
                         case 'single':
                             this.data.s.jr_day2 = ''
@@ -177,8 +175,6 @@ Page({
                         default:
                             break;
                     }
-                    console.log('Post Event - Data after processing:', JSON.stringify(this.data.s));
-                    console.log('Post Event - Medias:', this.data.medias);
                     
                     // Mettre à jour s avec les données modifiées
                     s = this.data.s;
@@ -282,7 +278,6 @@ Page({
 
     //add picture to the librairie
     addMedia() {
-        console.log('changePage')
 
         var that = this
         app.globalData.isChoosingImage = true
@@ -1030,25 +1025,6 @@ Page({
             
             console.log('Final s object:', JSON.stringify(this.data.s));
             this.setData({ s: this.data.s });
-            this.syncToStorage();
-        }
-    },
-
-    // Classified-specific handlers
-    handleClassifiedTypeChange(e: any) {
-        const data = e.detail;
-        if (data && typeof data.value !== 'undefined') {
-            console.log('Classified type change received:', data.value);
-            (this.data.s as any).jr_businesstype = data.value;
-            this.syncToStorage();
-        }
-    },
-
-    handlePriceChange(e: any) {
-        const data = e.detail;
-        if (data && typeof data.value !== 'undefined') {
-            console.log('Price change received:', data.value);
-            this.data.s[data.field || 'jr_classifiedprice'] = data.value;
             this.syncToStorage();
         }
     },

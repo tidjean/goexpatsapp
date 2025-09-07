@@ -20,8 +20,10 @@
                     </text>
                 </view>
                 <view class="cu-item autoscrool" wx:if="{{isAdmin}}">
-                    <view class="padding-top-sm">
-                        <view class="cu-tag round {{(group.in) ? 'bg-yellow':'line-yellow'}} margin-bottom-sm" wx:for="{{user.groups}}" wx:key="id" wx:for-item="group" catchtap="editGroups" data-group="{{group.id}}" data-value="{{group.in}}">
+                    <view class="padding-top-sm" style="display: flex; flex-wrap: wrap;">
+                        <view class="cu-tag round {{(group.in) ? 'bg-yellow':'line-yellow'}} margin-bottom-sm"
+                            style="margin-right: 8px;" wx:for="{{user.groups}}" wx:key="id" wx:for-item="group"
+                            catchtap="editGroups" data-group="{{group.id}}" data-value="{{group.in}}">
                             {{group.title}}
                         </view>
                     </view>

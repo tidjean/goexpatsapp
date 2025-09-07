@@ -1,4 +1,4 @@
-<view class="classified-type-container">
+<view class="form-container">
     <radio-group class="radio-group" bindchange="onTypeChange">
         <view class="type-item" wx:for="{{items}}" wx:key="*this">
             <radio class="blue" value="{{item.value}}" checked="{{selectedType == item.value}}" />
