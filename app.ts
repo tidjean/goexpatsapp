@@ -11,6 +11,8 @@ App<IAppOption>({
         Custom: {},
         CustomBar: 0,
         askUserFirst: false,
+        userReady: false,
+        apiQueue: [],
         urlApi: '',
         session: '',
         mediasUrl: '',
@@ -78,6 +80,14 @@ App<IAppOption>({
         //ask to check the user information asynchronisly
         this.globalData.askUserFirst = true
 
+        // Initialize user service to check session and load user data
+        console.log('=== STARTING USER SERVICE INITIALIZATION ===');
+        userService.userService.initialize().then(() => {
+            console.log('=== USER SERVICE INITIALIZED SUCCESSFULLY ===');
+        }).catch((error) => {
+            console.error('=== FAILED TO INITIALIZE USER SERVICE ===', error);
+        });
+
         //clear the cache
         var keysKeep = ['api', 'ln', 'ln_hash', 'user', 'askAgain', 'language', 'redirection', 'isAdmin']
         var valuesKeep: { [key: string]: any } = {} // Specify the type of valuesKeep as an object with string keys and any values
@@ -121,6 +131,17 @@ App<IAppOption>({
     onShow() {
         //ask to check the user information asynchronisly
         this.globalData.askUserFirst = true
+        
+        // Check user session when app becomes active
+        userService.userService.checkSession().then((isValid) => {
+            if (!isValid) {
+                console.log('Session expired, clearing user data');
+                wx.setStorageSync('user', null);
+            }
+        }).catch((error) => {
+            console.error('Error checking session in onShow:', error);
+        });
+        
         this.testApi()
     },
     testApi() {
@@ -189,6 +210,28 @@ App<IAppOption>({
             base = jConf.conf.urlApi
         }
 
+        // Vérifier si c'est un appel user/get (authentification)
+        const isUserGetCall = data.url.includes('object=user') && data.url.includes('action=get');
+        
+        if (isUserGetCall) {
+            console.log('=== DETECTED USER/GET CALL ===', data.url);
+        }
+        
+        // Vérifier si l'utilisateur est prêt (sauf pour les appels qui n'en ont pas besoin)
+        if (!app.globalData.userReady && !noUser && !data.url.includes('content/getLanguage') && !isUserGetCall) {
+            console.log('User not ready, queuing API call:', data.url);
+            // Ajouter à la queue au lieu d'exécuter immédiatement
+            if (!app.globalData.apiQueue) {
+                app.globalData.apiQueue = [];
+            }
+            app.globalData.apiQueue.push({
+                ...data,
+                url: base + data.url, // Préparer l'URL de base
+                _needsUserCode: true // Marquer que cet appel aura besoin du code utilisateur
+            });
+            return; // Ne pas exécuter maintenant
+        }
+
         //reload user if blacklisted
         var successFn = function (_data: object) { }
         if (typeof data.success == 'function') {
@@ -212,15 +255,40 @@ App<IAppOption>({
             const sym = data.url.includes('?') ? '&' : '?'
             data.url = base + data.url + sym + 'session=' + app.globalData.session
             wx.request(data)
+        } else if (isUserGetCall) {
+            // Pour les appels user/get, récupérer directement l'utilisateur (même temporaire)
+            console.log('=== PROCESSING USER/GET CALL ===');
+            const cachedUser = wx.getStorageSync('user');
+            console.log('=== CACHED USER FOR USER/GET ===', cachedUser);
+            
+            let userCode = '';
+            if (cachedUser && cachedUser.wechatId) {
+                userCode = cachedUser.wechatId;
+                console.log('=== FOUND wechatId ===', userCode);
+            } else if (cachedUser && cachedUser.code) {
+                userCode = cachedUser.code;
+                console.log('=== FOUND code ===', userCode);
+            } else {
+                console.log('=== NO CODE FOUND IN CACHED USER ===', cachedUser);
+            }
+            
+            console.log('=== USING CODE FOR USER/GET ===', userCode);
+            const sym = data.url.includes('?') ? '&' : '?'
+            data.url = base + data.url + sym + 'code=' + userCode + '&session=' + app.globalData.session + '&api=' + api.api
+            console.log('=== FINAL USER/GET URL ===', data.url);
+            wx.request(data)
         } else
             userService.getUser(function (userData: User) {
+                console.log('callApi: userData received:', userData);
                 if (userData == null) {
                     userData = <User>{
                         wechatId: ''
                     }
                 }
+                console.log('callApi: using wechatId as code:', userData.wechatId);
                 const sym = data.url.includes('?') ? '&' : '?'
                 data.url = base + data.url + sym + 'code=' + userData.wechatId + '&session=' + app.globalData.session + '&api=' + api.api
+                console.log('callApi: final URL:', data.url);
                 wx.request(data)
             })
     },
@@ -616,7 +684,12 @@ App<IAppOption>({
     
     // Optional methods required by IAppOption interface
     initializeApp() {
-        // Optional initialization method
+        // Initialize user service for authentication
+        userService.userService.initialize().then(() => {
+            console.log('User service initialized in initializeApp');
+        }).catch((error) => {
+            console.error('Failed to initialize user service in initializeApp:', error);
+        });
     },
     
     setupSystemInfo() {

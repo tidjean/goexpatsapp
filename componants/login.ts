@@ -113,7 +113,7 @@ Component({
                 } else {
                     app.loading()
                     var user = wx.getStorageSync('user') || null
-                    var code = user.code
+                    var code = user ? user.code : null
 
                     wx.setStorageSync('user', null)
                     var d = <User>{
@@ -137,7 +137,9 @@ Component({
         },
         onChooseAvatar() {
             var user = wx.getStorageSync('user') || null
-            userService.saveAvatar(user.wechatId)
+            if (user && user.wechatId) {
+                userService.saveAvatar(user.wechatId)
+            }
         },
         acceptTerms(e: WechatMiniprogram.CheckboxGroupChange) {
             this.setData({

@@ -134,7 +134,7 @@
 <modal showModal="{{showModalMembership}}" title="PROMO_BUY_MEMSHIP_MODAL_TITLE" noFooter noPadding>
     <view slot="content">
         <view class="cu-list menu text-left">
-            <view class="cu-item" wx:for="{{promo.card.card.options}}">
+            <view class="cu-item" wx:for="{{promo.card.card.options}}" wx:key="id">
                 {{item.title}} (¥{{item.price}})
                 <button class="cu-btn round lines-blue" bindtap="buyMembership" data-id="{{item.id}}">
                     Buy

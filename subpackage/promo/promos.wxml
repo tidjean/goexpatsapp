@@ -39,7 +39,7 @@
     </view>
     <!-- Pagination -->
     <view class="text-center bg-white" wx:if="{{pagination.count > 10}}">
-        <button class="cu-btn round bg-blue margin-right margin-bottom margin-top" bindtap="pagination" data-index="{{index}}" wx:for="{{pagination.count / 10}}" disabled="{{index == pagination.page}}">
+        <button class="cu-btn round bg-blue margin-right margin-bottom margin-top" bindtap="pagination" data-index="{{index}}" wx:for="{{pagination.count / 10}}" wx:key="*this" disabled="{{index == pagination.page}}">
             {{index + 1}}
         </button>
     </view>
@@ -47,7 +47,7 @@
 <modal showModal="{{showModalMembership}}" title="PROMO_BUY_MEMSHIP_MODAL_TITLE" noFooter noPadding>
     <view slot="content">
         <view class="cu-list menu text-left">
-            <view class="cu-item" wx:for="{{card.options}}">
+            <view class="cu-item" wx:for="{{card.options}}" wx:key="id">
                 {{item.title}} (¥{{item.price}})
                 <button class="cu-btn round lines-blue" bindtap="buyMembership" data-id="{{item.id}}">
                     Buy

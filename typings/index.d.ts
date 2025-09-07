@@ -112,6 +112,16 @@ interface IAppOption {
     askedLn?: boolean,
 
     /**
+     * Flag indicating if user authentication is ready.
+     */
+    userReady?: boolean,
+
+    /**
+     * Queue of API calls waiting for user authentication.
+     */
+    apiQueue?: Array<any>,
+
+    /**
      * Flag indicating if notifications should be received.
      */
     getNotification?: boolean,

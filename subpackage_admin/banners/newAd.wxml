@@ -77,7 +77,7 @@
 
     <bulle title1="Choose a city" padding>
         <checkbox-group bindchange="checkboxCity" catchtap>
-            <view class="cu-form-group" wx:for="{{cities}}">
+            <view class="cu-form-group" wx:for="{{cities}}" wx:key="api">
                 <view class="title">{{item.name}}</view>
                 <checkbox class="blue" value="{{item.api}}" />
             </view>
