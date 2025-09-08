@@ -314,7 +314,8 @@ Page({
     if (api && (api.display_name || api.name)) {
       this.setData({
         appTitle: api.display_name || api.name || 'GoExpats',
-        base: api.api
+        base: api.api,
+        groupsUrl: encodeURIComponent(getApp<IAppOption>().globalData.urlApi + '/wechat-groups-' + api.api)
       });
     }
 

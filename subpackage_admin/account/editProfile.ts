@@ -27,7 +27,7 @@ Page({
         ]
     },
     onChooseAvatar() {
-        userService.saveAvatar(this.data.user.wechatId)
+        userService.saveAvatar(this.data.user.openid)
     },
     showEditName() {
         if (this.data.edit) {
@@ -61,7 +61,7 @@ Page({
             password: e.detail.value.password,
             email: e.detail.value.email,
             name: e.detail.value.name,
-            code: that.data.user.wechatId
+            code: that.data.user.openid
         }
 
         userService.save(data, () => {
@@ -106,12 +106,12 @@ Page({
     submitCity() {
         var that = this
 
-        if (that.data.city != that.data.user.city) {
+        if (that.data.user.city != that.data.city) {
             var data = {
                 id: that.data.user.uid,
                 city: that.data.city
             }
-            that.data.user.cityDisplay = that.data.city.charAt(0).toUpperCase() + that.data.city.slice(1)
+            that.data.user.city = that.data.city
             userService.save(data, () => {
                 that.setData({
                     user: that.data.user,

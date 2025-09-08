@@ -4,8 +4,8 @@
 <scroll-view scroll-y class="container">
     <view class="UCenter-bg">
         <view class="avatar">
-            <image wx:if="{{user.userImg != ''}}" src='{{user.userImg}}' mode="scaleToFit"></image>
-            <image wx:if="{{user.userImg == ''}}" src='{{user.userImg}}' mode="scaleToFit"></image>
+            <image wx:if="{{user.avatar != ''}}" src='{{user.avatar}}' mode="scaleToFit"></image>
+            <image wx:if="{{user.avatar == ''}}" src='{{user.avatar}}' mode="scaleToFit"></image>
             <view>
                 <button lang="en" class="cuIcon-edit cu-btn round" bindtap="onChooseAvatar">
                     <ln key="ACCOUNT_CHANGE_PICTURE"></ln>
@@ -17,10 +17,10 @@
     <form bindsubmit="formSubmit" class="container">
         <bulle title1="PROFILE_INFORMATIONS">
             <view class="cu-form-group">
-                <input value="{{user.name}}" name="name" placeholder="Name" />
+                <input value="{{user.nickname}}" name="name" placeholder="Name" />
             </view>
             <view class="cu-form-group arrow" bindtap="showModalCities">
-                <view class="title" style="color:#555;">Your city: {{user.cityDisplay}}</view>
+                <view class="title" style="color:#555;">Your city: {{user.city}}</view>
                 <text class="cuIcon-right text-gray"></text>
             </view>
             <view class="cu-form-group justify-center">

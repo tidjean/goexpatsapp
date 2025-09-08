@@ -2,581 +2,678 @@
 // Gestion unifiée des utilisateurs avec authentification WeChat
 
 interface UserProfile {
-  id: string;
-  openid: string;
-  nickname: string;
-  avatar: string;
-  city?: string;
-  language: string;
-  preferences: Record<string, any>;
-  createdAt: string;
-  lastLoginAt: string;
-  account?: string;
-  isAdmin?: boolean;
-  uid?: string;
+	id: string;
+	openid: string;
+	nickname: string;
+	avatar: string;
+	city?: string;
+	language: string;
+	preferences: Record<string, any>;
+	createdAt: string;
+	lastLoginAt: string;
+	account?: string;
+	isAdmin?: boolean;
+	uid?: string;
+	// Backward compatibility properties
+	name?: string;
+	userImg?: string;
+	cityDisplay?: string;
+	wechatId?: string;
 }
 
 interface ApiResponse {
-  data: {
-    obj?: any;
-    [key: string]: any;
-  };
+	data: {
+		obj?: any;
+		[key: string]: any;
+	};
 }
 
 export class UserService {
-  private currentUser: UserProfile | null = null;
-  private readonly STORAGE_KEY = 'user';
-  private readonly TEMP_USER_MARKER = 'temporary';
+	private currentUser: UserProfile | null = null;
+	private readonly STORAGE_KEY = 'user';
+	private readonly TEMP_USER_MARKER = 'temporary';
 
-  /**
-   * Initialise le service utilisateur
-   */
-  async initialize(): Promise<void> {
-    try {
-      const cachedUser = this.getCachedUser();
-      console.log('Initializing user service with cached user:', cachedUser);
+	/**
+	 * Initialise le service utilisateur
+	 */
+	async initialize(): Promise<void> {
+		try {
+			const cachedUser = this.getCachedUser();
+			console.log('Initializing user service with cached user:', cachedUser);
 
-      const wechatCode = await this.getWeChatCode();
-      await this.authenticateUser(cachedUser, wechatCode);
-      
-      this.markUserReady();
-    } catch (error) {
-      console.error('Error initializing user service:', error);
-      this.createAnonymousUser();
-      this.markUserReady();
-    }
-  }
+			const wechatCode = await this.getWeChatCode();
+			await this.authenticateUser(cachedUser, wechatCode);
 
-  /**
-   * Authentifie l'utilisateur avec le serveur
-   */
-  private async authenticateUser(cachedUser: any, wechatCode: string): Promise<void> {
-    // Stocker un utilisateur temporaire pour l'API
-    this.storeTempUser(wechatCode);
+			this.markUserReady();
+		} catch (error) {
+			console.error('Error initializing user service:', error);
+			this.createAnonymousUser();
+			this.markUserReady();
+		}
+	}
 
-    const app = getApp<IAppOption>();
-    const userRes = await this.callUserGetApi(app);
-    
-    if (this.isValidApiResponse(userRes)) {
-      const serverUser = this.processServerUser(userRes.data.obj);
-      
-      if (this.shouldUpdateCache(cachedUser, serverUser)) {
-        this.updateUserAndRestart(serverUser);
-      } else {
-        this.currentUser = serverUser;
-        this.saveUser(serverUser);
-      }
-    } else {
-      this.createAnonymousUser();
-    }
-  }
+	/**
+	 * Authentifie l'utilisateur avec le serveur
+	 */
+	private async authenticateUser(cachedUser: any, wechatCode: string): Promise<void> {
+		// Stocker un utilisateur temporaire pour l'API
+		this.storeTempUser(wechatCode);
 
-  /**
-   * Effectue l'appel API user/get
-   */
-  private callUserGetApi(app: any): Promise<ApiResponse> {
-    return new Promise((resolve, reject) => {
-      app.callApi({
-        url: '?object=user&action=get',
-        method: 'GET',
-        success: resolve,
-        fail: reject
-      });
-    });
-  }
+		const app = getApp<IAppOption>();
+		const userRes = await this.callUserGetApi(app);
 
-  /**
-   * Obtient le code WeChat pour l'authentification
-   */
-  private async getWeChatCode(): Promise<string> {
-    return new Promise((resolve, reject) => {
-      wx.login({
-        success: (res) => {
-          if (res.code) {
-            resolve(res.code);
-          } else {
-            reject(new Error('No WeChat code received'));
-          }
-        },
-        fail: reject
-      });
-    });
-  }
+		if (this.isValidApiResponse(userRes)) {
+			const serverUser = this.processServerUser(userRes.data.obj);
 
-  /**
-   * Vérifie si la réponse API est valide
-   */
-  private isValidApiResponse(userRes: any): boolean {
-    return userRes?.data?.obj && typeof userRes.data.obj === 'object';
-  }
+			if (this.shouldUpdateCache(cachedUser, serverUser)) {
+				this.updateUserAndRestart(serverUser);
+			} else {
+				this.currentUser = serverUser;
+				this.saveUser(serverUser);
+			}
+		} else {
+			this.createAnonymousUser();
+		}
+	}
 
-  /**
-   * Traite les données utilisateur du serveur
-   */
-  private processServerUser(apiData: any): UserProfile {
-    return {
-      id: apiData.uid || apiData.id || '',
-      openid: apiData.wechatId || apiData.openid || '',
-      nickname: apiData.name || apiData.username || apiData.nickname || 'anonymous',
-      avatar: apiData.userImg || apiData.avatar || '',
-      city: apiData.city || '',
-      language: apiData.language || 'fr',
-      account: apiData.account || 'noregistered',
-      isAdmin: apiData.isAdmin || false,
-      uid: apiData.uid || apiData.id || '',
-      preferences: apiData.preferences || {},
-      createdAt: apiData.createdAt || new Date().toISOString(),
-      lastLoginAt: new Date().toISOString()
-    };
-  }
+	/**
+	 * Effectue l'appel API user/get
+	 */
+	private callUserGetApi(app: any): Promise<ApiResponse> {
+		return new Promise((resolve, reject) => {
+			app.callApi({
+				url: '?object=user&action=get',
+				method: 'GET',
+				success: resolve,
+				fail: reject
+			});
+		});
+	}
 
-  /**
-   * Détermine s'il faut mettre à jour le cache
-   */
-  private shouldUpdateCache(cachedUser: any, serverUser: UserProfile): boolean {
-    if (!cachedUser || cachedUser.nickname === this.TEMP_USER_MARKER) {
-      return false;
-    }
-    
-    return JSON.stringify(this.normalizeUser(serverUser)) !== 
-           JSON.stringify(this.normalizeUser(cachedUser));
-  }
+	/**
+	 * Obtient le code WeChat pour l'authentification
+	 */
+	private async getWeChatCode(): Promise<string> {
+		return new Promise((resolve, reject) => {
+			wx.login({
+				success: (res) => {
+					if (res.code) {
+						resolve(res.code);
+					} else {
+						reject(new Error('No WeChat code received'));
+					}
+				},
+				fail: reject
+			});
+		});
+	}
 
-  /**
-   * Normalise les données utilisateur pour la comparaison
-   */
-  private normalizeUser(user: any): any {
-    if (!user) return null;
-    
-    const normalized = { ...user };
-    delete normalized.lastLoginAt;
-    delete normalized.createdAt;
-    
-    normalized.account = normalized.account || 'noregistered';
-    normalized.isAdmin = normalized.isAdmin || false;
-    normalized.city = normalized.city || '';
-    normalized.avatar = normalized.avatar || '';
-    
-    return normalized;
-  }
+	/**
+	 * Vérifie si la réponse API est valide
+	 */
+	private isValidApiResponse(userRes: any): boolean {
+		return userRes?.data?.obj && typeof userRes.data.obj === 'object';
+	}
 
-  /**
-   * Met à jour l'utilisateur et redémarre l'app
-   */
-  private updateUserAndRestart(serverUser: UserProfile): void {
-    console.log('User data changed, updating and restarting app');
-    this.saveUser(serverUser);
-    this.currentUser = serverUser;
-    
-    setTimeout(() => {
-      wx.reLaunch({ url: '/pages/index/index' });
-    }, 100);
-  }
+	/**
+	 * Traite les données utilisateur du serveur
+	 */
+	private processServerUser(apiData: any): UserProfile {
+		return {
+			id: apiData.uid || apiData.id || '',
+			openid: apiData.wechatId || apiData.openid || '',
+			nickname: apiData.name || apiData.username || apiData.nickname || 'anonymous',
+			avatar: apiData.userImg || apiData.avatar || '',
+			city: apiData.city || '',
+			language: apiData.language || 'fr',
+			account: apiData.account || 'noregistered',
+			isAdmin: apiData.isAdmin || false,
+			uid: apiData.uid || apiData.id || '',
+			// Preserve additional API fields for backward compatibility
+			name: apiData.name || apiData.username || apiData.nickname || 'anonymous',
+			userImg: apiData.userImg || apiData.avatar || '',
+			cityDisplay: apiData.cityDisplay || (apiData.city ? apiData.city.charAt(0).toUpperCase() + apiData.city.slice(1) : ''),
+			wechatId: apiData.wechatId || apiData.openid || '',
+			preferences: apiData.preferences || {},
+			createdAt: apiData.createdAt || new Date().toISOString(),
+			lastLoginAt: new Date().toISOString()
+		};
+	}
 
-  /**
-   * Stocke un utilisateur temporaire pour l'API
-   */
-  private storeTempUser(wechatCode: string): void {
-    const tempUser = {
-      wechatId: wechatCode,
-      code: wechatCode,
-      nickname: this.TEMP_USER_MARKER,
-      account: this.TEMP_USER_MARKER
-    };
-    wx.setStorageSync(this.STORAGE_KEY, tempUser);
-  }
+	/**
+	 * Détermine s'il faut mettre à jour le cache
+	 */
+	private shouldUpdateCache(cachedUser: any, serverUser: UserProfile): boolean {
+		if (!cachedUser || cachedUser.nickname === this.TEMP_USER_MARKER) {
+			return false;
+		}
 
-  /**
-   * Récupère l'utilisateur en cache
-   */
-  private getCachedUser(): any {
-    try {
-      return wx.getStorageSync(this.STORAGE_KEY);
-    } catch (error) {
-      console.error('Error getting cached user:', error);
-      return null;
-    }
-  }
+		return JSON.stringify(this.normalizeUser(serverUser)) !==
+			JSON.stringify(this.normalizeUser(cachedUser));
+	}
 
-  /**
-   * Sauvegarde l'utilisateur
-   */
-  private saveUser(user: UserProfile): void {
-    try {
-      wx.setStorageSync(this.STORAGE_KEY, user);
-      wx.setStorageSync('userProfile', user);
-      
-      // Mettre à jour les données globales
-      const app = getApp<IAppOption>();
-      app.globalData.userInfo = {
-        nickName: user.nickname,
-        avatarUrl: user.avatar,
-      } as any;
-    } catch (error) {
-      console.error('Error saving user:', error);
-    }
-  }
+	/**
+	 * Normalise les données utilisateur pour la comparaison
+	 */
+	private normalizeUser(user: any): any {
+		if (!user) return null;
 
-  /**
-   * Crée un utilisateur anonyme
-   */
-  private createAnonymousUser(): void {
-    const anonymousUser: UserProfile = {
-      id: '',
-      openid: '',
-      nickname: 'anonymous',
-      avatar: '',
-      city: '',
-      language: 'fr',
-      account: 'noregistered',
-      isAdmin: false,
-      uid: '',
-      preferences: {},
-      createdAt: new Date().toISOString(),
-      lastLoginAt: new Date().toISOString()
-    };
-    
-    this.currentUser = anonymousUser;
-    this.saveUser(anonymousUser);
-  }
+		const normalized = { ...user };
+		delete normalized.lastLoginAt;
+		delete normalized.createdAt;
 
-  /**
-   * Marque l'utilisateur comme prêt
-   */
-  private markUserReady(): void {
-    const app = getApp<IAppOption>();
-    app.globalData.userReady = true;
-    console.log('User service ready, processing API queue...');
-    this.processApiQueue();
-  }
+		normalized.account = normalized.account || 'noregistered';
+		normalized.isAdmin = normalized.isAdmin || false;
+		normalized.city = normalized.city || '';
+		normalized.avatar = normalized.avatar || '';
 
-  /**
-   * Traite la queue des appels API
-   */
-  private processApiQueue(): void {
-    try {
-      const app = getApp<IAppOption>();
-      const queue = app.globalData.apiQueue || [];
-      
-      if (queue.length === 0) return;
-      
-      console.log(`Processing ${queue.length} queued API calls`);
-      
-      const pendingCalls = [...queue];
-      app.globalData.apiQueue = [];
-      
-      pendingCalls.forEach((apiCall, index) => {
-        this.processQueuedCall(apiCall, index);
-      });
-    } catch (error) {
-      console.error('Error processing API queue:', error);
-    }
-  }
+		return normalized;
+	}
 
-  /**
-   * Traite un appel API en queue
-   */
-  private processQueuedCall(apiCall: any, index: number): void {
-    console.log(`Processing queued call ${index}:`, apiCall.url);
-    
-    if (apiCall._needsUserCode) {
-      this.addUserCodeToCall(apiCall);
-    } else {
-      wx.request(apiCall);
-    }
-  }
+	/**
+	 * Met à jour l'utilisateur et redémarre l'app
+	 */
+	private updateUserAndRestart(serverUser: UserProfile): void {
+		console.log('User data changed, updating and restarting app');
+		this.saveUser(serverUser);
+		this.currentUser = serverUser;
 
-  /**
-   * Ajoute le code utilisateur à un appel API
-   */
-  private addUserCodeToCall(apiCall: any): void {
-    this.getUser((userData: any) => {
-      const user = userData || { wechatId: '' };
-      const app = getApp<IAppOption>();
-      const api = wx.getStorageSync('api') || { api: 'none' };
-      const separator = apiCall.url.includes('?') ? '&' : '?';
-      
-      apiCall.url += `${separator}code=${user.wechatId}&session=${app.globalData.session}&api=${api.api}`;
-      delete apiCall._needsUserCode;
-      
-      wx.request(apiCall);
-    });
-  }
+		setTimeout(() => {
+			wx.reLaunch({ url: '/pages/index/index' });
+		}, 100);
+	}
 
-  // ============ API PUBLIQUE ============
+	/**
+	 * Stocke un utilisateur temporaire pour l'API
+	 */
+	private storeTempUser(wechatCode: string): void {
+		const tempUser = {
+			wechatId: wechatCode,
+			code: wechatCode,
+			nickname: this.TEMP_USER_MARKER,
+			account: this.TEMP_USER_MARKER
+		};
+		wx.setStorageSync(this.STORAGE_KEY, tempUser);
+	}
 
-  /**
-   * Vérifie la validité de la session
-   */
-  async checkSession(): Promise<boolean> {
-    return new Promise((resolve) => {
-      wx.checkSession({
-        success: () => resolve(true),
-        fail: () => {
-          this.clearUserData();
-          resolve(false);
-        }
-      });
-    });
-  }
+	/**
+	 * Récupère l'utilisateur en cache
+	 */
+	private getCachedUser(): any {
+		try {
+			return wx.getStorageSync(this.STORAGE_KEY);
+		} catch (error) {
+			console.error('Error getting cached user:', error);
+			return null;
+		}
+	}
 
-  /**
-   * Connexion utilisateur
-   */
-  async login(callback?: (user: any) => void): Promise<void> {
-    try {
-      const wechatCode = await this.getWeChatCode();
-      this.storeTempUser(wechatCode);
-      
-      const app = getApp<IAppOption>();
-      const userRes = await this.callUserGetApi(app);
-      
-      if (this.isValidApiResponse(userRes)) {
-        const userData = this.processServerUser(userRes.data.obj);
-        this.currentUser = userData;
-        this.saveUser(userData);
-        
-        if (callback) callback(userData);
-      } else {
-        if (callback) callback(null);
-      }
-    } catch (error) {
-      console.error('Login failed:', error);
-      if (callback) callback(null);
-    }
-  }
+	/**
+	 * Sauvegarde l'utilisateur
+	 */
+	private saveUser(user: UserProfile): void {
+		try {
+			wx.setStorageSync(this.STORAGE_KEY, user);
+			wx.setStorageSync('userProfile', user);
 
-  /**
-   * Obtient l'utilisateur actuel
-   */
-  getUser(callback: (user: any) => void): void {
-    try {
-      if (this.currentUser) {
-        callback(this.currentUser);
-        return;
-      }
+			// Mettre à jour les données globales
+			const app = getApp<IAppOption>();
+			app.globalData.userInfo = {
+				nickName: user.nickname,
+				avatarUrl: user.avatar,
+			} as any;
+		} catch (error) {
+			console.error('Error saving user:', error);
+		}
+	}
 
-      const userData = this.getCachedUser();
-      if (userData && typeof userData === 'object' && userData.nickname !== this.TEMP_USER_MARKER) {
-        this.currentUser = userData;
-        callback(userData);
-        return;
-      }
+	/**
+	 * Crée un utilisateur anonyme
+	 */
+	private createAnonymousUser(): void {
+		const anonymousUser: UserProfile = {
+			id: '',
+			openid: '',
+			nickname: 'anonymous',
+			avatar: '',
+			city: '',
+			language: 'fr',
+			account: 'noregistered',
+			isAdmin: false,
+			uid: '',
+			preferences: {},
+			createdAt: new Date().toISOString(),
+			lastLoginAt: new Date().toISOString()
+		};
 
-      this.createAnonymousUser();
-      callback(this.currentUser);
-    } catch (error) {
-      console.error('Error in getUser:', error);
-      this.createAnonymousUser();
-      callback(this.currentUser);
-    }
-  }
+		this.currentUser = anonymousUser;
+		this.saveUser(anonymousUser);
+	}
 
-  /**
-   * get user synchronously
-   */
-  getUserAsync(): UserProfile | null {
-    try {
-      if (this.currentUser) {
-        return this.currentUser;
-      }
+	/**
+	 * Marque l'utilisateur comme prêt
+	 */
+	private markUserReady(): void {
+		const app = getApp<IAppOption>();
+		app.globalData.userReady = true;
+		console.log('User service ready, processing API queue...');
+		this.processApiQueue();
+	}
 
-      const userData = this.getCachedUser();
-      if (userData && typeof userData === 'object' && userData.nickname !== this.TEMP_USER_MARKER) {
-        this.currentUser = userData;
-        return userData;
-      }
+	/**
+	 * Traite la queue des appels API
+	 */
+	private processApiQueue(): void {
+		try {
+			const app = getApp<IAppOption>();
+			const queue = app.globalData.apiQueue || [];
 
-      this.createAnonymousUser();
-      return this.currentUser;
-    } catch (error) {
-      console.error('Error in getUserAsync:', error);
-      this.createAnonymousUser();
-      return this.currentUser;
-    }
-  }
+			if (queue.length === 0) return;
 
-  /**
-   * Sauvegarde les données utilisateur
-   */
-  save(data: any, callback?: () => void): void {
-    try {
-      if (this.currentUser) {
-        this.currentUser = { ...this.currentUser, ...data };
-        this.saveUser(this.currentUser);
-      }
+			console.log(`Processing ${queue.length} queued API calls`);
 
-      const app = getApp<IAppOption>();
-      app.callApi({
-        url: 'user/save',
-        method: 'POST',
-        data: data,
-        success: () => callback?.(),
-        fail: (error) => {
-          console.error('Save user data failed:', error);
-          callback?.();
-        }
-      });
-    } catch (error) {
-      console.error('Error in save:', error);
-      callback?.();
-    }
-  }
+			const pendingCalls = [...queue];
+			app.globalData.apiQueue = [];
 
-  /**
-   * Efface les données utilisateur
-   */
-  clearUserData(): void {
-    try {
-      this.currentUser = null;
-      wx.removeStorageSync('userProfile');
-      wx.removeStorageSync('wechatUserInfo');
-      wx.removeStorageSync('session');
-      wx.removeStorageSync(this.STORAGE_KEY);
+			pendingCalls.forEach((apiCall, index) => {
+				this.processQueuedCall(apiCall, index);
+			});
+		} catch (error) {
+			console.error('Error processing API queue:', error);
+		}
+	}
 
-      const app = getApp<IAppOption>();
-      app.globalData.userInfo = undefined;
-      app.globalData.session = '';
-    } catch (error) {
-      console.error('Error clearing user data:', error);
-    }
-  }
+	/**
+	 * Traite un appel API en queue
+	 */
+	private processQueuedCall(apiCall: any, index: number): void {
+		console.log(`Processing queued call ${index}:`, apiCall.url);
 
-  /**
-   * Déconnexion
-   */
-  async logout(): Promise<void> {
-    try {
-      this.clearUserData();
-      console.log('User logged out successfully');
-    } catch (error) {
-      console.error('Logout error:', error);
-    }
-  }
+		if (apiCall._needsUserCode) {
+			this.addUserCodeToCall(apiCall);
+		} else {
+			wx.request(apiCall);
+		}
+	}
 
-  /**
-   * Met à jour les préférences utilisateur
-   */
-  async updatePreferences(preferences: Record<string, any>): Promise<void> {
-    if (!this.currentUser) {
-      throw new Error('No user logged in');
-    }
+	/**
+	 * Ajoute le code utilisateur à un appel API
+	 */
+	private addUserCodeToCall(apiCall: any): void {
+		this.getUser((userData: any) => {
+			const user = userData || { wechatId: '' };
+			const app = getApp<IAppOption>();
+			const api = wx.getStorageSync('api') || { api: 'none' };
+			const separator = apiCall.url.includes('?') ? '&' : '?';
 
-    this.currentUser.preferences = { ...this.currentUser.preferences, ...preferences };
-    this.saveUser(this.currentUser);
-  }
+			apiCall.url += `${separator}code=${user.wechatId}&session=${app.globalData.session}&api=${api.api}`;
+			delete apiCall._needsUserCode;
 
-  /**
-   * Vérifie si l'utilisateur est connecté
-   */
-  isLoggedIn(): boolean {
-    return this.currentUser !== null && this.currentUser.nickname !== 'anonymous';
-  }
+			wx.request(apiCall);
+		});
+	}
 
-  /**
-   * Vérifie si l'utilisateur est administrateur
-   */
-  isAdmin(): boolean {
-    return this.currentUser?.isAdmin === true;
-  }
+	// ============ API PUBLIQUE ============
 
-  /**
-   * Obtient le profil utilisateur actuel
-   */
-  getCurrentUser(): UserProfile | null {
-    return this.currentUser;
-  }
+	/**
+	 * Vérifie la validité de la session
+	 */
+	async checkSession(): Promise<boolean> {
+		return new Promise((resolve) => {
+			wx.checkSession({
+				success: () => resolve(true),
+				fail: () => {
+					this.clearUserData();
+					resolve(false);
+				}
+			});
+		});
+	}
 
-  /**
-   * Obtient le statut du cache
-   */
-  getCacheStatus(): { currentUser: any, storageUser: any } {
-    return {
-      currentUser: this.currentUser,
-      storageUser: this.getCachedUser()
-    };
-  }
+	/**
+	 * Connexion utilisateur
+	 */
+	async login(callback?: (user: any) => void): Promise<void> {
+		try {
+			const wechatCode = await this.getWeChatCode();
+			this.storeTempUser(wechatCode);
 
-  // ============ MÉTHODES API SPÉCIALISÉES ============
+			const app = getApp<IAppOption>();
+			const userRes = await this.callUserGetApi(app);
 
-  /**
-   * Récupère le nombre de notifications
-   */
-  userGetNbNotification(callback: (notifications: any) => void): void {
-    const defaultNotifications = {
-      notification: 0,
-      message: 0,
-      stuff: 0,
-      moderation: {},
-      moderationBanner: 0,
-      banner: 0,
-      moderationTotal: 0,
-      articles: 0,
-      tickets: 0
-    };
+			if (this.isValidApiResponse(userRes)) {
+				const userData = this.processServerUser(userRes.data.obj);
+				this.currentUser = userData;
+				this.saveUser(userData);
 
-    try {
-      const app = getApp<IAppOption>();
-      app.callApi({
-        url: 'user/getNotificationNB',
-        method: 'GET',
-        success: (res) => {
-          callback(res.data?.obj || defaultNotifications);
-        },
-        fail: (error) => {
-          console.error('Get notifications failed:', error);
-          callback(defaultNotifications);
-        }
-      });
-    } catch (error) {
-      console.error('Error in userGetNbNotification:', error);
-      callback(defaultNotifications);
-    }
-  }
+				if (callback) callback(userData);
+			} else {
+				if (callback) callback(null);
+			}
+		} catch (error) {
+			console.error('Login failed:', error);
+			if (callback) callback(null);
+		}
+	}
 
-  /**
-   * Récupère le montant d'argent
-   */
-  getAmountMoney(callback: (amount: number) => void): void {
-    this.makeApiCall('user/money/amount', 'GET', null, 
-      (res) => callback(res.data?.amount || 0),
-      () => callback(0)
-    );
-  }
+	/**
+	 * Obtient l'utilisateur actuel
+	 */
+	getUser(callback: (user: any) => void): void {
+		try {
+			if (this.currentUser) {
+				callback(this.currentUser);
+				return;
+			}
 
-  /**
-   * Recherche des utilisateurs
-   */
-  search(query: string, callback: (results: any[]) => void): void {
-    this.makeApiCall('user/search', 'POST', { query },
-      (res) => callback(res.data?.results || []),
-      () => callback([])
-    );
-  }
+			const userData = this.getCachedUser();
+			if (userData && typeof userData === 'object' && userData.nickname !== this.TEMP_USER_MARKER) {
+				this.currentUser = userData;
+				callback(userData);
+				return;
+			}
 
-  /**
-   * Méthode utilitaire pour les appels API simples
-   */
-  private makeApiCall(url: string, method: string, data: any, 
-                     successCallback: (res: any) => void, 
-                     failCallback: () => void): void {
-    try {
-      const app = getApp<IAppOption>();
-      app.callApi({
-        url,
-        method,
-        data,
-        success: successCallback,
-        fail: (error) => {
-          console.error(`API call failed for ${url}:`, error);
-          failCallback();
-        }
-      });
-    } catch (error) {
-      console.error(`Error making API call to ${url}:`, error);
-      failCallback();
-    }
-  }
+			this.createAnonymousUser();
+			callback(this.currentUser);
+		} catch (error) {
+			console.error('Error in getUser:', error);
+			this.createAnonymousUser();
+			callback(this.currentUser);
+		}
+	}
+
+	/**
+	 * get user synchronously
+	 */
+	getUserAsync(): UserProfile | null {
+		try {
+			if (this.currentUser) {
+				return this.currentUser;
+			}
+
+			const userData = this.getCachedUser();
+			if (userData && typeof userData === 'object' && userData.nickname !== this.TEMP_USER_MARKER) {
+				this.currentUser = userData;
+				return userData;
+			}
+
+			this.createAnonymousUser();
+			return this.currentUser;
+		} catch (error) {
+			console.error('Error in getUserAsync:', error);
+			this.createAnonymousUser();
+			return this.currentUser;
+		}
+	}
+
+	/**
+	 * Sauvegarde les données utilisateur
+	 */
+	save(data: any, callback?: () => void): void {
+		try {
+			if (this.currentUser) {
+				this.currentUser = { ...this.currentUser, ...data };
+				this.saveUser(this.currentUser);
+			}
+
+			const app = getApp<IAppOption>();
+			app.callApi({
+				url: 'user/save',
+				method: 'POST',
+				data: data,
+				success: () => callback?.(),
+				fail: (error) => {
+					console.error('Save user data failed:', error);
+					callback?.();
+				}
+			});
+		} catch (error) {
+			console.error('Error in save:', error);
+			callback?.();
+		}
+	}
+
+	/**
+	 * Sauvegarde l'avatar utilisateur
+	 */
+	saveAvatar(wechatId: string): void {
+		try {
+			let app = getApp<IAppOption>()
+			app.loading()
+			app.globalData.isChoosingImage = true
+
+			wx.chooseMedia({
+				count: 1,
+				sizeType: ['original', 'compressed'],
+				sourceType: ['album', 'camera'],
+				mediaType: ['image'],
+				success(res: WechatMiniprogram.ChooseMediaSuccessCallbackResult) {
+					var api = wx.getStorageSync('api')
+					app.globalData.isChoosingImage = false
+					var tempFilePaths = res.tempFiles
+					wx.uploadFile({
+						url: app.globalData.urlApi + 'user/uploadImage/?code=' + wechatId + '&api=' + api.api,
+						filePath: tempFilePaths[0].tempFilePath,
+						name: 'file',
+						formData: {
+							'code': wechatId,
+						},
+						complete() {
+							login(function () {
+								app.refresh()
+							})
+						}
+					})
+				},
+				complete() {
+					app.loading(false)
+				},
+			})
+		} catch (error) {
+			console.error('Error in saveAvatar:', error);
+		}
+	}
+
+	/**
+	 * Supprime le profil utilisateur
+	 */
+	deleteProfile(userId: string): void {
+		try {
+			const app = getApp<IAppOption>();
+			app.callApi({
+				url: 'user/deleteProfile',
+				success: () => {
+					this.clearUserData();
+					wx.showToast({
+						title: 'Profile deleted',
+						icon: 'success',
+						duration: 2000
+					});
+					// Redirect to login or main page
+					wx.reLaunch({
+						url: '/pages/index/index'
+					});
+				},
+				fail: (error) => {
+					console.error('Delete profile failed:', error);
+					wx.showToast({
+						title: 'Delete failed',
+						icon: 'error',
+						duration: 2000
+					});
+				}
+			});
+		} catch (error) {
+			console.error('Error in deleteProfile:', error);
+		}
+	}
+
+	/**
+	 * Efface les données utilisateur
+	 */
+	clearUserData(): void {
+		try {
+			this.currentUser = null;
+			wx.removeStorageSync('userProfile');
+			wx.removeStorageSync('wechatUserInfo');
+			wx.removeStorageSync('session');
+			wx.removeStorageSync(this.STORAGE_KEY);
+
+			const app = getApp<IAppOption>();
+			app.globalData.userInfo = undefined;
+			app.globalData.session = '';
+		} catch (error) {
+			console.error('Error clearing user data:', error);
+		}
+	}
+
+	/**
+	 * Déconnexion
+	 */
+	async logout(): Promise<void> {
+		try {
+			this.clearUserData();
+			console.log('User logged out successfully');
+		} catch (error) {
+			console.error('Logout error:', error);
+		}
+	}
+
+	/**
+	 * Met à jour les préférences utilisateur
+	 */
+	async updatePreferences(preferences: Record<string, any>): Promise<void> {
+		if (!this.currentUser) {
+			throw new Error('No user logged in');
+		}
+
+		this.currentUser.preferences = { ...this.currentUser.preferences, ...preferences };
+		this.saveUser(this.currentUser);
+	}
+
+	/**
+	 * Vérifie si l'utilisateur est connecté
+	 */
+	isLoggedIn(): boolean {
+		return this.currentUser !== null && this.currentUser.nickname !== 'anonymous';
+	}
+
+	/**
+	 * Vérifie si l'utilisateur est administrateur
+	 */
+	isAdmin(): boolean {
+		return this.currentUser?.isAdmin === true;
+	}
+
+	/**
+	 * Obtient le profil utilisateur actuel
+	 */
+	getCurrentUser(): UserProfile | null {
+		return this.currentUser;
+	}
+
+	/**
+	 * Obtient le statut du cache
+	 */
+	getCacheStatus(): { currentUser: any, storageUser: any } {
+		return {
+			currentUser: this.currentUser,
+			storageUser: this.getCachedUser()
+		};
+	}
+
+	// ============ MÉTHODES API SPÉCIALISÉES ============
+
+	/**
+	 * Récupère le nombre de notifications
+	 */
+	userGetNbNotification(callback: (notifications: any) => void): void {
+		const defaultNotifications = {
+			notification: 0,
+			message: 0,
+			stuff: 0,
+			moderation: {},
+			moderationBanner: 0,
+			banner: 0,
+			moderationTotal: 0,
+			articles: 0,
+			tickets: 0
+		};
+
+		try {
+			const app = getApp<IAppOption>();
+			app.callApi({
+				url: 'user/getNotificationNB',
+				method: 'GET',
+				success: (res) => {
+					callback(res.data?.obj || defaultNotifications);
+				},
+				fail: (error) => {
+					console.error('Get notifications failed:', error);
+					callback(defaultNotifications);
+				}
+			});
+		} catch (error) {
+			console.error('Error in userGetNbNotification:', error);
+			callback(defaultNotifications);
+		}
+	}
+
+	/**
+	 * Récupère le montant d'argent
+	 */
+	getAmountMoney(callback: (amount: number) => void): void {
+		this.makeApiCall('user/money/amount', 'GET', null,
+			(res) => callback(res.data?.amount || 0),
+			() => callback(0)
+		);
+	}
+
+	/**
+	 * Recherche des utilisateurs
+	 */
+	search(query: string, callback: (results: any[]) => void): void {
+		this.makeApiCall('user/search', 'POST', { query },
+			(res) => callback(res.data?.results || []),
+			() => callback([])
+		);
+	}
+
+	/**
+	 * Méthode utilitaire pour les appels API simples
+	 */
+	private makeApiCall(url: string, method: string, data: any,
+		successCallback: (res: any) => void,
+		failCallback: () => void): void {
+		try {
+			const app = getApp<IAppOption>();
+			app.callApi({
+				url,
+				method,
+				data,
+				success: successCallback,
+				fail: (error) => {
+					console.error(`API call failed for ${url}:`, error);
+					failCallback();
+				}
+			});
+		} catch (error) {
+			console.error(`Error making API call to ${url}:`, error);
+			failCallback();
+		}
+	}
+}
+
+function getContent(id: number, fnExec = function (_r: any) { }) {
+	let app = getApp<IAppOption>()
+	app.loading()
+	app.callApi({
+		url: 'user/getContent/?id=' + id,
+		success(res: resGoexpatsApi) {
+			app.loading(false)
+			fnExec(res.data.obj)
+		}
+	})
 }
 
 // Instance singleton
@@ -585,33 +682,43 @@ export const userService = new UserService();
 // ============ EXPORTS POUR COMPATIBILITÉ ============
 
 export function getUser(callback: (user: any) => void): void {
-  userService.getUser(callback);
+	userService.getUser(callback);
 }
 
 export function login(callback?: (user: any) => void): void {
-  userService.login(callback);
+	userService.login(callback);
 }
 
 export function save(data: any, callback?: () => void): void {
-  userService.save(data, callback);
+	userService.save(data, callback);
+}
+
+export function saveAvatar(wechatId: string): void {
+	userService.saveAvatar(wechatId);
+}
+
+export function deleteProfile(userId: string): void {
+	userService.deleteProfile(userId);
 }
 
 export function userGetNbNotification(callback: (notifications: any) => void): void {
-  userService.userGetNbNotification(callback);
+	userService.userGetNbNotification(callback);
 }
 
 export function getAmountMoney(callback: (amount: number) => void): void {
-  userService.getAmountMoney(callback);
+	userService.getAmountMoney(callback);
 }
 
 export function search(query: string, callback: (results: any[]) => void): void {
-  userService.search(query, callback);
+	userService.search(query, callback);
 }
 
 export function isAdmin(): boolean {
-  return userService.isAdmin();
+	return userService.isAdmin();
 }
 
 export function getUserAsync(): UserProfile | null {
-  return userService.getUserAsync();
+	return userService.getUserAsync();
 }
+
+export { getContent };
