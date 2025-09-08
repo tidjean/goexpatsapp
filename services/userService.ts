@@ -32,14 +32,62 @@ export class UserService {
 	private currentUser: UserProfile | null = null;
 	private readonly STORAGE_KEY = 'user';
 	private readonly TEMP_USER_MARKER = 'temporary';
+	private initializationInProgress = false;
+	private userReadyResolvers: (() => void)[] = [];
+	private userChangeListeners: ((user: UserProfile | null) => void)[] = [];
+
+	/**
+	 * Subscribe to user changes
+	 */
+	onUserChange(callback: (user: UserProfile | null) => void): () => void {
+		this.userChangeListeners.push(callback);
+		
+		// Return unsubscribe function
+		return () => {
+			const index = this.userChangeListeners.indexOf(callback);
+			if (index > -1) {
+				this.userChangeListeners.splice(index, 1);
+			}
+		};
+	}
+
+	/**
+	 * Notify all listeners of user changes
+	 */
+	private notifyUserChange(): void {
+		this.userChangeListeners.forEach(callback => {
+			try {
+				callback(this.currentUser);
+			} catch (error) {
+				console.error('Error in user change listener:', error);
+			}
+		});
+	}
 
 	/**
 	 * Initialise le service utilisateur
 	 */
 	async initialize(): Promise<void> {
+		// Prevent multiple initializations
+		if (this.initializationInProgress) {
+			return new Promise((resolve) => {
+				this.userReadyResolvers.push(resolve);
+			});
+		}
+
+		this.initializationInProgress = true;
+
 		try {
 			const cachedUser = this.getCachedUser();
 			console.log('Initializing user service with cached user:', cachedUser);
+
+			// If we have a valid cached user that's not temporary, use it immediately
+			if (cachedUser && cachedUser.nickname !== this.TEMP_USER_MARKER && cachedUser.nickname !== 'anonymous') {
+				this.currentUser = cachedUser;
+				this.markUserReady();
+				console.log('Using valid cached user immediately');
+				return;
+			}
 
 			const wechatCode = await this.getWeChatCode();
 			await this.authenticateUser(cachedUser, wechatCode);
@@ -49,6 +97,8 @@ export class UserService {
 			console.error('Error initializing user service:', error);
 			this.createAnonymousUser();
 			this.markUserReady();
+		} finally {
+			this.initializationInProgress = false;
 		}
 	}
 
@@ -60,19 +110,37 @@ export class UserService {
 		this.storeTempUser(wechatCode);
 
 		const app = getApp<IAppOption>();
-		const userRes = await this.callUserGetApi(app);
+		
+		try {
+			const userRes = await this.callUserGetApi(app);
 
-		if (this.isValidApiResponse(userRes)) {
-			const serverUser = this.processServerUser(userRes.data.obj);
+			if (this.isValidApiResponse(userRes)) {
+				const serverUser = this.processServerUser(userRes.data.obj);
 
-			if (this.shouldUpdateCache(cachedUser, serverUser)) {
-				this.updateUserAndRestart(serverUser);
+				if (this.shouldUpdateCache(cachedUser, serverUser)) {
+					this.updateUserAndRestart(serverUser);
+				} else {
+					this.currentUser = serverUser;
+					this.saveUser(serverUser);
+				}
 			} else {
-				this.currentUser = serverUser;
-				this.saveUser(serverUser);
+				// If API fails but we have a valid cached user, keep using it
+				if (cachedUser && cachedUser.nickname !== this.TEMP_USER_MARKER && cachedUser.account === 'registered') {
+					console.log('API failed but keeping valid cached user');
+					this.currentUser = cachedUser;
+				} else {
+					this.createAnonymousUser();
+				}
 			}
-		} else {
-			this.createAnonymousUser();
+		} catch (error) {
+			console.error('Authentication API call failed:', error);
+			// If API fails but we have a valid cached user, keep using it
+			if (cachedUser && cachedUser.nickname !== this.TEMP_USER_MARKER && cachedUser.account === 'registered') {
+				console.log('API error but keeping valid cached user');
+				this.currentUser = cachedUser;
+			} else {
+				this.createAnonymousUser();
+			}
 		}
 	}
 
@@ -145,6 +213,12 @@ export class UserService {
 	 */
 	private shouldUpdateCache(cachedUser: any, serverUser: UserProfile): boolean {
 		if (!cachedUser || cachedUser.nickname === this.TEMP_USER_MARKER) {
+			return false;
+		}
+
+		// Don't update if server user is anonymous but cached user is registered
+		if (serverUser.nickname === 'anonymous' && cachedUser.account === 'registered') {
+			console.log('Preventing user downgrade from registered to anonymous');
 			return false;
 		}
 
@@ -222,6 +296,9 @@ export class UserService {
 				nickName: user.nickname,
 				avatarUrl: user.avatar,
 			} as any;
+
+			// Notify listeners of user change
+			this.notifyUserChange();
 		} catch (error) {
 			console.error('Error saving user:', error);
 		}
@@ -258,6 +335,10 @@ export class UserService {
 		app.globalData.userReady = true;
 		console.log('User service ready, processing API queue...');
 		this.processApiQueue();
+
+		// Resolve any pending initialization promises
+		this.userReadyResolvers.forEach(resolve => resolve());
+		this.userReadyResolvers = [];
 	}
 
 	/**
@@ -361,6 +442,22 @@ export class UserService {
 	 */
 	getUser(callback: (user: any) => void): void {
 		try {
+			// Vérifier si le service utilisateur est prêt
+			const app = getApp<IAppOption>();
+			if (!app.globalData.userReady) {
+				console.log('User service not ready, waiting...');
+				// Attendre que le service soit prêt
+				const checkUserReady = () => {
+					if (app.globalData.userReady) {
+						this.getUser(callback); // Réappeler une fois prêt
+					} else {
+						setTimeout(checkUserReady, 100);
+					}
+				};
+				checkUserReady();
+				return;
+			}
+
 			if (this.currentUser) {
 				callback(this.currentUser);
 				return;
@@ -522,6 +619,9 @@ export class UserService {
 			const app = getApp<IAppOption>();
 			app.globalData.userInfo = undefined;
 			app.globalData.session = '';
+
+			// Notify listeners of user change
+			this.notifyUserChange();
 		} catch (error) {
 			console.error('Error clearing user data:', error);
 		}
@@ -569,6 +669,31 @@ export class UserService {
 	 * Obtient le profil utilisateur actuel
 	 */
 	getCurrentUser(): UserProfile | null {
+		return this.currentUser;
+	}
+
+	/**
+	 * Force refresh user data from server
+	 */
+	async refreshUser(): Promise<UserProfile | null> {
+		try {
+			if (!this.currentUser) {
+				return null;
+			}
+
+			const app = getApp<IAppOption>();
+			const userRes = await this.callUserGetApi(app);
+
+			if (this.isValidApiResponse(userRes)) {
+				const serverUser = this.processServerUser(userRes.data.obj);
+				this.currentUser = serverUser;
+				this.saveUser(serverUser);
+				console.log('User data refreshed successfully');
+				return serverUser;
+			}
+		} catch (error) {
+			console.error('Failed to refresh user data:', error);
+		}
 		return this.currentUser;
 	}
 
@@ -637,6 +762,62 @@ export class UserService {
 			(res) => callback(res.data?.results || []),
 			() => callback([])
 		);
+	}
+
+	/**
+	 * Create a new account
+	 */
+	createAccount(userData: any): void {
+		try {
+			const app = getApp<IAppOption>();
+			app.callApi({
+				url: 'user/createAccount',
+				method: 'POST',
+				data: userData,
+				success: (res: any) => {
+					if (res.data.success) {
+						console.log('Account created successfully');
+						// Refresh user data after account creation
+						this.refreshUser();
+					}
+				},
+				fail: (error) => {
+					console.error('Account creation failed:', error);
+				}
+			});
+		} catch (error) {
+			console.error('Error creating account:', error);
+		}
+	}
+
+	/**
+	 * Check if user is Mike's friend
+	 */
+	isMikeFriend(callback: (isFriend: boolean) => void): void {
+		this.makeApiCall('user/isMikeFriend', 'GET', null,
+			(res) => callback(res.data?.isFriend || false),
+			() => callback(false)
+		);
+	}
+
+	/**
+	 * Show Mike modal for blacklisted users
+	 */
+	showMikeModal(): void {
+		try {
+			const app = getApp<IAppOption>();
+			app.showModal({
+				title: 'Account Restricted',
+				content: 'Your account has been restricted. Please contact Mike for assistance.',
+				showCancel: false,
+				confirmText: 'OK',
+				success: () => {
+					console.log('Mike modal acknowledged');
+				}
+			});
+		} catch (error) {
+			console.error('Error showing Mike modal:', error);
+		}
 	}
 
 	/**
@@ -719,6 +900,34 @@ export function isAdmin(): boolean {
 
 export function getUserAsync(): UserProfile | null {
 	return userService.getUserAsync();
+}
+
+export function createAccount(userData: any): void {
+	userService.createAccount(userData);
+}
+
+export function isMikeFriend(callback: (isFriend: boolean) => void): void {
+	userService.isMikeFriend(callback);
+}
+
+export function showMikeModal(): void {
+	userService.showMikeModal();
+}
+
+export function refreshUser(): Promise<UserProfile | null> {
+	return userService.refreshUser();
+}
+
+export function forceUserRefresh(): void {
+	// Clear current user and force reinitialisation
+	userService.clearUserData();
+	const app = getApp<IAppOption>();
+	app.globalData.userReady = false;
+	userService.initialize();
+}
+
+export function onUserChange(callback: (user: UserProfile | null) => void): () => void {
+	return userService.onUserChange(callback);
 }
 
 export { getContent };

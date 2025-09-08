@@ -595,14 +595,13 @@ App<IAppOption>({
         let user = {}
         userService.getUser((userData: User) => {
             user = userData
-        })
-
-        page.setData({
-            ln: {
-                ...lnList,
-                ...page.data.ln
-            },
-            user
+            page.setData({
+                ln: {
+                    ...lnList,
+                    ...page.data.ln
+                },
+                user
+            })
         })
     },
     apiCall(data, noUser = false) {

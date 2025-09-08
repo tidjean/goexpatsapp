@@ -141,24 +141,32 @@ Component({
         refreshAccount() {
             var that = this
 
-            wx.setStorageSync('user', null)
-
             that.setData({
                 userLoading: true
             })
-            userService.login(userData => {
-                that.setData({
-                    userLoading: false
-                })
-                if (userData.account == 'blacklisted') {
-                    userService.showMikeModal()
-                } else if (userData.uid > 1) {
 
+            // Use the new refreshUser method instead of clearing cache
+            userService.userService.refreshUser().then(userData => {
+                that.setData({
+                    userLoading: false,
+                    user: userData
+                })
+                
+                if (userData && userData.account == 'blacklisted') {
+                    userService.showMikeModal()
+                } else if (userData && userData.uid && parseInt(userData.uid.toString()) > 1) {
+                    // User is properly authenticated
                 } else {
                     that.setData({
                         login: true
                     })
                 }
+            }).catch(error => {
+                console.error('Failed to refresh user:', error);
+                that.setData({
+                    userLoading: false,
+                    login: true
+                })
             })
         },
         search(event: WechatMiniprogram.InputConfirm) {
@@ -260,6 +268,19 @@ Component({
             wx.removeStorageSync('ln_hash')
             wx.removeStorageSync('language')
             app.refresh()
+        },
+        
+        // Add a method to set up user change listener
+        setupUserRefresh() {
+            const that = this;
+            
+            // Listen for user changes using the new event system
+            userService.userService.onUserChange((user) => {
+                console.log('User data changed in menu, updating...', user);
+                that.setData({
+                    user: user
+                });
+            });
         }
     },
 
@@ -278,6 +299,7 @@ Component({
             })
         }
 
+        // Initialize user data - userService.getUser() will handle the ready check
         const user = userService.getUserAsync();
         that.setData({
             user: user,
@@ -285,6 +307,9 @@ Component({
             height: 0,
             submenuH: 0
         })
+        
+        // Set up user change listener
+        that.setupUserRefresh();
 
         app.ln('COMMON_OK', () => {
             wx.getSystemInfo({
