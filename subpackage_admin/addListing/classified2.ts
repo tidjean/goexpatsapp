@@ -17,7 +17,8 @@ Page({
             wechat: "ADDLISTING_WECHAT",
             web: "ADDLISTING_WEB"
         },
-        showButton: true
+        showButton: true,
+        type: 'classified' // Default type
     },
     inputChange(e) {
         var s = wx.getStorageSync('dataPost')
@@ -27,10 +28,16 @@ Page({
     /**
      * Lifecycle function--Called when page load
      */
-    onLoad() {
+    onLoad(options) {
         var that = this
 
         getApp<IAppOption>().onLoad()
+
+        // Get the type from options, default to 'classified'
+        const type = options.type || 'classified'
+        that.setData({
+            type: type
+        })
 
         var s = wx.getStorageSync('dataPost')
         getApp<IAppOption>().loading()
@@ -57,16 +64,22 @@ Page({
         that.setData({
             showButton: false
         })
+
+        // Assurer que le type est défini dans les données avant sauvegarde
+        var s = wx.getStorageSync('dataPost')
+        s.type = that.data.type
+        wx.setStorageSync('dataPost', s)
+
         if (typeof that.data.s.id != 'undefined' && that.data.s.id > 0) {
             classifiedService.edit(() => {
                 wx.reLaunch({
-                    url: '/subpackage_admin/addListing/marketing?type=classified&id=' + that.data.s.id
+                    url: '/subpackage_admin/addListing/marketing?type=' + that.data.type + '&id=' + that.data.s.id
                 })
             })
         } else {
             classifiedService.add(r => {
                 wx.reLaunch({
-                    url: '/subpackage_admin/addListing/marketing?type=classified&id=' + r.id
+                    url: '/subpackage_admin/addListing/marketing?type=' + that.data.type + '&id=' + r.id
                 })
             })
         }

@@ -1,8 +1,8 @@
 {
     "usingComponents": {
         "review-inline": "/componants/review-inline/review-inline",
-        "ticket": "/componants/ticketCom",
-        "reviewNotification": "/componants/ownerReviewNotification",
+        "ticket": "/componants/ticketCom/ticketCom",
+        "reviewNotification": "/componants/ownerReviewNotification/ownerReviewNotification",
         "claim": "/componants/claim/claim",
         "van-rate": "/componants/vant/rate/index"
     }

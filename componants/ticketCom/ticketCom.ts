@@ -2,7 +2,7 @@
 // TODO: Add proper TypeScript types
 
 // componants/ticketCom.js
-var user = require('../services/userService')
+var user = require('../../services/userService')
 
 Component({
     /**

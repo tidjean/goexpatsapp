@@ -1,6 +1,6 @@
 {
     "usingComponents": {
-        "reviewNotification": "/componants/ownerReviewNotification",
+        "reviewNotification": "/componants/ownerReviewNotification/ownerReviewNotification",
         "review-inline": "/componants/review-inline/review-inline"
     }
 }

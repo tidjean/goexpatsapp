@@ -1,7 +1,7 @@
 {
     "usingComponents": {
-        "ticket": "/componants/ticketCom",
-        "reviewNotification": "/componants/ownerReviewNotification",
+        "ticket": "/componants/ticketCom/ticketCom",
+        "reviewNotification": "/componants/ownerReviewNotification/ownerReviewNotification",
         "review-inline": "/componants/review-inline/review-inline",
         "claim": "/componants/claim/claim"
     }

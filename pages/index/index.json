@@ -1,3 +1,14 @@
 {
-    "usingComponents": {}
+    "usingComponents": {
+        "menu": "/componants/menu/menu",
+        "loading": "/componants/loading/loading",
+        "event": "/componants/event/event",
+        "promo": "/componants/promo/promoCom",
+        "gallery": "/componants/gallery/gallery",
+        "place": "/componants/place/place",
+        "classified": "/componants/classified/classified",
+        "art": "/componants/art/art",
+        "review": "/componants/review/review",
+        "bulle": "/componants/bulle/bulle"
+    }
 }

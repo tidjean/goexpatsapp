@@ -258,11 +258,18 @@ function add(fnExec = function (_r: any) { }) {
     var url = 'classified/add/';
     var s = wx.getStorageSync("dataPost")
 
+    // Debug: Log des données envoyées
+    console.log('Données envoyées à l\'API:', s);
+    console.log('Type défini:', s.type);
+    console.log('jr_categorysell:', s.jr_categorysell);
+    console.log('jr_typeclas:', s.jr_typeclas);
+
     app.callApi({
         url: url,
         data: s,
         method: 'POST',
         success(res: resGoexpatsApi) {
+            console.log('Réponse de l\'API:', res);
             if (res.data.success) {
                 //upload the images if there is some
                 var medias = wx.getStorageSync('medias');

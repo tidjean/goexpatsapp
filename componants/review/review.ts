@@ -2,8 +2,8 @@
 // TODO: Add proper TypeScript types
 
 // componants/review.js
-var userService = require('../services/userService')
-var reviewService = require('../services/reviewService')
+var userService = require('../../services/userService')
+var reviewService = require('../../services/reviewService')
 
 Component({
     /**

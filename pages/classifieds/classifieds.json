@@ -1,5 +1,5 @@
 {
         "usingComponents": {
-                "gallery": "/componants/gallery"
+                "gallery": "/componants/gallery/gallery"
         }
 }

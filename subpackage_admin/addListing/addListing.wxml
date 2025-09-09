@@ -148,13 +148,13 @@
                         wx:if="{{fields[stepModal].field == 'selltype'}}">
                     </category-field>
 
-                    <price-field value="{{s.jr_classifiedprice}}"
+                    <price-field value="{{s.jr_classifiedprice}}" wx:if="{{fields[stepModal].field == 'price'}}"
                         field="jr_classifiedprice" ln="{{ln}}" bind:change="inputChange">
                     </price-field>
 
-                    <swap-field value="{{s.swap}}" categories="{{categories}}" ln="{{ln}}" bind:change="onChangeSwap"
+                    <!-- <swap-field value="{{s.swap}}" categories="{{categories}}" ln="{{ln}}" bind:change="onChangeSwap"
                         bind:selectcategory="selectSwapCategory" wx:if="{{fields[stepModal].field == 'swap'}}">
-                    </swap-field>
+                    </swap-field> -->
                 </view>
             </view>
             <view slot="footer">
@@ -258,11 +258,11 @@
                     bind:percentagechange="charityPercentage">
                 </charity-field>
             </bulle>
-            <bulle title1="ADDLISTING_SWAP">
+            <!-- <bulle title1="ADDLISTING_SWAP">
                 <swap-field value="{{s.swap}}" categories="{{categories}}" ln="{{ln}}" bind:change="onChangeSwap"
                     bind:selectcategory="selectSwapCategory">
                 </swap-field>
-            </bulle>
+            </bulle> -->
         </view>
         <!-- REVIEWS -->
         <!-- SELL FIELDS NOW HANDLED BY MODAL SYSTEM -->

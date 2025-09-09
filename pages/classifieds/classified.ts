@@ -133,15 +133,6 @@ Page({
                 })
             }
 
-            if (that.data.classified.sold == 1) {
-                getApp<IAppOption>().showModal({
-                    confirmText: 'MODAL_OK',
-                    content: 'CLASSIFIED_ITEM_ALREADY_SOLD',
-                    showCancel: false,
-                    title: 'CLASSIFIED_SOLD'
-                })
-            }
-
             //GO TO COMMENT POSITION AFTER SHARE
             setTimeout(() => {
                 if (that.data.cardId > 0) {

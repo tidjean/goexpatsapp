@@ -1,7 +1,7 @@
 {
     "usingComponents": {
-        "art": "/componants/art",
-        "event": "/componants/event",
+        "art": "/componants/art/art",
+        "event": "/componants/event/event",
         "van-collapse": "/componants/vant/collapse/index",
         "van-collapse-item": "/componants/vant/collapse-item/index"
     }

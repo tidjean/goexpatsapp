@@ -1,6 +1,6 @@
 {
     "usingComponents": {
-        "ticket": "/componants/ticketCom",
+        "ticket": "/componants/ticketCom/ticketCom",
         "van-collapse": "/componants/vant/collapse/index",
         "van-collapse-item": "/componants/vant/collapse-item/index"
     }

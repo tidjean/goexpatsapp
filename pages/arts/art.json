@@ -1,8 +1,8 @@
 {
     "usingComponents": {
-        "art": "/componants/art",
-        "event": "/componants/event",
-        "gallery": "/componants/gallery",
+        "art": "/componants/art/art",
+        "event": "/componants/event/event",
+        "gallery": "/componants/gallery/gallery",
         "review-inline": "/componants/review-inline/review-inline"
     }
 }

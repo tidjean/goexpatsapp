@@ -1,5 +1,5 @@
-import * as userService from '../services/userService'
-import * as l from '../services/languageService'
+import * as userService from '../../services/userService'
+import * as l from '../../services/languageService'
 
 let app = getApp<IAppOption>()
 

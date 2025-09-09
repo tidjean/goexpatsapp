@@ -1,6 +1,8 @@
 // Converted from JS to TS
 // TODO: Add proper TypeScript types
 
+import { isAdmin } from "../services/userService"
+
 var listingService = require('../services/listingService.js')
 
 Component({
@@ -34,7 +36,8 @@ Component({
             type: 'classified',
             isListing: true,
             lid: 0
-        }
+        },
+        isAdmin: false
     },
 
     /**
@@ -83,5 +86,10 @@ Component({
                 card: that.data.card
             })
         },
+    },
+    ready() {
+        this.setData({
+            isAdmin : isAdmin()
+        });
     }
 })

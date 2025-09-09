@@ -1,0 +1,7 @@
+{
+    "component": true,
+    "usingComponents": {
+        "shareMenu": "/componants/shareMenu/shareMenu",
+        "user": "/componants/user/userComponant"
+    }
+}

@@ -1,9 +1,7 @@
-// componants/place.ts
-/// <reference path="../typings/index.d.ts" />
+// Converted from JS to TS
+// TODO: Add proper TypeScript types
 
-var userService = require('../services/userService')
-var listingService = require('../services/listingService.js')
-var placeService = require('../services/placeService.js')
+var listingService = require('../../services/listingService.js')
 
 Component({
     /**
@@ -18,13 +16,9 @@ Component({
             type: Boolean,
             value: false
         },
-        index: {
+        showImage: {
             type: Boolean,
-            value: false
-        },
-        vote: {
-            type: Object,
-            value: {}
+            value: true
         }
     },
 
@@ -33,12 +27,11 @@ Component({
      */
     data: {
         showShareMenu: false,
-        user: {},
         card: {
             isCard: true,
             path: '',
             title: '',
-            type: 'place',
+            type: 'event',
             isListing: true,
             lid: 0
         }
@@ -48,10 +41,10 @@ Component({
      * Component methods
      */
     methods: {
-        goto(event) {
+        gotoEvent(event) {
             if (!this.data.noaction) {
                 getApp<IAppOption>().navigate2({
-                    url: '/pages/places/place?id=' + event.currentTarget.dataset.id
+                    url: '/pages/events/event?id=' + event.currentTarget.dataset.id
                 })
             }
         },
@@ -66,9 +59,6 @@ Component({
                 current: urls[index], // 当前显示图片的http链接
                 urls: urls // 需要预览的图片http链接列表 
             })
-        },
-        voteFn() {
-            placeService.vote(this.data.art.id, this.data.vote.id)
         },
         moderation(e) {
             var that = this
@@ -100,12 +90,5 @@ Component({
                 card: that.data.card
             })
         },
-    },
-    ready() {
-        userService.getUser(user => {
-            this.setData({
-                user
-            })
-        })
     }
 })

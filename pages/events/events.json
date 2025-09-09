@@ -1,5 +1,5 @@
 {
     "usingComponents": {
-        "event": "/componants/event"
+        "event": "/componants/event/event"
     }
 }

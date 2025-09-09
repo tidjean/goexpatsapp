@@ -1,7 +1,7 @@
 // Converted from JS to TS
 // TODO: Add proper TypeScript types
 
-var userService = require('../services/userService')
+var userService = require('../../services/userService')
 
 Component({
     /**

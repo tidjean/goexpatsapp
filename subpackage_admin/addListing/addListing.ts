@@ -52,6 +52,8 @@ Page({
     },
     // Utilitaire pour synchroniser avec le storage seulement quand nécessaire
     syncToStorage() {
+        // Assurer que le type est inclus dans les données sauvegardées
+        this.data.s.type = this.data.type;
         wx.setStorageSync('dataPost', this.data.s);
     },
     formSubmit(e: WechatMiniprogram.FormSubmit) {
@@ -178,12 +180,12 @@ Page({
                 break;
             case 'classified':
                 app.navigate2({
-                    url: 'classified2',
+                    url: 'classified2?type=classified',
                 })
                 break;
             case 'sell':
                 app.navigate2({
-                    url: 'classified2',
+                    url: 'classified2?type=sell',
                 })
                 break;
             case 'article':
