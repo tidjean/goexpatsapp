@@ -134,7 +134,7 @@
                     <view class="tags padding-lr" wx:if="{{classified.tags}}">
                         <navigator catchtap url="/pages/classifieds/sells?tag={{tag.value}}" type="navigate"
                             wx:for="{{classified.tags}}" wx:key="value" wx:for-item="tag"
-                            class="cu-tag radius margin-bottom-xs">
+                            class="cu-tag radius bg-blue margin-bottom-xs">
                             {{tag.text}}
                         </navigator>
                     </view>
@@ -261,7 +261,7 @@
 </view>
 
 <!-- MODALS -->
-<modal showModal="{{showManageModal}}" title="LISTING_MANAGE" noFooter>
+<modal showModal="{{showManageModal}}" title="LISTING_MANAGE" noPadding noFooter>
     <view slot="content">
         <view class="cu-list menu text-left">
             <navigator catchtap class="cu-item arrow" url="/subpackage/gallery/gallery?id={{classified.id}}">

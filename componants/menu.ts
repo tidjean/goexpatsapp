@@ -276,7 +276,6 @@ Component({
             
             // Listen for user changes using the new event system
             userService.userService.onUserChange((user) => {
-                console.log('User data changed in menu, updating...', user);
                 that.setData({
                     user: user
                 });

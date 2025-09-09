@@ -116,7 +116,7 @@
                     </navigator>
                 </view>
                 <view>
-                    <swiper class="bg-gray swiperPromo" circular autoplay="true" interval="5000" duration="500" bindchange="cardSwiper" snap-to-edge style="height: {{promoHeight}}px;">
+                    <swiper class="bg-gray swiperPromo" circular autoplay="true" interval="5000" duration="500" snap-to-edge style="height: {{promoHeight}}px;">
                         <swiper-item wx:for="{{promos}}" wx:key="id" class="{{cardCur==index?'cur':''}}">
                             <view class="bg-gray">
                                 <promo class="promo" promo="{{item}}" home></promo>

@@ -54,50 +54,6 @@ Page({
     syncToStorage() {
         wx.setStorageSync('dataPost', this.data.s);
     },
-
-    // Synchroniser les états delivery et physicalStore depuis les données s.jr_status
-    syncLocationStates() {
-        // const s = this.data.s;
-        // let delivery = false;
-        // let physicalStore = false;
-        // let showMap = false;
-        // let map = this.data.map;
-
-        // console.log('syncLocationStates - Current s.jr_status:', s.jr_status);
-        // console.log('syncLocationStates - Current s.location:', s.location);
-        // console.log('syncLocationStates - Current map:', this.data.map);
-
-        // if (s.jr_status && Array.isArray(s.jr_status)) {
-        //     delivery = s.jr_status.includes('online-service-delivery');
-        //     physicalStore = s.jr_status.includes('physical-store');
-        //     showMap = physicalStore; // Afficher la carte si physical store est activé
-        // }
-
-        // // Si physicalStore est activé et qu'on a des coordonnées dans s.location, les utiliser
-        // if (physicalStore && s.location && 
-        //     typeof s.location.jr_latitude === 'number' && 
-        //     typeof s.location.jr_longitude === 'number' &&
-        //     !isNaN(s.location.jr_latitude) && 
-        //     !isNaN(s.location.jr_longitude)) {
-            
-        //     map = {
-        //         lat: s.location.jr_latitude,
-        //         long: s.location.jr_longitude,
-        //         scale: 18
-        //     };
-        //     console.log('Using coordinates from s.location:', map.lat, map.long);
-        // }
-
-        // console.log('syncLocationStates - Setting:', { delivery, physicalStore, showMap, map });
-
-        // this.setData({
-        //     delivery,
-        //     physicalStore,
-        //     showMap,
-        //     map
-        // });
-    },
-
     formSubmit(e: WechatMiniprogram.FormSubmit) {
         var that = this
         // Synchroniser avec le storage avant validation car on peut naviguer
@@ -755,7 +711,6 @@ Page({
     handleMainTagsChange_new(e: any) {
         const data = e.detail;
         if (data && data.value) {
-            console.log('MainTags change received:', data.value);
             this.setData({ 
                 mainTags: data.value
             });
@@ -765,7 +720,6 @@ Page({
     handleSubTagsChange(e: any) {
         const data = e.detail;
         if (data && data.value) {
-            console.log('SubTags change received:', data.value);
             this.setData({ 
                 subTags: data.value
             });
@@ -775,7 +729,7 @@ Page({
     handleDisplayValueChange(e: any) {
         const data = e.detail;
         if (data && typeof data.value === 'string' && data.value !== this.data.mainTagsPlace) {
-            console.log('DisplayValue change received:', data.value);
+            // DisplayValue change received
             this.setData({ 
                 mainTagsPlace: data.value
             });
@@ -785,7 +739,7 @@ Page({
     handleShowModalChange(e: any) {
         const data = e.detail;
         if (data && typeof data.value === 'boolean' && data.value !== this.data.displayMainTags) {
-            console.log('ShowModal change received:', data.value);
+            // ShowModal change received
             this.setData({ 
                 displayMainTags: data.value
             });
@@ -794,10 +748,10 @@ Page({
 
     handleLocationChange(e: any) {
         const data = e.detail;
-        console.log('AddListing handleLocationChange called with:', data);
+    // AddListing handleLocationChange called with data
         
         if (data && data.value) {
-            console.log('Location change received:', data.value);
+            // Location change received
             
             // Fusionner les données de localisation directement dans this.data.s
             Object.assign(this.data.s, data.value);
@@ -810,7 +764,7 @@ Page({
                 this.data.s.jr_latitude = data.value.location.jr_latitude;
                 this.data.s.jr_longitude = data.value.location.jr_longitude;
                 
-                console.log('Updated coordinates:', this.data.s.jr_latitude, this.data.s.jr_longitude);
+                // Updated coordinates
                 
                 // Mettre à jour la carte avec les nouvelles coordonnées
                 this.setData({
@@ -822,7 +776,7 @@ Page({
                 });
             }
 
-            console.log('Final s object after location change:', JSON.stringify(this.data.s));
+            // Final s object after location change
             this.setData({ s: this.data.s });
             this.syncToStorage();
 
@@ -837,7 +791,7 @@ Page({
     handleMapChange(e: any) {
         const data = e.detail;
         if (data && data.value && JSON.stringify(data.value) !== JSON.stringify(this.data.map)) {
-            console.log('Map change received:', data.value);
+            // Map change received
             this.setData({ 
                 map: data.value
             });
@@ -848,7 +802,7 @@ Page({
     handleShowMapChange(e: any) {
         const data = e.detail;
         if (data && typeof data.value === 'boolean' && data.value !== this.data.showMap) {
-            console.log('ShowMap change received:', data.value);
+            // ShowMap change received
             this.setData({ 
                 showMap: data.value
             });
@@ -859,7 +813,7 @@ Page({
     handleDeliveryChange(e: any) {
         const data = e.detail;
         if (data && typeof data.value === 'boolean' && data.value !== this.data.delivery) {
-            console.log('Delivery change received:', data.value);
+            // Delivery change received
             this.setData({ 
                 delivery: data.value
             });
@@ -870,7 +824,7 @@ Page({
     handlePhysicalStoreChange(e: any) {
         const data = e.detail;
         if (data && typeof data.value === 'boolean' && data.value !== this.data.physicalStore) {
-            console.log('Physical store change received:', data.value);
+            // Physical store change received
             this.setData({ 
                 physicalStore: data.value
             });
@@ -891,7 +845,7 @@ Page({
     handleArticleTagsChange(e: any) {
         const data = e.detail;
         if (data && typeof data.value !== 'undefined') {
-            console.log('Article tags change received:', data.value);
+            // Article tags change received
             this.data.s.tag = data.value;
             this.syncToStorage();
         }
@@ -900,7 +854,7 @@ Page({
     handleReferenceChange(e: any) {
         const data = e.detail;
         if (data && typeof data.value !== 'undefined') {
-            console.log('Reference change received:', data.value);
+            // Reference change received
             (this.data.s as ArticleDef).reference = data.value;
             this.syncToStorage();
         }
@@ -909,24 +863,24 @@ Page({
     handleReadmoreChange(e: any) {
         const data = e.detail;
         if (data && typeof data.value !== 'undefined') {
-            console.log('Readmore change received:', data.value);
+            // Readmore change received
             (this.data.s as ArticleDef).readmoreWechat = data.value;
             this.syncToStorage();
         }
     },
 
     handleGetReference(e: any) {
-        console.log('Get reference requested');
+    // Get reference requested
         this.getReference();
     },
 
     // Event-specific handlers
     handleEventPlaceChange(e: any) {
         const data = e.detail;
-        console.log('AddListing handleEventPlaceChange called with:', data);
+    // AddListing handleEventPlaceChange called with data
         
         if (data && typeof data.value !== 'undefined') {
-            console.log('Event place change received:', data.value);
+            // Event place change received
             
             // Store the place reference (for display purposes)
             (this.data.s as EventDef).ref = data.value;
@@ -934,13 +888,13 @@ Page({
             // Set jr_eventlocation to the place ID (required by API)
             if (data.value && data.value.id) {
                 (this.data.s as EventDef).jr_eventlocation = data.value.id;
-                console.log('Set jr_eventlocation to:', data.value.id);
+                // Set jr_eventlocation
             }
             
             // Extract location data if the selected place has location information
             if (data.value && data.value.location) {
                 const location = data.value.location;
-                console.log('Extracting location data:', location);
+                // Extracting location data
                 
                 // Update latitude and longitude if available
                 if (typeof location.jr_latitude === 'number' && typeof location.jr_longitude === 'number') {
@@ -955,8 +909,8 @@ Page({
                     (this.data.s as EventDef).jr_latitude = location.jr_latitude;
                     (this.data.s as EventDef).jr_longitude = location.jr_longitude;
                     
-                    console.log('Updated event coordinates in s.location:', location.jr_latitude, location.jr_longitude);
-                    console.log('Updated s.location object:', (this.data.s as EventDef).location);
+                    // Updated event coordinates in s.location
+                    // Updated s.location object
                     
                     // Mettre à jour aussi l'objet map pour l'affichage de la carte
                     this.setData({
@@ -966,7 +920,7 @@ Page({
                             scale: 18
                         }
                     });
-                    console.log('Updated map object:', this.data.map);
+                    // Updated map object
                 }
                 
                 // Update address information if available
@@ -986,7 +940,6 @@ Page({
                 }
             }
             
-            console.log('Final s object after event place change:', JSON.stringify(this.data.s));
             this.setData({ s: this.data.s }); // Update local state
             this.syncToStorage(); // Sync to storage
         }
@@ -995,7 +948,6 @@ Page({
     handleEventTypeChange(e: any) {
         const data = e.detail;
         if (data && typeof data.value !== 'undefined') {
-            console.log('Event type change received:', data.value);
             (this.data.s as EventDef).jr_multidayevent = data.value;
             this.setData({ s: this.data.s }); // Ajouter setData pour mettre à jour l'affichage
             this.syncToStorage();
@@ -1003,10 +955,8 @@ Page({
     },
 
     handleDateChange(e: any) {
-        console.log('handleDateChange called with:', e.detail);
         const data = e.detail;
         if (data && data.field && typeof data.value !== 'undefined') {
-            console.log('Date change received:', data.field, data.value);
             
             if (data.field === 'dateFields') {
                 // Traitement spécial pour les champs de date multiples
@@ -1014,16 +964,13 @@ Page({
                 Object.keys(dateValues).forEach(key => {
                     if (dateValues[key] !== '') {
                         this.data.s[key] = dateValues[key];
-                        console.log('Updated', key, 'to', dateValues[key]);
                     }
                 });
             } else {
                 // Traitement normal pour un champ individuel
                 this.data.s[data.field] = data.value;
-                console.log('Updated', data.field, 'to', data.value);
             }
             
-            console.log('Final s object:', JSON.stringify(this.data.s));
             this.setData({ s: this.data.s });
             this.syncToStorage();
         }
@@ -1565,8 +1512,6 @@ Page({
                             (s as EventDef).jr_day3 = '';
                             (s as EventDef).jr_repeatingdays = '';
                             
-                            console.log('Event initialized with default values:', s);
-                            
                             that.setData({
                                 displayModalForm: true,
                                 displayContent: true
@@ -1767,9 +1712,6 @@ Page({
                 medias: storedMedias
             });
         }
-        
-        console.log('onShow - Recovered data:', storedData);
-        console.log('onShow - Recovered medias:', storedMedias);
     },
 
     /**
@@ -2024,16 +1966,4 @@ Page({
             });
         }, 50);
     },
-
-    // Nouveaux handlers pour le composant photoField
-    handlePhotoUploaded(e: any) {
-        console.log('Photos uploadées depuis le composant:', e.detail);
-        // Les photos sont automatiquement gérées par le composant
-        // Optionnel: rafraîchir les médias depuis le serveur
-    },
-
-    handlePhotoDeleted(e: any) {
-        console.log('Photo supprimée depuis le composant:', e.detail);
-        // La photo a été supprimée du serveur par le composant
-    }
 })

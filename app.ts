@@ -82,7 +82,7 @@ App<IAppOption>({
 
         // Initialize user service to check session and load user data
         userService.userService.initialize().then(() => {
-            console.log('=== USER SERVICE INITIALIZED SUCCESSFULLY ===');
+            console.log('=== USER SERVICE INITIALIZATION COMPLETED ===');
         }).catch((error) => {
             console.error('=== FAILED TO INITIALIZE USER SERVICE ===', error);
         });
@@ -134,7 +134,6 @@ App<IAppOption>({
         // Check user session when app becomes active
         userService.userService.checkSession().then((isValid) => {
             if (!isValid) {
-                console.log('Session expired, clearing user data');
                 wx.setStorageSync('user', null);
             }
         }).catch((error) => {
@@ -212,13 +211,23 @@ App<IAppOption>({
         // Vérifier si c'est un appel user/get (authentification)
         const isUserGetCall = data.url.includes('object=user') && data.url.includes('action=get');
         
+        // Debug log pour voir les appels API
         if (isUserGetCall) {
-            console.log('=== DETECTED USER/GET CALL ===', data.url);
+            console.log('=== USER GET API CALL DETECTED ===', data.url);
         }
+        
+        // Debug log pour voir l'état de userReady
+        console.log('=== API CALL CHECK ===', {
+            url: data.url,
+            userReady: app.globalData.userReady,
+            noUser: noUser,
+            isUserGetCall: isUserGetCall,
+            isLanguageCall: data.url.includes('content/getLanguage')
+        });
         
         // Vérifier si l'utilisateur est prêt (sauf pour les appels qui n'en ont pas besoin)
         if (!app.globalData.userReady && !noUser && !data.url.includes('content/getLanguage') && !isUserGetCall) {
-            console.log('User not ready, queuing API call:', data.url);
+            console.log('=== API CALL QUEUED (userReady=false) ===', data.url);
             // Ajouter à la queue au lieu d'exécuter immédiatement
             if (!app.globalData.apiQueue) {
                 app.globalData.apiQueue = [];
@@ -264,7 +273,7 @@ App<IAppOption>({
             } else if (cachedUser && cachedUser.code) {
                 userCode = cachedUser.code;
             } else {
-                console.log('=== NO CODE FOUND IN CACHED USER ===', cachedUser);
+                console.warn('=== NO CODE FOUND IN CACHED USER ===', cachedUser);
             }
             
             const sym = data.url.includes('?') ? '&' : '?'
@@ -674,9 +683,7 @@ App<IAppOption>({
     // Optional methods required by IAppOption interface
     initializeApp() {
         // Initialize user service for authentication
-        userService.userService.initialize().then(() => {
-            console.log('User service initialized in initializeApp');
-        }).catch((error) => {
+        userService.userService.initialize().catch((error) => {
             console.error('Failed to initialize user service in initializeApp:', error);
         });
     },

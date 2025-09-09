@@ -1,5 +1,6 @@
 // GoExpats User Service - Version simplifiée
 // Gestion unifiée des utilisateurs avec authentification WeChat
+// Note: getApp() is a global WeChat Mini Program function, declared in typings/index.d.ts
 
 interface UserProfile {
 	id: string;
@@ -68,8 +69,11 @@ export class UserService {
 	 * Initialise le service utilisateur
 	 */
 	async initialize(): Promise<void> {
+		console.log('=== USER SERVICE INITIALIZATION STARTED ===');
+		
 		// Prevent multiple initializations
 		if (this.initializationInProgress) {
+			console.log('=== USER SERVICE INITIALIZATION ALREADY IN PROGRESS ===');
 			return new Promise((resolve) => {
 				this.userReadyResolvers.push(resolve);
 			});
@@ -79,27 +83,57 @@ export class UserService {
 
 		try {
 			const cachedUser = this.getCachedUser();
-			console.log('Initializing user service with cached user:', cachedUser);
+			console.log('=== CACHED USER ===', cachedUser);
 
-			// If we have a valid cached user that's not temporary, use it immediately
-			if (cachedUser && cachedUser.nickname !== this.TEMP_USER_MARKER && cachedUser.nickname !== 'anonymous') {
-				this.currentUser = cachedUser;
-				this.markUserReady();
-				console.log('Using valid cached user immediately');
-				return;
-			}
-
+			// Always get WeChat code for authentication
+			console.log('=== GETTING WECHAT CODE ===');
 			const wechatCode = await this.getWeChatCode();
-			await this.authenticateUser(cachedUser, wechatCode);
+			console.log('=== WECHAT CODE RECEIVED ===', wechatCode);
 
-			this.markUserReady();
+			// If we have a valid cached user, use it immediately and set userReady = true
+			if (cachedUser && cachedUser.nickname !== this.TEMP_USER_MARKER && cachedUser.nickname !== 'anonymous') {
+				console.log('=== USING CACHED USER - SETTING USER READY TRUE ===');
+				this.currentUser = cachedUser;
+				
+				// Set userReady to true immediately so other API calls can proceed
+				const app = getApp<IAppOption>();
+				if (app && app.globalData) {
+					app.globalData.userReady = true;
+					console.log('=== USER READY SET TO TRUE (CACHED USER) ===', app.globalData.userReady);
+				}
+				
+				// Process any queued API calls immediately
+				this.processApiQueue();
+				
+				// Authenticate with server in background (don't await)
+				this.authenticateUserInBackground(cachedUser, wechatCode);
+			} else {
+				console.log('=== NO VALID CACHED USER - WAITING FOR SERVER ===');
+				// No valid cached user, other API calls must wait
+				await this.authenticateUser(cachedUser, wechatCode);
+				this.markUserReady();
+			}
 		} catch (error) {
 			console.error('Error initializing user service:', error);
 			this.createAnonymousUser();
 			this.markUserReady();
 		} finally {
 			this.initializationInProgress = false;
+			console.log('=== USER SERVICE INITIALIZATION COMPLETED ===');
 		}
+	}
+
+	/**
+	 * Authentifie l'utilisateur avec le serveur en arrière-plan
+	 */
+	private authenticateUserInBackground(cachedUser: any, wechatCode: string): void {
+		console.log('=== BACKGROUND AUTHENTICATION STARTED ===');
+		
+		// Run authentication in background without blocking
+		this.authenticateUser(cachedUser, wechatCode).catch((error) => {
+			console.error('Background authentication failed:', error);
+			// If background auth fails, we keep the cached user
+		});
 	}
 
 	/**
@@ -110,25 +144,36 @@ export class UserService {
 		this.storeTempUser(wechatCode);
 
 		const app = getApp<IAppOption>();
+		if (!app || !app.globalData) {
+			console.error('App or globalData not available for authentication');
+			throw new Error('App not available');
+		}
 		
 		try {
+			console.log('=== CALLING USER/GET API ===');
 			const userRes = await this.callUserGetApi(app);
 
 			if (this.isValidApiResponse(userRes)) {
 				const serverUser = this.processServerUser(userRes.data.obj);
+				console.log('=== SERVER USER RECEIVED ===', serverUser);
 
+				// Always compare server user with cached user
 				if (this.shouldUpdateCache(cachedUser, serverUser)) {
+					console.log('=== USER DATA DIFFERS - UPDATING AND RESTARTING ===');
 					this.updateUserAndRestart(serverUser);
 				} else {
+					console.log('=== USER DATA SAME - KEEPING CURRENT USER ===');
+					// Server user is same as cached, but update current user with server data anyway
 					this.currentUser = serverUser;
 					this.saveUser(serverUser);
 				}
 			} else {
+				console.log('=== USER/GET API FAILED - USING CACHED USER ===');
 				// If API fails but we have a valid cached user, keep using it
 				if (cachedUser && cachedUser.nickname !== this.TEMP_USER_MARKER && cachedUser.account === 'registered') {
-					console.log('API failed but keeping valid cached user');
 					this.currentUser = cachedUser;
 				} else {
+					console.log('=== NO VALID CACHED USER - CREATING ANONYMOUS ===');
 					this.createAnonymousUser();
 				}
 			}
@@ -136,9 +181,10 @@ export class UserService {
 			console.error('Authentication API call failed:', error);
 			// If API fails but we have a valid cached user, keep using it
 			if (cachedUser && cachedUser.nickname !== this.TEMP_USER_MARKER && cachedUser.account === 'registered') {
-				console.log('API error but keeping valid cached user');
+				console.log('=== API ERROR - USING CACHED USER ===');
 				this.currentUser = cachedUser;
 			} else {
+				console.log('=== API ERROR - NO VALID CACHED USER - CREATING ANONYMOUS ===');
 				this.createAnonymousUser();
 			}
 		}
@@ -148,12 +194,19 @@ export class UserService {
 	 * Effectue l'appel API user/get
 	 */
 	private callUserGetApi(app: any): Promise<ApiResponse> {
+		console.log('=== CALLING USER GET API ===');
 		return new Promise((resolve, reject) => {
 			app.callApi({
 				url: '?object=user&action=get',
 				method: 'GET',
-				success: resolve,
-				fail: reject
+				success: (res: any) => {
+					console.log('=== USER GET API SUCCESS ===', res);
+					resolve(res);
+				},
+				fail: (error: any) => {
+					console.log('=== USER GET API FAILED ===', error);
+					reject(error);
+				}
 			});
 		});
 	}
@@ -213,17 +266,29 @@ export class UserService {
 	 */
 	private shouldUpdateCache(cachedUser: any, serverUser: UserProfile): boolean {
 		if (!cachedUser || cachedUser.nickname === this.TEMP_USER_MARKER) {
-			return false;
+			console.log('=== UPDATE NEEDED: No cached user or temp user ===');
+			return true;
 		}
 
 		// Don't update if server user is anonymous but cached user is registered
 		if (serverUser.nickname === 'anonymous' && cachedUser.account === 'registered') {
-			console.log('Preventing user downgrade from registered to anonymous');
+			console.log('=== UPDATE NOT NEEDED: Server anonymous but cached registered ===');
 			return false;
 		}
 
-		return JSON.stringify(this.normalizeUser(serverUser)) !==
-			JSON.stringify(this.normalizeUser(cachedUser));
+		// Compare normalized users
+		const normalizedCached = this.normalizeUser(cachedUser);
+		const normalizedServer = this.normalizeUser(serverUser);
+		
+		const isDifferent = JSON.stringify(normalizedServer) !== JSON.stringify(normalizedCached);
+		
+		console.log('=== USER COMPARISON ===', {
+			cachedUser: normalizedCached,
+			serverUser: normalizedServer,
+			isDifferent: isDifferent
+		});
+
+		return isDifferent;
 	}
 
 	/**
@@ -248,11 +313,12 @@ export class UserService {
 	 * Met à jour l'utilisateur et redémarre l'app
 	 */
 	private updateUserAndRestart(serverUser: UserProfile): void {
-		console.log('User data changed, updating and restarting app');
+		console.log('=== UPDATING USER AND RESTARTING APP ===', serverUser);
 		this.saveUser(serverUser);
 		this.currentUser = serverUser;
 
 		setTimeout(() => {
+			console.log('=== RELAUNCHING APP ===');
 			wx.reLaunch({ url: '/pages/index/index' });
 		}, 100);
 	}
@@ -292,10 +358,12 @@ export class UserService {
 
 			// Mettre à jour les données globales
 			const app = getApp<IAppOption>();
-			app.globalData.userInfo = {
-				nickName: user.nickname,
-				avatarUrl: user.avatar,
-			} as any;
+			if (app && app.globalData) {
+				app.globalData.userInfo = {
+					nickName: user.nickname,
+					avatarUrl: user.avatar,
+				} as any;
+			}
 
 			// Notify listeners of user change
 			this.notifyUserChange();
@@ -331,9 +399,14 @@ export class UserService {
 	 * Marque l'utilisateur comme prêt
 	 */
 	private markUserReady(): void {
+		console.log('=== MARKING USER AS READY ===');
 		const app = getApp<IAppOption>();
-		app.globalData.userReady = true;
-		console.log('User service ready, processing API queue...');
+		if (app && app.globalData) {
+			app.globalData.userReady = true;
+			console.log('=== USER READY SET TO TRUE ===', app.globalData.userReady);
+		} else {
+			console.error('=== CANNOT SET USER READY - APP OR GLOBALDATA NOT AVAILABLE ===', { app: !!app, globalData: !!app?.globalData });
+		}
 		this.processApiQueue();
 
 		// Resolve any pending initialization promises
@@ -347,16 +420,21 @@ export class UserService {
 	private processApiQueue(): void {
 		try {
 			const app = getApp<IAppOption>();
+			if (!app || !app.globalData) {
+				console.warn('App or globalData not available for processing API queue');
+				return;
+			}
+			
 			const queue = app.globalData.apiQueue || [];
+			console.log('=== PROCESSING API QUEUE ===', { queueLength: queue.length, queue: queue.map(q => q.url || q._originalUrl) });
 
 			if (queue.length === 0) return;
-
-			console.log(`Processing ${queue.length} queued API calls`);
 
 			const pendingCalls = [...queue];
 			app.globalData.apiQueue = [];
 
 			pendingCalls.forEach((apiCall, index) => {
+				console.log('=== PROCESSING QUEUED CALL ===', index, apiCall.url || apiCall._originalUrl);
 				this.processQueuedCall(apiCall, index);
 			});
 		} catch (error) {
@@ -368,8 +446,6 @@ export class UserService {
 	 * Traite un appel API en queue
 	 */
 	private processQueuedCall(apiCall: any, index: number): void {
-		console.log(`Processing queued call ${index}:`, apiCall.url);
-
 		if (apiCall._needsUserCode) {
 			this.addUserCodeToCall(apiCall);
 		} else {
@@ -384,6 +460,11 @@ export class UserService {
 		this.getUser((userData: any) => {
 			const user = userData || { wechatId: '' };
 			const app = getApp<IAppOption>();
+			if (!app || !app.globalData) {
+				console.error('App or globalData not available for API call');
+				return;
+			}
+			
 			const api = wx.getStorageSync('api') || { api: 'none' };
 			const separator = apiCall.url.includes('?') ? '&' : '?';
 
@@ -444,11 +525,10 @@ export class UserService {
 		try {
 			// Vérifier si le service utilisateur est prêt
 			const app = getApp<IAppOption>();
-			if (!app.globalData.userReady) {
-				console.log('User service not ready, waiting...');
+			if (!app || !app.globalData || !app.globalData.userReady) {
 				// Attendre que le service soit prêt
 				const checkUserReady = () => {
-					if (app.globalData.userReady) {
+					if (app && app.globalData && app.globalData.userReady) {
 						this.getUser(callback); // Réappeler une fois prêt
 					} else {
 						setTimeout(checkUserReady, 100);
@@ -536,6 +616,11 @@ export class UserService {
 	saveAvatar(wechatId: string): void {
 		try {
 			let app = getApp<IAppOption>()
+			if (!app || !app.globalData) {
+				console.error('App or globalData not available for avatar save');
+				return;
+			}
+			
 			app.loading()
 			app.globalData.isChoosingImage = true
 
@@ -546,21 +631,23 @@ export class UserService {
 				mediaType: ['image'],
 				success(res: WechatMiniprogram.ChooseMediaSuccessCallbackResult) {
 					var api = wx.getStorageSync('api')
-					app.globalData.isChoosingImage = false
-					var tempFilePaths = res.tempFiles
-					wx.uploadFile({
-						url: app.globalData.urlApi + 'user/uploadImage/?code=' + wechatId + '&api=' + api.api,
-						filePath: tempFilePaths[0].tempFilePath,
-						name: 'file',
-						formData: {
-							'code': wechatId,
-						},
-						complete() {
-							login(function () {
-								app.refresh()
-							})
-						}
-					})
+					if (app && app.globalData) {
+						app.globalData.isChoosingImage = false
+						var tempFilePaths = res.tempFiles
+						wx.uploadFile({
+							url: app.globalData.urlApi + 'user/uploadImage/?code=' + wechatId + '&api=' + api.api,
+							filePath: tempFilePaths[0].tempFilePath,
+							name: 'file',
+							formData: {
+								'code': wechatId,
+							},
+							complete() {
+								login(function () {
+									app.refresh()
+								})
+							}
+						})
+					}
 				},
 				complete() {
 					app.loading(false)
@@ -617,8 +704,10 @@ export class UserService {
 			wx.removeStorageSync(this.STORAGE_KEY);
 
 			const app = getApp<IAppOption>();
-			app.globalData.userInfo = undefined;
-			app.globalData.session = '';
+			if (app && app.globalData) {
+				app.globalData.userInfo = undefined;
+				app.globalData.session = '';
+			}
 
 			// Notify listeners of user change
 			this.notifyUserChange();
@@ -633,7 +722,6 @@ export class UserService {
 	async logout(): Promise<void> {
 		try {
 			this.clearUserData();
-			console.log('User logged out successfully');
 		} catch (error) {
 			console.error('Logout error:', error);
 		}
@@ -649,6 +737,21 @@ export class UserService {
 
 		this.currentUser.preferences = { ...this.currentUser.preferences, ...preferences };
 		this.saveUser(this.currentUser);
+	}
+
+	/**
+	 * Force user ready status - méthode publique pour diagnostiquer
+	 */
+	forceUserReady(): void {
+		console.log('=== FORCE USER READY CALLED ===');
+		const app = getApp<IAppOption>();
+		if (app && app.globalData) {
+			app.globalData.userReady = true;
+			console.log('=== FORCED USER READY TO TRUE ===', app.globalData.userReady);
+			this.processApiQueue();
+		} else {
+			console.error('=== CANNOT FORCE USER READY - NO APP OR GLOBALDATA ===');
+		}
 	}
 
 	/**
@@ -688,7 +791,6 @@ export class UserService {
 				const serverUser = this.processServerUser(userRes.data.obj);
 				this.currentUser = serverUser;
 				this.saveUser(serverUser);
-				console.log('User data refreshed successfully');
 				return serverUser;
 			}
 		} catch (error) {
@@ -776,7 +878,6 @@ export class UserService {
 				data: userData,
 				success: (res: any) => {
 					if (res.data.success) {
-						console.log('Account created successfully');
 						// Refresh user data after account creation
 						this.refreshUser();
 					}
@@ -810,10 +911,7 @@ export class UserService {
 				title: 'Account Restricted',
 				content: 'Your account has been restricted. Please contact Mike for assistance.',
 				showCancel: false,
-				confirmText: 'OK',
-				success: () => {
-					console.log('Mike modal acknowledged');
-				}
+				confirmText: 'OK'
 			});
 		} catch (error) {
 			console.error('Error showing Mike modal:', error);
@@ -922,12 +1020,18 @@ export function forceUserRefresh(): void {
 	// Clear current user and force reinitialisation
 	userService.clearUserData();
 	const app = getApp<IAppOption>();
-	app.globalData.userReady = false;
+	if (app && app.globalData) {
+		app.globalData.userReady = false;
+	}
 	userService.initialize();
 }
 
 export function onUserChange(callback: (user: UserProfile | null) => void): () => void {
 	return userService.onUserChange(callback);
+}
+
+export function forceUserReady(): void {
+	return userService.forceUserReady();
 }
 
 export { getContent };

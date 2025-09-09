@@ -311,7 +311,7 @@
     </view>
 </view>
 <!-- MODALS -->
-<modal showModal="{{showManageModal}}" title="LISTING_MANAGE" noFooter>
+<modal showModal="{{showManageModal}}" title="LISTING_MANAGE" noPadding noFooter>
     <view slot="content">
         <view class="cu-list menu text-left">
             <navigator catchtap class="cu-item arrow" url="/subpackage/gallery/gallery?id={{event.id}}">
