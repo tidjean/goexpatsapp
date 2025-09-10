@@ -12,12 +12,10 @@
     <image wx:if="{{art.isSwap}}" src="../../pictures/buttons/icon-swap.svg" class="swap" />
     <view class="price">
         <image src="../../pictures/buttons/pricimini.svg" class="priceImage" />
-        <view class="priceText" wx:if="{{art.price}}">
-            ¥{{art.price}}
+        <view class="priceText" >
+            ¥<text wx:if="{{art.price}}">{{art.price}}</text>
+            <ln wx:else key="SELL_DISCUSS_PRICE"></ln>
         </view>
-        <text wx:else class="priceText">
-            <ln key="CLASSIFIED_NEGOCIATE"></ln>
-        </text>
     </view>
 
     <view class="infoCont">
