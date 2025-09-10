@@ -100,6 +100,7 @@ Page({
                 app.globalData.isChoosingImage = false
 
                 var check = app.checkImageExtension(res.tempFilePaths[0])
+                console.log('check', check);
                 if (check) {
                     var ticket = that.data.ticket
                     ticket.image = res.tempFilePaths[0]
@@ -116,6 +117,15 @@ Page({
                 }
             }
         })
+    },
+    onImageChange(e: any) {
+        const medias = e.detail.value || [];
+        const ticket = this.data.ticket;
+        ticket.image = medias.length > 0 ? (medias[0].url || medias[0].src || medias[0].tempFilePath) : '';
+        this.setData({
+            ticket
+        });
+        app.loading(false)
     },
     showContent() {
         this.setData({

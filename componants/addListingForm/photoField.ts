@@ -183,6 +183,7 @@ Component({
                 content: 'Voulez-vous supprimer cette photo ?',
                 success: function(res) {
                     if (res.confirm) {
+                        console.log(media.isTemp, !media.id);
                         if (media.isTemp || !media.id) {
                             // Photo temporaire, juste la supprimer de la liste
                             that.removeMediaAtIndex(index);

@@ -955,6 +955,17 @@ function getContent(id: number, fnExec = function (_r: any) { }) {
 	})
 }
 
+function isFellowingOfficialAccountPlus(fnExec: (_r: any) => void) {
+	let app = getApp<IAppOption>()
+	app.callApi({
+		url: 'user/isFellowingOfficialAccountPlus',
+		success(res: resGoexpatsApi) {
+			app.loading(false)
+			fnExec(res.data.obj)
+		}
+	})
+}
+
 // Instance singleton
 export const userService = new UserService();
 
@@ -1034,4 +1045,4 @@ export function forceUserReady(): void {
 	return userService.forceUserReady();
 }
 
-export { getContent };
+export { getContent, isFellowingOfficialAccountPlus};
