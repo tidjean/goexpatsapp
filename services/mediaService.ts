@@ -47,6 +47,29 @@ export class MediaService {
 	}
 
 	/**
+	 * Approuver un média
+	 */
+	approved(id: number, callback: () => void): void {
+		const app = getApp<IAppOption>();
+		app.loading && app.loading();
+
+		app.callApi({
+			url: 'media/approved',
+			method: 'POST',
+			data: { id },
+			success: () => {
+				app.loading && app.loading(false);
+				callback();
+			},
+			fail: (error) => {
+				console.error('Failed to approve media:', error);
+				app.loading && app.loading(false);
+				callback();
+			}
+		});
+	}
+
+	/**
 	 * Ajouter un média
 	 */
 	addOneMedia(lid: number, rid: number, type: string, filePath: string, mediaType: string, callback: (result: any) => void): void {
@@ -337,4 +360,8 @@ export function getMediaInfo(filePath: string, callback: (info: any) => void): v
 
 export function getMediaList(lid: number, rid: number, callback: (medias: any[]) => void): void {
 	mediaService.getMediaList(lid, rid, callback);
+}
+
+export function approved(id: number, callback: () => void): void {
+	mediaService.approved(id, callback);
 }

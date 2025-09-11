@@ -1,4 +1,5 @@
 import * as listingService from '../../services/listingService';
+import { userService } from '../../services/userService';
 
 Component({
     /**
@@ -47,7 +48,6 @@ Component({
      */
     methods: {
         showContent() {
-            console.log('showContent');
             this.setData({
                 displayContent: true
             });
@@ -62,15 +62,13 @@ Component({
 
         selectListing(e: WechatMiniprogram.BaseEvent) {
             const value = e.currentTarget.dataset.val;
-            console.log('EventPlaceField selectListing called with:', value);
-            
+
             this.setData({
                 selectedPlace: value,
                 displayContent: false
             });
 
             // Ensure we pass the complete place object with location data
-            console.log('Triggering event place change with value:', value);
             this.triggerEvent('change', {
                 field: 'ref',
                 value: value
@@ -101,5 +99,22 @@ Component({
                 })
             })
         },
+    },
+    ready() {
+        //get the content of the user if is not admin
+        var that = this
+        userService.getUser((userData: any) => {
+            that.setData({
+                user: userData
+            })
+            if (!userService.isAdmin()) {
+                userService.getContent(userData.id, (content: any) => {
+                    that.setData({
+                        results: content['entries']['places'] || []
+                    })
+                });
+            }
+        });
     }
+
 });

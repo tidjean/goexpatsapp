@@ -69,11 +69,8 @@ export class UserService {
 	 * Initialise le service utilisateur
 	 */
 	async initialize(): Promise<void> {
-		console.log('=== USER SERVICE INITIALIZATION STARTED ===');
-		
 		// Prevent multiple initializations
 		if (this.initializationInProgress) {
-			console.log('=== USER SERVICE INITIALIZATION ALREADY IN PROGRESS ===');
 			return new Promise((resolve) => {
 				this.userReadyResolvers.push(resolve);
 			});
@@ -83,23 +80,18 @@ export class UserService {
 
 		try {
 			const cachedUser = this.getCachedUser();
-			console.log('=== CACHED USER ===', cachedUser);
 
 			// Always get WeChat code for authentication
-			console.log('=== GETTING WECHAT CODE ===');
 			const wechatCode = await this.getWeChatCode();
-			console.log('=== WECHAT CODE RECEIVED ===', wechatCode);
 
 			// If we have a valid cached user, use it immediately and set userReady = true
 			if (cachedUser && cachedUser.nickname !== this.TEMP_USER_MARKER && cachedUser.nickname !== 'anonymous') {
-				console.log('=== USING CACHED USER - SETTING USER READY TRUE ===');
 				this.currentUser = cachedUser;
 				
 				// Set userReady to true immediately so other API calls can proceed
 				const app = getApp<IAppOption>();
 				if (app && app.globalData) {
 					app.globalData.userReady = true;
-					console.log('=== USER READY SET TO TRUE (CACHED USER) ===', app.globalData.userReady);
 				}
 				
 				// Process any queued API calls immediately
@@ -108,7 +100,6 @@ export class UserService {
 				// Authenticate with server in background (don't await)
 				this.authenticateUserInBackground(cachedUser, wechatCode);
 			} else {
-				console.log('=== NO VALID CACHED USER - WAITING FOR SERVER ===');
 				// No valid cached user, other API calls must wait
 				await this.authenticateUser(cachedUser, wechatCode);
 				this.markUserReady();
@@ -119,7 +110,6 @@ export class UserService {
 			this.markUserReady();
 		} finally {
 			this.initializationInProgress = false;
-			console.log('=== USER SERVICE INITIALIZATION COMPLETED ===');
 		}
 	}
 
@@ -127,8 +117,6 @@ export class UserService {
 	 * Authentifie l'utilisateur avec le serveur en arrière-plan
 	 */
 	private authenticateUserInBackground(cachedUser: any, wechatCode: string): void {
-		console.log('=== BACKGROUND AUTHENTICATION STARTED ===');
-		
 		// Run authentication in background without blocking
 		this.authenticateUser(cachedUser, wechatCode).catch((error) => {
 			console.error('Background authentication failed:', error);
@@ -150,30 +138,24 @@ export class UserService {
 		}
 		
 		try {
-			console.log('=== CALLING USER/GET API ===');
 			const userRes = await this.callUserGetApi(app);
 
 			if (this.isValidApiResponse(userRes)) {
 				const serverUser = this.processServerUser(userRes.data.obj);
-				console.log('=== SERVER USER RECEIVED ===', serverUser);
 
 				// Always compare server user with cached user
 				if (this.shouldUpdateCache(cachedUser, serverUser)) {
-					console.log('=== USER DATA DIFFERS - UPDATING AND RESTARTING ===');
 					this.updateUserAndRestart(serverUser);
 				} else {
-					console.log('=== USER DATA SAME - KEEPING CURRENT USER ===');
 					// Server user is same as cached, but update current user with server data anyway
 					this.currentUser = serverUser;
 					this.saveUser(serverUser);
 				}
 			} else {
-				console.log('=== USER/GET API FAILED - USING CACHED USER ===');
 				// If API fails but we have a valid cached user, keep using it
 				if (cachedUser && cachedUser.nickname !== this.TEMP_USER_MARKER && cachedUser.account === 'registered') {
 					this.currentUser = cachedUser;
 				} else {
-					console.log('=== NO VALID CACHED USER - CREATING ANONYMOUS ===');
 					this.createAnonymousUser();
 				}
 			}
@@ -181,10 +163,8 @@ export class UserService {
 			console.error('Authentication API call failed:', error);
 			// If API fails but we have a valid cached user, keep using it
 			if (cachedUser && cachedUser.nickname !== this.TEMP_USER_MARKER && cachedUser.account === 'registered') {
-				console.log('=== API ERROR - USING CACHED USER ===');
 				this.currentUser = cachedUser;
 			} else {
-				console.log('=== API ERROR - NO VALID CACHED USER - CREATING ANONYMOUS ===');
 				this.createAnonymousUser();
 			}
 		}
@@ -194,17 +174,14 @@ export class UserService {
 	 * Effectue l'appel API user/get
 	 */
 	private callUserGetApi(app: any): Promise<ApiResponse> {
-		console.log('=== CALLING USER GET API ===');
 		return new Promise((resolve, reject) => {
 			app.callApi({
 				url: '?object=user&action=get',
 				method: 'GET',
 				success: (res: any) => {
-					console.log('=== USER GET API SUCCESS ===', res);
 					resolve(res);
 				},
 				fail: (error: any) => {
-					console.log('=== USER GET API FAILED ===', error);
 					reject(error);
 				}
 			});
@@ -224,8 +201,7 @@ export class UserService {
 						reject(new Error('No WeChat code received'));
 					}
 				},
-				fail: reject,
-				complete:(res ) => console.log('WeChat login process completed!!!', res)
+				fail: reject
 			});
 		});
 	}
@@ -267,13 +243,11 @@ export class UserService {
 	 */
 	private shouldUpdateCache(cachedUser: any, serverUser: UserProfile): boolean {
 		if (!cachedUser || cachedUser.nickname === this.TEMP_USER_MARKER) {
-			console.log('=== UPDATE NEEDED: No cached user or temp user ===');
 			return true;
 		}
 
 		// Don't update if server user is anonymous but cached user is registered
 		if (serverUser.nickname === 'anonymous' && cachedUser.account === 'registered') {
-			console.log('=== UPDATE NOT NEEDED: Server anonymous but cached registered ===');
 			return false;
 		}
 
@@ -283,12 +257,6 @@ export class UserService {
 		
 		const isDifferent = JSON.stringify(normalizedServer) !== JSON.stringify(normalizedCached);
 		
-		console.log('=== USER COMPARISON ===', {
-			cachedUser: normalizedCached,
-			serverUser: normalizedServer,
-			isDifferent: isDifferent
-		});
-
 		return isDifferent;
 	}
 
@@ -314,12 +282,10 @@ export class UserService {
 	 * Met à jour l'utilisateur et redémarre l'app
 	 */
 	private updateUserAndRestart(serverUser: UserProfile): void {
-		console.log('=== UPDATING USER AND RESTARTING APP ===', serverUser);
 		this.saveUser(serverUser);
 		this.currentUser = serverUser;
 
 		setTimeout(() => {
-			console.log('=== RELAUNCHING APP ===');
 			wx.reLaunch({ url: '/pages/index/index' });
 		}, 100);
 	}
@@ -401,11 +367,9 @@ export class UserService {
 	 * Marque l'utilisateur comme prêt
 	 */
 	private markUserReady(): void {
-		console.log('=== MARKING USER AS READY ===');
 		const app = getApp<IAppOption>();
 		if (app && app.globalData) {
 			app.globalData.userReady = true;
-			console.log('=== USER READY SET TO TRUE ===', app.globalData.userReady);
 		} else {
 			console.error('=== CANNOT SET USER READY - APP OR GLOBALDATA NOT AVAILABLE ===', { app: !!app, globalData: !!app?.globalData });
 		}
@@ -428,15 +392,12 @@ export class UserService {
 			}
 			
 			const queue = app.globalData.apiQueue || [];
-			console.log('=== PROCESSING API QUEUE ===', { queueLength: queue.length, queue: queue.map(q => q.url || q._originalUrl) });
-
 			if (queue.length === 0) return;
 
 			const pendingCalls = [...queue];
 			app.globalData.apiQueue = [];
 
 			pendingCalls.forEach((apiCall, index) => {
-				console.log('=== PROCESSING QUEUED CALL ===', index, apiCall.url || apiCall._originalUrl);
 				this.processQueuedCall(apiCall, index);
 			});
 		} catch (error) {
@@ -745,11 +706,9 @@ export class UserService {
 	 * Force user ready status - méthode publique pour diagnostiquer
 	 */
 	forceUserReady(): void {
-		console.log('=== FORCE USER READY CALLED ===');
 		const app = getApp<IAppOption>();
 		if (app && app.globalData) {
 			app.globalData.userReady = true;
-			console.log('=== FORCED USER READY TO TRUE ===', app.globalData.userReady);
 			this.processApiQueue();
 		} else {
 			console.error('=== CANNOT FORCE USER READY - NO APP OR GLOBALDATA ===');
@@ -887,7 +846,6 @@ export class UserService {
 				method: 'POST',
 				data: accountData,
 				success: (res: any) => {
-					console.log('Account creation response:', res);
 					if (res.data?.success !== false) {
 						// Refresh user data after account creation
 						this.refreshUser();
@@ -954,29 +912,35 @@ export class UserService {
 			failCallback();
 		}
 	}
-}
 
-function getContent(id: number, fnExec = function (_r: any) { }) {
-	let app = getApp<IAppOption>()
-	app.loading()
-	app.callApi({
-		url: 'user/getContent/?id=' + id,
-		success(res: resGoexpatsApi) {
-			app.loading(false)
-			fnExec(res.data.obj)
-		}
-	})
-}
+	/**
+	 * Get content by ID
+	 */
+	getContent(id: number, fnExec = function (_r: any) { }): void {
+		const app = getApp<IAppOption>();
+		app.loading();
+		app.callApi({
+			url: 'user/getContent/?id=' + id,
+			success: (res: resGoexpatsApi) => {
+				app.loading(false);
+				fnExec(res.data.obj);
+			}
+		});
+	}
 
-function isFellowingOfficialAccountPlus(fnExec: (_r: any) => void) {
-	let app = getApp<IAppOption>()
-	app.callApi({
-		url: 'user/isFellowingOfficialAccountPlus',
-		success(res: resGoexpatsApi) {
-			app.loading(false)
-			fnExec(res.data.obj)
-		}
-	})
+	/**
+	 * Check if following official account plus
+	 */
+	isFellowingOfficialAccountPlus(fnExec: (_r: any) => void): void {
+		const app = getApp<IAppOption>();
+		app.callApi({
+			url: 'user/isFellowingOfficialAccountPlus',
+			success: (res: resGoexpatsApi) => {
+				app.loading(false);
+				fnExec(res.data.obj);
+			}
+		});
+	}
 }
 
 // Instance singleton
@@ -1057,5 +1021,3 @@ export function onUserChange(callback: (user: UserProfile | null) => void): () =
 export function forceUserReady(): void {
 	return userService.forceUserReady();
 }
-
-export { getContent, isFellowingOfficialAccountPlus};

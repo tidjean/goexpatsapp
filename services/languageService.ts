@@ -48,6 +48,7 @@ function _t(key: string | { [key: string]: string } | string[], fnExec = (_r: an
 			//get the language
 			getLn(key, fnExec, params)
 		}, 300);
+		return typeof key === 'string' ? key : '';
 	} else {
 		if (typeof key == "string") {
 			var str = ''
@@ -65,6 +66,7 @@ function _t(key: string | { [key: string]: string } | string[], fnExec = (_r: an
 				str = replaceWithValues(str, params[0])
 			}
 			fnExec(str)
+			return str;
 		} else if (Array.isArray(key)) {
 			var ret = []
 			for (var i = 0; i < key.length; i++) {
@@ -84,6 +86,7 @@ function _t(key: string | { [key: string]: string } | string[], fnExec = (_r: an
 				}
 			}
 			fnExec(ret)
+			return ret;
 		}
 		else if (typeof key == "object") {
 			var ret2: { [key: string]: string } = {}
@@ -100,6 +103,7 @@ function _t(key: string | { [key: string]: string } | string[], fnExec = (_r: an
 				i3++
 			}
 			fnExec(ret2)
+			return ret2;
 		}
 	}
 }

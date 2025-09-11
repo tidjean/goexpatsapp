@@ -1,3 +1,5 @@
+import * as ln from '../../services/languageService'
+
 // componants/input/inputGo.js
 Component({
     /**
@@ -14,6 +16,8 @@ Component({
             observer: function(newVal: string) {
                 if (newVal == null || newVal == undefined) {
                     this.setData({ placeholder: '' });
+                } else {
+                    this.setData({ placeholder: ln._t(newVal) });
                 }
             }
         },
@@ -50,7 +54,8 @@ Component({
     data: {
         ShowPlaceHolder: true,
         // placeholder est géré par les properties
-        inputPlaceholder: ''
+        inputPlaceholder: '',
+        height: 0
     },
 
     /**
@@ -89,9 +94,11 @@ Component({
         const query = this.createSelectorQuery()
         query.select('.cu-form-group').boundingClientRect()
         query.exec((res) => {
-            this.setData({
-                height: res[0].height
-            })
+            if (res[0]) {
+                this.setData({
+                    height: res[0].height
+                })
+            }
         })
     }
 })

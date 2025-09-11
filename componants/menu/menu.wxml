@@ -1,5 +1,5 @@
 <view class="actionRigth menu" wx:if="{{!showAccountPopup && !showShareMenu && !displayAdd}}">
-    <view wx:if="{{isAdmin}}" catchtap="openModeration">
+    <view wx:if="{{user.isAdmin}}" catchtap="openModeration">
         <button class="cu-btn cuIcon-service bg-white shadow black">
             <view class="cu-tag badge" wx:if="{{nbmoderationBanner + nbModerationTotal > 0}}">
                 {{nbmoderationBanner + nbModerationTotal}}
@@ -32,7 +32,7 @@
 <view class="cu-modal {{displayAdd?'show':''}}" bindtap="closePop">
     <view class="cu-dialog" catchtap>
         <view class="cu-list menu card-menu margin-top-xl margin-bottom-xl shadow-lg radius">
-            <view class="cu-item border-bottom  justify-center text-grey" wx:if="{{isAdmin}}">
+            <view class="cu-item border-bottom  justify-center text-grey" wx:if="{{user.isAdmin}}">
                 <text class="cuIcon-roundaddfill text-blue text-xl">
                     <text class="padding-left-sm text-grey"></text>
                 </text>
@@ -76,7 +76,7 @@
                     <ln class="text-grey" key="MEMU_ADD_PROMO"></ln>
                 </navigator>
             </view>
-            <view class="cu-item text-center" wx:if="{{isAdmin}}">
+            <view class="cu-item text-center" wx:if="{{user.isAdmin}}">
                 <navigator class="content" url="/subpackage_admin/addListing/addListing?type=article">
                     <text class="cuIcon-picfill text-orange"></text>
                     <ln class="text-grey" key="MEMU_ADD_ARTICLE"></ln>
@@ -268,7 +268,7 @@
                     <ln class="text-grey" key="MENU_TICKETS"></ln>
                 </navigator>
             </view>
-            <view class="cu-item text-center" wx:if="{{hasBanner || isAdmin}}">
+            <view class="cu-item text-center" wx:if="{{hasBanner || user.isAdmin}}">
                 <view class="cu-tag menu-tag round bg-red sm">NEW!</view>
                 <navigator open-type="redirect" class="content" url="/subpackage_admin/banners/banners">
                     <text class="cuIcon-picfill text-yellow"></text>

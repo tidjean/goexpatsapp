@@ -141,7 +141,7 @@
 								<button class="cu-btn round lines-red cuIcon-talk margin-right" bindtap="deletedMedia"
 									data-mid="{{item.id}}">Delete</button>
 								<button wx:if="{{item.status != -3}}" class="cu-btn round lines-green cuIcon-price"
-									bindtap="approvedMedia" data-mid="{{item.id}}">Validate</button>
+									bindtap="approved" data-mid="{{item.id}}">Validate</button>
 							</view>
 						</view>
 					</view>

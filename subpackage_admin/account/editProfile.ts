@@ -138,7 +138,7 @@ Page({
     switchAdmin(e) {
         this.data.user.isAdmin = e.detail.value
         wx.setStorageSync('user', this.data.user)
-        wx.setStorageSync('isAdmin', true)
+        wx.setStorageSync('isAdmin', e.detail.value)
     },
     deleteProfile() {
         var that = this

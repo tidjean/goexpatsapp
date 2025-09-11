@@ -7,7 +7,6 @@ Component({
             type: Object,
             value: {},
             observer: function (newVal, oldVal) {
-                console.log('DateField value changed:', newVal);
                 this.setData({
                     dateData: newVal || {}
                 });
@@ -38,7 +37,6 @@ Component({
             type: Object,
             value: {},
             observer: function (newVal, oldVal) {
-                console.log('DateField s object changed:', newVal);
                 this.updateDisplayValues();
             }
         }
@@ -175,12 +173,10 @@ Component({
 
         // Confirmer la sélection de date du calendrier
         onConfirmCalendar(e: any) {
-            console.log('onConfirmCalendar called with:', e.detail);
             const selectedDate = e.detail;
             const dateData = { ...this.data.dateData };
             const s = this.data.s as any; // Utiliser any pour éviter les erreurs de type
             const eventType = s.jr_multidayevent || 'single';
-            console.log('Event type:', eventType, 'Selected date:', selectedDate);
 
             function parseDate(d: any) {
                 const d1 = new Date(d)
@@ -246,7 +242,6 @@ Component({
                     showCalendar: false
                 });
 
-                console.log('Date data updated:', dateData);
                 this.updateDisplayValues();
                 this.triggerChange();
             }
@@ -287,13 +282,11 @@ Component({
                 }
             };
             
-            console.log('Triggering change event with:', eventData);
             this.triggerEvent('change', eventData);
         }
     },
 
     ready() {
-        console.log('DateField ready, initializing calendar type');
         this.updateDisplayValues();
     }
 });

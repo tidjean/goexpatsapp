@@ -150,7 +150,6 @@
             </view>
             <!-- FEED -->
             <view wx:for="{{feed}}" wx:key="id" wx:for-item="f">
-                {{f.ctype}}
                 <place index wx:if="{{f.ctype == 'places'}}" art="{{f}}"></place>
                 <classified index wx:elif="{{f.ctype == 'classifieds'}}" art="{{f}}"></classified>
                 <art index wx:elif="{{f.ctype == 'articles'}}" art="{{f}}"></art>

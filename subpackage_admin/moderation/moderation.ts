@@ -92,10 +92,10 @@ Page({
             that.getModeration()
         })
     },
-    approvedMedia(e) {
+    approved(e) {
         var that = this
         var id = e.currentTarget.dataset.mid
-        mediaService.approvedMedia(id, function () {
+        mediaService.approved(id, function () {
             that.getModeration()
         })
     },

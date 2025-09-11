@@ -75,7 +75,6 @@ Component({
                 sourceType: ['album', 'camera'],
                 success: function(res) {
                     const files = res.tempFiles;
-                    console.log('Photos sélectionnées:', files);
                     
                     if (that.properties.autoUpload) {
                         that.uploadPhotos(files);
@@ -93,7 +92,6 @@ Component({
                     }
                 },
                 fail: function(error) {
-                    console.error('Erreur lors de la sélection des photos:', error);
                     wx.showToast({
                         title: 'Erreur lors de la sélection',
                         icon: 'error'
@@ -133,7 +131,6 @@ Component({
                 filePaths, // array des chemins de fichiers
                 0, // index de départ
                 function() {
-                    console.log('Photos uploadées avec succès');
                    
                     // Les nouvelles photos seront récupérées via l'observer ou un événement parent
                     that.setData({ 
@@ -183,7 +180,6 @@ Component({
                 content: 'Voulez-vous supprimer cette photo ?',
                 success: function(res) {
                     if (res.confirm) {
-                        console.log(media.isTemp, !media.id);
                         if (media.isTemp || !media.id) {
                             // Photo temporaire, juste la supprimer de la liste
                             that.removeMediaAtIndex(index);
@@ -219,7 +215,6 @@ Component({
             const that = this;
             
             if (!media.id) {
-                console.error('Pas d\'ID pour supprimer le média');
                 that.removeMediaAtIndex(index);
                 return;
             }
@@ -241,15 +236,11 @@ Component({
             const listingId = this.data.currentListingId;
             const reviewId = this.data.currentReviewId;
             
-            console.log('getMediaList called with listingId:', listingId, 'reviewId:', reviewId);
-            
             if (!listingId || listingId <= 0) {
-                console.log('Invalid listing ID, skipping media list fetch');
                 return;
             }
             
             mediaService.getMediaList(listingId, reviewId, function(mediaList) {
-                console.log('Liste des médias récupérée:', mediaList);
                 const medias = mediaList || [];
                 that.setData({
                     currentMedias: medias
@@ -259,11 +250,8 @@ Component({
         }
     },
     ready() {
-        console.log('PhotoField ready, listingId:', this.data.currentListingId, 'reviewId:', this.data.currentReviewId);
         if (this.data.currentListingId > 0) {
             this.getMediaList();
-        } else {
-            console.log('No listing ID, skipping getMediaList');
         }
     }
 });

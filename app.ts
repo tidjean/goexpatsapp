@@ -81,9 +81,7 @@ App<IAppOption>({
         this.globalData.askUserFirst = true
 
         // Initialize user service to check session and load user data
-        userService.userService.initialize().then(() => {
-            console.log('=== USER SERVICE INITIALIZATION COMPLETED ===');
-        }).catch((error) => {
+        userService.userService.initialize().catch((error) => {
             console.error('=== FAILED TO INITIALIZE USER SERVICE ===', error);
         });
 
@@ -211,23 +209,10 @@ App<IAppOption>({
         // Vérifier si c'est un appel user/get (authentification)
         const isUserGetCall = data.url.includes('object=user') && data.url.includes('action=get');
         
-        // Debug log pour voir les appels API
-        if (isUserGetCall) {
-            console.log('=== USER GET API CALL DETECTED ===', data.url);
-        }
-        
         // Debug log pour voir l'état de userReady
-        console.log('=== API CALL CHECK ===', {
-            url: data.url,
-            userReady: app.globalData.userReady,
-            noUser: noUser,
-            isUserGetCall: isUserGetCall,
-            isLanguageCall: data.url.includes('content/getLanguage')
-        });
         
         // Vérifier si l'utilisateur est prêt (sauf pour les appels qui n'en ont pas besoin)
         if (!app.globalData.userReady && !noUser && !data.url.includes('content/getLanguage') && !isUserGetCall) {
-            console.log('=== API CALL QUEUED (userReady=false) ===', data.url);
             // Ajouter à la queue au lieu d'exécuter immédiatement
             if (!app.globalData.apiQueue) {
                 app.globalData.apiQueue = [];

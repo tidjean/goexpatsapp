@@ -4,7 +4,6 @@ import * as placeService from '../../services/placeService';
 import * as classifiedService from '../../services/classifiedService';
 import * as reviewService from '../../services/reviewService';
 import * as articleService from '../../services/articleService';
-import * as mediaService from '../../services/mediaService';
 
 const app = getApp<IAppOption>()
 const l = require('../../services/languageService.js')
@@ -1478,27 +1477,27 @@ Page({
                             fields = [
                                 {
                                     field: 'title',
-                                    title: that.data.ln.ADDLISTING_TITLE,
+                                    title: 'ADDLISTING_TITLE',
                                     mandatory: true
                                 },
                                 {
                                     field: 'introtext',
-                                    title: that.data.ln.ADDLISTING_DESCRIPTION,
+                                    title: 'ADDLISTING_DESCRIPTION',
                                     mandatory: true,
                                 },
                                 {
                                     field: 'photo',
-                                    title: that.data.ln.ADDLISTING_PHOTO,
+                                    title: 'ADDLISTING_PHOTO',
                                     mandatory: false,
                                 },
                                 {
                                     field: 'tags',
-                                    title: that.data.ln.ADDLISTING_BULLE_TAGS,
+                                    title: 'ADDLISTING_BULLE_TAGS',
                                     mandatory: false,
                                 },
                                 {
                                     field: 'location',
-                                    title: that.data.ln.ADDLISTING_BULLE_LOCATION,
+                                    title: 'ADDLISTING_BULLE_LOCATION',
                                     mandatory: false,
                                 }
                             ]
@@ -1522,32 +1521,32 @@ Page({
                             fields = [
                                 {
                                     field: 'title',
-                                    title: that.data.ln.ADDLISTING_TITLE,
+                                    title: 'ADDLISTING_TITLE',
                                     mandatory: true
                                 },
                                 {
                                     field: 'introtext',
-                                    title: that.data.ln.ADDLISTING_DESCRIPTION,
+                                    title: 'ADDLISTING_DESCRIPTION',
                                     mandatory: true,
                                 },
                                 {
                                     field: 'eventplace',
-                                    title: that.data.ln.ADDLISTING_EVENT_LOCATION,
+                                    title: 'ADDLISTING_EVENT_LOCATION',
                                     mandatory: false,
                                 },
                                 {
                                     field: 'eventtype',
-                                    title: that.data.ln.ADDLISTING_EVENT_TYPE,
+                                    title: 'ADDLISTING_EVENT_TYPE',
                                     mandatory: false,
                                 },
                                 {
                                     field: 'dates',
-                                    title: that.data.ln.ADDLISTING_EVENT_DATES,
+                                    title: 'ADDLISTING_EVENT_DATES',
                                     mandatory: false,
                                 },
                                 {
                                     field: 'photo',
-                                    title: that.data.ln.ADDLISTING_PHOTO,
+                                    title: 'ADDLISTING_PHOTO',
                                     mandatory: false,
                                 },
                             ]
@@ -1561,22 +1560,22 @@ Page({
                             fields = [
                                 {
                                     field: 'title',
-                                    title: that.data.ln.ADDLISTING_TITLE,
+                                    title: 'ADDLISTING_TITLE',
                                     mandatory: true
                                 },
                                 {
                                     field: 'introtext',
-                                    title: that.data.ln.ADDLISTING_DESCRIPTION,
+                                    title: 'ADDLISTING_DESCRIPTION',
                                     mandatory: true,
                                 },
                                 {
                                     field: 'photo',
-                                    title: that.data.ln.ADDLISTING_PHOTO,
+                                    title: 'ADDLISTING_PHOTO',
                                     mandatory: false,
                                 },
                                 {
                                     field: 'classifiedtype',
-                                    title: that.data.ln.ADDLISTING_BULLE_CLASSIFIED_TYPE,
+                                    title: 'ADDLISTING_BULLE_CLASSIFIED_TYPE',
                                     mandatory: false,
                                 }
                             ]
@@ -1590,27 +1589,27 @@ Page({
                             fields = [
                                 {
                                     field: 'title',
-                                    title: that.data.ln.ADDLISTING_TITLE,
+                                    title: 'ADDLISTING_TITLE',
                                     mandatory: true
                                 },
                                 {
                                     field: 'introtext',
-                                    title: that.data.ln.ADDLISTING_DESCRIPTION,
+                                    title: 'ADDLISTING_DESCRIPTION',
                                     mandatory: true,
                                 },
                                 {
                                     field: 'photo',
-                                    title: that.data.ln.ADDLISTING_PHOTO,
+                                    title: 'ADDLISTING_PHOTO',
                                     mandatory: false,
                                 },
                                 {
                                     field: 'selltype',
-                                    title: that.data.ln.ADDLISTING_BULLE_CLASSIFIED_TYPE,
+                                    title: 'ADDLISTING_BULLE_CLASSIFIED_TYPE',
                                     mandatory: false,
                                 },
                                 {
                                     field: 'price',
-                                    title: that.data.ln.ADDLISTING_PRICE,
+                                    title: 'ADDLISTING_PRICE',
                                     mandatory: false,
                                 }
                             ]
@@ -1629,22 +1628,22 @@ Page({
                             fields = [
                                 {
                                     field: 'title',
-                                    title: that.data.ln.ADDLISTING_TITLE,
+                                    title: 'ADDLISTING_TITLE',
                                     mandatory: true
                                 },
                                 {
                                     field: 'introtext',
-                                    title: that.data.ln.ADDLISTING_DESCRIPTION,
+                                    title: 'ADDLISTING_DESCRIPTION',
                                     mandatory: true,
                                 },
                                 {
                                     field: 'photo',
-                                    title: that.data.ln.ADDLISTING_PHOTO,
+                                    title: 'ADDLISTING_PHOTO',
                                     mandatory: false,
                                 },
                                 {
                                     field: 'tags',
-                                    title: that.data.ln.ADDLISTING_ARTICLE_MAIN_CATEGORIES,
+                                    title: 'ADDLISTING_ARTICLE_MAIN_CATEGORIES',
                                     mandatory: true,
                                 }
                             ]
