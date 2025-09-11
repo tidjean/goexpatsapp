@@ -92,7 +92,36 @@ Component({
             console.log('Privacy contract requested') // This API may not be available in all versions
             console.log('Privacy contract requested')
         },
+        getUserInfo(e) {
+            // 不推荐使用getUserInfo获取用户信息，预计自2021年4月13日起，getUserInfo将不再弹出弹窗，并直接返回匿名的用户个人信息
+            this.setData({
+                userInfo: e.detail.userInfo,
+                hasUserInfo: true
+            })
+            wx.authorize({
+                scope: 'scope.userInfo',
+                success: function () {
+                    // Maintenant essayez wx.login()
+                    console.log('Authorization granted, proceeding to login');
+                    this.createProfile();
+                },
+                fail: function () {
+                    // L'utilisateur a refusé, guidez-le
+                    wx.showModal({
+                        title: 'Autorisation requise',
+                        content: 'Veuillez autoriser l\'accès pour continuer',
+                        success: function (res) {
+                            if (res.confirm) {
+                                wx.openSetting(); // Ouvre les paramètres
+                            }
+                        }
+                    });
+                }
+            });
+            console.log('User info obtained:', e.detail.userInfo);
+        },
         createProfile() {
+
             var that = this
             if (that.data.accept == false) {
                 app.showModal({
@@ -122,9 +151,9 @@ Component({
                         code
                     }
                     userService.createAccount(d)
-                    that.setData({
-                        step: 2
-                    })
+                    // that.setData({
+                    //     step: 2
+                    // })
                     app.loading(false)
                 }
             }

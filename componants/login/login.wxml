@@ -20,6 +20,10 @@
                 <!-- <image src="/pictures/buttons/login.svg" class="authorize" bindtap="createProfile" /> -->
                 <button lang="en"
                     class="margin-top avatar-wrapper cu-btn round {{accept? 'bg-blue':'bg-gray'}} cuIcon-camera"
+                    b open-type="getUserInfo" bindgetuserinfo="getUserInfo">
+                    <ln key="LOGIN_LOGIN"></ln>
+                </button><button lang="en"
+                    class="margin-top avatar-wrapper cu-btn round {{accept? 'bg-blue':'bg-gray'}} cuIcon-camera"
                     bindtap="createProfile">
                     <ln key="LOGIN_LOGIN"></ln>
                 </button>

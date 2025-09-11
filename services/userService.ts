@@ -224,7 +224,8 @@ export class UserService {
 						reject(new Error('No WeChat code received'));
 					}
 				},
-				fail: reject
+				fail: reject,
+				complete:(res ) => console.log('WeChat login process completed!!!', res)
 			});
 		});
 	}
@@ -376,11 +377,12 @@ export class UserService {
 	 * Crée un utilisateur anonyme
 	 */
 	private createAnonymousUser(): void {
+		const app = getApp<IAppOption>();
 		const anonymousUser: UserProfile = {
 			id: '',
 			openid: '',
 			nickname: 'anonymous',
-			avatar: '',
+			avatar: app.globalData.mediasUrl + 'profile/anonymous.png',
 			city: '',
 			language: 'fr',
 			account: 'noregistered',
@@ -869,17 +871,28 @@ export class UserService {
 	/**
 	 * Create a new account
 	 */
-	createAccount(userData: any): void {
+	async createAccount(userData: any): Promise<void> {
 		try {
+			// Get WeChat code for authentication
+			const wechatCode = await this.getWeChatCode();
+			
+			// Include WeChat code in user data
+			const accountData = {
+				...userData,
+				code: wechatCode
+			};
 			const app = getApp<IAppOption>();
 			app.callApi({
-				url: 'user/createAccount',
+				url: '?object=user&action=create',
 				method: 'POST',
-				data: userData,
+				data: accountData,
 				success: (res: any) => {
-					if (res.data.success) {
+					console.log('Account creation response:', res);
+					if (res.data?.success !== false) {
 						// Refresh user data after account creation
 						this.refreshUser();
+					} else {
+						console.error('Account creation failed on server:', res.data);
 					}
 				},
 				fail: (error) => {
@@ -1011,8 +1024,8 @@ export function getUserAsync(): UserProfile | null {
 	return userService.getUserAsync();
 }
 
-export function createAccount(userData: any): void {
-	userService.createAccount(userData);
+export async function createAccount(userData: any): Promise<void> {
+	return userService.createAccount(userData);
 }
 
 export function isMikeFriend(callback: (isFriend: boolean) => void): void {
