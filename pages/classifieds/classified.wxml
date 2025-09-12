@@ -172,7 +172,7 @@
                     <ln class="text-sm" key="COMMON_MANAGE"></ln>
                 </button>
                 <button class="cu-btn round lines-red" bindtap="sold"
-                    wx:if="{{classified.sold != 1}}">
+                    wx:if="{{classified.sold != null && classified.sold != 1}}">
                     <text class="cuIcon-pay"></text>
                     <ln class="text-sm" key="CLASSIFIED_SOLD"></ln>
                 </button>

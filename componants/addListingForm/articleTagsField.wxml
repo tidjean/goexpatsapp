@@ -1,23 +1,15 @@
 <view class="article-tags-container">
-    <view class="title">
-        <ln key="ADDLISTING_ARTICLE_MAIN_CATEGORIES"></ln>
-    </view>
     <view class="tags-list">
-        <view 
-            class="tag-item {{selectedTag == tag.tag ? 'selected' : ''}}" 
-            wx:for="{{tags}}" 
-            wx:key="id" 
-            wx:for-item="tag"
-            data-tag="{{tag.tag}}"
-            bindtap="selectTag"
-        >
-            <radio 
-                checked="{{selectedTag == tag.tag}}" 
-                color="#007AFF"
-                data-tag="{{tag.tag}}"
-                bindtap="selectTag"
-            />
-            <text class="tag-name">{{tag.name}}</text>
-        </view>
+        <radio-group class="block" bindchange="onMainTagChange">
+            <view class="cu-list menu text-left">
+                <view class="cu-item" wx:for="{{tags}}" wx:key="*this">
+                    <label class="flex justify-between align-center flex-sub">
+                        <view class="flex-sub">{{item.text}}</view>
+                        <radio class="round blue" value="{{item.value}}" checked="{{item.checked}}" color="#007AFF">
+                        </radio>
+                    </label>
+                </view>
+            </view>
+        </radio-group>
     </view>
 </view>

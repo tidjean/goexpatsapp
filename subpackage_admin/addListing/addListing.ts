@@ -3,7 +3,6 @@ import * as listingService from '../../services/listingService';
 import * as placeService from '../../services/placeService';
 import * as classifiedService from '../../services/classifiedService';
 import * as reviewService from '../../services/reviewService';
-import * as articleService from '../../services/articleService';
 
 const app = getApp<IAppOption>()
 const l = require('../../services/languageService.js')
@@ -44,6 +43,8 @@ Page({
         showPinModal: false,
         stepModal: 0,
         subTags: Array<any>(),
+        tagsArticle: Array<any>(),
+        tagsArticleValue: '', // Pour synchroniser les composants article tags
         type: '',
         user: <User>{},
         delivery: false,
@@ -195,21 +196,12 @@ Page({
         }
     },
     changeDesc(e: any) {
-        // Support pour les événements des composants personnalisés
         if (e.detail && e.detail.field) {
             this.data.s[e.detail.field] = e.detail.value
         } else {
-            // Support pour les événements WeChat standards
             this.data.s.introtext = e.detail.value
         }
 
-        // Travailler directement avec this.data.s - pas de storage nécessaire
-
-        // SOLUTION DRASTIQUE : Ne plus synchroniser automatiquement
-        // Laisser les composants désynchronisés temporairement pour préserver le curseur
-        // La synchronisation se fera seulement quand l'utilisateur change de composant
-
-        // Mettre à jour SEULEMENT les données, sans toucher aux éditeurs
         this.setData({
             s: this.data.s,
         })
@@ -312,16 +304,13 @@ Page({
         });
     },
     inputChange(e: any) {
-        // Travailler directement avec this.data.s
         let field: string
         let value: any
 
-        // Support pour les événements des composants personnalisés
         if (e.detail && e.detail.field) {
             field = e.detail.field
             value = e.detail.value
         } else {
-            // Support pour les événements WeChat standards
             field = e.currentTarget.dataset.field
             value = e.detail.value
         }
@@ -469,9 +458,9 @@ Page({
         classifiedService.getClassifiedType(types => {
             var s = wx.getStorageSync('dataPost')
 
-            if (typeof s.jr_typeclas != 'undefined') {
+            if (typeof s.jr_typeclas != 'undefined' && s.jr_typeclas !== '') {
                 for (var i = 0; i < types.length; i++) {
-                    if (s.jr_typeclas.includes(types[i].value)) {
+                    if (s.jr_typeclas === types[i].value) {
                         types[i].checked = true
                     }
                 }
@@ -483,10 +472,18 @@ Page({
             })
         })
     },
-    classifiedRadioChange(e: WechatMiniprogram.RadioGroupChange) {
+    classifiedRadioChange(e: any) {
         var that = this
         var s = wx.getStorageSync('dataPost')
-        s.jr_typeclas = e.detail.value;
+        
+        // Handle both RadioGroupChange and component change events
+        var value = e.detail.value;
+        if (e.detail.field === 'jr_typeclas') {
+            // Component change event
+            value = e.detail.value;
+        }
+        
+        s.jr_typeclas = value;
         if (s.jr_typeclas == 'second-hand-sales') {
             that.data.type = 'sell'
         }
@@ -730,7 +727,6 @@ Page({
     handleDisplayValueChange(e: any) {
         const data = e.detail;
         if (data && typeof data.value === 'string' && data.value !== this.data.mainTagsPlace) {
-            // DisplayValue change received
             this.setData({ 
                 mainTagsPlace: data.value
             });
@@ -740,7 +736,6 @@ Page({
     handleShowModalChange(e: any) {
         const data = e.detail;
         if (data && typeof data.value === 'boolean' && data.value !== this.data.displayMainTags) {
-            // ShowModal change received
             this.setData({ 
                 displayMainTags: data.value
             });
@@ -749,15 +744,10 @@ Page({
 
     handleLocationChange(e: any) {
         const data = e.detail;
-    // AddListing handleLocationChange called with data
         
         if (data && data.value) {
-            // Location change received
-            
-            // Fusionner les données de localisation directement dans this.data.s
             Object.assign(this.data.s, data.value);
 
-            // Si des coordonnées sont dans data.value.location, les extraire vers le niveau racine
             if (data.value.location && 
                 typeof data.value.location.jr_latitude === 'number' && 
                 typeof data.value.location.jr_longitude === 'number') {
@@ -765,9 +755,6 @@ Page({
                 this.data.s.jr_latitude = data.value.location.jr_latitude;
                 this.data.s.jr_longitude = data.value.location.jr_longitude;
                 
-                // Updated coordinates
-                
-                // Mettre à jour la carte avec les nouvelles coordonnées
                 this.setData({
                     map: {
                         lat: this.data.s.jr_latitude,
@@ -777,11 +764,9 @@ Page({
                 });
             }
 
-            // Final s object after location change
             this.setData({ s: this.data.s });
             this.syncToStorage();
 
-            // Synchroniser les composants de la page principale si on n'est pas en modal
             if (!this.data.displayModalForm) {
                 this.syncMainPageComponents();
             }
@@ -792,7 +777,6 @@ Page({
     handleMapChange(e: any) {
         const data = e.detail;
         if (data && data.value && JSON.stringify(data.value) !== JSON.stringify(this.data.map)) {
-            // Map change received
             this.setData({ 
                 map: data.value
             });
@@ -803,7 +787,6 @@ Page({
     handleShowMapChange(e: any) {
         const data = e.detail;
         if (data && typeof data.value === 'boolean' && data.value !== this.data.showMap) {
-            // ShowMap change received
             this.setData({ 
                 showMap: data.value
             });
@@ -814,7 +797,6 @@ Page({
     handleDeliveryChange(e: any) {
         const data = e.detail;
         if (data && typeof data.value === 'boolean' && data.value !== this.data.delivery) {
-            // Delivery change received
             this.setData({ 
                 delivery: data.value
             });
@@ -825,7 +807,6 @@ Page({
     handlePhysicalStoreChange(e: any) {
         const data = e.detail;
         if (data && typeof data.value === 'boolean' && data.value !== this.data.physicalStore) {
-            // Physical store change received
             this.setData({ 
                 physicalStore: data.value
             });
@@ -835,7 +816,6 @@ Page({
     handleMediaChange(e: any) {
         const data = e.detail;
         if (data && data.value) {
-            // Mettre à jour les médias
             this.setData({
                 medias: data.value
             });
@@ -846,16 +826,63 @@ Page({
     handleArticleTagsChange(e: any) {
         const data = e.detail;
         if (data && typeof data.value !== 'undefined') {
-            // Article tags change received
             this.data.s.tag = data.value;
+            this.setData({
+                s: this.data.s
+            });
             this.syncToStorage();
+            this.syncArticleTagsValue();
         }
+    },
+
+    // Méthode utilitaire pour synchroniser tagsArticleValue
+    syncArticleTagsValue() {
+        if (this.data.s && this.data.s.tag) {
+            const updatedTagsArticle = this.data.tagsArticle.map((tag: any) => ({
+                ...tag,
+                checked: tag.value === this.data.s.tag
+            }));
+
+            this.setData({
+                tagsArticleValue: this.data.s.tag,
+                tagsArticle: updatedTagsArticle
+            });
+        } else {
+            const updatedTagsArticle = this.data.tagsArticle.map((tag: any) => ({
+                ...tag,
+                checked: false
+            }));
+
+            this.setData({
+                tagsArticleValue: '',
+                tagsArticle: updatedTagsArticle
+            });
+        }
+    },
+
+    // Charger les tags d'article depuis l'API
+    loadArticleTags() {
+        const articleService = require('../../services/articleService');
+        articleService.getMainTags((tags: any) => {
+            const adaptedTags = tags.map((tag: any) => {
+                return {
+                    text: tag.text,
+                    value: tag.tag || tag.value || tag.id,
+                    checked: false
+                };
+            });
+
+            this.setData({
+                tagsArticle: adaptedTags
+            });
+
+            this.syncArticleTagsValue();
+        });
     },
 
     handleReferenceChange(e: any) {
         const data = e.detail;
         if (data && typeof data.value !== 'undefined') {
-            // Reference change received
             (this.data.s as ArticleDef).reference = data.value;
             this.syncToStorage();
         }
@@ -864,56 +891,39 @@ Page({
     handleReadmoreChange(e: any) {
         const data = e.detail;
         if (data && typeof data.value !== 'undefined') {
-            // Readmore change received
             (this.data.s as ArticleDef).readmoreWechat = data.value;
             this.syncToStorage();
         }
     },
 
     handleGetReference(e: any) {
-    // Get reference requested
         this.getReference();
     },
 
     // Event-specific handlers
     handleEventPlaceChange(e: any) {
         const data = e.detail;
-    // AddListing handleEventPlaceChange called with data
         
         if (data && typeof data.value !== 'undefined') {
-            // Event place change received
-            
-            // Store the place reference (for display purposes)
             (this.data.s as EventDef).ref = data.value;
             
-            // Set jr_eventlocation to the place ID (required by API)
             if (data.value && data.value.id) {
                 (this.data.s as EventDef).jr_eventlocation = data.value.id;
-                // Set jr_eventlocation
             }
             
-            // Extract location data if the selected place has location information
             if (data.value && data.value.location) {
                 const location = data.value.location;
-                // Extracting location data
                 
-                // Update latitude and longitude if available
                 if (typeof location.jr_latitude === 'number' && typeof location.jr_longitude === 'number') {
-                    // API expects $_POST['location']['jr_latitude'] and $_POST['location']['jr_longitude']
                     if (!(this.data.s as EventDef).location) {
                         (this.data.s as EventDef).location = {} as LocationDef;
                     }
                     (this.data.s as EventDef).location.jr_latitude = location.jr_latitude;
                     (this.data.s as EventDef).location.jr_longitude = location.jr_longitude;
                     
-                    // Also set individual fields as fallback for API compatibility
                     (this.data.s as EventDef).jr_latitude = location.jr_latitude;
                     (this.data.s as EventDef).jr_longitude = location.jr_longitude;
                     
-                    // Updated event coordinates in s.location
-                    // Updated s.location object
-                    
-                    // Mettre à jour aussi l'objet map pour l'affichage de la carte
                     this.setData({
                         map: {
                             lat: location.jr_latitude,
@@ -921,10 +931,8 @@ Page({
                             scale: 18
                         }
                     });
-                    // Updated map object
                 }
                 
-                // Update address information if available
                 if (location.jr_localaddress) {
                     (this.data.s as EventDef).jr_localaddress = location.jr_localaddress;
                 }
@@ -932,7 +940,6 @@ Page({
                     (this.data.s as EventDef).jr_englishaddress = location.jr_englishaddress;
                 }
                 
-                // Copy additional location properties if they exist
                 if (location.name) {
                     (this.data.s as EventDef).location.name = location.name;
                 }
@@ -941,8 +948,8 @@ Page({
                 }
             }
             
-            this.setData({ s: this.data.s }); // Update local state
-            this.syncToStorage(); // Sync to storage
+            this.setData({ s: this.data.s });
+            this.syncToStorage();
         }
     },
 
@@ -950,7 +957,7 @@ Page({
         const data = e.detail;
         if (data && typeof data.value !== 'undefined') {
             (this.data.s as EventDef).jr_multidayevent = data.value;
-            this.setData({ s: this.data.s }); // Ajouter setData pour mettre à jour l'affichage
+            this.setData({ s: this.data.s });
             this.syncToStorage();
         }
     },
@@ -1163,14 +1170,26 @@ Page({
             s.title = data.title
             s.introtext = data.introtext
             that.data.medias = [data.image as never]
+            
+            if (!s.medias) {
+                s.medias = [];
+            }
             s.medias[0] = data.image
+            
+            that.data.s.title = s.title
+            that.data.s.introtext = s.introtext
+            that.data.s.medias = s.medias
+            
             that.setData({
-                s,
-                medias: [data.image as never]
+                s: that.data.s,
+                medias: [data.image as never],
+                refreshKey: Date.now()
             })
-            that.editorCtx.setContents({
-                html: s.introtext
+            
+            wx.nextTick(() => {
+                that.syncIntrotextComponents();
             })
+            
             wx.setStorageSync('dataPost', s)
         })
     },
@@ -1192,14 +1211,26 @@ Page({
             s.title = data.title
             s.introtext = data.introtext
             that.data.medias = [data.image as never]
+            
+            if (!s.medias) {
+                s.medias = [];
+            }
             s.medias[0] = data.image
+            
+            that.data.s.title = s.title
+            that.data.s.introtext = s.introtext
+            that.data.s.medias = s.medias
+            
             that.setData({
-                s,
-                medias: [data.image as never]
+                s: that.data.s,
+                medias: [data.image as never],
+                refreshKey: Date.now()
             })
-            that.editorCtx.setContents({
-                html: s.introtext
+            
+            wx.nextTick(() => {
+                that.syncIntrotextComponents();
             })
+            
             wx.setStorageSync('dataPost', s)
         })
     },
@@ -1276,14 +1307,6 @@ Page({
         var api = wx.getStorageSync('api')
         app.onLoad()
 
-        if (options.type == 'article') {
-            articleService.getMainTags((tags: any) => {
-                that.setData({
-                    tagsArticle: tags
-                })
-            })
-        }
-
         userService.getUser(function (user) {
             var lat
             var long
@@ -1347,6 +1370,7 @@ Page({
                         success: (res: resGoexpatsApi) => {
                             if (res.data.success == true) {
                                 var s = res.data.obj
+                                if (!s.id && options.id) s.id = Number(options.id)
                                 that.setData({
                                     type: s.type,
                                     isNew: false,
@@ -1424,18 +1448,7 @@ Page({
                                         })
                                     }
                                     //} else if (typeof options != 'undefined' && (options.type == 'event' || that.data.type == 'event')) {
-                                } else if (typeof options !== 'undefined' && (options.type === 'article' || that.data.type === 'article')) {
-                                    articleService.getMainTags(tags => {
-                                        tags.forEach((t: any, i: number) => {
-                                            if (t.value === s.tag) {
-                                                tags[i].checked = true;
-                                            }
-                                        });
-                                        that.setData({
-                                            tagsArticle: tags
-                                        });
-                                    });
-                                }
+                                } 
                                 that.setData({
                                     s,
                                     edit: true,
@@ -1642,11 +1655,13 @@ Page({
                                     mandatory: false,
                                 },
                                 {
-                                    field: 'tags',
+                                    field: 'tagsArticle',
                                     title: 'ADDLISTING_ARTICLE_MAIN_CATEGORIES',
-                                    mandatory: true,
+                                    mandatory: false,
                                 }
                             ]
+                            // Charger les tags d'article
+                            that.loadArticleTags();
                             break;
                         default:
                             s = {} as EventDef | PlaceDef | ClassifiedDef | ReviewDef | ArticleDef;
@@ -1706,6 +1721,8 @@ Page({
             this.setData({
                 s: storedData
             });
+            // Synchroniser les composants article tags
+            this.syncArticleTagsValue();
         }
         
         if (storedMedias.length > 0) {
@@ -1966,5 +1983,15 @@ Page({
                 refreshKey: Date.now() // Timestamp pour forcer le refresh
             });
         }, 50);
+    },
+
+    // Initialize editor context when editor is ready
+    onEditorReady() {
+        const that = this;
+        this.createSelectorQuery().select('#editor').context(function (res) {
+            if (res && res.context) {
+                that.editorCtx = res.context;
+            }
+        }).exec();
     },
 })

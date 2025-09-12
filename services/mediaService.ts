@@ -86,20 +86,22 @@ export class MediaService {
 
 				const api = wx.getStorageSync('api') || { api: 'none' };
 
+				const formData = {
+					lid: lid.toString(),
+					rid: rid.toString(),
+					type: type,
+					mediaType: mediaType,
+					code: userData.wechatId,
+					session: app.globalData.session,
+					api: api.api
+				};
+
 				// Upload du média
 				wx.uploadFile({
 					url: app.globalData.urlApi + 'media/add',
 					filePath: filePath,
 					name: 'media',
-					formData: {
-						lid: lid.toString(),
-						rid: rid.toString(),
-						type: type,
-						mediaType: mediaType,
-						code: userData.wechatId,
-						session: app.globalData.session,
-						api: api.api
-					},
+					formData: formData,
 					success: (res) => {
 						try {
 							const data = JSON.parse(res.data);

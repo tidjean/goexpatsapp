@@ -1021,3 +1021,11 @@ export function onUserChange(callback: (user: UserProfile | null) => void): () =
 export function forceUserReady(): void {
 	return userService.forceUserReady();
 }
+
+export function getContent(id: number, fnExec = function (_r: any) { }): void {
+	userService.getContent(id, fnExec);
+}
+
+export function isFellowingOfficialAccountPlus(fnExec: (_r: any) => void): void {
+	userService.isFellowingOfficialAccountPlus(fnExec);
+}
