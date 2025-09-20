@@ -165,7 +165,7 @@ Page({
         var q = wx.createSelectorQuery()
         q.select('#desc').boundingClientRect()
         q.exec((restRect) => {
-            if (restRect != null && restRect.length > 0) {
+            if (restRect != null && restRect.length > 0 && restRect[0]) {
                 var h = restRect[0].height
                 if (h > 800) {
                     that.setData({
@@ -235,19 +235,23 @@ Page({
         var q = wx.createSelectorQuery()
         q.select('.sticky').boundingClientRect()
         q.exec((restRect) => {
-            that.setData({
-                sticky: (restRect[0].top <= 0) ? true : false
-            })
-
-            if (restRect[0].top <= 0) {
-                //sticky
-                var q = wx.createSelectorQuery()
-                q.select('.stickyDiv').boundingClientRect()
-                q.exec((restRect) => {
-                    that.setData({
-                        stickyHeight: restRect[0].height
-                    })
+            if (restRect[0]) {
+                that.setData({
+                    sticky: (restRect[0].top <= 0) ? true : false
                 })
+
+                if (restRect[0].top <= 0) {
+                    //sticky
+                    var q = wx.createSelectorQuery()
+                    q.select('.stickyDiv').boundingClientRect()
+                    q.exec((restRect) => {
+                        if (restRect[0]) {
+                            that.setData({
+                                stickyHeight: restRect[0].height
+                            })
+                        }
+                    })
+                }
             }
         })
     },

@@ -89,7 +89,7 @@ Page({
         var that = this
         var s = wx.getStorageSync('dataPost')
         articleService.getAllTags(tags => {
-            if (typeof s.id != 'undefined') {
+            if (typeof s.id != 'undefined' && s.tags && Array.isArray(s.tags)) {
                 tags.forEach((tag, i) => {
                     if (s.tags.indexOf(tag.value) !== -1) {
                         tags[i].checked = true
