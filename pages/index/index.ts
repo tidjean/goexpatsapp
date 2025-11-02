@@ -34,7 +34,8 @@ Page({
 		hasUserInfo: false,
 		canIUse: wx.canIUse('button.open-type.getUserInfo'),
 		listings: [],
-		feed: [],
+			feed: [],
+			events: [],
 		loading: false,
 		showLoading: false,
 		cities: [],
@@ -296,6 +297,24 @@ Page({
 					loading: false,
 					showLoading: false 
 				});
+			}
+		});
+
+		// Also load the events feed (legacy feed/get2)
+		app.callApi({
+			url: 'feed/get2',
+			success(res: any) {
+				try {
+					const events = res.data.obj || res.data || [];
+					that.setData({ events: Array.isArray(events) ? events : [] });
+				} catch (error) {
+					console.error('[index] Error parsing events feed:', error);
+					that.setData({ events: [] });
+				}
+			},
+			fail(err: any) {
+				console.error('[index] Error loading events feed:', err);
+				that.setData({ events: [] });
 			}
 		});
 		
