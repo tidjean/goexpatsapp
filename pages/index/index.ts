@@ -1,7 +1,6 @@
 // GoExpats - Page d'accueil principale
 // Version restaurée avec toutes les fonctionnalités
 
-import { apiService } from '../../services/apiService';
 import { userService } from '../../services/userService';
 import * as promoService from '../../services/promoService';
 
@@ -176,61 +175,78 @@ Page({
 	},
 
 	async loadCities() {
-		try {
-			const response = await apiService.getCities();
-
-			// Vérifier la structure de la réponse de l'API
-			let citiesData = response;
-			if (response && response.success && response.obj) {
-				citiesData = response.obj;
-			} else if (response && Array.isArray(response)) {
-				citiesData = response;
-			} else {
-				// Si la réponse n'est pas dans le format attendu, utiliser des villes par défaut
-				citiesData = this.getDefaultCities();
+		const that = this;
+		const app = getApp<IAppOption>();
+		
+		// Use app.callApi to properly handle auth, tokens, and URL transformation
+		app.callApi({
+			url: 'city/getAll',
+			success(res: any) {
+				try {
+					// Response structure from backend: { success: true, obj: [...], pagination?: {...} }
+					let citiesData = res.data.obj || res.data || [];
+					
+					// Ensure citiesData is an array
+					if (!Array.isArray(citiesData)) {
+						throw new Error('Cities data is not an array');
+					}
+					
+					// Transform cities to match the expected format
+					const apps = citiesData.map((city: any) => ({
+						api: city.code || city.api,
+						name: city.name,
+						displayName: city.name,
+						official_account: city.name,
+						status: city.active !== false ? 1 : 0,
+						active: city.active !== false
+					}));
+					
+					that.setData({
+						cities: citiesData,
+						apps
+					});
+				} catch (error) {
+					console.error('[index] Error parsing cities:', error);
+					// Use default cities on parsing error
+					const defaultCities = that.getDefaultCities();
+					const apps = defaultCities.map((city: any) => ({
+						api: city.api,
+						name: city.name,
+						displayName: city.displayName,
+						official_account: city.displayName || city.name,
+						status: city.active ? 1 : 0,
+						active: city.active
+					}));
+					that.setData({
+						cities: defaultCities,
+						apps
+					});
+				}
+			},
+			fail(err: any) {
+				console.error('[index] Error loading cities:', err);
+				// Use default cities on API error
+				const defaultCities = that.getDefaultCities();
+				const apps = defaultCities.map((city: any) => ({
+					api: city.api,
+					name: city.name,
+					displayName: city.displayName,
+					official_account: city.displayName || city.name,
+					status: city.active ? 1 : 0,
+					active: city.active
+				}));
+				that.setData({
+					cities: defaultCities,
+					apps
+				});
 			}
-
-			// S'assurer que citiesData est un tableau
-			if (!Array.isArray(citiesData)) {
-				throw new Error('Cities data is not an array');
-			}
-
-			// Transformer les villes pour correspondre au format attendu par le WXML
-			const apps = citiesData.map((city: any) => ({
-				api: city.api,
-				name: city.name,
-				displayName: city.displayName,
-				official_account: city.displayName || city.name,
-				status: city.active ? 1 : 0,
-				active: city.active
-			}));
-
-			this.setData({
-				cities: citiesData,
-				apps
-			});
-		} catch (error) {
-			console.error('Error loading cities:', error);
-			// En cas d'erreur, utiliser des villes par défaut
-			const defaultCities = this.getDefaultCities();
-
-			const apps = defaultCities.map((city: any) => ({
-				api: city.api,
-				name: city.name,
-				displayName: city.displayName,
-				official_account: city.displayName || city.name,
-				status: city.active ? 1 : 0,
-				active: city.active
-			}));
-
-			this.setData({
-				cities: defaultCities,
-				apps
-			});
-		}
+		});
 	},
 
 	async loadData() {
+		const that = this;
+		const app = getApp<IAppOption>();
+		
 		this.setData({
 			loading: true,
 			showLoading: true,
@@ -238,32 +254,55 @@ Page({
 			hasMoreData: true
 		});
 
-		try {
-			const response = await apiService.getContentFeed(0, 20);
-			const responseEvent = await apiService.getEventFeed();
-			const listings = response.obj || response || [];
-			promoService.getAll(0, (r: any) => {
-				this.setData({ promos: r });
-			});
-
-			this.setData({
-				feed: listings,
-				events: responseEvent.obj || responseEvent || [],
-				currentPage: 0,
-				hasMoreData: listings.length >= 20
-			});
-		} catch (error) {
-			console.error('Error loading data:', error);
-			wx.showToast({
-				title: 'Erreur de chargement',
-				icon: 'none'
-			});
-		} finally {
-			this.setData({ 
-				loading: false,
-				showLoading: false 
-			});
-		}
+		// Use app.callApi to get feed data with proper auth and token handling
+		app.callApi({
+			url: 'feed/get?page=0&limit=20',
+			success(res: any) {
+				try {
+					const listings = res.data.obj || res.data || [];
+					
+					that.setData({
+						feed: Array.isArray(listings) ? listings : [],
+						currentPage: 0,
+						hasMoreData: Array.isArray(listings) && listings.length >= 20
+					});
+				} catch (error) {
+					console.error('[index] Error parsing feed:', error);
+					that.setData({
+						feed: [],
+						currentPage: 0,
+						hasMoreData: false
+					});
+					wx.showToast({
+						title: 'Erreur de chargement du feed',
+						icon: 'none'
+					});
+				}
+			},
+			fail(err: any) {
+				console.error('[index] Error loading feed:', err);
+				that.setData({
+					feed: [],
+					currentPage: 0,
+					hasMoreData: false
+				});
+				wx.showToast({
+					title: 'Erreur de chargement',
+					icon: 'none'
+				});
+			},
+			complete() {
+				that.setData({ 
+					loading: false,
+					showLoading: false 
+				});
+			}
+		});
+		
+		// Load promos separately if available
+		promoService.getAll(0, (r: any) => {
+			that.setData({ promos: r || [] });
+		});
 	},
 
 	async loadMoreData() {
@@ -271,33 +310,45 @@ Page({
 			return;
 		}
 
+		const that = this;
+		const app = getApp<IAppOption>();
+		
 		this.setData({ loadingMore: true });
 
-		try {
-			const nextPage = this.data.currentPage + 1;
-			const response = await apiService.getContentFeed(nextPage, 20);
-			const newListings = response.obj || response || [];
-
-			if (newListings.length > 0) {
-				const updatedFeed = [...this.data.feed, ...newListings];
-				this.setData({
-					feed: updatedFeed,
-					currentPage: nextPage,
-					hasMoreData: newListings.length >= 20
+		const nextPage = this.data.currentPage + 1;
+		app.callApi({
+			url: `feed/get?page=${nextPage}&limit=20`,
+			success(res: any) {
+				try {
+					const newListings = res.data.obj || res.data || [];
+					
+					if (Array.isArray(newListings) && newListings.length > 0) {
+						const updatedFeed = [...that.data.feed, ...newListings];
+						that.setData({
+							feed: updatedFeed,
+							currentPage: nextPage,
+							hasMoreData: newListings.length >= 20
+						});
+					} else {
+						that.setData({ hasMoreData: false });
+					}
+				} catch (error) {
+					console.error('[index] Error parsing more feed data:', error);
+					that.setData({ hasMoreData: false });
+				}
+			},
+			fail(err: any) {
+				console.error('[index] Error loading more data:', err);
+				wx.showToast({
+					title: 'Erreur de chargement',
+					icon: 'none',
+					duration: 2000
 				});
-			} else {
-				this.setData({ hasMoreData: false });
+			},
+			complete() {
+				that.setData({ loadingMore: false });
 			}
-		} catch (error) {
-			console.error('Error loading more data:', error);
-			wx.showToast({
-				title: 'Erreur de chargement',
-				icon: 'none',
-				duration: 2000
-			});
-		} finally {
-			this.setData({ loadingMore: false });
-		}
+		});
 	},
 
 	NoVisiting() {

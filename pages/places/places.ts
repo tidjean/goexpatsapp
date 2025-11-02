@@ -214,10 +214,19 @@ Page({
 		getApp<IAppOption>().loading()
 
 		user.getUser(function (userData) {
-			that.setData({
-				user: userData,
-				api: api.name
-			})
+			// Defensive: userData may be null if the user is anonymous or retrieval failed.
+			if (userData) {
+				that.setData({
+					user: userData,
+					api: api.name
+				})
+			} else {
+				// Provide a safe empty user object so the page can access properties without throwing.
+				that.setData({
+					user: {},
+					api: api.name
+				})
+			}
 		})
 
 		//get tags

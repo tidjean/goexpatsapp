@@ -1,14 +1,66 @@
-function getFileLn(app: IAppOption, fnExec = (_r: any) => { }) {
+function getFileLn(appOrFn?: IAppOption | null | undefined | ((...args: any[]) => void), fnExec = (_r: any) => { }) {
+	// Backwards-compatible API: callers may pass either (app, fn) or (fn)
+	let app: IAppOption | null | undefined = undefined
+	if (typeof appOrFn === 'function') {
+		// Called as getFileLn(fnExec)
+		fnExec = appOrFn as any
+		try {
+			app = (getApp as any)() as IAppOption
+		} catch (e) {
+			console.error('[languageService] getFileLn: unable to obtain app via getApp()', e)
+			app = undefined as any
+		}
+	} else {
+		app = appOrFn as IAppOption | null | undefined
+		// Allow callers to omit the app parameter; fall back to global getApp()
+		if (!app) {
+			try {
+				// getApp is provided by the WeChat runtime
+				// eslint-disable-next-line @typescript-eslint/no-explicit-any
+				app = (getApp as any)() as IAppOption;
+			} catch (e) {
+				console.error('[languageService] getFileLn: unable to obtain app via getApp()', e);
+				app = undefined as any;
+			}
+		}
+	}
+
 	var ln = wx.getStorageSync('language') || 'en'
-	app.callApi({
+
+	if (!app || typeof (app as any).callApi !== 'function') {
+		// If app.callApi is not available, fallback to direct wx.request
+		wx.request({
+			url: (app && app.globalData && app.globalData.urlApi ? app.globalData.urlApi : '') + 'content/getLanguage?ln=' + ln,
+			success(res: WechatMiniprogram.RequestSuccessCallbackResult) {
+				const data = typeof res.data === 'string' ? JSON.parse(res.data) : res.data;
+				wx.setStorageSync('ln', data.obj.translations || data.obj);
+				if (app && app.globalData) {
+					app.globalData.askLn = false;
+					app.globalData.askedLn = true;
+				}
+				fnExec(res);
+			},
+			fail(err) {
+				console.error('[languageService] getFileLn: wx.request failed', err);
+				fnExec(null);
+			}
+		});
+		return;
+	}
+
+	(app as any).callApi({
 		url: 'content/getLanguage?ln=' + ln,
 		success(res: resGoexpatsApi) {
 			// Store only the translations object, not the entire response
 			wx.setStorageSync('ln', res.data.obj.translations || res.data.obj)
-			app.globalData.askLn = false
-			app.globalData.askedLn = true
+			app!.globalData.askLn = false
+			app!.globalData.askedLn = true
 			fnExec(res)
 		},
+		fail(err: any) {
+			console.error('[languageService] getFileLn: app.callApi failed', err);
+			fnExec(null);
+		}
 	})
 }
 
