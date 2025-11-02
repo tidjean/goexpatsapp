@@ -69,8 +69,11 @@ export class UserService {
 	 * Initialise le service utilisateur
 	 */
 	async initialize(): Promise<void> {
+		console.log('🔵 [UserService] === DÉBUT INITIALISATION ===');
+		
 		// Prevent multiple initializations
 		if (this.initializationInProgress) {
+			console.log('🟡 [UserService] Initialisation déjà en cours, mise en attente');
 			return new Promise((resolve) => {
 				this.userReadyResolvers.push(resolve);
 			});
@@ -80,36 +83,48 @@ export class UserService {
 
 		try {
 			const cachedUser = this.getCachedUser();
+			console.log('📦 [UserService] Utilisateur en cache:', cachedUser ? {
+				nickname: cachedUser.nickname,
+				account: cachedUser.account,
+				uid: cachedUser.uid,
+				isTemp: cachedUser.nickname === this.TEMP_USER_MARKER
+			} : 'AUCUN');
 
 			// Always get WeChat code for authentication
 			const wechatCode = await this.getWeChatCode();
+			console.log('🔑 [UserService] Code WeChat obtenu:', wechatCode ? wechatCode.substring(0, 10) + '...' : 'AUCUN');
 
 			// If we have a valid cached user, use it immediately and set userReady = true
 			if (cachedUser && cachedUser.nickname !== this.TEMP_USER_MARKER && cachedUser.nickname !== 'anonymous') {
+				console.log('✅ [UserService] Utilisateur valide en cache, utilisation immédiate');
 				this.currentUser = cachedUser;
 				
 				// Set userReady to true immediately so other API calls can proceed
 				const app = getApp<IAppOption>();
 				if (app && app.globalData) {
 					app.globalData.userReady = true;
+					console.log('✅ [UserService] userReady = true (utilisateur en cache)');
 				}
 				
 				// Process any queued API calls immediately
 				this.processApiQueue();
 				
 				// Authenticate with server in background (don't await)
+				console.log('🔄 [UserService] Authentification en arrière-plan lancée');
 				this.authenticateUserInBackground(cachedUser, wechatCode);
 			} else {
+				console.log('⚠️ [UserService] Pas d\'utilisateur valide en cache, authentification requise');
 				// No valid cached user, other API calls must wait
 				await this.authenticateUser(cachedUser, wechatCode);
 				this.markUserReady();
 			}
 		} catch (error) {
-			console.error('Error initializing user service:', error);
+			console.error('❌ [UserService] Erreur lors de l\'initialisation:', error);
 			this.createAnonymousUser();
 			this.markUserReady();
 		} finally {
 			this.initializationInProgress = false;
+			console.log('🔵 [UserService] === FIN INITIALISATION ===');
 		}
 	}
 
@@ -128,60 +143,95 @@ export class UserService {
 	 * Authentifie l'utilisateur avec le serveur
 	 */
 	private async authenticateUser(cachedUser: any, wechatCode: string): Promise<void> {
+		console.log('🔐 [UserService] === DÉBUT AUTHENTIFICATION ===');
+		
 		// Stocker un utilisateur temporaire pour l'API
 		this.storeTempUser(wechatCode);
 
 		const app = getApp<IAppOption>();
 		if (!app || !app.globalData) {
-			console.error('App or globalData not available for authentication');
+			console.error('❌ [UserService] App ou globalData non disponible');
 			throw new Error('App not available');
 		}
 		
 		try {
-			const userRes = await this.callUserGetApi(app);
+			console.log('📡 [UserService] Appel API user/get...');
+			const userRes = await this.callUserGetApi(app, wechatCode);
+			console.log('📡 [UserService] Réponse API reçue:', {
+				hasData: !!userRes?.data,
+				hasObj: !!userRes?.data?.obj,
+				objType: typeof userRes?.data?.obj
+			});
 
 			if (this.isValidApiResponse(userRes)) {
+				console.log('✅ [UserService] Réponse API valide');
 				const serverUser = this.processServerUser(userRes.data.obj);
+				console.log('👤 [UserService] Utilisateur serveur traité:', {
+					nickname: serverUser.nickname,
+					account: serverUser.account,
+					uid: serverUser.uid,
+					isAdmin: serverUser.isAdmin
+				});
 
 				// Always compare server user with cached user
-				if (this.shouldUpdateCache(cachedUser, serverUser)) {
+				const shouldUpdate = this.shouldUpdateCache(cachedUser, serverUser);
+				console.log('🔄 [UserService] Mise à jour cache nécessaire:', shouldUpdate);
+				
+				if (shouldUpdate) {
+					console.log('💾 [UserService] Mise à jour du cache et redémarrage');
 					this.updateUserAndRestart(serverUser);
 				} else {
+					console.log('💾 [UserService] Mise à jour des données sans redémarrage');
 					// Server user is same as cached, but update current user with server data anyway
 					this.currentUser = serverUser;
 					this.saveUser(serverUser);
 				}
 			} else {
+				console.log('⚠️ [UserService] Réponse API invalide');
 				// If API fails but we have a valid cached user, keep using it
 				if (cachedUser && cachedUser.nickname !== this.TEMP_USER_MARKER && cachedUser.account === 'registered') {
+					console.log('📦 [UserService] Utilisation de l\'utilisateur en cache');
 					this.currentUser = cachedUser;
 				} else {
+					console.log('👤 [UserService] Création d\'un utilisateur anonyme');
 					this.createAnonymousUser();
 				}
 			}
 		} catch (error) {
-			console.error('Authentication API call failed:', error);
+			console.error('❌ [UserService] Échec de l\'appel API:', error);
 			// If API fails but we have a valid cached user, keep using it
 			if (cachedUser && cachedUser.nickname !== this.TEMP_USER_MARKER && cachedUser.account === 'registered') {
+				console.log('📦 [UserService] Utilisation de l\'utilisateur en cache après erreur');
 				this.currentUser = cachedUser;
 			} else {
+				console.log('👤 [UserService] Création d\'un utilisateur anonyme après erreur');
 				this.createAnonymousUser();
 			}
 		}
+		
+		console.log('🔐 [UserService] === FIN AUTHENTIFICATION ===');
+		console.log('👤 [UserService] Utilisateur final:', this.currentUser ? {
+			nickname: this.currentUser.nickname,
+			account: this.currentUser.account,
+			uid: this.currentUser.uid
+		} : 'AUCUN');
 	}
 
 	/**
 	 * Effectue l'appel API user/get
 	 */
-	private callUserGetApi(app: any): Promise<ApiResponse> {
+	private callUserGetApi(app: any, wechatCode: string): Promise<ApiResponse> {
+		console.log('📡 [UserService] callUserGetApi avec code:', wechatCode.substring(0, 10) + '...');
 		return new Promise((resolve, reject) => {
 			app.callApi({
-				url: '?object=user&action=get',
+				url: '?object=user&action=get&code=' + wechatCode,
 				method: 'GET',
 				success: (res: any) => {
+					console.log('✅ [UserService] Réponse API callUserGetApi reçue');
 					resolve(res);
 				},
 				fail: (error: any) => {
+					console.error('❌ [UserService] Erreur API callUserGetApi:', error);
 					reject(error);
 				}
 			});
@@ -217,7 +267,19 @@ export class UserService {
 	 * Traite les données utilisateur du serveur
 	 */
 	private processServerUser(apiData: any): UserProfile {
-		return {
+		console.log('🔍 [UserService] Traitement données serveur brutes:', {
+			uid: apiData.uid,
+			id: apiData.id,
+			name: apiData.name,
+			username: apiData.username,
+			nickname: apiData.nickname,
+			account: apiData.account,
+			isAdmin: apiData.isAdmin,
+			wechatId: apiData.wechatId,
+			openid: apiData.openid
+		});
+		
+		const processed = {
 			id: apiData.uid || apiData.id || '',
 			openid: apiData.wechatId || apiData.openid || '',
 			nickname: apiData.name || apiData.username || apiData.nickname || 'anonymous',
@@ -236,6 +298,15 @@ export class UserService {
 			createdAt: apiData.createdAt || new Date().toISOString(),
 			lastLoginAt: new Date().toISOString()
 		};
+		
+		console.log('✅ [UserService] Données utilisateur traitées:', {
+			nickname: processed.nickname,
+			account: processed.account,
+			uid: processed.uid,
+			isAdmin: processed.isAdmin
+		});
+		
+		return processed;
 	}
 
 	/**
@@ -294,6 +365,7 @@ export class UserService {
 	 * Stocke un utilisateur temporaire pour l'API
 	 */
 	private storeTempUser(wechatCode: string): void {
+		console.log('💾 [UserService] Stockage utilisateur temporaire avec code:', wechatCode.substring(0, 10) + '...');
 		const tempUser = {
 			wechatId: wechatCode,
 			code: wechatCode,
@@ -301,6 +373,10 @@ export class UserService {
 			account: this.TEMP_USER_MARKER
 		};
 		wx.setStorageSync(this.STORAGE_KEY, tempUser);
+		console.log('✅ [UserService] Utilisateur temporaire stocké:', {
+			wechatId: tempUser.wechatId.substring(0, 10) + '...',
+			code: tempUser.code.substring(0, 10) + '...'
+		});
 	}
 
 	/**
@@ -308,9 +384,19 @@ export class UserService {
 	 */
 	private getCachedUser(): any {
 		try {
-			return wx.getStorageSync(this.STORAGE_KEY);
+			const cached = wx.getStorageSync(this.STORAGE_KEY);
+			if (cached) {
+				console.log('📦 [UserService] Utilisateur récupéré du cache:', {
+					nickname: cached.nickname,
+					account: cached.account,
+					uid: cached.uid
+				});
+			} else {
+				console.log('📦 [UserService] Aucun utilisateur en cache');
+			}
+			return cached;
 		} catch (error) {
-			console.error('Error getting cached user:', error);
+			console.error('❌ [UserService] Erreur lors de la récupération du cache:', error);
 			return null;
 		}
 	}
@@ -319,6 +405,11 @@ export class UserService {
 	 * Sauvegarde l'utilisateur
 	 */
 	private saveUser(user: UserProfile): void {
+		console.log('💾 [UserService] Sauvegarde de l\'utilisateur:', {
+			nickname: user.nickname,
+			account: user.account,
+			uid: user.uid
+		});
 		try {
 			wx.setStorageSync(this.STORAGE_KEY, user);
 			wx.setStorageSync('userProfile', user);
@@ -334,8 +425,9 @@ export class UserService {
 
 			// Notify listeners of user change
 			this.notifyUserChange();
+			console.log('✅ [UserService] Utilisateur sauvegardé avec succès');
 		} catch (error) {
-			console.error('Error saving user:', error);
+			console.error('❌ [UserService] Erreur lors de la sauvegarde:', error);
 		}
 	}
 
@@ -343,6 +435,7 @@ export class UserService {
 	 * Crée un utilisateur anonyme
 	 */
 	private createAnonymousUser(): void {
+		console.log('👤 [UserService] Création d\'un utilisateur anonyme');
 		const app = getApp<IAppOption>();
 		const anonymousUser: UserProfile = {
 			id: '',
@@ -361,6 +454,7 @@ export class UserService {
 
 		this.currentUser = anonymousUser;
 		this.saveUser(anonymousUser);
+		console.log('✅ [UserService] Utilisateur anonyme créé et sauvegardé');
 	}
 
 	/**
@@ -464,7 +558,7 @@ export class UserService {
 			this.storeTempUser(wechatCode);
 
 			const app = getApp<IAppOption>();
-			const userRes = await this.callUserGetApi(app);
+			const userRes = await this.callUserGetApi(app, wechatCode);
 
 			if (this.isValidApiResponse(userRes)) {
 				const userData = this.processServerUser(userRes.data.obj);
@@ -745,8 +839,9 @@ export class UserService {
 				return null;
 			}
 
+			const wechatCode = await this.getWeChatCode();
 			const app = getApp<IAppOption>();
-			const userRes = await this.callUserGetApi(app);
+			const userRes = await this.callUserGetApi(app, wechatCode);
 
 			if (this.isValidApiResponse(userRes)) {
 				const serverUser = this.processServerUser(userRes.data.obj);

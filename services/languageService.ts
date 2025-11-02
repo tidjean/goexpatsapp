@@ -1,10 +1,10 @@
-function getFileLn(fnExec = (_r: any) => { }) {
-	let app = getApp<IAppOption>()
+function getFileLn(app: IAppOption, fnExec = (_r: any) => { }) {
 	var ln = wx.getStorageSync('language') || 'en'
 	app.callApi({
-		url: 'content/getLanguage/?ln=' + ln,
+		url: 'content/getLanguage?ln=' + ln,
 		success(res: resGoexpatsApi) {
-			wx.setStorageSync('ln', res.data.obj)
+			// Store only the translations object, not the entire response
+			wx.setStorageSync('ln', res.data.obj.translations || res.data.obj)
 			app.globalData.askLn = false
 			app.globalData.askedLn = true
 			fnExec(res)
@@ -17,7 +17,7 @@ function getLn(key: string | { [key: string]: string } | string[], fnExec = (_r:
 	if (!app.globalData.askLn && !app.globalData.askedLn) {
 		app.globalData.askLn = true
 
-		getFileLn(() => {
+		getFileLn(app, () => {
 			_t(key, fnExec, params)
 		})
 	} else {
@@ -50,15 +50,24 @@ function _t(key: string | { [key: string]: string } | string[], fnExec = (_r: an
 		}, 300);
 		return typeof key === 'string' ? key : '';
 	} else {
+		// Debug: check what's stored in ln
+		if (typeof ln18 === 'object' && !Array.isArray(ln18)) {
+			const keysCount = Object.keys(ln18).length;
+		}
+		
 		if (typeof key == "string") {
 			var str = ''
-			if (/[A-Z]/.test(key[1])) {
-				key = key.toUpperCase()
-			}
+			// Key should already be uppercase based on API format
 			if (ln18.hasOwnProperty(key)) {
 				var str = ln18[key]
 			} else {
-				str = key
+				// Try uppercase version
+				const upperKey = key.toUpperCase();
+				if (ln18.hasOwnProperty(upperKey)) {
+					str = ln18[upperKey]
+				} else {
+					str = key
+				}
 			}
 
 			//Replace all the %d of the string str with the params
@@ -112,8 +121,8 @@ function changeLn(ln: string) {
 	let app = getApp<IAppOption>()
 	wx.setStorageSync('language', ln)
 	wx.setStorageSync('ln', null)
-	getFileLn()
+	getFileLn(app)
 	app.refresh()
 }
 
-export { _t, changeLn }
+export { _t, changeLn, getFileLn }

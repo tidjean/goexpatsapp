@@ -297,7 +297,8 @@ Page({
             success: (res) => {
                 if (res.confirm) {
                     app.callApi({
-                        url: 'content/remove/?id=' + that.data.place.id,
+                        url: 'listings/' + that.data.place.id,
+                        method: 'DELETE',
                         success() {
                             app.ln("MODAL_SUCCESS", str => {
                                 wx.showToast({
@@ -352,7 +353,8 @@ Page({
                 })
             } else {
                 app.callApi({
-                    url: 'place/planningGo/?id=' + that.data.place.id,
+                    url: 'places/' + that.data.place.id + '/planning-go',
+                    method: 'POST',
                     success() {
                         that.getPlace(that.data.place.id)
                     },
@@ -366,7 +368,8 @@ Page({
         app.loading()
 
         app.callApi({
-            url: 'place/planningGoClean/?id=' + that.data.place.id,
+            url: 'places/' + that.data.place.id + '/planning-go-clean',
+            method: 'POST',
             success() {
                 that.getPlace(Number(that.data.place.id))
             },
@@ -393,7 +396,8 @@ Page({
             } else {
                 app.loading()
                 app.callApi({
-                    url: 'place/like/?id=' + that.data.place.id,
+                    url: 'places/' + that.data.place.id + '/like',
+                    method: 'POST',
                     success() {
                         var tmp = that.data.place;
                         tmp.like = !(tmp.like)

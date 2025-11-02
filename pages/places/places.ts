@@ -73,6 +73,7 @@ Page({
 		}
 
 		getApp<IAppOption>().loading()
+		console.log('search for places', url)
 		getApp<IAppOption>().callApi({
 			url: url,
 			success(res) {
@@ -225,12 +226,16 @@ Page({
 				tags,
 				tagIndex: 0
 			})
+			if (!tags || tags.length === 0) {
+				console.warn('No tags available')
+				return
+			}
 			if (typeof options.tag != 'undefined' && options.tag != '') {
 				that.setData({
 					lastTag: options.tag,
 				})
 				tags.forEach(t => {
-					if (t.subTags.length > 0) {
+					if (t.subTags && t.subTags.length > 0) {
 						t.subTags.forEach(t2 => {
 							if (t2.value == options.tag) {
 								that.setData({

@@ -56,7 +56,7 @@ Page({
     getarticle(id, code) {
         var that = this
         getApp<IAppOption>().callApi({
-            url: 'article/get/?id=' + id,
+            url: 'articles/' + id,
             success(res) {
                 res.data.obj.id = id
                 that.setData({
@@ -138,8 +138,9 @@ Page({
             } else {
                 getApp<IAppOption>().loading()
                 getApp<IAppOption>().callApi({
-                    url: 'article/like/?id=' + that.data.article.id,
-                    success(res) {
+                    url: 'articles/' + that.data.article.id + '/like',
+                    method: 'POST',
+                    success() {
                         var tmp = that.data.article;
                         tmp.like = !(tmp.like)
                         that.setData({

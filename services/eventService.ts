@@ -5,7 +5,7 @@ function add(fnExec = function (_r: any) { }) {
     let app = getApp<IAppOption>()
     app.loading()
     //send the request
-    var url = 'event/add/';
+    var url = 'events';
     var s = wx.getStorageSync("dataPost")
     var images = wx.getStorageSync('medias')
     
@@ -74,7 +74,7 @@ function edit(fnExec = function (_r: any) { }) {
     let app = getApp<IAppOption>()
     app.loading()
     //send the request
-    var url = 'event/edit/';
+    var url = 'events';
     var s = wx.getStorageSync("dataPost")
     var images = wx.getStorageSync('medias') || []
     

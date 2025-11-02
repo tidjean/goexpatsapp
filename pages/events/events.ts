@@ -47,7 +47,7 @@ Page({
         appInstance.loading()
 
         appInstance.callApi({
-            url: 'event/getAll/',
+            url: 'events',
             success(res: resGoexpatsApi) {
                 that.setEvents(res.data.obj)
                 appInstance.loading(false)

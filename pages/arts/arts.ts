@@ -39,7 +39,7 @@ Page({
         var that = this
         getApp<IAppOption>().loading()
         getApp<IAppOption>().callApi({
-            url: 'article/getAll/?type=' + that.data.type + '&page=' + that.data.page,
+            url: 'articles?type=' + that.data.type + '&page=' + that.data.page,
             success(res) {
                 if (that.data.page == 0) {
                     var arts3 = [];

@@ -60,7 +60,7 @@ function getReview(id: number, fnExec = function (_r: any) { }) {
     let app = getApp<IAppOption>()
     app.loading()
     app.callApi({
-        url: 'review/get/?id=' + id,
+        url: 'reviews/' + id,
         success(res: resGoexpatsApi) {
             app.loading(false)
             fnExec(res)

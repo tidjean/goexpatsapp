@@ -41,7 +41,8 @@ Component({
             type: 'place',
             isListing: true,
             lid: 0
-        }
+        },
+        mediaUrl: getApp<IAppOption>().globalData.mediasUrl
     },
 
     /**

@@ -154,7 +154,8 @@ Page({
             success(res) {
                 if (res.confirm) {
                     app.callApi({
-                        url: 'content/remove/?id=' + that.data.event.id,
+                        url: 'listings/' + that.data.event.id,
+                        method: 'DELETE',
                         success() {
                             app.ln("MODAL_SUCCESS", str => {
                                 wx.showToast({
@@ -179,7 +180,7 @@ Page({
     getEvent(id: number) {
         var that = this
         app.callApi({
-            url: 'event/get/?id=' + id,
+            url: 'events/' + id,
             success(res: resGoexpatsApi) {
                 if (res.data.success) {
                     var markers = [];
@@ -274,10 +275,11 @@ Page({
                 })
             } else {
                 app.callApi({
-                    url: 'event/planningGo/?id=' + that.data.event.id,
+                    url: 'events/' + that.data.event.id + '/planning-go',
+                    method: 'POST',
                     success() {
                         app.callApi({
-                            url: 'event/getPlanningGoApi/?id=' + that.data.event.id,
+                            url: 'events/' + that.data.event.id + '/planning-go',
                             success() {
                                 that.getEvent(that.data.event.id)
                             },
@@ -293,7 +295,8 @@ Page({
         app.loading()
 
         app.callApi({
-            url: 'event/planningGoClean/?id=' + this.data.event.id,
+            url: 'events/' + this.data.event.id + '/planning-go-clean',
+            method: 'POST',
             success() {
                 that.getEvent(that.data.event.id)
             },
@@ -328,7 +331,8 @@ Page({
             } else {
                 app.loading()
                 app.callApi({
-                    url: 'event/like/?id=' + that.data.event.id,
+                    url: 'events/' + that.data.event.id + '/like',
+                    method: 'POST',
                     success() {
                         var tmp = that.data.event;
                         tmp.like = !(tmp.like)
@@ -355,7 +359,8 @@ Page({
         var that = this
         app.loading()
         app.callApi({
-            url: 'listing/changeState/?id=' + that.data.event.id + '&state=' + e.currentTarget.dataset.state,
+            url: 'listings/' + that.data.event.id + '/state?state=' + e.currentTarget.dataset.state,
+            method: 'POST',
             success() {
                 that.getEvent(that.data.event.id)
                 app.loading(false)

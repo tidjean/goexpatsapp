@@ -2,7 +2,7 @@ const dev = true
 const sub = (dev) ? 'dev' : 'www'
 var conf = {
     "appId": "wx57d2f234802d3fda",
-    "urlApi": "https://" + sub + ".goexpats.com/api/",
+    "urlApi": "http://127.0.0.1:8000/api/",
     "mediasUrl": "https://" + sub + ".goexpats.com/medias/",
     "imagePath": "medias/",
     "development": dev,

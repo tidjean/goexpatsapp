@@ -5,7 +5,7 @@ export { get, getModeration, claim, moderateClaim, moderation, search, getStats,
 function getPlace(id: number, fnExec = function (_r: any) { }) {
     let app = getApp<IAppOption>()
     app.callApi({
-        url: 'place/get/?id=' + id,
+        url: 'places/' + id,
         success(res: resGoexpatsApi) {
             if (res.data.success) {
                 fnExec(res.data.obj)
@@ -19,9 +19,18 @@ function getPlace(id: number, fnExec = function (_r: any) { }) {
 function getTags(fnExec = function (_r: any) { }) {
     let app = getApp<IAppOption>()
     app.callApi({
-        url: 'place/getAllTags/',
+        url: 'places/tags',
         success(res: resGoexpatsApi) {
-            fnExec(res.data.obj)
+            if (res.data.success && res.data.obj) {
+                fnExec(res.data.obj)
+            } else {
+                console.error('getTags error:', res.data)
+                fnExec([]) // Return empty array on error
+            }
+        },
+        fail(err) {
+            console.error('getTags API call failed:', err)
+            fnExec([]) // Return empty array on error
         }
     })
 }
@@ -38,7 +47,7 @@ function getAddressFromGeo(location: LocationDef | null, fnExec = function (_r: 
 
         app.loading()
         app.callApi({
-            url: 'place/getAddress/?lat=' + location.jr_latitude + '&long=' + location.jr_longitude,
+            url: 'places/address?lat=' + location.jr_latitude + '&long=' + location.jr_longitude,
             success(res: resGoexpatsApi) {
                 app.loading(false)
                 if (res.data.success) {
@@ -111,7 +120,7 @@ function edit(fnExec = function () { }) {
 function getMarkers(dataMarker: any, fnExec = (_r: any) => { }) {
     let app = getApp<IAppOption>()
     app.callApi({
-        url: 'place/getMarkers/',
+        url: 'places/markers',
         data: dataMarker,
         method: 'POST',
         success(res: resGoexpatsApi) {
@@ -169,7 +178,7 @@ function vote(lid: number, mid: number) {
             })
         } else {
             app.callApi({
-                url: 'place/vote/',
+                url: 'places/vote',
                 data: data,
                 method: 'POST',
                 success(res: resGoexpatsApi) {

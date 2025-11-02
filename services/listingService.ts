@@ -5,7 +5,7 @@ function get(id: number, fnExec = function (_r: any) { }) {
     let app = getApp<IAppOption>()
     app.loading()
     app.callApi({
-        url: 'listing/get/?id=' + id,
+        url: 'listings/' + id,
         success(res: resGoexpatsApi) {
             app.loading(false)
             fnExec(res.data.obj)
@@ -16,7 +16,7 @@ function get(id: number, fnExec = function (_r: any) { }) {
 function getModeration(fnExec = function (_r: any) { }) {
     let app = getApp<IAppOption>()
     app.callApi({
-        url: 'listing/getModeration/',
+        url: 'listings/moderation',
         success(res: resGoexpatsApi) {
             app.loading(false)
             fnExec(res.data.obj)
@@ -32,7 +32,7 @@ function claim(lid: number, text: string) {
             app.modalError('CLAIM_NEED_LOGIN')
         }
         app.callApi({
-            url: 'content/claim/?id=' + lid,
+            url: 'listings/' + lid + '/claim',
             method: 'POST',
             data: {
                 text: text
@@ -72,7 +72,7 @@ function moderateClaim(claimId: number, status: number, fnExec = function (_r: a
     let app = getApp<IAppOption>()
     app.loading()
     app.callApi({
-        url: 'content/moderateClaim/?id=' + claimId + "&status=" + status,
+        url: 'listings/' + claimId + '/moderate-claim?status=' + status,
         success(res: resGoexpatsApi) {
             app.loading(false)
             if (res.data.success) {
@@ -88,7 +88,8 @@ function moderation(id: number, state: number, fnExec = function (_r: any) { }) 
     let app = getApp<IAppOption>()
     app.loading()
     app.callApi({
-        url: 'listing/changeState/?id=' + id + '&state=' + state,
+        url: 'listings/' + id + '/state?state=' + state,
+        method: 'POST',
         success(res: resGoexpatsApi) {
             app.loading(false)
             if (res.data.success) {
@@ -104,7 +105,7 @@ function search(query: string, fnExec = function (_r: any) { }) {
     let app = getApp<IAppOption>()
 
     app.callApi({
-        url: 'content/search/?q=' + query,
+        url: 'listings/search?q=' + query,
         success(res: resGoexpatsApi) {
             fnExec(res.data.obj)
         }
@@ -114,7 +115,7 @@ function search(query: string, fnExec = function (_r: any) { }) {
 function getStats(id: number, fnExec = (_r: number) => { }) {
     let app = getApp<IAppOption>()
     app.callApi({
-        url: 'listing/getStats/?id=' + id,
+        url: 'listings/' + id + '/stats',
         success(res: resGoexpatsApi) {
             fnExec(res.data.obj)
         }
@@ -125,7 +126,9 @@ function publish(id: number, fnExec = (_r: any) => { }) {
     let app = getApp<IAppOption>()
     app.loading()
     app.callApi({
-        url: 'listing/publish/?id=' + id,
+        url: 'listings/publish',
+        method: 'POST',
+        data: { id },
         success(res: resGoexpatsApi) {
             fnExec(res.data.obj)
         },
@@ -138,7 +141,7 @@ function publish(id: number, fnExec = (_r: any) => { }) {
 function getReviews(id: number, fnExec = function (_r: number) { }) {
     let app = getApp<IAppOption>()
     app.callApi({
-        url: 'listing/getReviews/?id=' + id,
+        url: 'reviews?listing_id=' + id,
         success(res: resGoexpatsApi) {
             if (res.data.success) {
                 fnExec(res.data.obj)
@@ -154,7 +157,7 @@ function getReference(url: string, fnExec = (_r: any) => { }) {
     let app = getApp<IAppOption>()
     app.loading()
     app.callApi({
-        url: 'listing/getReference/',
+        url: 'listings/reference',
         data: {
             url
         },

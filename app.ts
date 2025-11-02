@@ -5,6 +5,25 @@ import * as messageService from './services/messageService';
 
 //app.ts
 
+// Hash function for translations - matches backend algorithm
+function hashTranslations(translations: any): string {
+    if (!translations || typeof translations !== 'object') {
+        return '';
+    }
+    const jsonStr = JSON.stringify(translations);
+    let hash = 0;
+    for (let i = 0; i < jsonStr.length; i++) {
+        const char = jsonStr.charCodeAt(i);
+        hash = ((hash << 5) - hash) + char;
+        // Convert to 32-bit signed integer
+        hash = hash & 0xFFFFFFFF;
+        if (hash >= 0x80000000) {
+            hash -= 0x100000000;
+        }
+    }
+    return Math.abs(hash).toString(16);
+}
+
 App<IAppOption>({
     globalData: {
         StatusBar: 0,
@@ -80,6 +99,10 @@ App<IAppOption>({
         //ask to check the user information asynchronisly
         this.globalData.askUserFirst = true
 
+        // Set userReady to true immediately to allow API calls to proceed
+        // The user service will update this during initialization
+        this.globalData.userReady = true;
+
         // Initialize user service to check session and load user data
         userService.userService.initialize().catch((error) => {
             console.error('=== FAILED TO INITIALIZE USER SERVICE ===', error);
@@ -97,6 +120,20 @@ App<IAppOption>({
             wx.setStorageSync(element, valuesKeep[element])
         })
 
+        // Load language strings if not already cached
+        var cachedLn = wx.getStorageSync('ln')
+        if (!cachedLn) {
+            l.getFileLn(this, () => {
+                // Store hash of the loaded translations
+                const newLn = wx.getStorageSync('ln')
+                if (newLn) {
+                    const hash = hashTranslations(newLn)
+                    wx.setStorageSync('ln_hash', hash)
+                    console.log('[Language] Initial translations loaded and hashed:', hash)
+                }
+            })
+        }
+
         //check if share to force to link to the API
         this.testApi()
 
@@ -104,9 +141,26 @@ App<IAppOption>({
             url: this.globalData.urlApi + 'content/getLanguageHash/?ln=en',
             success(res: WechatMiniprogram.RequestSuccessCallbackResult) {
                 const data = typeof res.data === 'string' ? JSON.parse(res.data) : res.data;
-                if (data.obj.hash != wx.getStorageSync('ln_hash')) {
-                    wx.setStorageSync('ln_hash', data.obj.hash)
+                
+                // Calculate hash of current cached translations
+                const currentLn = wx.getStorageSync('ln') || {}
+                const currentHash = hashTranslations(currentLn)
+                const serverHash = data.obj.hash
+                
+                console.log('[Language] Server hash:', serverHash, 'Current hash:', currentHash)
+                
+                if (serverHash !== currentHash) {
                     wx.setStorageSync('ln', null)
+                    // Fetch the new language strings now that hash has changed
+                    l.getFileLn(() => {
+                        // Store hash of the newly loaded translations
+                        const newLn = wx.getStorageSync('ln')
+                        if (newLn) {
+                            const newHash = hashTranslations(newLn)
+                            wx.setStorageSync('ln_hash', newHash)
+                            console.log('[Language] Translations updated and hashed:', newHash)
+                        }
+                    })
                 }
             },
         })
@@ -192,6 +246,116 @@ App<IAppOption>({
     //call api
     callApi(data: any, noUser = false) {
         const app = getApp<IAppOption>()
+        
+        // Transform old Joomla URLs to new Laravel API URLs
+        const transformUrl = (url: string): { url: string; method?: string } => {
+            // Remove leading slash
+            const cleanUrl = url.startsWith('/') ? url.substring(1) : url;
+            
+            // Define transformation patterns
+            const patterns: Array<{ pattern: RegExp; transform: (match: RegExpMatchArray) => string; method?: string }> = [
+                // Events
+                { pattern: /^event(?:\/get)?\/?id=(\d+)/, transform: (m) => `events/${m[1]}` },
+                { pattern: /^event\/getAll\/$/, transform: () => 'events' },
+                { pattern: /^event\/search\/$/, transform: () => 'events' },
+                { pattern: /^event\/like\/\?id=(\d+)/, transform: (m) => `events/${m[1]}/like`, method: 'POST' },
+                { pattern: /^event\/planningGo\/\?id=(\d+)/, transform: (m) => `events/${m[1]}/planning-go`, method: 'POST' },
+                { pattern: /^event\/getPlanningGoApi\/\?id=(\d+)/, transform: (m) => `events/${m[1]}/planning-go` },
+                { pattern: /^event\/planningGoClean\/\?id=(\d+)/, transform: (m) => `events/${m[1]}/planning-go-clean`, method: 'POST' },
+                { pattern: /^event\/add\/$/, transform: () => 'events', method: 'POST' },
+                { pattern: /^event\/edit\/$/, transform: () => 'events', method: 'PUT' },
+                
+                // Places
+                { pattern: /^place(?:\/get)?\/?id=(\d+)/, transform: (m) => `places/${m[1]}` },
+                { pattern: /^place\/getAllTags\/$/, transform: () => 'places/tags' },
+                { pattern: /^place\/getAddress\/\?lat=([^&]+)&long=([^&]+)/, transform: (m) => `places/address?lat=${m[1]}&long=${m[2]}` },
+                { pattern: /^place\/getMarkers\/$/, transform: () => 'places/markers' },
+                { pattern: /^place\/planningGo\/\?id=(\d+)/, transform: (m) => `places/${m[1]}/planning-go`, method: 'POST' },
+                { pattern: /^place\/planningGoClean\/\?id=(\d+)/, transform: (m) => `places/${m[1]}/planning-go-clean`, method: 'POST' },
+                { pattern: /^place\/like\/\?id=(\d+)/, transform: (m) => `places/${m[1]}/like`, method: 'POST' },
+                { pattern: /^place\/vote\/$/, transform: () => 'places/vote', method: 'POST' },
+                { pattern: /^place\/search\/$/, transform: () => 'places' },
+                { pattern: /^place\/add\/$/, transform: () => 'places', method: 'POST' },
+                { pattern: /^place\/edit\/$/, transform: () => 'places', method: 'PUT' },
+                
+                // Classifieds
+                { pattern: /^classified\/get\/\?id=(\d+)/, transform: (m) => `classifieds/${m[1]}` },
+                { pattern: /^classified\/getAll\//, transform: (m) => {
+                    const match = cleanUrl.match(/\?(.+)$/);
+                    return `classifieds${match ? '?' + match[1] : ''}`;
+                }},
+                { pattern: /^classified\/like\/\?id=(\d+)/, transform: (m) => `classifieds/${m[1]}/like`, method: 'POST' },
+                { pattern: /^classified\/getCategories\/$/, transform: () => 'classifieds/categories' },
+                { pattern: /^classified\/getCharities\/$/, transform: () => 'classifieds/charities' },
+                { pattern: /^classified\/getMainTagsAPI\/$/, transform: () => 'classifieds/types' },
+                { pattern: /^classified\/prepaid\/\?id=(\d+)/, transform: (m) => `classifieds/${m[1]}/payment`, method: 'POST' },
+                { pattern: /^classified\/sold\/\?id=(\d+)/, transform: (m) => `classifieds/${m[1]}/mark-sold`, method: 'POST' },
+                { pattern: /^classified\/add\/$/, transform: () => 'classifieds', method: 'POST' },
+                { pattern: /^classified\/edit\/$/, transform: () => 'classifieds', method: 'PUT' },
+                { pattern: /^classified\/search\/$/, transform: () => 'classifieds' },
+                { pattern: /^classified\/validateCharitySell\/\?id=(\d+)/, transform: (m) => `classifieds/${m[1]}/validate-charity`, method: 'POST' },
+                { pattern: /^classified\/cancelCharitySell\/\?id=(\d+)/, transform: (m) => `classifieds/${m[1]}/cancel-charity`, method: 'POST' },
+                
+                // Listings
+                { pattern: /^listing\/changeState\/\?id=(\d+)&state=([^&]+)/, transform: (m) => `listings/${m[1]}/state?state=${m[2]}`, method: 'POST' },
+                { pattern: /^listing\/get\/\?id=(\d+)/, transform: (m) => `listings/${m[1]}` },
+                { pattern: /^listing\/publish\/$/, transform: () => 'listings/publish', method: 'POST' },
+                
+                // Content
+                { pattern: /^content\/remove[\/?&]id=(\d+)/, transform: (m) => `listings/${m[1]}`, method: 'DELETE' },
+                
+                // User (keep as is mostly)
+                { pattern: /^\?object=user&action=get(.*)/, transform: (m) => {
+                    // Extract query parameters and convert first & to ?
+                    const params = m[1] || '';
+                    const queryParams = params.replace(/^&/, '?');
+                    return `user/get${queryParams}`;
+                }},
+                { pattern: /^object=user.*action=get(.*)/, transform: (m) => {
+                    const params = m[1] || '';
+                    const queryParams = params.replace(/^&/, '?');
+                    return `user/get${queryParams}`;
+                }},
+                { pattern: /^user\/get\/(\?code=.*)?/, transform: () => 'user' },
+                { pattern: /^user\/login\/$/, transform: () => 'user/login', method: 'POST' },
+                { pattern: /^user\/register\/$/, transform: () => 'user/register', method: 'POST' },
+                
+                // Others
+                { pattern: /^feed\/get\?/, transform: (m) => {
+                    const match = cleanUrl.match(/\?(.+)$/);
+                    return `feed/get${match ? '?' + match[1] : ''}`;
+                }},
+            ];
+            
+            // Find matching pattern
+            for (const p of patterns) {
+                const match = cleanUrl.match(p.pattern);
+                if (match) {
+                    return {
+                        url: p.transform(match),
+                        method: p.method
+                    };
+                }
+            }
+            
+            // If no pattern matches, return original (for backward compatibility)
+            return { url: cleanUrl };
+        };
+
+        // Vérifier si c'est un appel user/get (authentification) AVANT la transformation
+        const isUserGetCall = data.url.includes('object=user') && data.url.includes('action=get');
+        
+        console.log('[app.callApi] Analyse URL AVANT transformation:', data.url, 'isUserGetCall:', isUserGetCall);
+
+        // Transform the URL
+        const transformed = transformUrl(data.url);
+        if (transformed.url !== data.url) {
+            console.log(`[API Migration] ${data.url} → ${transformed.url}`);
+            data.url = transformed.url;
+        }
+        if (transformed.method && !data.method) {
+            data.method = transformed.method;
+        }
 
         // var app = getApp()
         var base = app.globalData.urlApi
@@ -205,9 +369,6 @@ App<IAppOption>({
         if (typeof app.globalData.urlApi == 'undefined') {
             base = jConf.conf.urlApi
         }
-
-        // Vérifier si c'est un appel user/get (authentification)
-        const isUserGetCall = data.url.includes('object=user') && data.url.includes('action=get');
         
         // Debug log pour voir l'état de userReady
         
@@ -230,12 +391,15 @@ App<IAppOption>({
         if (typeof data.success == 'function') {
             successFn = data.success
         }
-        var success2 = function (data: any) {
-            if (data.data.user == 'reload') {
+        var success2 = function (response: any) {
+            // Pour la nouvelle API Laravel, la réponse a généralement 'success' et 'data'/'obj'
+            // Pas besoin d'adapter, on passe directement la réponse
+            if (response.data.user == 'reload') {
                 wx.setStorageSync('user', null)
                 userService.login(() => app.refresh())
             } else {
-                successFn(data)
+                // Passer la réponse du callback original
+                successFn({ data: response.data })
             }
         }
         data.success = success2
@@ -252,17 +416,28 @@ App<IAppOption>({
             // Pour les appels user/get, récupérer directement l'utilisateur (même temporaire)
             const cachedUser = wx.getStorageSync('user');
             
+            console.log('🔍 [app.callApi] Utilisateur en cache pour user/get:', {
+                exists: !!cachedUser,
+                wechatId: cachedUser?.wechatId,
+                code: cachedUser?.code,
+                nickname: cachedUser?.nickname
+            });
+            
             let userCode = '';
             if (cachedUser && cachedUser.wechatId) {
                 userCode = cachedUser.wechatId;
+                console.log('✅ [app.callApi] Utilisation de wechatId:', userCode.substring(0, 10) + '...');
             } else if (cachedUser && cachedUser.code) {
                 userCode = cachedUser.code;
+                console.log('✅ [app.callApi] Utilisation de code:', userCode.substring(0, 10) + '...');
             } else {
-                console.warn('=== NO CODE FOUND IN CACHED USER ===', cachedUser);
+                console.warn('❌ [app.callApi] NO CODE FOUND IN CACHED USER:', cachedUser);
             }
             
             const sym = data.url.includes('?') ? '&' : '?'
-            data.url = base + data.url + sym + 'code=' + userCode + '&session=' + app.globalData.session + '&api=' + api.api
+            const finalUrl = base + data.url + sym + 'code=' + userCode + '&session=' + app.globalData.session + '&api=' + api.api;
+            console.log('📡 [app.callApi] URL finale:', finalUrl);
+            data.url = finalUrl;
             wx.request(data)
         } else
             userService.getUser(function (userData: User) {

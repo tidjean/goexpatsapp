@@ -103,7 +103,7 @@ Page({
         var that = this
         getApp<IAppOption>().loading()
         getApp<IAppOption>().callApi({
-            url: "classified/getAll/?page=" + that.data.page + "&type=second-hand-sales&charityOnly=" + that.data.charityOnly + '&sort=' + that.data.sort + '&category=' + that.data.category,
+            url: "classifieds?page=" + that.data.page + "&type=second-hand-sales&charityOnly=" + that.data.charityOnly + '&sort=' + that.data.sort + '&category=' + that.data.category,
             success(res) {
                 var c3 = [];
                 var call = [];

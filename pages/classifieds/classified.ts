@@ -196,8 +196,9 @@ Page({
             } else {
                 getApp<IAppOption>().loading()
                 getApp<IAppOption>().callApi({
-                    url: 'classified/like/?id=' + that.data.classified.id,
-                    success(res) {
+                    url: 'classifieds/' + that.data.classified.id + '/like',
+                    method: 'POST',
+                    success() {
                         var tmp = that.data.classified;
                         tmp.like = !(tmp.like)
                         that.setData({

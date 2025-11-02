@@ -6,7 +6,7 @@ export { get, getModeration, claim, moderateClaim, moderation, search, getStats,
 function getClassified(id: number, fnExec = function (_r: any) { }) {
     let app = getApp<IAppOption>()
     app.callApi({
-        url: 'classified/get/?id=' + id,
+        url: 'classifieds/' + id,
         success(res: resGoexpatsApi) {
             if (res.data.success) {
                 res.data.obj.id = id
@@ -24,7 +24,7 @@ function getCategories(fnExec = function (_r: any) { }) {
     let app = getApp<IAppOption>()
     app.loading()
     app.callApi({
-        url: 'classified/getCategories/',
+        url: 'classifieds/categories',
         success(res: resGoexpatsApi) {
             app.loading(false)
             wx.setStorageSync('categoriesSell', res.data.obj)
@@ -39,7 +39,7 @@ function getCharities(fnExec = function (_r: any) { }) {
     var charities = wx.getStorageSync('charities') || []
     if (charities.length == 0) {
         app.callApi({
-            url: 'classified/getCharities/',
+            url: 'classifieds/charities',
             success(res: resGoexpatsApi) {
                 app.loading(false)
                 wx.setStorageSync('charities', res.data.obj)
@@ -58,7 +58,7 @@ function buy(id: number, fnRet = function (_r: any) { }) {
 
     var data = {}
     app.callApi({
-        url: 'classified/prepaid/?id=' + id,
+        url: 'classifieds/' + id + '/payment',
         data: data,
         header: {},
         method: 'POST',
@@ -106,7 +106,8 @@ function sendSold(id: number, fnExec = function (_r: any) { }) {
     let app = getApp<IAppOption>()
     app.loading()
     app.callApi({
-        url: 'classified/sold/?id=' + id,
+        url: 'classifieds/' + id + '/mark-sold',
+        method: 'POST',
         success(res: resGoexpatsApi) {
             app.loading(false)
             if (res.data.success) {
@@ -142,7 +143,7 @@ function getMyItemToSwap(fnExec = function (_r: any) { }) {
     let app = getApp<IAppOption>()
     app.loading()
     app.callApi({
-        url: 'classified/getObjectSwap/',
+        url: 'classifieds/swap-items',
         success(res: resGoexpatsApi) {
             app.loading(false)
             if (res.data.success) {
@@ -158,7 +159,7 @@ function getItemToSwap(id: number, fnExec = function (_r: any) { }) {
     let app = getApp<IAppOption>()
     app.loading()
     app.callApi({
-        url: 'classified/getSwap/?id=' + id,
+        url: 'classifieds/' + id + '/swap-items',
         success(res: resGoexpatsApi) {
             app.loading(false)
             if (res.data.success) {
@@ -174,7 +175,8 @@ function setSwapAction(id: number, toId: number, action: string, fnExec = functi
     let app = getApp<IAppOption>()
     // app.loading()
     app.callApi({
-        url: 'classified/swapAction/?from_id=' + id + '&to_id=' + toId + '&status=' + action,
+        url: 'classifieds/' + id + '/swap/' + toId + '?status=' + action,
+        method: 'POST',
         success(res: resGoexpatsApi) {
             app.loading(false)
             if (res.data.success) {
@@ -190,7 +192,8 @@ function changeSwapActionStatus(id: number, status: string, fnExec = function (_
     let app = getApp<IAppOption>()
     // app.loading()
     app.callApi({
-        url: 'classified/changeSwapActionStatus/?id=' + id + '&status=' + status,
+        url: 'classifieds/' + id + '/swap-status?status=' + status,
+        method: 'POST',
         success(res: resGoexpatsApi) {
             app.loading(false)
             if (res.data.success) {
@@ -207,7 +210,7 @@ function getClassifiedType(fnExec = function (_r: any) { }) {
     var types = wx.getStorageSync('classifiedTypes') || []
     if (types.length == 0) {
         app.callApi({
-            url: 'classified/getMainTagsAPI/',
+            url: 'classifieds/types',
             success(res: resGoexpatsApi) {
                 wx.setStorageSync('classifiedTypes', res.data.obj)
                 app.loading(false)
@@ -223,7 +226,8 @@ function getClassifiedType(fnExec = function (_r: any) { }) {
 function validateCharity(id: number, fnExec = function (_r: any) { }) {
     let app = getApp<IAppOption>()
     app.callApi({
-        url: 'classified/validateCharitySell/?id=' + id,
+        url: 'classifieds/' + id + '/validate-charity',
+        method: 'POST',
         success(res: resGoexpatsApi) {
             app.loading(false)
             if (res.data.success) {
@@ -238,7 +242,8 @@ function validateCharity(id: number, fnExec = function (_r: any) { }) {
 function cancelCharity(id: number, fnExec = function (_r: any) { }) {
     let app = getApp<IAppOption>()
     app.callApi({
-        url: 'classified/cancelCharitySell/?id=' + id,
+        url: 'classifieds/' + id + '/cancel-charity',
+        method: 'POST',
         success(res: resGoexpatsApi) {
             app.loading(false)
             if (res.data.success) {

@@ -1,227 +1,230 @@
 {
-    "description": "Project configuration file, more information: https://developers.weixin.qq.com/miniprogram/dev/devtools/projectconfig.html",
-    "setting": {
-        "urlCheck": false,
-        "es6": true,
-        "enhance": true,
-        "postcss": true,
-        "preloadBackgroundData": false,
-        "minified": true,
-        "newFeature": false,
-        "coverView": true,
-        "nodeModules": true,
-        "autoAudits": false,
-        "showShadowRootInWxmlPanel": false,
-        "scopeDataCheck": false,
-        "uglifyFileName": false,
-        "checkInvalidKey": true,
-        "checkSiteMap": true,
-        "uploadWithSourceMap": true,
-        "compileHotReLoad": true,
-        "useMultiFrameRuntime": true,
-        "babelSetting": {
-            "ignore": [],
-            "disablePlugins": [],
-            "outputPath": ""
+  "description": "Project configuration file, more information: https://developers.weixin.qq.com/miniprogram/dev/devtools/projectconfig.html",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "preloadBackgroundData": false,
+    "minified": true,
+    "newFeature": false,
+    "coverView": true,
+    "nodeModules": true,
+    "autoAudits": false,
+    "showShadowRootInWxmlPanel": false,
+    "scopeDataCheck": false,
+    "uglifyFileName": false,
+    "checkInvalidKey": true,
+    "checkSiteMap": true,
+    "uploadWithSourceMap": true,
+    "compileHotReLoad": true,
+    "useMultiFrameRuntime": true,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    },
+    "useIsolateContext": true,
+    "userConfirmedBundleSwitch": true,
+    "packNpmManually": false,
+    "packNpmRelationList": [],
+    "minifyWXSS": true,
+    "disableUseStrict": false,
+    "minifyWXML": true,
+    "showES6CompileOption": false,
+    "useCompilerPlugins": [
+      "typescript",
+      "less"
+    ],
+    "ignoreUploadUnusedFiles": true,
+    "lazyloadPlaceholderEnable": false,
+    "useStaticServer": true,
+    "localPlugins": false,
+    "condition": true,
+    "compileWorklet": false,
+    "swc": false,
+    "disableSWC": true
+  },
+  "compileType": "miniprogram",
+  "simulatorType": "wechat",
+  "simulatorPluginLibVersion": {},
+  "editorSetting": {
+    "tabIndent": "insertSpaces",
+    "tabSize": 4
+  },
+  "condition": {
+    "miniprogram": {
+      "list": [
+        {
+          "name": "place",
+          "pathName": "pages/places/place",
+          "query": "id=2931",
+          "scene": null
         },
-        "useIsolateContext": true,
-        "userConfirmedBundleSwitch": true,
-        "packNpmManually": false,
-        "packNpmRelationList": [],
-        "minifyWXSS": true,
-        "disableUseStrict": false,
-        "minifyWXML": true,
-        "showES6CompileOption": false,
-        "useCompilerPlugins": [
-            "typescript",
-            "less"
-        ],
-        "ignoreUploadUnusedFiles": true,
-        "lazyloadPlaceholderEnable": false,
-        "useStaticServer": true,
-        "localPlugins": false,
-        "condition": true
-    },
-    "compileType": "miniprogram",
-    "simulatorType": "wechat",
-    "simulatorPluginLibVersion": {},
-    "editorSetting": {
-        "tabIndent": "insertSpaces",
-        "tabSize": 4
-    },
-    "condition": {
-        "miniprogram": {
-            "list": [
-                {
-                    "name": "place",
-                    "pathName": "pages/places/place",
-                    "query": "id=2931",
-                    "scene": null
-                },
-                {
-                    "name": "event",
-                    "pathName": "pages/events/event",
-                    "query": "id=3249",
-                    "scene": null
-                },
-                {
-                    "name": "places",
-                    "pathName": "pages/places/places",
-                    "query": "tag=western",
-                    "scene": null
-                },
-                {
-                    "name": "classifieds",
-                    "pathName": "pages/classifieds/classifieds",
-                    "query": ""
-                },
-                {
-                    "name": "ticket",
-                    "pathName": "pages/tickets/ticket",
-                    "query": "mid=137",
-                    "scene": null
-                },
-                {
-                    "name": "account",
-                    "pathName": "pages/account/account",
-                    "query": ""
-                },
-                {
-                    "name": "classified",
-                    "pathName": "pages/classifieds/classified",
-                    "query": "id=6483",
-                    "scene": null
-                },
-                {
-                    "name": "tickets",
-                    "pathName": "pages/tickets/tikets",
-                    "query": ""
-                },
-                {
-                    "name": "howto",
-                    "pathName": "pages/howto/howto",
-                    "query": ""
-                },
-                {
-                    "name": "articles",
-                    "pathName": "pages/arts/arts",
-                    "query": "",
-                    "scene": null
-                },
-                {
-                    "name": "article",
-                    "pathName": "pages/arts/art",
-                    "query": "id=7929",
-                    "scene": null
-                },
-                {
-                    "name": "howto",
-                    "pathName": "pages/howto/howto",
-                    "query": "id=2931",
-                    "scene": null
-                },
-                {
-                    "name": "moment",
-                    "pathName": "pages/moment/moment",
-                    "query": "id=3249",
-                    "scene": null
-                },
-                {
-                    "name": "eview_post",
-                    "pathName": "pages/places/review_post",
-                    "query": "id=3249&review=1",
-                    "scene": null
-                },
-                {
-                    "name": "Go",
-                    "pathName": "pages/page/go",
-                    "query": "id=7978&wv=1",
-                    "scene": null
-                },
-                {
-                    "name": "pages/gallery/gallery",
-                    "pathName": "pages/gallery/gallery",
-                    "query": "id=7654",
-                    "scene": null
-                },
-                {
-                    "name": "pages/addListing/addListing",
-                    "pathName": "pages/addListing/addListing",
-                    "query": "type=review",
-                    "scene": null
-                },
-                {
-                    "name": "scan",
-                    "pathName": "pages/tickets/scan",
-                    "query": "id=28&code=5e31549415f88",
-                    "scene": null
-                },
-                {
-                    "name": "add ticket user",
-                    "pathName": "pages/tickets/addUser",
-                    "query": "id=162",
-                    "scene": null
-                },
-                {
-                    "name": "add ticket",
-                    "pathName": "pages/tickets/addTicket",
-                    "query": "id=3249",
-                    "scene": null
-                },
-                {
-                    "name": "sells",
-                    "pathName": "pages/classifieds/sells",
-                    "query": "",
-                    "scene": null
-                },
-                {
-                    "name": "message with myself",
-                    "pathName": "pages/messages/message",
-                    "query": "uid=3285",
-                    "scene": null
-                },
-                {
-                    "name": "addlisting share",
-                    "pathName": "pages/addListing/addListing.html",
-                    "query": "type=review",
-                    "scene": null
-                },
-                {
-                    "name": "add place",
-                    "pathName": "pages/addListing/addListing",
-                    "query": "type=place",
-                    "scene": null
-                },
-                {
-                    "name": "newAd",
-                    "pathName": "subpackage/banners/newAd",
-                    "query": "type=place",
-                    "scene": null
-                },
-                {
-                    "name": "subpackage/banners/banner",
-                    "pathName": "subpackage/banners/banner",
-                    "query": "id=23",
-                    "scene": null
-                },
-                {
-                    "name": "banner admin view",
-                    "pathName": "subpackage/banners/banner",
-                    "query": "id=21",
-                    "scene": null
-                }
-            ]
+        {
+          "name": "event",
+          "pathName": "pages/events/event",
+          "query": "id=3249",
+          "scene": null
+        },
+        {
+          "name": "places",
+          "pathName": "pages/places/places",
+          "query": "tag=western",
+          "scene": null
+        },
+        {
+          "name": "classifieds",
+          "pathName": "pages/classifieds/classifieds",
+          "query": ""
+        },
+        {
+          "name": "ticket",
+          "pathName": "pages/tickets/ticket",
+          "query": "mid=137",
+          "scene": null
+        },
+        {
+          "name": "account",
+          "pathName": "pages/account/account",
+          "query": ""
+        },
+        {
+          "name": "classified",
+          "pathName": "pages/classifieds/classified",
+          "query": "id=6483",
+          "scene": null
+        },
+        {
+          "name": "tickets",
+          "pathName": "pages/tickets/tikets",
+          "query": ""
+        },
+        {
+          "name": "howto",
+          "pathName": "pages/howto/howto",
+          "query": ""
+        },
+        {
+          "name": "articles",
+          "pathName": "pages/arts/arts",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "article",
+          "pathName": "pages/arts/art",
+          "query": "id=7929",
+          "scene": null
+        },
+        {
+          "name": "howto",
+          "pathName": "pages/howto/howto",
+          "query": "id=2931",
+          "scene": null
+        },
+        {
+          "name": "moment",
+          "pathName": "pages/moment/moment",
+          "query": "id=3249",
+          "scene": null
+        },
+        {
+          "name": "eview_post",
+          "pathName": "pages/places/review_post",
+          "query": "id=3249&review=1",
+          "scene": null
+        },
+        {
+          "name": "Go",
+          "pathName": "pages/page/go",
+          "query": "id=7978&wv=1",
+          "scene": null
+        },
+        {
+          "name": "pages/gallery/gallery",
+          "pathName": "pages/gallery/gallery",
+          "query": "id=7654",
+          "scene": null
+        },
+        {
+          "name": "pages/addListing/addListing",
+          "pathName": "pages/addListing/addListing",
+          "query": "type=review",
+          "scene": null
+        },
+        {
+          "name": "scan",
+          "pathName": "pages/tickets/scan",
+          "query": "id=28&code=5e31549415f88",
+          "scene": null
+        },
+        {
+          "name": "add ticket user",
+          "pathName": "pages/tickets/addUser",
+          "query": "id=162",
+          "scene": null
+        },
+        {
+          "name": "add ticket",
+          "pathName": "pages/tickets/addTicket",
+          "query": "id=3249",
+          "scene": null
+        },
+        {
+          "name": "sells",
+          "pathName": "pages/classifieds/sells",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "message with myself",
+          "pathName": "pages/messages/message",
+          "query": "uid=3285",
+          "scene": null
+        },
+        {
+          "name": "addlisting share",
+          "pathName": "pages/addListing/addListing.html",
+          "query": "type=review",
+          "scene": null
+        },
+        {
+          "name": "add place",
+          "pathName": "pages/addListing/addListing",
+          "query": "type=place",
+          "scene": null
+        },
+        {
+          "name": "newAd",
+          "pathName": "subpackage/banners/newAd",
+          "query": "type=place",
+          "scene": null
+        },
+        {
+          "name": "subpackage/banners/banner",
+          "pathName": "subpackage/banners/banner",
+          "query": "id=23",
+          "scene": null
+        },
+        {
+          "name": "banner admin view",
+          "pathName": "subpackage/banners/banner",
+          "query": "id=21",
+          "scene": null
         }
-    },
-    "testRoot": "minitest/",
-    "packOptions": {
-        "ignore": [
-            {
-                "value": "/minitest",
-                "type": "folder"
-            }
-        ],
-        "include": []
-    },
-    "appid": "wx57d2f234802d3fda"
+      ]
+    }
+  },
+  "testRoot": "minitest/",
+  "packOptions": {
+    "ignore": [
+      {
+        "value": "/minitest",
+        "type": "folder"
+      }
+    ],
+    "include": []
+  },
+  "appid": "wx57d2f234802d3fda"
 }

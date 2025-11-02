@@ -40,7 +40,7 @@ Page({
         var that = this
         getApp<IAppOption>().loading()
         getApp<IAppOption>().callApi({
-            url: 'classified/getAll/?page=0&type=' + that.data.typeC + "&charityOnly=" + that.data.charityOnly,
+            url: 'classifieds?page=0&type=' + that.data.typeC + "&charityOnly=" + that.data.charityOnly,
             success(res) {
                 var c3 = [];
                 var call = [];
@@ -147,7 +147,7 @@ Page({
         var that = this
         getApp<IAppOption>().loading()
         getApp<IAppOption>().callApi({
-            url: 'classified/getAll/?page=' +
+            url: 'classifieds?page=' +
                 that.data.page + '&type=' + that.data.typeC + "&charityOnly=" + that.data.charityOnly,
             success(res) {
                 that.setData({
