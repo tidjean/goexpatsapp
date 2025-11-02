@@ -15,6 +15,7 @@ interface UserProfile {
 	account?: string;
 	isAdmin?: boolean;
 	uid?: string;
+	token?: string; // Sanctum token
 	// Backward compatibility properties
 	name?: string;
 	userImg?: string;
@@ -276,7 +277,8 @@ export class UserService {
 			account: apiData.account,
 			isAdmin: apiData.isAdmin,
 			wechatId: apiData.wechatId,
-			openid: apiData.openid
+			openid: apiData.openid,
+			hasToken: !!apiData.token
 		});
 		
 		const processed = {
@@ -289,6 +291,7 @@ export class UserService {
 			account: apiData.account || 'noregistered',
 			isAdmin: apiData.isAdmin || false,
 			uid: apiData.uid || apiData.id || '',
+			token: apiData.token || '', // Store Sanctum token
 			// Preserve additional API fields for backward compatibility
 			name: apiData.name || apiData.username || apiData.nickname || 'anonymous',
 			userImg: apiData.userImg || apiData.avatar || '',
@@ -303,7 +306,8 @@ export class UserService {
 			nickname: processed.nickname,
 			account: processed.account,
 			uid: processed.uid,
-			isAdmin: processed.isAdmin
+			isAdmin: processed.isAdmin,
+			hasToken: !!processed.token
 		});
 		
 		return processed;
@@ -637,6 +641,27 @@ export class UserService {
 			console.error('Error in getUserAsync:', error);
 			this.createAnonymousUser();
 			return this.currentUser;
+		}
+	}
+
+	/**
+	 * Get user's Sanctum token
+	 */
+	getToken(): string | null {
+		try {
+			if (this.currentUser && this.currentUser.token) {
+				return this.currentUser.token;
+			}
+
+			const userData = this.getCachedUser();
+			if (userData && userData.token) {
+				return userData.token;
+			}
+
+			return null;
+		} catch (error) {
+			console.error('Error in getToken:', error);
+			return null;
 		}
 	}
 

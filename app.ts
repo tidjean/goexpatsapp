@@ -439,7 +439,8 @@ App<IAppOption>({
             console.log('📡 [app.callApi] URL finale:', finalUrl);
             data.url = finalUrl;
             wx.request(data)
-        } else
+        } else {
+            // Get user and add Sanctum token to headers if available
             userService.getUser(function (userData: User) {
                 if (userData == null) {
                     userData = <User>{
@@ -448,8 +449,20 @@ App<IAppOption>({
                 }
                 const sym = data.url.includes('?') ? '&' : '?'
                 data.url = base + data.url + sym + 'code=' + userData.wechatId + '&session=' + app.globalData.session + '&api=' + api.api
+                
+                // Add Sanctum token to headers if available
+                const cachedUser = wx.getStorageSync('user');
+                if (cachedUser && cachedUser.token) {
+                    if (!data.header) {
+                        data.header = {};
+                    }
+                    data.header['Authorization'] = 'Bearer ' + cachedUser.token;
+                    console.log('🔑 [app.callApi] Token ajouté aux headers');
+                }
+                
                 wx.request(data)
             })
+        }
     },
 
     loading(l = true) {
