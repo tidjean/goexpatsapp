@@ -22,51 +22,6 @@ Page({
         load: true,
         collapse: '',
         classColapseAttending: 'close',
-        cardId: 0,
-        shareCard: { path: '', title: '', image: '' },
-        showManageModal: false,
-        sticky: false,
-        stickyHeight: 0,
-        customBar: 0,
-        modalWifi: false,
-        wifiSelectedIndex: -1,
-        wifiList: [],
-        ln: {}
-    },
-    copyTitle() {
-        wx.setClipboardData({
-            data: this.data.place.title,
-        })
-    },
-    checkNotification() {
-        // var that = this
-        // if (that.data.place.owner) {
-        //     wx.getSetting({
-        //         withSubscriptions: true,
-        //         success(res) {
-        //             const app = getApp()
-        //             if (res.subscriptionsSetting.mainSwitch == false || (typeof res.subscriptionsSetting[app.globalData.subscription['comment_received']] != 'undefined' && res.subscriptionsSetting[app.globalData.subscription['message']] == 'reject')) {
-        //                 that.setData({
-        //                     showNoNotification: true
-        //                 })
-        //             } else {
-        //                 that.setData({
-        //                     showNoNotification: false
-        //                 })
-        //             }
-
-        //             if (typeof res.subscriptionsSetting[app.globalData.subscription['comment_received']] == 'undefined') {
-        //                 that.setData({
-        //                     askNotification: true
-        //                 })
-        //             } else {
-        //                 that.setData({
-        //                     askNotification: false
-        //                 })
-        //             }
-        //         }
-        //     })
-        // }
     },
     goGroup() {
         app.navigate2({
@@ -82,7 +37,7 @@ Page({
             name: that.data.place.jr_englishname,
             address: that.data.place.jr_localaddress,
             complete(res) {
-                console.log(res)
+                // response intentionally ignored in UI flow
             }
         })
     },
@@ -344,35 +299,50 @@ Page({
     planningGo() {
         var that = this
         app.loading()
+        // Prefer exported isLoggedIn check to avoid race conditions and false negatives
+        if (!user.isLoggedIn()) {
+            app.loading(false)
+            that.setData({ login: true })
+            return
+        }
 
-        user.getUser(function (userData) {
-            if (userData.account != 'registered') {
+        // Toggle like/planning-go status
+        app.callApi({
+            url: 'places/' + that.data.place.id + '/like',
+            method: 'POST',
+            success(res: any) {
                 app.loading(false)
-                that.setData({
-                    login: true
-                })
-            } else {
-                app.callApi({
-                    url: 'places/' + that.data.place.id + '/planning-go',
-                    method: 'POST',
-                    success() {
+                try {
+                    if (res.data.success && res.data.obj) {
+                        const updatedPlace = Object.assign({}, that.data.place, res.data.obj)
+                        that.setData({ place: updatedPlace })
+                        app.ln(res.data.message || "MODAL_SUCCESS", (msg: string) => {
+                            wx.showToast({ title: msg, icon: 'success', duration: 1500 })
+                        })
+                    } else {
                         that.getPlace(that.data.place.id)
-                    },
-                })
+                    }
+                } catch (error) {
+                    console.error('[place] Error in planningGo success:', error)
+                    that.getPlace(that.data.place.id)
+                }
+            },
+            fail() {
+                app.loading(false)
+                wx.showToast({ title: 'Error updating status', icon: 'none' })
             }
         })
 
     },
     clearListComming() {
+        // Note: planning-go-clean endpoint no longer exists in backend
+        // This feature has been disabled as the endpoint was not migrated to Laravel API
         var that = this
-        app.loading()
-
-        app.callApi({
-            url: 'places/' + that.data.place.id + '/planning-go-clean',
-            method: 'POST',
-            success() {
-                that.getPlace(Number(that.data.place.id))
-            },
+        app.loading(false)
+        wx.showToast({
+            title: 'Feature not available',
+            icon: 'none',
+            duration: 2000
         })
     },
     uncollapseAttending() {
@@ -388,35 +358,24 @@ Page({
     },
     like() {
         var that = this
-        user.getUser(function (userData) {
-            if (userData.uid < 2) {
-                that.setData({
-                    login: true
-                })
-            } else {
-                app.loading()
-                app.callApi({
-                    url: 'places/' + that.data.place.id + '/like',
-                    method: 'POST',
-                    success() {
-                        var tmp = that.data.place;
-                        tmp.like = !(tmp.like)
-                        that.setData({
-                            place: tmp
-                        })
+        // Synchronous auth check
+        if (!user.isLoggedIn()) {
+            that.setData({ login: true })
+            return
+        }
 
-                        wx.showToast({
-                            title: 'Success',
-                            duration: 2000,
-                            mask: true,
-                        })
-                    },
-                    complete() {
-                        app.loading(false)
-                    },
-                })
-            }
+        app.loading()
+        app.callApi({
+            url: 'places/' + that.data.place.id + '/like',
+            method: 'POST',
+            success() {
+                var tmp = that.data.place;
+                tmp.like = !(tmp.like)
+                that.setData({ place: tmp })
 
+                wx.showToast({ title: 'Success', duration: 2000, mask: true })
+            },
+            complete() { app.loading(false) },
         })
 
     },

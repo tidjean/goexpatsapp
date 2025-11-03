@@ -56,20 +56,23 @@ Page({
             }
         })
 
-        user.getUser(userData => {
-            this.data.messages.push({
-                message,
-                type: 'text',
-                doInterval: false,
-                profile: "sender",
-                user: {
-                    userImg: userData.userImg
-                }
-            })
-            that.setData({
-                messages: that.data.messages
-            })
+        // Use synchronous cached user to avoid race and modal when already logged in
+        const currentUser = user.getUserAsync ? user.getUserAsync() : null;
+        if (!user.isLoggedIn()) {
+            that.setData({ login: true })
+            return
+        }
+
+        this.data.messages.push({
+            message,
+            type: 'text',
+            doInterval: false,
+            profile: "sender",
+            user: {
+                userImg: (currentUser && currentUser.userImg) ? currentUser.userImg : ''
+            }
         })
+        that.setData({ messages: that.data.messages })
 
         wx.hideNavigationBarLoading({})
 
@@ -149,18 +152,63 @@ Page({
 
         wx.hideShareMenu({})
 
-        user.getUser(userData => {
-            if (userData.account != 'registered') {
-                that.setData({
-                    login: true
-                })
-            } else {
-                messageService.getConversation(options.uid, messages => {
+        // Prefer synchronous auth check
+        const currentUser = user.getUserAsync ? user.getUserAsync() : null;
+        if (!user.isLoggedIn()) {
+            that.setData({ login: true })
+        } else {
+                // Resolve a usable uid from multiple possible option keys
+                const app = getApp<IAppOption>()
+                const defaultImg = (app && app.globalData && app.globalData.mediasUrl) ? app.globalData.mediasUrl + 'profile/anonymous.png' : ''
+                const targetUid = options.uid || options.uid_receiver || options.userId || options.senderId || options.id || options.to || options.from || options.user || '';
+
+                if (!targetUid) {
+                    console.warn('Message page opened without uid in options:', options)
+                    // Avoid calling API with undefined uid; initialize page with empty messages and default receiver
                     that.setData({
-                        isAdmin: userData.isAdmin,
-                        messages,
-                        receiver: messages[0].user,
-                        uid: options.uid
+                        isAdmin: (currentUser && currentUser.isAdmin) ? currentUser.isAdmin : false,
+                        messages: [],
+                        receiver: {
+                            uid: '',
+                            name: 'User',
+                            userImg: defaultImg,
+                            city: ''
+                        },
+                        uid: ''
+                    })
+                    return
+                }
+
+                messageService.getConversation(targetUid, messages => {
+                    // Ensure messages is always an array and guard access to [0]
+                    const safeMessages = Array.isArray(messages) ? messages : []
+
+                    // Normalize receiver object: the API may use different field names (name/username/nickname, userImg/avatar)
+                    const rawReceiver = (safeMessages.length > 0 && safeMessages[0] && safeMessages[0].user) ? safeMessages[0].user : null
+                    
+                    // rawReceiver normalized and safeMessages are available for debugging when needed
+                    
+                    const app = getApp<IAppOption>()
+                    const defaultImg = (app && app.globalData && app.globalData.mediasUrl) ? app.globalData.mediasUrl + 'profile/anonymous.png' : ''
+                    
+                    // If no rawReceiver, create a placeholder with uid from URL param
+                    const receiver = (rawReceiver ? {
+                        uid: rawReceiver.uid || rawReceiver.id || rawReceiver.userId || options.uid || '',
+                        name: rawReceiver.name || rawReceiver.username || rawReceiver.nickname || rawReceiver.nickName || 'User',
+                        userImg: rawReceiver.userImg || rawReceiver.avatar || rawReceiver.userImage || defaultImg,
+                        city: rawReceiver.city || rawReceiver.cityDisplay || ''
+                    } : {
+                        uid: options.uid || '',
+                        name: 'User',
+                        userImg: defaultImg,
+                        city: ''
+                    })
+
+                    that.setData({
+                        isAdmin: (currentUser && currentUser.isAdmin) ? currentUser.isAdmin : false,
+                        messages: safeMessages,
+                        receiver: receiver,
+                        uid: targetUid
                     })
 
                     wx.pageScrollTo({
@@ -170,11 +218,13 @@ Page({
                 })
                 setInterval(() => {
                     if (that.data.doInterval) {
-                        messageService.getConversation(options.uid, messages => {
-                            if (messages.length != that.data.messages.length && that.data.doInterval) {
-                                that.setData({
-                                    messages
-                                })
+                        messageService.getConversation(that.data.uid, messages => {
+                            const safeMessages = Array.isArray(messages) ? messages : []
+                            const currentMessages = Array.isArray(that.data.messages) ? that.data.messages : []
+                            if (safeMessages.length != currentMessages.length && that.data.doInterval) {
+                                    that.setData({
+                                        messages: safeMessages
+                                    })
                                 wx.pageScrollTo({
                                     scrollTop: 9999999,
                                     duration: 300
@@ -184,7 +234,6 @@ Page({
                     }
                 }, 3000)
             }
-        })
     },
     /**
      * Lifecycle function--Called when page is initially rendered

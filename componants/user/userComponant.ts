@@ -112,6 +112,8 @@ Component({
     },
     ready() {
         var that = this
+        
+    // ready lifecycle: set admin flag
 
         user.getUser(userData => {
             that.setData({

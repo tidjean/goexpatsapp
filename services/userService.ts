@@ -274,7 +274,29 @@ export class UserService {
 		const normalizedServer = this.normalizeUser(serverUser);
 		
 		const isDifferent = JSON.stringify(normalizedServer) !== JSON.stringify(normalizedCached);
-		
+
+		if (isDifferent) {
+			// Compute a key-by-key diff to help debugging why the cache is considered different
+			try {
+				const diff: any = {};
+				const keys = Array.from(new Set([...Object.keys(normalizedCached || {}), ...Object.keys(normalizedServer || {})]));
+				keys.forEach(k => {
+					const a = normalizedCached ? normalizedCached[k] : undefined;
+					const b = normalizedServer ? normalizedServer[k] : undefined;
+					if (JSON.stringify(a) !== JSON.stringify(b)) {
+						diff[k] = { cached: a, server: b };
+					}
+				});
+				// If the only difference is an auth/token related field, don't trigger a restart
+				const diffKeys = Object.keys(diff);
+				if (diffKeys.length === 1 && (diffKeys[0] === 'token' || diffKeys[0] === 'session')) {
+					return false;
+				}
+			} catch (e) {
+				console.error('❌ [UserService] Error computing detailed diff for shouldUpdateCache:', e);
+			}
+		}
+
 		return isDifferent;
 	}
 
@@ -287,6 +309,9 @@ export class UserService {
 		const normalized = { ...user };
 		delete normalized.lastLoginAt;
 		delete normalized.createdAt;
+		// Remove ephemeral/auth fields that should not trigger a cache-based relaunch
+		delete normalized.token;
+		delete normalized.session;
 
 		normalized.account = normalized.account || 'noregistered';
 		normalized.isAdmin = normalized.isAdmin || false;
@@ -300,11 +325,33 @@ export class UserService {
 	 * Met à jour l'utilisateur et redémarre l'app
 	 */
 	private updateUserAndRestart(serverUser: UserProfile): void {
+		// Save server user and log context before forcing the app to reLaunch
+		try {
+			const previousCached = this.getCachedUser();
+			// context logging removed
+		} catch (e) {
+			console.error('Error while logging updateUserAndRestart context:', e);
+		}
+
 		this.saveUser(serverUser);
 		this.currentUser = serverUser;
 
+		// Instead of forcing a reLaunch to the home page (which can unexpectedly redirect the user
+		// while they're interacting with the app), try to refresh the current page using the
+		// app.refresh() helper. If that's not available or fails, fall back to reLaunch as before.
 		setTimeout(() => {
-			wx.reLaunch({ url: '/pages/index/index' });
+			try {
+				const app = getApp<IAppOption>();
+				if (app && typeof (app as any).refresh === 'function') {
+					// Attempt a gentle refresh of the current page instead of jumping to home
+					(app as any).refresh();
+				} else {
+					wx.reLaunch({ url: '/pages/index/index' });
+				}
+			} catch (e) {
+				console.error('Error while attempting gentle refresh, falling back to reLaunch:', e);
+				try { wx.reLaunch({ url: '/pages/index/index' }); } catch (e2) { /* swallow */ }
+			}
 		}, 100);
 	}
 
@@ -340,7 +387,6 @@ export class UserService {
 	private saveUser(user: UserProfile): void {
 		try {
 			wx.setStorageSync(this.STORAGE_KEY, user);
-			wx.setStorageSync('userProfile', user);
 
 			// Mettre à jour les données globales
 			const app = getApp<IAppOption>();
@@ -430,6 +476,8 @@ export class UserService {
 	private processQueuedCall(apiCall: any, index: number): void {
 		if (apiCall._needsUserCode) {
 			this.addUserCodeToCall(apiCall);
+		} else if (apiCall._needsToken) {
+			this.addTokenToCall(apiCall);
 		} else {
 			wx.request(apiCall);
 		}
@@ -453,6 +501,29 @@ export class UserService {
 			apiCall.url += `${separator}code=${user.wechatId}&session=${app.globalData.session}&api=${api.api}`;
 			delete apiCall._needsUserCode;
 
+			wx.request(apiCall);
+		});
+	}
+
+	/**
+	 * Ajoute l'en-tête Authorization (Bearer token) à un appel API et l'exécute.
+	 */
+	private addTokenToCall(apiCall: any): void {
+		this.getUser((userData: any) => {
+			const cachedUser = wx.getStorageSync(this.STORAGE_KEY) || {};
+			if (cachedUser && cachedUser.token) {
+				if (!apiCall.header) apiCall.header = {};
+				apiCall.header['Authorization'] = 'Bearer ' + cachedUser.token;
+			}
+			// Ensure code/session/api params are attached as usual
+			const app = getApp<IAppOption>();
+			try {
+				const apiStorage = wx.getStorageSync('api') || { api: 'none' };
+				const separator = apiCall.url.includes('?') ? '&' : '?';
+				apiCall.url += `${separator}code=${cachedUser.wechatId || ''}&session=${app.globalData.session}&api=${apiStorage.api}`;
+			} catch (e) {
+				// ignore
+			}
 			wx.request(apiCall);
 		});
 	}
@@ -509,6 +580,7 @@ export class UserService {
 			const app = getApp<IAppOption>();
 			if (!app || !app.globalData || !app.globalData.userReady) {
 				// Attendre que le service soit prêt
+				// waiting for userReady
 				const checkUserReady = () => {
 					if (app && app.globalData && app.globalData.userReady) {
 						this.getUser(callback); // Réappeler une fois prêt
@@ -701,7 +773,6 @@ export class UserService {
 	clearUserData(): void {
 		try {
 			this.currentUser = null;
-			wx.removeStorageSync('userProfile');
 			wx.removeStorageSync('wechatUserInfo');
 			wx.removeStorageSync('session');
 			wx.removeStorageSync(this.STORAGE_KEY);
@@ -759,7 +830,32 @@ export class UserService {
 	 * Vérifie si l'utilisateur est connecté
 	 */
 	isLoggedIn(): boolean {
-		return this.currentUser !== null && this.currentUser.nickname !== 'anonymous';
+		// Check in-memory user first
+		if (this.currentUser && this.currentUser.nickname !== 'anonymous' && (this.currentUser.account === 'registered' || this.currentUser.openid)) {
+			return true;
+		}
+
+		// Fallback to cached user in storage
+		try {
+			const cachedUser = this.getCachedUser();
+			
+			// User is logged in if:
+			// 1. Has registered account, OR
+			// 2. Has openid/wechatId (authenticated via WeChat) and is not anonymous
+			const isRegistered = cachedUser && cachedUser.account === 'registered';
+			const isAuthenticated = cachedUser && 
+				cachedUser.nickname !== 'anonymous' && 
+				cachedUser.nickname !== this.TEMP_USER_MARKER &&
+				(cachedUser.openid || cachedUser.wechatId);
+			
+			if (isRegistered || isAuthenticated) {
+				return true;
+			}
+		} catch (e) {
+			console.error('Error checking cached user in isLoggedIn:', e);
+		}
+
+		return false;
 	}
 
 	/**
@@ -1069,4 +1165,14 @@ export function getContent(id: number, fnExec = function (_r: any) { }): void {
 
 export function isFellowingOfficialAccountPlus(fnExec: (_r: any) => void): void {
 	userService.isFellowingOfficialAccountPlus(fnExec);
+}
+
+// Convenience export to get the raw Sanctum token (if any)
+export function getToken(): string | null {
+    return userService.getToken();
+}
+
+// Convenience export to check whether the user is logged in
+export function isLoggedIn(): boolean {
+    return userService.isLoggedIn();
 }

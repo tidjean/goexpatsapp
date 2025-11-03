@@ -49,11 +49,11 @@ Component({
         changeText(e: WechatMiniprogram.Input) {
             //test if user is not NoPermission
 
-            if (this.data.user.account == 'noPermission') {
+            const currentUser = userService.getUserAsync ? userService.getUserAsync() : null;
+            if (currentUser && currentUser.account == 'noPermission') {
                 app.loading(false)
-                this.setData({
-                    login: true
-                })
+                this.setData({ login: true })
+                return
             }
             this.data.data.comment = e.detail.value
             this.setData({
@@ -75,7 +75,8 @@ Component({
                 id: this.data.lid
             }
 
-            if (that.data.user.account == 'blacklisted') {
+            const currentUser = userService.getUserAsync ? userService.getUserAsync() : null;
+            if (currentUser && currentUser.account == 'blacklisted') {
                 userService.showMikeModal()
             } else {
                 if (typeof data.comment != 'undefined' && data.comment != '') {

@@ -121,6 +121,25 @@ Page({
     getClassified(id) {
         var that = this
         classifiedService.getClassified(id, classified => {
+            // Normalize userOwner: if the API returns an anonymous user object, prefer the contact name from the classified
+            if (classified && typeof classified.userOwner === 'object') {
+                try {
+                    var owner = classified.userOwner || {};
+                    // If owner uid is 0 or name is 'Anonymous' (legacy), use the classified contact name or alias
+                    if ((typeof owner.uid === 'undefined' || owner.uid === 0) && (classified.name || classified.jr_name || classified.created_by_alias)) {
+                        owner.name = owner.name && owner.name !== 'Anonymous' ? owner.name : (classified.name || classified.jr_name || classified.created_by_alias);
+                    }
+                    // Ensure there is an avatar (fallback)
+                    if (!owner.userImg) {
+                        owner.userImg = getApp<IAppOption>().globalData.mediasUrl + '/profile/anonymous.png';
+                    }
+                    classified.userOwner = owner;
+                } catch (e) {
+                    // keep original if anything goes wrong
+                    console.error('Error normalizing userOwner', e);
+                }
+            }
+
             that.setData({
                 classified
             })

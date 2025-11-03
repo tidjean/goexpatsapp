@@ -2,6 +2,8 @@
 <view>
     <cu-custom bgColor="bg-blue" isCustom>
         <view slot="content" class="bg-white round">
+            <!-- DEBUG: Show receiver data -->
+            <view style="display:none;">{{receiver}}</view>
             <user user="{{helpers.safeObject(receiver)}}"></user>
         </view>
     </cu-custom>

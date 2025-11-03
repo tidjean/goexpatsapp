@@ -10,7 +10,13 @@ Page({
      */
     data: {
         query: '',
-        results: {},
+        // Initialize results with empty category arrays to avoid template errors
+        results: {
+            places: [],
+            events: [],
+            articles: [],
+            classifieds: []
+        },
         activeClass: '',
         ln: {
             search: "COMMON_SEARCH",
@@ -20,8 +26,30 @@ Page({
         var that = this
         getApp<IAppOption>().loading()
         listingService.search(that.data.query, results => {
+            // The API now returns results grouped by type by default: {places: [...], events: [...], classifieds: [...]}
+            // If we get a flat array (backward compatibility), convert it to grouped format
+            let normalized = results || {}
+            
+            if (Array.isArray(results)) {
+                // Flat array: group by type using the listing_type field
+                normalized = {
+                    places: results.filter((r: any) => r.listing_type === 'places' || r.catid === 95),
+                    events: results.filter((r: any) => r.listing_type === 'events' || r.catid === 228),
+                    articles: results.filter((r: any) => r.listing_type === 'articles'),
+                    classifieds: results.filter((r: any) => r.listing_type === 'classifieds' || r.catid === 227)
+                }
+            } else if (results && typeof results === 'object') {
+                // Already grouped - ensure all keys exist
+                normalized = {
+                    places: results.places || [],
+                    events: results.events || [],
+                    articles: results.articles || [],
+                    classifieds: results.classifieds || []
+                }
+            }
+
             that.setData({
-                results
+                results: normalized
             })
             getApp<IAppOption>().loading(false)
         })

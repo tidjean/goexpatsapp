@@ -32,7 +32,8 @@ Page({
         getApp<IAppOption>().loading()
 
         getApp<IAppOption>().callApi({
-            url: 'review/getAll/',
+            // use new API path 'reviews' (app.callApi also includes legacy transform)
+            url: 'reviews',
             success(res) {
                 that.setData({
                     reviews: res.data.obj,

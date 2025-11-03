@@ -5,21 +5,60 @@ import * as messageService from './services/messageService';
 
 //app.ts
 
+// Canonicalize object by sorting keys recursively so JSON.stringify is deterministic
+function sortKeysRecursive(obj: any): any {
+    if (obj === null || typeof obj !== 'object') return obj;
+    if (Array.isArray(obj)) {
+        return obj.map(item => sortKeysRecursive(item));
+    }
+    const keys = Object.keys(obj).sort();
+    const result: any = {};
+    for (const k of keys) {
+        result[k] = sortKeysRecursive(obj[k]);
+    }
+    return result;
+}
+
 // Hash function for translations - matches backend algorithm
 function hashTranslations(translations: any): string {
     if (!translations || typeof translations !== 'object') {
         return '';
     }
-    const jsonStr = JSON.stringify(translations);
-    let hash = 0;
-    for (let i = 0; i < jsonStr.length; i++) {
-        const char = jsonStr.charCodeAt(i);
-        hash = ((hash << 5) - hash) + char;
-        // Convert to 32-bit signed integer
-        hash = hash & 0xFFFFFFFF;
-        if (hash >= 0x80000000) {
-            hash -= 0x100000000;
+    // Use a canonical JSON representation with sorted keys so the hash matches the server
+    const canonical = sortKeysRecursive(translations);
+    const jsonStr = JSON.stringify(canonical);
+    // Use UTF-8 bytes so the hash matches the PHP implementation (which iterates bytes)
+    // Use TextEncoder when available, otherwise fallback to a small UTF-8 encoder
+    let bytes: Uint8Array;
+    if (typeof ((globalThis as any).TextEncoder) !== 'undefined') {
+        // TextEncoder exists in modern runtimes
+        bytes = (new (globalThis as any).TextEncoder()).encode(jsonStr);
+    } else {
+        const b: number[] = [];
+        for (let i = 0; i < jsonStr.length; i++) {
+            let code = jsonStr.charCodeAt(i);
+            if (code < 0x80) {
+                b.push(code);
+            } else if (code < 0x800) {
+                b.push(0xc0 | (code >> 6), 0x80 | (code & 0x3f));
+            } else if (code >= 0xd800 && code <= 0xdbff) {
+                // surrogate pair
+                const high = code;
+                const low = jsonStr.charCodeAt(++i);
+                const codePoint = ((high - 0xd800) << 10) + (low - 0xdc00) + 0x10000;
+                b.push(0xf0 | (codePoint >> 18), 0x80 | ((codePoint >> 12) & 0x3f), 0x80 | ((codePoint >> 6) & 0x3f), 0x80 | (codePoint & 0x3f));
+            } else {
+                b.push(0xe0 | (code >> 12), 0x80 | ((code >> 6) & 0x3f), 0x80 | (code & 0x3f));
+            }
         }
+        bytes = Uint8Array.from(b);
+    }
+    let hash = 0;
+    for (let i = 0; i < bytes.length; i++) {
+        const char = bytes[i];
+        hash = ((hash << 5) - hash) + char;
+        // Force signed 32-bit integer (matches PHP behavior)
+        hash = hash | 0;
     }
     return Math.abs(hash).toString(16);
 }
@@ -129,7 +168,6 @@ App<IAppOption>({
                 if (newLn) {
                     const hash = hashTranslations(newLn)
                     wx.setStorageSync('ln_hash', hash)
-                    console.log('[Language] Initial translations loaded and hashed:', hash)
                 }
             })
         }
@@ -147,7 +185,7 @@ App<IAppOption>({
                 const currentHash = hashTranslations(currentLn)
                 const serverHash = data.obj.hash
                 
-                console.log('[Language] Server hash:', serverHash, 'Current hash:', currentHash)
+                
                 
                 if (serverHash !== currentHash) {
                     wx.setStorageSync('ln', null)
@@ -158,7 +196,6 @@ App<IAppOption>({
                         if (newLn) {
                             const newHash = hashTranslations(newLn)
                             wx.setStorageSync('ln_hash', newHash)
-                            console.log('[Language] Translations updated and hashed:', newHash)
                         }
                     })
                 }
@@ -258,20 +295,19 @@ App<IAppOption>({
                 { pattern: /^event(?:\/get)?\/?id=(\d+)/, transform: (m) => `events/${m[1]}` },
                 { pattern: /^event\/getAll\/$/, transform: () => 'events' },
                 { pattern: /^event\/search\/$/, transform: () => 'events' },
+                // Reviews (legacy Joomla -> new Laravel)
+                { pattern: /^review\/getAll\//, transform: () => 'reviews' },
+                { pattern: /^review\/getAll\/?/, transform: () => 'reviews' },
                 { pattern: /^event\/like\/\?id=(\d+)/, transform: (m) => `events/${m[1]}/like`, method: 'POST' },
-                { pattern: /^event\/planningGo\/\?id=(\d+)/, transform: (m) => `events/${m[1]}/planning-go`, method: 'POST' },
-                { pattern: /^event\/getPlanningGoApi\/\?id=(\d+)/, transform: (m) => `events/${m[1]}/planning-go` },
-                { pattern: /^event\/planningGoClean\/\?id=(\d+)/, transform: (m) => `events/${m[1]}/planning-go-clean`, method: 'POST' },
                 { pattern: /^event\/add\/$/, transform: () => 'events', method: 'POST' },
                 { pattern: /^event\/edit\/$/, transform: () => 'events', method: 'PUT' },
                 
                 // Places
                 { pattern: /^place(?:\/get)?\/?id=(\d+)/, transform: (m) => `places/${m[1]}` },
                 { pattern: /^place\/getAllTags\/$/, transform: () => 'places/tags' },
+                { pattern: /^place\/getAll\/(.*)/, transform: (m) => `places${m[1] ? '?' + m[1] : ''}` },
                 { pattern: /^place\/getAddress\/\?lat=([^&]+)&long=([^&]+)/, transform: (m) => `places/address?lat=${m[1]}&long=${m[2]}` },
                 { pattern: /^place\/getMarkers\/$/, transform: () => 'places/markers' },
-                { pattern: /^place\/planningGo\/\?id=(\d+)/, transform: (m) => `places/${m[1]}/planning-go`, method: 'POST' },
-                { pattern: /^place\/planningGoClean\/\?id=(\d+)/, transform: (m) => `places/${m[1]}/planning-go-clean`, method: 'POST' },
                 { pattern: /^place\/like\/\?id=(\d+)/, transform: (m) => `places/${m[1]}/like`, method: 'POST' },
                 { pattern: /^place\/vote\/$/, transform: () => 'places/vote', method: 'POST' },
                 { pattern: /^place\/search\/$/, transform: () => 'places' },
@@ -295,6 +331,10 @@ App<IAppOption>({
                 { pattern: /^classified\/search\/$/, transform: () => 'classifieds' },
                 { pattern: /^classified\/validateCharitySell\/\?id=(\d+)/, transform: (m) => `classifieds/${m[1]}/validate-charity`, method: 'POST' },
                 { pattern: /^classified\/cancelCharitySell\/\?id=(\d+)/, transform: (m) => `classifieds/${m[1]}/cancel-charity`, method: 'POST' },
+                // Messages (legacy Joomla -> new Laravel)
+                { pattern: /^message\/getMyConversations\/?$/, transform: () => 'messages' },
+                { pattern: /^message\/getConversation\/\?uid=(\d+)/, transform: (m) => `messages/conversation/${m[1]}` },
+                { pattern: /^message\/sendMessage\/?$/, transform: () => 'messages', method: 'POST' },
                 
                 // Listings
                 { pattern: /^listing\/changeState\/\?id=(\d+)&state=([^&]+)/, transform: (m) => `listings/${m[1]}/state?state=${m[2]}`, method: 'POST' },
@@ -345,25 +385,49 @@ App<IAppOption>({
         // Vérifier si c'est un appel user/get (authentification) AVANT la transformation
         const isUserGetCall = data.url.includes('object=user') && data.url.includes('action=get');
         
-        console.log('[app.callApi] Analyse URL AVANT transformation:', data.url, 'isUserGetCall:', isUserGetCall);
+        
 
         // Transform the URL
         const transformed = transformUrl(data.url);
         if (transformed.url !== data.url) {
-            console.log(`[API Migration] ${data.url} → ${transformed.url}`);
             data.url = transformed.url;
         }
         if (transformed.method && !data.method) {
             data.method = transformed.method;
         }
 
+        // Normalize common "like" endpoints to plural resource form (match places behavior)
+        try {
+            // data.url is currently the path portion (no base)
+            const likeRegex = /^(?:\/?)(event|place|classified|article)s?\/(\d+)\/like(.*)$/;
+            const m = (data.url || '').match(likeRegex);
+            if (m) {
+                const singular = m[1];
+                const id = m[2];
+                const tail = m[3] || '';
+                const pluralMap: any = { event: 'events', place: 'places', classified: 'classifieds', article: 'articles' };
+                const plural = pluralMap[singular] || (singular + 's');
+                // Rebuild URL in canonical plural form and ensure POST method
+                data.url = `${plural}/${id}/like${tail}`;
+                if (!data.method) data.method = 'POST';
+            }
+        } catch (e) {
+            // noop
+        }
+
         // var app = getApp()
         var base = app.globalData.urlApi
         var api = wx.getStorageSync('api')
+        // Normalize api storage value so we always have a usable api string for the query param
+        var apiParam = 'none'
         if (api == null) {
-            api = {
-                api: 'none'
-            }
+            apiParam = 'none'
+        } else if (typeof api === 'string') {
+            // older code may store API as a simple string
+            apiParam = api
+        } else if (typeof api === 'object') {
+            // prefer `api.api`, fall back to `name` or `api` property
+            apiParam = api.api || api.name || apiParam
         }
 
         if (typeof app.globalData.urlApi == 'undefined') {
@@ -373,6 +437,41 @@ App<IAppOption>({
         // Debug log pour voir l'état de userReady
         
         // Vérifier si l'utilisateur est prêt (sauf pour les appels qui n'en ont pas besoin)
+        // If this is a like endpoint for resources that require authentication and we don't
+        // have a stored token yet, queue the call and attempt to refresh the user token.
+        try {
+            const authLikeRegex = /^(?:\/?)(events|places|classifieds|articles)\/\d+\/like(.*)$/;
+            const isAuthLike = authLikeRegex.test(data.url || '');
+            if (isAuthLike) {
+                const cachedUser = wx.getStorageSync('user') || {};
+                if (!cachedUser.token) {
+                    if (!app.globalData.apiQueue) app.globalData.apiQueue = [];
+                    app.globalData.apiQueue.push({
+                        ...data,
+                        url: base + data.url,
+                        _needsToken: true
+                    });
+
+                    // Try to refresh the user (obtain a token) in background. When refreshed,
+                    // force userReady to true so queued calls are processed.
+                    userService.refreshUser().then(() => {
+                        try {
+                            userService.forceUserReady();
+                        } catch (e) {
+                            console.error('Error forcing user ready after refresh:', e);
+                        }
+                    }).catch((e) => {
+                        console.warn('refreshUser failed while queuing like call:', e);
+                    });
+
+                    return; // don't proceed now - queued
+                }
+            }
+        } catch (e) {
+            // noop if regex or storage access fails
+            console.error('Error checking auth-like endpoint:', e);
+        }
+
         if (!app.globalData.userReady && !noUser && !data.url.includes('content/getLanguage') && !isUserGetCall) {
             // Ajouter à la queue au lieu d'exécuter immédiatement
             if (!app.globalData.apiQueue) {
@@ -408,59 +507,99 @@ App<IAppOption>({
             data.complete = () => { app.loading(false) }
         }
 
+        // helper to do a request and retry on 404 for common plural/singular endpoints (like/compat)
+        const doRequest = (reqData: any, retries = 2) => {
+            try {
+                wx.request({
+                    ...reqData,
+                    success: (res: any) => {
+                        // If server returned 404, try alternate resource naming once
+                        if (res.statusCode === 404 && retries > 0 && typeof reqData.url === 'string' && reqData.url.includes('/')) {
+                            try {
+                                const urlPath = reqData.url.replace(base, '');
+                                // try swapping plural <-> singular for the resource segment
+                                const fallbackUrl = urlPath.replace(/\/(events|places|classifieds|articles)\//, (m: string, p1: string) => {
+                                    const map: any = { events: 'event', places: 'place', classifieds: 'classified', articles: 'article' };
+                                    return '/' + (map[p1] || p1) + '/';
+                                });
+                                if (fallbackUrl !== urlPath) {
+                                    const newReq = { ...reqData, url: base + fallbackUrl };
+                                    doRequest(newReq, retries - 1);
+                                    return;
+                                }
+                            } catch (e) {
+                                console.error('Error computing fallback URL on 404:', e);
+                            }
+                        }
+                        // forward original success
+                        reqData.success && reqData.success(res);
+                    },
+                    fail: reqData.fail,
+                    complete: reqData.complete
+                });
+            } catch (e) {
+                console.error('Error in doRequest:', e);
+                reqData.fail && reqData.fail(e);
+            }
+        };
+
         if (data.url.includes('content/getLanguage/?ln=') !== false || noUser) {
             const sym = data.url.includes('?') ? '&' : '?'
             data.url = base + data.url + sym + 'session=' + app.globalData.session
-            wx.request(data)
+            doRequest(data)
         } else if (isUserGetCall) {
-            // Pour les appels user/get, récupérer directement l'utilisateur (même temporaire)
-            const cachedUser = wx.getStorageSync('user');
-            
-            console.log('🔍 [app.callApi] Utilisateur en cache pour user/get:', {
-                exists: !!cachedUser,
-                wechatId: cachedUser?.wechatId,
-                code: cachedUser?.code,
-                nickname: cachedUser?.nickname
-            });
-            
-            let userCode = '';
-            if (cachedUser && cachedUser.wechatId) {
-                userCode = cachedUser.wechatId;
-                console.log('✅ [app.callApi] Utilisation de wechatId:', userCode.substring(0, 10) + '...');
-            } else if (cachedUser && cachedUser.code) {
-                userCode = cachedUser.code;
-                console.log('✅ [app.callApi] Utilisation de code:', userCode.substring(0, 10) + '...');
-            } else {
-                console.warn('❌ [app.callApi] NO CODE FOUND IN CACHED USER:', cachedUser);
-            }
-            
+            // Pour les appels user/get, l'URL contient déjà le code fourni par userService.callUserGetApi
+            // Il ne faut PAS ajouter un deuxième paramètre code (cela écraserait le premier)
+            // On ajoute seulement session et api
             const sym = data.url.includes('?') ? '&' : '?'
-            const finalUrl = base + data.url + sym + 'code=' + userCode + '&session=' + app.globalData.session + '&api=' + api.api;
-            console.log('📡 [app.callApi] URL finale:', finalUrl);
+            const finalUrl = base + data.url + sym + 'session=' + app.globalData.session + '&api=' + apiParam;
+            
             data.url = finalUrl;
-            wx.request(data)
+            doRequest(data)
         } else {
-            // Get user and add Sanctum token to headers if available
-            userService.getUser(function (userData: User) {
+            // Get user and add Sanctum token to headers if available.
+            // If there's no token (temporary user), attempt to refresh the user first
+            userService.getUser(async function (userData: User) {
                 if (userData == null) {
                     userData = <User>{
                         wechatId: ''
                     }
                 }
                 const sym = data.url.includes('?') ? '&' : '?'
-                data.url = base + data.url + sym + 'code=' + userData.wechatId + '&session=' + app.globalData.session + '&api=' + api.api
-                
-                // Add Sanctum token to headers if available
-                const cachedUser = wx.getStorageSync('user');
-                if (cachedUser && cachedUser.token) {
-                    if (!data.header) {
-                        data.header = {};
+                data.url = base + data.url + sym + 'code=' + userData.wechatId + '&session=' + app.globalData.session + '&api=' + apiParam
+
+                // Check cached user for token using service helper first
+                let token = userService.getToken();
+                let cachedUser: any = userService.getUserAsync() || wx.getStorageSync('user') || {};
+
+                const setAuthHeaderAndSend = () => {
+                    if (token) {
+                        if (!data.header) data.header = {};
+                        data.header['Authorization'] = 'Bearer ' + token;
+                    } else if (cachedUser && cachedUser.token) {
+                        if (!data.header) data.header = {};
+                        data.header['Authorization'] = 'Bearer ' + cachedUser.token;
                     }
-                    data.header['Authorization'] = 'Bearer ' + cachedUser.token;
-                    console.log('🔑 [app.callApi] Token ajouté aux headers');
+                    doRequest(data);
+                };
+
+                // If we already have a token, send immediately
+                if (token || (cachedUser && cachedUser.token)) {
+                    setAuthHeaderAndSend();
+                    return;
                 }
-                
-                wx.request(data)
+
+                // No token found: try to refresh user (get a fresh token) before sending the request.
+                try {
+                    const refreshed = await userService.refreshUser();
+                    // refreshUser will save into storage if successful
+                    cachedUser = wx.getStorageSync('user') || cachedUser;
+                } catch (e) {
+                    // ignore refresh errors and continue without token
+                    console.warn('⚠️ [app.callApi] refreshUser failed, proceeding without token', e);
+                }
+
+                setAuthHeaderAndSend();
             })
         }
     },

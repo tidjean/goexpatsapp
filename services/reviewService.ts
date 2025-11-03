@@ -6,54 +6,76 @@ function postReview(data: any, fnExec = function (_r: any) { }) {
     let app = getApp<IAppOption>()
     app.loading()
 
-    //test if the current user is logged
-    userService.getUser(userData => {
-        var logged = (userData.account == 'registered') ? true : false
-        if (!logged) {
-            app.loading(false)
-            app.modalError('MODAL_NEED_REGISTER!')
-            return
-        }
+    // Ensure user is logged in synchronously to avoid races
+    if (!userService.isLoggedIn()) {
+        app.loading(false)
+        app.modalError('MODAL_NEED_REGISTER!')
+        return
+    }
+    const userData = userService.getUserAsync();
         
+        // Prepare payload for new API:
+        // - Create: POST /api/reviews with { listing_id, rating, comments, title }
+        // - Update: PUT /api/reviews/{id} with { rating?, comments?, title? }
+        let url = '';
+        let method: 'POST' | 'PUT' = 'POST';
+
+        // Map legacy fields to new API fields
         if (typeof data.rid !== 'undefined' && data.rid > 0) {
-            var url = 'review/edit/';
-            data.id = data.rid
+            url = 'reviews/' + data.rid;
+            method = 'PUT';
         } else {
-            var url = 'review/add/';
+            url = 'reviews';
+            method = 'POST';
         }
+
+        // Build request payload expected by new API
+        const payload: any = {};
+        // listing id: prefer ref.id, then data.id or data.lid
+        payload.listing_id = (data.ref && data.ref.id) ? data.ref.id : (data.id || data.lid || data.listing_id || 0);
+        // comments field
+        payload.comments = data.comment || data.comments || '';
+        // rating
+        if (typeof data.rating !== 'undefined') payload.rating = Number(data.rating);
+        // title
+        if (typeof data.title !== 'undefined') payload.title = data.title;
+        // user_id (required since authentication is temporarily disabled)
+    payload.user_id = (userData && (userData.id || userData.uid)) ? (userData.id || userData.uid) : (data.user_id || 0);
+
         app.callApi({
             url: url,
-            data,
-            method: 'POST',
+            data: payload,
+            method: method,
+            header: {
+                'Content-Type': 'application/json'
+            },
             success(res: resGoexpatsApi) {
-                var returnData = res.data.obj;
+                const returnData = res.data.obj;
                 if (res.data.success) {
+                    // upload the images if there is some
+                    const medias = data.medias || wx.getStorageSync('medias') || [];
+                    wx.removeStorageSync('medias');
 
-                    //upload the images if there is some
-                    var medias = data.medias || wx.getStorageSync('medias') || []
-                    wx.removeStorageSync('medias')
+                    const reviewId = returnData?.id || returnData?.reviewid || returnData?.reviewId || 0;
+                    const listingId = returnData?.pid || payload.listing_id || 0;
 
-                    if (medias.length) {
-                        // Convertir les médias en array de chemins si nécessaire
-                        var mediaPaths = medias.map((media: any) => {
-                            return media.src || media;
+                    if (medias && medias.length) {
+                        // Convert medias to array of paths
+                        const mediaPaths = medias.map((m: any) => m.src || m);
+                        mediaService.queueAddMedia(listingId, reviewId, 'listing', mediaPaths, 0, () => {
+                            app.loading(false);
+                            fnExec(returnData.id || reviewId);
                         });
-                        
-                        mediaService.queueAddMedia(returnData.return.id, returnData.id, 'listing', mediaPaths, 0, () => {
-                            app.loading(false)
-                            fnExec(res.data.obj)
-                        })
                     } else {
-                        app.loading(false)
-                        fnExec(returnData.id)
+                        app.loading(false);
+                        fnExec(returnData.id || reviewId);
                     }
                 } else {
-                    app.loading(false)
-                    app.modalError(res.data.message)
+                    app.loading(false);
+                    app.modalError(res.data.message);
                 }
             },
-        })
-    })
+        });
 }
 
 function getReview(id: number, fnExec = function (_r: any) { }) {

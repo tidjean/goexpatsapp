@@ -26,6 +26,10 @@ interface IndexData {
 	currentPage: number;
 	hasMoreData: boolean;
 	loadingMore: boolean;
+	base: string;
+	mediasUrl: string;
+	promos: any[];
+	events: any[];
 }
 
 Page({
@@ -110,14 +114,16 @@ Page({
 			active: app.active
 		});
 
-		// Mettre à jour l'interface
+		// Mettre à jour l'interface (inclure `base` pour les templates qui l'utilisent)
 		this.setData({
 			appTitle: app.displayName || app.official_account,
 			selectedCity: app.api,
+			base: app.api,
 			showAppsB: false,
 			currentPage: 0,
 			hasMoreData: true
 		});
+        
 
 		// Changer l'API dans l'app
 		const appInstance = getApp<IAppOption>();
@@ -387,12 +393,24 @@ Page({
 	onLoad() {
 		// Initialize appTitle immediately
 		const api = wx.getStorageSync('api');
-		if (api && (api.display_name || api.name)) {
+		if (api) {
+			// `api` in storage can be either a string or an object. Older code sometimes stored
+			// the city code under `name` while other places used `api`.
+			let baseVal = '';
+			if (typeof api === 'string') {
+				baseVal = api;
+			} else if (api.api) {
+				baseVal = api.api;
+			} else if (api.name) {
+				baseVal = api.name;
+			}
+
 			this.setData({
 				appTitle: api.display_name || api.name || 'GoExpats',
-				base: api.api,
-				groupsUrl: encodeURIComponent(getApp<IAppOption>().globalData.urlApi + '/wechat-groups-' + api.api)
+				base: baseVal,
+				groupsUrl: encodeURIComponent(getApp<IAppOption>().globalData.urlApi + '/wechat-groups-' + baseVal)
 			});
+            
 		}
 
 		// S'assurer que le loading initial est affiché
@@ -425,9 +443,9 @@ Page({
 
 	search(e: any) {
 		const searchTerm = e.detail.value;
-		if (searchTerm) {
+		if (searchTerm && searchTerm.trim()) {
 			wx.navigateTo({
-				url: `/pages/search/search?q=${encodeURIComponent(searchTerm)}`
+				url: `/subpackage/search/search?q=${encodeURIComponent(searchTerm.trim())}`
 			});
 		}
 	},

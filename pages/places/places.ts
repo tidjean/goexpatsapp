@@ -17,7 +17,7 @@ Page({
 		tag: 0,
 		vote: {},
 		district: 0,
-		lastTag: "restaurant",
+		lastTag: "all",
 		lastTagText: "",
 		name: '',
 		districts: ['districts'],
@@ -29,6 +29,10 @@ Page({
 		api: ''
 	},
 	setPlaces(places) {
+		// Defensive: ensure places is an array
+		if (!Array.isArray(places)) {
+			places = []
+		}
 		var first = []
 		var second = []
 		var end = 3
@@ -69,7 +73,12 @@ Page({
 		if (name != '' && name != undefined) {
 			url = url + '?name=' + name
 		} else {
-			url = url + '?tag=' + that.data.lastTag + '&page=' + that.data.page
+			// Omit the tag parameter when lastTag is the special 'all' value
+			if (that.data.lastTag && that.data.lastTag !== 'all') {
+				url = url + '?tag=' + that.data.lastTag + '&page=' + that.data.page
+			} else {
+				url = url + '?page=' + that.data.page
+			}
 		}
 
 		getApp<IAppOption>().loading()
@@ -77,9 +86,16 @@ Page({
 		getApp<IAppOption>().callApi({
 			url: url,
 			success(res) {
-				that.setData({
-					vote: res.data.options.votes
-				})
+				// Defensive: options or votes may be undefined when API returns minimal data
+				try {
+					const votes = res && res.data && res.data.options && res.data.options.votes ? res.data.options.votes : {};
+					that.setData({
+						vote: votes
+					})
+				} catch (e) {
+					console.warn('Failed to set votes from API response', e, res);
+					that.setData({ vote: {} });
+				}
 				that.setPlaces(res.data.obj)
 				that.setData({
 					markers: [],
@@ -127,7 +143,8 @@ Page({
 				var dataMarker: any = {}
 				if (name != '' && name != undefined) {
 					dataMarker.name = name
-				} else {
+				} else if (that.data.lastTag && that.data.lastTag !== 'all') {
+					// only include tag when it's not the generic 'all'
 					dataMarker.tag = that.data.lastTag
 				}
 				placeService.getMarkers(dataMarker, res => {
@@ -255,8 +272,25 @@ Page({
 					}
 				})
 			} else {
+				// prefer an explicit 'all' tag if present, otherwise fall back to first tag
+				let allText = ''
+				for (let t of tags) {
+					if (t.value === 'all') {
+						allText = t.text
+						break
+					}
+					if (t.subTags && t.subTags.length) {
+						for (let st of t.subTags) {
+							if (st.value === 'all') {
+								allText = st.text
+								break
+							}
+						}
+						if (allText) break
+					}
+				}
 				that.setData({
-					lastTagText: tags[0].text,
+					lastTagText: allText || (tags[0] && tags[0].text) || '',
 				})
 			}
 			if (options.search != '') {
@@ -324,8 +358,9 @@ Page({
 	shareFn() {
 		var api = wx.getStorageSync('api')
 		var that = this
-		var path = '/pages/places/places?tag=' + this.data.lastTag + '&api=' + api.api
-		var title = 'Places (' + this.data.lastTagText + ')'
+	// Build share path: omit tag when it's the generic 'all' tag
+	var path = '/pages/places/places' + (this.data.lastTag && this.data.lastTag !== 'all' ? ('?tag=' + this.data.lastTag + '&api=' + api.api) : ('?api=' + api.api))
+	var title = 'Places (' + this.data.lastTagText + ')'
 		var imageUrl = ''
 
 		if (typeof that.data.shareCard == 'object') {

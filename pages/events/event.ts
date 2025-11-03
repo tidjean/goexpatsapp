@@ -265,41 +265,50 @@ Page({
     planningGo() {
         var that = this
         app.loading()
+        // Prefer using the service-level isLoggedIn check to avoid races with cached user data.
+        if (!userService.isLoggedIn()) {
+            app.loading(false)
+            that.setData({ login: true })
+            return
+        }
 
-        userService.getUser(function (userData) {
-            if (userData.uid < 2) {
+        // Toggle like/planning-go status
+        app.callApi({
+            url: 'events/' + that.data.event.id + '/like',
+            method: 'POST',
+            success(res: any) {
                 app.loading(false)
-
-                that.setData({
-                    login: true
-                })
-            } else {
-                app.callApi({
-                    url: 'events/' + that.data.event.id + '/planning-go',
-                    method: 'POST',
-                    success() {
-                        app.callApi({
-                            url: 'events/' + that.data.event.id + '/planning-go',
-                            success() {
-                                that.getEvent(that.data.event.id)
-                            },
+                try {
+                    if (res.data.success && res.data.obj) {
+                        const updatedEvent = Object.assign({}, that.data.event, res.data.obj)
+                        that.setData({ event: updatedEvent })
+                        app.ln(res.data.message || "MODAL_SUCCESS", (msg: string) => {
+                            wx.showToast({ title: msg, icon: 'success', duration: 1500 })
                         })
-                    },
-                })
+                    } else {
+                        that.getEvent(that.data.event.id)
+                    }
+                } catch (error) {
+                    console.error('[event] Error in planningGo success:', error)
+                    that.getEvent(that.data.event.id)
+                }
+            },
+            fail() {
+                app.loading(false)
+                wx.showToast({ title: 'Error updating status', icon: 'none' })
             }
         })
     },
 
     clearListComming() {
+        // Note: planning-go-clean endpoint no longer exists in backend
+        // This feature has been disabled as the endpoint was not migrated to Laravel API
         var that = this
-        app.loading()
-
-        app.callApi({
-            url: 'events/' + this.data.event.id + '/planning-go-clean',
-            method: 'POST',
-            success() {
-                that.getEvent(that.data.event.id)
-            },
+        app.loading(false)
+        wx.showToast({
+            title: 'Feature not available',
+            icon: 'none',
+            duration: 2000
         })
     },
     uncollapseAttending() {
@@ -323,36 +332,30 @@ Page({
 
     like() {
         var that = this
-        userService.getUser(function (userData) {
-            if (userData.uid < 2) {
-                that.setData({
-                    login: true
-                })
-            } else {
-                app.loading()
-                app.callApi({
-                    url: 'events/' + that.data.event.id + '/like',
-                    method: 'POST',
-                    success() {
-                        var tmp = that.data.event;
-                        tmp.like = !(tmp.like)
-                        that.setData({
-                            event: tmp
-                        })
+        // Use the exported isLoggedIn helper to avoid false negatives from uid checks
+        const loggedIn = userService.isLoggedIn();
 
-                        app.ln("MODAL_COPIED", str => {
-                            wx.showToast({
-                                title: str,
-                                icon: 'success',
-                                duration: 2000
-                            })
-                        })
-                    },
-                    complete() {
-                        app.loading(false)
-                    },
+        if (!loggedIn) {
+            that.setData({ login: true })
+            return
+        }
+
+        app.loading()
+        app.callApi({
+            url: 'events/' + that.data.event.id + '/like',
+            method: 'POST',
+            success() {
+                var tmp = that.data.event;
+                tmp.like = !(tmp.like)
+                that.setData({ event: tmp })
+
+                app.ln("MODAL_COPIED", str => {
+                    wx.showToast({ title: str, icon: 'success', duration: 2000 })
                 })
-            }
+            },
+            complete() {
+                app.loading(false)
+            },
         })
     },
     moderations(e: WechatMiniprogram.BaseEvent) {

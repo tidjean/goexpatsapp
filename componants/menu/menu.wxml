@@ -189,13 +189,8 @@
                     <view class="cuIcon-present icon text-purple" style="font-size: 25px;"></view>
                     <ln key="MENU_PROMO"></ln>
                 </navigator>
-                <view class='menu-item' bindtap="showLogin" wx:if="{{uid == 0 || uid == ''}}">
+                <navigator class='menu-item' url="/subpackage/messages/message?uid={{support}}" bindcomplete="test">
                     <view class="cuIcon-service icon text-orange" style="font-size: 25px;"></view>
-                    <ln key="MENU_CONTACTUS"></ln>
-                </view>
-                <navigator class='menu-item' wx:else url="/subpackage/messages/message?uid={{support}}"
-                    bindcomplete="test">
-                    <view class="cuIcon-service  icon text-orange" style="font-size: 25px;"></view>
                     <ln key="MENU_CONTACTUS"></ln>
                 </navigator>
             </view>
