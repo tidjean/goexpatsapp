@@ -138,13 +138,21 @@ function publish(id: number, fnExec = (_r: any) => { }) {
     })
 }
 
-function getReviews(id: number, fnExec = function (_r: number) { }) {
+function getReviews(id: number, fnExec = function (_r: any) { }) {
     let app = getApp<IAppOption>()
     app.callApi({
         url: 'reviews?listing_id=' + id,
         success(res: resGoexpatsApi) {
             if (res.data.success) {
-                fnExec(res.data.obj)
+                // Normalize callback payload to an object containing reviews array and a total count so
+                // pages can merge it into their listing object via Object.assign.
+                // Prefer server pagination total when available, otherwise fall back to returned array length.
+                const reviews = res.data.obj || [];
+                const pagination: any = (res.data as any).pagination;
+                const total = pagination && typeof pagination.total !== 'undefined'
+                    ? pagination.total
+                    : (Array.isArray(reviews) ? reviews.length : 0);
+                fnExec({ reviews: reviews, reviews_count: total })
             } else {
                 app.modalError(res.data.message)
             }

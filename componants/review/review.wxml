@@ -1,3 +1,12 @@
+<!--
+    Component: review
+    - Displays a review and its replies.
+    - Admins (art.isAdmin) can validate replies (green check) and delete replies.
+    - Reply deletion is handled by the `deleteReply` method and calls the API via reviewService.
+    - Replies are rendered from `art.replies` which is updated after posting a reply via getReplies().
+    - Keep UI optimistic: the component removes a reply from the list immediately after requesting deletion.
+        Consider changing this to remove only on successful API response if you want rollback on failure.
+-->
 <wxs src="/utils/helpers.wxs" module="helpers" />
 <view class="cu-card dynamic {{border?'margin':'marginT'}} {{art.medias.length > 0 ? 'roundcorner':''}}" bindtap="click">
     <view class="image" wx:if="{{art.medias.length > 0}}">
@@ -20,9 +29,9 @@
                     <van-rate value="{{ art.rating_png }}" wx:if="{{art.rating_png > 0.0}}" disabled-color="#fbbd08" disabled />
                 </view>
                 <van-divider wx:if="{{(art.rating_png && art.rating!= 0.0) || index}}" />
-                <view class="padding-lr-sm round text-grey" wx:if="{{art.comment}}">
+                <view class="padding-lr-sm round text-grey" wx:if="{{art.comment|| art.comments}}">
                     <view class="flex padding">
-                        <rich-text nodes="{{art.comment}}"></rich-text>
+                        <rich-text nodes="{{art.comment || art.comments}}"></rich-text>
                     </view>
                 </view>
                 <view class="padding-left text-sm margin-left-xl" style="position: relative;" wx:for="{{art.replies}}" wx:key="id">
@@ -31,7 +40,7 @@
                         {{item.text}}
                         <view class="text-xl flex text-left solid-top padding-top">
                             <button class="bg-green cuIcon-roundcheck " wx:if="{{item.status == 0 && art.isAdmin}}" catchtap="moderationReply" data-id="{{item.id}}"></button>
-                            <button class="text-red cuIcon-delete " wx:if="{{item.canDel}}" catchtap="deleteReply" data-id="{{item.id}}" data-index="{{index}}"></button>
+                            <button class="text-red cuIcon-delete " wx:if="{{item.canDel || art.isAdmin}}" catchtap="deleteReply" data-id="{{item.id}}" data-index="{{index}}"></button>
                         </view>
                     </view>
                 </view>

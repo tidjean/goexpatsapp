@@ -175,17 +175,15 @@ Component({
                             title: 'LOGIN_MODAL_TITLE',
                         })
                     } else {
-                        //send the reply to the api
-                        reviewService.reply(that.data.art.id, reply, id => {
-                            that.data.art.replies.push({
-                                user: userData,
-                                text: 'Under moderation',
-                                canDel: true,
-                                id
-                            })
-                            that.setData({
-                                art: that.data.art,
-                                replyValue: ''
+                        //send the reply to the api and reload replies from API
+                        reviewService.reply(that.data.art.id, reply, undefined, () => {
+                            // after server accepted the reply, reload replies to get the canonical list/status
+                            reviewService.getReplies(that.data.art.id, (replies: any[]) => {
+                                that.data.art.replies = replies
+                                that.setData({
+                                    art: that.data.art,
+                                    replyValue: ''
+                                })
                             })
                         })
                     }

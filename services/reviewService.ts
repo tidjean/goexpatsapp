@@ -132,10 +132,31 @@ function reply(id: number, reply: string, listingId?: number, fnExec = function 
     })
 }
 
+function getReplies(id: number, fnExec = function (_r: any) { }) {
+    let app = getApp<IAppOption>()
+    app.loading()
+    app.callApi({
+        url: 'review/getReplies/?id=' + id,
+        success(res: resGoexpatsApi) {
+            app.loading(false)
+            if (!res.data.success) {
+                app.modalError(res.data.message)
+            } else {
+                fnExec(res.data.obj)
+            }
+        }
+    })
+}
+
 function deleteReply(id: number, rid: number) {
     let app = getApp<IAppOption>()
+    // The legacy API expects: POST /api/review/deleteReply with parameters:
+    // - id: the review id (listing/review parent)
+    // - rid: the reply id to delete
+    // Our function signature is deleteReply(replyId, reviewId) so map accordingly.
     app.callApi({
-        url: 'review/deleteReply/?id=' + id + '&rid=' + rid,
+        url: 'review/deleteReply/?id=' + rid + '&rid=' + id,
+        method: 'DELETE',
         success(res: resGoexpatsApi) {
             if (!res.data.success) {
                 app.modalError(res.data.message)
@@ -191,4 +212,4 @@ function getReviewAI(review: string, id: number, fnExec = (_r: any) => { }) {
         }
     })
 }
-export { postReview, getReview, getReviewListing, reply, deleteReply, moderationReply, vote, getReviewAI }
+export { postReview, getReview, getReviewListing, reply, deleteReply, moderationReply, vote, getReviewAI, getReplies }
