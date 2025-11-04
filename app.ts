@@ -510,6 +510,14 @@ App<IAppOption>({
         // helper to do a request and retry on 404 for common plural/singular endpoints (like/compat)
         const doRequest = (reqData: any, retries = 2) => {
             try {
+                // Ensure requests to the API explicitly ask for JSON so Laravel
+                // returns JSON errors (422/401) instead of HTML redirects (302).
+                // Also add X-Requested-With for older frameworks that check it.
+                reqData.header = Object.assign({
+                    'Accept': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest'
+                }, reqData.header || {});
+
                 wx.request({
                     ...reqData,
                     success: (res: any) => {
