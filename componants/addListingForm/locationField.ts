@@ -41,6 +41,10 @@ Component({
                                 latitude: newVal.lat,
                                 longitude: newVal.long
                             });
+                            // Mettre à jour le marker pour refléter la nouvelle position
+                            if (typeof this.updateMarkersFromProps === 'function') {
+                                try { this.updateMarkersFromProps(); } catch (e) { /* ignore */ }
+                            }
                         }
                     }, 100);
                 }
@@ -73,6 +77,10 @@ Component({
                                 latitude: this.properties.map.lat,
                                 longitude: this.properties.map.long
                             });
+                            // Mettre à jour le marker quand la carte est affichée
+                            if (typeof this.updateMarkersFromProps === 'function') {
+                                try { this.updateMarkersFromProps(); } catch (e) { /* ignore */ }
+                            }
                         }
                     }, 200); // Délai plus long pour laisser la carte s'initialiser
                 }
@@ -374,8 +382,16 @@ Component({
         
         // Si physicalStore est activé dans les données, initialiser la carte
         const data = this.data.locationData;
-        if (data.jr_status && Array.isArray(data.jr_status) && 
-            data.jr_status.includes('physical-store')) {
+        // jr_status peut être une chaîne '*physical-store*' ou un tableau
+        let hasPhysical = false;
+        if (data && typeof data.jr_status !== 'undefined') {
+            if (Array.isArray(data.jr_status)) {
+                hasPhysical = data.jr_status.includes('physical-store');
+            } else if (typeof data.jr_status === 'string') {
+                hasPhysical = data.jr_status.indexOf('physical-store') !== -1;
+            }
+        }
+        if (hasPhysical) {
             this.initializeMap();
         }
     }
