@@ -99,7 +99,8 @@ Component({
     data: {
         locationData: {} as any,
         showGetAddress: false,
-        lastSentData: null as any // Pour éviter de renvoyer les mêmes données
+        lastSentData: null as any, // Pour éviter de renvoyer les mêmes données
+        markers: [] as any[]
     },
     
     methods: {
@@ -108,8 +109,6 @@ Component({
             const data = this.data.locationData;
             let delivery = false;
             let physicalStore = false;
-            
-            console.log('LocationField updateLocationState called with data:', data);
             
             if (data.jr_status && Array.isArray(data.jr_status)) {
                 delivery = data.jr_status.includes('online-service-delivery');
@@ -121,6 +120,9 @@ Component({
             
             // Déclencher le changement pour notifier le parent des modifications
             this.triggerChange();
+
+            // Mettre à jour les markers après avoir synchronisé data
+            this.updateMarkers();
         },
         
         // Gérer le changement des switches de localisation
@@ -176,7 +178,10 @@ Component({
                 
                 // Les coordonnées existent déjà dans la propriété map, activer showMap et forcer mise à jour
                 that.triggerEvent('showmapchange', { value: true });
-                
+
+                // Mettre à jour les markers pour centrer le pin
+                that.updateMarkersFromProps();
+
                 // Forcer la mise à jour de la carte après un délai pour qu'elle soit rendue
                 setTimeout(() => {
                     const mapContext = wx.createMapContext('map', that);
@@ -224,11 +229,13 @@ Component({
                                 jr_longitude: loc.longitude,
                             };
                             
-                            this.setData({ 
-                                locationData: locationData,
-                                showGetAddress: true
-                            });
-                            this.triggerChange();
+                                    this.setData({ 
+                                        locationData: locationData,
+                                        showGetAddress: true
+                                    });
+                                    // Mettre à jour les markers pour refléter la nouvelle position
+                                    this.updateMarkers();
+                                    this.triggerChange();
                         } else {
                             console.warn('Invalid location data received from map');
                         }
@@ -236,6 +243,49 @@ Component({
                 });
             }
         },
+
+                // Mettre à jour les markers internes à partir de locationData ou des propriétés map
+                updateMarkers() {
+                    let lat: number | undefined;
+                    let long: number | undefined;
+
+                    if (this.data.locationData && this.data.locationData.location) {
+                        lat = this.data.locationData.location.jr_latitude;
+                        long = this.data.locationData.location.jr_longitude;
+                    }
+
+                    if ((typeof lat === 'undefined' || typeof long === 'undefined') && this.properties.map) {
+                        lat = this.properties.map.lat;
+                        long = this.properties.map.long;
+                    }
+
+                    if (typeof lat === 'number' && typeof long === 'number' && !isNaN(lat) && !isNaN(long)) {
+                        const markers = [{
+                            id: 1,
+                            latitude: lat,
+                            longitude: long,
+                            iconPath: '/pictures/infos_icons/pin.png',
+                            width: 32,
+                            height: 32,
+                        }];
+                        this.setData({ markers });
+                    }
+                },
+
+                // Mettre à jour les markers directement depuis les propriétés map
+                updateMarkersFromProps() {
+                    if (this.properties.map && typeof this.properties.map.lat === 'number' && typeof this.properties.map.long === 'number') {
+                        const markers = [{
+                            id: 1,
+                            latitude: this.properties.map.lat,
+                            longitude: this.properties.map.long,
+                            iconPath: '/pictures/infos_icons/pin.png',
+                            width: 32,
+                            height: 32,
+                        }];
+                        this.setData({ markers });
+                    }
+                },
         
         // Obtenir l'adresse depuis la position du pin
         getAddressFromPin() {
@@ -300,30 +350,20 @@ Component({
             const currentDataString = JSON.stringify(this.data.locationData);
             const lastDataString = JSON.stringify(this.data.lastSentData);
             
-            console.log('LocationField triggerChange called');
-            console.log('Current data:', currentDataString);
-            console.log('Last sent data:', lastDataString);
-            console.log('Data changed:', currentDataString !== lastDataString);
-            
             if (currentDataString !== lastDataString) {
                 this.setData({
                     lastSentData: JSON.parse(currentDataString) // Deep copy
                 });
                 
-                console.log('Triggering location change event with:', this.data.locationData);
                 this.triggerEvent('change', {
                     field: 'location',
                     value: this.data.locationData
                 });
-            } else {
-                console.log('LocationField: No change detected, event not triggered');
             }
         }
     },
     
     ready() {
-        console.log('LocationField ready, initializing with value:', this.properties.value);
-        
         // Initialiser lastSentData pour éviter les problèmes de comparaison
         this.setData({
             lastSentData: {}

@@ -1365,14 +1365,42 @@ Page({
                     }
                 } else if (typeof options != 'undefined' && typeof options.id != 'undefined') {
 
+                    // Request the type-specific endpoint (places/{id}, events/{id}, etc.)
+                    // If type is provided in options, use it; otherwise we need to query API to determine type
+                    const typeMap: Record<string, string> = {
+                        place: 'places',
+                        event: 'events',
+                        classified: 'classifieds',
+                        sell: 'classifieds',
+                        article: 'articles'
+                    }
+
+                    // Build URL based on provided type
+                    let url = ''
+                    if (typeof options.type !== 'undefined' && options.type && typeMap[options.type]) {
+                        // Type explicitly provided - use it
+                        url = typeMap[options.type] + '/' + options.id
+                    } else {
+                        // Type not provided - try each endpoint to find which one has this ID
+                        // Start with places since it's most common
+                        url = 'places/' + options.id
+                    }
+
                     app.callApi({
-                        url: 'content/getEdit/?id=' + options.id,
+                        url: url,
                         success: (res: resGoexpatsApi) => {
                             if (res.data.success == true) {
                                 var s = res.data.obj
                                 if (!s.id && options.id) s.id = Number(options.id)
+                                
+                                // Set type from response or from options
+                                let detectedType = s.type || s.listing_type
+                                if (typeof detectedType === 'undefined' && typeof options.type !== 'undefined') {
+                                    detectedType = options.type
+                                }
+                                
                                 that.setData({
-                                    type: s.type,
+                                    type: detectedType,
                                     isNew: false,
                                 })
                                 wx.setStorageSync('dataPost', s)
@@ -1408,7 +1436,7 @@ Page({
                                             mainTags: tags
                                         })
                                         for (var i = 0; i < tags.length; i++) {
-                                            if (s.tags.find((t: any) => t.value === tags[i].value)) {
+                                            if (Array.isArray(s.tags) && s.tags.find((t: any) => t.value === tags[i].value)) {
                                                 s.jr_businesstype = tags[i].value
                                                 that.setData({
                                                     mainTagsPlace: tags[i].text,
@@ -1418,7 +1446,7 @@ Page({
                                         }
                                         s.jr_keywords = []
                                         for (var j = 0; j < that.data.subTags.length; j++) {
-                                            if (s.tags.find((t: any) => t.value === that.data.subTags[j].value)) {
+                                            if (Array.isArray(s.tags) && s.tags.find((t: any) => t.value === that.data.subTags[j].value)) {
                                                 that.data.subTags[j].checked = true
                                                 s.jr_keywords.push(that.data.subTags[j].value)
                                             }
@@ -1429,7 +1457,7 @@ Page({
                                         wx.setStorageSync('dataPost', s)
                                     })
 
-                                    if (s.jr_status.includes('physical-store')) {
+                                    if (s.jr_status && typeof s.jr_status.includes === 'function' && s.jr_status.includes('physical-store')) {
                                         var lat = (typeof s.jr_latitude === 'number' && !isNaN(s.jr_latitude)) ? s.jr_latitude : parseFloat(s.jr_latitude);
                                         var long = (typeof s.jr_longitude === 'number' && !isNaN(s.jr_longitude)) ? s.jr_longitude : parseFloat(s.jr_longitude);
                                         that.setData({
@@ -1442,7 +1470,7 @@ Page({
                                             }
                                         })
                                     }
-                                    if (s.jr_status.includes('online-service-delivery')) {
+                                    if (s.jr_status && typeof s.jr_status.includes === 'function' && s.jr_status.includes('online-service-delivery')) {
                                         that.setData({
                                             delivery: true
                                         })
@@ -1723,6 +1751,38 @@ Page({
             });
             // Synchroniser les composants article tags
             this.syncArticleTagsValue();
+
+            // Si les données contiennent une localisation physique, activer la carte et positionner le pin
+            try {
+                const hasPhysical = storedData.jr_status && Array.isArray(storedData.jr_status) && storedData.jr_status.indexOf('physical-store') !== -1;
+                let lat: any = undefined;
+                let long: any = undefined;
+
+                if (storedData.location && typeof storedData.location.jr_latitude === 'number' && typeof storedData.location.jr_longitude === 'number') {
+                    lat = storedData.location.jr_latitude;
+                    long = storedData.location.jr_longitude;
+                } else if (typeof storedData.jr_latitude === 'number' && typeof storedData.jr_longitude === 'number') {
+                    lat = storedData.jr_latitude;
+                    long = storedData.jr_longitude;
+                }
+
+                if (hasPhysical) {
+                    const newState: any = { physicalStore: true, showMap: true };
+                    if (typeof lat === 'number' && typeof long === 'number' && !isNaN(lat) && !isNaN(long)) {
+                        newState.map = { lat: lat, long: long, scale: 18 };
+                    }
+                    this.setData(newState);
+                    // Also persist to storage map so components observing map get the change
+                    // Merge with existing storage
+                    const s = wx.getStorageSync('dataPost') || {};
+                    if (!s.location && typeof lat === 'number' && typeof long === 'number') {
+                        s.location = { jr_latitude: lat, jr_longitude: long };
+                        wx.setStorageSync('dataPost', s);
+                    }
+                }
+            } catch (err) {
+                console.warn('Error while initializing map on show', err);
+            }
         }
         
         if (storedMedias.length > 0) {
