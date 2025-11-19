@@ -300,13 +300,21 @@ function edit(fnExec = function () { }) {
     let app = getApp<IAppOption>()
     app.loading()
     //send the request
-    var url = 'classified/edit/';
     var s = wx.getStorageSync("dataPost")
+    // Prefer explicit id fields (id, lid, contentid)
+    const id = (s && (s.id || s.lid || s.contentid)) ? (s.id || s.lid || s.contentid) : null
+
+    let url = 'classified/edit/'
+    let method: any = 'POST'
+    if (id) {
+        url = `classifieds/${id}`
+        method = 'PUT'
+    }
 
     app.callApi({
         url: url,
         data: s,
-        method: 'POST',
+        method: method,
         success(res: resGoexpatsApi) {
             if (res.data.success) {
                 app.loading(false)

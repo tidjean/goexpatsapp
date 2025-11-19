@@ -74,17 +74,24 @@ function edit(fnExec = function (_r: any) { }) {
     let app = getApp<IAppOption>()
     app.loading()
     //send the request
-    var url = 'events';
     var s = wx.getStorageSync("dataPost")
+    // Prefer explicit id fields (id, lid, contentid)
+    const id = (s && (s.id || s.lid || s.contentid)) ? (s.id || s.lid || s.contentid) : null
+
+    var url = 'events'
     var images = wx.getStorageSync('medias') || []
     
     console.log('EventService.edit - Data to send:', JSON.stringify(s));
     console.log('EventService.edit - Images to upload:', images);
 
+    // If we have an id, call the REST-style endpoint with PUT
+    const method = id ? 'PUT' : 'POST'
+    if (id) url = `events/${id}`
+
     app.callApi({
         url: url,
         data: s,
-        method: 'POST',
+        method: method,
         success(res: resGoexpatsApi) {
             console.log('EventService.edit - API Response:', res.data);
             if (res.data.success) {

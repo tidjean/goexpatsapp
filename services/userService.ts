@@ -2,6 +2,8 @@
 // Gestion unifiée des utilisateurs avec authentification WeChat
 // Note: getApp() is a global WeChat Mini Program function, declared in typings/index.d.ts
 
+import { normalizeMediaUrl } from '../utils/media';
+
 interface UserProfile {
 	id: string;
 	openid: string;
@@ -413,7 +415,7 @@ export class UserService {
 			id: '',
 			openid: '',
 			nickname: 'anonymous',
-			avatar: app.globalData.mediasUrl + 'profile/anonymous.png',
+			avatar: normalizeMediaUrl(),
 			city: '',
 			language: 'fr',
 			account: 'noregistered',

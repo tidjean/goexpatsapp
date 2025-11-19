@@ -184,19 +184,71 @@ function getReference(url: string, fnExec = (_r: any) => { }) {
 }
 
 function save (data: any, callback = (_r: any) => { }) {
-    let app = getApp<IAppOption>()
+    const app = getApp<IAppOption>()
     app.loading()
+
+    // Determine target endpoint and HTTP method based on listing type
+    const type = (data && data.type) ? data.type : ''
+
+    const typeMap: Record<string, string> = {
+        place: 'places',
+        event: 'events',
+        classified: 'classifieds',
+        sell: 'classifieds',
+        article: 'articles'
+    }
+
+    // If no type found, fallback to legacy endpoint to avoid breaking callers
+    const prefix = typeMap[type] || ''
+
+    
+
+    let url = ''
+    let method: any = 'POST'
+
+    if (prefix) {
+        if (data && data.id) {
+            url = `${prefix}/${data.id}`
+            method = 'PUT'
+        } else {
+            url = `${prefix}`
+            method = 'POST'
+        }
+    } else {
+        // Legacy fallback: if we have an id but no explicit type, try to infer
+        // resource from catid so we can still use PUT for updates.
+        if (data && data.id) {
+            const catid = (data.catid !== undefined && data.catid !== null) ? data.catid : null;
+            const catMap: Record<number, string> = {
+                95: 'places',
+                228: 'events',
+                227: 'classifieds'
+            };
+            if (catid && (catMap as any)[catid]) {
+                url = `${(catMap as any)[catid]}/${data.id}`;
+                method = 'PUT';
+            } else {
+                // fallback to legacy endpoint if we cannot infer resource type
+                url = 'listing/save/'
+                method = 'POST'
+            }
+        } else {
+            // Legacy fallback when creating new listing without type
+            url = 'listing/save/'
+            method = 'POST'
+        }
+    }
+
+    
+
     app.callApi({
-        url: 'listing/save/',
-        method: 'POST',
+        url,
+        method,
         data,
         success(res: resGoexpatsApi) {
             app.loading(false)
             if (res.data.success) {
-                wx.showToast({
-                    title: 'Listing saved successfully',
-                    icon: 'success'
-                })
+                wx.showToast({ title: 'Listing saved successfully', icon: 'success' })
                 callback(res.data.obj)
             } else {
                 app.modalError(res.data.message)

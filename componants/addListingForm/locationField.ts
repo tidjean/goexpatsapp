@@ -118,14 +118,23 @@ Component({
             let delivery = false;
             let physicalStore = false;
             
-            if (data.jr_status && Array.isArray(data.jr_status)) {
-                delivery = data.jr_status.includes('online-service-delivery');
-                physicalStore = data.jr_status.includes('physical-store');
+            if (data.location_store && Array.isArray(data.location_store)) {
+                delivery = data.location_store.includes('online-service-delivery');
+                physicalStore = data.location_store.includes('physical-store');
             }
             
-            // Les propriétés sont maintenant passées depuis le parent
-            // Pas besoin de setData ici car ce sont des properties
-            
+            // Notify parent of delivery/physicalStore state so bound switches update
+            try {
+                if (typeof delivery !== 'undefined' && delivery !== this.properties.delivery) {
+                    this.triggerEvent('deliverychange', { value: delivery });
+                }
+                if (typeof physicalStore !== 'undefined' && physicalStore !== this.properties.physicalStore) {
+                    this.triggerEvent('physicalstorechange', { value: physicalStore });
+                }
+            } catch (e) {
+                // Non-blocking: if triggerEvent fails, continue
+            }
+
             // Déclencher le changement pour notifier le parent des modifications
             this.triggerChange();
 
@@ -139,17 +148,17 @@ Component({
             const key = e.currentTarget.dataset.location;
             const locationData = { ...this.data.locationData };
             
-            if (typeof locationData.jr_status === 'undefined') {
-                locationData.jr_status = [key];
+            if (typeof locationData.location_store === 'undefined') {
+                locationData.location_store = [key];
             } else {
                 if (!value) {
-                    const index = locationData.jr_status.indexOf(key);
+                    const index = locationData.location_store.indexOf(key);
                     if (index > -1) {
-                        locationData.jr_status.splice(index, 1);
+                        locationData.location_store.splice(index, 1);
                     }
                 } else {
-                    if (!locationData.jr_status.includes(key)) {
-                        locationData.jr_status.push(key);
+                    if (!locationData.location_store.includes(key)) {
+                        locationData.location_store.push(key);
                     }
                 }
             }
@@ -382,16 +391,23 @@ Component({
         
         // Si physicalStore est activé dans les données, initialiser la carte
         const data = this.data.locationData;
-        // jr_status peut être une chaîne '*physical-store*' ou un tableau
+        // location_store peut être une chaîne '*physical-store*' ou un tableau
         let hasPhysical = false;
-        if (data && typeof data.jr_status !== 'undefined') {
-            if (Array.isArray(data.jr_status)) {
-                hasPhysical = data.jr_status.includes('physical-store');
-            } else if (typeof data.jr_status === 'string') {
-                hasPhysical = data.jr_status.indexOf('physical-store') !== -1;
+        if (data && typeof data.location_store !== 'undefined') {
+            if (Array.isArray(data.location_store)) {
+                hasPhysical = data.location_store.includes('physical-store');
+            } else if (typeof data.location_store === 'string') {
+                hasPhysical = data.location_store.indexOf('physical-store') !== -1;
             }
         }
         if (hasPhysical) {
+            // Ensure parent knows that physicalStore is active so the switch is toggled
+            try {
+                if (!this.properties.physicalStore) {
+                    this.triggerEvent('physicalstorechange', { value: true });
+                }
+            } catch (e) { /* ignore */ }
+
             this.initializeMap();
         }
     }

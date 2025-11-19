@@ -76,7 +76,7 @@ Page({
             app.modalError("ADDLISTING_ADD_IMAGE")
         } else if (type == 'place' && typeof s.jr_businesstype == 'undefined') {
             app.modalError("ADDLISTING_ADD_MAIN_TAG")
-        } else if (type == 'place' && typeof s.jr_status == 'undefined') {
+        } else if (type == 'place' && typeof s.location_store == 'undefined') {
             app.modalError("ADDLISTING_ADD_LOCATION")
         } else if (type == 'event' && typeof s.jr_eventday == 'undefined') {
             app.modalError("ADDLISTING_ADD_DATE")
@@ -560,13 +560,13 @@ Page({
         var key = e.currentTarget.dataset.location
         var s = wx.getStorageSync('dataPost')
 
-        if (typeof s.jr_status == 'undefined') {
-            s.jr_status = [key]
+        if (typeof s.location_store == 'undefined') {
+            s.location_store = [key]
         } else {
             if (!value) {
-                s.jr_status.splice(s.jr_status.indexOf(key), 1)
+                s.location_store.splice(s.location_store.indexOf(key), 1)
             } else {
-                s.jr_status.push(key)
+                s.location_store.push(key)
             }
         }
         wx.setStorageSync('dataPost', s)
@@ -1457,7 +1457,7 @@ Page({
                                         wx.setStorageSync('dataPost', s)
                                     })
 
-                                    if (s.jr_status && typeof s.jr_status.includes === 'function' && s.jr_status.includes('physical-store')) {
+                                    if (s.location_store && typeof s.location_store.includes === 'function' && s.location_store.includes('physical-store')) {
                                         var lat = (typeof s.jr_latitude === 'number' && !isNaN(s.jr_latitude)) ? s.jr_latitude : parseFloat(s.jr_latitude);
                                         var long = (typeof s.jr_longitude === 'number' && !isNaN(s.jr_longitude)) ? s.jr_longitude : parseFloat(s.jr_longitude);
                                         that.setData({
@@ -1470,7 +1470,7 @@ Page({
                                             }
                                         })
                                     }
-                                    if (s.jr_status && typeof s.jr_status.includes === 'function' && s.jr_status.includes('online-service-delivery')) {
+                                    if (s.location_store && typeof s.location_store.includes === 'function' && s.location_store.includes('online-service-delivery')) {
                                         that.setData({
                                             delivery: true
                                         })
@@ -1754,28 +1754,37 @@ Page({
 
             // Si les données contiennent une localisation physique, activer la carte et positionner le pin
             try {
-                const hasPhysical = storedData.jr_status && Array.isArray(storedData.jr_status) && storedData.jr_status.indexOf('physical-store') !== -1;
+                // location_store peut être un tableau ou une chaîne (ex: '*physical-store*'), gérer les deux cas
+                let hasPhysical = false;
+                if (storedData && typeof storedData.location_store !== 'undefined') {
+                    if (Array.isArray(storedData.location_store)) {
+                        hasPhysical = storedData.location_store.indexOf('physical-store') !== -1;
+                    } else if (typeof storedData.location_store === 'string') {
+                        hasPhysical = storedData.location_store.indexOf('physical-store') !== -1;
+                    }
+                }
+
                 let lat: any = undefined;
                 let long: any = undefined;
 
-                if (storedData.location && typeof storedData.location.jr_latitude === 'number' && typeof storedData.location.jr_longitude === 'number') {
-                    lat = storedData.location.jr_latitude;
-                    long = storedData.location.jr_longitude;
-                } else if (typeof storedData.jr_latitude === 'number' && typeof storedData.jr_longitude === 'number') {
-                    lat = storedData.jr_latitude;
-                    long = storedData.jr_longitude;
+                if (storedData.location && (typeof storedData.location.jr_latitude !== 'undefined' || typeof storedData.location.jr_longitude !== 'undefined')) {
+                    lat = parseFloat(storedData.location.jr_latitude);
+                    long = parseFloat(storedData.location.jr_longitude);
+                } else if (typeof storedData.jr_latitude !== 'undefined' || typeof storedData.jr_longitude !== 'undefined') {
+                    lat = parseFloat(storedData.jr_latitude);
+                    long = parseFloat(storedData.jr_longitude);
                 }
 
                 if (hasPhysical) {
                     const newState: any = { physicalStore: true, showMap: true };
-                    if (typeof lat === 'number' && typeof long === 'number' && !isNaN(lat) && !isNaN(long)) {
+                    if (!isNaN(lat) && !isNaN(long)) {
                         newState.map = { lat: lat, long: long, scale: 18 };
                     }
                     this.setData(newState);
-                    // Also persist to storage map so components observing map get the change
-                    // Merge with existing storage
+
+                    // Persist to storage location so components observing storage get the change
                     const s = wx.getStorageSync('dataPost') || {};
-                    if (!s.location && typeof lat === 'number' && typeof long === 'number') {
+                    if ((!s.location || typeof s.location.jr_latitude === 'undefined') && !isNaN(lat) && !isNaN(long)) {
                         s.location = { jr_latitude: lat, jr_longitude: long };
                         wx.setStorageSync('dataPost', s);
                     }

@@ -31,9 +31,9 @@
             <swiper-item wx:for="{{place.medias}}" wx:key='$index' wx:for-item="media" bindtap="showPicture"
                 data-index="{{index}}">
                 <view wx:if="{{media.type == 'photo'}}">
-                    <image src="{{media.src}}" mode="aspectFill" class="bg-black"></image>
+                    <image src="{{media.url || media.src}}" mode="aspectFill" class="bg-black"></image>
                 </view>
-                <video src="{{media.src}}" wx:else class="videoSwiper" autoplay muted loop show-progress="{{false}}"
+                <video src="{{media.url || media.src}}" wx:else class="videoSwiper" autoplay muted loop show-progress="{{false}}"
                     show-center-play-btn="{{false}}" show-play-btn="{{false}}" show-fullscreen-btn="{{false}}"></video>
             </swiper-item>
         </swiper>
@@ -235,8 +235,8 @@
             <bulle title1="PLACE_MEMBER_FAN" params1="{{[place.userComming.length]}}"
                 title2="{{(classColapseAttending)?'EVENT_EXPEND_LIST':'EVENT_INPEND_LIST'}}" padding>
                 <view class="cu-avatar-group" wx:if="{{classColapseAttending == 'close'}}">
-                    <view wx:for="{{place.userComming}}" wx:key="id" wx:for-item="userc" class="cu-avatar round lg"
-                        style="background-image:url({{userc.userImg}});"></view>
+                    <image wx:for="{{place.userComming}}" wx:key="id" wx:for-item="userc" class="cu-avatar round lg"
+                        src="{{userc.userImg}}" mode="aspectFill"></image>
                 </view>
                 <view catchtap wx:for="{{place.userComming}}" wx:key="id" wx:for-item="userc"
                     wx:if="{{classColapseAttending != 'close'}}">
@@ -385,7 +385,7 @@
             <view class="separator"></view>
             <!-- REVIEW -->
             <view id="reviews" class="cu-bar bg-white padding-left text-grey margin-bottom-sm">
-                <ln key="PLACE_REVIEWS"></ln>
+                <ln class="cuIcon-messagefill" key="PLACE_REVIEWS"></ln>
             </view>
             <review-inline lid="{{place.id}}" review wx:if="{{!place.reviewed}}" />
             <view class="separator"></view>

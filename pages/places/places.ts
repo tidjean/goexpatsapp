@@ -147,17 +147,18 @@ Page({
 					// only include tag when it's not the generic 'all'
 					dataMarker.tag = that.data.lastTag
 				}
-				placeService.getMarkers(dataMarker, res => {
-					res.forEach(function (entry) {
-						if (typeof entry.jr_longitude != 'undefined' && typeof entry.jr_latitude != 'undefined' && !listing_ids.includes(entry.content_id_use)) {
-							that.setMarker(entry.jr_longitude, entry.jr_latitude, '', entry.content_id_use, '')
-						}
-					})
-					that.setData({
-						markers: that.data.markers,
-						points: that.data.points,
-					})
-				})
+				// placeService.getMarkers(dataMarker, res => {
+				// 	console.log('additional markers:', res)
+				// 	res.forEach(function (entry) {
+				// 		if (typeof entry.jr_longitude != 'undefined' && typeof entry.jr_latitude != 'undefined' && !listing_ids.includes(entry.content_id_use)) {
+				// 			that.setMarker(entry.jr_longitude, entry.jr_latitude, '', entry.content_id_use, '')
+				// 		}
+				// 	})
+				// 	that.setData({
+				// 		markers: that.data.markers,
+				// 		points: that.data.points,
+				// 	})
+				// })
 			}
 		})
 	},
@@ -352,6 +353,10 @@ Page({
 			that.data.points.push({
 				latitude: latitude,
 				longitude: longitude
+			})
+			that.setData({
+				markers: that.data.markers,
+				points: that.data.points
 			})
 		}
 	},

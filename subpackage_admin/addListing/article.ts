@@ -1,7 +1,7 @@
 // Converted from JS to TS
 // TODO: Add proper TypeScript types
 
-var articleService = require('../../services/articleService.js')
+var listingService = require('../../services/listingService.js')
 
 Page({
 
@@ -70,7 +70,9 @@ Page({
         });
         s.tags = tags
 
-        articleService.add(s, () => {
+        // Use listingService.save() and set type to 'article'
+        s.type = 'article'
+        listingService.save(s, (_r: any) => {
             wx.reLaunch({
                 url: '/pages/index/index',
             })

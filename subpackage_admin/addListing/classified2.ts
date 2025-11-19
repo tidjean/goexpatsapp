@@ -2,7 +2,7 @@
 // TODO: Add proper TypeScript types
 
 var user = require('../../services/userService')
-var classifiedService = require('../../services/classifiedService.js')
+var listingService = require('../../services/listingService.js')
 
 Page({
 
@@ -70,19 +70,13 @@ Page({
         s.type = that.data.type
         wx.setStorageSync('dataPost', s)
 
-        if (typeof that.data.s.id != 'undefined' && that.data.s.id > 0) {
-            classifiedService.edit(() => {
-                wx.reLaunch({
-                    url: '/subpackage_admin/addListing/marketing?type=' + that.data.type + '&id=' + that.data.s.id
-                })
+        // Always use listingService.save(); listingService returns the created/updated object
+        listingService.save(s, (r: any) => {
+            const id = r.id
+            wx.reLaunch({
+                url: '/subpackage_admin/addListing/marketing?type=' + that.data.type + '&id=' + id
             })
-        } else {
-            classifiedService.add(r => {
-                wx.reLaunch({
-                    url: '/subpackage_admin/addListing/marketing?type=' + that.data.type + '&id=' + r.id
-                })
-            })
-        }
+        })
     },
     back() {
         wx.navigateBack({

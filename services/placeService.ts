@@ -60,69 +60,14 @@ function getAddressFromGeo(location: LocationDef | null, fnExec = function (_r: 
     }
 }
 
-function add(fnExec = function (_r: any) { }) {
-    let app = getApp<IAppOption>()
-    app.loading()
-    //send the request
-    var url = 'place/add/';
-    var s = wx.getStorageSync("dataPost")
 
-    app.callApi({
-        url: url,
-        data: s,
-        method: 'POST',
-        success(res: resGoexpatsApi) {
-            if (res.data.success) {
-                //upload the images if there is some
-                var medias = wx.getStorageSync('medias')
-                wx.removeStorageSync('medias')
-                if (medias.length) {
-                    mediaService.queueAddMedia(res.data.obj.id, 0, 'listing', medias, 0, () => {
-                        app.loading(false)
-                        fnExec(res.data.obj)
-                    })
-                } else {
-                    app.loading(false)
-                    fnExec(res.data.obj)
-                }
-            } else {
-                app.loading(false)
-                app.modalError(res.data.message)
-            }
-        }
-    })
-}
-
-
-function edit(fnExec = function () { }) {
-    let app = getApp<IAppOption>()
-    app.loading()
-    //send the request
-    var url = 'place/edit/';
-    var s = wx.getStorageSync("dataPost")
-
-    app.callApi({
-        url: url,
-        data: s,
-        method: 'POST',
-        success(res: resGoexpatsApi) {
-            if (res.data.success) {
-                app.loading(false)
-                fnExec()
-            } else {
-                app.loading(false)
-                app.modalError(res.data.message)
-            }
-        }
-    })
-}
 
 function getMarkers(dataMarker: any, fnExec = (_r: any) => { }) {
     let app = getApp<IAppOption>()
     app.callApi({
         url: 'places/markers',
         data: dataMarker,
-        method: 'POST',
+        method: 'GET',
         success(res: resGoexpatsApi) {
             if (res.data.success) {
                 app.loading(false)
@@ -204,4 +149,4 @@ function vote(lid: number, mid: number) {
     })
 }
 
-export { getPlace, getTags, getAddressFromGeo, add, edit, getMarkers, saveWifi, vote }
+export { getPlace, getTags, getAddressFromGeo, getMarkers, saveWifi, vote }

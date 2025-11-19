@@ -2,6 +2,7 @@ import * as jConf from './appConfigLocal';
 import * as l from "./services/languageService";
 import * as userService from './services/userService';
 import * as messageService from './services/messageService';
+import normalizeMediaUrl from './utils/media';
 
 //app.ts
 
@@ -490,9 +491,87 @@ App<IAppOption>({
         if (typeof data.success == 'function') {
             successFn = data.success
         }
+        // Normalize media URLs in responses so templates can rely on `userImg`/`avatar`
+        const normalizeMediaInResponse = (node: any) => {
+            try {
+                if (!node || typeof node !== 'object') return;
+
+                // Handle arrays: normalize media entries when present, otherwise recurse
+                if (Array.isArray(node)) {
+                    node.forEach(n => {
+                        if (n && typeof n === 'object') {
+                            // If element looks like a media entry, normalize its url
+                            if (n.hasOwnProperty('src') || n.hasOwnProperty('url')) {
+                                try {
+                                    n.url = normalizeMediaUrl(n.url || n.src || '');
+                                } catch (e) {
+                                    // noop
+                                }
+                                return;
+                            }
+
+                            // If element looks like a user object, normalize avatar/userImg
+                            if (n.hasOwnProperty('avatar') || n.hasOwnProperty('userImg')) {
+                                try {
+                                    const resolved = normalizeMediaUrl(n.userImg || n.avatar || '');
+                                    n.userImg = resolved;
+                                    n.avatar = normalizeMediaUrl(n.avatar || n.userImg || '');
+                                } catch (e) {
+                                    // noop
+                                }
+                                return;
+                            }
+                        }
+
+                        // Fallback: recurse into element
+                        normalizeMediaInResponse(n);
+                    });
+                    return;
+                }
+
+                Object.keys(node).forEach(key => {
+                    const val = node[key];
+                    if (key === 'user' || key === 'owner' || key === 'author') {
+                        if (val && typeof val === 'object') {
+                            try {
+                                // prefer existing userImg, fallback to avatar, then normalize
+                                const resolved = normalizeMediaUrl(val.userImg || val.avatar || '');
+                                val.userImg = resolved;
+                                val.avatar = normalizeMediaUrl(val.avatar || val.userImg || '');
+                            } catch (e) {
+                                // noop
+                            }
+                        }
+                    } else if (key === 'medias' && Array.isArray(val)) {
+                        // Explicit medias array: normalize each media.url
+                        val.forEach((m: any) => {
+                            if (m && typeof m === 'object') {
+                                try {
+                                    m.url = normalizeMediaUrl(m.url || m.src || '');
+                                } catch (e) {
+                                    // noop
+                                }
+                            }
+                        });
+                    } else if (typeof val === 'object') {
+                        normalizeMediaInResponse(val);
+                    }
+                });
+            } catch (e) {
+                // noop
+            }
+        };
+
         var success2 = function (response: any) {
             // Pour la nouvelle API Laravel, la réponse a généralement 'success' et 'data'/'obj'
             // Pas besoin d'adapter, on passe directement la réponse
+            // Normalize common media/user fields so front templates are consistent
+            try {
+                if (response && response.data) normalizeMediaInResponse(response.data);
+            } catch (e) {
+                // noop
+            }
+
             if (response.data.user == 'reload') {
                 wx.setStorageSync('user', null)
                 userService.login(() => app.refresh())

@@ -1,5 +1,5 @@
 <view class='user' bindtap="showModal">
-    <view class="cu-avatar sm round" style="background-image:url({{user.userImg}});"></view>
+    <view class="cu-avatar sm round" style="background-image:url({{user.avatar}});"></view>
     <text class="ownerName text-blue padding-left-xs text-sm">{{user.name || user.username || user.nickname || "Anonymous [NO NAME]"}}</text>
 </view>
 <login display="{{login}}" content="LOGIN_CHAT" quit />
@@ -65,5 +65,5 @@
             </view>
         </view>
     </view>
-    <view class="cu-avatar xl round pictureUser" style="background-image:url({{user.userImg}});top:{{top}}px;"></view>
+    <view class="cu-avatar xl round pictureUser" style="background-image:url({{user.avatar}});top:{{top}}px;"></view>
 </view>

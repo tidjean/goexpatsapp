@@ -1,7 +1,7 @@
 // Converted from JS to TS
 // TODO: Add proper TypeScript types
 
-var eventService = require('../../services/eventService.js')
+var listingService = require('../../services/listingService.js')
 
 Page({
 
@@ -46,33 +46,22 @@ Page({
             tmplIds,
             complete() {
                 var s = wx.getStorageSync('dataPost')
-                
                 const addPlace = wx.getStorageSync('addPlace')
-                if (typeof s.id != 'undefined' && s.id > 0) {
-                    eventService.edit(() => {
-                        if (addPlace) {
-                            wx.reLaunch({
-                                url: '/subpackage_admin/addListing/addListing?type=place&event_id=' + s.id
-                            })
-                        } else {
-                            wx.reLaunch({
-                                url: '/subpackage_admin/addListing/marketing?type=event&id=' + s.id
-                            })
-                        }
-                    })
-                } else {
-                    eventService.add((r) => {
-                        if (addPlace) {
-                            wx.reLaunch({
-                                url: '/subpackage_admin/addListing/addListing?type=place&event_id=' + r.obj.id
-                            })
-                        } else {
-                            wx.reLaunch({
-                                url: '/subpackage_admin/addListing/marketing?type=event&id=' + r.obj.id
-                            })
-                        }
-                    })
-                }
+
+                // Use unified listingService.save() and navigate using returned id
+                s.type = 'event'
+                listingService.save(s, (r: any) => {
+                    const id = r.id
+                    if (addPlace) {
+                        wx.reLaunch({
+                            url: '/subpackage_admin/addListing/addListing?type=place&event_id=' + id
+                        })
+                    } else {
+                        wx.reLaunch({
+                            url: '/subpackage_admin/addListing/marketing?type=event&id=' + id
+                        })
+                    }
+                })
             }
         })
     },

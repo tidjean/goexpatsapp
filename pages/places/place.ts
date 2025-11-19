@@ -184,6 +184,9 @@ Page({
         placeService.getPlace(id, (place: PlaceDef) => {
             place.old_events3 = place.old_events.slice(0, 1)
             place.owner = (place.created_by == that.data.user.uid) ? 1 : 0
+            // Ensure each attending user has a precomputed background CSS string
+            that.computeUserCommingBg(place)
+
             that.setData({
                 place: place,
                 id: id
@@ -227,6 +230,8 @@ Page({
         var that = this
         placeService.getReviews(that.data.place.id, (r) => {
             that.data.place = Object.assign({}, that.data.place, r);
+            // Recompute background images for any user lists merged into place
+            that.computeUserCommingBg(that.data.place)
             that.setData({
                 place: that.data.place
             })
@@ -598,6 +603,44 @@ Page({
         }
 
         that.checkNotification()
+    },
+
+    checkNotification() {
+        var that = this
+        if (that.data.place && that.data.place.owner) {
+            wx.getSetting({
+                withSubscriptions: true,
+                success(res) {
+                    const subSettings = res.subscriptionsSetting || {}
+                    const commentKey = getApp<IAppOption>().globalData.subscription['comment_received']
+                    const messageKey = getApp<IAppOption>().globalData.subscription['message']
+
+                    if (subSettings.mainSwitch == false || (typeof subSettings[commentKey] != 'undefined' && subSettings[messageKey] == 'reject')) {
+                        that.setData({ showNoNotification: true })
+                    } else {
+                        that.setData({ showNoNotification: false })
+                    }
+
+                    if (typeof subSettings[commentKey] == 'undefined') {
+                        that.setData({ askNotification: true })
+                    } else {
+                        that.setData({ askNotification: false })
+                    }
+                }
+            })
+        }
+    },
+
+    // Ensure every user in place.userComming has a precomputed `bg` style
+    computeUserCommingBg(place: any) {
+        if (!place) return
+        if (!Array.isArray(place.userComming)) return
+        place.userComming.forEach((u: any) => {
+            // prefer normalized userImg, then avatar, then a local anonymous fallback
+            const img = (u && (u.userImg || u.avatar)) ? (u.userImg || u.avatar) : '/pictures/profile/anonymous.png'
+            u.userImg = u.userImg || u.avatar || img
+            u.bg = 'background-image:url(' + img + ');'
+        })
     },
 
     /**

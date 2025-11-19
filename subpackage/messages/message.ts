@@ -5,6 +5,7 @@ var messageService = require('../../services/messageService.js')
 var listingService = require('../../services/listingService.js')
 var user = require('../../services/userService')
 const languageServiceMsg = require('../../services/languageService.js')
+import { normalizeMediaUrl } from '../../utils/media'
 
 Page({
 
@@ -159,7 +160,7 @@ Page({
         } else {
                 // Resolve a usable uid from multiple possible option keys
                 const app = getApp<IAppOption>()
-                const defaultImg = (app && app.globalData && app.globalData.mediasUrl) ? app.globalData.mediasUrl + 'profile/anonymous.png' : ''
+                const defaultImg = normalizeMediaUrl()
                 const targetUid = options.uid || options.uid_receiver || options.userId || options.senderId || options.id || options.to || options.from || options.user || '';
 
                 if (!targetUid) {
@@ -189,7 +190,7 @@ Page({
                     // rawReceiver normalized and safeMessages are available for debugging when needed
                     
                     const app = getApp<IAppOption>()
-                    const defaultImg = (app && app.globalData && app.globalData.mediasUrl) ? app.globalData.mediasUrl + 'profile/anonymous.png' : ''
+                    const defaultImg = normalizeMediaUrl()
                     
                     // If no rawReceiver, create a placeholder with uid from URL param
                     const receiver = (rawReceiver ? {

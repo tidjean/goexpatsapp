@@ -3,6 +3,7 @@
 
 // pages/classifieds/classified.js
 var user = require('../../services/userService')
+import { normalizeMediaUrl } from '../../utils/media'
 var classifiedService = require('../../services/classifiedService.js')
 
 Page({
@@ -130,9 +131,8 @@ Page({
                         owner.name = owner.name && owner.name !== 'Anonymous' ? owner.name : (classified.name || classified.jr_name || classified.created_by_alias);
                     }
                     // Ensure there is an avatar (fallback)
-                    if (!owner.userImg) {
-                        owner.userImg = getApp<IAppOption>().globalData.mediasUrl + '/profile/anonymous.png';
-                    }
+                    // Ensure owner.userImg is normalized and falls back to anonymous
+                    owner.userImg = normalizeMediaUrl(owner.userImg);
                     classified.userOwner = owner;
                 } catch (e) {
                     // keep original if anything goes wrong

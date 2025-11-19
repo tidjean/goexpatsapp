@@ -1,7 +1,7 @@
 // Converted from JS to TS
 // TODO: Add proper TypeScript types
 
-var placeService = require('../../services/placeService.js')
+var listingService = require('../../services/listingService.js')
 
 Page({
 
@@ -44,19 +44,17 @@ Page({
             tmplIds,
             complete() {
 
-                if (typeof that.data.s.id != 'undefined' && that.data.s.id > 0) {
-                    placeService.edit(() => {
-                        wx.reLaunch({
-                            url: '/subpackage_admin/addListing/marketing?type=place&id=' + that.data.s.id
-                        })
+                // Use unified listingService.save() instead of deprecated placeService.add/edit
+                const data = wx.getStorageSync('dataPost') || {}
+                data.type = 'place'
+
+                // Save listing and navigate using the id returned by the API
+                listingService.save(data, (r: any) => {
+                    const id = r.id
+                    wx.reLaunch({
+                        url: '/subpackage_admin/addListing/marketing?type=place&id=' + id
                     })
-                } else {
-                    placeService.add(r => {
-                        wx.reLaunch({
-                            url: '/subpackage_admin/addListing/marketing?type=place&id=' + r.id
-                        })
-                    })
-                }
+                })
             }
         })
     },
