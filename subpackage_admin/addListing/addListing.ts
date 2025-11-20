@@ -62,7 +62,7 @@ Page({
         this.syncToStorage()
         var s = this.data.s
         let type = that.data.type
-        if ((typeof s.title == 'undefined' || s.title == '') && type != 'review') {
+        if ((typeof s.title == 'undefined' || s.title == '') && type != 'article') {
             app.modalError("ADDLISTING_ADD_TITLE")
         } else if (type == 'classified' && (typeof s.jr_typeclas == 'undefined' || s.jr_typeclas == '')) {
             app.modalError("ADDLISTING_ADD_CLASSIFIED_TYPE")
@@ -84,79 +84,53 @@ Page({
             app.modalError("ADDLISTING_ADD_TIME")
         } else if (that.data.user.account != 'registered' && e.detail.value.alias == '') {
             app.modalError("ADDLISTING_ADD_SPEUDO")
-        } else if (type == 'review' && (typeof s.introtext == 'undefined' || s.introtext == '')) {
-            app.modalError("ADDLISTING_ADD_COMMENT")
-        } else if (type == 'review' && typeof s.ref == 'undefined') {
-            app.modalError("ADDLISTING_ADD_LISTING_REVIEW_REF")
         } else if (type == 'article' && typeof s.tag == 'undefined') {
             app.modalError("ADDLISTING_ADD_LISTING_ARTICLE_TAG")
         } else {
 
             //clean event information
-            if (type == 'review') {
-                // Synchroniser avec le storage avant navigation
-                this.syncToStorage()
-                reviewService.postReview(this.data.s, (id) => {
-                    wx.reLaunch({
-                        url: '/subpackage_admin/addListing/marketing?type=review&id=' + id
-                    })
-                })
-            } else {
-                if (type == 'event') {
-                    if (this.data.s.jr_eventday) {
-                        this.data.s.jr_eventday = this.data.s.jr_eventday.replace(/\//g, '-')
-                    }
-                    switch (this.data.s.jr_multidayevent) {
-                        case 'single':
-                            this.data.s.jr_day2 = ''
-                            this.data.s.jr_timestart2 = ''
-                            this.data.s.jr_timeend2 = ''
-                            this.data.s.jr_day3 = ''
-                            this.data.s.jr_timestart3 = ''
-                            this.data.s.jr_timeend3 = ''
-                            this.data.s.jr_repeatingdays = ''
-                            break;
-                        case 'multiple':
-                            if (this.data.s.jr_day2) this.data.s.jr_day2 = this.data.s.jr_day2.replace(/\//g, '-')
-                            if (this.data.s.jr_day3) this.data.s.jr_day3 = this.data.s.jr_day3.replace(/\//g, '-')
-                            this.data.s.jr_repeatingdays = ''
-                            break;
-                        case 'range':
-                            this.data.s.jr_day2 = ''
-                            this.data.s.jr_timestart2 = ''
-                            this.data.s.jr_timeend2 = ''
-                            this.data.s.jr_day3 = ''
-                            this.data.s.jr_timestart3 = ''
-                            this.data.s.jr_timeend3 = ''
-                            if (this.data.s.jr_repeatingdays) this.data.s.jr_repeatingdays = this.data.s.jr_repeatingdays.replace(/\//g, '-')
-                            break;
-                        default:
-                            break;
-                    }
-                    
-                    // Mettre à jour s avec les données modifiées
-                    s = this.data.s;
-                    // Sauvegarder les données et médias avant navigation
-                    wx.setStorageSync('dataPost', s);
-                    wx.setStorageSync('medias', this.data.medias);
+            if (type == 'event') {
+                if (this.data.s.jr_eventday) {
+                    this.data.s.jr_eventday = this.data.s.jr_eventday.replace(/\//g, '-')
                 }
-                //ask type of content
-                that.afterFirstStep(type)
-                // Pas besoin de storage ici, on reste sur la même page
+                switch (this.data.s.jr_multidayevent) {
+                    case 'single':
+                        this.data.s.jr_day2 = ''
+                        this.data.s.jr_timestart2 = ''
+                        this.data.s.jr_timeend2 = ''
+                        this.data.s.jr_day3 = ''
+                        this.data.s.jr_timestart3 = ''
+                        this.data.s.jr_timeend3 = ''
+                        this.data.s.jr_repeatingdays = ''
+                        break;
+                    case 'multiple':
+                        if (this.data.s.jr_day2) this.data.s.jr_day2 = this.data.s.jr_day2.replace(/\//g, '-')
+                        if (this.data.s.jr_day3) this.data.s.jr_day3 = this.data.s.jr_day3.replace(/\//g, '-')
+                        this.data.s.jr_repeatingdays = ''
+                        break;
+                    case 'range':
+                        this.data.s.jr_day2 = ''
+                        this.data.s.jr_timestart2 = ''
+                        this.data.s.jr_timeend2 = ''
+                        this.data.s.jr_day3 = ''
+                        this.data.s.jr_timestart3 = ''
+                        this.data.s.jr_timeend3 = ''
+                        if (this.data.s.jr_repeatingdays) this.data.s.jr_repeatingdays = this.data.s.jr_repeatingdays.replace(/\//g, '-')
+                        break;
+                    default:
+                        break;
+                }
+                
+                // Mettre à jour s avec les données modifiées
+                s = this.data.s;
+                // Sauvegarder les données et médias avant navigation
+                wx.setStorageSync('dataPost', s);
+                wx.setStorageSync('medias', this.data.medias);
             }
+            //ask type of content
+            that.afterFirstStep(type)
+            // Pas besoin de storage ici, on reste sur la même page
         }
-    },
-    postReview() {
-
-        var tmplIds = [
-            app.globalData.subscription['accept_comment'],
-            app.globalData.subscription['reject_comment'],
-            app.globalData.subscription['message']
-        ]
-        wx.requestSubscribeMessage({
-            tmplIds,
-            complete() { }
-        })
     },
     afterFirstStep(val: string) {
         // Synchroniser les données avant navigation
@@ -171,11 +145,6 @@ Page({
             case 'event':
                 app.navigate2({
                     url: 'event1',
-                })
-                break;
-            case 'review': //review
-                app.navigate2({
-                    url: 'review1',
                 })
                 break;
             case 'classified':
@@ -1100,56 +1069,10 @@ Page({
         app.loading(false)
     },
 
-    bindchangeStars(e: any) {
-        var that = this
-        var s = wx.getStorageSync('dataPost')
-        s.rating = e.detail;
-        wx.setStorageSync('dataPost', s)
-        that.setData({
-            s
-        })
-    },
-
     showContent() {
         this.setData({
             displayContent: true
         })
-    },
-    search(e: WechatMiniprogram.Input) {
-        var that = this
-        listingService.search(e.detail.value, results => {
-            var r = results['places'].concat(results['events'])
-            that.setData({
-                results: r,
-                query: e.detail.value,
-            })
-        })
-    },
-    selectListing(e: WechatMiniprogram.BaseEvent) {
-        var that = this
-        var item = e.currentTarget.dataset.val
-        var s = wx.getStorageSync('dataPost')
-
-        s.ref = item
-        if (that.data.type == 'event') {
-            if (item == 'online') {
-                l._t('ADDLISTING_ONLINE_EVENT', str => {
-                    s.ref = {
-                        id: null,
-                        title: str
-                    }
-                    s.jr_eventlocation = 0
-                })
-            } else {
-                s.jr_eventlocation = item.id
-            }
-        }
-
-        wx.setStorageSync('dataPost', s)
-        that.setData({
-            s
-        })
-        that.onClose()
     },
     createPlace() {
         wx.setStorageSync('addPlace', true)
@@ -1316,54 +1239,7 @@ Page({
             })
 
             if (user.account == 'registered') {
-                if (typeof options != 'undefined' && typeof options.review != 'undefined') {
-                    if (options.review !== "1" && options.review !== "0") {
-                        options.review = "0"
-                    }
-                    // Définir le type comme 'review' quand le paramètre review est présent
-                    that.setData({
-                        isReview: options.review,
-                        type: 'review'
-                    })
-                    if (typeof options != 'undefined' && typeof options.rid != 'undefined') {
-                        reviewService.getReview(Number(options.rid), (res) => {
-                            if (res && res.data && res.data.success && res.data.obj) {
-                                var s = res.data.obj
-                                s.rid = options.rid
-                                // Assurer que les propriétés nécessaires sont définies pour l'affichage
-                                s.type = 'review'
-                                // Si pas de propriété isReview, la définir basée sur le contexte
-                                if (typeof s.isReview === 'undefined' && s.ref) {
-                                    s.isReview = true // On est en mode édition de review
-                                }
-                                wx.setStorageSync('dataPost', s)
-                                that.setData({
-                                    s,
-                                    edit: true,
-                                    loading: false
-                                })
-                            } else {
-                                // Gestion d'erreur si la review n'est pas trouvée
-                                that.setData({
-                                    loading: false
-                                })
-                                app.modalError('Review not found or access denied', true)
-                            }
-                        })
-                    } else if (typeof options != 'undefined' && typeof options.id != 'undefined') {
-                        reviewService.getReviewListing(Number(options.id), res => {
-                            var s = <EventDef>{}
-                            s.ref = res.data.obj
-                            that.data.type = 'review'
-                            wx.setStorageSync('dataPost', s)
-                            that.setData({
-                                s,
-                                edit: false,
-                                loading: false
-                            })
-                        })
-                    }
-                } else if (typeof options != 'undefined' && typeof options.id != 'undefined') {
+                if (typeof options != 'undefined' && typeof options.id != 'undefined') {
 
                     // Request the type-specific endpoint (places/{id}, events/{id}, etc.)
                     // If type is provided in options, use it; otherwise we need to query API to determine type

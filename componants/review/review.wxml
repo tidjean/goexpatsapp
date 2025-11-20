@@ -8,12 +8,17 @@
         Consider changing this to remove only on successful API response if you want rollback on failure.
 -->
 <wxs src="/utils/helpers.wxs" module="helpers" />
-<view wx:if="{{!deleted}}" class="cu-card dynamic {{border?'margin':'marginT'}} {{art.medias.length > 0 ? 'roundcorner':''}}" bindtap="click">
-    <view class="image" wx:if="{{art.medias.length > 0}}">
-        <swiper class="screen-swiper  square-dot" indicator-dots="true" indicator-color="#fff" indicator-active-color="#ccc">
-            <swiper-item wx:for="{{art.medias}}" wx:for-item="media" wx:key="*this" data-index="{{index}}" catchtap="showPicture">
+<view wx:if="{{!deleted}}"
+    class="cu-card dynamic {{border?'margin':'marginT'}} {{art.medias && art.medias.length > 0 ? 'roundcorner':''}}" bindtap="click">
+    <view class="image" wx:if="{{art.medias && art.medias.length > 0}}">
+        <swiper class="screen-swiper  square-dot" indicator-dots="true" indicator-color="#fff"
+            indicator-active-color="#ccc">
+            <swiper-item wx:for="{{art.medias}}" wx:for-item="media" wx:key="*this" data-index="{{index}}"
+                catchtap="showPicture">
                 <image class="imagesR" mode="aspectFill" src="{{media.src}}" wx:if="{{media.type == 'photo'}}"></image>
-                <video class="imagesR" src="{{media.src}}" autoplay muted loop show-progress="{{false}}" show-center-play-btn="{{false}}" show-play-btn="{{false}}" show-fullscreen-btn="{{false}}" wx:else></video>
+                <video class="imagesR" src="{{media.src}}" autoplay muted loop show-progress="{{false}}"
+                    show-center-play-btn="{{false}}" show-play-btn="{{false}}" show-fullscreen-btn="{{false}}"
+                    wx:else></video>
             </swiper-item>
         </swiper>
     </view>
@@ -22,11 +27,13 @@
             <view class="content">
                 <user catchtap user="{{helpers.safeObject(art.user)}}"></user>
                 <van-divider />
-                <view class="text-grey text-content margin-top-sm" wx:if="{{index && art.titleListing && art.titleListing !== 'null'}}">
+                <view class="text-grey text-content margin-top-sm"
+                    wx:if="{{index && art.titleListing && art.titleListing !== 'null'}}">
                     {{art.titleListing}}
                 </view>
                 <view wx:if="{{art.rating && art.rating != 0.0 && art.rating != 0}}">
-                    <van-rate value="{{ art.rating_png }}" wx:if="{{art.rating_png > 0.0}}" disabled-color="#fbbd08" disabled />
+                    <van-rate value="{{ art.rating_png }}" wx:if="{{art.rating_png > 0.0}}" disabled-color="#fbbd08"
+                        disabled />
                 </view>
                 <van-divider wx:if="{{(art.rating_png && art.rating!= 0.0) || index}}" />
                 <view class="padding-lr-sm round text-grey" wx:if="{{art.comment|| art.comments}}">
@@ -34,13 +41,16 @@
                         <rich-text nodes="{{art.comment || art.comments}}"></rich-text>
                     </view>
                 </view>
-                <view class="padding-left text-sm margin-left-xl" style="position: relative;" wx:for="{{art.replies}}" wx:key="id">
+                <view class="padding-left text-sm margin-left-xl" style="position: relative;" wx:for="{{art.replies}}"
+                    wx:key="id">
                     <view class="margin-top-sm padding-sm repliesRound bg-gray ">
                         <user catchtap user="{{helpers.safeObject(item.user)}}" class="bg-white"></user>
                         {{item.text}}
                         <view class="text-xl flex text-left solid-top padding-top">
-                            <button class="bg-green cuIcon-roundcheck " wx:if="{{item.status == 0 && art.isAdmin}}" catchtap="moderationReply" data-id="{{item.id}}"></button>
-                            <button class="text-red cuIcon-delete " wx:if="{{item.canDel || art.isAdmin}}" catchtap="deleteReply" data-id="{{item.id}}" data-index="{{index}}"></button>
+                            <button class="bg-green cuIcon-roundcheck " wx:if="{{item.status == 0 && art.isAdmin}}"
+                                catchtap="moderationReply" data-id="{{item.id}}"></button>
+                            <button class="text-red cuIcon-delete " wx:if="{{item.canDel || art.isAdmin}}"
+                                catchtap="deleteReply" data-id="{{item.id}}" data-index="{{index}}"></button>
                         </view>
                     </view>
                 </view>
@@ -52,14 +62,19 @@
                 <view class="flex justify-between">
                     <view class="text-gray text-df">{{art.date}}</view>
                     <view class="control text-xl">
-                        <text class="text-sm text-grey padding-right" wx:if="{{art.isAdmin && (art.state == 0 || art.moderationL2)}}">
+                        <text class="text-sm text-grey padding-right"
+                            wx:if="{{art.isAdmin && (art.state == 0 || art.moderationL2)}}">
                             {{art.city}}
                         </text>
-                        <text class="cuIcon-appreciate margin-right-sm" wx:if="{{art.isAdmin && (art.state == 0 || art.moderationL2)}}" catchtap="validate"></text>
-                        <button wx:if="{{art.owner || art.isAdmin}}" class="cuIcon-edit margin-left-sm cu-btn text-blue" catchtap="openEditModal">
+                        <text class="cuIcon-appreciate margin-right-sm"
+                            wx:if="{{art.isAdmin && (art.state == 0 || art.moderationL2)}}" catchtap="validate"></text>
+                        <button wx:if="{{art.owner || art.isAdmin}}" class="cuIcon-edit margin-left-sm cu-btn text-blue"
+                            catchtap="openEditModal">
                             <ln key="COMMON_EDIT" class="text-sm"></ln>
                         </button>
-                        <button wx:if="{{data.user.id > 1}}" class="cuIcon-appreciate{{art.voted?'fill':''}}  margin-left-sm cu-btn text-blue" catchtap="vote">
+                        <button wx:if="{{data.user.id > 1}}"
+                            class="cuIcon-appreciate{{art.voted?'fill':''}}  margin-left-sm cu-btn text-blue"
+                            catchtap="vote">
                             {{art.votes}}
                         </button>
                         <button class="cu-btn cuIcon-share margin-left-sm text-blue" catchtap="share"></button>
@@ -74,18 +89,19 @@
 <modal showModal="{{showManageModal}}" title="REVIEW_MANAGE" noFooter noPadding>
     <view slot="content">
         <view class="cu-list menu text-left">
-            <navigator catchtap class="cu-item arrow" url="/subpackage/gallery/gallery?id={{art.idListing}}&rid={{art.id}}">
+            <navigator catchtap class="cu-item arrow"
+                url="/subpackage/gallery/gallery?id={{art.idListing}}&rid={{art.id}}">
                 <view class="content">
                     <text class="cuIcon-pic text-blue"></text>
                     <ln class="text-grey" key="COMMON_MANAGE_PICTURES"></ln>
                 </view>
             </navigator>
-            <navigator class="cu-item arrow" url="/subpackage_admin/addListing/addListing?review={{art.isReview}}&rid={{art.id}}">
+            <view class="cu-item arrow" catchtap="openEditReviewModal">
                 <view class="content">
                     <text class="cuIcon-edit text-blue"></text>
                     <ln class="text-grey" key="COMMON_EDIT"></ln>
                 </view>
-            </navigator>
+            </view>
             <view class="cu-item arrow" catchtap="delete">
                 <view class="content">
                     <text class="cuIcon-delete text-blue"></text>
@@ -93,5 +109,32 @@
                 </view>
             </view>
         </view>
+    </view>
+</modal>
+
+<!-- Edit Review Modal -->
+<modal showModal="{{showEditReviewModal}}" title="REVIEW_EDIT_REVIEW">
+    <view slot="content" catchtap>
+        <!-- Rating Field -->
+        <view class="cu-form-group">
+            <view class="title">
+                <ln key="REVIEW_RATING"></ln>
+            </view>
+            <van-rate value="{{art.rating}}" bindchange="onRatingChange" color="#fbbd08"
+                void-color="#d0d0d0" />
+        </view>
+        <view class="separator"></view>
+
+        <!-- Comment Field -->
+        <view class="cu-form-group">
+            <!-- Use a temporary editing field and bindinput so changes are captured reliably -->
+            <textarea class="edit-review-textarea" placeholder="Edit your review" value="{{editingComment}}"
+                bindinput="onCommentChange"></textarea>
+        </view>
+    </view>
+    <view slot="footer">
+        <button class="cu-btn bg-blue" bindtap="saveReview">
+            <ln key="COMMON_SAVE"></ln>
+        </button>
     </view>
 </modal>

@@ -1,4 +1,4 @@
-import { conf } from '../appConfigLocal';
+import { conf } from '../config/wsConfig';
 
 export function normalizeMediaUrl(url?: string): string {
   const base = (conf && conf.mediasUrl) ? conf.mediasUrl : '';

@@ -300,7 +300,7 @@
                 <view class="separator"></view>
             </view>
             <!-- REVIEW -->
-            <review-inline lid="{{event.id}}"></review-inline>
+            <review-inline lid="{{event.id}}" review wx:if="{{!event.reviewed}}"></review-inline>
             <view class="separator"></view>
             <view id="reviews">
                 <review art="{{comment}}" wx:for="{{event.reviews}}" id="reviewid-{{comment.id}}" wx:for-item="comment"

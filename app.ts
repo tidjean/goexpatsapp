@@ -1,8 +1,9 @@
-import * as jConf from './appConfigLocal';
+import * as jConf from './config/wsConfig';
 import * as l from "./services/languageService";
 import * as userService from './services/userService';
 import * as messageService from './services/messageService';
 import normalizeMediaUrl from './utils/media';
+import { getWebSocketConfig } from './config/wsConfig';
 
 //app.ts
 
@@ -78,10 +79,26 @@ App<IAppOption>({
         askedLn: false,
         subscription: {},
         currentApi: '',
-        support: ''
+        support: '',
+        // WebSocket configuration for Laravel Reverb (loaded from wsConfig)
+        wsScheme: 'wss',      // Default, will be overridden by wsConfig
+        wsHost: 'localhost',  // Default, will be overridden by wsConfig
+        wsPort: 443,          // Default, will be overridden by wsConfig
+        wsAppKey: ''          // Default, will be overridden by wsConfig
     },
 
     onLaunch() {
+        // Initialize WebSocket configuration from wsConfig
+        try {
+            const isDev = typeof __DEV__ !== 'undefined' ? __DEV__ : true;
+            const wsConfig = getWebSocketConfig(isDev);
+            this.globalData.wsScheme = wsConfig.wsScheme;
+            this.globalData.wsHost = wsConfig.wsHost;
+            this.globalData.wsPort = wsConfig.wsPort;
+            this.globalData.wsAppKey = wsConfig.wsAppKey;
+        } catch (error) {
+            console.error('[App Launch] Failed to load WebSocket config:', error);
+        }
         //load the cloud
         // wx.cloud.init({
         //     env: 'cloud1-5g21jdhja55d9a7c'
@@ -587,7 +604,8 @@ App<IAppOption>({
         }
 
         // helper to do a request and retry on 404 for common plural/singular endpoints (like/compat)
-        const doRequest = (reqData: any, retries = 2) => {
+        // Also handles 401 Unauthorized by refreshing the user token and retrying once
+        const doRequest = (reqData: any, retries = 2, authRetry = true) => {
             try {
                 // Ensure requests to the API explicitly ask for JSON so Laravel
                 // returns JSON errors (422/401) instead of HTML redirects (302).
@@ -600,6 +618,26 @@ App<IAppOption>({
                 wx.request({
                     ...reqData,
                     success: (res: any) => {
+                        // Handle 401 Unauthorized - Token expired or invalid
+                        if (res.statusCode === 401 && authRetry) {
+                            userService.refreshUser().then((user) => {
+                                if (user && user.token) {
+                                    // Update Authorization header
+                                    if (!reqData.header) reqData.header = {};
+                                    reqData.header['Authorization'] = 'Bearer ' + user.token;
+                                    // Retry request with authRetry = false to prevent infinite loop
+                                    doRequest(reqData, retries, false);
+                                } else {
+                                    console.error('[app.callApi] Failed to refresh token on 401.');
+                                    reqData.success && reqData.success(res);
+                                }
+                            }).catch((err) => {
+                                console.error('[app.callApi] Error refreshing user on 401:', err);
+                                reqData.success && reqData.success(res);
+                            });
+                            return;
+                        }
+
                         // If server returned 404, try alternate resource naming once
                         if (res.statusCode === 404 && retries > 0 && typeof reqData.url === 'string' && reqData.url.includes('/')) {
                             try {
@@ -611,7 +649,7 @@ App<IAppOption>({
                                 });
                                 if (fallbackUrl !== urlPath) {
                                     const newReq = { ...reqData, url: base + fallbackUrl };
-                                    doRequest(newReq, retries - 1);
+                                    doRequest(newReq, retries - 1, authRetry);
                                     return;
                                 }
                             } catch (e) {
@@ -666,6 +704,8 @@ App<IAppOption>({
                     } else if (cachedUser && cachedUser.token) {
                         if (!data.header) data.header = {};
                         data.header['Authorization'] = 'Bearer ' + cachedUser.token;
+                    } else {
+                        console.warn('[app.callApi] No token found even after refresh attempt. Requesting without auth.');
                     }
                     doRequest(data);
                 };

@@ -116,6 +116,6 @@
         <view class="action" bindtap="share" wx:if="{{isAdmin}}">
             <text class="cuIcon-share text-grey"></text>
         </view>
-        <button wx:if="{{isAdmin}}" class="cu-btn bg-green shadow" bindtap="sendMike">Mike</button>
+        <button wx:if="{{isAdmin}}" class="cu-btn bg-blue shadow" bindtap="sendMike">Mike</button>
     </view>
 </view>

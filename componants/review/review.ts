@@ -34,6 +34,8 @@ Component({
     data: {
         showShareMenu: false,
         deleted: false,
+        showEditReviewModal: false,
+        editingComment: '',
         card: {
             isCard: true,
             path: '',
@@ -83,10 +85,86 @@ Component({
             })
         },
 
-        edit() {
+        openEditReviewModal() {
+            // Close manage modal and open edit review modal
+            this.setData({
+                showManageModal: false,
+                showEditReviewModal: true,
+                // initialize editing buffer from existing comment (supports either key)
+                editingComment: this.data.art.comment || this.data.art.comments || ''
+            })
+        },
+
+        closeEditReviewModal() {
+            this.setData({
+                showEditReviewModal: false
+            })
+        },
+
+        onRatingChange(e: any) {
+            this.setData({
+                'art.rating': e.detail
+            })
+        },
+
+        onCommentChange(e: WechatMiniprogram.Input) {
+            // update the editing buffer so saveReview can pick it up
+            this.setData({
+                editingComment: e.detail.value
+            })
+        },
+
+        saveReview() {
             var that = this
-            getApp<IAppOption>().navigate2({
-                url: '/subpackage_admin/addListing/addListing?review=' + that.data.art.isReview + '&rid=' + that.data.art.id,
+            var comment = this.data.editingComment || this.data.art.comment || ''
+            var rating = this.data.art.rating || 0
+            
+            if (!comment || comment.trim() === '') {
+                getApp<IAppOption>().showModal({
+                    title: 'MODAL_ERROR',
+                    content: 'MODAL_COMMENT_EMPTY',
+                    showCancel: false,
+                    confirmText: 'MODAL_OK',
+                })
+                return
+            }
+
+            getApp<IAppOption>().loading()
+            
+            // Call the API to update the review
+            reviewService.postReview({
+                rid: that.data.art.id,
+                comment: comment,
+                rating: rating,
+                id: that.data.art.idListing
+            }, () => {
+                getApp<IAppOption>().loading(false)
+                getApp<IAppOption>().showModal({
+                    title: 'MODAL_SUCCESS',
+                    content: 'MODAL_REVIEW_UPDATED',
+                    showCancel: false,
+                    confirmText: 'MODAL_OK',
+                    success() {
+                        // Update the local data
+                        that.data.art.comment = comment
+                        that.data.art.rating = rating
+                        that.data.art.rating_png = rating
+                        
+                        that.setData({
+                            art: that.data.art,
+                            showEditReviewModal: false
+                        })
+
+                        // Trigger parent page refresh if available
+                        var pages = getCurrentPages()
+                        if (pages.length > 0) {
+                            var page = pages[pages.length - 1]
+                            if (typeof page.getReview === 'function') {
+                                page.getReview()
+                            }
+                        }
+                    }
+                })
             })
         },
 

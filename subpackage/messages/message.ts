@@ -19,7 +19,9 @@ Page({
         doInterval: true,
         displayShare: false,
         showNoNotification: false,
-        version: Math.floor((Math.random() * 100) + 1)
+        version: Math.floor((Math.random() * 100) + 1),
+        // WebSocket listener reference for cleanup
+        stopWebSocketListener: null as any
     },
     changeMessage(e) {
         this.setData({
@@ -211,31 +213,59 @@ Page({
                         receiver: receiver,
                         uid: targetUid
                     })
-
                     wx.pageScrollTo({
                         scrollTop: 9999999,
                         duration: 300
                     })
-                })
-                setInterval(() => {
+
+                    // Start polling for new messages every 3 seconds
                     if (that.data.doInterval) {
-                        messageService.getConversation(that.data.uid, messages => {
-                            const safeMessages = Array.isArray(messages) ? messages : []
-                            const currentMessages = Array.isArray(that.data.messages) ? that.data.messages : []
-                            if (safeMessages.length != currentMessages.length && that.data.doInterval) {
-                                    that.setData({
-                                        messages: safeMessages
-                                    })
-                                wx.pageScrollTo({
-                                    scrollTop: 9999999,
-                                    duration: 300
-                                })
-                            }
-                        })
+                        that.startPolling(targetUid);
                     }
-                }, 3000)
+                })
             }
     },
+    
+    /**
+     * Start polling for new messages
+     */
+    startPolling(uid: string) {
+        const that = this;
+        
+        // Clear existing interval if any
+        if (this.data.stopWebSocketListener) {
+            clearInterval(this.data.stopWebSocketListener);
+        }
+        
+        const intervalId = setInterval(() => {
+            if (!that.data.doInterval) return;
+            
+            messageService.getConversation(uid, (messages: any[]) => {
+                const safeMessages = Array.isArray(messages) ? messages : [];
+                
+                // Only update if we have new messages
+                if (safeMessages.length > that.data.messages.length) {
+                    that.setData({
+                        messages: safeMessages
+                    });
+                    
+                    wx.pageScrollTo({
+                        scrollTop: 9999999,
+                        duration: 300
+                    });
+                }
+            });
+        }, 3000);
+        
+        // Store interval ID in the same variable we used for WebSocket listener
+        // to minimize code changes
+        that.setData({
+            stopWebSocketListener: intervalId
+        });
+        
+        console.log('[Message Page] Polling started (3s interval)');
+    },
+
     /**
      * Lifecycle function--Called when page is initially rendered
      */
@@ -264,6 +294,12 @@ Page({
         this.setData({
             doInterval: false
         })
+        
+        // Stop polling when leaving page
+        if (this.data.stopWebSocketListener) {
+            clearInterval(this.data.stopWebSocketListener)
+            console.log('[Message Page] Polling stopped')
+        }
     },
 
     /**

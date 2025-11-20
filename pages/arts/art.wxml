@@ -129,9 +129,9 @@
          <view id="reviews" class="cu-bar bg-white padding-left text-grey margin-bottom-sm">
              <ln key="PLACE_REVIEWS"></ln>
          </view>
-         <view class="padding-lf-sm">
-             <review-inline lid="{{article.id}}" />
-         </view>
+        <view class="padding-lf-sm">
+            <review-inline lid="{{article.id}}" review wx:if="{{!article.reviewed}}" />
+        </view>
          <view class="separator"></view>
          <view>
              <review art="{{comment}}" wx:for="{{article.reviews}}" wx:for-item="comment" wx:key="*this"></review>
@@ -145,6 +145,7 @@
              <list wx:for="{{article.relatedEntries}}" wx:key="id" wx:for-item="art" art="{{art}}"></list>
              <view class="separator"></view>
          </view>
+         <view class="separator"></view>
      </view>
  </view>
 

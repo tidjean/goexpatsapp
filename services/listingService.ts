@@ -152,7 +152,25 @@ function getReviews(id: number, fnExec = function (_r: any) { }) {
                 const total = pagination && typeof pagination.total !== 'undefined'
                     ? pagination.total
                     : (Array.isArray(reviews) ? reviews.length : 0);
-                fnExec({ reviews: reviews, reviews_count: total })
+                // Determine if the current user already posted a review for this listing
+                let reviewed = false
+                try {
+                    const currentUser = userService.getUserAsync && userService.getUserAsync()
+                    if (currentUser) {
+                        const currentId = (currentUser.id || (currentUser.uid as any) || currentUser.uid) + ''
+                        for (const r of (Array.isArray(reviews) ? reviews : [])) {
+                            const reviewerId = (r.user && (r.user.id || r.user.uid)) || r.user_id || r.created_by || r.uid || r.id_user || null
+                            if (reviewerId && (reviewerId + '') === currentId) {
+                                reviewed = true
+                                break
+                            }
+                        }
+                    }
+                } catch (e) {
+                    // ignore errors determining reviewed
+                }
+
+                fnExec({ reviews: reviews, reviews_count: total, reviewed: reviewed })
             } else {
                 app.modalError(res.data.message)
             }
