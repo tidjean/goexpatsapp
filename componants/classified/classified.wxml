@@ -22,9 +22,9 @@
                 class="cu-tag round bg-red sm">{{art.typeName}}</navigator>
         </view>
         <view class="content">
-            <image lazy-load src="{{art.medias[0].src}}" mode="aspectFill" wx:if="{{art.medias[0].type == 'photo'}}">
+            <image lazy-load src="{{art.medias[0].url}}" mode="aspectFill" wx:if="{{art.medias[0].type == 'photo'}}">
             </image>
-            <video class="imagesR" src="{{art.medias[0].src}}" autoplay muted loop show-progress="{{false}}"
+            <video class="imagesR" src="{{art.medias[0].url}}" autoplay muted loop show-progress="{{false}}"
                 show-center-play-btn="{{false}}" show-play-btn="{{false}}" show-fullscreen-btn="{{false}}"
                 wx:else></video>
             <view class="desc">

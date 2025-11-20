@@ -1,8 +1,8 @@
 <view class="cu-card article no-card" bindtap="goTo">
     <view class="cu-item shadow">
         <view class="content">
-            <image src="{{art.medias[0].src}}" mode="aspectFill" wx:if="{{art.medias[0].type == 'photo'}}"></image>
-            <video src="{{art.medias[0].src}}" wx:else></video>
+            <image src="{{art.medias[0].url}}" mode="aspectFill" wx:if="{{art.medias[0].type == 'photo'}}"></image>
+            <video src="{{art.medias[0].url}}" wx:else></video>
             <view class="desc">
                 <view class="text-content">{{art.title}}</view>
                 <view>

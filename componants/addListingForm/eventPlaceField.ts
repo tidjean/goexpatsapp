@@ -92,6 +92,7 @@ Component({
         searchPlace(e: WechatMiniprogram.Input) {
             var that = this
             listingService.search(e.detail.value, results => {
+                console.log(results)
                 var r = results['places']
                 that.setData({
                     results: r,
@@ -107,8 +108,10 @@ Component({
             that.setData({
                 user: userData
             })
+            console.log('is Admin:', userService.isAdmin())
             if (!userService.isAdmin()) {
                 userService.getContent(userData.id, (content: any) => {
+                    console.log('content', content)
                     that.setData({
                         results: content['entries']['places'] || []
                     })

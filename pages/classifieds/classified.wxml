@@ -274,7 +274,7 @@
                     <ln class="text-gray" key="COMMON_MANAGE_PICTURES"></ln>
                 </view>
             </navigator>
-            <navigator class="cu-item arrow" url="/subpackage_admin/addListing/addListing?id={{classified.id}}">
+            <navigator class="cu-item arrow" url="/subpackage_admin/addListing/addListing?id={{classified.id}}&type=classified">
                 <view class="content">
                     <text class="cuIcon-edit text-blue"></text>
                     <ln class="text-gray" key="COMMON_EDIT"></ln>

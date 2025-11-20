@@ -34,7 +34,6 @@ Page({
 
         if (url.indexOf('wechat-groups') !== -1) {
             userService.getUser(user => {
-                console.log('User in iframe', user)
                 if (user.account != 'registered') {
                     that.setData({
                         login: true

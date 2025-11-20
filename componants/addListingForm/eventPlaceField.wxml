@@ -8,7 +8,7 @@
     <view class="selected-place" wx:if="{{selectedPlace && selectedPlace.title}}">
         <view class="place-item">
             <view class="place-avatar {{selectedPlace.id == null ? 'cuIcon-service text-red' : ''}}"
-                style="background-image:url({{selectedPlace.medias[0].src}});">
+                style="background-image:url({{selectedPlace.medias[0].url}});">
             </view>
             <view class="place-info">
                 <text class="place-title">{{selectedPlace.title}}</text>
@@ -53,7 +53,7 @@
                     <view class="cu-item" wx:for="{{results}}" wx:key="*this" catchtap="selectListing"
                         data-val="{{item}}">
                         <view class="cu-avatar radius margin-left"
-                            style="background-image:url({{item.medias[0].src}});"></view>
+                            style="background-image:url({{item.medias[0].url}});"></view>
                         <view class="content">
                             <text class="text-gray">{{item.title}}</text>
                         </view>

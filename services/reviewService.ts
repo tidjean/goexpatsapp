@@ -213,3 +213,27 @@ function getReviewAI(review: string, id: number, fnExec = (_r: any) => { }) {
     })
 }
 export { postReview, getReview, getReviewListing, reply, deleteReply, moderationReply, vote, getReviewAI, getReplies }
+
+/**
+ * Delete a review by id (legacy compatibility).
+ * Calls DELETE /api/reviews/{id}
+ */
+function deleteReview(id: number, fnExec = function (_r: any) { }) {
+    let app = getApp<IAppOption>()
+    app.loading()
+    app.callApi({
+        url: 'reviews/' + id,
+        method: 'DELETE',
+        success(res: resGoexpatsApi) {
+            app.loading(false)
+            if (!res.data.success) {
+                app.modalError(res.data.message)
+            } else {
+                fnExec(res.data.obj)
+            }
+        }
+    })
+}
+
+// Export under the name `delete` to match requested API: reviewService.delete(...)
+export { deleteReview as delete }

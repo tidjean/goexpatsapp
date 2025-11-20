@@ -33,6 +33,7 @@ Component({
      */
     data: {
         showShareMenu: false,
+        deleted: false,
         card: {
             isCard: true,
             path: '',
@@ -99,29 +100,38 @@ Component({
                 confirmText: "MODAL_YES",
                 success(res) {
                     if (res.confirm) {
-                        getApp<IAppOption>().loading()
+                        // Use reviewService.delete to perform deletion (handles loading and errors)
+                        reviewService.delete(that.data.art.id, () => {
+                            var pages = getCurrentPages()
+                            var page = pages[pages.length - 1];
 
-                        getApp<IAppOption>().callApi({
-                            url: 'review/delete/?id=' + that.data.art.id,
-                            success() {
-                                var pages = getCurrentPages()
-                                var page = pages[pages.length - 1];
-                                var red = "/" + page.route + "?id=" + page.options.id
+                            // If we're on moderation pages, refresh moderation list.
+                            if (page.route.indexOf('moderation') != -1) {
+                                page.getModeration()
+                                return
+                            }
 
-                                if (page.route.indexOf('moderation') != -1) {
-                                    page.getModeration()
-                                } else {
-                                    wx.redirectTo({
-                                        url: red,
-                                    })
+                            // If the page provides a getReviews() function (listing pages), call it
+                            // to refresh the reviews list. Otherwise hide this review component
+                            // to preserve the previous optimistic behavior.
+                            try {
+                                if (typeof page.getReview === 'function') {
+                                    page.getReview()
+                                    return
                                 }
-                            },
+                                this.setData({
+                                    showManageModal: false
+                                })
+                            } catch (e) {
+                                // ignore errors and fall back to hiding the review
+                            }
+
+                            // Otherwise hide this review component instead of reloading the whole page.
+                            that.setData({ deleted: true })
                         })
                     }
                 },
-                complete() {
-                    getApp<IAppOption>().loading(false)
-                },
+                // loading handled by the reviewService.delete call
             })
         },
         validate() {

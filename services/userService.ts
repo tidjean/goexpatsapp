@@ -1056,6 +1056,7 @@ export class UserService {
 	 * Get content by ID
 	 */
 	getContent(id: number, fnExec = function (_r: any) { }): void {
+		console.log('Getting content for ID:', id);
 		const app = getApp<IAppOption>();
 		app.loading();
 		app.callApi({

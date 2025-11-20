@@ -23,7 +23,7 @@
             indicator-color="#fffff" indicator-active-color="#4878c0">
             <swiper-item class="myItemsSwiperItem" wx:for="{{myItems}}" wx:key="*this" wx:for-item="item">
                 <view class="myItemsSwiperItemCont">
-                    <image mode="aspectFill" class="imageMyItem" lazy-load src="{{item.medias[0].src}}">
+                    <image mode="aspectFill" class="imageMyItem" lazy-load src="{{item.medias[0].url}}">
                     </image>
                     <view>{{item.title}}</view>
                     <button class="cu-btn round lines-blue" bindtap="selectItem" data-id="{{item.id}}">Swap it</button>
@@ -90,7 +90,7 @@
             <view class="text-black">Like it</view>
         </view>
 
-        <image mode="aspectFill" class="imageSwap" lazy-load src="{{items[indexItem].medias[0].src}}" />
+        <image mode="aspectFill" class="imageSwap" lazy-load src="{{items[indexItem].medias[0].url}}" />
         <view class="text-center">
             {{items[indexItem].title? items[indexItem].title:'No more item'}}
         </view>
@@ -115,7 +115,7 @@
     </view>
 
     <view class="swapContainer maincontainerRotate" style="top:calc({{customBar}}px + 10px);">
-        <image mode="aspectFill" class="imageSwap" lazy-load src="{{item2.medias[0].src}}" />
+        <image mode="aspectFill" class="imageSwap" lazy-load src="{{item2.medias[0].url}}" />
         <view class="text-center">
             {{item2.title?item2.title:'No more item'}}
         </view>

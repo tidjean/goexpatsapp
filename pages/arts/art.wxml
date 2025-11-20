@@ -159,7 +159,7 @@
                  </view>
              </navigator>
              <navigator class="cu-item arrow" catchtap="edit"
-                 url="/subpackage_admin/addListing/addListing?id={{article.id}}">
+                 url="/subpackage_admin/addListing/addListing?id={{article.id}}&type=article">
                  <view class="content">
                      <text class="cuIcon-edit text-blue"></text>
                      <ln class="text-gray" key="COMMON_EDIT"></ln>

@@ -407,7 +407,7 @@
                     <ln class="text-grey" key="COMMON_MANAGE_PICTURES"></ln>
                 </view>
             </navigator>
-            <navigator class="cu-item arrow" url="/subpackage_admin/addListing/addListing?id={{place.id}}">
+            <navigator class="cu-item arrow" url="/subpackage_admin/addListing/addListing?id={{place.id}}&type=place">
                 <view class="content">
                     <text class="cuIcon-edit text-blue"></text>
                     <ln class="text-grey" key="COMMON_EDIT"></ln>

@@ -352,6 +352,16 @@ rich-text {
     word-break: break-word;
 }
 
+/* Ensure images inside rich-text and descriptions fit the viewport */
+rich-text img,
+.desc_summary img,
+img.responsive {
+    max-width: 100%;
+    height: auto !important;
+    display: block;
+    margin: 0 auto;
+}
+
 .pickerTime::after {
     content: "\e65f" !important;
     right: -10rpx !important;

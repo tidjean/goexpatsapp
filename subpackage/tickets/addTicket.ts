@@ -121,7 +121,7 @@ Page({
     onImageChange(e: any) {
         const medias = e.detail.value || [];
         const ticket = this.data.ticket;
-        ticket.image = medias.length > 0 ? (medias[0].url || medias[0].src || medias[0].tempFilePath) : '';
+        ticket.image = medias.length > 0 ? (medias[0].url || medias[0].url || medias[0].tempFilePath) : '';
         this.setData({
             ticket
         });

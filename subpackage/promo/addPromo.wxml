@@ -16,7 +16,7 @@
                     </view>
                 </view>
                 <view class="cu-item solid-top" wx:if="{{listing.title}}">
-                    <view class="cu-avatar radius margin-left" style="background-image:url({{listing.medias[0].src}});"></view>
+                    <view class="cu-avatar radius margin-left" style="background-image:url({{listing.medias[0].url}});"></view>
                     <view class="content">
                         <text class="text-gray">{{listing.title}}</text>
                     </view>
@@ -148,7 +148,7 @@
                 </view>
             </view>
             <view class="cu-item" wx:for="{{results}}" wx:key="*this" catchtap="selectListing" data-val="{{item}}">
-                <view class="cu-avatar radius margin-left" style="background-image:url({{item.medias[0].src}});"></view>
+                <view class="cu-avatar radius margin-left" style="background-image:url({{item.medias[0].url}});"></view>
                 <view class="content">
                     <text class="text-gray">{{item.title}}</text>
                 </view>
