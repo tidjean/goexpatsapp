@@ -311,11 +311,11 @@ App<IAppOption>({
             const patterns: Array<{ pattern: RegExp; transform: (match: RegExpMatchArray) => string; method?: string }> = [
                 // Events
                 { pattern: /^event(?:\/get)?\/?id=(\d+)/, transform: (m) => `events/${m[1]}` },
-                { pattern: /^event\/getAll\/$/, transform: () => 'events' },
+                { pattern: /^event\/all\/$/, transform: () => 'events' },
                 { pattern: /^event\/search\/$/, transform: () => 'events' },
                 // Reviews (legacy Joomla -> new Laravel)
-                { pattern: /^review\/getAll\//, transform: () => 'reviews' },
-                { pattern: /^review\/getAll\/?/, transform: () => 'reviews' },
+                { pattern: /^review\/all\//, transform: () => 'reviews' },
+                { pattern: /^review\/all\/?/, transform: () => 'reviews' },
                 { pattern: /^event\/like\/\?id=(\d+)/, transform: (m) => `events/${m[1]}/like`, method: 'POST' },
                 { pattern: /^event\/add\/$/, transform: () => 'events', method: 'POST' },
                 { pattern: /^event\/edit\/$/, transform: () => 'events', method: 'PUT' },
@@ -323,7 +323,7 @@ App<IAppOption>({
                 // Places
                 { pattern: /^place(?:\/get)?\/?id=(\d+)/, transform: (m) => `places/${m[1]}` },
                 { pattern: /^place\/getAllTags\/$/, transform: () => 'places/tags' },
-                { pattern: /^place\/getAll\/(.*)/, transform: (m) => `places${m[1] ? '?' + m[1] : ''}` },
+                { pattern: /^place\/all\/(.*)/, transform: (m) => `places${m[1] ? '?' + m[1] : ''}` },
                 { pattern: /^place\/getAddress\/\?lat=([^&]+)&long=([^&]+)/, transform: (m) => `places/address?lat=${m[1]}&long=${m[2]}` },
                 { pattern: /^place\/getMarkers\/$/, transform: () => 'places/markers' },
                 { pattern: /^place\/like\/\?id=(\d+)/, transform: (m) => `places/${m[1]}/like`, method: 'POST' },

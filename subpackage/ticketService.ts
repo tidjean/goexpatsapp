@@ -65,12 +65,22 @@ function save(ticket: TicketDef, fnExec = function (_r: any) { }) {
     }
 
     var action = (ticket.id > 0) ? 'edit' : 'add'
+
+    // REST API: POST /api/ticket/ to create, PUT /api/ticket/{id} to update
+    var apiUrl = 'ticket'
+    var httpMethod = 'POST'
+
+    if (action === 'edit') {
+        apiUrl = 'ticket/' + ticket.id
+        httpMethod = 'PUT'
+    }
+
     app.callApi({
-        url: 'ticket/' + action + '/',
+        url: apiUrl,
         data: {
             ticket
         },
-        method: 'POST',
+        method: httpMethod,
         success(res: resGoexpatsApi) {
             if (!res.data.success) {
                 app.loading(false)
@@ -111,7 +121,7 @@ function get(id: number, fnExec = (_r: any) => { }) {
     let app = getApp<IAppOption>()
 
     app.loading()
-    var url = 'ticket/get/?id=' + id
+    var url = 'ticket/' + id
     app.callApi({
         url: url,
         success(res: resGoexpatsApi) {

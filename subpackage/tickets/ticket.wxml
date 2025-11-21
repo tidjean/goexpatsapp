@@ -2,7 +2,7 @@
 <cu-custom isCustom bgColor="bg-blue"></cu-custom>
 <menu></menu>
 <login display="{{login}}" content="LOGIN_ACCESS_WALLET" />
-<view class="loading" wx:if="{{ticket.id == null}}">
+<view class="loading" wx:if="{{ticket.shifu_id == null}}">
     <view class="separator"></view>
     <image src="/pictures/loading.svg" class="loading"></image>
 </view>
@@ -51,8 +51,9 @@
             </view>
         </view>
     </bulle>
-    <bulle>
-        <event art="{{ticket.event}}"></event>
+    <bulle wx:if="{{ticket.listing}}">
+        <event wx:if="{{ticket.listing.ctype == 'events'}}" art="{{ticket.listing}}"></event>
+        <place wx:elif="{{ticket.listing.ctype == 'places'}}" art="{{ticket.listing}}"></place>
     </bulle>
     <bulle title1="TICKET_YOUR_TICKETS" title2="TICKET_P_CLICK_OPEN_P" wx:if="{{nb_user_ticket}}">
         <view class="grid col-3 grid-square padding-top">
@@ -80,7 +81,7 @@
                 <ln wx:if="{{ticket.left <= 0 && ticket.left != -1}}" key="TICKET_SOLD_OUT"></ln>
                 <text wx:else>{{item.left}}</text>
             </view>
-            <view wx:if="{{item.status}}" class="cu-item text-center justify-center">
+            <view class="cu-item text-center justify-center">
                 <ln wx:if="{{ticket.left <= 0 && ticket.left != -1}}" key="TICKET_SOLD_OUT"></ln>
                 <view class="addLess" wx:else>
                     <button class="cu-btn {{item.nb >0?'lines-blue':''}}" bindtap="lessNb" data-index="{{index}}">

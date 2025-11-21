@@ -152,7 +152,9 @@ Page({
         var that = this
         app.loading()
         app.callApi({
-            url: 'ticket/moderation/?id=' + that.data.ticket.id + '&state=' + e.currentTarget.dataset.state,
+            url: 'ticket/' + that.data.ticket.shifu_id + '/moderation',
+            data: { state: e.currentTarget.dataset.state },
+            method: "PUT",
             success: () => {
                 that.getTicket()
             }
@@ -160,7 +162,17 @@ Page({
     },
     getTicket() {
         var that = this
-        ticketService.get(this.data.ticket.id, ticket => {
+        // Validate ticket id before calling API
+        const id = this.data.ticket.id || this.data.ticket.shifu_id
+        console.log('Fetching ticket with id:', this.data.ticket)
+        if (!id || typeof id !== 'number' || isNaN(id) || id <= 0) {
+            // Stop loading and show a user-friendly error
+            app.loading(false)
+            app.modalError('TICKET_INVALID_ID')
+            return
+        }
+
+        ticketService.get(id, ticket => {
             that.setData({
                 ticket
             })
@@ -179,7 +191,7 @@ Page({
 
             ticketService.getUserTickets(ticket.id, tickets => {
                 var nb_user_ticket = 0
-                tickets.forEach((t:TicketDef) => {
+                tickets.forEach((t: TicketDef) => {
                     if (t.status != -3) {
                         nb_user_ticket++
                     }
@@ -277,7 +289,7 @@ Page({
             total += nb * (matrix.price ?? 0)
 
             //set the class for the +
-           that.data.ticket.matrices[i].canAdd =
+            that.data.ticket.matrices[i].canAdd =
                 (!(totalTicket == that.data.ticket.left || that.data.ticket.matrices[i].nb == (that.data.ticket.matrices[i].left ?? 0))) &&
                 (that.data.ticket.uniq === false || (totalTicket + myBoughtTicket == 0))
         });
@@ -290,7 +302,9 @@ Page({
         var that = this
         var ticket = <TicketDef>{}
         if (options.id) {
-            ticket.id = Number(options.id)
+            const idNum = Number(options.id)
+            // If id cannot be converted to a positive number, leave empty and handle in getTicket
+            ticket.id = Number.isFinite(idNum) ? idNum : ''
         }
         that.setData({
             ticket

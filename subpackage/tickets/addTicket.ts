@@ -162,7 +162,9 @@ Page({
     selectListing(e: WechatMiniprogram.Touch) {
         var that = this
         var ticket = that.data.ticket
-        ticket.event = e.currentTarget.dataset.val
+        const eventData = e.currentTarget.dataset.val
+        ticket.event = eventData
+        ticket.related_entry = eventData.id
         that.setData({
             ticket,
             displayContent: false

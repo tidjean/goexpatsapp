@@ -29,7 +29,7 @@ Page({
         var that = this
         app.loading()
         app.callApi({
-            url: 'ticket/getAll/',
+            url: 'ticket/all/',
             success(resT: resGoexpatsApi) {
                 that.setData({
                     tickets: resT.data.obj

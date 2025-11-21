@@ -96,7 +96,7 @@ function getAll(page: number, fnExec = (_r: any, _p: any) => { }) {
     let app = getApp<IAppOption>()
     var data = {
         object: 'promo',
-        action: 'getAll',
+        action: 'all',
         extra: '?page=' + page,
         fnExec
     }

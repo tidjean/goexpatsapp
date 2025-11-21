@@ -66,7 +66,7 @@ Page({
 	},
 	search(name) {
 		var that = this
-		var url = 'place/getAll/'
+		var url = 'place/all/'
 
 		var listing_ids = [] //list of the ids to not double the markers
 

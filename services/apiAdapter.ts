@@ -35,8 +35,8 @@ class ApiAdapter {
     
     // Promo/Promotions
     {
-      pattern: /promo\/getAll\//,
-      transform: () => 'promo/getAll'
+      pattern: /promo\/all\//,
+      transform: () => 'promo/all'
     },
     
     // User (Joomla-style object=user&action=get)
@@ -114,7 +114,7 @@ class ApiAdapter {
       transform: () => 'classifieds/types'
     },
     {
-      pattern: /classified\/getAll\//,
+      pattern: /classified\/all\//,
       transform: (url) => {
         // Preserve query params
         const queryMatch = url.match(/\?(.+)$/);
@@ -147,7 +147,7 @@ class ApiAdapter {
       transform: () => 'events'
     },
     {
-      pattern: /event\/getAll\//,
+      pattern: /event\/all\//,
       transform: () => 'events'
     },
     {
@@ -176,7 +176,7 @@ class ApiAdapter {
       transform: (url, match) => `places/${match[1]}`
     },
     {
-      pattern: /place\/getAll\//,
+      pattern: /place\/all\//,
       transform: (url) => {
         // Preserve query params
         const queryMatch = url.match(/\?(.*)$/);
@@ -296,7 +296,7 @@ class ApiAdapter {
     // City
     {
       pattern: /city\/getAll/,
-      transform: () => 'city/getAll'
+      transform: () => 'city/all'
     },
     
     // Feed

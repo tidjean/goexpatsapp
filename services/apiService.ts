@@ -252,7 +252,7 @@ class ApiService {
 
   // Get cities
   public async getCities(): Promise<any> {
-    return this.cachedRequest('city/getAll', { method: 'GET' });
+    return this.cachedRequest('city/all', { method: 'GET' });
   }
 }
 

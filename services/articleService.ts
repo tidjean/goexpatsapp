@@ -75,7 +75,7 @@ function getAllTags(fnExec = (_r: any) => { }) {
     let app = getApp<IAppOption>()
     app.loading()
     app.callApi({
-        url: 'tag/getAll/',
+        url: 'tag/all/',
         success(res: resGoexpatsApi) {
             app.loading(false)
             if (res.data.success) {

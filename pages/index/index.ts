@@ -187,7 +187,7 @@ Page({
 		
 		// Use app.callApi to properly handle auth, tokens, and URL transformation
 		app.callApi({
-			url: 'city/getAll',
+			url: 'city/all',
 			success(res: any) {
 				try {
 					// Response structure from backend: { success: true, obj: [...], pagination?: {...} }
