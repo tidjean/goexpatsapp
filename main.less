@@ -2538,7 +2538,8 @@ input-go+.cu-form-group {
 
 .cu-dialog {
     position: relative;
-    display: inline-block;
+    display: flex;
+    flex-direction: column;
     vertical-align: middle;
     margin-left: auto;
     margin-right: auto;
@@ -2548,11 +2549,14 @@ input-go+.cu-form-group {
     background-color: #f8f8f8;
     border-radius: 10rpx;
     overflow: hidden;
-    display: flex;
-    flex-direction: column;
 }
 
-.cu-dialog > .padding {
+.cu-dialog > .cu-bar {
+    flex-shrink: 0;
+}
+
+.cu-dialog > .padding,
+.cu-dialog > .solid-top {
     overflow-y: auto;
     flex: 1;
     min-height: 0;
