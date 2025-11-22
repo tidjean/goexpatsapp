@@ -1055,12 +1055,18 @@ App<IAppOption>({
     apiCall(data, noUser = false) {
         var app = getApp()
         app.loading()
-        var url = data.object + '/' + data.action + '/'
+        
+        if(data.id != null){
+            var url = data.object + '/' + data.id + '/' + data.action
+        } else {
+
+            var url = data.object + '/' + data.action + '/'
+        }
         if (typeof data.extra == 'string') {
             url += data.extra
         }
 
-        var method = typeof data.data != 'undefined' ? "POST" : "GET"
+        var method = typeof data.method != 'undefined' ? data.method : (typeof data.data != 'undefined' ? "POST" : "GET")
         var dataS = typeof data.data != 'undefined' ? data.data : null
 
         app.callApi({

@@ -57,7 +57,18 @@ Page({
             fields.push('Media')
         }
 
-        if (typeof promo.options[0].conditions == 'undefined' || promo.options[0].conditions == '' && (typeof promo.options[1].conditions == 'undefined' || promo.options[1].conditions == '')) {
+        // Ensure there is at least one non-empty conditions value in options
+        var hasCondition = false
+        if (promo.options && promo.options.length > 0) {
+            for (var i = 0; i < promo.options.length; i++) {
+                var opt = promo.options[i]
+                if (opt && typeof opt.conditions !== 'undefined' && opt.conditions !== '') {
+                    hasCondition = true
+                    break
+                }
+            }
+        }
+        if (!hasCondition) {
             fields.push('conditions')
         }
 
@@ -74,7 +85,8 @@ Page({
                 [fields.join(', ')]
             ])
         } else {
-            promo.lid = that.data.listing.id
+            // Guard against missing `listing` object
+            promo.lid = (that.data.listing && typeof that.data.listing.id !== 'undefined') ? that.data.listing.id : 0
 
             if (typeof promo.image == 'object') {
                 promo.image = promo.image[0]
@@ -118,6 +130,14 @@ Page({
         var value = e.detail.value
         var index = e.currentTarget.dataset.index
         var promo = that.data.promo
+        // Ensure the option exists before assigning
+        if (!promo.options) {
+            promo.options = []
+        }
+        if (typeof promo.options[index] === 'undefined') {
+            // initialize missing option slot with an object
+            promo.options[index] = { id: 0, conditions: '', price: '', gid: 0 }
+        }
         promo.options[index][field] = value
         that.setData({
             promo
@@ -249,17 +269,14 @@ Page({
     addUser() {
         var that = this
         app.loading()
-        var url = 'promo/getAddUserQRCode/?id=' + that.data.promo.id
-
-        app.callApi({
-            url,
-            success(res: any) {
+        promoService.getAddUserQRCode(that.data.promo.id, (res: any) => {
+            if (res && res.url) {
                 wx.previewImage({
-                    current: '', // 当前显示图片的http链接
-                    urls: [res.data.url]
+                    current: '',
+                    urls: [res.url]
                 })
-                app.loading(false)
             }
+            app.loading(false)
         })
     },
     removeUser(e: WechatMiniprogram.Touch) {

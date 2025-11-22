@@ -27,17 +27,17 @@
             <video class="imagesR" src="{{art.medias[0].url}}" autoplay muted loop show-progress="{{false}}"
                 show-center-play-btn="{{false}}" show-play-btn="{{false}}" show-fullscreen-btn="{{false}}"
                 wx:else></video>
-            <view class="desc">
+            <!-- <view class="desc">
                 <view class="text-content"><text wx:if="{{art.sold == 1}}" class="cu-tag round bg-blue sm">SOLD</text>
                     {{art.introtext}}</view>
-            </view>
+            </view> -->
         </view>
         <van-divider />
         <view class="cu-list menu-avatar">
             <view class="cu-item">
                 <view class="content subCard flex-sub text-left" catchtap>
 
-                    <user user="{{helpers.safeObject(art.user)}}"></user>
+                    <user user="{{helpers.safeObject(art.userOwner || art.user)}}"></user>
                     <view class="text-gray text-sm flex justify-between">
                         <view class="text-grey">{{art.date}}</view>
                         <view class="text-gray text-sm">

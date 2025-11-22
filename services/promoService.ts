@@ -4,7 +4,7 @@ function save(data: any, fnExec = (_r: any) => { }) {
     var api = wx.getStorageSync('api')
 
     app.callApi({
-        url: 'promo/save/',
+        url: 'promo',
         method: "POST",
         data,
         success(res: resGoexpatsApi) {
@@ -46,7 +46,7 @@ function save(data: any, fnExec = (_r: any) => { }) {
 function get(id: number, fnExec = (_r: any) => { }) {
     let app = getApp<IAppOption>()
     app.loading()
-    var url = 'promo/get/?id=' + id
+    var url = 'promo/' + id
     app.callApi({
         url: url,
         success(res: resGoexpatsApi) {
@@ -59,9 +59,9 @@ function get(id: number, fnExec = (_r: any) => { }) {
 function del(id: number, fnExec = (_r: any) => { }) {
     let app = getApp<IAppOption>()
     app.loading()
-    var url = 'promo/delete/?id=' + id
     app.callApi({
-        url: url,
+        url: 'promo/' + id,
+        method: "DELETE",
         success(res: resGoexpatsApi) {
             app.loading(false)
             fnExec(res.data.obj)
@@ -75,6 +75,7 @@ function moderation(id: number, fnExec = (_r: any) => { }) {
     var url = 'promo/moderation/?id=' + id
     app.callApi({
         url: url,
+        method: "PUT",
         success(res: resGoexpatsApi) {
             app.loading(false)
             fnExec(res.data.obj)
@@ -119,7 +120,18 @@ function getQrcode(id: number, fnExec = (_r: any) => { }) {
     var data = {
         object: 'promo',
         action: 'getQrcode',
-        extra: '?id=' + id,
+        id: id,
+        fnExec
+    }
+    app.apiCall(data)
+}
+
+function getAddUserQRCode(id: number, fnExec = (_r: any) => { }) {
+    let app = getApp<IAppOption>()
+    var data = {
+        object: 'promo',
+        action: 'getAddUserQRCode',
+        id: id,
         fnExec
     }
     app.apiCall(data)
@@ -140,7 +152,7 @@ function prepaidMembership(id: number, fnExec = (_r: any) => { }) {
     var data = {
         object: 'promo',
         action: 'prepaidMembership',
-        extra: '?id=' + id,
+        id: id,
         fnExec
     }
     app.apiCall(data)
@@ -240,6 +252,7 @@ function refund(transaction: string, fnExec = (_r: any) => { }) {
     var data = {
         object: 'promo',
         action: 'refund',
+        method: "POST",
         data: {
             transaction
         },
@@ -262,9 +275,10 @@ function changeOwner(id: number, uid: number, fnExec = function () { }) {
         object: 'promo',
         action: 'changeOwner',
         data: dataPost,
+        method: "PUT",
         fnExec
     }
     app.apiCall(data)
 }
 
-export { save, del, moderation, get, getAll, getAllHistory, getRoles, getQrcode, getMembershipCard, prepaidMembership, scan, payOnwer, refund, changeOwner }
+export { save, del, moderation, get, getAll, getAllHistory, getRoles, getQrcode, getAddUserQRCode, getMembershipCard, prepaidMembership, scan, payOnwer, refund, changeOwner }

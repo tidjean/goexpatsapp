@@ -29,8 +29,16 @@ Component({
             promoService.del(this.data.promo.id, () => {
                 var pages = getCurrentPages()
                 var page = pages[pages.length - 1]
-                if (page.route.includes('moderation')) {
-                    page.getModeration()
+
+                // If the current page exposes a getAll() method, call it to refresh
+                // the promo list in-place. Otherwise preserve legacy behavior.
+                if (page && typeof (page as any).getAll === 'function') {
+                    ;(page as any).getAll()
+                    return
+                }
+
+                if (page && page.route && page.route.includes('moderation') && typeof (page as any).getModeration === 'function') {
+                    ;(page as any).getModeration()
                 } else {
                     app.refresh()
                 }
@@ -94,17 +102,16 @@ Component({
         addStaff() {
             var that = this
             app.loading()
-            var url = 'promo/getAddUserQRCode/?id=' + that.data.promo.id
-
-            app.callApi({
-                url,
-                success(res: any) {
+            promoService.getAddUserQRCode(this.data.promo.id, (res: any) => {
+                // apiCall passes the response object (obj) directly to fnExec
+                // legacy endpoint returns { url: string }
+                if (res && res.url) {
                     wx.previewImage({
-                        current: '', // 当前显示图片的http链接
-                        urls: [res.data.url]
+                        current: '',
+                        urls: [res.url]
                     })
-                    app.loading(false)
                 }
+                app.loading(false)
             })
         },
         showCondition() {
