@@ -33,7 +33,7 @@ Component({
      * Component initial data
      */
     data: {
-        CustomBar: getApp<IAppOption>().globalData.CustomBar,
+        CustomBar:  getApp<IAppOption>().globalData.CustomBar / 2,
     },
 
     /**
