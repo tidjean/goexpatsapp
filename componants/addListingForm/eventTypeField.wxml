@@ -1,6 +1,6 @@
 <view class="event-type-container">
     <radio-group class="block" bindchange="onTypeChange">
-        <view class="cu-form-group">
+        <label class="cu-form-group">
             <radio 
             class="radio blue"  
             color="#cccccc"
@@ -10,8 +10,8 @@
             <view class="cu-form-label">
                 <ln key="ADDLISTING_ONETIME_EVENT"></ln>
             </view>
-        </view>
-        <view class="cu-form-group">
+        </label>
+        <label class="cu-form-group">
             <radio 
                 class="radio blue" 
                 value="multiple" 
@@ -21,8 +21,8 @@
             <view class="cu-form-label">
                 <ln key="ADDLISTING_REPEATING_EVENT"></ln>
             </view>
-        </view>
-        <view class="cu-form-group">
+        </label>
+        <label class="cu-form-group">
             <radio 
                 class="radio blue" 
                 value="range" 
@@ -31,6 +31,6 @@
             <view class="cu-form-label">
                 <ln key="ADDLISTING_ONGOIN_EVENT"></ln>
             </view>
-        </view>
+        </label>
     </radio-group>
 </view>

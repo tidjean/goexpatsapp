@@ -2,9 +2,9 @@
 <view class="form-container">
 	<!-- Mode radio buttons pour les catégories -->
 	<radio-group class="radio-group" bindchange="onCategoryChange">
-		<view class="type-item" wx:for="{{categories}}" wx:key="*this">
+		<label class="type-item" wx:for="{{categories}}" wx:key="*this">
 			<radio class="blue" value="{{item.value}}" checked="{{selectedValue == item.value}}" />
 			<text class="type-text">{{item.text}}</text>
-		</view>
+		</label>
 	</radio-group>
 </view>

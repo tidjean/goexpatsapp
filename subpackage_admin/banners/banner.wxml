@@ -148,10 +148,10 @@
     <!-- LIST PERIODS -->
     <bulle class="margin-top" wx:if="{{banner.periods.length > 1}}" title1="BANNER_PERIODS_TITLE_BUBBLE">
         <radio-group class="block" bindchange="selectPeriod">
-            <view class="cu-form-group" wx:for="{{banner.periods}}" wx:key="id">
+            <label class="cu-form-group" wx:for="{{banner.periods}}" wx:key="id">
                 <view class="title padding-left cuIcon-calendar"> {{item.start}} -> {{item.end}}</view>
                 <radio checked="{{index == periodIndex}}" value="{{index}}" class="blue radio"></radio>
-            </view>
+            </label>
         </radio-group>
     </bulle>
 

@@ -1,8 +1,8 @@
 <view class="form-container">
     <radio-group class="radio-group" bindchange="onTypeChange">
-        <view class="type-item" wx:for="{{items}}" wx:key="*this">
+        <label class="type-item" wx:for="{{items}}" wx:key="*this">
             <radio class="blue" value="{{item.value}}" checked="{{selectedType == item.value}}" />
             <text class="type-text">{{item.text}}</text>
-        </view>
+        </label>
     </radio-group>
 </view>
