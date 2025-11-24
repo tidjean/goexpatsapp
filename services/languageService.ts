@@ -25,7 +25,7 @@ function getFileLn(appOrFn?: IAppOption | null | undefined | ((...args: any[]) =
 		}
 	}
 
-	var ln = wx.getStorageSync('language') || 'en'
+	let ln = wx.getStorageSync('language') || 'en'
 
 	if (!app || typeof (app as any).callApi !== 'function') {
 		// If app.callApi is not available, fallback to direct wx.request
@@ -94,7 +94,7 @@ function _t(key: string | { [key: string]: string } | string[], fnExec = (_r: an
 		});
 	}
 
-	var ln18: { [key: string]: string } = wx.getStorageSync('ln') || null;
+	let ln18: { [key: string]: string } = wx.getStorageSync('ln') || null;
 	if (ln18 == null) {
 		setTimeout(() => {
 			//get the language
@@ -108,10 +108,12 @@ function _t(key: string | { [key: string]: string } | string[], fnExec = (_r: an
 		}
 		
 		if (typeof key == "string") {
-			var str = ''
+			let str = ''
 			// Key should already be uppercase based on API format
+
+
 			if (ln18.hasOwnProperty(key)) {
-				var str = ln18[key]
+				str = ln18[key]
 			} else {
 				// Try uppercase version
 				const upperKey = key.toUpperCase();
@@ -122,19 +124,33 @@ function _t(key: string | { [key: string]: string } | string[], fnExec = (_r: an
 				}
 			}
 
+
+
 			//Replace all the %d of the string str with the params
 			if (params.length > 0 && params[0].length > 0) {
 				str = replaceWithValues(str, params[0])
 			}
-			fnExec(str)
+			
+			// Fire callback asynchronously using wx.nextTick if available,
+			// otherwise use setTimeout. This ensures the component's setData
+			// callback can propagate the UI update before the caller processes the result.
+			const scheduleCallback = () => {
+				fnExec(str)
+			}
+			if (typeof wx !== 'undefined' && wx.nextTick) {
+				wx.nextTick(scheduleCallback)
+			} else {
+				setTimeout(scheduleCallback, 0)
+			}
+			
 			return str;
 		} else if (Array.isArray(key)) {
-			var ret = []
-			for (var i = 0; i < key.length; i++) {
+			let ret = []
+			for (let i = 0; i < key.length; i++) {
 				if (typeof key[i] != "undefined") {
-					var str = ''
+					let str = ''
 					if (ln18.hasOwnProperty(key[i])) {
-						var str = ln18[key[i]]
+						str = ln18[key[i]]
 					} else {
 						str = key[i]
 					}
@@ -146,13 +162,20 @@ function _t(key: string | { [key: string]: string } | string[], fnExec = (_r: an
 					ret[i] = ''
 				}
 			}
-			fnExec(ret)
+			const scheduleCallback = () => {
+				fnExec(ret)
+			}
+			if (typeof wx !== 'undefined' && wx.nextTick) {
+				wx.nextTick(scheduleCallback)
+			} else {
+				setTimeout(scheduleCallback, 0)
+			}
 			return ret;
 		}
 		else if (typeof key == "object") {
-			var ret2: { [key: string]: string } = {}
-			var i3 = 0
-			for (var i2 in key) {
+			let ret2: { [key: string]: string } = {}
+			let i3 = 0
+			for (let i2 in key) {
 				if (ln18.hasOwnProperty(key[i2])) {
 					if (typeof params[i3] != 'undefined' && params[i3].length > 0) {
 						ln18[key[i2]] = replaceWithValues(ln18[key[i2]], params[i3])
@@ -163,7 +186,14 @@ function _t(key: string | { [key: string]: string } | string[], fnExec = (_r: an
 				}
 				i3++
 			}
-			fnExec(ret2)
+			const scheduleCallback = () => {
+				fnExec(ret2)
+			}
+			if (typeof wx !== 'undefined' && wx.nextTick) {
+				wx.nextTick(scheduleCallback)
+			} else {
+				setTimeout(scheduleCallback, 0)
+			}
 			return ret2;
 		}
 	}

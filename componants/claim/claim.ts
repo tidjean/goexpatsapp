@@ -1,8 +1,7 @@
 // Converted from JS to TS
 // TODO: Add proper TypeScript types
-
-var user = require('../../services/userService')
-var listingService = require('../../services/listingService.js')
+const user = require('../../services/userService')
+const listingService = require('../../services/listingService.js')
 
 Component({
     /**
@@ -35,7 +34,7 @@ Component({
             })
         },
         showClaim() {
-            var that = this
+            const that = this
             user.getUser(function (userData) {
                 if (userData.uid < 2) {
                     that.setData({
@@ -54,9 +53,9 @@ Component({
             })
         },
         claim() {
-            var that = this
+            const that = this
             if (that.data.text == '') {
-                var app = getApp()
+                let app = getApp()
                 app.showModal({
                     confirmText: "MODAL_OK",
                     content: 'MODAL_WRITE_CONTACT_TO_CLAIM',
@@ -72,11 +71,11 @@ Component({
         }
     },
     ready() {
-        var that = this
-        var l = require("../../services/languageService.js")
+        const that = this
+        let l = require("../../services/languageService.js")
         Object.entries(that.data.ln).map(item => {
             l._t(item[1], r => {
-                var ln = that.data.ln
+                let ln = that.data.ln
                 ln[item[0]] = r
                 this.setData({
                     ln

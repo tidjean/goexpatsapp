@@ -24,20 +24,20 @@ Component({
      */
     methods: {
         update(arts = this.data.arts) {
-            var that = this
-            // var arts = that.data.arts
-            var list1 = []
-            var list2 = []
+            const that = this
+            // let arts = that.data.arts
+            let list1 = []
+            let list2 = []
 
-            var sclasses = [
+            let sclasses = [
                 "p3",
                 "p5",
                 "p7"
             ]
 
-            for (var i = 0; i < arts.length; i++) {
+            for (let i = 0; i < arts.length; i++) {
                 if (typeof arts[i].sclass == 'undefined') {
-                    var rdm = Math.floor(Math.random() * 3)
+                    let rdm = Math.floor(Math.random() * 3)
                     arts[i].sclass = sclasses[rdm]
                 }
                 if (i % 2 == 0) {

@@ -2,7 +2,7 @@
 // TODO: Add proper TypeScript types
 
 const { approvedMedia } = require('../../services/mediaService.js');
-var user = require('../../services/userService')
+const user = require('../../services/userService')
 
 Page({
 
@@ -13,7 +13,7 @@ Page({
         support: getApp<IAppOption>().globalData.support
     },
     goNotificaion(e) {
-        var url = '';
+        const url = '';
         switch (e.currentTarget.dataset.type) {
             case 'message':
                 url = '/subpackage/messages/message?uid=' + e.currentTarget.dataset.id
@@ -36,7 +36,7 @@ Page({
         })
     },
     redirectSupport() {
-        var that = this
+        const that = this
         getApp<IAppOption>().navigate2({
             url: "/subpackage/messages/message?uid=" + that.data.support
         })
@@ -45,8 +45,8 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad() {
-        var that = this
-        var version = Math.floor((Math.random() * 10000) + 1)
+        const that = this
+        let version = Math.floor((Math.random() * 10000) + 1)
         getApp<IAppOption>().loading()
 
         user.getUser((userData) => {

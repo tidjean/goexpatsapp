@@ -1,8 +1,8 @@
 // Converted from JS to TS
 // TODO: Add proper TypeScript types
 
-var user = require('../../services/userService')
-var placeService = require('../../services/placeService.js')
+const user = require('../../services/userService')
+const placeService = require('../../services/placeService.js')
 
 Page({
 	data: {
@@ -14,10 +14,10 @@ Page({
 		place: '',
 		page: 0,
 		tags: [],
-		tag: 0,
+		tagIndex: 12,
 		vote: {},
 		district: 0,
-		lastTag: "all",
+		lastTag: 12,
 		lastTagText: "",
 		name: '',
 		districts: ['districts'],
@@ -33,17 +33,17 @@ Page({
 		if (!Array.isArray(places)) {
 			places = []
 		}
-		var first = []
-		var second = []
-		var end = 3
+		const first = []
+		const second = []
+		let end = 3
 		if (places.length < 3) {
 			end = places.length
 		}
-		for (var i = 0; i < end; i++) {
+		for (let i = 0; i < end; i++) {
 			first.push(places[i])
 		}
 		places = places.slice(0, 10)
-		for (var j = 3; j < places.length; j++) {
+		for (let j = 3; j < places.length; j++) {
 			second.push(places[j])
 		}
 		this.setData({
@@ -52,39 +52,42 @@ Page({
 		})
 	},
 	clear() {
-		var that = this
+		const that = this
 		that.setData({
 			query: ''
 		})
 	},
 	searchE(e) {
-		var that = this
+		const that = this
 		that.setData({
 			name: e.detail.value
 		})
 		that.search(e.detail.value)
 	},
 	search(name) {
-		var that = this
-		var url = 'place/all/'
+		const that = this
+		const url = 'places'
+		const queryParams: any = {}
 
-		var listing_ids = [] //list of the ids to not double the markers
+		const listing_ids = [] //list of the ids to not double the markers
 
 		if (name != '' && name != undefined) {
-			url = url + '?name=' + name
+			queryParams.name = name
 		} else {
 			// Omit the tag parameter when lastTag is the special 'all' value
 			if (that.data.lastTag && that.data.lastTag !== 'all') {
-				url = url + '?tag=' + that.data.lastTag + '&page=' + that.data.page
+				queryParams.tag = that.data.lastTag
+				queryParams.page = that.data.page
 			} else {
-				url = url + '?page=' + that.data.page
+				queryParams.page = that.data.page
 			}
 		}
 
 		getApp<IAppOption>().loading()
-		console.log('search for places', url)
+		console.log('search for places', url, queryParams)
 		getApp<IAppOption>().callApi({
 			url: url,
+			params: queryParams,
 			success(res) {
 				// Defensive: options or votes may be undefined when API returns minimal data
 				try {
@@ -102,9 +105,9 @@ Page({
 					points: []
 				})
 
-				res.data.obj.forEach(function (entry) { // Add marker for each 20 places
-					if (typeof entry.jr_longitude != 'undefined' && typeof entry.jr_latitude != 'undefined') {
-						var src = null;
+			res.data.obj.forEach(function (entry) { // Add marker for each 20 places
+				if (typeof entry.jr_longitude != 'undefined' && typeof entry.jr_latitude != 'undefined') {
+					let src = null;
 						entry.medias.forEach(element => {
 							if (element.type == 'photo') {
 								src = element.src
@@ -137,10 +140,10 @@ Page({
 					scrollTop: 0,
 					duration: 500,
 				})
-				getApp<IAppOption>().loading(false)
+			getApp<IAppOption>().loading(false)
 
-				//get all others markers
-				var dataMarker: any = {}
+			//get all others markers
+			const dataMarker: any = {}
 				if (name != '' && name != undefined) {
 					dataMarker.name = name
 				} else if (that.data.lastTag && that.data.lastTag !== 'all') {
@@ -175,7 +178,7 @@ Page({
 		this.search('')
 	},
 	searchName(event) {
-		var that = this
+		const that = this
 		getApp<IAppOption>().loading()
 
 		that.setData({
@@ -192,7 +195,7 @@ Page({
 		})
 	},
 	selectTagIcone(event) {
-		var that = this
+		const that = this
 		this.setData({
 			DrawerModalL: false,
 			lastTag: event.currentTarget.dataset.id,
@@ -203,7 +206,6 @@ Page({
 			markers: [],
 			points: []
 		})
-		var that = this
 		that.search('')
 	},
 	selectMainTag(e) {
@@ -222,87 +224,112 @@ Page({
 			DrawerModalL: false
 		})
 	},
+	/**
+	 * Find a tag (main or sub-tag) by value in the tags array
+	 */
+	findTagByValue(tags: any[], value: string): any {
+		if (!tags || !value) return null
+		
+		for (let t of tags) {
+			if (t.value === value) return t
+			if (t.subTags && t.subTags.length) {
+				for (let st of t.subTags) {
+					if (st.value === value) return st
+				}
+			}
+		}
+		return null
+	},
+
+	/**
+	 * Find array index of tag by its value
+	 */
+	findTagIndexByValue(tags: any[], value: string): number {
+		if (!tags) return 0
+		const idx = tags.findIndex(t => t.value == value)
+		return idx !== -1 ? idx : 0
+	},
+
+	/**
+	 * Load user data and set in page state
+	 */
+	loadUser() {
+		user.getUser((userData) => {
+			this.setData({
+				user: userData || {},
+				api: wx.getStorageSync('api')?.name || ''
+			})
+		})
+	},
+
+	/**
+	 * Initialize tag-related data after tags are loaded
+	 */
+	initializeTagData(tags: any[], options: any) {
+		if (!tags || tags.length === 0) {
+			console.warn('No tags available')
+			return
+		}
+
+		let selectedTag = this.data.lastTag
+		let selectedTagText = ''
+
+		// Override with URL parameter if provided
+		if (options.tag && options.tag !== '') {
+			selectedTag = options.tag
+			const tagObj = this.findTagByValue(tags, options.tag)
+			if (tagObj) {
+				selectedTagText = tagObj.text
+			}
+		} else if (selectedTag && selectedTag !== 'all') {
+			// Use default lastTag to find text
+			const tagObj = this.findTagByValue(tags, selectedTag)
+			if (tagObj) {
+				selectedTagText = tagObj.text
+			}
+		}
+
+		// Fallback to 'all' tag or first tag if still empty
+		if (!selectedTagText) {
+			const allTag = this.findTagByValue(tags, 'all')
+			selectedTagText = allTag?.text || (tags[0]?.text) || ''
+		}
+
+		const correctTagIndex = this.findTagIndexByValue(tags, selectedTag)
+
+		this.setData({
+			tags,
+			tagIndex: correctTagIndex,
+			lastTag: selectedTag,
+			lastTagText: selectedTagText
+		})
+	},
+
+	/**
+	 * Perform initial search based on options
+	 */
+	performInitialSearch(options: any) {
+		const searchTerm = options.search || ''
+		console.log('Selected tag:', this.data.lastTag, this.data.lastTagText, searchTerm)
+		this.search(searchTerm)
+	},
+
 	onLoad(options) {
 		getApp<IAppOption>().onLoad()
-		var that = this
-		var api = wx.getStorageSync('api')
-
-
-		that.getCenterLocation() // Good position of map view
+		this.getCenterLocation()
 		getApp<IAppOption>().loading()
 
-		user.getUser(function (userData) {
-			// Defensive: userData may be null if the user is anonymous or retrieval failed.
-			if (userData) {
-				that.setData({
-					user: userData,
-					api: api.name
-				})
-			} else {
-				// Provide a safe empty user object so the page can access properties without throwing.
-				that.setData({
-					user: {},
-					api: api.name
-				})
-			}
-		})
+		// Load user data
+		this.loadUser()
 
-		//get tags
-		placeService.getTags(tags => {
-			that.setData({
-				tags,
-				tagIndex: 0
-			})
-			if (!tags || tags.length === 0) {
-				console.warn('No tags available')
-				return
-			}
-			if (typeof options.tag != 'undefined' && options.tag != '') {
-				that.setData({
-					lastTag: options.tag,
-				})
-				tags.forEach(t => {
-					if (t.subTags && t.subTags.length > 0) {
-						t.subTags.forEach(t2 => {
-							if (t2.value == options.tag) {
-								that.setData({
-									lastTagText: t2.text,
-								})
-							}
-						})
-					}
-				})
-			} else {
-				// prefer an explicit 'all' tag if present, otherwise fall back to first tag
-				let allText = ''
-				for (let t of tags) {
-					if (t.value === 'all') {
-						allText = t.text
-						break
-					}
-					if (t.subTags && t.subTags.length) {
-						for (let st of t.subTags) {
-							if (st.value === 'all') {
-								allText = st.text
-								break
-							}
-						}
-						if (allText) break
-					}
-				}
-				that.setData({
-					lastTagText: allText || (tags[0] && tags[0].text) || '',
-				})
-			}
-			if (options.search != '') {
-				that.search(options.search)
-			} else {
-				that.search('')
-			}
+		// Load tags and initialize
+		placeService.getTags((tags) => {
+			this.initializeTagData(tags, options)
+			this.performInitialSearch(options)
 		})
 	},
 	getCenterLocation() {
-		var that = this
+		const that = this
 		wx.getLocation({
 			type: 'wgs84',
 			success(res) {
@@ -326,14 +353,14 @@ Page({
 		})
 	},
 	setMarker(longitude, latitude, img, id, title) {
-		var that = this
+		const that = this
 
 		function isFloat(n) {
 			return n.indexOf('.') != -1
 		}
 
 		if (latitude != 0 && longitude != 0 && isFloat(latitude) && isFloat(longitude)) {
-			var tmp: any = {
+			const tmp: any = {
 				id: id,
 				title: title,
 				iconPath: img,
@@ -361,12 +388,12 @@ Page({
 		}
 	},
 	shareFn() {
-		var api = wx.getStorageSync('api')
-		var that = this
+		const api = wx.getStorageSync('api')
+		const that = this
 	// Build share path: omit tag when it's the generic 'all' tag
-	var path = '/pages/places/places' + (this.data.lastTag && this.data.lastTag !== 'all' ? ('?tag=' + this.data.lastTag + '&api=' + api.api) : ('?api=' + api.api))
-	var title = 'Places (' + this.data.lastTagText + ')'
-		var imageUrl = ''
+	let path = '/pages/places/places' + (this.data.lastTag && this.data.lastTag !== 'all' ? ('?tag=' + this.data.lastTag + '&api=' + api.api) : ('?api=' + api.api))
+	let title = 'Places (' + this.data.lastTagText + ')'
+		let imageUrl = ''
 
 		if (typeof that.data.shareCard == 'object') {
 			path = that.data.shareCard.path
@@ -387,12 +414,12 @@ Page({
 		}
 	},
 	onShareAppMessage() {
-		var share = this.shareFn()
+		const share = this.shareFn()
 		getApp<IAppOption>().logShare(share.path, 0)
 		return share
 	},
 	onShareTimeline() {
-		var share = this.shareFn()
+		const share = this.shareFn()
 		getApp<IAppOption>().logShare(share.path, 1)
 		return share
 	}

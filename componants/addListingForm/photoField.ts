@@ -1,7 +1,5 @@
 // Converted from JS to TS
 // TODO: Add proper TypeScript types
-
-import { get } from '@/services/listingService';
 import * as mediaService from '../../services/mediaService'
 
 // Composant réutilisable pour les photos

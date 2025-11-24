@@ -16,7 +16,7 @@ Page({
     },
     
     getmedias() {
-        var that = this
+        const that = this
 
         // app.loading()
 

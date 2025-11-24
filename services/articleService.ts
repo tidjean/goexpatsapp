@@ -5,7 +5,7 @@ export { get, getModeration, claim, moderateClaim, moderation, search, getStats,
 function add(data: any, fnExec = (_r: any) => { }) {
     let app = getApp<IAppOption>()
     app.loading()
-    var url = 'article/add/'
+    const url = 'article/add/'
     if (typeof data.id != 'undefined') {
         url = 'article/edit/'
     }
@@ -16,7 +16,7 @@ function add(data: any, fnExec = (_r: any) => { }) {
         success(res: resGoexpatsApi) {
             if (res.data.success) {
                 //upload the images if there is some
-                var medias = wx.getStorageSync('medias')
+                let medias = wx.getStorageSync('medias')
                 wx.removeStorageSync('medias')
                 if (medias.length) {
                     mediaService.queueAddMedia(res.data.obj.id, 0, 'listing', medias, 0, () => {
@@ -113,7 +113,7 @@ function createTag(tag: any, fnExec = (_r: any) => { }) {
 
 function refresh(id: number, fnExec = function () { }) {
     let app = getApp<IAppOption>()
-    var data = {
+    let data = {
         object: 'article',
         action: 'refresh',
         extra: '?id=' + id,
@@ -124,7 +124,7 @@ function refresh(id: number, fnExec = function () { }) {
 
 function addReadmoreLog(lid: number, fnExec = () => { }) {
     let app = getApp<IAppOption>()
-    var data = {
+    let data = {
         object: 'article',
         method: "POST",
         action: 'addReadmoreLog',

@@ -1,7 +1,6 @@
 // Converted from JS to TS
 // TODO: Add proper TypeScript types
-
-var user = require('../../services/userService')
+const user = require('../../services/userService')
 
 Component({
     /**
@@ -36,9 +35,9 @@ Component({
         },
     },
     ready() {
-        var that = this
+        const that = this
         user.getUser(userData => {
-            var logged = (userData.account == 'registered') ? true : false
+            let logged = (userData.account == 'registered') ? true : false
             that.setData({
                 logged: logged
             })

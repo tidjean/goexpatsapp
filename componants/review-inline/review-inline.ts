@@ -67,9 +67,9 @@ Component({
             })
         },
         next1() {
-            var that = this
+            const that = this
             app.loading()
-            var data = this.data.data
+            let data = this.data.data
             data.review = this.data.review
             data.ref = {
                 id: this.data.lid
@@ -119,9 +119,9 @@ Component({
             }
         },
         next2(e: WechatMiniprogram.TouchEvent) {
-            var that = this
+            const that = this
             app.loading()
-            var data = this.data.data
+            let data = this.data.data
             if (e.currentTarget.dataset.ai == 1) {
                 data.comment = this.data.commentAI
             }
@@ -151,12 +151,12 @@ Component({
                 },
                 medias: [],
             })
-            var pages = getCurrentPages()
-            var page = pages[pages.length - 1]
+            let pages = getCurrentPages()
+            let page = pages[pages.length - 1]
             page.getReview()
         },
         selectMedia() {
-            var that = this
+            const that = this
             wx.chooseMedia({
                 count: 9 - this.data.medias.length,
                 mediaType: ['image', 'video'],
@@ -164,7 +164,7 @@ Component({
                 sourceType: ['album', 'camera'],
                 success(res) {
                     res.tempFiles.forEach(file => {
-                        var media: MediaReview = {
+                        let media: MediaReview = {
                             type: res.type,
                             src: file.tempFilePath
                         }
@@ -177,14 +177,14 @@ Component({
             })
         },
         bindchangeStars(e: any) {
-            var that = this
+            const that = this
             that.data.data.rating = e.detail
             that.setData({
                 data: that.data.data
             })
         },
         changePrice(e: WechatMiniprogram.Input) {
-            var that = this
+            const that = this
             that.data.data.average_price = e.detail.value
             that.setData({
                 data: that.data.data
@@ -192,7 +192,7 @@ Component({
         },
     },
     ready() {
-        var that = this
+        const that = this
         that.setData({
             ln: {
                 review: "REVIEW_WRITE_REVIEW",
@@ -203,7 +203,7 @@ Component({
         if (typeof that.data.ln === 'object') {
             Object.entries(that.data.ln).map(item => {
                 l._t(item[1] as string, r => {
-                    var ln: { [key: string]: any } = that.data.ln
+                    let ln: { [key: string]: any } = that.data.ln
                     ln[item[0]] = r
                     this.setData({
                         ln
@@ -228,7 +228,7 @@ Component({
                 that.setData({
                     placeholder: text.slice(0, index + 1)
                 })
-                var time = 70 + Math.floor((Math.random() * 100) + 1)
+                let time = 70 + Math.floor((Math.random() * 100) + 1)
                 setTimeout(() => {
                     i++
                     if (i == countText) {
@@ -241,7 +241,7 @@ Component({
                     }
                 }, time)
             }
-            var i = 0
+            let i = 0
             t(i)
         });
     }

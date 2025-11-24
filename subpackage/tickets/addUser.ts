@@ -1,7 +1,6 @@
 // Converted from JS to TS
 // TODO: Add proper TypeScript types
-
-var user = require('../../services/userService')
+const user = require('../../services/userService')
 
 Page({
 

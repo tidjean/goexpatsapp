@@ -1,8 +1,7 @@
 // Converted from JS to TS
 // TODO: Add proper TypeScript types
-
-var galleryService = require('../../subpackage_admin/galleryService')
-var userService = require('../../services/userService')
+const galleryService = require('../../subpackage_admin/galleryService')
+const userService = require('../../services/userService')
 
 Page({
 
@@ -29,7 +28,7 @@ Page({
         },
     },
     notif() {
-        var tmplIds = []
+        let tmplIds = []
 
         switch (this.data.type) {
             case "review":
@@ -73,7 +72,7 @@ Page({
         })
     },
     classifiedRadioChange(e) {
-        var value = e.detail.value
+        let value = e.detail.value
         this.setData({
             day7: value
         })
@@ -83,13 +82,13 @@ Page({
         this.prepaid(this.data.day7)
     },
     openCalendar() {
-        var that = this
-        var now = new Date()
-        var minDate = now.setDate(now.getDate() - 1)
+        const that = this
+        let now = new Date()
+        let minDate = now.setDate(now.getDate() - 1)
         that.setData({
             display_date: false
         })
-        var cal = {
+        let cal = {
             monthNames: that.data.itemsCalendar.options.monthNames,
             monthNamesShort: that.data.itemsCalendar.options.monthNamesShort,
             dayNames: that.data.itemsCalendar.options.dayNames,
@@ -108,7 +107,7 @@ Page({
         $wuxCalendar().open(cal)
     },
     prepaid(date) {
-        var that = this
+        const that = this
 
         getApp<IAppOption>().loading()
         getApp<IAppOption>().callApi({
@@ -154,8 +153,8 @@ Page({
         })
     },
     starter() {
-        var that = this
-        var gallery = {
+        const that = this
+        let gallery = {
             uid: that.data.user.uid,
             special: false,
             linkId: that.data.id,
@@ -177,9 +176,9 @@ Page({
         })
     },
     pro() {
-        var api = wx.getStorageSync('api')
-        var that = this
-        var gallery = {
+        const api = wx.getStorageSync('api')
+        const that = this
+        let gallery = {
             uid: that.data.user.uid,
             special: false,
             linkId: that.data.id,
@@ -216,26 +215,26 @@ Page({
         })
     },
     mike() {
-        var api = wx.getStorageSync('api')
+        const api = wx.getStorageSync('api')
         wx.previewImage({
             urls: [getApp<IAppOption>().globalData.urlApi + 'api//dist/pictures/mike_' + api + '.png'],
         })
     },
     findOutMore() {
-        var urlApi = getApp<IAppOption>().globalData.urlApi
+        let urlApi = getApp<IAppOption>().globalData.urlApi
         getApp<IAppOption>().navigate2({
             url: '/pages/page/iframe?url=' + urlApi + '/marketing',
         })
     },
     later() {
-        var that = this
+        const that = this
         getApp<IAppOption>().navigate2({
             url: "/pages/page/go?id=" + that.data.id
         })
     },
     selectListing(e) {
-        var that = this
-        var element = e.currentTarget.dataset.val
+        const that = this
+        let element = e.currentTarget.dataset.val
         that.setData({
             type: element.type,
             id: element.id,
@@ -251,7 +250,7 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad(options) {
-        var that = this
+        const that = this
 
         this.setData({
             type: options.type,
@@ -270,13 +269,13 @@ Page({
 
             if (typeof options.id == 'undefined') {
                 userService.getContent(userData.uid, rEntries => {
-                    var r = []
+                    let r = []
                     // rEntries.entries['places'].concat(rEntries.entries['events'])
-                    for (var i = 0; i < rEntries.entries['places'].length; i++) {
+                    for (let i = 0; i < rEntries.entries['places'].length; i++) {
                         rEntries.entries['places'][i].type = 'place'
                         r.push(rEntries.entries['places'][i])
                     }
-                    for (var i = 0; i < rEntries.entries['events'].length; i++) {
+                    for (let i = 0; i < rEntries.entries['events'].length; i++) {
                         rEntries.entries['events'][i].type = 'event'
                         r.push(rEntries.entries['events'][i])
                     }

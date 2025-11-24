@@ -1,8 +1,7 @@
 // Converted from JS to TS
 // TODO: Add proper TypeScript types
-
-var galleryService = require('../galleryService')
-var userService = require('../../services/userService')
+const galleryService = require('../galleryService')
+const userService = require('../../services/userService')
 
 Page({
 
@@ -17,7 +16,7 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad() {
-        var that = this
+        const that = this
         userService.getUser(userData => {
             that.setData({
                 user: userData
@@ -36,7 +35,7 @@ Page({
      * Lifecycle function--Called when page show
      */
     onShow() {
-        var that = this
+        const that = this
         galleryService.getAdminBanners(banners => {
             that.setData({
                 banners

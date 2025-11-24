@@ -5,9 +5,6 @@
 <view class="container">
     <menu></menu>
     <view class="separator"></view>
-    <view class="charCont" wx:if="{{graph != null}}">
-        <ec-canvas id="mychart-dom-line" canvas-id="mychart-line" ec="{{ ec }}"></ec-canvas>
-    </view>
     <bulle>
         <view class="cu-list menu text-gray">
             <view class="cu-item">

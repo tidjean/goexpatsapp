@@ -32,7 +32,7 @@ function add(a: any, fnExec = (_r: any) => { }) {
 
 function previewFile(media: string, fnExec = (_r: any) => { }) {
     let app = getApp<IAppOption>()
-    var api = wx.getStorageSync('api')
+    const api = wx.getStorageSync('api')
     app.loading()
     userService.getUser(function (userData) {
         wx.uploadFile({
@@ -44,7 +44,7 @@ function previewFile(media: string, fnExec = (_r: any) => { }) {
             },
             success(res: WechatMiniprogram.UploadFileSuccessCallbackResult) {
                 app.loading(false)
-                var r = JSON.parse(res.data)
+                let r = JSON.parse(res.data)
                 fnExec(r.obj)
             }
         })
@@ -69,9 +69,9 @@ function edit(a: any, fnExec = (_r: any) => { }) {
     let app = getApp<IAppOption>()
     app.loading()
     app.callApi({
-        url: 'gallery/edit/',
+        url: 'gallery/' + (a.id || ''),
         data: a,
-        method: 'POST',
+        method: 'PUT',
         success: (result: any) => {
             app.loading(false)
             fnExec(result)
@@ -106,7 +106,7 @@ function buy(pid: number, fnExec = (_r: any) => { }) {
 
 function payPeriod(pid: number, noPay: boolean, fnExec = (_r: any) => { }) {
     let app = getApp<IAppOption>()
-    var url = 'gallery/prepaid/?pid=' + pid
+    const url = 'gallery/prepaid/?pid=' + pid
 
     if (noPay) {
         url += '&payed=1'
@@ -115,7 +115,7 @@ function payPeriod(pid: number, noPay: boolean, fnExec = (_r: any) => { }) {
         url,
         success(resPrepaid: any) {
             app.loading(false)
-
+            console.log('resPrepaid', resPrepaid)
             if (noPay) {
                 wx.requestSubscribeMessage({
                     tmplIds: [
@@ -127,6 +127,7 @@ function payPeriod(pid: number, noPay: boolean, fnExec = (_r: any) => { }) {
                 })
             } else {
                 if (resPrepaid.data.success) {
+                    console.log('proceeding to payment', resPrepaid.data.obj)
                     wx.requestPayment({
                         timeStamp: resPrepaid.data.obj.timeStamp,
                         nonceStr: resPrepaid.data.obj.nonceStr,
@@ -148,9 +149,13 @@ function payPeriod(pid: number, noPay: boolean, fnExec = (_r: any) => { }) {
                                             fnExec(resPayed)
                                         }
                                     })
-                                }
+                                },
+
                             })
                         },
+                        fail(r) {
+                            console.log('pay success modal closed', r)
+                        }
                     })
                 } else {
                     app.loading(false)
@@ -199,7 +204,7 @@ function getAdminBanners(fnExec = (_r: any) => { }) {
 function getBanner(id: number, fnExec = (_r: any) => { }) {
     let app = getApp<IAppOption>()
     app.callApi({
-        url: 'gallery/getBanner/?id=' + id,
+        url: 'gallery/' + id,
         success(res: resGoexpatsApi) {
             if (res.data.success) {
                 app.loading(false)
@@ -230,7 +235,7 @@ function getDisponibilities(start: string, end: string, fnExec = (_r: any) => { 
 
 function editBanner(a: any, fnExec = (_r: any) => { }) {
     let app = getApp<IAppOption>()
-    var api = wx.getStorageSync('api')
+    const api = wx.getStorageSync('api')
     app.loading()
     userService.getUser(function (userData) {
         wx.uploadFile({
@@ -243,7 +248,7 @@ function editBanner(a: any, fnExec = (_r: any) => { }) {
             },
             success(res: WechatMiniprogram.UploadFileSuccessCallbackResult) {
                 app.loading(false)
-                var r = JSON.parse(res.data)
+                let r = JSON.parse(res.data)
                 fnExec(r.obj)
             }
         })
@@ -294,7 +299,7 @@ function renew(pid: number, packageBanner: any, fnExec = (_r: any) => { }) {
     app.loading()
     app.callApi({
         url: 'gallery/renew/?id=' + pid,
-        method: 'POST',
+        method: 'PUT',
         data: {
             package: packageBanner
         },

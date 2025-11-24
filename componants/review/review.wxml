@@ -15,8 +15,8 @@
             indicator-active-color="#ccc">
             <swiper-item wx:for="{{art.medias}}" wx:for-item="media" wx:key="*this" data-index="{{index}}"
                 catchtap="showPicture">
-                <image class="imagesR" mode="aspectFill" src="{{media.src}}" wx:if="{{media.type == 'photo'}}"></image>
-                <video class="imagesR" src="{{media.src}}" autoplay muted loop show-progress="{{false}}"
+                <image class="imagesR" mode="aspectFill" src="{{media.url}}" wx:if="{{media.type == 'photo'}}"></image>
+                <video class="imagesR" src="{{media.url}}" autoplay muted loop show-progress="{{false}}"
                     show-center-play-btn="{{false}}" show-play-btn="{{false}}" show-fullscreen-btn="{{false}}"
                     wx:else></video>
             </swiper-item>

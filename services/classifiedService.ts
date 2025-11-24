@@ -36,7 +36,7 @@ function getCategories(fnExec = function (_r: any) { }) {
 function getCharities(fnExec = function (_r: any) { }) {
     let app = getApp<IAppOption>()
     app.loading()
-    var charities = wx.getStorageSync('charities') || []
+    let charities = wx.getStorageSync('charities') || []
     if (charities.length == 0) {
         app.callApi({
             url: 'classifieds/charities',
@@ -56,7 +56,7 @@ function buy(id: number, fnRet = function (_r: any) { }) {
     let app = getApp<IAppOption>()
     app.loading()
 
-    var data = {}
+    let data = {}
     app.callApi({
         url: 'classifieds/' + id + '/payment',
         data: data,
@@ -207,7 +207,7 @@ function changeSwapActionStatus(id: number, status: string, fnExec = function (_
 
 function getClassifiedType(fnExec = function (_r: any) { }) {
     let app = getApp<IAppOption>()
-    var types = wx.getStorageSync('classifiedTypes') || []
+    let types = wx.getStorageSync('classifiedTypes') || []
     if (types.length == 0) {
         app.callApi({
             url: 'classifieds/types',
@@ -260,8 +260,8 @@ function add(fnExec = function (_r: any) { }) {
     let app = getApp<IAppOption>()
     app.loading()
     //send the request
-    var url = 'classified/add/';
-    var s = wx.getStorageSync("dataPost")
+    const url = 'classified/add/';
+    let s = wx.getStorageSync("dataPost")
 
     // Debug: Log des données envoyées
     console.log('Données envoyées à l\'API:', s);
@@ -277,7 +277,7 @@ function add(fnExec = function (_r: any) { }) {
             console.log('Réponse de l\'API:', res);
             if (res.data.success) {
                 //upload the images if there is some
-                var medias = wx.getStorageSync('medias');
+                let medias = wx.getStorageSync('medias');
                 wx.removeStorageSync('medias');
                 if (medias.length) {
                     mediaService.queueAddMedia(res.data.obj.id, 0, 'listing', medias, 0, () => {
@@ -300,7 +300,7 @@ function edit(fnExec = function () { }) {
     let app = getApp<IAppOption>()
     app.loading()
     //send the request
-    var s = wx.getStorageSync("dataPost")
+    let s = wx.getStorageSync("dataPost")
     // Prefer explicit id fields (id, lid, contentid)
     const id = (s && (s.id || s.lid || s.contentid)) ? (s.id || s.lid || s.contentid) : null
 

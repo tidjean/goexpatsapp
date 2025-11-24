@@ -1,10 +1,10 @@
 // Converted from JS to TS
 // TODO: Add proper TypeScript types
 
-var classifiedService = require('../../services/classifiedService.js')
-var listingService = require('../../services/listingService.js')
-var mediaService = require('../../services/mediaService.js')
-var userService = require('../../services/userService')
+let classifiedService = require('../../services/classifiedService.js')
+const listingService = require('../../services/listingService.js')
+let mediaService = require('../../services/mediaService.js')
+const userService = require('../../services/userService')
 
 Page({
     /**
@@ -51,8 +51,8 @@ Page({
         })
     },
     valideCharity(e) {
-        var that = this
-        var id = e.currentTarget.dataset.id
+        const that = this
+        let id = e.currentTarget.dataset.id
         classifiedService.validateCharity(id, res => {
             if (res.success) {
                 getApp<IAppOption>().loading(true)
@@ -61,8 +61,8 @@ Page({
         })
     },
     cancelCharity(e) {
-        var that = this
-        var id = e.currentTarget.dataset.id
+        const that = this
+        let id = e.currentTarget.dataset.id
         classifiedService.cancelCharity(id, res => {
             if (res.success) {
                 getApp<IAppOption>().loading(true)
@@ -71,36 +71,36 @@ Page({
         })
     },
     cancelClaim(e) {
-        var that = this
-        var id = e.currentTarget.dataset.id
+        const that = this
+        let id = e.currentTarget.dataset.id
         listingService.moderateClaim(id, 0, res => {
             that.getModeration()
         })
 
     },
     confirmClaim(e) {
-        var that = this
-        var id = e.currentTarget.dataset.id
+        const that = this
+        let id = e.currentTarget.dataset.id
         listingService.moderateClaim(id, 1, res => {
             that.getModeration()
         })
     },
     deletedMedia(e) {
-        var that = this
-        var id = e.currentTarget.dataset.mid
+        const that = this
+        let id = e.currentTarget.dataset.mid
         mediaService.deletedMedia(id, function () {
             that.getModeration()
         })
     },
     approved(e) {
-        var that = this
-        var id = e.currentTarget.dataset.mid
+        const that = this
+        let id = e.currentTarget.dataset.mid
         mediaService.approved(id, function () {
             that.getModeration()
         })
     },
     getModeration() {
-        var that = this
+        const that = this
         listingService.getModeration(m => {
             that.setData({
                 entries: m
@@ -108,7 +108,7 @@ Page({
         })
     },
     searchUser(e) {
-        var that = this
+        const that = this
         userService.search(e.detail.value, results => {
             that.setData({
                 users: results
@@ -116,8 +116,8 @@ Page({
         })
     },
     refoundMoment(e) {
-        var that = this
-        var tid = e.currentTarget.dataset.tid
+        const that = this
+        let tid = e.currentTarget.dataset.tid
         getApp<IAppOption>().loading()
         getApp<IAppOption>().callApi({
             url: 'listing/refoundMoment/?tid=' + tid,
@@ -140,8 +140,8 @@ Page({
         })
     },
     confirmMoment(e) {
-        var that = this
-        var id = e.currentTarget.dataset.id
+        const that = this
+        let id = e.currentTarget.dataset.id
         getApp<IAppOption>().loading()
         getApp<IAppOption>().callApi({
             url: 'listing/confirmMoment/?id=' + id,
@@ -160,7 +160,7 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad(options) {
-        var api = wx.getStorageSync('api')
+        const api = wx.getStorageSync('api')
         getApp<IAppOption>().onLoad()
         this.setData({
             api: api.name

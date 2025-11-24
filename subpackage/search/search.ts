@@ -1,7 +1,6 @@
 // Converted from JS to TS
 // TODO: Add proper TypeScript types
-
-var listingService = require('../../services/listingService.js')
+const listingService = require('../../services/listingService.js')
 
 Page({
 
@@ -23,7 +22,7 @@ Page({
         }
     },
     searchF() {
-        var that = this
+        const that = this
         getApp<IAppOption>().loading()
         listingService.search(that.data.query, results => {
             // The API now returns results grouped by type by default: {places: [...], events: [...], classifieds: [...]}
@@ -123,11 +122,11 @@ Page({
      * Called when user click on the top right corner to share
      */
     shareFn() {
-        var api = wx.getStorageSync('api')
-        var that = this
-        var path = '/subpackage/search/search?q=' + that.data.query + '&api=' + api.api
-        var title = "Search : " + that.data.query
-        var imageUrl = ''
+        const api = wx.getStorageSync('api')
+        const that = this
+        const path = '/subpackage/search/search?q=' + that.data.query + '&api=' + api.api
+        const title = "Search : " + that.data.query
+        const imageUrl = ''
 
         if (typeof that.data.shareCard == 'object') {
             path = that.data.shareCard.path

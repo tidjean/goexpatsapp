@@ -2,9 +2,9 @@
 // TODO: Add proper TypeScript types
 
 // pages/classifieds/classified.js
-var user = require('../../services/userService')
+const user = require('../../services/userService')
 import { normalizeMediaUrl } from '../../utils/media'
-var classifiedService = require('../../services/classifiedService.js')
+let classifiedService = require('../../services/classifiedService.js')
 
 Page({
 
@@ -22,7 +22,7 @@ Page({
         })
     },
     checkNotification() {
-        var that = this
+        const that = this
         if (that.data.classified.owner) {
             wx.getSetting({
                 withSubscriptions: true,
@@ -89,7 +89,7 @@ Page({
         })
     },
     delete() {
-        var that = this
+        const that = this
         getApp<IAppOption>().showModal({
             title: "MODAL_CONFIRM",
             content: "MODAL_DELETE_CONTENT",
@@ -120,12 +120,12 @@ Page({
         })
     },
     getClassified(id) {
-        var that = this
+        const that = this
         classifiedService.getClassified(id, classified => {
             // Normalize userOwner: if the API returns an anonymous user object, prefer the contact name from the classified
             if (classified && typeof classified.userOwner === 'object') {
                 try {
-                    var owner = classified.userOwner || {};
+                    let owner = classified.userOwner || {};
                     // If owner uid is 0 or name is 'Anonymous' (legacy), use the classified contact name or alias
                     if ((typeof owner.uid === 'undefined' || owner.uid === 0) && (classified.name || classified.jr_name || classified.created_by_alias)) {
                         owner.name = owner.name && owner.name !== 'Anonymous' ? owner.name : (classified.name || classified.jr_name || classified.created_by_alias);
@@ -155,7 +155,7 @@ Page({
             //GO TO COMMENT POSITION AFTER SHARE
             setTimeout(() => {
                 if (that.data.cardId > 0) {
-                    var q = wx.createSelectorQuery()
+                    let q = wx.createSelectorQuery()
                     q.select('#reviewid-' + that.data.cardId).boundingClientRect()
                     q.exec((restRect) => {
                         wx.pageScrollTo({
@@ -168,7 +168,7 @@ Page({
         })
     },
     goreviews() {
-        var q = wx.createSelectorQuery()
+        let q = wx.createSelectorQuery()
         q.select('#reviews').boundingClientRect()
         q.exec((restRect) => {
             wx.pageScrollTo({
@@ -178,9 +178,9 @@ Page({
         })
     },
     showPicture(e) {
-        var index = e.currentTarget.dataset.index
+        let index = e.currentTarget.dataset.index
 
-        var medias = [];
+        let medias = [];
         this.data.classified.medias.forEach(function (e, i) {
             medias.push({
                 url: e.src,
@@ -193,20 +193,20 @@ Page({
         })
     },
     goWechatDesc() {
-        var url = encodeURIComponent(this.data.classified.readmoreWechat)
+        const url = encodeURIComponent(this.data.classified.readmoreWechat)
         getApp<IAppOption>().navigate2({
             url: '../page/iframe?url=' + url
         })
     },
     manage() {
-        var that = this
+        const that = this
         that.setData({
             showManageModal: true
         })
 
     },
     like() {
-        var that = this
+        const that = this
         user.getUser(function (userData) {
             if (userData.uid < 2) {
                 that.setData({
@@ -218,7 +218,7 @@ Page({
                     url: 'classifieds/' + that.data.classified.id + '/like',
                     method: 'POST',
                     success() {
-                        var tmp = that.data.classified;
+                        const tmp = that.data.classified;
                         tmp.like = !(tmp.like)
                         that.setData({
                             classified: tmp
@@ -240,7 +240,7 @@ Page({
         })
     },
     moderations(e) {
-        var that = this
+        const that = this
         getApp<IAppOption>().loading()
         getApp<IAppOption>().callApi({
             url: 'listing/changeState/?id=' + that.data.classified.id + '&state=' + e.currentTarget.dataset.state,
@@ -251,11 +251,11 @@ Page({
         })
     },
     collapse() {
-        var that = this
-        var q = wx.createSelectorQuery()
+        const that = this
+        let q = wx.createSelectorQuery()
         q.select('#desc').boundingClientRect()
         q.exec((restRect) => {
-            var h = restRect[0].height
+            let h = restRect[0].height
             if (h > 400) {
                 that.setData({
                     collapse: 'collapse'
@@ -264,7 +264,7 @@ Page({
         })
     },
     uncollapse() {
-        var that = this
+        const that = this
         that.setData({
             collapse: ''
         })
@@ -316,8 +316,8 @@ Page({
         }
     },
     valideCharity(e) {
-        var that = this
-        var id = that.data.classified.id
+        const that = this
+        let id = that.data.classified.id
         classifiedService.validateCharity(id, res => {
             if (res.success) {
                 that.getClassified(id)
@@ -325,11 +325,11 @@ Page({
         })
     },
     share() {
-        var cu = this.selectComponent('#cu-custom')
+        let cu = this.selectComponent('#cu-custom')
         cu.share()
     },
     publish() {
-        var that = this
+        const that = this
         classifiedService.publish(that.data.classified.id, () => {
             that.getClassified(that.data.classified.id)
         })
@@ -339,7 +339,7 @@ Page({
 
         getApp<IAppOption>().onLoad()
 
-        var that = this
+        const that = this
         that.setData({
             urlApi: getApp<IAppOption>().globalData.urlApi
         })

@@ -33,7 +33,7 @@ Page({
         }
     },
     buyMembership(e: WechatMiniprogram.BaseEvent) {
-        var id = e.currentTarget.dataset.id
+        let id = e.currentTarget.dataset.id
         promoService.prepaidMembership(id, res => {
             wx.requestPayment({
                 timeStamp: res.timeStamp,

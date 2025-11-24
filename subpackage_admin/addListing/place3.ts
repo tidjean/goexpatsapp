@@ -1,7 +1,6 @@
 // Converted from JS to TS
 // TODO: Add proper TypeScript types
-
-var listingService = require('../../services/listingService.js')
+const listingService = require('../../services/listingService.js')
 
 Page({
 
@@ -24,17 +23,17 @@ Page({
     },
 
     inputChange(e) {
-        var s = wx.getStorageSync('dataPost')
+        let s = wx.getStorageSync('dataPost')
         s[e.currentTarget.dataset.name] = e.detail.value
         wx.setStorageSync('dataPost', s)
     },
     validPlace3() {
-        var that = this
+        const that = this
         this.setData({
             showButton: false
         })
 
-        var tmplIds = [
+        let tmplIds = [
             getApp<IAppOption>().globalData.subscription['accept'],
             getApp<IAppOption>().globalData.subscription['reject'],
             getApp<IAppOption>().globalData.subscription['message']
@@ -68,11 +67,11 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad() {
-        var that = this
+        const that = this
 
         getApp<IAppOption>().onLoad()
 
-        var s = wx.getStorageSync('dataPost')
+        let s = wx.getStorageSync('dataPost')
         that.setData({
             s
         })

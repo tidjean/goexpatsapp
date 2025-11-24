@@ -1,7 +1,7 @@
 // Converted from JS to TS
 // TODO: Add proper TypeScript types
-
-var listingService = require('../../services/listingService.js')
+const listingService = require('../../services/listingService.js')
+let articleService = require('../../services/articleService.js')
 
 Page({
 
@@ -21,9 +21,9 @@ Page({
         this.filter(e.detail.value)
     },
     filter() {
-        var that = this
-        var val = that.data.search
-        var tmp = []
+        const that = this
+        let val = that.data.search
+        const tmp = []
         that.data.tags.forEach(tag => {
             if (val === '' || tag.value.indexOf(val) !== -1 || tag.text.indexOf(val) !== -1) {
                 tmp.push(tag)
@@ -34,8 +34,8 @@ Page({
         })
     },
     changeTag(e) {
-        var that = this
-        var id = e.currentTarget.dataset.id
+        const that = this
+        let id = e.currentTarget.dataset.id
         that.data.tags.forEach((tag, i) => {
             if (tag.id === id) {
                 that.data.tags[i].checked = !tag.checked
@@ -47,7 +47,7 @@ Page({
         that.filter()
     },
     createTag() {
-        var that = this
+        const that = this
         articleService.createTag(this.data.search, tag => {
             that.data.tags.push(tag)
             that.setData({
@@ -60,9 +60,9 @@ Page({
         this.setData({
             showButton: false
         })
-        var s = wx.getStorageSync('dataPost')
+        let s = wx.getStorageSync('dataPost')
 
-        var tags = []
+        let tags = []
         this.data.tags.forEach(tag => {
             if (tag.checked) {
                 tags.push(tag)
@@ -88,8 +88,8 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad(options) {
-        var that = this
-        var s = wx.getStorageSync('dataPost')
+        const that = this
+        let s = wx.getStorageSync('dataPost')
         articleService.getAllTags(tags => {
             if (typeof s.id != 'undefined' && s.tags && Array.isArray(s.tags)) {
                 tags.forEach((tag, i) => {

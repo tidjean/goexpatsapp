@@ -37,9 +37,8 @@ export class MediaService {
 
 		// Simuler la suppression
 		app.callApi({
-			url: 'media/delete',
-			method: 'POST',
-			data: { mid },
+			url: 'media/' + mid,
+			method: 'DELETE',
 			success: () => {
 				fnExec();
 			},

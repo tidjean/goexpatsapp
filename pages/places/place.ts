@@ -29,7 +29,7 @@ Page({
         })
     },
     showmap() {
-        var that = this
+        const that = this
         wx.openLocation({
             latitude: Number(that.data.place.jr_latitude),
             longitude: Number(that.data.place.jr_longitude),
@@ -143,8 +143,8 @@ Page({
         })
     },
     showPicture(e: any) {
-        var index = e.currentTarget.dataset.index;
-        var medias: { url: string; type: string; }[] = [];
+        let index = e.currentTarget.dataset.index;
+        let medias: { url: string; type: string; }[] = [];
         this.data.place.medias.forEach(function (e: any) {
             medias.push({
                 url: e.src,
@@ -157,7 +157,7 @@ Page({
         });
     },
     GotoAddress(event: any) {
-        var where = event.currentTarget.dataset.where;
+        let where = event.currentTarget.dataset.where;
         if (where == 'home') {
             where = 'index';
         }
@@ -171,13 +171,13 @@ Page({
         })
     },
     goWechatDesc() {
-        var url = encodeURIComponent(this.data.place.readmoreWechat)
+        const url = encodeURIComponent(this.data.place.readmoreWechat)
         app.navigate2({
             url: '../page/iframe?url=' + url + '&title=' + this.data.place.title
         })
     },
     getPlace(id = 0) {
-        var that = this
+        const that = this
         if (id == 0) {
             id = that.data.place.id
         }
@@ -213,7 +213,7 @@ Page({
             that.getReview(() => {
                 setTimeout(() => {
                     if (that.data.cardId > 0) {
-                        var q = wx.createSelectorQuery()
+                        let q = wx.createSelectorQuery()
                         q.select('#reviewid-' + that.data.cardId).boundingClientRect()
                         q.exec((restRect) => {
                             wx.pageScrollTo({
@@ -227,7 +227,7 @@ Page({
         })
     },
     getReview(fnExec = () => { }) {
-        var that = this
+        const that = this
         placeService.getReviews(that.data.place.id, (r) => {
             that.data.place = Object.assign({}, that.data.place, r);
             // Recompute background images for any user lists merged into place
@@ -240,14 +240,14 @@ Page({
         that.collapse()
     },
     didi() {
-        var that = this
+        const that = this
         wx.navigateToMiniProgram({
             appId: 'wxaf35009675aa0b2a',
             path: '/pages/index/index?tolat=' + that.data.place.jr_latitude + '&tolng=' + that.data.place.jr_longitude + '&channel=1100000543'
         })
     },
     delete() {
-        var that = this
+        const that = this
         app.showModal({
             title: "MODAL_CONFIRM",
             content: "MODAL_DELETE_CONTENT",
@@ -283,7 +283,7 @@ Page({
         placeService.vote(this.data.place.id, this.data.place.votes.id)
     },
     showOldEvent() {
-        var that = this
+        const that = this
         that.data.place.old_events3 = that.data.place.old_events;
         that.setData({
             place: that.data.place
@@ -295,14 +295,14 @@ Page({
         })
     },
     manage() {
-        var that = this
+        const that = this
         that.setData({
             showManageModal: true
         })
     },
 
     planningGo() {
-        var that = this
+        const that = this
         app.loading()
         // Prefer exported isLoggedIn check to avoid race conditions and false negatives
         if (!user.isLoggedIn()) {
@@ -342,7 +342,7 @@ Page({
     clearListComming() {
         // Note: planning-go-clean endpoint no longer exists in backend
         // This feature has been disabled as the endpoint was not migrated to Laravel API
-        var that = this
+        const that = this
         app.loading(false)
         wx.showToast({
             title: 'Feature not available',
@@ -362,7 +362,7 @@ Page({
         }
     },
     like() {
-        var that = this
+        const that = this
         // Synchronous auth check
         if (!user.isLoggedIn()) {
             that.setData({ login: true })
@@ -374,7 +374,7 @@ Page({
             url: 'places/' + that.data.place.id + '/like',
             method: 'POST',
             success() {
-                var tmp = that.data.place;
+                const tmp = that.data.place;
                 tmp.like = !(tmp.like)
                 that.setData({ place: tmp })
 
@@ -385,18 +385,18 @@ Page({
 
     },
     moderations(e: WechatMiniprogram.BaseEvent) {
-        var that = this
+        const that = this
         listingService.moderation(that.data.place.id, e.currentTarget.dataset.state, () => {
             that.getPlace(that.data.place.id)
         })
     },
     collapse() {
-        var that = this
-        var q = wx.createSelectorQuery()
+        const that = this
+        let q = wx.createSelectorQuery()
         q.select('#desc').boundingClientRect()
         q.exec((restRect) => {
             if (typeof restRect != 'undefined' && typeof restRect[0] != 'undefined' && restRect[0] != null && typeof restRect[0].height != 'undefined' && restRect.length > 0) {
-                var h = restRect[0].height
+                let h = restRect[0].height
                 if (h > 200) {
                     that.setData({
                         collapse: 'collapse'
@@ -406,7 +406,7 @@ Page({
         })
     },
     uncollapse() {
-        var that = this
+        const that = this
         that.setData({
             collapse: ''
         })
@@ -417,7 +417,7 @@ Page({
         })
     },
     goreviews() {
-        var q = wx.createSelectorQuery()
+        let q = wx.createSelectorQuery()
         q.select('#reviews').boundingClientRect()
         q.exec((restRect) => {
             wx.pageScrollTo({
@@ -432,18 +432,18 @@ Page({
         })
     },
     share() {
-        var cu = this.selectComponent('#cu-custom')
+        let cu = this.selectComponent('#cu-custom')
         cu.share()
     },
     publish() {
-        var that = this
+        const that = this
         placeService.publish(that.data.place.id, () => {
             that.getPlace()
         })
     },
     onPageScroll() {
-        var that = this
-        var q = wx.createSelectorQuery()
+        const that = this
+        let q = wx.createSelectorQuery()
         q.select('.sticky').boundingClientRect()
         q.exec((restRect) => {
             that.setData({
@@ -452,7 +452,7 @@ Page({
 
             if (restRect[0].top <= 0) {
                 //sticky
-                var q = wx.createSelectorQuery()
+                let q = wx.createSelectorQuery()
                 q.select('.stickyDiv').boundingClientRect()
                 q.exec((restRect) => {
                     that.setData({
@@ -463,7 +463,7 @@ Page({
         })
     },
     insertWifi() {
-        var that = this
+        const that = this
         app.loading()
         wx.startWifi({
             success() {
@@ -492,7 +492,7 @@ Page({
         })
 
         wx.onGetWifiList((res) => {
-            var wifiList = <any>[]
+            let wifiList = <any>[]
             res.wifiList.forEach(element => {
                 if (element.SSID != '' && !wifiList.includes(element.SSID)) {
                     wifiList.push(element.SSID)
@@ -560,7 +560,7 @@ Page({
         }
     },
     connectWifi() {
-        var that = this
+        const that = this
         wx.setClipboardData({
             data: this.data.place.wifi.password,
         })
@@ -585,7 +585,7 @@ Page({
         })
     },
     onLoad(options) {
-        var that = this
+        const that = this
         app.onLoad()
 
         user.getUser(userData => {
@@ -606,7 +606,7 @@ Page({
     },
 
     checkNotification() {
-        var that = this
+        const that = this
         if (that.data.place && that.data.place.owner) {
             wx.getSetting({
                 withSubscriptions: true,

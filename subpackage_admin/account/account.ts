@@ -2,7 +2,7 @@
 // TODO: Add proper TypeScript types
 
 // subpackage_admin/account/account.js
-var user = require('../../services/userService')
+const user = require('../../services/userService')
 
 
 Page({
@@ -18,7 +18,7 @@ Page({
     },
 
     createAccount() {
-        var that = this
+        const that = this
         user.createAccount(function (userData) {
             wx.redirectTo({
                 url: '/subpackage_admin/account/account'
@@ -30,8 +30,8 @@ Page({
      * 生命周期函数--监听页面加载
      */
     onLoad(options) {
-        var that = this
-        var version = Math.floor((Math.random() * 100) + 1)
+        const that = this
+        let version = Math.floor((Math.random() * 100) + 1)
         that.setData({
             version: version
         })
@@ -75,7 +75,7 @@ Page({
      * 生命周期函数--监听页面显示
      */
     onShow() {
-        var that = this
+        const that = this
         user.userGetNbNotification(function (nb) {
             that.setData({
                 notifications: nb.notification,

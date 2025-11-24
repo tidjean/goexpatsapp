@@ -89,16 +89,16 @@ App<IAppOption>({
 
     onLaunch() {
         // Initialize WebSocket configuration from wsConfig
-        try {
-            const isDev = typeof __DEV__ !== 'undefined' ? __DEV__ : true;
-            const wsConfig = getWebSocketConfig(isDev);
-            this.globalData.wsScheme = wsConfig.wsScheme;
-            this.globalData.wsHost = wsConfig.wsHost;
-            this.globalData.wsPort = wsConfig.wsPort;
-            this.globalData.wsAppKey = wsConfig.wsAppKey;
-        } catch (error) {
-            console.error('[App Launch] Failed to load WebSocket config:', error);
-        }
+        // try {
+        //     const isDev = typeof __DEV__ !== 'undefined' ? __DEV__ : true;
+        //     const wsConfig = getWebSocketConfig(isDev);
+        //     this.globalData.wsScheme = wsConfig.wsScheme;
+        //     this.globalData.wsHost = wsConfig.wsHost;
+        //     this.globalData.wsPort = wsConfig.wsPort;
+        //     this.globalData.wsAppKey = wsConfig.wsAppKey;
+        // } catch (error) {
+        //     console.error('[App Launch] Failed to load WebSocket config:', error);
+        // }
         //load the cloud
         // wx.cloud.init({
         //     env: 'cloud1-5g21jdhja55d9a7c'
@@ -166,10 +166,10 @@ App<IAppOption>({
         });
 
         //clear the cache
-        var keysKeep = ['api', 'ln', 'ln_hash', 'user', 'askAgain', 'language', 'redirection', 'isAdmin']
-        var valuesKeep: { [key: string]: any } = {} // Specify the type of valuesKeep as an object with string keys and any values
+        let keysKeep = ['api', 'ln', 'ln_hash', 'user', 'askAgain', 'language', 'redirection', 'isAdmin']
+        let valuesKeep: { [key: string]: any } = {} // Specify the type of valuesKeep as an object with string keys and any values
         keysKeep.forEach(element => {
-            var replacement = (element == 'language') ? 'en' : null
+            let replacement = (element == 'language') ? 'en' : null
             valuesKeep[element] = wx.getStorageSync(element) || replacement
         })
         wx.clearStorageSync()
@@ -178,7 +178,7 @@ App<IAppOption>({
         })
 
         // Load language strings if not already cached
-        var cachedLn = wx.getStorageSync('ln')
+        let cachedLn = wx.getStorageSync('ln')
         if (!cachedLn) {
             l.getFileLn(this, () => {
                 // Store hash of the loaded translations
@@ -220,7 +220,7 @@ App<IAppOption>({
             },
         })
 
-        var u = wx.getStorageSync('user') || null
+        let u = wx.getStorageSync('user') || null
         const user = (typeof u != 'undefined' && u != null) ? u.uid : 0
 
         //contain the launchoption object "l" and the object "user" into one new object
@@ -268,7 +268,7 @@ App<IAppOption>({
     },
 
     onPageNotFound(res: any) {
-        var url = ''
+        let url = ''
         switch (res.path) {
             case 'subpackage/reviews/review_post':
                 url = '/subpackage_admin/addListing/addListing?review&id=' + res.query.id
@@ -433,11 +433,11 @@ App<IAppOption>({
             // noop
         }
 
-        // var app = getApp()
-        var base = app.globalData.urlApi
-        var api = wx.getStorageSync('api')
+        // let app = getApp()
+        let base = app.globalData.urlApi
+        const api = wx.getStorageSync('api')
         // Normalize api storage value so we always have a usable api string for the query param
-        var apiParam = 'none'
+        let apiParam = 'none'
         if (api == null) {
             apiParam = 'none'
         } else if (typeof api === 'string') {
@@ -504,7 +504,7 @@ App<IAppOption>({
         }
 
         //reload user if blacklisted
-        var successFn = function (_data: object) { }
+        let successFn = function (_data: object) { }
         if (typeof data.success == 'function') {
             successFn = data.success
         }
@@ -579,7 +579,7 @@ App<IAppOption>({
             }
         };
 
-        var success2 = function (response: any) {
+        let success2 = function (response: any) {
             // Pour la nouvelle API Laravel, la réponse a généralement 'success' et 'data'/'obj'
             // Pas besoin d'adapter, on passe directement la réponse
             // Normalize common media/user fields so front templates are consistent
@@ -732,8 +732,8 @@ App<IAppOption>({
     },
 
     loading(l = true) {
-        var pages = getCurrentPages()
-        var page = pages[pages.length - 1]
+        let pages = getCurrentPages()
+        let page = pages[pages.length - 1]
         if (l) {
             page.setData({
                 showLoading: true
@@ -764,7 +764,7 @@ App<IAppOption>({
     },
 
     navigate2(fx) {
-        var pages = getCurrentPages()
+        let pages = getCurrentPages()
         if (pages.length == 10) {
             wx.redirectTo(fx)
         } else {
@@ -773,13 +773,11 @@ App<IAppOption>({
     },
 
     refresh() {
-        var pages = getCurrentPages()
-        var page = pages[pages.length - 1]
-        var url = "/" + page.route
+        let pages = getCurrentPages()
+        let page = pages[pages.length - 1]
+        let url = "/" + page.route
 
         //test if page.options is not empty
-
-
         if (Object.keys(page.options).length !== 0) {
             url += "?";
             Object.keys(page.options).forEach((key) => {
@@ -805,8 +803,8 @@ App<IAppOption>({
 
     checkImageExtension(file) {
         const fileTmp = file.split('.')
-        var extension = fileTmp[fileTmp.length - 1]
-        var list = ['png', 'jpeg', 'jpg', 'gif', 'svg']
+        let extension = fileTmp[fileTmp.length - 1]
+        let list = ['png', 'jpeg', 'jpg', 'gif', 'svg']
         if (list.indexOf(extension.toLowerCase()) >= 0) {
             return true
         } else {
@@ -815,8 +813,8 @@ App<IAppOption>({
     },
     checkVideoExtension(file) {
         const fileTmp = file.split('.')
-        var extension = fileTmp[fileTmp.length - 1]
-        var list = ['mp4', '3gp', 'm3u8']
+        let extension = fileTmp[fileTmp.length - 1]
+        let list = ['mp4', '3gp', 'm3u8']
         if (list.indexOf(extension.toLowerCase()) >= 0) {
             return true
         } else {
@@ -877,25 +875,25 @@ App<IAppOption>({
         }
     },
     getPath(): string {
-        var pages = getCurrentPages()
-        var app = getApp()
+        let pages = getCurrentPages()
+        let app = getApp()
         if (pages.length > 0) {
-            var page = pages[pages.length - 1]
-            var path = page.route
+            let page = pages[pages.length - 1]
+            let path = page.route
 
-            var hasAPI = false
+            let hasAPI = false
 
-            var api = app.getApi()
+            const api = app.getApi()
             // if (apiForce) {
             //     api = apiForce
             // }
 
             if (Object.keys(page.options).length > 0) {
                 path += "?"
-                var options = Object.keys(page.options)
-                for (var i = 0; i < options.length; i++) {
-                    var key = options[i]
-                    var value = page.options[key]
+                let options = Object.keys(page.options)
+                for (let i = 0; i < options.length; i++) {
+                    let key = options[i]
+                    let value = page.options[key]
                     if (key == 'api') {
                         hasAPI = true
                         if (value == 'false') {
@@ -920,13 +918,13 @@ App<IAppOption>({
         return ''
     },
     changeAPI(api) {
-        var app = getApp()
+        let app = getApp()
         app.loading()
         app.globalData.askedLn = false
 
         //get cities if api is type of string
         if (typeof api == 'string') {
-            var data = {
+            let data = {
                 object: 'content',
                 action: 'getCities',
                 fnExec: (res: Array<any>) => {
@@ -934,7 +932,7 @@ App<IAppOption>({
                         if (element.api == api) {
                             api = element
                             wx.setStorageSync('api', api)
-                            var path = wx.getStorageSync('redirection');
+                            const path = wx.getStorageSync('redirection');
                             if (path) {
                                 wx.removeStorageSync('redirection')
                                 app.redirect(path)
@@ -948,7 +946,7 @@ App<IAppOption>({
             app.apiCall(data)
         } else {
             wx.setStorageSync('api', api)
-            var path = wx.getStorageSync('redirection');
+            const path = wx.getStorageSync('redirection');
             if (path) {
                 wx.removeStorageSync('redirection')
                 app.redirect(path)
@@ -959,7 +957,7 @@ App<IAppOption>({
 
     },
     getApi() {
-        var api = wx.getStorageSync('api')
+        let api = wx.getStorageSync('api')
         if (api != null && typeof api.id != 'undefined') {
             api = api.api
         } else {
@@ -968,7 +966,7 @@ App<IAppOption>({
         return api
     },
     logShare(path, moment) {
-        var app = getApp()
+        let app = getApp()
         app.callApi({
             url: "content/logShare/",
             method: "POST",
@@ -979,13 +977,13 @@ App<IAppOption>({
         })
     },
     onLoad(redirectApi) {
-        var app = getApp()
+        let app = getApp()
 
         //get the page 
-        var pages = getCurrentPages()
-        var page = pages[pages.length - 1]
-        var options: any = page.options
-        var api = wx.getStorageSync('api')
+        let pages = getCurrentPages()
+        let page = pages[pages.length - 1]
+        let options: any = page.options
+        const api = wx.getStorageSync('api')
 
         if (typeof options != 'undefined' && typeof options.api != 'undefined') {
             if (api != null && api.api != options.api) {
@@ -1022,7 +1020,7 @@ App<IAppOption>({
         }, 100)
 
         //get the translation
-        var ln = page.data.ln
+        let ln = page.data.ln
         if (typeof page.data.ln === 'object') {
             Object.keys(page.data.ln).map((key) => {
                 const item = [key, page.data.ln[key]];
@@ -1037,7 +1035,7 @@ App<IAppOption>({
             });
         }
 
-        var lnList = wx.getStorageSync('ln')
+        let lnList = wx.getStorageSync('ln')
 
         //get the user
         let user = {}
@@ -1053,21 +1051,21 @@ App<IAppOption>({
         })
     },
     apiCall(data, noUser = false) {
-        var app = getApp()
+        let app = getApp()
         app.loading()
         
-        if(data.id != null){
-            var url = data.object + '/' + data.id + '/' + data.action
+        let url = '';
+        if (data.id != null) {
+            url = data.object + '/' + data.id + '/' + data.action;
         } else {
-
-            var url = data.object + '/' + data.action + '/'
+            url = data.object + '/' + data.action + '/';
         }
-        if (typeof data.extra == 'string') {
-            url += data.extra
+        if (typeof data.extra === 'string') {
+            url += data.extra;
         }
 
-        var method = typeof data.method != 'undefined' ? data.method : (typeof data.data != 'undefined' ? "POST" : "GET")
-        var dataS = typeof data.data != 'undefined' ? data.data : null
+        let method = typeof data.method != 'undefined' ? data.method : (typeof data.data != 'undefined' ? "POST" : "GET")
+        let dataS = typeof data.data != 'undefined' ? data.data : null
 
         app.callApi({
             url: url,
@@ -1091,10 +1089,10 @@ App<IAppOption>({
         }, noUser)
     },
     share() {
-        var app = getApp()
-        var page = getCurrentPages()[getCurrentPages().length - 1]
-        var img = ''
-        var card = { medias: [] as MediaDef[], path: '', title: '' }
+        let app = getApp()
+        let page = getCurrentPages()[getCurrentPages().length - 1]
+        let img = ''
+        let card = { medias: [] as MediaDef[], path: '', title: '' }
 
         Object.keys(page.data).forEach(key => {
             const prop = page.data[key];

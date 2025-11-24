@@ -1,7 +1,6 @@
 // Converted from JS to TS
 // TODO: Add proper TypeScript types
-
-var userService = require('../../services/userService')
+const userService = require('../../services/userService')
 
 Page({
 
@@ -20,10 +19,10 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad(options) {
-        var that = this
+        const that = this
         function getContent(id) {
             userService.getContent(id, rEntries => {
-                var entries = {}
+                let entries = {}
                 if (options.content == 'content') {
                     entries = rEntries.entries;
                 } else {

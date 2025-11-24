@@ -27,8 +27,8 @@ Component({
     methods: {
         delete() {
             promoService.del(this.data.promo.id, () => {
-                var pages = getCurrentPages()
-                var page = pages[pages.length - 1]
+                let pages = getCurrentPages()
+                let page = pages[pages.length - 1]
 
                 // If the current page exposes a getAll() method, call it to refresh
                 // the promo list in-place. Otherwise preserve legacy behavior.
@@ -46,8 +46,8 @@ Component({
         },
         moderation() {
             promoService.moderation(this.data.promo.id, () => {
-                var pages = getCurrentPages()
-                var page = pages[pages.length - 1]
+                let pages = getCurrentPages()
+                let page = pages[pages.length - 1]
                 if (page.route.includes('moderation')) {
                     page.getModeration()
                 } else {
@@ -56,7 +56,7 @@ Component({
             })
         },
         qrcode() {
-            var that = this
+            const that = this
             userService.getUser(userData => {
                 if (userData.account == 'registered') {
                     promoService.getQrcode(this.data.promo.id, (u) => {
@@ -86,8 +86,8 @@ Component({
                                 }
                             })
                         } else if (u.action == 'member') {
-                            var pages = getCurrentPages()
-                            var page = pages[pages.length - 1]
+                            let pages = getCurrentPages()
+                            let page = pages[pages.length - 1]
                             page.showBuyMembership()
                         }
                     })
@@ -100,7 +100,7 @@ Component({
 
         },
         addStaff() {
-            var that = this
+            const that = this
             app.loading()
             promoService.getAddUserQRCode(this.data.promo.id, (res: any) => {
                 // apiCall passes the response object (obj) directly to fnExec
@@ -128,7 +128,7 @@ Component({
             })
         },
         refund(e: WechatMiniprogram.BaseEvent) {
-            var transaction = e.currentTarget.dataset.transaction
+            let transaction = e.currentTarget.dataset.transaction
             promoService.refund(transaction, () => {
                 app.refresh()
             })
@@ -139,7 +139,7 @@ Component({
             })
         },
         buyMembership(e: WechatMiniprogram.BaseEvent) {
-            var id = e.currentTarget.dataset.id
+            let id = e.currentTarget.dataset.id
             promoService.prepaidMembership(id, res => {
                 wx.requestPayment({
                     timeStamp: res.timeStamp,

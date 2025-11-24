@@ -17,7 +17,7 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad(options) {
-        var that = this
+        const that = this
 
         userService.getUser(function (user) {
             if (user.account != 'registered') {

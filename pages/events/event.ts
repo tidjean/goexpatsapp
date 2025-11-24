@@ -26,11 +26,11 @@ Page({
         })
     },
     share() {
-        var cu = this.selectComponent('#cu-custom')
+        let cu = this.selectComponent('#cu-custom')
         cu.share()
     },
     checkNotification() {
-        // var that = this
+        // const that = this
         // if (that.data.event.owner) {
         //     wx.getSetting({
         //         withSubscriptions: true,
@@ -63,8 +63,8 @@ Page({
         })
     },
     showPicture(e: WechatMiniprogram.BaseEvent) {
-        var index = e.currentTarget.dataset.index
-        var medias: WechatMiniprogram.MediaSource[] = [];
+        let index = e.currentTarget.dataset.index
+        let medias: WechatMiniprogram.MediaSource[] = [];
         this.data.event.medias.forEach(function (e: MediaDef) {
             medias.push({
                 url: e.src || '',
@@ -118,7 +118,7 @@ Page({
         })
     },
     GotoAddress(event: WechatMiniprogram.BaseEvent) {
-        var where = event.currentTarget.dataset.where;
+        let where = event.currentTarget.dataset.where;
         if (where == 'home') {
             where = 'index';
         }
@@ -127,15 +127,15 @@ Page({
         })
     },
     goWechatDesc() {
-        var url = encodeURIComponent(this.data.event.readmoreWechat)
+        const url = encodeURIComponent(this.data.event.readmoreWechat)
         app.navigate2({
             url: '../page/iframe?url=' + url + '&title=' + this.data.event.title
         })
     },
     showmap() {
-        var that = this
-        var longitude = Number(that.data.event.location.jr_longitude)
-        var latitude = Number(that.data.event.location.jr_latitude)
+        const that = this
+        let longitude = Number(that.data.event.location.jr_longitude)
+        let latitude = Number(that.data.event.location.jr_latitude)
         wx.openLocation({
             latitude: latitude,
             longitude: longitude,
@@ -144,7 +144,7 @@ Page({
         })
     },
     delete() {
-        var that = this
+        const that = this
         app.showModal({
             title: "MODAL_CONFIRM",
             content: "MODAL_DELETE_CONTENT",
@@ -178,12 +178,12 @@ Page({
         })
     },
     getEvent(id: number) {
-        var that = this
+        const that = this
         app.callApi({
             url: 'events/' + id,
             success(res: resGoexpatsApi) {
                 if (res.data.success) {
-                    var markers = [];
+                    let markers = [];
 
                     if (typeof res.data.obj.location != 'undefined' && res.data.obj.location.id > 0) {
                         markers.push({
@@ -230,7 +230,7 @@ Page({
                     that.getReview(() => {
                         setTimeout(() => {
                             if (that.data.cardId > 0) {
-                                var q = wx.createSelectorQuery()
+                                let q = wx.createSelectorQuery()
                                 q.select('#reviewid-' + that.data.cardId).boundingClientRect()
                                 q.exec((restRect) => {
                                     wx.pageScrollTo({
@@ -250,9 +250,9 @@ Page({
         })
     },
     didi() {
-        var that = this
-        var longitude = that.data.event.location.jr_longitude
-        var latitude = that.data.event.location.jr_latitude
+        const that = this
+        let longitude = that.data.event.location.jr_longitude
+        let latitude = that.data.event.location.jr_latitude
         // if (that.data.event.latitude != '' && that.data.event.longitude != '') {
         //     longitude = that.data.event.longitude
         //     latitude = that.data.event.latitude
@@ -263,7 +263,7 @@ Page({
         })
     },
     planningGo() {
-        var that = this
+        const that = this
         app.loading()
         // Prefer using the service-level isLoggedIn check to avoid races with cached user data.
         if (!userService.isLoggedIn()) {
@@ -303,7 +303,7 @@ Page({
     clearListComming() {
         // Note: planning-go-clean endpoint no longer exists in backend
         // This feature has been disabled as the endpoint was not migrated to Laravel API
-        var that = this
+        const that = this
         app.loading(false)
         wx.showToast({
             title: 'Feature not available',
@@ -324,14 +324,14 @@ Page({
     },
 
     manage() {
-        var that = this
+        const that = this
         that.setData({
             showManageModal: true
         })
     },
 
     like() {
-        var that = this
+        const that = this
         // Use the exported isLoggedIn helper to avoid false negatives from uid checks
         const loggedIn = userService.isLoggedIn();
 
@@ -345,7 +345,7 @@ Page({
             url: 'events/' + that.data.event.id + '/like',
             method: 'POST',
             success() {
-                var tmp = that.data.event;
+                const tmp = that.data.event;
                 tmp.like = !(tmp.like)
                 that.setData({ event: tmp })
 
@@ -359,7 +359,7 @@ Page({
         })
     },
     moderations(e: WechatMiniprogram.BaseEvent) {
-        var that = this
+        const that = this
         app.loading()
         app.callApi({
             url: 'listings/' + that.data.event.id + '/state?state=' + e.currentTarget.dataset.state,
@@ -372,12 +372,12 @@ Page({
     },
 
     collapse() {
-        var that = this
-        var q = wx.createSelectorQuery()
+        const that = this
+        let q = wx.createSelectorQuery()
         q.select('#desc').boundingClientRect()
         q.exec((restRect) => {
             if (restRect.length > 0 && restRect[0] != null) {
-                var h = restRect[0].height
+                let h = restRect[0].height
                 if (h > 200) {
                     that.setData({
                         collapse: 'collapse'
@@ -388,13 +388,13 @@ Page({
     },
 
     uncollapse() {
-        var that = this
+        const that = this
         that.setData({
             collapse: ''
         })
     },
     goreviews() {
-        var q = wx.createSelectorQuery()
+        let q = wx.createSelectorQuery()
         q.select('#reviews').boundingClientRect()
         q.exec((restRect) => {
 
@@ -410,13 +410,13 @@ Page({
         })
     },
     publish() {
-        var that = this
+        const that = this
         eventService.publish(that.data.event.id, () => {
             that.getEvent(that.data.event.id)
         })
     },
     getReview(fnExec = () => { }) {
-        var that = this
+        const that = this
         eventService.getReviews(that.data.event.id, r => {
             that.data.event = Object.assign({}, that.data.event, r);
             that.setData({
@@ -429,7 +429,7 @@ Page({
     onLoad(options) {
         app.onLoad()
 
-        var that = this
+        const that = this
 
         if (typeof options.cardId != 'undefined') {
             that.setData({
@@ -450,8 +450,8 @@ Page({
         })
     },
     onPageScroll() {
-        var that = this
-        var q = wx.createSelectorQuery()
+        const that = this
+        let q = wx.createSelectorQuery()
         q.select('.sticky').boundingClientRect()
         q.exec((restRect) => {
             that.setData({
@@ -460,7 +460,7 @@ Page({
 
             if (restRect[0].top <= 0) {
                 //sticky
-                var q = wx.createSelectorQuery()
+                let q = wx.createSelectorQuery()
                 q.select('.stickyDiv').boundingClientRect()
                 q.exec((restRect) => {
                     that.setData({

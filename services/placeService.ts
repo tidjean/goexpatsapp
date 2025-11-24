@@ -37,7 +37,7 @@ function getTags(fnExec = function (_r: any) { }) {
 
 function getAddressFromGeo(location: LocationDef | null, fnExec = function (_r: any) { }) {
     let app = getApp<IAppOption>()
-    var api = wx.getStorageSync('api')
+    const api = wx.getStorageSync('api')
     if (location !== null && typeof api !== null && (typeof location.jr_latitude === 'undefined' || typeof location.jr_longitude === 'undefined')) {
         app.modalError('MODAL_ERROR_GEOLOCATION')
         return
@@ -82,7 +82,7 @@ function getMarkers(dataMarker: any, fnExec = (_r: any) => { }) {
 
 function saveWifi(lid: number, ssid: number, password: string, fnExec = () => { }) {
     let app = getApp<IAppOption>()
-    var data = {
+    let data = {
         object: 'place',
         action: 'saveWifi',
         method: "POST",
@@ -100,7 +100,7 @@ function saveWifi(lid: number, ssid: number, password: string, fnExec = () => { 
 function vote(lid: number, mid: number) {
     let app = getApp<IAppOption>()
     app.loading()
-    var data = {
+    let data = {
         listing_id: lid,
         master_id: mid
     }

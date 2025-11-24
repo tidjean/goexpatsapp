@@ -28,7 +28,7 @@ Page({
     onLoad(options) {
         getApp<IAppOption>().onLoad()
 
-        var that = this
+        const that = this
         getApp<IAppOption>().loading()
 
         getApp<IAppOption>().callApi({
@@ -85,11 +85,11 @@ Page({
 
     },
     shareFn() {
-        var that = this
+        const that = this
 
-        var title = 'Reviews'
-        var path = getApp<IAppOption>().getPath()
-        var imageUrl = ''
+        const title = 'Reviews'
+        const path = getApp<IAppOption>().getPath()
+        const imageUrl = ''
 
         if (typeof that.data.shareCard == 'object') {
             path = that.data.shareCard.path

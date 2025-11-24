@@ -1,11 +1,9 @@
 // Converted from JS to TS
 // TODO: Add proper TypeScript types
 
-var galleryService = require('../galleryService')
-var userService = require('../../services/userService')
-var listingService = require('../../services/listingService.js')
-
-let bannerChart
+const galleryService = require('../galleryService')
+const userService = require('../../services/userService')
+const listingService = require('../../services/listingService.js')
 
 Page({
 
@@ -13,191 +11,40 @@ Page({
      * Page initial data
      */
     data: {
-        ec: {},
         periodIndex: 0,
         showMarketing: false,
         cities: [],
         appUrl: getApp<IAppOption>().globalData.urlApi
     },
-
-    initChart(canvas, width, height, dpr) {
-        var that = this
-        var m = that.data.banner.periods[that.data.periodIndex].data[that.data.currentMonth]
-        bannerChart = echarts.init(canvas, null, {
-            width: width,
-            height: height,
-            devicePixelRatio: dpr
-        });
-        canvas.setChart(bannerChart);
-
-        var series = [{
-            name: 'NB views',
-            type: 'line',
-            smooth: true,
-            data: m.views.values
-        }]
-        if (that.data.isAdmin) {
-            series.push({
-                name: 'NB clicks',
-                type: 'line',
-                smooth: true,
-                data: m.clicks.values,
-            })
-            series.push({
-                name: 'Est Views',
-                type: 'line',
-                smooth: true,
-                data: m.realViews.values,
-            })
-            series.push({
-                name: 'Est Clicks',
-                type: 'line',
-                smooth: true,
-                data: m.realClicks.values,
-            })
-        }
-
-        var option = {
-            title: {
-                text: m.title,
-            },
-            tooltip: {
-                trigger: 'axis'
-            },
-            legend: {
-                data: ['Views', 'Clicks']
-            },
-            toolbox: {
-                show: true,
-                feature: {
-                    saveAsImage: {
-                        show: true
-                    }
-                }
-            },
-            xAxis: {
-                type: 'category',
-                boundaryGap: false,
-                data: m.views.xAxis
-            },
-            yAxis: {
-                type: 'value'
-            },
-            series
-        };
-
-        bannerChart.setOption(option)
-        return bannerChart;
-    },
     next() {
-        var that = this
-        var c = that.data.currentMonth
+        const that = this
+        let c = that.data.currentMonth
         if (c < that.data.banner.periods[that.data.periodIndex].data.length - 1) {
             c = c + 1
         } else {
             c = 0
         }
+        console.log('previous c:', c)
 
-        var m = that.data.banner.periods[that.data.periodIndex].data[c]
-
-        var series = [{
-            name: 'NB views',
-            type: 'line',
-            smooth: true,
-            data: m.views.values
-        }]
-        if (that.data.isAdmin) {
-            series.push({
-                name: 'NB clicks',
-                type: 'line',
-                smooth: true,
-                data: m.clicks.values
-            })
-            series.push({
-                name: 'Est Views',
-                type: 'line',
-                smooth: true,
-                data: m.realViews.values,
-            })
-            series.push({
-                name: 'Est Clicks',
-                type: 'line',
-                smooth: true,
-                data: m.realClicks.values,
-            })
-        }
-
-        bannerChart.setOption({
-            title: {
-                text: m.title,
-                left: 'center'
-            },
-            xAxis: {
-                type: 'category',
-                boundaryGap: false,
-                data: m.views.xAxis
-            },
-            series
-        })
         that.setData({
             currentMonth: c,
         })
     },
     previous() {
-        var that = this
-        var c = that.data.currentMonth
+        const that = this
+        let c = that.data.currentMonth
         if (c > 0) {
             c = c - 1
         } else {
             c = that.data.banner.periods[that.data.periodIndex].data.length - 1
         }
-
-        var m = that.data.banner.periods[that.data.periodIndex].data[c]
-
-        var series = [{
-            name: 'NB views',
-            type: 'line',
-            smooth: true,
-            data: m.views.values
-        }]
-        if (that.data.isAdmin) {
-            series.push({
-                name: 'NB clicks',
-                type: 'line',
-                smooth: true,
-                data: m.clicks.values
-            })
-            series.push({
-                name: 'Est Views',
-                type: 'line',
-                smooth: true,
-                data: m.realViews.values,
-            })
-            series.push({
-                name: 'Est Clicks',
-                type: 'line',
-                smooth: true,
-                data: m.realClicks.values,
-            })
-        }
-        bannerChart.setOption({
-            title: {
-                text: m.title,
-                left: 'center'
-            },
-            xAxis: {
-                type: 'category',
-                boundaryGap: false,
-                data: m.views.xAxis
-            },
-            series
-        })
+        console.log('previous c:', c)
         that.setData({
             currentMonth: c,
         })
     },
     addPicture() {
-        var that = this
+        const that = this
         getApp<IAppOption>().globalData.isChoosingImage = true
         wx.chooseMedia({
             count: 1,
@@ -206,10 +53,10 @@ Page({
             sourceType: ['album'],
             success(res) {
                 getApp<IAppOption>().globalData.isChoosingImage = false
-                var check = getApp<IAppOption>().checkImageExtension(res.tempFiles[0].tempFilePath)
+                let check = getApp<IAppOption>().checkImageExtension(res.tempFiles[0].tempFilePath)
                 if (check) {
                     getApp<IAppOption>().loading()
-                    var a: any = {}
+                    let a: any = {}
                     a.bid = that.data.banner.id
                     a.media = res.tempFiles[0].tempFilePath
                     a.mediaType = 'image'
@@ -217,10 +64,7 @@ Page({
                         galleryService.getBanner(that.data.banner.id, banner => {
                             that.setData({
                                 banner,
-                                currentMonth: 0,
-                                ec: {
-                                    onInit: that.initChart
-                                }
+                                currentMonth: 0
                             })
                             getApp<IAppOption>().loading(false)
                         })
@@ -239,7 +83,7 @@ Page({
     },
 
     addVideo() {
-        var that = this
+        const that = this
         getApp<IAppOption>().globalData.isChoosingImage = true
 
         wx.chooseVideo({
@@ -248,7 +92,7 @@ Page({
             success(res) {
                 getApp<IAppOption>().globalData.isChoosingImage = false
 
-                var check = getApp<IAppOption>().checkVideoExtension(res.tempFilePath)
+                let check = getApp<IAppOption>().checkVideoExtension(res.tempFilePath)
                 wx.getFileInfo({
                     filePath: res.tempFilePath,
                     success: (result) => {
@@ -257,7 +101,7 @@ Page({
                         } else {
                             if (check) {
                                 getApp<IAppOption>().loading()
-                                var a: any = {}
+                                let a: any = {}
                                 a.bid = that.data.banner.id
                                 a.media = res.tempFilePath
                                 a.mediaType = 'video'
@@ -265,10 +109,7 @@ Page({
                                     galleryService.getBanner(that.data.banner.id, banner => {
                                         that.setData({
                                             banner,
-                                            currentMonth: 0,
-                                            ec: {
-                                                onInit: that.initChart
-                                            }
+                                            currentMonth: 0
                                         })
                                         getApp<IAppOption>().loading(false)
                                     })
@@ -302,7 +143,7 @@ Page({
         })
     },
     searchUser(e) {
-        var that = this
+        const that = this
         userService.search(e.detail.value, results => {
             that.setData({
                 resultsUser: results
@@ -310,8 +151,8 @@ Page({
         })
     },
     selectUser(e) {
-        var that = this
-        var uid = e.currentTarget.dataset.val
+        const that = this
+        let uid = e.currentTarget.dataset.val
         that.data.banner.user_id = uid
         that.setData({
             banner: that.data.banner
@@ -333,17 +174,17 @@ Page({
         })
     },
     search(e) {
-        var that = this
+        const that = this
         listingService.search(e.detail.value, results => {
-            var r = results['places'].concat(results['events'])
+            let r = results['places'].concat(results['events'])
             that.setData({
                 results: r
             })
         })
     },
     selectListing(e) {
-        var that = this
-        var item = e.currentTarget.dataset.val
+        const that = this
+        let item = e.currentTarget.dataset.val
         that.data.banner.link = item
         that.setData({
             banner: that.data.banner
@@ -352,32 +193,47 @@ Page({
         that.onClose()
     },
     change(e) {
-        var that = this
-        var field = e.currentTarget.dataset.name
-        var value = e.detail.value
+        const that = this
+        let field = e.currentTarget.dataset.name
+        let value = e.detail.value
         that.data.banner[field] = value
         that.setData({
             banner: that.data.banner
         })
-        that.confirmEdit()
+        // Only call confirmEdit if banner is fully loaded with periods
+        if (that.data.banner && that.data.banner.periods && that.data.banner.periods.length > 0) {
+            that.confirmEdit()
+        }
     },
     confirmEdit() {
-        var that = this
-        that.data.banner.linkId = (typeof that.data.banner.link == 'undefined') ? '' : that.data.banner.link.id
+        const that = this
+        
+        // Guard: ensure banner and periods exist
+        if (!that.data.banner || !that.data.banner.periods || that.data.banner.periods.length === 0) {
+            console.warn('confirmEdit: Banner not ready, skipping edit')
+            return
+        }
+        
+        that.data.banner.linkId = (that.data.banner.link && that.data.banner.link.id) ? that.data.banner.link.id : ''
 
-        that.data.banner.pid = that.data.banner.periods[that.data.periodIndex].id
-        galleryService.edit(that.data.banner, (r) => {
-            galleryService.getBanner(that.data.banner.id, banner => {
-                this.setData({
-                    banner,
+        // Ensure periods array and current period exist before accessing
+        if (that.data.banner.periods && that.data.banner.periods[that.data.periodIndex]) {
+            that.data.banner.pid = that.data.banner.periods[that.data.periodIndex].id
+            galleryService.edit(that.data.banner, (r) => {
+                galleryService.getBanner(that.data.banner.id, banner => {
+                    this.setData({
+                        banner,
+                    })
                 })
             })
-        })
+        } else {
+            console.error('confirmEdit: Invalid period index', that.data.periodIndex)
+        }
     },
 
     moderation(e) {
-        var that = this
-        var status = e.currentTarget.dataset.status
+        const that = this
+        let status = e.currentTarget.dataset.status
         galleryService.moderate(that.data.banner.id, status, () => {
             galleryService.getBanner(that.data.banner.id, banner => {
                 this.setData({
@@ -387,8 +243,8 @@ Page({
         })
     },
     delete() {
-        var that = this
-        galleryService.delete(that.data.banner.id, () => {
+        const that = this
+        galleryService.deleteBanner(that.data.banner.id, () => {
             galleryService.getBanner(that.data.banner.id, banner => {
                 this.setData({
                     banner
@@ -397,8 +253,8 @@ Page({
         })
     },
     definePeriod() {
-        var that = this
-        var defaultDate = []
+        const that = this
+        let defaultDate = []
         const d1 = new Date(that.data.banner.periods[that.data.periodIndex].start).getTime()
         const d2 = new Date(that.data.banner.periods[that.data.periodIndex].end).getTime()
         defaultDate.push(d1)
@@ -409,8 +265,8 @@ Page({
         })
     },
     onConfirmCalendar(e) {
-        var that = this
-        var banner = that.data.banner
+        const that = this
+        let banner = that.data.banner
         const d1 = new Date(e.detail[0])
         const d2 = new Date(e.detail[1])
         const r1 = d1.getFullYear() + "-" + (d1.getMonth() + 1) + "-" + d1.getDate()
@@ -424,16 +280,16 @@ Page({
         that.confirmEdit()
     },
     selectPeriod(e) {
-        var that = this
-        var newIndex = e.detail.value
+        const that = this
+        let newIndex = e.detail.value
         that.setData({
             periodIndex: newIndex,
             currentMonth: 0
         })
 
-        var m = that.data.banner.periods[that.data.periodIndex].data[0]
+        let m = that.data.banner.periods[that.data.periodIndex].data[0]
 
-        var series = [{
+        let series = [{
             name: 'NB views',
             type: 'line',
             smooth: true,
@@ -447,19 +303,6 @@ Page({
                 data: m.clicks.values
             })
         }
-
-        bannerChart.setOption({
-            title: {
-                text: m.title,
-                left: 'center'
-            },
-            xAxis: {
-                type: 'category',
-                boundaryGap: false,
-                data: m.views.xAxis
-            },
-            series
-        })
     },
     review() {
         this.setData({
@@ -467,8 +310,8 @@ Page({
         })
     },
     starter() {
-        var that = this
-        var pid = that.data.banner.periods[that.data.periodIndex].id
+        const that = this
+        let pid = that.data.banner.periods[that.data.periodIndex].id
         galleryService.renew(pid, 1000, (pidNew) => {
             galleryService.buy(pidNew, () => {
                 setTimeout(() => {
@@ -483,8 +326,8 @@ Page({
         })
     },
     pro() {
-        var that = this
-        var pid = that.data.banner.periods[that.data.periodIndex].id
+        const that = this
+        let pid = that.data.banner.periods[that.data.periodIndex].id
         galleryService.renew(pid, 3000, (pidNew) => {
             galleryService.buy(pidNew, () => {
                 setTimeout(() => {
@@ -493,7 +336,7 @@ Page({
                             banner,
                             periodIndex: banner.periods.length - 1
                         })
-                        var api = wx.getStorageSync('api')
+                        const api = wx.getStorageSync('api')
                         getApp<IAppOption>().showModal({
                             confirmText: 'MODAL_OK',
                             content: 'BANNER_ADD_MIKE_TO_SEND_CONTENT',
@@ -512,8 +355,8 @@ Page({
         })
     },
     refund() {
-        var that = this
-        var pid = that.data.banner.periods[that.data.periodIndex].id
+        const that = this
+        let pid = that.data.banner.periods[that.data.periodIndex].id
 
         galleryService.refund(pid, () => {
             galleryService.getBanner(that.data.banner.id, banner => {
@@ -529,7 +372,7 @@ Page({
         })
     },
     checkboxCity(e) {
-        this.data.banner.cities = e.detail.value
+        this.data.banner.city = e.detail.value
         this.setData({
             banner: this.data.banner
         })
@@ -543,37 +386,48 @@ Page({
         userService.getUser(userData => {
             galleryService.getBanner(options.id, banner => {
 
-                // check the cities box
-                var that = this
-                var data = {
+                // Ensure banner.city exists and normalize it to an array
+                let bannerCities: string[] = []
+                if (banner.city) {
+                    if (typeof banner.city === 'string') {
+                        bannerCities = banner.city.split(',').map(c => c.trim()).filter(Boolean)
+                    } else if (Array.isArray(banner.city)) {
+                        bannerCities = banner.city
+                    }
+                } else {
+                    banner.city = []
+                }
+
+                const that = this
+                let data = {
                     object: 'content',
                     action: 'getCities',
                     fnExec: res => {
-                        that.setData({
-                            cities: res,
-                        })
+                        that.data.cities = res || []
+                        // mark checked cities based on bannerCities
                         that.data.cities.forEach((city, i) => {
-                            if (banner.cities.includes(city.api) !== false) {
-                                that.data.cities[i]['checked'] = true
-                            }
-                        });
+                            that.data.cities[i]['checked'] = bannerCities.includes(city.api)
+                        })
+                        // update banner and cities together so UI reflects checks
                         that.setData({
-                            cities: res,
+                            cities: that.data.cities,
+                            banner: banner,
+                            isAdmin: userData.isAdmin,
+                            nationnal: that.data.nationnal,
+                            periodIndex: banner.periods ? banner.periods.length - 1 : 0,
+                            currentMonth: 0
                         })
                     }
                 }
                 getApp<IAppOption>().apiCall(data)
 
+                // initial setData for banner while cities load (cities will be updated in fnExec)
                 that.setData({
+                    banner,
                     isAdmin: userData.isAdmin,
                     nationnal: that.data.nationnal,
-                    banner,
-                    periodIndex: banner.periods.length - 1,
-                    currentMonth: 0,
-                    cities: that.data.cities,
-                    ec: {
-                        onInit: that.initChart
-                    }
+                    periodIndex: banner.periods ? banner.periods.length - 1 : 0,
+                    currentMonth: 0
                 })
             })
         })

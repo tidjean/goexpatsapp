@@ -90,10 +90,10 @@ Component({
         //     });
         // }
         searchPlace(e: WechatMiniprogram.Input) {
-            var that = this
+            const that = this
             listingService.search(e.detail.value, results => {
                 console.log(results)
-                var r = results['places']
+                let r = results['places']
                 that.setData({
                     results: r,
                     query: e.detail.value
@@ -103,7 +103,7 @@ Component({
     },
     ready() {
         //get the content of the user if is not admin
-        var that = this
+        const that = this
         userService.getUser((userData: any) => {
             that.setData({
                 user: userData

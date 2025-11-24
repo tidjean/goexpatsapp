@@ -18,7 +18,7 @@ Page({
     },
     addClassified() {
         if (this.data.ebay) {
-            var s: any = {}
+            let s: any = {}
             s.type = 'sell'
             wx.setStorageSync('dataPost', s)
             wx.reLaunch({
@@ -37,14 +37,14 @@ Page({
         this.getClassified()
     },
     getClassified() {
-        var that = this
+        const that = this
         getApp<IAppOption>().loading()
         getApp<IAppOption>().callApi({
             url: 'classifieds?page=0&type=' + that.data.typeC + "&charityOnly=" + that.data.charityOnly,
             success(res) {
-                var c3 = [];
-                var call = [];
-                for (var i = 0; i < res.data.obj.length; i++) {
+                let c3 = [];
+                let call = [];
+                for (let i = 0; i < res.data.obj.length; i++) {
                     if (i < 6) {
                         c3.push(res.data.obj[i])
                     } else {
@@ -68,14 +68,14 @@ Page({
      * 生命周期函数--监听页面加载
      */
     onLoad(options) {
-        var that = this
+        const that = this
 
         getApp<IAppOption>().onLoad()
 
         getApp<IAppOption>().loading()
 
-        var title = ""
-        var ebay = false
+        const title = ""
+        let ebay = false
         switch (options.type) {
             case 'job-offer':
                 title = "Jobs Offers"
@@ -94,7 +94,7 @@ Page({
                 title = "Personals"
                 break;
         }
-        var api = wx.getStorageSync('api')
+        const api = wx.getStorageSync('api')
 
         that.setData({
             typeC: options.type,
@@ -144,7 +144,7 @@ Page({
      * Pagination
      */
     onReachBottom() {
-        var that = this
+        const that = this
         getApp<IAppOption>().loading()
         getApp<IAppOption>().callApi({
             url: 'classifieds?page=' +
@@ -167,10 +167,10 @@ Page({
      * 用户点击右上角分享
      */
     shareFn() {
-        var that = this
-        var path = getApp<IAppOption>().getPath()
-        var title = 'Classifieds - ' + this.data.title
-        var imageUrl = '';
+        const that = this
+        const path = getApp<IAppOption>().getPath()
+        const title = 'Classifieds - ' + this.data.title
+        const imageUrl = '';
 
         if (typeof that.data.shareCard == 'object') {
             path = that.data.shareCard.path
@@ -192,12 +192,12 @@ Page({
         }
     },
     onShareAppMessage() {
-        var share = this.shareFn()
+        const share = this.shareFn()
         getApp<IAppOption>().logShare(share.path, 0)
         return share
     },
     onShareTimeline() {
-        var share = this.shareFn()
+        const share = this.shareFn()
         getApp<IAppOption>().logShare(share.path, 1)
         return share
     }

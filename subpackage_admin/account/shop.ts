@@ -1,9 +1,9 @@
 // Converted from JS to TS
 // TODO: Add proper TypeScript types
 
-var classifiedService = require('../../services/classifiedService.js')
-var user = require('../../services/userService')
-var messageService = require('../../services/messageService.js')
+let classifiedService = require('../../services/classifiedService.js')
+const user = require('../../services/userService')
+let messageService = require('../../services/messageService.js')
 
 
 
@@ -39,10 +39,10 @@ Page({
         })
     },
     changeSwap(e) {
-        var that = this
+        const that = this
         getApp<IAppOption>().loading()
-        var status = e.currentTarget.dataset.status
-        var id = e.currentTarget.dataset.sid
+        let status = e.currentTarget.dataset.status
+        let id = e.currentTarget.dataset.sid
         classifiedService.changeSwapActionStatus(id, status, (r) => {
             user.getMyStuff(ret => {
                 that.setData({
@@ -56,10 +56,10 @@ Page({
         })
     },
     report(e) {
-        var that = this
-        var tmpItem = that.data.purchases[e.currentTarget.dataset.index]
-        var support = getApp<IAppOption>().globalData.support
-        var message = "I want to report the item: " + tmpItem.title + "(id:" + tmpItem.id + ") from the user: " + tmpItem.userid
+        const that = this
+        let tmpItem = that.data.purchases[e.currentTarget.dataset.index]
+        let support = getApp<IAppOption>().globalData.support
+        let message = "I want to report the item: " + tmpItem.title + "(id:" + tmpItem.id + ") from the user: " + tmpItem.userid
         messageService.sendMessage(support, message, r => {
             getApp<IAppOption>().navigate2({
                 url: '/subpackage/messages/message?uid=' + support,
@@ -67,8 +67,8 @@ Page({
         })
     },
     valideCharity(e) {
-        var that = this
-        var id = e.currentTarget.dataset.id
+        const that = this
+        let id = e.currentTarget.dataset.id
         classifiedService.validateCharity(id, res => {
             if (res.success) {
                 user.getMyStuff(ret => {
@@ -86,8 +86,8 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad(options) {
-        var that = this
-        var id = options.id
+        const that = this
+        let id = options.id
         user.getUser(userData => {
             user.getShop(id, products => {
                 that.setData({
@@ -180,15 +180,15 @@ Page({
      * Called when user click on the top right corner to share
      */
     onShareAppMessage() {
-        var that = this
-        var app = getApp()
-        var nb = 0
+        const that = this
+        let app = getApp()
+        let nb = 0
         that.data.products.forEach(p => {
             if (p.sold == 0) {
                 nb++
             }
         })
-        var title = ''
+        const title = ''
         if (nb == 0) {
             title = that.data.products[0].user.name + '\'s shop'
         } else if (nb == 1) {
@@ -196,22 +196,21 @@ Page({
         } else {
             title = that.data.products[0].user.name + '\'s shop. (' + nb + ' products)'
         }
-        console.log(getApp<IAppOption>().globalData.urlApi + "../" + getApp<IAppOption>().globalData.imagePath + 'marketpic/' + that.data.id + '/thumb.jpg')
         return {
             title,
-            imageUrl: getApp<IAppOption>().globalData.urlApi + "../" + getApp<IAppOption>().globalData.imagePath + 'marketpic/' + that.data.id + '/thumb.jpg',
+            imageUrl: getApp<IAppOption>().globalData.mediasUrl + 'marketpic/' + that.data.id + '/thumb.jpg',
         }
     },
     onShareTimeline() {
-        var that = this
-        var app = getApp()
-        var nb = 0
+        const that = this
+        let app = getApp()
+        let nb = 0
         that.data.products.forEach(p => {
             if (p.sold == 0) {
                 nb++
             }
         })
-        var title = ''
+        const title = ''
         if (nb == 0) {
             title = that.data.products[0].user.name + '\'s shop'
         } else if (nb == 1) {

@@ -18,15 +18,15 @@ Page({
      * 生命周期函数--监听页面加载
      */
     onLoad(options) {
-        var that = this
-        var api = wx.getStorageSync('api')
+        const that = this
+        const api = wx.getStorageSync('api')
         app.onLoad()
 
         wx.setNavigationBarTitle({
             title: api.name + ' GoExpats',
         })
 
-        var url = decodeURIComponent(options.url || '')
+        const url = decodeURIComponent(options.url || '')
         console.log(url)
         that.setData({
             originUrl: url
@@ -72,14 +72,14 @@ Page({
      * 用户点击右上角分享
      */
     onShareAppMessage() {
-        var api = wx.getStorageSync('api')
+        const api = wx.getStorageSync('api')
         return {
             title: this.data.title || '',
             path: '/pages/page/iframe?url=' + encodeURIComponent(this.data.originUrl) + "&title=" + this.data.title + '&api=' + api.api
         }
     },
     onShareTimeline() {
-        var api = wx.getStorageSync('api')
+        const api = wx.getStorageSync('api')
         return {
             title: this.data.title,
             path: '/pages/page/iframe?url=' + encodeURIComponent(this.data.originUrl) + "&title=" + this.data.title + '&api=' + api.api

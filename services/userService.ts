@@ -707,10 +707,10 @@ export class UserService {
 				sourceType: ['album', 'camera'],
 				mediaType: ['image'],
 				success(res: WechatMiniprogram.ChooseMediaSuccessCallbackResult) {
-					var api = wx.getStorageSync('api')
+					const api = wx.getStorageSync('api')
 					if (app && app.globalData) {
 						app.globalData.isChoosingImage = false
-						var tempFilePaths = res.tempFiles
+						let tempFilePaths = res.tempFiles
 						wx.uploadFile({
 							url: app.globalData.urlApi + 'user/uploadImage/?code=' + wechatId + '&api=' + api.api,
 							filePath: tempFilePaths[0].tempFilePath,

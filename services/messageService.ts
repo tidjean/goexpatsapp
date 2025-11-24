@@ -13,7 +13,7 @@ export function getMessages(fnExec = function (_r: any) { }) {
     let app = getApp<IAppOption>()
     if (!userService.isLoggedIn()) {
         app.loading(false)
-        var page = getCurrentPages()[getCurrentPages().length - 1]
+        let page = getCurrentPages()[getCurrentPages().length - 1]
         page.setData({ login: true })
         return
     }
@@ -44,7 +44,7 @@ export function getConversation(uid: any, fnExec = function (_r: any) { }) {
     let app = getApp<IAppOption>()
     if (!userService.isLoggedIn()) {
         app.loading(false)
-        var page = getCurrentPages()[getCurrentPages().length - 1]
+        let page = getCurrentPages()[getCurrentPages().length - 1]
         page.setData({ login: true })
         return
     }
@@ -81,7 +81,7 @@ export function sendMessage(uid: any, message: string, fnExec = function (_r: an
     let app = getApp<IAppOption>()
     if (!userService.isLoggedIn()) {
         app.loading(false)
-        var page = getCurrentPages()[getCurrentPages().length - 1]
+        let page = getCurrentPages()[getCurrentPages().length - 1]
         page.setData({ login: true })
         return
     }

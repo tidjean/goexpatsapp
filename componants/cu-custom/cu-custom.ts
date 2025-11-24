@@ -54,7 +54,7 @@ Component({
 	 */
 	methods: {
 		BackPage() {
-			var pages = getCurrentPages()
+			let pages = getCurrentPages()
 			if (pages.length > 1) {
 				wx.navigateBack({
 					delta: 1
@@ -87,9 +87,9 @@ Component({
 
 	},
 	ready() {
-		var that = this
+		const that = this
 
-		var path = getApp<IAppOption>().getPath()
+		const path = getApp<IAppOption>().getPath()
 
 		that.setData({
 			StatusBar: getApp<IAppOption>().globalData.StatusBar,

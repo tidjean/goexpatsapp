@@ -49,8 +49,8 @@ Component({
      */
     methods: {
         changeT() {
-            var that = this
-            var app = getApp()
+            const that = this
+            let app = getApp()
             app.ln([this.data.title1, this.data.title2], strs => {
                 that.setData({
                     t1: strs[0],

@@ -5,9 +5,9 @@ function add(fnExec = function (_r: any) { }) {
     let app = getApp<IAppOption>()
     app.loading()
     //send the request
-    var url = 'events';
-    var s = wx.getStorageSync("dataPost")
-    var images = wx.getStorageSync('medias')
+    const url = 'events';
+    let s = wx.getStorageSync("dataPost")
+    let images = wx.getStorageSync('medias')
     
     
 
@@ -68,12 +68,12 @@ function edit(fnExec = function (_r: any) { }) {
     let app = getApp<IAppOption>()
     app.loading()
     //send the request
-    var s = wx.getStorageSync("dataPost")
+    let s = wx.getStorageSync("dataPost")
     // Prefer explicit id fields (id, lid, contentid)
     const id = (s && (s.id || s.lid || s.contentid)) ? (s.id || s.lid || s.contentid) : null
 
-    var url = 'events'
-    var images = wx.getStorageSync('medias') || []
+    const url = 'events'
+    let images = wx.getStorageSync('medias') || []
     
     
 

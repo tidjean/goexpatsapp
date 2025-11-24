@@ -49,8 +49,8 @@ Component({
             });
         },
         editor(e: WechatMiniprogram.SwitchChange) {
-            var that = this
-            var v = e.detail.value
+            const that = this
+            let v = e.detail.value
             that.setData({
                 basicEditor: !v
             })
@@ -122,11 +122,11 @@ Component({
             mediaType: ['image'],
             success(images: WechatMiniprogram.ChooseMediaSuccessCallbackResult) {
                 app.globalData.isChoosingImage = false
-                var s = wx.getStorageSync('dataPost')
+                let s = wx.getStorageSync('dataPost')
 
-                var lid = 0
-                var rid = 0
-                var type = 'listing'
+                let lid = 0
+                let rid = 0
+                let type = 'listing'
                 if (s.id > 0) {
                     lid = s.id
                 }

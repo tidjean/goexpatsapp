@@ -119,9 +119,9 @@ Component({
 
         // Ouvrir le calendrier
         openCalendar() {
-            var that = this
-            var defaultDate: Array<number> | number;
-            var s = that.data.s as any // Utiliser any pour éviter les erreurs de type
+            const that = this
+            let defaultDate: Array<number> | number;
+            let s = that.data.s as any // Utiliser any pour éviter les erreurs de type
             app.loading()
             
             // Déterminer le type de sélection basé sur jr_multidayevent
@@ -129,7 +129,7 @@ Component({
             
             if (s.jr_eventday) {
                 defaultDate = []
-                var d1 = new Date(s.jr_eventday.replace(/\-/g, '/'))
+                let d1 = new Date(s.jr_eventday.replace(/\-/g, '/'))
 
                 if (eventType == 'single') {
                     defaultDate = [d1.getTime()]
@@ -140,10 +140,10 @@ Component({
                 } else if (eventType == 'range') {
                     defaultDate.push(d1.getTime())
                     if (s.jr_repeatingdays) {
-                        var d4 = new Date(s.jr_repeatingdays.replace(/\-/g, '/'))
+                        let d4 = new Date(s.jr_repeatingdays.replace(/\-/g, '/'))
                         defaultDate.push(d4.getTime())
                     } else {
-                        var d4 = new Date()
+                        let d4 = new Date()
                         defaultDate.push(d4.getTime())
                     }
                 }
@@ -152,7 +152,7 @@ Component({
                 if (eventType == 'multiple') {
                     defaultDate = []
                 } else {
-                    var d = new Date()
+                    let d = new Date()
                     defaultDate = [d.getTime()]
                 }
             }

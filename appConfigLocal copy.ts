@@ -1,6 +1,6 @@
 const dev = false
 const sub = (dev) ? 'dev' : 'www'
-var conf = {
+let conf = {
     "appId": "wx57d2f234802d3fda",
     "urlApi": "https://" + sub + ".goexpats.com/api/",
     "mediasUrl": "https://" + sub + ".goexpats.com/medias/",

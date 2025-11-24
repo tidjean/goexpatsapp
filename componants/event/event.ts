@@ -1,7 +1,6 @@
 // Converted from JS to TS
 // TODO: Add proper TypeScript types
-
-var listingService = require('../../services/listingService.js')
+const listingService = require('../../services/listingService.js')
 
 Component({
     /**
@@ -49,8 +48,8 @@ Component({
             }
         },
         showPicuresF(e) {
-            var index = e.currentTarget.dataset.index
-            var urls = []
+            let index = e.currentTarget.dataset.index
+            let urls = []
             this.data.art.medias.forEach(function (e, i) {
                 // http simple, not https
                 urls.push(e)
@@ -61,10 +60,10 @@ Component({
             })
         },
         moderation(e) {
-            var that = this
+            const that = this
             listingService.moderation(that.data.art.id, e.currentTarget.dataset.state, () => {
-                var pages = getCurrentPages()
-                var page = pages[pages.length - 1]
+                let pages = getCurrentPages()
+                let page = pages[pages.length - 1]
                 if (page.route.includes('moderation')) {
                     page.getModeration()
                 } else {
@@ -78,8 +77,8 @@ Component({
             })
         },
         share() {
-            var that = this
-            var path = '/pages/page/go?id=' + that.data.art.id + '&api=' + getApp<IAppOption>().getApi()
+            const that = this
+            const path = '/pages/page/go?id=' + that.data.art.id + '&api=' + getApp<IAppOption>().getApi()
             that.data.card.path = path
             that.data.card.title = that.data.art.title
             that.data.card.medias = that.data.art.medias

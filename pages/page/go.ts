@@ -1,7 +1,6 @@
 // Converted from JS to TS
 // TODO: Add proper TypeScript types
-
-var user = require('../../services/userService')
+const user = require('../../services/userService')
 
 Page({
 
@@ -34,10 +33,10 @@ Page({
                 getApp<IAppOption>().callApi({
                     url: 'content/getRedirect/?id=' + options.id,
                     success(res) {
-                        var returnData = res.data.obj;
-                        var urlR = '';
+                        let returnData = res.data.obj;
+                        let urlR = '';
                         if (typeof options.wv != 'undefined' && options.wv == 1 && returnData.readmoreWechat != '') {
-                            var url = encodeURIComponent(returnData.readmoreWechat)
+                            const url = encodeURIComponent(returnData.readmoreWechat)
                             getApp<IAppOption>().navigate2({
                                 url: '../page/iframe?url=' + url + '&title=' + returnData.title
                             })

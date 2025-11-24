@@ -67,12 +67,12 @@ Component({
         }
     },
     ready() {
-        var that = this;
+        const that = this;
         classifiedService.getClassifiedType(types => {
-            var s = wx.getStorageSync('dataPost')
+            let s = wx.getStorageSync('dataPost')
 
             if (typeof s.jr_typeclas != 'undefined' && s.jr_typeclas !== '') {
-                for (var i = 0; i < types.length; i++) {
+                for (let i = 0; i < types.length; i++) {
                     if (s.jr_typeclas === types[i].value) {
                         types[i].checked = true
                     }

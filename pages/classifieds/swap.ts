@@ -1,8 +1,8 @@
 // Converted from JS to TS
 // TODO: Add proper TypeScript types
 
-var classifiedService = require('../../services/classifiedService.js')
-var user = require('../../services/userService')
+let classifiedService = require('../../services/classifiedService.js')
+const user = require('../../services/userService')
 
 Page({
 
@@ -24,7 +24,7 @@ Page({
         displayMatch: false,
     },
     openItemList() {
-        var that = this
+        const that = this
 
         user.getUser(userData => {
             if (userData.account == 'registered') {
@@ -47,11 +47,11 @@ Page({
         })
     },
     selectItem(e) {
-        var that = this
-        var id = e.currentTarget.dataset.id
-        for (var i = 0; i < that.data.myItems.length; i++) {
+        const that = this
+        let id = e.currentTarget.dataset.id
+        for (let i = 0; i < that.data.myItems.length; i++) {
             if (that.data.myItems[i].id == id) {
-                var myItem = that.data.myItems[i]
+                let myItem = that.data.myItems[i]
             }
         }
 
@@ -75,12 +75,12 @@ Page({
 
     },
     next(e) {
-        var that = this
+        const that = this
         if (that.data.myItem != null) {
-            var fromId = this.data.myItem.swap.swap_id
-            var toId = this.data.items[that.data.indexItem].swap.swap_id
+            let fromId = this.data.myItem.swap.swap_id
+            let toId = this.data.items[that.data.indexItem].swap.swap_id
 
-            var action = 0
+            let action = 0
             if (typeof e == "number") {
                 action = e
             } else {
@@ -106,7 +106,7 @@ Page({
                     that.getUnderItem()
                 })
             } else {
-                var indexItem = this.data.indexItem + 1
+                let indexItem = this.data.indexItem + 1
                 if (indexItem == this.data.items.length) {
                     indexItem = 0
                 }
@@ -128,7 +128,7 @@ Page({
             }
 
         } else {
-            var indexItem = this.data.indexItem + 1
+            let indexItem = this.data.indexItem + 1
             if (indexItem == this.data.items.length) {
                 indexItem = 0
             }
@@ -150,7 +150,7 @@ Page({
         }
     },
     like() {
-        var that = this
+        const that = this
 
         this.setData({
             dlo: 0,
@@ -163,7 +163,7 @@ Page({
         }, 1000)
     },
     nope() {
-        var that = this
+        const that = this
 
         this.setData({
             dlo: 0,
@@ -184,8 +184,8 @@ Page({
         }
     },
     getUnderItem() {
-        var that = this
-        var item2 = {}
+        const that = this
+        let item2 = {}
 
         if (this.data.items.length > this.data.indexItem + 1) {
             item2 = this.data.items[this.data.indexItem + 1]
@@ -197,7 +197,7 @@ Page({
         })
     },
     skip() {
-        var that = this
+        const that = this
         this.setData({
             displayItemsList: false,
             myItem: {}
@@ -219,8 +219,8 @@ Page({
         })
     },
     move(e) {
-        var that = this
-        var x = e.touches[0].clientX
+        const that = this
+        let x = e.touches[0].clientX
 
         if (that.data.moveXorigin == 0) {
             that.setData({
@@ -228,20 +228,20 @@ Page({
             })
         }
 
-        var dx = x - that.data.moveXorigin
+        let dx = x - that.data.moveXorigin
         that.setData({
             moveX: dx
         })
 
         if (dx > 0) {
-            var lo = dx / (that.data.screenWidth / 3)
+            let lo = dx / (that.data.screenWidth / 3)
 
             this.setData({
                 lo: lo * lo,
                 dlo: 0
             })
         } else {
-            var dlo = dx / (that.data.screenWidth / 3)
+            let dlo = dx / (that.data.screenWidth / 3)
 
             this.setData({
                 lo: 0,
@@ -256,7 +256,7 @@ Page({
         })
     },
     longtap(e) {
-        var that = this
+        const that = this
 
         if (that.data.moveX < (this.data.screenWidth / 3) && that.data.moveX > 0 - (this.data.screenWidth / 3)) {
             this.setData({
@@ -303,7 +303,7 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad(options) {
-        var that = this
+        const that = this
         wx.getSystemInfo({
             success(res) {
                 that.setData({

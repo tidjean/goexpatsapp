@@ -2,7 +2,7 @@
 // TODO: Add proper TypeScript types
 
 const languageService = require('../../services/languageService.js')
-var userService = require('../../services/userService')
+const userService = require('../../services/userService')
 
 Page({
 
@@ -51,12 +51,12 @@ Page({
         })
     },
     formSubmit(e) {
-        var that = this
+        const that = this
         getApp<IAppOption>().loading()
 
-        var that = this
+        const that = this
 
-        var data = {
+        let data = {
             id: that.data.user.uid,
             password: e.detail.value.password,
             email: e.detail.value.email,
@@ -78,8 +78,8 @@ Page({
         })
     },
     showModalCities() {
-        var that = this
-        var data = {
+        const that = this
+        let data = {
             object: 'content',
             action: 'getCities',
             fnExec: res => {
@@ -104,10 +104,10 @@ Page({
         })
     },
     submitCity() {
-        var that = this
+        const that = this
 
         if (that.data.user.city != that.data.city) {
-            var data = {
+            let data = {
                 id: that.data.user.uid,
                 city: that.data.city
             }
@@ -132,7 +132,7 @@ Page({
         }
     },
     changeLanguage(e) {
-        var ln = e.detail.value
+        let ln = e.detail.value
         languageService.changeLn(ln)
     },
     switchAdmin(e) {
@@ -141,7 +141,7 @@ Page({
         wx.setStorageSync('isAdmin', e.detail.value)
     },
     deleteProfile() {
-        var that = this
+        const that = this
         getApp<IAppOption>().showModal({
             title: 'MODAL_DELETE_PROFILE',
             content: 'MODAL_DELETE_PROFILE_CONFIRM',
@@ -156,7 +156,7 @@ Page({
         })
     },
     onLoad() {
-        var that = this
+        const that = this
         userService.getUser(function (userData) {
             const isAdmin = wx.getStorageSync('isAdmin') || false
             if (userData != null) {

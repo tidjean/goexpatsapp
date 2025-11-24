@@ -2,8 +2,8 @@
 // TODO: Add proper TypeScript types
 
 // pages/articles/article.js
-var user = require('../../services/userService')
-var articleService = require('../../services/articleService.js')
+const user = require('../../services/userService')
+let articleService = require('../../services/articleService.js')
 
 Page({
 
@@ -21,7 +21,7 @@ Page({
         })
     },
     delete() {
-        var that = this
+        const that = this
         getApp<IAppOption>().showModal({
             title: 'MODAL_CONFIRM',
             content: 'MODAL_DELETE_CONTENT',
@@ -54,7 +54,7 @@ Page({
         })
     },
     getarticle(id, code) {
-        var that = this
+        const that = this
         getApp<IAppOption>().callApi({
             url: 'articles/' + id,
             success(res) {
@@ -76,7 +76,7 @@ Page({
                 that.getReview(() => {
                     setTimeout(() => {
                         if (that.data.cardId > 0) {
-                            var q = wx.createSelectorQuery()
+                            let q = wx.createSelectorQuery()
                             q.select('#reviewid-' + that.data.cardId).boundingClientRect()
                             q.exec((restRect) => {
                                 wx.pageScrollTo({
@@ -91,8 +91,8 @@ Page({
         })
     },
     showPicture(e) {
-        var index = e.currentTarget.dataset.index
-        var medias = [];
+        let index = e.currentTarget.dataset.index
+        let medias = [];
         this.data.article.medias.forEach(function (e, i) {
             medias.push({
                 url: e.src,
@@ -105,20 +105,20 @@ Page({
         })
     },
     goWechatDesc() {
-        var url = encodeURIComponent(this.data.article.readmoreWechat)
+        const url = encodeURIComponent(this.data.article.readmoreWechat)
         getApp<IAppOption>().navigate2({
             url: '../page/iframe?url=' + url + '&title=' + this.data.article.title
         })
         articleService.addReadmoreLog(this.data.article.id, () => { getApp<IAppOption>().loading(false) })
     },
     manage() {
-        var that = this
+        const that = this
         that.setData({
             showManageModal: true
         })
     },
     goreviews() {
-        var q = wx.createSelectorQuery()
+        let q = wx.createSelectorQuery()
         q.select('#reviews').boundingClientRect()
         q.exec((restRect) => {
 
@@ -129,7 +129,7 @@ Page({
         })
     },
     like() {
-        var that = this
+        const that = this
         user.getUser(function (userData) {
             if (userData.uid < 2) {
                 that.setData({
@@ -141,7 +141,7 @@ Page({
                     url: 'articles/' + that.data.article.id + '/like',
                     method: 'POST',
                     success() {
-                        var tmp = that.data.article;
+                        const tmp = that.data.article;
                         tmp.like = !(tmp.like)
                         that.setData({
                             article: tmp
@@ -162,12 +162,12 @@ Page({
     },
 
     collapse() {
-        var that = this
-        var q = wx.createSelectorQuery()
+        const that = this
+        let q = wx.createSelectorQuery()
         q.select('#desc').boundingClientRect()
         q.exec((restRect) => {
             if (restRect != null && restRect.length > 0 && restRect[0]) {
-                var h = restRect[0].height
+                let h = restRect[0].height
                 if (h > 800) {
                     that.setData({
                         collapse: 'collapse'
@@ -178,24 +178,24 @@ Page({
     },
 
     uncollapse() {
-        var that = this
+        const that = this
         that.setData({
             collapse: ''
         })
         articleService.addReadmoreLog(this.data.article.id)
     },
     share() {
-        var cu = this.selectComponent('#cu-custom')
+        let cu = this.selectComponent('#cu-custom')
         cu.share()
     },
     publish() {
-        var that = this
+        const that = this
         articleService.publish(that.data.article.id, () => {
             that.getarticle(that.data.article.id)
         })
     },
     getReview(fnExec = () => { }) {
-        var that = this
+        const that = this
         articleService.getReviews(that.data.article.id, r => {
             that.data.article = {
                 ...that.data.article,
@@ -216,7 +216,7 @@ Page({
         })
     },
     onLoad(options) {
-        var that = this
+        const that = this
         console.log('asdf')
         getApp<IAppOption>().onLoad()
 
@@ -232,8 +232,8 @@ Page({
         })
     },
     onPageScroll(e) {
-        var that = this
-        var q = wx.createSelectorQuery()
+        const that = this
+        let q = wx.createSelectorQuery()
         q.select('.sticky').boundingClientRect()
         q.exec((restRect) => {
             if (restRect[0]) {
@@ -243,7 +243,7 @@ Page({
 
                 if (restRect[0].top <= 0) {
                     //sticky
-                    var q = wx.createSelectorQuery()
+                    let q = wx.createSelectorQuery()
                     q.select('.stickyDiv').boundingClientRect()
                     q.exec((restRect) => {
                         if (restRect[0]) {

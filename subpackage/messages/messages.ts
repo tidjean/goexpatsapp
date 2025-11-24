@@ -1,7 +1,7 @@
 // Converted from JS to TS
 // TODO: Add proper TypeScript types
 
-var messageService = require('../../services/messageService.js')
+let messageService = require('../../services/messageService.js')
 
 
 Page({
@@ -28,7 +28,7 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad() {
-        var that = this
+        const that = this
         messageService.getConversations(conversations => {
             that.setData({
                 conversations

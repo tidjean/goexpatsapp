@@ -27,7 +27,7 @@
     <view class="tags padding-lr">
         <view data-value="{{tag.value}}" wx:for="{{tagsDisplay}}" wx:key="id" wx:for-item="tag"
             class="cu-tag {{tag.checked?'bg-blue':'bg-grey'}} radius margin-bottom-xs padding" bindtap='changeTag' data-id="{{tag.id}}">
-            #{{tag.text}}
+            #{{tag.alias}}
         </view>
     </view>
 

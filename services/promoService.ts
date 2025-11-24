@@ -1,7 +1,7 @@
 function save(data: any, fnExec = (_r: any) => { }) {
     let app = getApp<IAppOption>()
     app.loading()
-    var api = wx.getStorageSync('api')
+    const api = wx.getStorageSync('api')
 
     app.callApi({
         url: 'promo',
@@ -19,7 +19,7 @@ function save(data: any, fnExec = (_r: any) => { }) {
                     name: 'file',
                     success(resP: any) {
                         app.loading(false)
-                        var data = JSON.parse(resP.data)
+                        let data = JSON.parse(resP.data)
                         if (data.success == false) {
                             app.modalError(resP.data.message)
                         } else {
@@ -46,7 +46,7 @@ function save(data: any, fnExec = (_r: any) => { }) {
 function get(id: number, fnExec = (_r: any) => { }) {
     let app = getApp<IAppOption>()
     app.loading()
-    var url = 'promo/' + id
+    const url = 'promo/' + id
     app.callApi({
         url: url,
         success(res: resGoexpatsApi) {
@@ -72,7 +72,7 @@ function del(id: number, fnExec = (_r: any) => { }) {
 function moderation(id: number, fnExec = (_r: any) => { }) {
     let app = getApp<IAppOption>()
     app.loading()
-    var url = 'promo/moderation/?id=' + id
+    const url = 'promo/moderation/?id=' + id
     app.callApi({
         url: url,
         method: "PUT",
@@ -85,7 +85,7 @@ function moderation(id: number, fnExec = (_r: any) => { }) {
 
 function getRoles(fnExec = (_r: any) => { }) {
     let app = getApp<IAppOption>()
-    var data = {
+    let data = {
         object: 'promo',
         action: 'getRoles',
         fnExec
@@ -95,7 +95,7 @@ function getRoles(fnExec = (_r: any) => { }) {
 
 function getAll(page: number, fnExec = (_r: any, _p: any) => { }) {
     let app = getApp<IAppOption>()
-    var data = {
+    let data = {
         object: 'promo',
         action: 'all',
         extra: '?page=' + page,
@@ -106,7 +106,7 @@ function getAll(page: number, fnExec = (_r: any, _p: any) => { }) {
 
 function getAllHistory(page: number, fnExec = (_r: any, _p: any) => { }) {
     let app = getApp<IAppOption>()
-    var data = {
+    let data = {
         object: 'promo',
         action: 'getAllHistory',
         extra: '?page=' + page,
@@ -117,7 +117,7 @@ function getAllHistory(page: number, fnExec = (_r: any, _p: any) => { }) {
 
 function getQrcode(id: number, fnExec = (_r: any) => { }) {
     let app = getApp<IAppOption>()
-    var data = {
+    let data = {
         object: 'promo',
         action: 'getQrcode',
         id: id,
@@ -128,7 +128,7 @@ function getQrcode(id: number, fnExec = (_r: any) => { }) {
 
 function getAddUserQRCode(id: number, fnExec = (_r: any) => { }) {
     let app = getApp<IAppOption>()
-    var data = {
+    let data = {
         object: 'promo',
         action: 'getAddUserQRCode',
         id: id,
@@ -139,7 +139,7 @@ function getAddUserQRCode(id: number, fnExec = (_r: any) => { }) {
 
 function getMembershipCard(fnExec = (_r: any) => { }) {
     let app = getApp<IAppOption>()
-    var data = {
+    let data = {
         object: 'promo',
         action: 'getMembershipCard',
         fnExec
@@ -149,7 +149,7 @@ function getMembershipCard(fnExec = (_r: any) => { }) {
 
 function prepaidMembership(id: number, fnExec = (_r: any) => { }) {
     let app = getApp<IAppOption>()
-    var data = {
+    let data = {
         object: 'promo',
         action: 'prepaidMembership',
         id: id,
@@ -167,8 +167,8 @@ function scan() {
                 app.modalError('TICKET_SCAN_GOEXPAT_CODE')
             } else {
                 if (res.path.indexOf('&api=') !== -1) {
-                    var pos = res.path.indexOf('&api=')
-                    var api = res.path.substring(pos + 5)
+                    let pos = res.path.indexOf('&api=')
+                    const api = res.path.substring(pos + 5)
                     wx.setStorageSync('redirection', '/' + res.path);
                     app.changeAPI(api)
                 } else {
@@ -249,7 +249,7 @@ function payOnwer(id: number, fnExec = function () { }) {
 
 function refund(transaction: string, fnExec = (_r: any) => { }) {
     let app = getApp<IAppOption>()
-    var data = {
+    let data = {
         object: 'promo',
         action: 'refund',
         method: "POST",
@@ -266,12 +266,12 @@ function changeOwner(id: number, uid: number, fnExec = function () { }) {
     let app = getApp<IAppOption>()
     app.loading()
 
-    var dataPost = {
+    let dataPost = {
         id,
         uid
     }
 
-    var data = {
+    let data = {
         object: 'promo',
         action: 'changeOwner',
         data: dataPost,

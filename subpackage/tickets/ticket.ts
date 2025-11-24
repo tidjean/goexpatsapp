@@ -20,10 +20,10 @@ Page({
         nb_user_ticket: 0
     },
     showQr(e: WechatMiniprogram.BaseEvent) {
-        var that = this
-        var index = e.currentTarget.dataset.index
+        const that = this
+        let index = e.currentTarget.dataset.index
         if (that.data.tickets[index].status == 1) {
-            var images = <string[]>[]
+            let images = <string[]>[]
             that.data.tickets.forEach(ticket => {
                 if (ticket.status == 1) {
                     images.push(ticket.qrcode)
@@ -45,9 +45,9 @@ Page({
         })
     },
     addUser() {
-        var that = this
+        const that = this
         app.loading()
-        var url = 'ticket/getAddUserQRCode/?id=' + that.data.ticket.id
+        const url = 'ticket/getAddUserQRCode/?id=' + that.data.ticket.id
 
         app.callApi({
             url,
@@ -61,8 +61,8 @@ Page({
         })
     },
     buy() {
-        var that = this
-        var test = false
+        const that = this
+        let test = false
         that.data.ticket.matrices.forEach(element => {
             if ((element.nb ?? 0) > 0) {
                 test = true
@@ -75,12 +75,12 @@ Page({
         }
     },
     addNb(e: WechatMiniprogram.BaseEvent) {
-        var that = this
-        var index = e.currentTarget.dataset.index
+        const that = this
+        let index = e.currentTarget.dataset.index
 
         if (that.data.ticket.matrices[index].canAdd) {
             if (that.data.ticket.matrices[index] && typeof that.data.ticket.matrices[index].nb == 'number') {
-                var nb = that.data.ticket.matrices[index].nb || 0
+                let nb = that.data.ticket.matrices[index].nb || 0
                 nb++
                 that.data.ticket.matrices[index].nb = nb
             }
@@ -91,11 +91,11 @@ Page({
         }
     },
     lessNb(e: WechatMiniprogram.BaseEvent) {
-        var that = this
-        var index = e.currentTarget.dataset.index
+        const that = this
+        let index = e.currentTarget.dataset.index
 
         if (!(that.data.ticket.matrices[index].nb == 0)) {
-            var nb = that.data.ticket.matrices[index].nb || 0
+            let nb = that.data.ticket.matrices[index].nb || 0
             nb--
             that.data.ticket.matrices[index].nb = nb
             this.totalFn()
@@ -126,8 +126,8 @@ Page({
         })
     },
     removeUser(e: WechatMiniprogram.BaseEvent) {
-        var that = this
-        var id = e.currentTarget.dataset.id
+        const that = this
+        let id = e.currentTarget.dataset.id
         app.showModal({
             title: 'TICKET_REMOVE',
             content: 'TICKET_ARE_YOU_SURE',
@@ -149,7 +149,7 @@ Page({
         })
     },
     moderations(e: WechatMiniprogram.BaseEvent) {
-        var that = this
+        const that = this
         app.loading()
         app.callApi({
             url: 'ticket/' + that.data.ticket.shifu_id + '/moderation',
@@ -161,7 +161,7 @@ Page({
         })
     },
     getTicket() {
-        var that = this
+        const that = this
         // Validate ticket id before calling API
         const id = this.data.ticket.id || this.data.ticket.shifu_id
         console.log('Fetching ticket with id:', this.data.ticket)
@@ -190,7 +190,7 @@ Page({
             that.totalFn()
 
             ticketService.getUserTickets(ticket.id, tickets => {
-                var nb_user_ticket = 0
+                let nb_user_ticket = 0
                 tickets.forEach((t: TicketDef) => {
                     if (t.status != -3) {
                         nb_user_ticket++
@@ -217,7 +217,7 @@ Page({
             title: "MODAL_CONFIRM",
             success: (result) => {
                 if (result.confirm) {
-                    var that = this
+                    const that = this
                     ticketService.refund(e.currentTarget.dataset.tid, function () {
                         that.getTicket()
                     })
@@ -226,13 +226,13 @@ Page({
         })
     },
     payOwner() {
-        var that = this
+        const that = this
         ticketService.payOnwer(that.data.ticket.id, function () {
             that.getTicket()
         })
     },
     payScannedOwner() {
-        var that = this
+        const that = this
         ticketService.payScannedOwner(that.data.ticket.id, function () {
             that.getTicket()
         })
@@ -243,7 +243,7 @@ Page({
         })
     },
     searchUser(e: WechatMiniprogram.Input) {
-        var that = this
+        const that = this
         userService.search(e.detail.value, results => {
             that.setData({
                 resultsUser: results
@@ -251,8 +251,8 @@ Page({
         })
     },
     selectUser(e: WechatMiniprogram.BaseEvent) {
-        var that = this
-        var uid = e.currentTarget.dataset.val
+        const that = this
+        let uid = e.currentTarget.dataset.val
         ticketService.changeOwner(that.data.ticket.id, uid, () => {
             that.getTicket()
             that.onClose()
@@ -265,16 +265,16 @@ Page({
         })
     },
     totalFn() {
-        var that = this
-        var total = 0
+        const that = this
+        let total = 0
 
-        var totalTicket = 0
+        let totalTicket = 0
         that.data.ticket.matrices.forEach(matrix => {
-            var nb = matrix.nb || 0
+            let nb = matrix.nb || 0
             totalTicket += nb
         });
 
-        var myBoughtTicket = 0
+        let myBoughtTicket = 0
         if (that.data.ticket.listTicket) {
             Object.keys(that.data.ticket.listTicket).forEach((key: string) => {
                 const ticket = that.data.ticket.listTicket![key as keyof typeof that.data.ticket.listTicket];
@@ -285,7 +285,7 @@ Page({
         }
         that.data.ticket.matrices.forEach((matrix, i) => {
             //calculate the total
-            var nb = matrix.nb || 0
+            let nb = matrix.nb || 0
             total += nb * (matrix.price ?? 0)
 
             //set the class for the +
@@ -299,8 +299,8 @@ Page({
         })
     },
     onLoad(options) {
-        var that = this
-        var ticket = <TicketDef>{}
+        const that = this
+        let ticket = <TicketDef>{}
         if (options.id) {
             const idNum = Number(options.id)
             // If id cannot be converted to a positive number, leave empty and handle in getTicket
@@ -347,7 +347,7 @@ Page({
      * 生命周期函数--监听页面显示
      */
     onShow() {
-        // var that = this
+        // const that = this
         // if (!this.data.load) {
         //     that.getTicket()
         // }
@@ -385,7 +385,7 @@ Page({
      * 用户点击右上角分享
      */
     onShareAppMessage() {
-        var api = wx.getStorageSync('api')
+        const api = wx.getStorageSync('api')
         return {
             title: 'Wallet',
             path: '/subpackage/tickets/tickets' + '?api=' + api.api,
@@ -393,7 +393,7 @@ Page({
         }
     },
     onShareTimeline() {
-        var api = wx.getStorageSync('api')
+        const api = wx.getStorageSync('api')
         return {
             title: 'Wallet',
             path: '/subpackage/tickets/tickets' + '?api=' + api.api,

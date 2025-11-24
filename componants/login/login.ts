@@ -36,7 +36,7 @@ Component({
     observers: {
         display(key) {
             if (key) {
-                var that = this
+                const that = this
                 userService.getUser(userData => {
                     if (userData.account == 'blacklisted') {
                         that.setData({
@@ -55,10 +55,10 @@ Component({
     methods: {
         onClose() {
             let app = getApp<IAppOption>()
-            var that = this
+            const that = this
             if (this.data.quit) {
                 wx.removeStorageSync('user')
-                var pages = getCurrentPages()
+                let pages = getCurrentPages()
                 if (pages.length > 1) {
                     wx.navigateBack({
                         delta: 1,
@@ -122,7 +122,7 @@ Component({
         },
         createProfile() {
 
-            var that = this
+            const that = this
             if (that.data.accept == false) {
                 app.showModal({
                     confirmText: 'OK',
@@ -141,11 +141,11 @@ Component({
                     })
                 } else {
                     app.loading()
-                    var user = wx.getStorageSync('user') || null
-                    var code = user ? user.code : null
+                    let user = wx.getStorageSync('user') || null
+                    let code = user ? user.code : null
 
                     wx.setStorageSync('user', null)
-                    var d = <User>{
+                    let d = <User>{
                         name: that.data.nickname,
                         userImg: '',
                         code
@@ -165,7 +165,7 @@ Component({
             })
         },
         onChooseAvatar() {
-            var user = wx.getStorageSync('user') || null
+            let user = wx.getStorageSync('user') || null
             if (user && user.wechatId) {
                 userService.saveAvatar(user.wechatId)
             }
@@ -178,7 +178,7 @@ Component({
     },
     ready() {
         //get the strings
-        var lnList = wx.getStorageSync('ln')
+        let lnList = wx.getStorageSync('ln')
         this.setData({
             lnList
         })

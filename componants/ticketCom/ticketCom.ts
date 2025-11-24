@@ -2,7 +2,7 @@
 // TODO: Add proper TypeScript types
 
 // componants/ticketCom.js
-var user = require('../../services/userService')
+const user = require('../../services/userService')
 
 Component({
     /**
@@ -31,7 +31,7 @@ Component({
      */
     methods: {
         goTicket() {
-            var that = this
+            const that = this
             if (that.data.ticket.id > 0) {
                 getApp<IAppOption>().navigate2({
                     url: '/subpackage/tickets/ticket?id=' + that.data.ticket.id,

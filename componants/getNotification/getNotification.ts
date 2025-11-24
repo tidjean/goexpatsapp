@@ -1,7 +1,6 @@
 // Converted from JS to TS
 // TODO: Add proper TypeScript types
-
-var user = require('../../services/userService')
+const user = require('../../services/userService')
 
 Component({
     /**
@@ -37,9 +36,9 @@ Component({
         notif(e) {
             getApp<IAppOption>().loading(false)
 
-            var that = this
+            const that = this
 
-            var tmplIds = []
+            let tmplIds = []
             if (that.data.review) {
                 tmplIds = [
                     getApp<IAppOption>().globalData.subscription['accept_comment'],
@@ -93,7 +92,7 @@ Component({
         }
     },
     ready() {
-        var that = this
+        const that = this
         user.getUser(userData => {
             that.setData({
                 user: userData

@@ -58,7 +58,7 @@ Component({
             })
         },
         change1(e) {
-            var that = this
+            const that = this
             that.setData({
                 colorData: e.detail.colorData
             })
@@ -66,8 +66,8 @@ Component({
         }
     },
     ready() {
-        var that = this
-        var colorData = that.data.colorData
+        const that = this
+        let colorData = that.data.colorData
         colorData.pickerData.hex = that.data.color
         that.setData({
             colorData

@@ -2,7 +2,7 @@
 // TODO: Add proper TypeScript types
 
 // pages/arts/arts.js
-var articleService = require('../../services/articleService.js')
+let articleService = require('../../services/articleService.js')
 
 Page({
 
@@ -10,7 +10,8 @@ Page({
      * 页面的初始数据
      */
     data: {
-        page: 0,
+        // page is 1-based to match server expectations
+        page: 1,
         arts3: [],
         arts: [],
         tags: [],
@@ -18,46 +19,51 @@ Page({
         api: ''
     },
     changeTag(e) {
-        var value = e.currentTarget.dataset.value
+        let value = e.currentTarget.dataset.value
         this.setData({
             type: value
         })
         this.selectTag()
     },
     selectTag() {
-        var that = this
+        const that = this
         that.data.tags.forEach((tag, i) => {
             that.data.tags[i].checked = (tag.value == that.data.type) ? '1' : '0'
         });
         that.setData({
             tags: that.data.tags,
-            page: 0
+            // reset to first page (1-based)
+            page: 1
         })
         this.getArticles()
     },
     getArticles() {
-        var that = this
+        const that = this
         getApp<IAppOption>().loading()
         getApp<IAppOption>().callApi({
             url: 'articles?type=' + that.data.type + '&page=' + that.data.page,
             success(res) {
                 if (that.data.page == 0) {
-                    var arts3 = [];
-                    var arts = [];
-                    for (var i = 0; i < res.data.obj.length; i++) {
-                        if (i < 3) {
-                            arts3.push(res.data.obj[i])
-                        } else {
-                            arts.push(res.data.obj[i])
-                        }
-                    }
+                    // split first 3 into a featured list and the rest into the main list
+                    const incoming = res.data.obj || [];
+                    const arts3 = incoming.slice(0, 3);
+                    // ensure we don't keep duplicates between arts3 and arts
+                    let arts = incoming.slice(3).filter(item => {
+                        return !arts3.some(a => a.id === item.id);
+                    });
                     that.setData({
                         arts3: arts3,
                         arts: arts
                     })
                 } else {
+                    // concatenate new items but avoid duplicates (by id)
+                    const incoming = res.data.obj || [];
+                    const existingIds = new Set((that.data.arts || []).map(a => a.id));
+                    // also avoid ids already present in arts3
+                    (that.data.arts3 || []).forEach(a => existingIds.add(a.id));
+                    const newItems = incoming.filter(item => !existingIds.has(item.id));
                     that.setData({
-                        arts: that.data.arts.concat(res.data.obj)
+                        arts: (that.data.arts || []).concat(newItems)
                     })
                 }
                 getApp<IAppOption>().loading(false)
@@ -65,9 +71,9 @@ Page({
         })
     },
     onLoad(options) {
-        var that = this
+        const that = this
         getApp<IAppOption>().onLoad()
-        var api = wx.getStorageSync('api')
+        const api = wx.getStorageSync('api')
 
         that.setData({
             type: (typeof options.type == "undefined") ? 'all' : options.type,
@@ -121,7 +127,7 @@ Page({
      * 页面上拉触底事件的处理函数
      */
     onReachBottom() {
-        var that = this
+        const that = this
         that.setData({
             page: that.data.page + 1,
         })
@@ -130,13 +136,13 @@ Page({
     },
 
     shareFn() {
-        var that = this
+        const that = this
 
-        var api = wx.getStorageSync('api')
-        var that = this
-        var path = '/pages/arts/arts?api=' + api.api
-        var title = 'Articles'
-        var imageUrl = ''
+        const api = wx.getStorageSync('api')
+        const that = this
+        const path = '/pages/arts/arts?api=' + api.api
+        const title = 'Articles'
+        const imageUrl = ''
 
 
         if (typeof that.data.shareCard == 'object') {
@@ -159,12 +165,12 @@ Page({
         }
     },
     onShareAppMessage() {
-        var share = this.shareFn()
+        const share = this.shareFn()
         getApp<IAppOption>().logShare(share.path, 0)
         return share
     },
     onShareTimeline() {
-        var share = this.shareFn()
+        const share = this.shareFn()
         getApp<IAppOption>().logShare(share.path, 0)
         return share
     }

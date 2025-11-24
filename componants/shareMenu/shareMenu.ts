@@ -42,7 +42,7 @@ Component({
      */
     methods: {
         closePop() {
-            var that = this
+            const that = this
             that.setData({
                 showShareMenu: false,
                 modalShare: false
@@ -57,7 +57,7 @@ Component({
             })
         },
         getQrcode() {
-            var that = this
+            const that = this
             app.loading()
             app.callApi({
                 url: 'poster/qrcodeLink/',
@@ -74,8 +74,8 @@ Component({
             })
         },
         getLink() {
-            var that = this
-            var path = that.data.card.path
+            const that = this
+            const path = that.data.card.path
             wx.showModal({
                 cancelText: 'Close',
                 confirmText: 'Copy',
@@ -100,9 +100,9 @@ Component({
             })
         },
         // share() {
-        //     var that = this
-        //     var page = getCurrentPages()[getCurrentPages().length - 1]
-        //     var img = ''
+        //     const that = this
+        //     let page = getCurrentPages()[getCurrentPages().length - 1]
+        //     let img = ''
         //     that.data.card.medias.forEach((element: any, i:number) => {
         //         if (element.type == 'photo') {
         //             img = that.data.card.medias[i].src
@@ -125,19 +125,19 @@ Component({
         //     })
         // },
         shareNewImage() {
-            var that = this
+            const that = this
             wx.chooseMedia({
                 count: 1,
                 mediaType: ['image'],
                 sizeType: ['original', 'compressed'],
                 sourceType: ['album'],
                 success: (file) => {
-                    var src = file.tempFiles[0].tempFilePath
+                    const src = file.tempFiles[0].tempFilePath
 
                     mediaService.addOneMedia(0, 0, 'listing', src, 'photo', (res) => {
                         app.loading(false)
-                        var page = getCurrentPages()[getCurrentPages().length - 1]
-                        var img = res.obj.path
+                        let page = getCurrentPages()[getCurrentPages().length - 1]
+                        let img = res.obj.path
 
                         if (that.data.isCard) {
                             page.setData({
@@ -165,7 +165,7 @@ Component({
         }
     },
     ready() {
-        var that = this
+        const that = this
 
         if (that.data.card == null) {
             that.data.card = {
@@ -186,8 +186,8 @@ Component({
 
         if (!that.data.card.isCard) {
             //test if we are in a listing page
-            var pages = getCurrentPages()
-            var route = pages[pages.length - 1].route
+            let pages = getCurrentPages()
+            let route = pages[pages.length - 1].route
 
             if (typeof pages[pages.length - 1].options.id != 'undefined' &&
                 (route.includes('places/place') ||

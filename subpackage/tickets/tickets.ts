@@ -26,7 +26,7 @@ Page({
         ticketService.scan()
     },
     loggin() {
-        var that = this
+        const that = this
         app.loading()
         app.callApi({
             url: 'ticket/all/',
@@ -66,7 +66,7 @@ Page({
         })
     },
     withdraw() {
-        var that = this
+        const that = this
         userService.withdraw(() => {
             userService.getAmountMoney(amount => {
                 that.setData({
@@ -86,7 +86,7 @@ Page({
     onLoad() {
         app.onLoad()
 
-        var that = this
+        const that = this
 
         userService.getUser(function (userData) {
             that.setData({

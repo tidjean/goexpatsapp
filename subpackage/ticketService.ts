@@ -9,7 +9,7 @@ function buy(ticket: object) {
         if (userData.account != 'registered') {
             app.loading(false)
 
-            var page = getCurrentPages()[getCurrentPages().length - 1]
+            let page = getCurrentPages()[getCurrentPages().length - 1]
             page.setData({
                 login: true
             })
@@ -58,17 +58,17 @@ function buy(ticket: object) {
 
 function save(ticket: TicketDef, fnExec = function (_r: any) { }) {
     let app = getApp<IAppOption>()
-    var api = wx.getStorageSync('api')
+    const api = wx.getStorageSync('api')
     app.loading()
     if (ticket.type == 'addpoint') {
         ticket.quantity = -1
     }
 
-    var action = (ticket.id > 0) ? 'edit' : 'add'
+    let action = (ticket.id > 0) ? 'edit' : 'add'
 
     // REST API: POST /api/ticket/ to create, PUT /api/ticket/{id} to update
-    var apiUrl = 'ticket'
-    var httpMethod = 'POST'
+    let apiUrl = 'ticket'
+    let httpMethod = 'POST'
 
     if (action === 'edit') {
         apiUrl = 'ticket/' + ticket.id
@@ -101,7 +101,7 @@ function save(ticket: TicketDef, fnExec = function (_r: any) { }) {
                     name: 'file',
                     success(resP: any) {
                         app.loading(false)
-                        var data = JSON.parse(resP.data)
+                        let data = JSON.parse(resP.data)
                         if (data.success == false) {
                             app.modalError(resP.data.message)
                         } else {
@@ -121,7 +121,7 @@ function get(id: number, fnExec = (_r: any) => { }) {
     let app = getApp<IAppOption>()
 
     app.loading()
-    var url = 'ticket/' + id
+    const url = 'ticket/' + id
     app.callApi({
         url: url,
         success(res: resGoexpatsApi) {
@@ -137,7 +137,7 @@ function get(id: number, fnExec = (_r: any) => { }) {
 
 function edit(ticket: { id: number, image: string, type: string, quantity: number }, fnExec = function (_r: any) { }) {
     let app = getApp<IAppOption>()
-    var api = wx.getStorageSync('api')
+    const api = wx.getStorageSync('api')
     app.loading()
     if (ticket.type == 'addpoint') {
         ticket.quantity = -1
@@ -167,7 +167,7 @@ function edit(ticket: { id: number, image: string, type: string, quantity: numbe
                 name: 'file',
                 success(resP: any) {
                     app.loading(false)
-                    var data = JSON.parse(resP.data)
+                    let data = JSON.parse(resP.data)
                     if (data.success == false) {
                         app.modalError(resP.data.message)
                     } else {
@@ -369,8 +369,8 @@ function scan() {
                 app.modalError('TICKET_SCAN_GOEXPAT_CODE')
             } else {
                 if (res.path.indexOf('&api=') !== -1) {
-                    var pos = res.path.indexOf('&api=')
-                    var api = res.path.substring(pos + 5)
+                    let pos = res.path.indexOf('&api=')
+                    const api = res.path.substring(pos + 5)
                     wx.setStorageSync('redirection', '/' + res.path)
                     app.changeAPI(api)
                 } else {
@@ -418,7 +418,7 @@ function delMatrice(mid: number, fnExec = function () { }) {
 function getUserTickets(id: number, fnExec = (_r: any) => { }) {
     let app = getApp<IAppOption>()
     app.loading()
-    var url = 'ticket/getUserTickets/?id=' + id
+    const url = 'ticket/getUserTickets/?id=' + id
     app.callApi({
         url: url,
         success(res: resGoexpatsApi) {
@@ -434,7 +434,7 @@ function getUserTickets(id: number, fnExec = (_r: any) => { }) {
 
 function deleteFn(id: number, fnExec = () => { }) {
     let app = getApp<IAppOption>()
-    var data = {
+    let data = {
         object: 'ticket',
         action: 'delete',
         extra: '?id=' + id,

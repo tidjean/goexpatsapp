@@ -55,8 +55,8 @@ Page({
         })
     },
     selectStyle(e) {
-        var that = this
-        var style = e.currentTarget.dataset.style
+        const that = this
+        let style = e.currentTarget.dataset.style
         that.setData({
             miniature: style,
             style: e.currentTarget.dataset.style
@@ -79,7 +79,7 @@ Page({
                 })
 
                 //scroll a litllte to the bottom
-                var q = wx.createSelectorQuery().in(that)
+                let q = wx.createSelectorQuery().in(that)
                 q.select('#formMoment').boundingClientRect()
                 q.selectViewport().scrollOffset()
                 q.exec((restRect) => {
@@ -109,9 +109,9 @@ Page({
     },
 
     formSubmit(e) {
-        var that = this
+        const that = this
         getApp<IAppOption>().loading()
-        var data: any = {}
+        let data: any = {}
         data.title = e.detail.value.input1
         data.place = e.detail.value.input4
         data.month = e.detail.value.input5
@@ -152,7 +152,7 @@ Page({
         })
     },
     ShowPermission() {
-        var that = this
+        const that = this
         wx.openSetting({
             complete() {
                 that.setData({
@@ -163,7 +163,7 @@ Page({
     },
     savePicture() {
         getApp<IAppOption>().loading()
-        var that = this
+        const that = this
 
         wx.downloadFile({
             url: that.data.picture1,
@@ -198,7 +198,7 @@ Page({
         })
     },
     openFinal(e) {
-        var urls = [
+        let urls = [
             this.data.qrcode,
             this.data.picture1,
         ]
@@ -209,7 +209,7 @@ Page({
     },
 
     showPicture() {
-        var urls = [
+        let urls = [
             this.data.qrcode
         ]
         wx.previewImage({
@@ -218,14 +218,14 @@ Page({
         })
     },
     openQrcode() {
-        var that = this
+        const that = this
         wx.previewImage({
             current: '', // 当前显示图片的http链接
             urls: [that.data.qrcode]
         })
     },
     openDefaultPoster() {
-        var that = this
+        const that = this
         wx.previewImage({
             current: '', // 当前显示图片的http链接
             urls: [that.data.defaultPoster]
@@ -235,7 +235,7 @@ Page({
      * 生命周期函数--监听页面加载
      */
     onLoad(options) {
-        var that = this
+        const that = this
 
         //set the ratio for the color picker
         wx.getSystemInfo({

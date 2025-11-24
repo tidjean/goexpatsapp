@@ -40,26 +40,26 @@ Page({
 
     },
     change(e: WechatMiniprogram.Input) {
-        var that = this
-        var field = e.currentTarget.dataset.name
-        var value = e.detail.value
-        var a = <any>that.data.a
+        const that = this
+        let field = e.currentTarget.dataset.name
+        let value = e.detail.value
+        let a = <any>that.data.a
         a[field] = value
         that.setData({
             a: that.data.a
         })
     },
     specialSwitch(e: WechatMiniprogram.SwitchChange) {
-        var that = this
-        var value = e.detail.value
+        const that = this
+        let value = e.detail.value
         that.data.a.special = value ? 1 : 0
         that.setData({
             a: that.data.a
         })
     },
     onConfirmCalendar(e: any) {
-        var that = this
-        var a = that.data.a
+        const that = this
+        let a = that.data.a
         const d1 = new Date(e.detail[0])
         const d2 = new Date(e.detail[1])
         const r1 = d1.getFullYear() + "/" + (d1.getMonth() + 1) + "/" + d1.getDate()
@@ -87,7 +87,7 @@ Page({
         })
     },
     openCalendar() {
-        var that = this
+        const that = this
 
         that.setData({
             showCalendar: true,
@@ -95,7 +95,7 @@ Page({
         })
     },
     addPicture() {
-        var that = this
+        const that = this
         app.globalData.isChoosingImage = true
         wx.chooseMedia({
             count: 1,
@@ -104,7 +104,7 @@ Page({
             sourceType: ['album'],
             success(res: WechatMiniprogram.ChooseMediaSuccessCallbackResult) {
                 app.globalData.isChoosingImage = false
-                var check = app.checkImageExtension(res.tempFiles[0].tempFilePath)
+                let check = app.checkImageExtension(res.tempFiles[0].tempFilePath)
                 if (check) {
                     galleryService.previewFile(res.tempFiles[0].tempFilePath, r => {
                         that.data.a.media = r.path
@@ -130,7 +130,7 @@ Page({
     },
 
     addVideo() {
-        var that = this
+        const that = this
         app.globalData.isChoosingImage = true
 
         wx.chooseVideo({
@@ -139,7 +139,7 @@ Page({
             success(res) {
                 app.globalData.isChoosingImage = false
 
-                var check = app.checkVideoExtension(res.tempFilePath)
+                let check = app.checkVideoExtension(res.tempFilePath)
                 if (check) {
                     galleryService.previewFile(res.tempFilePath, r => {
                         that.data.a.media = r.path
@@ -171,7 +171,7 @@ Page({
         })
     },
     searchUser(e: WechatMiniprogram.Input) {
-        var that = this
+        const that = this
         userService.search(e.detail.value, results => {
             that.setData({
                 resultsUser: results
@@ -179,8 +179,8 @@ Page({
         })
     },
     selectUser(e: WechatMiniprogram.Touch) {
-        var that = this
-        var uid = e.currentTarget.dataset.val
+        const that = this
+        let uid = e.currentTarget.dataset.val
         that.data.a.uid = uid
         that.setData({
             a: that.data.a
@@ -193,17 +193,17 @@ Page({
         })
     },
     search(e: WechatMiniprogram.Input) {
-        var that = this
+        const that = this
         listingService.search(e.detail.value, results => {
-            var r = results['places'].concat(results['events'])
+            let r = results['places'].concat(results['events'])
             that.setData({
                 results: r
             })
         })
     },
     selectListing(e: WechatMiniprogram.Touch) {
-        var that = this
-        var item = e.currentTarget.dataset.val
+        const that = this
+        let item = e.currentTarget.dataset.val
         that.data.a.link = item
         that.setData({
             a: that.data.a
@@ -218,9 +218,9 @@ Page({
         })
     },
     confirmAdd() {
-        var that = this
+        const that = this
 
-        var message = ''
+        let message = ''
         if (typeof that.data.a.link == 'undefined' && (typeof that.data.a.article == 'undefined' || that.data.a.article == '') && (typeof that.data.a.appid == 'undefined' || that.data.a.appid == '')) {
             message = "Select a content to link your banner."
         }
@@ -253,7 +253,7 @@ Page({
         })
     },
     checkboxCity(e: WechatMiniprogram.CheckboxGroupChange) {
-        var that = this
+        const that = this
         that.data.a.city = e.detail.value.join(', ')
         that.setData({
             a: that.data.a
@@ -263,7 +263,7 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad(options) {
-        var that = this
+        const that = this
         app.onLoad()
         if (typeof options.lid != 'undefined') {
             listingService.get(parseInt(options.lid), listing => {
@@ -275,7 +275,7 @@ Page({
         }
 
         app.loading()
-        var a = that.data.a
+        let a = that.data.a
         a.package = 1000
 
         // that.setData({
@@ -284,7 +284,7 @@ Page({
         //     }
         // })
         userService.getUser(userData => {
-            var isAdmin = userData.isAdmin
+            let isAdmin = userData.isAdmin
 
             that.setData({
                 a,
@@ -296,7 +296,7 @@ Page({
                 app.loading(false)
             } else {
                 userService.getContent(userData.uid, rEntries => {
-                    var r = rEntries.entries['places'].concat(rEntries.entries['events'])
+                    let r = rEntries.entries['places'].concat(rEntries.entries['events'])
                     if (r.length == 0) {
                         app.modalError("MODAL_NO_CONTENT")
                     }
@@ -307,8 +307,8 @@ Page({
             }
         })
 
-        var that = this
-        var data = {
+        const that = this
+        let data = {
             object: 'content',
             action: 'getCities',
             fnExec: (res: any) => {

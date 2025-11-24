@@ -2,8 +2,8 @@
 // TODO: Add proper TypeScript types
 
 // componants/review.js
-var userService = require('../../services/userService')
-var reviewService = require('../../services/reviewService')
+const userService = require('../../services/userService')
+let reviewService = require('../../services/reviewService')
 
 Component({
     /**
@@ -48,10 +48,10 @@ Component({
      */
     methods: {
         showPicture(e) {
-            var that = this
+            const that = this
             if (!that.data.index) {
-                var index = e.currentTarget.dataset.index
-                var medias = []
+                let index = e.currentTarget.dataset.index
+                let medias = []
 
                 that.data.art.medias.forEach(e => {
                     medias.push({
@@ -115,9 +115,9 @@ Component({
         },
 
         saveReview() {
-            var that = this
-            var comment = this.data.editingComment || this.data.art.comment || ''
-            var rating = this.data.art.rating || 0
+            const that = this
+            let comment = this.data.editingComment || this.data.art.comment || ''
+            let rating = this.data.art.rating || 0
             
             if (!comment || comment.trim() === '') {
                 getApp<IAppOption>().showModal({
@@ -156,9 +156,9 @@ Component({
                         })
 
                         // Trigger parent page refresh if available
-                        var pages = getCurrentPages()
+                        let pages = getCurrentPages()
                         if (pages.length > 0) {
-                            var page = pages[pages.length - 1]
+                            let page = pages[pages.length - 1]
                             if (typeof page.getReview === 'function') {
                                 page.getReview()
                             }
@@ -169,7 +169,7 @@ Component({
         },
 
         delete() {
-            var that = this
+            const that = this
             getApp<IAppOption>().showModal({
                 title: 'MODAL_DELETE',
                 content: 'MODAL_ARE_YOU_SURE',
@@ -180,8 +180,8 @@ Component({
                     if (res.confirm) {
                         // Use reviewService.delete to perform deletion (handles loading and errors)
                         reviewService.delete(that.data.art.id, () => {
-                            var pages = getCurrentPages()
-                            var page = pages[pages.length - 1];
+                            let pages = getCurrentPages()
+                            let page = pages[pages.length - 1];
 
                             // If we're on moderation pages, refresh moderation list.
                             if (page.route.indexOf('moderation') != -1) {
@@ -213,13 +213,13 @@ Component({
             })
         },
         validate() {
-            var that = this
+            const that = this
             getApp<IAppOption>().loading()
             getApp<IAppOption>().callApi({
                 url: 'review/validate/?id=' + that.data.art.id,
                 success(res) {
-                    var pages = getCurrentPages()
-                    var page = pages[pages.length - 1];
+                    let pages = getCurrentPages()
+                    let page = pages[pages.length - 1];
 
                     if (page.route.indexOf('moderation') != -1) {
                         page.getModeration()
@@ -230,8 +230,8 @@ Component({
             })
         },
         share() {
-            var that = this
-            var path = '/pages/page/go?id=' + that.data.art.idListing + '&cardId=' + that.data.art.id + '&api=' + getApp<IAppOption>().getApi()
+            const that = this
+            const path = '/pages/page/go?id=' + that.data.art.idListing + '&cardId=' + that.data.art.id + '&api=' + getApp<IAppOption>().getApi()
             that.data.card.path = path
             that.data.card.title = that.data.art.user.shareName + '\'s review: ' + that.data.art.titleListing
             that.data.card.medias = that.data.art.medias
@@ -241,8 +241,8 @@ Component({
             })
         },
         reply(e) {
-            var that = this
-            var reply = e.detail.value
+            const that = this
+            let reply = e.detail.value
             if (reply == '') {
                 getApp<IAppOption>().showModal({
                     title: "MODAL_ERROR",
@@ -279,9 +279,9 @@ Component({
             }
         },
         deleteReply(e) {
-            var that = this
-            var id = e.currentTarget.dataset.id
-            var index = e.currentTarget.dataset.index
+            const that = this
+            let id = e.currentTarget.dataset.id
+            let index = e.currentTarget.dataset.index
 
             //del from api
             reviewService.deleteReply(id, that.data.art.id)
@@ -293,10 +293,10 @@ Component({
             })
         },
         moderationReply(e) {
-            var id = e.currentTarget.dataset.id
+            let id = e.currentTarget.dataset.id
             reviewService.moderationReply(id, () => {
-                var pages = getCurrentPages()
-                var page = pages[pages.length - 1]
+                let pages = getCurrentPages()
+                let page = pages[pages.length - 1]
                 if (page.route.includes('moderation')) {
                     page.getModeration()
                 } else {
@@ -322,7 +322,7 @@ Component({
     },
 
     ready() {
-        var that = this
+        const that = this
         userService.getUser(function (userData) {
             if (that.data.art && typeof that.data.art === 'object') {
                 that.data.art.isAdmin = userData.isAdmin

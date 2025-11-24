@@ -14,16 +14,16 @@ Page({
         })
     },
     setEvents(events: EventDef[]) {
-        var first: EventDef[] = [];
-        var second: EventDef[] = [];
-        var end = 3;
+        let first: EventDef[] = [];
+        let second: EventDef[] = [];
+        let end = 3;
         if (events.length < 3) {
             end = events.length;
         }
-        for (var i = 0; i < end; i++) {
+        for (let i = 0; i < end; i++) {
             first.push(events[i])
         }
-        for (var j = 3; j < events.length; j++) {
+        for (let j = 3; j < events.length; j++) {
             second.push(events[j])
         }
         this.setData({
@@ -40,7 +40,7 @@ Page({
      * 生命周期函数--监听页面加载
      */
     onLoad() {
-        var that = this
+        const that = this
 
         appInstance.onLoad(true)
 
@@ -54,7 +54,7 @@ Page({
             }
         })
 
-        var api = wx.getStorageSync('api')
+        const api = wx.getStorageSync('api')
         that.setData({
             api: api.name
         })
@@ -106,11 +106,11 @@ Page({
      * 用户点击右上角分享
      */
     shareFn() {
-        var that = this
-        var path = appInstance.getPath()
-        var api = wx.getStorageSync('api')
-        var title = 'Events in ' + api.name
-        var imageUrl = '';
+        const that = this
+        const path = appInstance.getPath()
+        const api = wx.getStorageSync('api')
+        const title = 'Events in ' + api.name
+        const imageUrl = '';
 
         if (that.data.shareCard.title != '') {
             title = that.data.shareCard.title

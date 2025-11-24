@@ -1,7 +1,6 @@
 // Converted from JS to TS
 // TODO: Add proper TypeScript types
-
-var userService = require('../../services/userService')
+const userService = require('../../services/userService')
 
 Component({
     /**
@@ -39,9 +38,9 @@ Component({
      */
     methods: {
         goTo() {
-            var that = this
+            const that = this
 
-            var pages = getCurrentPages()
+            let pages = getCurrentPages()
             // ensure gal is an object before mutation
             const gal: any = (that.data.gal && typeof that.data.gal === 'object') ? that.data.gal : {}
             gal.url = pages[pages.length - 1].route
@@ -53,7 +52,7 @@ Component({
             })
 
             if ((gal as any).appid) {
-                var p: any = {
+                let p: any = {
                     appId: (gal as any).appid,
                 }
                 if ((gal as any).link != '' && (gal as any).link != null) {
@@ -67,7 +66,7 @@ Component({
             }
         },
         changeImg(v) {
-            var that = this
+            const that = this
             // guard in case gal isn't an object yet
             const gal = (that.data.gal && typeof that.data.gal === 'object') ? that.data.gal : {}
             ;(gal as any).media = v
@@ -85,7 +84,7 @@ Component({
             })
         },
         adminGal() {
-            var that = this
+            const that = this
             userService.getUser(userData => {
                 if (userData.isAdmin) {
                     getApp<IAppOption>().navigate2({
@@ -101,10 +100,10 @@ Component({
         },
     },
     ready() {
-        var that = this
+        const that = this
         if (!that.data.exemple) {
-            var pages = getCurrentPages()
-            var url = pages[pages.length - 1].route
+            let pages = getCurrentPages()
+            const url = pages[pages.length - 1].route
 
             getApp<IAppOption>().callApi({
                 url: 'gallery/get/?url=' + url,

@@ -42,8 +42,8 @@ Component({
             })
         },
         showPicuresF(e) {
-            var index = e.currentTarget.dataset.index
-            var urls = []
+            let index = e.currentTarget.dataset.index
+            let urls = []
             this.data.art.medias.forEach(function (e, i) {
                 // http simple, not https
                 urls.push(e)
@@ -55,9 +55,9 @@ Component({
         },
 
         share() {
-            var that = this
-            var path = '/pages/page/go?id=' + that.data.art.id + '&api=' + getApp<IAppOption>().getApi()
-            var card = that.data.card
+            const that = this
+            const path = '/pages/page/go?id=' + that.data.art.id + '&api=' + getApp<IAppOption>().getApi()
+            let card = that.data.card
             card.path = path
             card.title = that.data.art.title
             card.medias = that.data.art.medias

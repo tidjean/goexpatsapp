@@ -79,7 +79,7 @@ Page({
 
 	goFellow() {
 		const app = getApp<IAppOption>();
-		var api = wx.getStorageSync('api')
+		const api = wx.getStorageSync('api')
 		app.navigate2({
 			url: '/pages/page/iframe?url=' + app.globalData.urlApi + 'follow-us-' + api.api
 		})

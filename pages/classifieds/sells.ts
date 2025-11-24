@@ -1,7 +1,7 @@
 // Converted from JS to TS
 // TODO: Add proper TypeScript types
 
-var classifiedService = require('../../services/classifiedService.js')
+let classifiedService = require('../../services/classifiedService.js')
 
 Page({
 
@@ -25,8 +25,8 @@ Page({
         apps: getApp<IAppOption>().globalData.appGoexpats
     },
     showApps() {
-        var that = this
-        var data = {
+        const that = this
+        let data = {
             object: 'content',
             action: 'getCities',
             fnExec: res => {
@@ -43,7 +43,7 @@ Page({
         getApp<IAppOption>().apiCall(data)
     },
     gotoApp(e) {
-        var api = e.currentTarget.dataset.api
+        const api = e.currentTarget.dataset.api
         getApp<IAppOption>().changeAPI(api)
     },
     onClose() {
@@ -52,8 +52,8 @@ Page({
         })
     },
     sort(e) {
-        var that = this
-        var filter = e.currentTarget.dataset.sort
+        const that = this
+        let filter = e.currentTarget.dataset.sort
         if (filter == 'price') {
             switch (that.data.sort) {
                 case 'priceAsc':
@@ -100,15 +100,15 @@ Page({
         })
     },
     getClassified() {
-        var that = this
+        const that = this
         getApp<IAppOption>().loading()
         getApp<IAppOption>().callApi({
             url: "classifieds?page=" + that.data.page + "&type=second-hand-sales&charityOnly=" + that.data.charityOnly + '&sort=' + that.data.sort + '&category=' + that.data.category,
             success(res) {
-                var c3 = [];
-                var call = [];
+                let c3 = [];
+                let call = [];
                 if (that.data.page == 0) {
-                    for (var i = 0; i < res.data.obj.length; i++) {
+                    for (let i = 0; i < res.data.obj.length; i++) {
                         if (i < 6) {
                             c3.push(res.data.obj[i])
                         } else {
@@ -140,8 +140,8 @@ Page({
      * 生命周期函数--监听页面加载
      */
     onLoad(options) {
-        var that = this
-        var api = wx.getStorageSync('api')
+        const that = this
+        const api = wx.getStorageSync('api')
 
         getApp<IAppOption>().onLoad()
 
@@ -202,7 +202,7 @@ Page({
      * Pagination
      */
     onReachBottom() {
-        var that = this
+        const that = this
         if (that.data.moreProduct) {
             that.getClassified()
         }
@@ -212,7 +212,7 @@ Page({
      * 用户点击右上角分享
      */
     onShareAppMessage() {
-        var path = getApp<IAppOption>().getPath()
+        const path = getApp<IAppOption>().getPath()
 
         //log the share
         getApp<IAppOption>().logShare(path, 0)
@@ -223,7 +223,7 @@ Page({
         }
     },
     onShareTimeline() {
-        var path = getApp<IAppOption>().getPath()
+        const path = getApp<IAppOption>().getPath()
 
         //log the share
         getApp<IAppOption>().logShare(path, 1)

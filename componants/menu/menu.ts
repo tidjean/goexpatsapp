@@ -60,7 +60,7 @@ Component({
      */
     methods: { // Inside All the methods
         goGroup() {
-            var api = wx.getStorageSync('api')
+            const api = wx.getStorageSync('api')
             wx.redirectTo({
                 url: '/pages/page/iframe?url=' + encodeURIComponent(app.globalData.urlApi + '/wechat-groups-' + api.api),
             })
@@ -125,7 +125,7 @@ Component({
             })
         },
         goMyaccount() {
-            var that = this
+            const that = this
             userService.getUser(userData => {
                 if (userData.account == 'registered') {
                     that.setData({
@@ -139,7 +139,7 @@ Component({
             })
         },
         refreshAccount() {
-            var that = this
+            const that = this
 
             that.setData({
                 userLoading: true
@@ -176,14 +176,14 @@ Component({
             })
         },
         slide(e: WechatMiniprogram.TouchEvent) {
-            var that = this
+            const that = this
             if (!that.data.animeTop) {
                 if (that.data.lastTouch == 0) {
                     that.setData({
                         lastTouch: e.touches[0].clientY
                     })
                 } else {
-                    var diffY = this.data.offset - (this.data.lastTouch - e.touches[0].clientY)
+                    let diffY = this.data.offset - (this.data.lastTouch - e.touches[0].clientY)
                     if (diffY <= that.data.height && diffY >= that.data.height - 155) {
 
                         this.setData({
@@ -202,8 +202,8 @@ Component({
             }
         },
         scrollToTop() {
-            var that = this
-            var a = wx.createAnimation({
+            const that = this
+            let a = wx.createAnimation({
                 duration: 400,
                 timingFunction: 'ease-in-out',
                 delay: 0,
@@ -215,8 +215,8 @@ Component({
             })
         },
         scrollToBottom() {
-            var that = this
-            var a = wx.createAnimation({
+            const that = this
+            let a = wx.createAnimation({
                 duration: 400,
                 timingFunction: 'ease-in-out',
                 delay: 0,
@@ -252,7 +252,7 @@ Component({
             })
         },
         clearCache() {
-            var data = {
+            let data = {
                 object: 'content',
                 action: 'clear_cache',
                 fnExec() {
@@ -284,12 +284,12 @@ Component({
     },
 
     ready() {
-        var that = this
+        const that = this
 
         if (typeof that.data.ln === 'object') {
             Object.entries(that.data.ln).map(item => {
                 l._t(item[1] as string, r => {
-                    var ln: { [key: string]: any } = that.data.ln
+                    let ln: { [key: string]: any } = that.data.ln
                     ln[item[0]] = r
                     this.setData({
                         ln
@@ -313,16 +313,16 @@ Component({
         app.ln('COMMON_OK', () => {
             wx.getSystemInfo({
                 success(res) {
-                    var q = wx.createSelectorQuery().in(that)
+                    let q = wx.createSelectorQuery().in(that)
                     q.select('#fixBMenu').boundingClientRect().in(that)
                     q.exec((restRect) => {
                         if (restRect.length > 0 && restRect[0] != null) {
-                            var h1 = restRect[0].height
-                            var q = wx.createSelectorQuery().in(that)
+                            let h1 = restRect[0].height
+                            let q = wx.createSelectorQuery().in(that)
                             q.select('#mainmenu').boundingClientRect()
                             q.select('#submenu').boundingClientRect()
                             q.exec((restRect) => {
-                                var diff = restRect[0].height + h1
+                                let diff = restRect[0].height + h1
                                 that.setData({
                                     offset: res.windowHeight - diff,
                                     height: res.windowHeight - diff,
@@ -336,7 +336,7 @@ Component({
             })
 
             userService.userGetNbNotification(function (nb: any) {
-                var moderation: { db: string, nb: number }[] = [];
+                let moderation: { db: string, nb: number }[] = [];
                 if (nb.moderation && typeof nb.moderation == 'object') {
                     Object.keys(nb.moderation).map(key => {
                         moderation.push({
@@ -357,8 +357,8 @@ Component({
                     moderation
                 })
 
-                var pages = getCurrentPages()
-                var page = pages[pages.length - 1]
+                let pages = getCurrentPages()
+                let page = pages[pages.length - 1]
                 if (page.route == 'pages/index/index') {
                     page.setData({
                         nbTickets: nb.tickets || 0
@@ -368,7 +368,7 @@ Component({
         })
 
         //animation loading account menu
-        var a = wx.createAnimation({
+        let a = wx.createAnimation({
             duration: 4000,
             timingFunction: 'ease-in-out',
             delay: 0,

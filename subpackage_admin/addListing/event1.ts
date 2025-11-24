@@ -1,7 +1,6 @@
 // Converted from JS to TS
 // TODO: Add proper TypeScript types
-
-var listingService = require('../../services/listingService.js')
+const listingService = require('../../services/listingService.js')
 
 Page({
 
@@ -20,7 +19,7 @@ Page({
     },
 
     inputChange(e) {
-        var s = wx.getStorageSync('dataPost')
+        let s = wx.getStorageSync('dataPost')
         s[e.currentTarget.dataset.name] = e.detail.value
         wx.setStorageSync('dataPost', s)
         
@@ -37,7 +36,7 @@ Page({
         this.setData({
             showButton: false
         })
-        var tmplIds = [getApp<IAppOption>().globalData.subscription['accept'],
+        let tmplIds = [getApp<IAppOption>().globalData.subscription['accept'],
         getApp<IAppOption>().globalData.subscription['reject'],
         getApp<IAppOption>().globalData.subscription['message']
         ]
@@ -45,7 +44,7 @@ Page({
         wx.requestSubscribeMessage({
             tmplIds,
             complete() {
-                var s = wx.getStorageSync('dataPost')
+                let s = wx.getStorageSync('dataPost')
                 const addPlace = wx.getStorageSync('addPlace')
 
                 // Use unified listingService.save() and navigate using returned id
@@ -74,11 +73,11 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad() {
-        var that = this
+        const that = this
 
         getApp<IAppOption>().onLoad()
 
-        var s = wx.getStorageSync('dataPost')
+        let s = wx.getStorageSync('dataPost')
         this.setData({
             s
         })

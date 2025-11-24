@@ -12177,7 +12177,7 @@ wx.getStorage({
 *
 * ```js
 try {
-  var value = wx.getStorageSync('key')
+  let value = wx.getStorageSync('key')
   if (value) {
     // Do something with return value
   }
@@ -13058,7 +13058,7 @@ wx.getBluetoothAdapterState({
 * ```js
 // ArrayBuffer转16进度字符串示例
 function ab2hex(buffer) {
-  var hexArr = Array.prototype.map.call(
+  let hexArr = Array.prototype.map.call(
     new Uint8Array(buffer),
     function(bit) {
       return ('00' + bit.toString(16)).slice(-2)
@@ -13508,7 +13508,7 @@ wx.getStorage({
 *
 * ```js
 try {
-  var value = wx.getStorageSync('key')
+  let value = wx.getStorageSync('key')
   if (value) {
     // Do something with return value
   }
@@ -13630,13 +13630,13 @@ wx.getSystemInfoAsync({
 // 必须是在用户已经授权的情况下调用
 wx.getUserInfo({
   success: function(res) {
-    var userInfo = res.userInfo
-    var nickName = userInfo.nickName
-    var avatarUrl = userInfo.avatarUrl
-    var gender = userInfo.gender //性别 0：未知、1：男、2：女
-    var province = userInfo.province
-    var city = userInfo.city
-    var country = userInfo.country
+    let userInfo = res.userInfo
+    let nickName = userInfo.nickName
+    let avatarUrl = userInfo.avatarUrl
+    let gender = userInfo.gender //性别 0：未知、1：男、2：女
+    let province = userInfo.province
+    let city = userInfo.city
+    let country = userInfo.country
   }
 })
 ```
@@ -14692,7 +14692,7 @@ wx.onBluetoothAdapterStateChange(function (res) {
 * ```js
 // ArrayBuffer转16进度字符串示例
 function ab2hex(buffer) {
-  var hexArr = Array.prototype.map.call(
+  let hexArr = Array.prototype.map.call(
     new Uint8Array(buffer),
     function(bit) {
       return ('00' + bit.toString(16)).slice(-2)
@@ -14701,7 +14701,7 @@ function ab2hex(buffer) {
   return hexArr.join('');
 }
 wx.onBluetoothDeviceFound(function(res) {
-  var devices = res.devices;
+  let devices = res.devices;
   console.log('new device list has founded')
   console.dir(devices)
   console.log(ab2hex(devices[0].advertisData))

@@ -1,8 +1,7 @@
 // Converted from JS to TS
 // TODO: Add proper TypeScript types
-
-var user = require('../../services/userService')
-var listingService = require('../../services/listingService.js')
+const user = require('../../services/userService')
+const listingService = require('../../services/listingService.js')
 
 Page({
 
@@ -21,7 +20,7 @@ Page({
         type: 'classified' // Default type
     },
     inputChange(e) {
-        var s = wx.getStorageSync('dataPost')
+        let s = wx.getStorageSync('dataPost')
         s[e.currentTarget.dataset.name] = e.detail.value
         wx.setStorageSync('dataPost', s)
     },
@@ -29,7 +28,7 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad(options) {
-        var that = this
+        const that = this
 
         getApp<IAppOption>().onLoad()
 
@@ -39,7 +38,7 @@ Page({
             type: type
         })
 
-        var s = wx.getStorageSync('dataPost')
+        let s = wx.getStorageSync('dataPost')
         getApp<IAppOption>().loading()
         if (typeof s.contactInfoDl == 'undefined' && typeof s.id == 'undefined') {
             user.getCOntactClassfied(ret => {
@@ -60,13 +59,13 @@ Page({
 
     submit(e) {
         getApp<IAppOption>().loading()
-        var that = this
+        const that = this
         that.setData({
             showButton: false
         })
 
         // Assurer que le type est défini dans les données avant sauvegarde
-        var s = wx.getStorageSync('dataPost')
+        let s = wx.getStorageSync('dataPost')
         s.type = that.data.type
         wx.setStorageSync('dataPost', s)
 

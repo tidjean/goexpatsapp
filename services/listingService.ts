@@ -41,7 +41,7 @@ function claim(lid: number, text: string) {
                 app.loading(false)
 
                 if (res.data.success) {
-                    var tmplIds = [
+                    let tmplIds = [
                         app.globalData.subscription['accept'],
                         app.globalData.subscription['reject'],
                     ]

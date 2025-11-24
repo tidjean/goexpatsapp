@@ -57,10 +57,10 @@ Page({
         wx.setStorageSync('dataPost', this.data.s);
     },
     formSubmit(e: WechatMiniprogram.FormSubmit) {
-        var that = this
+        const that = this
         // Synchroniser avec le storage avant validation car on peut naviguer
         this.syncToStorage()
-        var s = this.data.s
+        let s = this.data.s
         let type = that.data.type
         if ((typeof s.title == 'undefined' || s.title == '') && type != 'article') {
             app.modalError("ADDLISTING_ADD_TITLE")
@@ -197,7 +197,7 @@ Page({
     //add picture to the librairie
     addMedia() {
 
-        var that = this
+        const that = this
         app.globalData.isChoosingImage = true
         wx.chooseMedia({
             count: 9 - that.data.medias.length,
@@ -207,14 +207,14 @@ Page({
             success(res) {
                 app.globalData.isChoosingImage = false
                 res.tempFiles.forEach((file: any) => {
-                    var media = {
+                    let media = {
                         type: res.type,
                         src: file.tempFilePath
                     } as never;
                     that.data.medias.push(media);
                 });
-                // for (var i = 0; i < res.tempFilePaths.length; i++) {
-                //     var check = app.checkImageExtension(res.tempFilePaths[i])
+                // for (let i = 0; i < res.tempFilePaths.length; i++) {
+                //     let check = app.checkImageExtension(res.tempFilePaths[i])
                 //     if (check) {
                 //     } else {
                 //         app.modalError("ADDLISTING_SELECT_IMAGE")
@@ -228,8 +228,8 @@ Page({
         })
     },
     DelImg(e: WechatMiniprogram.BaseEvent) {
-        var that = this
-        var tmp = that.data.medias;
+        const that = this
+        const tmp = that.data.medias;
         tmp.splice(e.currentTarget.dataset.i, 1)
         that.setData({
             medias: tmp
@@ -237,7 +237,7 @@ Page({
         wx.setStorageSync('medias', that.data.medias)
     },
     ViewImage(e: WechatMiniprogram.BaseEvent) {
-        var that = this
+        const that = this
         wx.previewImage({
             current: that.data.medias[e.currentTarget.dataset.i],
             urls: that.data.medias,
@@ -291,7 +291,7 @@ Page({
     },
     getCategoryName(val: string) {
         classifiedService.getCategories(categories => {
-            for (var i = 0; i < categories.length; i++) {
+            for (let i = 0; i < categories.length; i++) {
                 if (categories[i].value == val) {
                     this.setData({
                         catName: categories[i].text
@@ -352,7 +352,7 @@ Page({
         }
     },
     onSwap() {
-        var s = wx.getStorageSync('dataPost')
+        let s = wx.getStorageSync('dataPost')
 
         if (s.swap.activated) {
             classifiedService.getCategories(categories => {
@@ -367,7 +367,7 @@ Page({
         }
     },
     onChangeSwap(e: WechatMiniprogram.SwitchChange) {
-        var s = wx.getStorageSync('dataPost')
+        let s = wx.getStorageSync('dataPost')
 
         if (typeof s.swap == 'undefined') {
             s.swap = {
@@ -395,8 +395,8 @@ Page({
         }
     },
     selectSwapCategory(e: WechatMiniprogram.CheckboxGroupChange) {
-        var s = wx.getStorageSync('dataPost')
-        var index = s.swap.cids.indexOf(e.detail.value)
+        let s = wx.getStorageSync('dataPost')
+        let index = s.swap.cids.indexOf(e.detail.value)
         if (typeof s.swap.cids != 'object') {
             s.swap.cids = []
         }
@@ -422,13 +422,13 @@ Page({
         })
     },
     showClassifiedTypes() {
-        var that = this
+        const that = this
         app.loading()
         classifiedService.getClassifiedType(types => {
-            var s = wx.getStorageSync('dataPost')
+            let s = wx.getStorageSync('dataPost')
 
             if (typeof s.jr_typeclas != 'undefined' && s.jr_typeclas !== '') {
-                for (var i = 0; i < types.length; i++) {
+                for (let i = 0; i < types.length; i++) {
                     if (s.jr_typeclas === types[i].value) {
                         types[i].checked = true
                     }
@@ -442,11 +442,11 @@ Page({
         })
     },
     classifiedRadioChange(e: any) {
-        var that = this
-        var s = wx.getStorageSync('dataPost')
+        const that = this
+        let s = wx.getStorageSync('dataPost')
         
         // Handle both RadioGroupChange and component change events
-        var value = e.detail.value;
+        let value = e.detail.value;
         if (e.detail.field === 'jr_typeclas') {
             // Component change event
             value = e.detail.value;
@@ -458,7 +458,7 @@ Page({
         }
         wx.setStorageSync('dataPost', s)
 
-        var typeclass = ''
+        let typeclass = ''
         classifiedService.getClassifiedType(types => {
             types.forEach((e: any) => {
                 if (e.value == s.jr_typeclas) {
@@ -474,21 +474,21 @@ Page({
         })
     },
     goTAndC() {
-        var urlApi = app.globalData.urlApi
+        let urlApi = app.globalData.urlApi
         app.navigate2({
             url: '/pages/page/iframe?url=' + urlApi + '/terms-and-conditions',
         })
 
     },
     readmoreCharity(e: WechatMiniprogram.BaseEvent) {
-        var url = e.currentTarget.dataset.url
-        var urlApi = app.globalData.urlApi
+        const url = e.currentTarget.dataset.url
+        let urlApi = app.globalData.urlApi
         app.navigate2({
             url: '/pages/page/iframe?url=' + urlApi + '/' + url,
         })
     },
     recommandCharity() {
-        var urlApi = app.globalData.urlApi
+        let urlApi = app.globalData.urlApi
         app.navigate2({
             url: '/pages/page/iframe?url=' + urlApi + '/introduce-charity',
         })
@@ -499,8 +499,8 @@ Page({
      */
   
     selectTag(e: WechatMiniprogram.BaseEvent) {
-        var i = e.currentTarget.dataset.vindex
-        var that = this
+        let i = e.currentTarget.dataset.vindex
+        const that = this
         if (typeof that.data.subTags[i].checked == 'undefined') {
             that.data.subTags[i].checked = true
         } else {
@@ -510,13 +510,13 @@ Page({
             subTags: that.data.subTags
         })
 
-        var subtags = []
-        for (var j = 0; j < that.data.subTags.length; j++) {
+        let subtags = []
+        for (let j = 0; j < that.data.subTags.length; j++) {
             if (typeof that.data.subTags[i].checked != 'undefined' && that.data.subTags[j].checked) {
                 subtags.push(that.data.subTags[j].value)
             }
         }
-        var s = wx.getStorageSync('dataPost')
+        let s = wx.getStorageSync('dataPost')
         s.jr_keywords = subtags
         wx.setStorageSync('dataPost', s)
         that.setData({
@@ -524,10 +524,10 @@ Page({
         })
     },
     locationSwitch(e: WechatMiniprogram.SwitchChange) {
-        var that = this
-        var value = e.detail.value
-        var key = e.currentTarget.dataset.location
-        var s = wx.getStorageSync('dataPost')
+        const that = this
+        let value = e.detail.value
+        let key = e.currentTarget.dataset.location
+        let s = wx.getStorageSync('dataPost')
 
         if (typeof s.location_store == 'undefined') {
             s.location_store = [key]
@@ -546,10 +546,10 @@ Page({
         if (key == 'physical-store') {
             userService.getUser(function (user) {
                 if (typeof that.data.map == 'undefined' || typeof that.data.map.lat == 'undefined' || typeof that.data.map.long == 'undefined') {
-                    var lat
-                    var long
+                    let lat
+                    let long
                     if (user.location.jr_latitude === 0 && user.location.jr_longitude === 0 || 1) {
-                        var api = wx.getStorageSync('api')
+                        const api = wx.getStorageSync('api')
                         lat = api.latitude || 39.9042  // Default to Beijing if API lat is invalid
                         long = api.longitude || 116.4074  // Default to Beijing if API long is invalid
                     } else {
@@ -579,8 +579,8 @@ Page({
         }
     },
     mapChange(e: WechatMiniprogram.CustomEvent) {
-        var that = this
-        var s = wx.getStorageSync('dataPost')
+        const that = this
+        let s = wx.getStorageSync('dataPost')
 
         // Ensure map data is valid before proceeding
         if (!that.data.map || typeof that.data.map.lat === 'undefined' || typeof that.data.map.long === 'undefined') {
@@ -588,7 +588,7 @@ Page({
             return;
         }
 
-        var ctx = wx.createMapContext('map')
+        let ctx = wx.createMapContext('map')
         if (e.type == 'end' && (that.data.showMap || that.data.showPinModal)) {
             ctx.getCenterLocation({
                 success(loc) {
@@ -614,8 +614,8 @@ Page({
     },
 
     getAddressFromPin() {
-        var that = this
-        var s = wx.getStorageSync('dataPost')
+        const that = this
+        let s = wx.getStorageSync('dataPost')
         placeService.getAddressFromGeo(s.location, (_r: any) => {
             app.ln('ADDLISTING_OVERRIDE_ADDRESS', str => {
                 if (typeof s.jr_localaddress != 'undefined' && s.jr_localaddress != '') {
@@ -955,9 +955,9 @@ Page({
 
     //EVENT
     onConfirmCalendar(e: any) {
-        var that = this
-        var date = e.detail
-        var s = that.data.s as EventDef
+        const that = this
+        let date = e.detail
+        let s = that.data.s as EventDef
 
         function parseDate(d: any) {
             const d1 = new Date(d)
@@ -978,7 +978,7 @@ Page({
                     })
                     return
                 } else {
-                    var dates: string[] = []
+                    let dates: string[] = []
                     date.forEach((element: any) => {
                         dates.push(parseDate(element))
                     });
@@ -1008,7 +1008,7 @@ Page({
                     })
                     return
                 } else {
-                    var dates: string[] = []
+                    let dates: string[] = []
                     date.forEach((element: any) => {
                         dates.push(parseDate(element))
                     })
@@ -1024,38 +1024,38 @@ Page({
         wx.setStorageSync('dataPost', s)
     },
     openCalendar() {
-        var that = this
-        var defaultDate: Array<number> | number;
-        var s = that.data.s as EventDef
+        const that = this
+        let defaultDate: Array<number> | number;
+        let s = that.data.s as EventDef
         app.loading()
         if (s.jr_eventday) {
             defaultDate = []
-            var d1 = new Date(s.jr_eventday.replace(/\-/g, '/'))
+            let d1 = new Date(s.jr_eventday.replace(/\-/g, '/'))
 
             if (s.jr_multidayevent == 'single') {
                 defaultDate = [d1.getTime()]
             } else if (s.jr_multidayevent == 'multiple') {
                 defaultDate.push(d1.getTime())
                 if (s.jr_day2) {
-                    var d2 = new Date(s.jr_day2.replace(/\-/g, '/'))
+                    let d2 = new Date(s.jr_day2.replace(/\-/g, '/'))
                     defaultDate.push(d2.getTime())
                 }
                 if (s.jr_day3) {
-                    var d3 = new Date(s.jr_day3.replace(/\-/g, '/'))
+                    let d3 = new Date(s.jr_day3.replace(/\-/g, '/'))
                     defaultDate.push(d3.getTime())
                 }
             } else if (s.jr_multidayevent == 'range') {
                 defaultDate.push(d1.getTime())
                 if (s.jr_repeatingdays) {
-                    var d4 = new Date(s.jr_repeatingdays.replace(/\-/g, '/'))
+                    let d4 = new Date(s.jr_repeatingdays.replace(/\-/g, '/'))
                     defaultDate.push(d4.getTime())
                 } else {
-                    var d4 = new Date()
+                    let d4 = new Date()
                     defaultDate.push(d4.getTime())
                 }
             }
         } else {
-            var d = new Date()
+            let d = new Date()
             if (s.jr_multidayevent == 'single') {
                 defaultDate = [d.getTime()]
             } else {
@@ -1079,7 +1079,7 @@ Page({
         this.onClose()
     },
     editWechatAd(e: WechatMiniprogram.Input) {
-        var s = wx.getStorageSync('dataPost')
+        let s = wx.getStorageSync('dataPost')
         s.readmoreWechat = e.detail.value
         this.setData({
             s
@@ -1087,8 +1087,8 @@ Page({
         wx.setStorageSync('dataPost', s)
     },
     getWechatAd() {
-        var that = this
-        var s: ArticleDef = wx.getStorageSync('dataPost') || {} as ArticleDef;
+        const that = this
+        let s: ArticleDef = wx.getStorageSync('dataPost') || {} as ArticleDef;
         listingService.getReference((that.data.s as ArticleDef).readmoreWechat, (data: any) => {
             s.title = data.title
             s.introtext = data.introtext
@@ -1119,7 +1119,7 @@ Page({
     //get the reference for an article
     editReference(e: any) {
 
-        var s = wx.getStorageSync('dataPost')
+        let s = wx.getStorageSync('dataPost')
         s.reference = e.detail.value
         this.setData({
             s
@@ -1127,8 +1127,8 @@ Page({
         wx.setStorageSync('dataPost', s)
     },
     getReference() {
-        var that = this
-        var s = wx.getStorageSync('dataPost') as ArticleDef
+        const that = this
+        let s = wx.getStorageSync('dataPost') as ArticleDef
 
         listingService.getReference((that.data.s as ArticleDef).reference, (data: any) => {
             s.title = data.title
@@ -1158,7 +1158,7 @@ Page({
         })
     },
     tagsArtcileRadioChange(e: WechatMiniprogram.RadioGroupChange) {
-        var s = wx.getStorageSync('dataPost')
+        let s = wx.getStorageSync('dataPost')
 
         s.tag = e.detail.value
         this.setData({
@@ -1167,9 +1167,9 @@ Page({
         wx.setStorageSync('dataPost', s)
     },
     pin() {
-        var that = this
+        const that = this
         that.onClose()
-        var s = wx.getStorageSync('dataPost')
+        let s = wx.getStorageSync('dataPost')
         // s.ref = {
         //     id: null,
         //     title: that.data.s.jr_localaddress
@@ -1191,10 +1191,10 @@ Page({
         } else {
             userService.getUser(function (user) {
                 if (typeof that.data.map == 'undefined' || typeof that.data.map.lat == 'undefined' || typeof that.data.map.long == 'undefined') {
-                    var lat
-                    var long
+                    let lat
+                    let long
                     if (typeof user.location == 'undefined' || user.location.errMsg != 'getLocation:ok') {
-                        var api = wx.getStorageSync('api')
+                        const api = wx.getStorageSync('api')
                         lat = api.latitude || 39.9042  // Default to Beijing if API lat is invalid
                         long = api.longitude || 116.4074  // Default to Beijing if API long is invalid
                     } else {
@@ -1226,13 +1226,13 @@ Page({
         })
     },
     onLoad(options) {
-        var that = this
-        var api = wx.getStorageSync('api')
+        const that = this
+        const api = wx.getStorageSync('api')
         app.onLoad()
 
         userService.getUser(function (user) {
-            var lat
-            var long
+            let lat
+            let long
             that.setData({
                 type: options.type || '', // Allow empty type for category selection
                 user: user
@@ -1266,7 +1266,7 @@ Page({
                         url: url,
                         success: (res: resGoexpatsApi) => {
                             if (res.data.success == true) {
-                                var s = res.data.obj
+                                let s = res.data.obj
                                 if (!s.id && options.id) s.id = Number(options.id)
                                 
                                 // Set type from response or from options
@@ -1282,7 +1282,7 @@ Page({
                                 wx.setStorageSync('dataPost', s)
 
                                 if (that.data.type == 'classified') {
-                                    var typeclass = ''
+                                    let typeclass = ''
                                     classifiedService.getClassifiedType(types => {
                                         types.forEach((e: any) => {
                                             if (e.value == s.jr_typeclas) {
@@ -1306,12 +1306,12 @@ Page({
                                     //     wx.setStorageSync('dataPost', s)
                                     // }
                                     placeService.getTags(tags => {
-                                        var s = wx.getStorageSync('dataPost')
+                                        let s = wx.getStorageSync('dataPost')
 
                                         that.setData({
                                             mainTags: tags
                                         })
-                                        for (var i = 0; i < tags.length; i++) {
+                                        for (let i = 0; i < tags.length; i++) {
                                             if (Array.isArray(s.tags) && s.tags.find((t: any) => t.value === tags[i].value)) {
                                                 s.jr_businesstype = tags[i].value
                                                 that.setData({
@@ -1321,7 +1321,7 @@ Page({
                                             }
                                         }
                                         s.jr_keywords = []
-                                        for (var j = 0; j < that.data.subTags.length; j++) {
+                                        for (let j = 0; j < that.data.subTags.length; j++) {
                                             if (Array.isArray(s.tags) && s.tags.find((t: any) => t.value === that.data.subTags[j].value)) {
                                                 that.data.subTags[j].checked = true
                                                 s.jr_keywords.push(that.data.subTags[j].value)
@@ -1334,8 +1334,8 @@ Page({
                                     })
 
                                     if (s.location_store && typeof s.location_store.includes === 'function' && s.location_store.includes('physical-store')) {
-                                        var lat = (typeof s.jr_latitude === 'number' && !isNaN(s.jr_latitude)) ? s.jr_latitude : parseFloat(s.jr_latitude);
-                                        var long = (typeof s.jr_longitude === 'number' && !isNaN(s.jr_longitude)) ? s.jr_longitude : parseFloat(s.jr_longitude);
+                                        let lat = (typeof s.jr_latitude === 'number' && !isNaN(s.jr_latitude)) ? s.jr_latitude : parseFloat(s.jr_latitude);
+                                        let long = (typeof s.jr_longitude === 'number' && !isNaN(s.jr_longitude)) ? s.jr_longitude : parseFloat(s.jr_longitude);
                                         that.setData({
                                             physicalStore: true,
                                             showMap: true,
@@ -1383,7 +1383,7 @@ Page({
                         }
                     })
 
-                    var s: EventDef | PlaceDef | ClassifiedDef | ReviewDef | ArticleDef;
+                    let s: EventDef | PlaceDef | ClassifiedDef | ReviewDef | ArticleDef;
                     let fields = <Object>[]
                     switch (options.type) {
                         case 'place':
@@ -1707,7 +1707,7 @@ Page({
      * 用户点击右上角分享
      */
     onShareAppMessage() {
-        var path = app.getPath()
+        const path = app.getPath()
         //log the share
         app.logShare(path, 0)
 
@@ -1716,7 +1716,7 @@ Page({
         }
     },
     onShareTimeline() {
-        var path = app.getPath()
+        const path = app.getPath()
         //log the share
         app.logShare(path, 1)
 

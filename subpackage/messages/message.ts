@@ -1,9 +1,9 @@
 // Converted from JS to TS
 // TODO: Add proper TypeScript types
 
-var messageService = require('../../services/messageService.js')
-var listingService = require('../../services/listingService.js')
-var user = require('../../services/userService')
+let messageService = require('../../services/messageService.js')
+const listingService = require('../../services/listingService.js')
+const user = require('../../services/userService')
 const languageServiceMsg = require('../../services/languageService.js')
 import { normalizeMediaUrl } from '../../utils/media'
 
@@ -29,9 +29,9 @@ Page({
         })
     },
     send() {
-        var that = this
-        var message = this.data.message
-        var uid = this.data.uid
+        const that = this
+        let message = this.data.message
+        let uid = this.data.uid
 
         wx.showNavigationBarLoading({})
 
@@ -96,7 +96,7 @@ Page({
         })
     },
     sendMike() {
-        var that = this
+        const that = this
         that.setData({
             message: "#mike"
         })
@@ -123,9 +123,9 @@ Page({
         })
     },
     search(e) {
-        var that = this
+        const that = this
         listingService.search(e.detail.value, results => {
-            var r = results['places'].concat(results['events']).concat(results['classifieds']).concat(results['articles'])
+            let r = results['places'].concat(results['events']).concat(results['classifieds']).concat(results['articles'])
             that.setData({
                 results: r,
                 query: e.detail.value
@@ -133,8 +133,8 @@ Page({
         })
     },
     selectListing(e) {
-        var that = this
-        var item = e.currentTarget.dataset.val
+        const that = this
+        let item = e.currentTarget.dataset.val
         that.setData({
             message: "#share-" + item.id,
             displayShare: false
@@ -142,7 +142,7 @@ Page({
         that.send()
     },
     goShare(e) {
-        var lid = e.currentTarget.dataset.id
+        let lid = e.currentTarget.dataset.id
         getApp<IAppOption>().navigate2({
             url: "/pages/page/go?id=" + lid
         })
@@ -151,7 +151,7 @@ Page({
      * Lifecycle function--Called when page load
      */
     onLoad(options) {
-        var that = this
+        const that = this
 
         wx.hideShareMenu({})
 

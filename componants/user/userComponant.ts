@@ -1,7 +1,6 @@
 // Converted from JS to TS
 // TODO: Add proper TypeScript types
-
-var user = require('../../services/userService')
+const user = require('../../services/userService')
 
 Component({
     /**
@@ -32,13 +31,13 @@ Component({
      */
     methods: {
         showModal() {
-            var that = this
+            const that = this
             if (this.data.user && this.data.user.uid > 1) {
                 this.setData({
                     modalUser: true
                 })
             }
-            var q = wx.createSelectorQuery().in(that)
+            let q = wx.createSelectorQuery().in(that)
             q.select('#dialog-' + (this.data.user?.uid || '0')).boundingClientRect()
             q.exec((restRect) => {
                 if (Array.isArray(restRect) && restRect.length > 0 && restRect[0] != null) {
@@ -54,9 +53,9 @@ Component({
             })
         },
         talk() {
-            var that = this
+            const that = this
             user.getUser(userData => {
-                var logged = (userData.account == 'registered') ? true : false
+                let logged = (userData.account == 'registered') ? true : false
                 if (logged) {
                     getApp<IAppOption>().navigate2({
                         url: '/subpackage/messages/message?uid=' + (that.data.user?.uid || '')
@@ -69,7 +68,7 @@ Component({
             })
         },
         shop() {
-            var that = this
+            const that = this
             if (that.data.user && that.data.user.hasShop) {
                 getApp<IAppOption>().navigate2({
                     url: '/subpackage_admin/account/shop?id=' + (that.data.user?.uid || '')
@@ -83,9 +82,9 @@ Component({
         },
         editGroups(a) {
 
-            var that = this
-            var id = a.currentTarget.dataset.group
-            var value = !a.currentTarget.dataset.value
+            const that = this
+            let id = a.currentTarget.dataset.group
+            let value = !a.currentTarget.dataset.value
 
             that.selectGroup(id, value)
             if (that.data.user && Array.isArray(that.data.user.groups)) {
@@ -93,7 +92,7 @@ Component({
             }
         },
         selectGroup(id, t) {
-            var that = this
+            const that = this
             if (!(that.data.user && Array.isArray(that.data.user.groups))) return
             that.data.user.groups.forEach((v, i) => {
                 if (v.id == id) {
@@ -111,7 +110,7 @@ Component({
         }
     },
     ready() {
-        var that = this
+        const that = this
         
     // ready lifecycle: set admin flag
 
