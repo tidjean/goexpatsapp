@@ -54,8 +54,6 @@ Page({
         const that = this
         getApp<IAppOption>().loading()
 
-        const that = this
-
         let data = {
             id: that.data.user.uid,
             password: e.detail.value.password,
