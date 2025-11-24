@@ -139,18 +139,16 @@ Page({
         const that = this
 
         const api = wx.getStorageSync('api')
-        const that = this
-        const path = '/pages/arts/arts?api=' + api.api
-        const title = 'Articles'
-        const imageUrl = ''
+        let path = '/pages/arts/arts?api=' + (api && api.api ? api.api : '')
+        let title = 'Articles'
+        let imageUrl = ''
 
-
-        if (typeof that.data.shareCard == 'object') {
-            path = that.data.shareCard.path
-            if (that.data.shareCard.title != '') {
+        if (typeof that.data.shareCard === 'object' && that.data.shareCard !== null) {
+            path = that.data.shareCard.path || path
+            if (that.data.shareCard.title && that.data.shareCard.title !== '') {
                 title = that.data.shareCard.title
             }
-            imageUrl = that.data.shareCard.image
+            imageUrl = that.data.shareCard.image || imageUrl
         }
 
         //reset the sharing card
