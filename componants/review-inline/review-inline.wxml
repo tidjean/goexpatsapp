@@ -36,7 +36,7 @@
                 <ln key="ADDLISTING_WANT_ADD_MEDIA"></ln>
             </view>
             <view class="grid col-3 grid-square flex-sub">
-                <view class="bg-img" wx:for="{{medias}}" wx:key="src" bindtap="ViewImage" data-i="{{item}}">
+                <view class="bg-img" wx:for="{{medias}}" wx:key="$index" bindtap="ViewImage" data-i="{{item}}">
                     <image src='{{item.src}}' mode='aspectFill' wx:if="{{item['type'] == 'image'}}"></image>
                     <video style="width:107px;height: 107px;" src="{{item.src}}" show-progress="{{false}}" wx:else></video>
                     <view class="cu-tag bg-red" catchtap="DelImg" data-i="{{index}}">
