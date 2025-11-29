@@ -31,9 +31,9 @@
             <swiper-item wx:for="{{place.medias}}" wx:key='$index' wx:for-item="media" bindtap="showPicture"
                 data-index="{{index}}">
                 <view wx:if="{{media.type == 'photo'}}">
-                    <image src="{{media.url || media.src}}" mode="aspectFill" class="bg-black"></image>
+                    <image src="{{media.url || media.url}}" mode="aspectFill" class="bg-black"></image>
                 </view>
-                <video src="{{media.url || media.src}}" wx:else class="videoSwiper" autoplay muted loop show-progress="{{false}}"
+                <video src="{{media.url || media.url}}" wx:else class="videoSwiper" autoplay muted loop show-progress="{{false}}"
                     show-center-play-btn="{{false}}" show-play-btn="{{false}}" show-fullscreen-btn="{{false}}"></video>
             </swiper-item>
         </swiper>
@@ -390,7 +390,8 @@
             <review-inline lid="{{place.id}}" review wx:if="{{!place.reviewed}}" />
             <view class="separator"></view>
             <view class="">
-                <review wx:for="{{place.reviews}}" id="reviewid-{{review.id}}" wx:key="id" wx:for-item="review"
+                <!-- Use the loop index as key to avoid duplicated keys when review IDs collide -->
+                <review wx:for="{{place.reviews}}" id="reviewid-{{review.id}}" wx:key="$index" wx:for-item="review"
                     art="{{review}}"></review>
             </view>
             <view class="separator"></view>
