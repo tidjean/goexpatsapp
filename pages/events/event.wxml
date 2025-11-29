@@ -16,12 +16,12 @@
         <swiper class="cover_picture_swiper  screen-swiper square-dot" autoplay circular interval="5000" duration="750"
             indicator-dots="true" easing-function="easeInOutCubic" indicator-color="white"
             indicator-active-color="white">
-            <swiper-item wx:for="{{event.medias}}" wx:for-item="media" wx:key="*this" bindtap="showPicture"
+            <swiper-item wx:for="{{event.medias}}" wx:for-item="media" wx:key="$index" bindtap="showPicture"
                 data-index="{{index}}">
                 <view wx:if="{{media.type == 'photo'}}">
-                    <image src="{{media.src}}" mode="aspectFill" class="bg-black"></image>
+                    <image src="{{media.url}}" mode="aspectFill" class="bg-black"></image>
                 </view>
-                <video src="{{media.src}}" wx:else class="videoSwiper" autoplay muted loop show-progress="{{false}}"
+                <video src="{{media.url}}" wx:else class="videoSwiper" autoplay muted loop show-progress="{{false}}"
                     show-center-play-btn="{{false}}" show-play-btn="{{false}}" show-fullscreen-btn="{{false}}"></video>
             </swiper-item>
         </swiper>
@@ -182,11 +182,11 @@
         <bulle padding wx:if="{{event.userComming.length > 0}}" bindtap="uncollapseAttending"
             title1="EVENT_MEMBERS_ATTENDING" params1="{{[event.userComming.length]}}"
             title2="{{classColapseAttending != 'open'?'EVENT_EXPEND_LIST':'EVENT_INPEND_LIST'}}">
-            <view class="cu-avatar-group" wx:if="{{classColapseAttending == 'close'}}">
-                <view wx:for="{{event.userComming}}" wx:key="*this" wx:for-item="userc" class="cu-avatar round lg"
+                <view class="cu-avatar-group" wx:if="{{classColapseAttending == 'close'}}">
+                <view wx:for="{{event.userComming}}" wx:key="$index" wx:for-item="userc" class="cu-avatar round lg"
                     style="background-image:url({{userc.userImg}});"></view>
             </view>
-            <view catchtap wx:for="{{event.userComming}}" wx:key="*this" wx:for-item="userc"
+            <view catchtap wx:for="{{event.userComming}}" wx:key="$index" wx:for-item="userc"
                 wx:if="{{classColapseAttending != 'close'}}">
                 <user user="{{helpers.safeObject(userc)}}"></user>
                 <view class="separator"></view>
