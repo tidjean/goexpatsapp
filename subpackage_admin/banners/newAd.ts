@@ -307,7 +307,6 @@ Page({
             }
         })
 
-        const that = this
         let data = {
             object: 'content',
             action: 'getCities',

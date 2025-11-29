@@ -2,7 +2,7 @@
   <!-- Version améliorée du composant photo -->
   <view class="photos-grid-new">
     <view wx:for="{{medias}}" wx:key="index" class="photo-item-new">
-      <image src="{{item.src}}" bindtap="viewImage" data-i="{{item}}" mode="aspectFill" />
+      <image class="photo-image" src="{{item.src}}" bindtap="viewImage" data-i="{{item}}" mode="aspectFill" />
       <view class="delete-btn-new" bindtap="delImg" data-i="{{index}}">
         <text class="cuIcon-close"></text>
       </view>

@@ -47,23 +47,23 @@
     flex: 1;
 }
 
-/* Styles pour les radios blue */
-radio.blue .wx-radio-input {
+/* Replace tag/attribute selectors with class-based selectors. */
+.round.blue .wx-radio-input {
     border-color: var(--blue) !important;
 }
 
-radio.blue[checked] .wx-radio-input {
+.round.blue.checked .wx-radio-input {
     background-color: var(--blue) !important;
     border-color: var(--blue) !important;
     color: var(--white) !important;
 }
 
-/* Alternative avec couleur directe si les variables CSS ne fonctionnent pas */
-radio.blue .wx-radio-input {
+/* Alternative with direct color values */
+.round.blue .wx-radio-input {
     border-color: #4878c0 !important;
 }
 
-radio.blue[checked] .wx-radio-input {
+.round.blue.checked .wx-radio-input {
     background-color: #4878c0 !important;
     border-color: #4878c0 !important;
     color: white !important;

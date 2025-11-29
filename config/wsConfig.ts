@@ -5,14 +5,17 @@
 // Then copy the URL and paste it below
 
 const dev = true
-const sub = (dev) ? 'api_dev' : 'www'
+const sub = (dev) ? 'apidev' : 'www'
 const local = true;
 
 let urlApi = "https://" + sub + ".goexpats.com/api/";
 let urlMedias = "https://"+ sub +".goexpats.com/api/medias/";
+if (dev) {
+    urlMedias = "https://dev.goexpats.com/medias/";
+}
 if (local) {
-    urlApi = "http://localhost:8000/api/";
-    urlMedias = "http://dev.goexpats.com/api/medias/";
+    urlApi = "http://localhost:8002/api/";
+    urlMedias = "http://dev.goexpats.com/medias/";
 }
 export let conf = {
     "appId": "wx57d2f234802d3fda",
@@ -20,7 +23,7 @@ export let conf = {
     "mediasUrl": urlMedias,
     "development": dev,
     "support": 7972,
-    "version": "5.8.15",
+    "version": "6.0.0",
     "subscription": {
         "accept": "uEtZ4sTG1piGmC5LoDESjNQ5Ap2PcKKyPJG1lvn8YJM",
         "reject": "6g2nuqtmnbXNQ4kJGtKVuVKM8NV2mjsmZ9yaBz-xI7g",

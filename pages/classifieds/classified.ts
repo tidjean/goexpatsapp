@@ -97,24 +97,21 @@ Page({
             cancelText: "MODAL_NO",
             confirmText: "MODAL_YES",
             success(res) {
-                getApp<IAppOption>().callApi({
-                    url: 'content/remove&id=' + that.data.classified.id,
-                    success() {
-                        getApp<IAppOption>().ln("MODAL_SUCCESS", str => {
-                            wx.showToast({
-                                title: str,
-                                icon: 'success',
-                                image: '',
-                                duration: 2000,
-                                mask: true,
-                                success(res) {
-                                    wx.reLaunch({
-                                        url: '/pages/index/index',
-                                    })
-                                },
-                            })
+                classifiedService.deleteClassified(that.data.classified.id, () => {
+                    getApp<IAppOption>().ln("MODAL_SUCCESS", str => {
+                        wx.showToast({
+                            title: str,
+                            icon: 'success',
+                            image: '',
+                            duration: 2000,
+                            mask: true,
+                            success(res) {
+                                wx.reLaunch({
+                                    url: '/pages/index/index',
+                                })
+                            },
                         })
-                    },
+                    })
                 })
             },
         })

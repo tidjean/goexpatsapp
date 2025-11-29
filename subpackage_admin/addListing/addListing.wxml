@@ -28,7 +28,7 @@
     </bulle>
 
     <form bindsubmit="formSubmit">
-        <modal showModal="{{displayModalForm}}" title="{{fields[stepModal].title}}" noClose>
+        <modal showModal="{{displayModalForm}}" title="{{fields[stepModal].title}}" noClose fullscreen>
             <view slot="content">
                 <view class="text-left">
                     <title-field wx:if="{{fields[stepModal].field == 'title'}}" value="{{s.title}}" ln="{{ln}}"

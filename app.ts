@@ -3,7 +3,6 @@ import * as l from "./services/languageService";
 import * as userService from './services/userService';
 import * as messageService from './services/messageService';
 import normalizeMediaUrl from './utils/media';
-import { getWebSocketConfig } from './config/wsConfig';
 
 //app.ts
 
@@ -85,6 +84,10 @@ App<IAppOption>({
         wsHost: 'localhost',  // Default, will be overridden by wsConfig
         wsPort: 443,          // Default, will be overridden by wsConfig
         wsAppKey: ''          // Default, will be overridden by wsConfig
+        ,
+        // runtime helpers for deduping user/get calls
+        userGetInFlight: false,
+        userGetQueue: [] as any[],
     },
 
     onLaunch() {
@@ -129,20 +132,7 @@ App<IAppOption>({
         }
 
         setTimeout(() => {
-            try {
-                // Use getSystemInfoSync for better compatibility
-                const systemInfo = wx.getSystemInfoSync()
-                this.globalData.StatusBar = systemInfo.statusBarHeight
-                let capsule = wx.getMenuButtonBoundingClientRect()
-                if (capsule) {
-                    this.globalData.Custom = capsule
-                    this.globalData.CustomBar = capsule.bottom + capsule.top - systemInfo.statusBarHeight
-                } else {
-                    this.globalData.CustomBar = systemInfo.statusBarHeight + 50
-                }
-            } catch (error) {
-                console.error('Error getting system info:', error)
-            }
+            this.setupSystemInfo();
         }, 100);
 
         this.globalData = Object.assign(this.globalData, jConf.conf);
@@ -190,11 +180,9 @@ App<IAppOption>({
             })
         }
 
-        //check if share to force to link to the API
-        this.testApi()
-
         wx.request({
             url: this.globalData.urlApi + 'content/getLanguageHash/?ln=en',
+            method: 'POST',
             success(res: WechatMiniprogram.RequestSuccessCallbackResult) {
                 const data = typeof res.data === 'string' ? JSON.parse(res.data) : res.data;
                 
@@ -223,6 +211,25 @@ App<IAppOption>({
         let u = wx.getStorageSync('user') || null
         const user = (typeof u != 'undefined' && u != null) ? u.uid : 0
 
+        // If the stored user appears to be anonymous (no uid, uid==0, marked anonymous,
+        // or missing wechatId), trigger a login flow and refresh the app afterward.
+        try {
+            const isAnonymous = !u || (typeof u === 'object' && (!u.uid || u.uid === 0 || u.anonymous || u.wechatId === ''));
+            if (isAnonymous) {
+                // use `this` (App instance) so refresh is called on the running app
+                userService.login(() => {
+                    try {
+                        this.refresh();
+                    } catch (e) {
+                        // fallback: try getApp().refresh()
+                        try { (getApp() as any).refresh(); } catch (err) { /* noop */ }
+                    }
+                });
+            }
+        } catch (e) {
+            console.error('[App.onLaunch] anonymous-login check failed:', e);
+        }
+
         //contain the launchoption object "l" and the object "user" into one new object
         const data = Object.assign(l, {
             user
@@ -246,25 +253,6 @@ App<IAppOption>({
         }).catch((error) => {
             console.error('Error checking session in onShow:', error);
         });
-        
-        this.testApi()
-    },
-    testApi() {
-        setTimeout(() => {
-            try {
-                const systemInfo = wx.getSystemInfoSync()
-                this.globalData.StatusBar = systemInfo.statusBarHeight
-                let capsule = wx.getMenuButtonBoundingClientRect()
-                if (capsule) {
-                    this.globalData.Custom = capsule
-                    this.globalData.CustomBar = capsule.bottom + capsule.top - systemInfo.statusBarHeight
-                } else {
-                    this.globalData.CustomBar = systemInfo.statusBarHeight + 50
-                }
-            } catch (error) {
-                console.error('Error getting system info in testApi:', error)
-            }
-        }, 100);
     },
 
     onPageNotFound(res: any) {
@@ -300,119 +288,58 @@ App<IAppOption>({
 
     //call api
     callApi(data: any, noUser = false) {
-        const app = getApp<IAppOption>()
+        console.log('--- callApi invoked with data:', data);
+        // Prefer the current `this` (when callApi is invoked as a method on an app
+        // instance) — fall back to the runtime `getApp()` when unavailable. This
+        // avoids `getApp()` returning undefined in some runtime contexts (e.g.
+        // when called very early with a passed-in app object).
+        const app = ((this && (this as any).globalData) ? (this as any) : (typeof getApp === 'function' ? getApp<IAppOption>() : undefined)) as IAppOption;
+        if (!app) {
+            console.error('[app.callApi] No app instance available (getApp returned undefined)');
+            return;
+        }
         
-        // Transform old Joomla URLs to new Laravel API URLs
-        const transformUrl = (url: string): { url: string; method?: string } => {
-            // Remove leading slash
-            const cleanUrl = url.startsWith('/') ? url.substring(1) : url;
-            
-            // Define transformation patterns
-            const patterns: Array<{ pattern: RegExp; transform: (match: RegExpMatchArray) => string; method?: string }> = [
-                // Events
-                { pattern: /^event(?:\/get)?\/?id=(\d+)/, transform: (m) => `events/${m[1]}` },
-                { pattern: /^event\/all\/$/, transform: () => 'events' },
-                { pattern: /^event\/search\/$/, transform: () => 'events' },
-                // Reviews (legacy Joomla -> new Laravel)
-                { pattern: /^review\/all\//, transform: () => 'reviews' },
-                { pattern: /^review\/all\/?/, transform: () => 'reviews' },
-                { pattern: /^event\/like\/\?id=(\d+)/, transform: (m) => `events/${m[1]}/like`, method: 'POST' },
-                { pattern: /^event\/add\/$/, transform: () => 'events', method: 'POST' },
-                { pattern: /^event\/edit\/$/, transform: () => 'events', method: 'PUT' },
-                
-                // Places
-                { pattern: /^place(?:\/get)?\/?id=(\d+)/, transform: (m) => `places/${m[1]}` },
-                { pattern: /^place\/getAllTags\/$/, transform: () => 'places/tags' },
-                { pattern: /^place\/all\/(.*)/, transform: (m) => `places${m[1] ? '?' + m[1] : ''}` },
-                { pattern: /^place\/getAddress\/\?lat=([^&]+)&long=([^&]+)/, transform: (m) => `places/address?lat=${m[1]}&long=${m[2]}` },
-                { pattern: /^place\/getMarkers\/$/, transform: () => 'places/markers' },
-                { pattern: /^place\/like\/\?id=(\d+)/, transform: (m) => `places/${m[1]}/like`, method: 'POST' },
-                { pattern: /^place\/vote\/$/, transform: () => 'places/vote', method: 'POST' },
-                { pattern: /^place\/search\/$/, transform: () => 'places' },
-                { pattern: /^place\/add\/$/, transform: () => 'places', method: 'POST' },
-                { pattern: /^place\/edit\/$/, transform: () => 'places', method: 'PUT' },
-                
-                // Classifieds
-                { pattern: /^classified\/get\/\?id=(\d+)/, transform: (m) => `classifieds/${m[1]}` },
-                { pattern: /^classified\/getAll\//, transform: (m) => {
-                    const match = cleanUrl.match(/\?(.+)$/);
-                    return `classifieds${match ? '?' + match[1] : ''}`;
-                }},
-                { pattern: /^classified\/like\/\?id=(\d+)/, transform: (m) => `classifieds/${m[1]}/like`, method: 'POST' },
-                { pattern: /^classified\/getCategories\/$/, transform: () => 'classifieds/categories' },
-                { pattern: /^classified\/getCharities\/$/, transform: () => 'classifieds/charities' },
-                { pattern: /^classified\/getMainTagsAPI\/$/, transform: () => 'classifieds/types' },
-                { pattern: /^classified\/prepaid\/\?id=(\d+)/, transform: (m) => `classifieds/${m[1]}/payment`, method: 'POST' },
-                { pattern: /^classified\/sold\/\?id=(\d+)/, transform: (m) => `classifieds/${m[1]}/mark-sold`, method: 'POST' },
-                { pattern: /^classified\/add\/$/, transform: () => 'classifieds', method: 'POST' },
-                { pattern: /^classified\/edit\/$/, transform: () => 'classifieds', method: 'PUT' },
-                { pattern: /^classified\/search\/$/, transform: () => 'classifieds' },
-                { pattern: /^classified\/validateCharitySell\/\?id=(\d+)/, transform: (m) => `classifieds/${m[1]}/validate-charity`, method: 'POST' },
-                { pattern: /^classified\/cancelCharitySell\/\?id=(\d+)/, transform: (m) => `classifieds/${m[1]}/cancel-charity`, method: 'POST' },
-                // Messages (legacy Joomla -> new Laravel)
-                { pattern: /^message\/getMyConversations\/?$/, transform: () => 'messages' },
-                { pattern: /^message\/getConversation\/\?uid=(\d+)/, transform: (m) => `messages/conversation/${m[1]}` },
-                { pattern: /^message\/sendMessage\/?$/, transform: () => 'messages', method: 'POST' },
-                
-                // Listings
-                { pattern: /^listing\/changeState\/\?id=(\d+)&state=([^&]+)/, transform: (m) => `listings/${m[1]}/state?state=${m[2]}`, method: 'POST' },
-                { pattern: /^listing\/get\/\?id=(\d+)/, transform: (m) => `listings/${m[1]}` },
-                { pattern: /^listing\/publish\/$/, transform: () => 'listings/publish', method: 'POST' },
-                
-                // Content
-                { pattern: /^content\/remove[\/?&]id=(\d+)/, transform: (m) => `listings/${m[1]}`, method: 'DELETE' },
-                
-                // User (keep as is mostly)
-                { pattern: /^\?object=user&action=get(.*)/, transform: (m) => {
-                    // Extract query parameters and convert first & to ?
-                    const params = m[1] || '';
-                    const queryParams = params.replace(/^&/, '?');
-                    return `user/get${queryParams}`;
-                }},
-                { pattern: /^object=user.*action=get(.*)/, transform: (m) => {
-                    const params = m[1] || '';
-                    const queryParams = params.replace(/^&/, '?');
-                    return `user/get${queryParams}`;
-                }},
-                { pattern: /^user\/get\/(\?code=.*)?/, transform: () => 'user' },
-                { pattern: /^user\/login\/$/, transform: () => 'user/login', method: 'POST' },
-                { pattern: /^user\/register\/$/, transform: () => 'user/register', method: 'POST' },
-                
-                // Others
-                { pattern: /^feed\/get\?/, transform: (m) => {
-                    const match = cleanUrl.match(/\?(.+)$/);
-                    return `feed/get${match ? '?' + match[1] : ''}`;
-                }},
-            ];
-            
-            // Find matching pattern
-            for (const p of patterns) {
-                const match = cleanUrl.match(p.pattern);
-                if (match) {
-                    return {
-                        url: p.transform(match),
-                        method: p.method
-                    };
-                }
-            }
-            
-            // If no pattern matches, return original (for backward compatibility)
-            return { url: cleanUrl };
-        };
+        // Legacy transform logic removed; callers must use canonical API paths.
 
         // Vérifier si c'est un appel user/get (authentification) AVANT la transformation
-        const isUserGetCall = data.url.includes('object=user') && data.url.includes('action=get');
+        const isUserGetCall = data.url.includes('user/get');
+
+        // Helper: build query string from `data.queryParams` if provided.
+        // - If a value is an array, it will be emitted as repeated `key[]=` parameters.
+        // - Otherwise emit `key=value`.
+        const buildQueryFromParams = (qp: any): string => {
+            if (!qp || typeof qp !== 'object') return '';
+            const parts: string[] = [];
+            try {
+                Object.keys(qp).forEach(k => {
+                    const v = qp[k];
+                    if (v === null || typeof v === 'undefined') return;
+                    if (Array.isArray(v)) {
+                        v.forEach((item: any) => {
+                            parts.push(encodeURIComponent(k) + '[]=' + encodeURIComponent(String(item)));
+                        });
+                    } else if (typeof v === 'object') {
+                        // nested object: serialize as JSON string
+                        parts.push(encodeURIComponent(k) + '=' + encodeURIComponent(JSON.stringify(v)));
+                    } else {
+                        parts.push(encodeURIComponent(k) + '=' + encodeURIComponent(String(v)));
+                    }
+                });
+            } catch (e) {
+                // on error, ignore and return empty
+                return '';
+            }
+            return parts.join('&');
+        };
+
+        const appendQueryToUrl = (url: string, qs: string) => {
+            if (!qs || qs.length === 0) return url;
+            return url + (url.indexOf('?') >= 0 ? '&' : '?') + qs;
+        };
         
         
 
-        // Transform the URL
-        const transformed = transformUrl(data.url);
-        if (transformed.url !== data.url) {
-            data.url = transformed.url;
-        }
-        if (transformed.method && !data.method) {
-            data.method = transformed.method;
-        }
+        // Legacy URL transformation removed — callers should use canonical API paths.
 
         // Normalize common "like" endpoints to plural resource form (match places behavior)
         try {
@@ -658,6 +585,21 @@ App<IAppOption>({
                         }
                         // forward original success
                         reqData.success && reqData.success(res);
+
+                        // If this was the canonical user/get request, flush any queued user/get calls
+                        try {
+                            if (reqData._isUserGet) {
+                                app.globalData.userGetInFlight = false;
+                                const queue = app.globalData.userGetQueue || [];
+                                app.globalData.userGetQueue = [];
+                                queue.forEach((item: any) => {
+                                    // ensure queued items use the same header behaviour
+                                    doRequest(item, 2, true);
+                                });
+                            }
+                        } catch (e) {
+                            // noop
+                        }
                     },
                     fail: reqData.fail,
                     complete: reqData.complete
@@ -669,18 +611,39 @@ App<IAppOption>({
         };
 
         if (data.url.includes('content/getLanguage/?ln=') !== false || noUser) {
-            const sym = data.url.includes('?') ? '&' : '?'
-            data.url = base + data.url + sym + 'session=' + app.globalData.session
+            // Attach optional queryParams first, then session
+            let url = base + data.url;
+            url = appendQueryToUrl(url, 'session=' + encodeURIComponent(app.globalData.session));
+            data.url = url;
             doRequest(data)
         } else if (isUserGetCall) {
             // Pour les appels user/get, l'URL contient déjà le code fourni par userService.callUserGetApi
             // Il ne faut PAS ajouter un deuxième paramètre code (cela écraserait le premier)
             // On ajoute seulement session et api
             const sym = data.url.includes('?') ? '&' : '?'
-            const finalUrl = base + data.url + sym + 'session=' + app.globalData.session + '&api=' + apiParam;
-            
-            data.url = finalUrl;
-            doRequest(data)
+            // Expand any queryParams before adding session/api
+            let url = base + data.url;
+            url = url + sym + 'session=' + encodeURIComponent(app.globalData.session) + '&api=' + encodeURIComponent(apiParam);
+            const finalUrl = url;
+
+            // Deduplicate user/get calls: if one is already in-flight, queue this request
+            try {
+                if (!app.globalData.userGetQueue) app.globalData.userGetQueue = [];
+                if (app.globalData.userGetInFlight) {
+                    app.globalData.userGetQueue.push({ ...data, url: finalUrl, _isUserGet: true });
+                    return;
+                }
+                // mark in-flight and send
+                app.globalData.userGetInFlight = true;
+                data.url = finalUrl;
+                // mark the request so doRequest knows to flush the queue when done
+                data._isUserGet = true;
+                doRequest(data)
+            } catch (e) {
+                // fallback to normal behaviour on error
+                data.url = finalUrl;
+                doRequest(data)
+            }
         } else {
             // Get user and add Sanctum token to headers if available.
             // If there's no token (temporary user), attempt to refresh the user first
@@ -690,8 +653,15 @@ App<IAppOption>({
                         wechatId: ''
                     }
                 }
+                // Build URL and include queryParams (if any) before adding code/session/api
+                const qp = buildQueryFromParams(data.params);
+                console.log('=== data.params===', data.params);
                 const sym = data.url.includes('?') ? '&' : '?'
-                data.url = base + data.url + sym + 'code=' + userData.wechatId + '&session=' + app.globalData.session + '&api=' + apiParam
+                let url = base + data.url;
+                if (qp) url = appendQueryToUrl(url, qp);
+                console.log('=== url before code/session/api===', url);
+                url = url + (url.indexOf('?') >= 0 ? '&' : '?') + 'code=' + encodeURIComponent(userData.wechatId) + '&session=' + encodeURIComponent(app.globalData.session) + '&api=' + encodeURIComponent(apiParam);
+                data.url = url
 
                 // Check cached user for token using service helper first
                 let token = userService.getToken();
@@ -1002,21 +972,7 @@ App<IAppOption>({
         }
 
         setTimeout(() => {
-            if (typeof app.globalData.StatusBar == 'undefined' || this.globalData.StatusBar == 0) {
-                try {
-                    const systemInfo = wx.getSystemInfoSync()
-                    this.globalData.StatusBar = systemInfo.statusBarHeight
-                    let capsule = wx.getMenuButtonBoundingClientRect()
-                    if (capsule) {
-                        this.globalData.Custom = capsule
-                        this.globalData.CustomBar = capsule.bottom + capsule.top - systemInfo.statusBarHeight
-                    } else {
-                        this.globalData.CustomBar = systemInfo.statusBarHeight + 50
-                    }
-                } catch (error) {
-                    console.error('Error getting system info in onLoad:', error)
-                }
-            }
+            this.setupSystemInfo();
         }, 100)
 
         //get the translation
@@ -1132,7 +1088,22 @@ App<IAppOption>({
     },
     
     setupSystemInfo() {
-        // Optional system info setup method  
+        // Populate StatusBar / Custom / CustomBar from system info if not already set
+        try {
+            if (typeof this.globalData.StatusBar === 'undefined' || this.globalData.StatusBar === 0) {
+                const systemInfo = wx.getWindowInfo();
+                this.globalData.StatusBar = systemInfo.statusBarHeight;
+                const capsule = wx.getMenuButtonBoundingClientRect();
+                if (capsule) {
+                    this.globalData.Custom = capsule;
+                    this.globalData.CustomBar = capsule.bottom + capsule.top - systemInfo.statusBarHeight;
+                } else {
+                    this.globalData.CustomBar = systemInfo.statusBarHeight + 50;
+                }
+            }
+        } catch (error) {
+            console.error('Error getting system info in setupSystemInfo:', error);
+        }
     },
     
     setupAuthentication() {

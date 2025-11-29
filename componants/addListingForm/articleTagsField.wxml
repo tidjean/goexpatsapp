@@ -3,9 +3,9 @@
         <radio-group class="block" bindchange="onMainTagChange">
             <view class="cu-list menu text-left">
                 <view class="cu-item" wx:for="{{tags}}" wx:key="*this">
-                    <label class="flex justify-between align-center flex-sub">
+                        <label class="flex justify-between align-center flex-sub">
                         <view class="flex-sub">{{item.text}}</view>
-                        <radio class="round blue" value="{{item.value}}" checked="{{item.checked}}" color="#007AFF">
+                        <radio class="{{item.checked ? 'round blue checked' : 'round blue'}}" value="{{item.value}}" checked="{{item.checked}}" color="#007AFF">
                         </radio>
                     </label>
                 </view>

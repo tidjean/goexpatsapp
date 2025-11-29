@@ -6,7 +6,8 @@
     "version": "0.0.1",
     "startTime": 1645085961579,
     "endTime": 0,
-    "appid": "wx57d2f234802d3fda"
+    "appid": "wx57d2f234802d3fda",
+    "casePath": ""
   },
   "env": {
     "wxapplibVersion": "2.19.6",

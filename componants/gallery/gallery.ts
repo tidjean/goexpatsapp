@@ -106,7 +106,7 @@ Component({
             const url = pages[pages.length - 1].route
 
             getApp<IAppOption>().callApi({
-                url: 'gallery/get/?url=' + url,
+                url: 'gallery/get/?url=' + encodeURIComponent((url || '').trim()),
                 success(res) {
                     // Ensure an object is provided to the property to satisfy the framework
                     const obj = res && res.data && typeof res.data.obj === 'object' && res.data.obj !== null

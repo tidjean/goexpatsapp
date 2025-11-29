@@ -302,17 +302,13 @@ Page({
     /**
      * Lifecycle function--Called when page load
      */
-    onLoad(options) {
+    onLoad() {
         const that = this
-        wx.getSystemInfo({
-            success(res) {
-                that.setData({
-                    screenWidth: res.windowWidth,
-                    center: (res.windowWidth / 3) - 50,
-                    centerX: (res.windowWidth / 3) - 50
-                })
-            }
-
+        const res = wx.getWindowInfo();
+        that.setData({
+            screenWidth: res.windowWidth,
+            center: (res.windowWidth / 3) - 50,
+            centerX: (res.windowWidth / 3) - 50
         })
         user.getUser(userData => {
             if (userData.account != 'registered') {

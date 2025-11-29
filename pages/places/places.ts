@@ -14,10 +14,10 @@ Page({
 		place: '',
 		page: 0,
 		tags: [],
-		tagIndex: 12,
+		tagIndex: 0,
 		vote: {},
 		district: 0,
-		lastTag: 12,
+		lastTag: -1,
 		lastTagText: "",
 		name: '',
 		districts: ['districts'],
@@ -74,13 +74,11 @@ Page({
 		if (name != '' && name != undefined) {
 			queryParams.name = name
 		} else {
-			// Omit the tag parameter when lastTag is the special 'all' value
-			if (that.data.lastTag && that.data.lastTag !== 'all') {
+			// Only include tag parameter if lastTag is not -1 (the special 'no category' value)
+			if (that.data.lastTag && that.data.lastTag !== -1 && that.data.lastTag !== 'all') {
 				queryParams.tag = that.data.lastTag
-				queryParams.page = that.data.page
-			} else {
-				queryParams.page = that.data.page
 			}
+			queryParams.page = that.data.page
 		}
 
 		getApp<IAppOption>().loading()
@@ -146,8 +144,8 @@ Page({
 			const dataMarker: any = {}
 				if (name != '' && name != undefined) {
 					dataMarker.name = name
-				} else if (that.data.lastTag && that.data.lastTag !== 'all') {
-					// only include tag when it's not the generic 'all'
+				} else if (that.data.lastTag && that.data.lastTag !== -1 && that.data.lastTag !== 'all') {
+					// only include tag when it's not the generic 'all' or -1 (no category)
 					dataMarker.tag = that.data.lastTag
 				}
 				// placeService.getMarkers(dataMarker, res => {
@@ -190,9 +188,28 @@ Page({
 		that.search(event.detail.value)
 	},
 	selectTag(event) {
-		wx.redirectTo({
-			url: '/pages/places/places?tag=' + event.currentTarget.dataset.value.value
+		const that = this
+		const val = event.currentTarget.dataset.value
+		let tagValue: any = ''
+		let tagText: string = ''
+		if (val) {
+			if (typeof val === 'object') {
+				tagValue = val.value || val.id || ''
+				tagText = val.text || val.name || ''
+			} else {
+				tagValue = String(val)
+			}
+		}
+		this.setData({
+			DrawerModalL: false,
+			lastTag: tagValue,
+			lastTagText: tagText,
+			page: 0,
+			next: true,
+			markers: [],
+			points: []
 		})
+		that.search('')
 	},
 	selectTagIcone(event) {
 		const that = this
@@ -281,21 +298,30 @@ Page({
 			if (tagObj) {
 				selectedTagText = tagObj.text
 			}
-		} else if (selectedTag && selectedTag !== 'all') {
-			// Use default lastTag to find text
+		} else if (selectedTag && selectedTag !== -1 && selectedTag !== 'all') {
+			// Use default lastTag to find text (skip if -1 or 'all')
 			const tagObj = this.findTagByValue(tags, selectedTag)
 			if (tagObj) {
 				selectedTagText = tagObj.text
 			}
 		}
 
-		// Fallback to 'all' tag or first tag if still empty
-		if (!selectedTagText) {
+		// Default to -1 (no category) if no tag is selected
+		if (!selectedTagText && selectedTag === -1) {
+			selectedTagText = 'All Categories'
+		} else if (!selectedTagText) {
+			// Fallback to 'all' tag or first tag if still empty
 			const allTag = this.findTagByValue(tags, 'all')
-			selectedTagText = allTag?.text || (tags[0]?.text) || ''
+			if (allTag) {
+				selectedTag = allTag.value
+				selectedTagText = allTag.text
+			} else {
+				selectedTag = -1
+				selectedTagText = 'All Categories'
+			}
 		}
 
-		const correctTagIndex = this.findTagIndexByValue(tags, selectedTag)
+		const correctTagIndex = selectedTag === -1 ? 0 : this.findTagIndexByValue(tags, selectedTag)
 
 		this.setData({
 			tags,
@@ -390,8 +416,8 @@ Page({
 	shareFn() {
 		const api = wx.getStorageSync('api')
 		const that = this
-	// Build share path: omit tag when it's the generic 'all' tag
-	let path = '/pages/places/places' + (this.data.lastTag && this.data.lastTag !== 'all' ? ('?tag=' + this.data.lastTag + '&api=' + api.api) : ('?api=' + api.api))
+	// Build share path: omit tag when it's -1 (no category) or the generic 'all' tag
+	let path = '/pages/places/places' + (this.data.lastTag && this.data.lastTag !== -1 && this.data.lastTag !== 'all' ? ('?tag=' + this.data.lastTag + '&api=' + api.api) : ('?api=' + api.api))
 	let title = 'Places (' + this.data.lastTagText + ')'
 		let imageUrl = ''
 

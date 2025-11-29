@@ -2,6 +2,7 @@
 // TODO: Add proper TypeScript types
 const galleryService = require('../../subpackage_admin/galleryService')
 const userService = require('../../services/userService')
+const listingService = require('../../services/listingService')
 
 Page({
 
@@ -110,45 +111,40 @@ Page({
         const that = this
 
         getApp<IAppOption>().loading()
-        getApp<IAppOption>().callApi({
-            "url": "Listing/checkDateMoment/?date=" + date + "&lid=" + that.data.id,
-            success(resPrepaid) {
-                getApp<IAppOption>().loading(false)
-                if (resPrepaid.data.success) {
-                    getApp<IAppOption>().loading(false)
+        listingService.prepaidListing(date, that.data.id, (resPrepaid) => {
+            if (resPrepaid.success) {
+            getApp<IAppOption>().showModal({
+                confirmText: 'MODAL_OK',
+                showCancel: false,
+                content: 'MARKETING_MODAL2_CONTENT',
+                placeholderText: 'placeholderText',
+                title: 'MARKETING_MODAL2_TITLE',
+                success: () => {
+                resPrepaid.obj.prepaid = JSON.parse(resPrepaid.obj.prepaid)
+                wx.requestPayment({
+                    timeStamp: resPrepaid.obj.prepaid.timeStamp,
+                    nonceStr: resPrepaid.obj.prepaid.nonceStr,
+                    package: resPrepaid.obj.prepaid.package,
+                    signType: 'MD5',
+                    paySign: resPrepaid.obj.prepaid.paySign,
+                    success() {
                     getApp<IAppOption>().showModal({
                         confirmText: 'MODAL_OK',
+                        content: 'MARKETING_THX_BUYING_MOMENT',
                         showCancel: false,
-                        content: 'MARKETING_MODAL2_CONTENT',
-                        placeholderText: 'placeholderText',
-                        title: 'MARKETING_MODAL2_TITLE',
+                        title: 'title',
                         success: () => {
-                            resPrepaid.data.obj.prepaid = JSON.parse(resPrepaid.data.obj.prepaid)
-                            wx.requestPayment({
-                                timeStamp: resPrepaid.data.obj.prepaid.timeStamp,
-                                nonceStr: resPrepaid.data.obj.prepaid.nonceStr,
-                                package: resPrepaid.data.obj.prepaid.package,
-                                signType: 'MD5',
-                                paySign: resPrepaid.data.obj.prepaid.paySign,
-                                success() {
-                                    getApp<IAppOption>().showModal({
-                                        confirmText: 'MODAL_OK',
-                                        content: 'MARKETING_THX_BUYING_MOMENT',
-                                        showCancel: false,
-                                        title: 'title',
-                                        success: () => {
-                                            getApp<IAppOption>().navigate2({
-                                                url: '/subpackage_admin/addListing/marketing?id=' + that.data.id
-                                            })
-                                        },
-                                    })
-                                }
-                            })
-                        }
+                        getApp<IAppOption>().navigate2({
+                            url: '/subpackage_admin/addListing/marketing?id=' + that.data.id
+                        })
+                        },
                     })
-                } else {
-                    getApp<IAppOption>().modalError(resPrepaid.data.message)
+                    }
+                })
                 }
+            })
+            } else {
+            getApp<IAppOption>().modalError(resPrepaid.message)
             }
         })
     },

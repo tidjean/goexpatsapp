@@ -4,3 +4,22 @@
     max-height: calc(80vh - 200rpx);
     overflow-y: auto;
 }
+
+/* Fullscreen variant for modal */
+.cu-dialog.fullscreen{
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.cu-dialog.fullscreen .modal-content{
+    /* allow content to use almost full height while leaving room for header/footer */
+    max-height: calc(100vh - 200rpx);
+}

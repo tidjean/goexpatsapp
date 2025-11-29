@@ -22,7 +22,7 @@
     <view class="cu-dialog" catchtap>
         <view class="cu-list menu card-menu margin-top-xl margin-bottom-xl shadow-lg radius">
             <view class="cu-item">
-                <image mode="aspectFill" class="imgAccount round" src="{{user.avatar}}"></image>
+                <image mode="aspectFill" class="imgAccount round img-custom" src="{{user.avatar}}"></image>
                 <!-- <view class="cu-avatar round" style="background-image:url({{user.avatar}});"></view> -->
                 <view class="content text-grey padding-left">{{userName}}</view>
             </view>
@@ -128,13 +128,13 @@
             <!-- <view class="cu-avatar round" style="background-image:url({{user.avatar}});" wx:else>
                 <view class="cu-tag badge" wx:if="{{nbNotic > 0}}">{{nbNotic}}</view>
             </view> -->
-            <image wx:else mode="aspectFill" class="imgAccount round" src="{{user.avatar}}"></image>
+            <image wx:else mode="aspectFill" class="imgAccount round img-custom" src="{{user.avatar}}"></image>
             <ln key="MENU_ACCOUNT"></ln>
         </view>
         <view class="action text-grey" bindtap="goMyaccount" wx:else>
             <view class="cu-avatar round cuIcon-loading" wx:if="{{userLoading}}"></view>
             <view wx:else>
-                <image mode="aspectFill" class="imgAccount round" src="{{user.avatar}}"></image>
+                <image mode="aspectFill" class="imgAccount round img-custom" src="{{user.avatar}}"></image>
             </view>
             <ln key="MENU_ACCOUNT"></ln>
         </view>

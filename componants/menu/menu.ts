@@ -151,7 +151,7 @@ Component({
                     userLoading: false,
                     user: userData
                 })
-                
+
                 if (userData && userData.account == 'blacklisted') {
                     userService.showMikeModal()
                 } else if (userData && userData.uid && parseInt(userData.uid.toString()) > 1) {
@@ -269,11 +269,11 @@ Component({
             wx.removeStorageSync('language')
             app.refresh()
         },
-        
+
         // Add a method to set up user change listener
         setupUserRefresh() {
             const that = this;
-            
+
             // Listen for user changes using the new event system
             userService.userService.onUserChange((user) => {
                 that.setData({
@@ -306,33 +306,30 @@ Component({
             height: 0,
             submenuH: 0
         })
-        
+
         // Set up user change listener
         that.setupUserRefresh();
 
         app.ln('COMMON_OK', () => {
-            wx.getSystemInfo({
-                success(res) {
+            const res = wx.getWindowInfo()
+            let q = wx.createSelectorQuery().in(that)
+            q.select('#fixBMenu').boundingClientRect().in(that)
+            q.exec((restRect) => {
+                if (restRect.length > 0 && restRect[0] != null) {
+                    let h1 = restRect[0].height
                     let q = wx.createSelectorQuery().in(that)
-                    q.select('#fixBMenu').boundingClientRect().in(that)
+                    q.select('#mainmenu').boundingClientRect()
+                    q.select('#submenu').boundingClientRect()
                     q.exec((restRect) => {
-                        if (restRect.length > 0 && restRect[0] != null) {
-                            let h1 = restRect[0].height
-                            let q = wx.createSelectorQuery().in(that)
-                            q.select('#mainmenu').boundingClientRect()
-                            q.select('#submenu').boundingClientRect()
-                            q.exec((restRect) => {
-                                let diff = restRect[0].height + h1
-                                that.setData({
-                                    offset: res.windowHeight - diff,
-                                    height: res.windowHeight - diff,
-                                    submenuH: restRect[1].height
-                                })
-                                that.scrollToBottom()
-                            })
-                        }
+                        let diff = restRect[0].height + h1
+                        that.setData({
+                            offset: res.windowHeight - diff,
+                            height: res.windowHeight - diff,
+                            submenuH: restRect[1].height
+                        })
+                        that.scrollToBottom()
                     })
-                },
+                }
             })
 
             userService.userGetNbNotification(function (nb: any) {

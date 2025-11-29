@@ -1,5 +1,5 @@
 <view class="cu-modal {{showModal==true?'show':''}}" bindtap="hideModal">
-    <view class="cu-dialog" style="top:{{CustomBar}}px;">
+    <view class="cu-dialog {{fullscreen ? 'fullscreen' : ''}}" style="{{ fullscreen ? ('top:'+CustomBar+'px;height:calc(100vh - '+CustomBar+'px - '+keyboardHeight+'px);') : ('top:'+CustomBar+'px;') }}">
         <view class="cu-bar bg-white justify-end">
             <view class="content">
                 <ln key="{{title}}"></ln>

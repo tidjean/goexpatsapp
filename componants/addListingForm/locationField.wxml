@@ -19,7 +19,7 @@
   <!-- Carte si localisation physique activée -->
   <view wx:if="{{physicalStore}}">
     <view class="separator"></view>
-    <map id="map" latitude="{{map.lat}}" longitude="{{map.long}}" scale="{{map.scale}}" markers="{{markers}}" bindregionchange="onMapChange"
+    <map class="map" latitude="{{map.lat}}" longitude="{{map.long}}" scale="{{map.scale}}" markers="{{markers}}" bindregionchange="onMapChange"
       style="width: 100%; height: 275px;">
     </map>
     <view class="text-center text-gray text-sm">

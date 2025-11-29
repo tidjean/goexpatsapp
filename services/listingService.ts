@@ -1,3 +1,4 @@
+import * as reviewService from './reviewService';
 import * as userService from './userService';
 
 
@@ -247,7 +248,7 @@ function save (data: any, callback = (_r: any) => { }) {
                 method = 'PUT';
             } else {
                 // fallback to legacy endpoint if we cannot infer resource type
-                url = 'listing/save/'
+                url = 'listings/save/'
                 method = 'POST'
             }
         } else {
@@ -277,5 +278,91 @@ function save (data: any, callback = (_r: any) => { }) {
             app.modalError('Failed to save listing')
         }
     })
+} 
+
+function deleteListing(id: number, fnExec = (_r: any) => { }) {
+    const app = getApp<IAppOption>()
+    app.loading()
+    app.callApi({
+        url: 'listing/' + id,
+        method: 'DELETE',
+        success(res: resGoexpatsApi) {
+            app.loading(false)
+            if (res.data.success) {
+                fnExec(res.data)
+            } else {
+                app.modalError(res.data.message)
+            }
+        },
+        fail() {
+            app.loading(false)
+            app.modalError('Failed to delete listing')
+        }
+    })
 }
-export { get, getModeration, claim, moderateClaim, moderation, search, getStats, publish, getReviews, getReference, save }
+
+function prepaidListing(date: string, id: number, fnExec = (_r: any) => { }) {
+    const app = getApp<IAppOption>()
+    app.loading()
+    app.callApi({
+        url: 'listings/' + id + '/prepaid',
+        method: 'POST',
+        data: {
+            date: date
+        },
+        success(res: resGoexpatsApi) {
+            app.loading(false)
+            if (res.data.success) {
+                fnExec(res.data)
+            } else {
+                app.modalError(res.data.message)
+            }
+        },
+        fail() {
+            app.loading(false)
+            app.modalError('Failed to set listing as prepaid')
+        }
+    })
+}
+
+function refoundMoment(id: number, fnExec = (_r: any) => { }) {
+    const app = getApp<IAppOption>()
+    app.loading()
+    app.callApi({
+        url: 'listing/'+ id + '/refoundMoment',
+        success(res: resGoexpatsApi) {
+            app.loading(false)
+            if (res.data.success) {
+                fnExec(res.data)
+            } else {
+                app.modalError(res.data.message)
+            }
+        },
+        fail() {
+            app.loading(false)
+            app.modalError('Failed to refound moment')
+        }
+    })
+}
+
+function confirmMoment(id: number, fnExec = (_r: any) => { }) {
+    const app = getApp<IAppOption>()
+    app.loading()
+    app.callApi({
+        url: 'listing/confirmMoment/?id=' + id,
+        success(res: resGoexpatsApi) {
+            app.loading(false)
+            if (res.data.success) {
+                fnExec(res.data)
+            } else {
+                app.modalError(res.data.message)
+            }
+        },
+        fail() {
+            app.loading(false)
+            app.modalError('Failed to confirm moment')
+        }
+    })
+}
+
+export { get, getModeration, claim, moderateClaim, moderation, search, getStats, publish, getReviews, getReference, save, deleteListing, prepaidListing, refoundMoment, confirmMoment };

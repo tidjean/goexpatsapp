@@ -118,7 +118,7 @@ function reply(id: number, reply: string, listingId?: number, fnExec = function 
     }
     
     app.callApi({
-        url: 'review/reply/?id=' + id,
+        url: 'reviews/' + id + '/reply',
         method: 'POST',
         data: requestData,
         success(res: resGoexpatsApi) {
@@ -136,7 +136,7 @@ function getReplies(id: number, fnExec = function (_r: any) { }) {
     let app = getApp<IAppOption>()
     app.loading()
     app.callApi({
-        url: 'review/getReplies/?id=' + id,
+        url: 'reviews/' + id + '/getReplies',
         success(res: resGoexpatsApi) {
             app.loading(false)
             if (!res.data.success) {
@@ -155,7 +155,7 @@ function deleteReply(id: number, rid: number) {
     // - rid: the reply id to delete
     // Our function signature is deleteReply(replyId, reviewId) so map accordingly.
     app.callApi({
-        url: 'review/deleteReply/?id=' + rid + '&rid=' + id,
+        url: 'reviews/' + id + '/deleteReply/' + rid,
         method: 'DELETE',
         success(res: resGoexpatsApi) {
             if (!res.data.success) {
@@ -169,7 +169,7 @@ function moderationReply(id: number, fnExec = function () { }) {
     let app = getApp<IAppOption>()
     app.loading()
     app.callApi({
-        url: 'review/moderationReply/?status=1&id=' + id,
+        url: 'reviews/' + id + '/moderationReply/1',
         success(res: resGoexpatsApi) {
             if (!res.data.success) {
                 app.modalError(res.data.message)
@@ -183,7 +183,7 @@ function moderationReply(id: number, fnExec = function () { }) {
 function vote(id: number, status: number, fnExec = (_r: any) => { }) {
     let app = getApp<IAppOption>()
     app.callApi({
-        url: 'review/vote&status=' + status + '/?id=' + id,
+        url: 'reviews/' + id + '/vote/' + status,
         success(res: resGoexpatsApi) {
             if (!res.data.success) {
                 app.modalError(res.data.message)
@@ -201,7 +201,7 @@ function getReviewAI(review: string, id: number, fnExec = (_r: any) => { }) {
     }
     app.callApi({
         url: 'review/getReviewAI/',
-        method: 'POST',
+        method: 'GET',
         data,
         success(res: resGoexpatsApi) {
             if (!res.data.success) {
@@ -235,5 +235,27 @@ function deleteReview(id: number, fnExec = function (_r: any) { }) {
     })
 }
 
+
+/**
+ * Validate a review by id (legacy compatibility).
+ * Calls POST /api/reviews/{id}/validate
+ */
+function validateReview(id: number, fnExec = function () { }) {
+    let app = getApp<IAppOption>()
+    app.loading()
+    app.callApi({
+        url: 'reviews/' + id + '/validate',
+        method: 'POST',
+        success(res: resGoexpatsApi) {
+            app.loading(false)
+            if (!res.data.success) {
+                app.modalError(res.data.message)
+            } else {
+                fnExec()
+            }
+        }
+    })
+}
+
 // Export under the name `delete` to match requested API: reviewService.delete(...)
-export { deleteReview as delete }
+export { deleteReview as delete, validateReview }

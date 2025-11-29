@@ -119,23 +119,20 @@ Page({
         const that = this
         let tid = e.currentTarget.dataset.tid
         getApp<IAppOption>().loading()
-        getApp<IAppOption>().callApi({
-            url: 'listing/refoundMoment/?tid=' + tid,
-            success(res) {
-                getApp<IAppOption>().loading(false)
-                if (res.data.success) {
-                    that.getModeration()
-                } else {
-                    getApp<IAppOption>().showModal({
-                        title: "MODAL_ERROR",
-                        content: res.data.message,
-                        showCancel: false,
-                        confirmText: "MODAL_OK",
-                        success() {
-                            that.getModeration()
-                        }
-                    })
-                }
+        listingService.refoundMoment(tid, res => {
+            getApp<IAppOption>().loading(false)
+            if (res.success) {
+                that.getModeration()
+            } else {
+                getApp<IAppOption>().showModal({
+                    title: "MODAL_ERROR",
+                    content: res.message,
+                    showCancel: false,
+                    confirmText: "MODAL_OK",
+                    success() {
+                        that.getModeration()
+                    }
+                })
             }
         })
     },

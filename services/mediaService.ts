@@ -96,6 +96,7 @@ export class MediaService {
 				};
 
 				// Upload du média
+				console.log('Uploading media with formData:', formData);
 				wx.uploadFile({
 					url: app.globalData.urlApi + 'media/add',
 					filePath: filePath,

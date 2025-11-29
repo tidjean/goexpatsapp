@@ -193,7 +193,7 @@ export class UserService {
 	private callUserGetApi(app: any, wechatCode: string): Promise<ApiResponse> {
 		return new Promise((resolve, reject) => {
 			app.callApi({
-				url: '?object=user&action=get&code=' + wechatCode,
+				url: 'user/get?code=' + wechatCode,
 				method: 'GET',
 				success: (res: any) => {
 					resolve(res);
@@ -707,12 +707,13 @@ export class UserService {
 				sourceType: ['album', 'camera'],
 				mediaType: ['image'],
 				success(res: WechatMiniprogram.ChooseMediaSuccessCallbackResult) {
-					const api = wx.getStorageSync('api')
+					// Use app.getApi() to obtain a safe api string (falls back to 'none')
+					const apiParam = (typeof (app as any).getApi === 'function') ? (app as any).getApi() : (wx.getStorageSync('api') && wx.getStorageSync('api').api) || 'none';
 					if (app && app.globalData) {
 						app.globalData.isChoosingImage = false
 						let tempFilePaths = res.tempFiles
 						wx.uploadFile({
-							url: app.globalData.urlApi + 'user/uploadImage/?code=' + wechatId + '&api=' + api.api,
+							url: app.globalData.urlApi + 'user/uploadImage/?code=' + wechatId + '&api=' + apiParam,
 							filePath: tempFilePaths[0].tempFilePath,
 							name: 'file',
 							formData: {
@@ -981,7 +982,7 @@ export class UserService {
 			};
 			const app = getApp<IAppOption>();
 			app.callApi({
-				url: '?object=user&action=create',
+				url: '/user/create',
 				method: 'POST',
 				data: accountData,
 				success: (res: any) => {

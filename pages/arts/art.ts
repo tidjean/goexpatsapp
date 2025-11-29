@@ -4,6 +4,7 @@
 // pages/articles/article.js
 const user = require('../../services/userService')
 let articleService = require('../../services/articleService.js')
+const listingService = require('../../services/listingService.js')
 
 Page({
 
@@ -30,24 +31,21 @@ Page({
             confirmText: 'MODAL_YES',
             success(res) {
                 if (res.confirm) {
-                    getApp<IAppOption>().callApi({
-                        url: 'content/remove&id=' + that.data.article.id,
-                        success() {
-                            getApp<IAppOption>().ln('MODAL_SUCCESS', title => {
-                                wx.showToast({
-                                    title: title,
-                                    icon: 'success',
-                                    image: '',
-                                    duration: 2000,
-                                    mask: true,
-                                    success() {
-                                        wx.reLaunch({
-                                            url: '/pages/index/index',
-                                        })
-                                    },
-                                })
+                    listingService.deleteListing(that.data.article.id, () => {
+                        getApp<IAppOption>().ln('MODAL_SUCCESS', title => {
+                            wx.showToast({
+                                title: title,
+                                icon: 'success',
+                                image: '',
+                                duration: 2000,
+                                mask: true,
+                                success() {
+                                    wx.reLaunch({
+                                        url: '/pages/index/index',
+                                    })
+                                },
                             })
-                        },
+                        })
                     })
                 }
             }

@@ -216,7 +216,7 @@ Component({
             const that = this
             getApp<IAppOption>().loading()
             getApp<IAppOption>().callApi({
-                url: 'review/validate/?id=' + that.data.art.id,
+                url: 'reviews/' + that.data.art.id + '/validate',
                 success(res) {
                     let pages = getCurrentPages()
                     let page = pages[pages.length - 1];

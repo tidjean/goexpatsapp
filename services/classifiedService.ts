@@ -260,7 +260,7 @@ function add(fnExec = function (_r: any) { }) {
     let app = getApp<IAppOption>()
     app.loading()
     //send the request
-    const url = 'classified/add/';
+    const url = 'classified/';
     let s = wx.getStorageSync("dataPost")
 
     // Debug: Log des données envoyées
@@ -304,17 +304,12 @@ function edit(fnExec = function () { }) {
     // Prefer explicit id fields (id, lid, contentid)
     const id = (s && (s.id || s.lid || s.contentid)) ? (s.id || s.lid || s.contentid) : null
 
-    let url = 'classified/edit/'
-    let method: any = 'POST'
-    if (id) {
-        url = `classifieds/${id}`
-        method = 'PUT'
-    }
+    let url = `classifieds/${id}`
 
     app.callApi({
         url: url,
         data: s,
-        method: method,
+        method: 'PUT',
         success(res: resGoexpatsApi) {
             if (res.data.success) {
                 app.loading(false)
@@ -327,4 +322,25 @@ function edit(fnExec = function () { }) {
     })
 }
 
-export { getClassified, getCategories, getCharities, buy, sold, getMyItemToSwap, getItemToSwap, setSwapAction, changeSwapActionStatus, getClassifiedType, validateCharity, cancelCharity, add, edit };
+function deleteClassified(id: number, fnExec = function (_r: any) { }) {
+    const app = getApp<IAppOption>()
+    app.loading()
+    app.callApi({
+        url: 'classifieds/' + id,
+        method: 'DELETE',
+        success(res: resGoexpatsApi) {
+            app.loading(false)
+            if (res.data.success) {
+                fnExec(res.data)
+            } else {
+                app.modalError(res.data.message)
+            }
+        },
+        fail() {
+            app.loading(false)
+            app.modalError('Failed to delete classified')
+        }
+    })
+}
+
+export { getClassified, getCategories, getCharities, buy, sold, getMyItemToSwap, getItemToSwap, setSwapAction, changeSwapActionStatus, getClassifiedType, validateCharity, cancelCharity, add, edit, deleteClassified };
