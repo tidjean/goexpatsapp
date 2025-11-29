@@ -6,7 +6,7 @@
 
 const dev = true
 const sub = (dev) ? 'apidev' : 'www'
-const local = true;
+const local = false;
 
 let urlApi = "https://" + sub + ".goexpats.com/api/";
 let urlMedias = "https://"+ sub +".goexpats.com/api/medias/";
@@ -15,7 +15,7 @@ if (dev) {
 }
 if (local) {
     urlApi = "http://localhost:8002/api/";
-    urlMedias = "http://dev.goexpats.com/medias/";
+    urlMedias = "https://dev.goexpats.com/medias/";
 }
 export let conf = {
     "appId": "wx57d2f234802d3fda",

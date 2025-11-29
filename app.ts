@@ -108,8 +108,8 @@ App<IAppOption>({
         // })
 
         if (wx.canIUse('getUpdateManager')) {
-            const updateManager = wx.getUpdateManager()
-            if (typeof updateManager != 'undefined') {
+                const updateManager = wx.getUpdateManager()
+                if (typeof updateManager != 'undefined') {
                 updateManager.onCheckForUpdate(function (res: any) {
                     if (res.hasUpdate) {
                         updateManager.onUpdateReady(function () {
@@ -152,8 +152,8 @@ App<IAppOption>({
 
         // Initialize user service to check session and load user data
         userService.userService.initialize().catch((error) => {
-            console.error('=== FAILED TO INITIALIZE USER SERVICE ===', error);
-        });
+            // initialization error intentionally suppressed in production
+          });
 
         //clear the cache
         let keysKeep = ['api', 'ln', 'ln_hash', 'user', 'askAgain', 'language', 'redirection', 'isAdmin']
@@ -184,16 +184,22 @@ App<IAppOption>({
             url: this.globalData.urlApi + 'content/getLanguageHash/?ln=en',
             method: 'POST',
             success(res: WechatMiniprogram.RequestSuccessCallbackResult) {
-                const data = typeof res.data === 'string' ? JSON.parse(res.data) : res.data;
-                
+                // Guard: server may return HTML or an error page (starts with '<') causing JSON.parse to throw.
+                // Be defensive: try parsing JSON, but if it fails, log and skip language update.
+                let data: any;
+                try {
+                    data = (typeof res.data === 'string') ? JSON.parse(res.data) : res.data;
+                } catch (err) {
+                    // Failed to parse JSON response for language hash; skip update (no logging)
+                    return; // gracefully exit success handler
+                }
+
                 // Calculate hash of current cached translations
                 const currentLn = wx.getStorageSync('ln') || {}
                 const currentHash = hashTranslations(currentLn)
-                const serverHash = data.obj.hash
-                
-                
-                
-                if (serverHash !== currentHash) {
+                const serverHash = data && data.obj ? data.obj.hash : undefined
+
+                if (typeof serverHash !== 'undefined' && serverHash !== currentHash) {
                     wx.setStorageSync('ln', null)
                     // Fetch the new language strings now that hash has changed
                     l.getFileLn(() => {
@@ -227,7 +233,7 @@ App<IAppOption>({
                 });
             }
         } catch (e) {
-            console.error('[App.onLaunch] anonymous-login check failed:', e);
+            // anonymous-login check failed; suppressed in production
         }
 
         //contain the launchoption object "l" and the object "user" into one new object
@@ -251,7 +257,7 @@ App<IAppOption>({
                 wx.setStorageSync('user', null);
             }
         }).catch((error) => {
-            console.error('Error checking session in onShow:', error);
+            // session check error suppressed
         });
     },
 
@@ -288,14 +294,13 @@ App<IAppOption>({
 
     //call api
     callApi(data: any, noUser = false) {
-        console.log('--- callApi invoked with data:', data);
         // Prefer the current `this` (when callApi is invoked as a method on an app
         // instance) — fall back to the runtime `getApp()` when unavailable. This
         // avoids `getApp()` returning undefined in some runtime contexts (e.g.
         // when called very early with a passed-in app object).
         const app = ((this && (this as any).globalData) ? (this as any) : (typeof getApp === 'function' ? getApp<IAppOption>() : undefined)) as IAppOption;
         if (!app) {
-            console.error('[app.callApi] No app instance available (getApp returned undefined)');
+            // No app instance available
             return;
         }
         
@@ -403,10 +408,10 @@ App<IAppOption>({
                         try {
                             userService.forceUserReady();
                         } catch (e) {
-                            console.error('Error forcing user ready after refresh:', e);
+                            // suppressed
                         }
                     }).catch((e) => {
-                        console.warn('refreshUser failed while queuing like call:', e);
+                        // refreshUser failed while queuing like call; suppressed
                     });
 
                     return; // don't proceed now - queued
@@ -414,7 +419,6 @@ App<IAppOption>({
             }
         } catch (e) {
             // noop if regex or storage access fails
-            console.error('Error checking auth-like endpoint:', e);
         }
 
         if (!app.globalData.userReady && !noUser && !data.url.includes('content/getLanguage') && !isUserGetCall) {
@@ -555,11 +559,11 @@ App<IAppOption>({
                                     // Retry request with authRetry = false to prevent infinite loop
                                     doRequest(reqData, retries, false);
                                 } else {
-                                    console.error('[app.callApi] Failed to refresh token on 401.');
+                                    // Failed to refresh token on 401; proceed to callback
                                     reqData.success && reqData.success(res);
                                 }
                             }).catch((err) => {
-                                console.error('[app.callApi] Error refreshing user on 401:', err);
+                                // Error refreshing user on 401; proceed to callback
                                 reqData.success && reqData.success(res);
                             });
                             return;
@@ -580,7 +584,7 @@ App<IAppOption>({
                                     return;
                                 }
                             } catch (e) {
-                                console.error('Error computing fallback URL on 404:', e);
+                                // Error computing fallback URL on 404; suppressed
                             }
                         }
                         // forward original success
@@ -605,7 +609,7 @@ App<IAppOption>({
                     complete: reqData.complete
                 });
             } catch (e) {
-                console.error('Error in doRequest:', e);
+                // Error in doRequest; suppressed
                 reqData.fail && reqData.fail(e);
             }
         };
@@ -655,11 +659,9 @@ App<IAppOption>({
                 }
                 // Build URL and include queryParams (if any) before adding code/session/api
                 const qp = buildQueryFromParams(data.params);
-                console.log('=== data.params===', data.params);
                 const sym = data.url.includes('?') ? '&' : '?'
                 let url = base + data.url;
                 if (qp) url = appendQueryToUrl(url, qp);
-                console.log('=== url before code/session/api===', url);
                 url = url + (url.indexOf('?') >= 0 ? '&' : '?') + 'code=' + encodeURIComponent(userData.wechatId) + '&session=' + encodeURIComponent(app.globalData.session) + '&api=' + encodeURIComponent(apiParam);
                 data.url = url
 
@@ -675,7 +677,7 @@ App<IAppOption>({
                         if (!data.header) data.header = {};
                         data.header['Authorization'] = 'Bearer ' + cachedUser.token;
                     } else {
-                        console.warn('[app.callApi] No token found even after refresh attempt. Requesting without auth.');
+                        // no token found; proceeding without auth
                     }
                     doRequest(data);
                 };
@@ -693,7 +695,6 @@ App<IAppOption>({
                     cachedUser = wx.getStorageSync('user') || cachedUser;
                 } catch (e) {
                     // ignore refresh errors and continue without token
-                    console.warn('⚠️ [app.callApi] refreshUser failed, proceeding without token', e);
                 }
 
                 setAuthHeaderAndSend();
@@ -1083,7 +1084,7 @@ App<IAppOption>({
     initializeApp() {
         // Initialize user service for authentication
         userService.userService.initialize().catch((error) => {
-            console.error('Failed to initialize user service in initializeApp:', error);
+            // initialization error suppressed
         });
     },
     
@@ -1102,7 +1103,7 @@ App<IAppOption>({
                 }
             }
         } catch (error) {
-            console.error('Error getting system info in setupSystemInfo:', error);
+            // Error getting system info suppressed
         }
     },
     
