@@ -304,7 +304,7 @@
             <view class="separator"></view>
             <view id="reviews">
                 <review art="{{comment}}" wx:for="{{event.reviews}}" id="reviewid-{{comment.id}}" wx:for-item="comment"
-                    wx:key="*this"></review>
+                    wx:key="$index"></review>
             </view>
             <view class="separator"></view>
         </view>
