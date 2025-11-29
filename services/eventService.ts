@@ -41,7 +41,7 @@ function add(fnExec = function (_r: any) { }) {
                 if (images.length) {
                     
                     // Extraire les chemins de fichiers des objets média
-                    const filePaths = images.map((media: any) => media.src);
+                    const filePaths = images.map((media: any) => media.url);
                     
                     mediaService.queueAddMedia(res.data.obj.id, 0, 'listing', filePaths, 0, () => {
                         app.loading(false)
@@ -94,7 +94,7 @@ function edit(fnExec = function (_r: any) { }) {
                 if (images.length > 0) {
                     
                     // Extraire les chemins de fichiers des objets média  
-                    const filePaths = images.map((media: any) => media.src || media.tempFilePath);
+                    const filePaths = images.map((media: any) => media.url || media.tempFilePath);
                     
                     mediaService.queueAddMedia(res.data.obj.id || s.id, 0, 'listing', filePaths, 0, () => {
                         app.loading(false)

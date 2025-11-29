@@ -118,7 +118,7 @@ Component({
             const that = this
             let comment = this.data.editingComment || this.data.art.comment || ''
             let rating = this.data.art.rating || 0
-            
+
             if (!comment || comment.trim() === '') {
                 getApp<IAppOption>().showModal({
                     title: 'MODAL_ERROR',
@@ -130,7 +130,7 @@ Component({
             }
 
             getApp<IAppOption>().loading()
-            
+
             // Call the API to update the review
             reviewService.postReview({
                 rid: that.data.art.id,
@@ -149,7 +149,7 @@ Component({
                         that.data.art.comment = comment
                         that.data.art.rating = rating
                         that.data.art.rating_png = rating
-                        
+
                         that.setData({
                             art: that.data.art,
                             showEditReviewModal: false
@@ -183,6 +183,11 @@ Component({
                             let pages = getCurrentPages()
                             let page = pages[pages.length - 1];
 
+                            // hide the modal (use the captured `that` reference)
+                            that.setData({
+                                showManageModal: false
+                            })
+
                             // If we're on moderation pages, refresh moderation list.
                             if (page.route.indexOf('moderation') != -1) {
                                 page.getModeration()
@@ -197,9 +202,6 @@ Component({
                                     page.getReview()
                                     return
                                 }
-                                this.setData({
-                                    showManageModal: false
-                                })
                             } catch (e) {
                                 // ignore errors and fall back to hiding the review
                             }

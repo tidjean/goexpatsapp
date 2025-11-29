@@ -18,9 +18,9 @@
 			<swiper class="screen-swiper  square-dot" indicator-dots="true" indicator-color="#fff"
 				indicator-active-color="#ccc">
 				<swiper-item wx:for="{{art.medias}}" wx:for-item="media" wx:key="*this" data-index="{{index}}">
-					<image lazy-load class="imagesR" mode="aspectFill" src="{{media.src}}"
+					<image lazy-load class="imagesR" mode="aspectFill" src="{{media.url}}"
 						wx:if="{{media.type == 'photo'}}"></image>
-					<video class="imagesR" src="{{media.src}}" autoplay muted loop show-progress="{{false}}"
+					<video class="imagesR" src="{{media.url}}" autoplay muted loop show-progress="{{false}}"
 						show-center-play-btn="{{false}}" show-play-btn="{{false}}" show-fullscreen-btn="{{false}}"
 						wx:else></video>
 				</swiper-item>

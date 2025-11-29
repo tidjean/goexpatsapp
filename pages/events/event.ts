@@ -483,6 +483,20 @@ Page({
      * 生命周期函数--监听页面显示
      */
     onShow() {
+        // If the app just returned from the native media picker, skip the
+        // automatic reload to avoid closing modals or resetting component state.
+        try {
+            const g = getApp()
+            const choosing = !!g._choosingMedia
+            const last = g._lastChoosingMedia || 0
+            if (choosing && (Date.now() - last) < 5000) {
+                // Clear the flag and skip reload once
+                g._choosingMedia = false
+                g._lastChoosingMedia = 0
+                return
+            }
+        } catch (e) {}
+
         if (!this.data.load) {
             this.getEvent(this.data.event.id)
         }

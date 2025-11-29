@@ -13,9 +13,9 @@
              <swiper-item wx:for="{{article.medias}}" wx:for-item="media" wx:key="*this" bindtap="showPicture"
                  data-index="{{index}}">
                  <view wx:if="{{media.type == 'photo'}}">
-                     <image src="{{media.src}}" mode="aspectFill" class="bg-black"></image>
+                     <image src="{{media.url}}" mode="aspectFill" class="bg-black"></image>
                  </view>
-                 <video src="{{media.src}}" wx:else class="videoSwiper" autoplay muted loop show-progress="{{false}}"
+                 <video src="{{media.url}}" wx:else class="videoSwiper" autoplay muted loop show-progress="{{false}}"
                      show-center-play-btn="{{false}}" show-play-btn="{{false}}" show-fullscreen-btn="{{false}}"></video>
              </swiper-item>
          </swiper>

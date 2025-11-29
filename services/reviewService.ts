@@ -64,6 +64,13 @@ function postReview(data: any, fnExec = function (_r: any) { }) {
                         const mediaPaths = medias.map((m: any) => m.src || m);
                         mediaService.queueAddMedia(listingId, reviewId, 'listing', mediaPaths, 0, () => {
                             app.loading(false);
+                            const pages: any[] = (typeof getCurrentPages === 'function') ? getCurrentPages() as any[] : [];
+                            if (pages && pages.length) {
+                                const currentPage = pages[pages.length - 1];
+                                if (currentPage && typeof currentPage.getReview === 'function') {
+                                    try { currentPage.getReview(); } catch (e) { console.error(e); }
+                                }
+                            }
                             fnExec(returnData.id || reviewId);
                         });
                     } else {

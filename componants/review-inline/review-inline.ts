@@ -157,6 +157,14 @@ Component({
         },
         selectMedia() {
             const that = this
+            // Mark that the app is opening the native media picker so pages
+            // can avoid reloading when onShow fires after the picker returns.
+            try {
+                const g = getApp()
+                g._choosingMedia = true
+                g._lastChoosingMedia = Date.now()
+            } catch (e) {}
+
             wx.chooseMedia({
                 count: 9 - this.data.medias.length,
                 mediaType: ['image', 'video'],
@@ -173,6 +181,16 @@ Component({
                     that.setData({
                         medias: that.data.medias
                     })
+                }
+                ,
+                complete() {
+                    // Clear the choosing flag shortly after returning.
+                    try {
+                        const g = getApp()
+                        g._choosingMedia = false
+                        // keep timestamp for a few seconds for safety checks
+                        setTimeout(() => { try { g._lastChoosingMedia = 0 } catch (e) {} }, 3500)
+                    } catch (e) {}
                 }
             })
         },

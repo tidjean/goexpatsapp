@@ -655,6 +655,20 @@ Page({
      * 生命周期函数--监听页面显示
      */
     onShow() {
+        // If we just returned from the native media picker, skip reload to
+        // avoid closing open modals (chooseMedia opens the system picker which
+        // triggers onShow when the app returns).
+        try {
+            const g = getApp()
+            const choosing = !!g._choosingMedia
+            const last = g._lastChoosingMedia || 0
+            if (choosing && (Date.now() - last) < 5000) {
+                g._choosingMedia = false
+                g._lastChoosingMedia = 0
+                return
+            }
+        } catch (e) {}
+
         if (!this.data.load) {
             this.getPlace(this.data.place.id)
         }
