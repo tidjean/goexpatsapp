@@ -45,7 +45,7 @@ export class UserService {
 	 */
 	onUserChange(callback: (user: UserProfile | null) => void): () => void {
 		this.userChangeListeners.push(callback);
-		
+
 		// Return unsubscribe function
 		return () => {
 			const index = this.userChangeListeners.indexOf(callback);
@@ -131,8 +131,8 @@ export class UserService {
 	 * Authentifie l'utilisateur avec le serveur
 	 */
 	private async authenticateUser(cachedUser: any, wechatCode: string): Promise<void> {
-	// Begin authentication
-		
+		// Begin authentication
+
 		// Stocker un utilisateur temporaire pour l'API
 		this.storeTempUser(wechatCode);
 
@@ -141,7 +141,7 @@ export class UserService {
 			console.error('❌ [UserService] App ou globalData non disponible');
 			throw new Error('App not available');
 		}
-		
+
 		try {
 			const userRes = await this.callUserGetApi(app, wechatCode);
 
@@ -153,7 +153,7 @@ export class UserService {
 				// Always compare server user with cached user
 				const shouldUpdate = this.shouldUpdateCache(cachedUser, serverUser);
 				// Determine if cache update is necessary
-				
+
 				if (shouldUpdate) {
 					// Updating cache and restarting app
 					this.updateUserAndRestart(serverUser);
@@ -175,16 +175,16 @@ export class UserService {
 				}
 			}
 		} catch (error) {
-				console.error('❌ [UserService] Échec de l\'appel API:', error);
-				// If API fails but we have a valid cached user, keep using it
-				if (cachedUser && cachedUser.nickname !== this.TEMP_USER_MARKER && cachedUser.account === 'registered') {
-					this.currentUser = cachedUser;
-				} else {
-					this.createAnonymousUser();
-				}
+			console.error('❌ [UserService] Échec de l\'appel API:', error);
+			// If API fails but we have a valid cached user, keep using it
+			if (cachedUser && cachedUser.nickname !== this.TEMP_USER_MARKER && cachedUser.account === 'registered') {
+				this.currentUser = cachedUser;
+			} else {
+				this.createAnonymousUser();
 			}
-            
-			// End authentication
+		}
+
+		// End authentication
 	}
 
 	/**
@@ -274,7 +274,7 @@ export class UserService {
 		// Compare normalized users
 		const normalizedCached = this.normalizeUser(cachedUser);
 		const normalizedServer = this.normalizeUser(serverUser);
-		
+
 		const isDifferent = JSON.stringify(normalizedServer) !== JSON.stringify(normalizedCached);
 
 		if (isDifferent) {
@@ -457,7 +457,7 @@ export class UserService {
 				console.warn('App or globalData not available for processing API queue');
 				return;
 			}
-			
+
 			const queue = app.globalData.apiQueue || [];
 			if (queue.length === 0) return;
 
@@ -496,7 +496,7 @@ export class UserService {
 				console.error('App or globalData not available for API call');
 				return;
 			}
-			
+
 			const api = wx.getStorageSync('api') || { api: 'none' };
 			const separator = apiCall.url.includes('?') ? '&' : '?';
 
@@ -697,7 +697,7 @@ export class UserService {
 				console.error('App or globalData not available for avatar save');
 				return;
 			}
-			
+
 			app.loading()
 			app.globalData.isChoosingImage = true
 
@@ -841,16 +841,16 @@ export class UserService {
 		// Fallback to cached user in storage
 		try {
 			const cachedUser = this.getCachedUser();
-			
+
 			// User is logged in if:
 			// 1. Has registered account, OR
 			// 2. Has openid/wechatId (authenticated via WeChat) and is not anonymous
 			const isRegistered = cachedUser && cachedUser.account === 'registered';
-			const isAuthenticated = cachedUser && 
-				cachedUser.nickname !== 'anonymous' && 
+			const isAuthenticated = cachedUser &&
+				cachedUser.nickname !== 'anonymous' &&
 				cachedUser.nickname !== this.TEMP_USER_MARKER &&
 				(cachedUser.openid || cachedUser.wechatId);
-			
+
 			if (isRegistered || isAuthenticated) {
 				return true;
 			}
@@ -974,7 +974,7 @@ export class UserService {
 		try {
 			// Get WeChat code for authentication
 			const wechatCode = await this.getWeChatCode();
-			
+
 			// Include WeChat code in user data
 			const accountData = {
 				...userData,
@@ -1057,7 +1057,6 @@ export class UserService {
 	 * Get content by ID
 	 */
 	getContent(id: number, fnExec = function (_r: any) { }): void {
-		console.log('Getting content for ID:', id);
 		const app = getApp<IAppOption>();
 		app.loading();
 		app.callApi({
@@ -1082,10 +1081,21 @@ export class UserService {
 			}
 		});
 	}
-}
 
-// Instance singleton
-export const userService = new UserService();
+	getFavorites(fnExec = function (_r: any) { }): void {
+		const app = getApp<IAppOption>();
+		app.loading();
+		app.callApi({
+			url: 'listings/favorites',
+			success: (res: resGoexpatsApi) => {
+				app.loading(false);
+				fnExec(res.data.obj);
+			}
+		});
+	}
+}
+	// Instance singleton
+	export const userService = new UserService();
 
 // ============ EXPORTS POUR COMPATIBILITÉ ============
 
@@ -1173,10 +1183,17 @@ export function isFellowingOfficialAccountPlus(fnExec: (_r: any) => void): void 
 
 // Convenience export to get the raw Sanctum token (if any)
 export function getToken(): string | null {
-    return userService.getToken();
+	return userService.getToken();
 }
 
 // Convenience export to check whether the user is logged in
 export function isLoggedIn(): boolean {
-    return userService.isLoggedIn();
+	return userService.isLoggedIn();
 }
+
+export function getFavorites(fnExec = function (_r: any) { }): void {
+	userService.getFavorites(fnExec);
+}
+
+// Initialize the user service on module load
+userService.initialize();

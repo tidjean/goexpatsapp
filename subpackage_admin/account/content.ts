@@ -1,6 +1,34 @@
 // Converted from JS to TS
-// TODO: Add proper TypeScript types
-const userService = require('../../services/userService')
+import { userService } from '../../services/userService'
+
+type ContentPageOptions = {
+    id?: number | string,
+    content?: 'content' | 'favorite'
+}
+
+type ContentEntries = {
+    places: PlaceDef[],
+    events: EventDef[],
+    articles: ArticleDef[],
+    classifieds: ClassifiedDef[],
+    reviews: ReviewDef[],
+    tickets: TicketDef[]
+}
+
+type ContentPayload = {
+    entries?: ContentEntries,
+    favorites?: ContentEntries,
+    user?: User
+}
+
+const createEmptyEntries = (): ContentEntries => ({
+    places: [],
+    events: [],
+    articles: [],
+    classifieds: [],
+    reviews: [],
+    tickets: []
+})
 
 Page({
 
@@ -8,9 +36,11 @@ Page({
      * Page initial data
      */
     data: {
-        entries: false
+        entries: false,
+        activeNames: [],
+        user: null
     },
-    onChangeAccordion(e) {
+    onChangeAccordion(e: WechatMiniprogram.CustomEvent<Array<string | number>>) {
         this.setData({
             activeNames: e.detail,
         });
@@ -18,27 +48,58 @@ Page({
     /**
      * Lifecycle function--Called when page load
      */
-    onLoad(options) {
+    onLoad(options: ContentPageOptions) {
         const that = this
-        function getContent(id) {
-            userService.getContent(id, rEntries => {
-                let entries = {}
-                if (options.content == 'content') {
-                    entries = rEntries.entries;
-                } else {
-                    entries = rEntries.favorites;
-                }
-                that.setData({
-                    entries,
-                    user: rEntries.user
-                })
-            })
+
+        const normalizeEntries = (payload: ContentPayload): ContentEntries => {
+            // API sometimes returns the list under `entries` (favorites response)
+            // and sometimes under `favorites` (older shape). Accept both.
+            const selectedEntries = options.content === 'content'
+                ? payload.entries
+                : (payload.favorites || payload.entries)
+            return {
+                ...createEmptyEntries(),
+                ...(selectedEntries || {})
+            }
         }
 
-        if (typeof options.id != 'undefined' && options.id > 0) {
-            getContent(options.id)
+        const getContent = (id: number) => {
+            console.log('Loading content for user ID:', id, 'with content type:', options.content)
+            if (options.content === 'favorite') {
+                that.setData({ entries: createEmptyEntries() })
+                userService.getFavorites((rEntries: ContentPayload = {}) => {
+                    // Guard against undefined API responses - set safe defaults
+                    const payload = rEntries || {}
+                    const entries = normalizeEntries(payload)
+                    const user = payload.user || null
+
+                    that.setData({
+                        entries,
+                        user
+                    })
+                })
+            } else {
+                that.setData({ entries: false })
+                userService.getContent(id, (rEntries: ContentPayload = {}) => {
+                    // Guard against undefined API responses - set safe defaults
+                    const payload = rEntries || {}
+                    const entries = normalizeEntries(payload)
+                    const user = payload.user || null
+
+                    that.setData({
+                        entries,
+                        user
+                    })
+                })
+            }
+        }
+
+        const numericId = typeof options.id !== 'undefined' ? Number(options.id) : undefined
+
+        if (typeof numericId !== 'undefined' && numericId > 0) {
+            getContent(numericId)
         } else {
-            userService.getUser((userData) => {
+            userService.getUser((userData: User) => {
                 getContent(userData.uid)
             })
         }

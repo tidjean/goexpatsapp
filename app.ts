@@ -549,8 +549,8 @@ App<IAppOption>({
                 wx.request({
                     ...reqData,
                     success: (res: any) => {
-                        // Handle 401 Unauthorized - Token expired or invalid
-                        if (res.statusCode === 401 && authRetry) {
+                            // Handle 401 Unauthorized - Token expired or invalid
+                            if (res.statusCode === 401 && authRetry) {
                             userService.refreshUser().then((user) => {
                                 if (user && user.token) {
                                     // Update Authorization header
@@ -567,7 +567,32 @@ App<IAppOption>({
                                 reqData.success && reqData.success(res);
                             });
                             return;
-                        }
+                            }
+
+                            // Handle API-level authentication error messages (some endpoints return
+                            // 200 with success:false and message 'Authentication required') by
+                            // attempting to refresh the user/token and retrying once.
+                            try {
+                                const serverMsg = res && res.data && res.data.message;
+                                const serverSuccessFlag = res && res.data && typeof res.data.success !== 'undefined' ? res.data.success : true;
+                                if (res.statusCode === 200 && serverSuccessFlag === false && typeof serverMsg === 'string' && /authentication required/i.test(serverMsg) && authRetry) {
+                                    userService.refreshUser().then((user) => {
+                                        if (user && user.token) {
+                                            if (!reqData.header) reqData.header = {};
+                                            reqData.header['Authorization'] = 'Bearer ' + user.token;
+                                            // Retry once, avoid infinite loop
+                                            doRequest(reqData, retries, false);
+                                        } else {
+                                            reqData.success && reqData.success(res);
+                                        }
+                                    }).catch(() => {
+                                        reqData.success && reqData.success(res);
+                                    });
+                                    return;
+                                }
+                            } catch (e) {
+                                // ignore parsing errors and continue
+                            }
 
                         // If server returned 404, try alternate resource naming once
                         if (res.statusCode === 404 && retries > 0 && typeof reqData.url === 'string' && reqData.url.includes('/')) {

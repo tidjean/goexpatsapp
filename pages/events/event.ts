@@ -1,5 +1,6 @@
 import * as eventService from '../../services/eventService'
 import * as userService from '../../services/userService'
+import { makeImagesResponsive } from '../../services/richTextService'
 
 const app = getApp<IAppOption>()
 
@@ -191,6 +192,15 @@ Page({
                             latitude: res.data.obj.location.jr_latitude,
                             iconPath: '/pictures/infos_icons/here.png'
                         })
+                    }
+
+                    // Ensure introtext images are responsive
+                    try {
+                        if (res.data.obj && res.data.obj.introtext) {
+                            res.data.obj.introtext = makeImagesResponsive(res.data.obj.introtext) as any
+                        }
+                    } catch (e) {
+                        console.error('richText sanitize failed', e)
                     }
 
                     //test if the current user is the owner

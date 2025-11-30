@@ -1,5 +1,6 @@
 import * as user from '../../services/userService'
 import * as placeService from '../../services/placeService.js'
+import { makeImagesResponsive } from '../../services/richTextService'
 import * as listingService from '../../services/listingService.js'
 const app = getApp<IAppOption>()
 
@@ -182,6 +183,14 @@ Page({
             id = that.data.place.id
         }
         placeService.getPlace(id, (place: PlaceDef) => {
+            // Ensure introtext images are responsive (images come from API as HTML or nodes)
+            try {
+                if (place && place.introtext) {
+                    place.introtext = makeImagesResponsive(place.introtext) as any
+                }
+            } catch (e) {
+                console.error('richText sanitize failed', e)
+            }
             place.old_events3 = place.old_events.slice(0, 1)
             place.owner = (place.created_by == that.data.user.uid) ? 1 : 0
             // Ensure each attending user has a precomputed background CSS string

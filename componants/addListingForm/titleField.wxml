@@ -1,6 +1,6 @@
 <!-- Composant réutilisable pour le champ titre -->
 <view class="cu-form-group">
-    <input-go wx:if="{{type != 'review'}}" placeholder="{{ln.ADDLISTING_TITLE}}" value="{{value}}"
+    <input-go wx:if="{{type != 'review'}}" placeholder="{{ln.ADDLISTING_TITLE || ''}}" value="{{value}}"
         bind:change="handleChange" field="title" mandatory="{{true}}">
     </input-go>
 </view>

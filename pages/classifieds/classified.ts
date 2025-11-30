@@ -137,6 +137,14 @@ Page({
                 }
             }
 
+            try {
+                if (classified && classified.introtext) {
+                    classified.introtext = require('../../services/richTextService').makeImagesResponsive(classified.introtext)
+                }
+            } catch (e) {
+                console.error('richText sanitize failed', e)
+            }
+
             that.setData({
                 classified
             })

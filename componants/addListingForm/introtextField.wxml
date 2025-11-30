@@ -3,7 +3,7 @@
     <switch class="blue" checked="{{!basicEditor}}" bindchange="editor"></switch>
 </view>
 <view class="field-container" wx:if="{{basicEditor}}">
-    <input-go placeholder="{{ln.ADDLISTING_DESCRIPTION}}" value="{{value}}" bind:change="handleChange" type="textarea">
+    <input-go placeholder="{{ln.ADDLISTING_DESCRIPTION || ''}}" value="{{value}}" bind:change="handleChange" type="textarea">
     </input-go>
 </view>
 <view class='wrapper solid-top' wx:else>

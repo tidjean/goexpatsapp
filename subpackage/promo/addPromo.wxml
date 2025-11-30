@@ -31,16 +31,16 @@
             </view>
         </bulle>
         <bulle>
-            <input-go placeholder="{{ln.PROMO_INPUT_TITLE}}" value="{{promo.title}}" bind:change="inputChange" data-field="title" mandatory></input-go>
+            <input-go placeholder="{{ln.PROMO_INPUT_TITLE || ''}}" value="{{promo.title}}" bind:change="inputChange" data-field="title" mandatory></input-go>
             <view class="cu-form-group" wx:if="{{promo.id > 0}}">
                 <user user="{{helpers.safeObject(promo.userInfos)}}"></user>
                 <button class="cu-btn bg-blue shadow cuIcon-search" bindtap="ShowsearchUser">
                     <ln key="COMMON_CHANGE_OWNER"></ln>
                 </button>
             </view>
-            <input-go wx:if="{{promo.special != 'offert'}}" placeholder="{{ln.PROMO_WRITE_HERE}}" value="{{promo.conditions}}" bind:change="inputChange" data-field="conditions" data-index="{{index}}" mandatory textarea></input-go>
-            <input-go type="number" placeholder="{{ln.PROMO_QTY_TOTAL}}" value="{{promo.quantity}}" bind:change="inputChange" data-field="quantity"></input-go>
-            <input-go placeholder="{{ln.PROMO_INPUT_EXPIRE_DATE}}" value="{{promo.expire}}" bindtap="openCalendar" data-icone="calendar" mandatory></input-go>
+            <input-go wx:if="{{promo.special != 'offert'}}" placeholder="{{ln.PROMO_WRITE_HERE || ''}}" value="{{promo.conditions}}" bind:change="inputChange" data-field="conditions" data-index="{{index}}" mandatory textarea></input-go>
+            <input-go type="number" placeholder="{{ln.PROMO_QTY_TOTAL || ''}}" value="{{promo.quantity}}" bind:change="inputChange" data-field="quantity"></input-go>
+            <input-go placeholder="{{ln.PROMO_INPUT_EXPIRE_DATE || ''}}" value="{{promo.expire}}" bindtap="openCalendar" data-icone="calendar" mandatory></input-go>
             <view class="cu-form-group">
                 <ln class="label" key="PROMO_UNIQ"></ln>
                 <switch bindchange="uniq" class="blue round" checked="{{promo.uniq}}"></switch>
@@ -72,7 +72,7 @@
             </view>
         </bulle>
         <bulle wx:for="{{promo.options}}" wx:key="id" title1="{{item.title}}" mandatory wx:if="{{promo.special != 'none'}}">
-            <input-go textarea mandatory placeholder="{{ln.PROMO_WRITE_HERE}}" bind:change="onChangeOption" wx:if="{{!calendar}}" data-index="{{index}}" data-field="conditions" value="{{item.conditions}}"></input-go>
+            <input-go textarea mandatory placeholder="{{ln.PROMO_WRITE_HERE || ''}}" bind:change="onChangeOption" wx:if="{{!calendar}}" data-index="{{index}}" data-field="conditions" value="{{item.conditions}}"></input-go>
         </bulle>
         <bulle title1="PROMO_BULLE_PICTURE" mandatory>
             <view class="cu-form-group">

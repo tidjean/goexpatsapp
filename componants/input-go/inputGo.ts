@@ -10,14 +10,18 @@ Component({
             type: Boolean,
             value: false
         },
+        // allow any incoming type (including null) and coerce to string in observer
         placeholder: {
-            type: String,
+            type: null,
             value: '',
-            observer: function(newVal: string) {
+            observer: function(newVal: any) {
                 if (newVal == null || newVal == undefined) {
                     this.setData({ placeholder: '' });
-                } else {
+                } else if (typeof newVal === 'string') {
                     this.setData({ placeholder: ln._t(newVal) });
+                } else {
+                    // fallback for non-string values
+                    this.setData({ placeholder: String(newVal) });
                 }
             }
         },

@@ -4,6 +4,7 @@
 // pages/articles/article.js
 const user = require('../../services/userService')
 let articleService = require('../../services/articleService.js')
+const { makeImagesResponsive } = require('../../services/richTextService')
 const listingService = require('../../services/listingService.js')
 
 Page({
@@ -57,6 +58,14 @@ Page({
             url: 'articles/' + id,
             success(res) {
                 res.data.obj.id = id
+                try {
+                    if (res.data.obj && res.data.obj.introtext) {
+                        res.data.obj.introtext = makeImagesResponsive(res.data.obj.introtext)
+                    }
+                } catch (e) {
+                    console.error('richText sanitize failed', e)
+                }
+
                 that.setData({
                     article: res.data.obj,
                 })

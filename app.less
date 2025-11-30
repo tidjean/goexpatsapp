@@ -353,6 +353,11 @@ rich-text {
 }
 
 /* Ensure images inside rich-text and descriptions fit the viewport */
+/* Support mini-program `image` tag inside rich-text and descriptions */
+rich-text image,
+.desc_summary image,
+image.responsive,
+/* Keep web fallback for img too */
 rich-text img,
 .desc_summary img,
 img.responsive {

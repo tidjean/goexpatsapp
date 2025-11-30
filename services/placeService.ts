@@ -1,5 +1,4 @@
 import * as userService from './userService'
-import * as mediaService from './mediaService'
 export { get, getModeration, claim, moderateClaim, moderation, search, getStats, publish, getReviews, getReference } from './listingService';
 
 function getPlace(id: number, fnExec = function (_r: any) { }) {

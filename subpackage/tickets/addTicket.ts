@@ -142,10 +142,11 @@ Page({
             timesearch
         })
         listingService.search(e.detail.value, results => {
-            if (that.data.user.isAdmin || that.data.user.isCityManager) {
-                let r = results['places'].concat(results['events'])
+            let r: any = []
+            if (that.data.user && (that.data.user.isAdmin || that.data.user.isCityManager)) {
+                r = (results['places'] || []).concat(results['events'] || [])
             } else {
-                let r = results['events']
+                r = results['events'] || []
             }
             that.setData({
                 results: r,

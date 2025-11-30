@@ -62,7 +62,7 @@ Component({
         goGroup() {
             const api = wx.getStorageSync('api')
             wx.redirectTo({
-                url: '/pages/page/iframe?url=' + encodeURIComponent(app.globalData.urlApi + '/wechat-groups-' + api.api),
+                url: '/pages/page/iframe?url=' + encodeURIComponent(app.globalData.urlApi + '/redirect/wechat-groups-' + api.api),
             })
         },
         goPlaces() {

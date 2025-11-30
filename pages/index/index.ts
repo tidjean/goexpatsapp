@@ -408,7 +408,7 @@ Page({
 			this.setData({
 				appTitle: api.display_name || api.name || 'GoExpats',
 				base: baseVal,
-				groupsUrl: encodeURIComponent(getApp<IAppOption>().globalData.urlApi + '/wechat-groups-' + baseVal)
+				groupsUrl: encodeURIComponent('wechat-groups-' + baseVal)
 			});
             
 		}
