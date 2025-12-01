@@ -14,7 +14,7 @@ function save(data: any, fnExec = (_r: any) => { }) {
                 app.modalError('API_ERROR')
             } else if (typeof data.image != 'undefined' && typeof data.image == 'string' && data.image.indexOf(app.globalData.mediasUrl) == -1) {
                 wx.uploadFile({
-                    url: app.globalData.urlApi + 'promo/addPicture/?id=' + res.data.obj + '&api=' + api.api,
+                    url: app.globalData.urlApi + 'promo/addPicture?id=' + res.data.obj + '&api=' + api.api,
                     filePath: data.image,
                     name: 'file',
                     success(resP: any) {

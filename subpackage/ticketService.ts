@@ -16,7 +16,7 @@ function buy(ticket: object) {
         } else {
             app.loading()
             app.callApi({
-                url: 'ticket/prepaid/',
+                url: 'ticket/prepaid',
                 data: {
                     ticket
                 },
@@ -95,25 +95,49 @@ function save(ticket: TicketDef, fnExec = function (_r: any) { }) {
             }
 
             if (typeof ticket.image != 'undefined' && typeof ticket.image == 'string' && (typeof app.globalData.mediasUrl == 'string' && ticket.image.indexOf(app.globalData.mediasUrl) == -1)) {
-                wx.uploadFile({
-                    url: app.globalData.urlApi + 'ticket/addPicture/?sid=' + res.data.obj.id + '&api=' + api.api,
-                    filePath: ticket.image,
-                    name: 'file',
-                    success(resP: any) {
-                        app.loading(false)
-                        let data = JSON.parse(resP.data)
-                        if (data.success == false) {
-                            app.modalError(resP.data.message)
-                        } else {
-                            fnExec(res.data.obj)
-                        }
-                    },
+                // wx.uploadFile({
+                //     url: app.globalData.urlApi + 'ticket/addPicture?sid=' + res.data.obj.id + '&api=' + api.api,
+                //     filePath: ticket.image,
+                //     name: 'file',
+                //     success(resP: any) {
+                //         app.loading(false)
+                //         let data = JSON.parse(resP.data)
+                //         if (data.success == false) {
+                //             app.modalError(resP.data.message)
+                //         } else {
+                //             fnExec(res.data.obj)
+                //         }
+                //     },
+                // })
+                addPicture(res.data.obj.id, ticket.image, function (_r: any) {
+                    app.loading(false)
+                    fnExec(res.data.obj)
                 })
             } else {
                 app.loading(false)
                 fnExec(res.data.obj)
             }
         }
+    })
+}
+
+function addPicture(ticketId: number, imagePath: string, fnExec = function (_r: any) { }) {
+    let app = getApp<IAppOption>()
+    const api = wx.getStorageSync('api')
+    app.loading()
+    wx.uploadFile({
+        url: app.globalData.urlApi + 'ticket/addPicture?sid=' + ticketId + '&api=' + api.api,
+        filePath: imagePath,
+        name: 'file',
+        success(resP: any) {
+            app.loading(false)
+            let data = JSON.parse(resP.data)
+            if (data.success == false) {
+                app.modalError(resP.data.message)
+            } else {
+                fnExec(data.obj)
+            }
+        },
     })
 }
 
@@ -161,20 +185,20 @@ function edit(ticket: { id: number, image: string, type: string, quantity: numbe
                 return
             }
 
-            wx.uploadFile({
-                url: app.globalData.urlApi + 'ticket/addPicture/?mid=' + res.data.obj.id + '&api=' + api,
-                filePath: ticket.image[0],
-                name: 'file',
-                success(resP: any) {
-                    app.loading(false)
-                    let data = JSON.parse(resP.data)
-                    if (data.success == false) {
-                        app.modalError(resP.data.message)
-                    } else {
-                        fnExec(res.data.obj)
-                    }
-                },
-            })
+            // wx.uploadFile({
+            //     url: app.globalData.urlApi + 'ticket/addPicture?mid=' + res.data.obj.id + '&api=' + api,
+            //     filePath: ticket.image[0],
+            //     name: 'file',
+            //     success(resP: any) {
+            //         app.loading(false)
+            //         let data = JSON.parse(resP.data)
+            //         if (data.success == false) {
+            //             app.modalError(resP.data.message)
+            //         } else {
+            //             fnExec(res.data.obj)
+            //         }
+            //     },
+            // })
         }
     })
 }
@@ -418,7 +442,7 @@ function delMatrice(mid: number, fnExec = function () { }) {
 function getUserTickets(id: number, fnExec = (_r: any) => { }) {
     let app = getApp<IAppOption>()
     app.loading()
-    const url = 'ticket/getUserTickets/?id=' + id
+    const url = 'ticket/getUserTickets?id=' + id
     app.callApi({
         url: url,
         success(res: resGoexpatsApi) {
@@ -443,4 +467,4 @@ function deleteFn(id: number, fnExec = () => { }) {
     app.apiCall(data)
 }
 
-export { buy, save, get, edit, refund, payScannedOwner, payOnwer, changeOwner, scan, delMatrice, getUserTickets, deleteFn }
+export { buy, save, get, edit, refund, payScannedOwner, payOnwer, changeOwner, scan, delMatrice, getUserTickets, deleteFn, addPicture}

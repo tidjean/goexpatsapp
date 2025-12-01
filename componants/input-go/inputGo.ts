@@ -25,12 +25,15 @@ Component({
                 }
             }
         },
+        // accept any incoming type to avoid framework type warnings; coerce to string
         value: {
-            type: String,
+            type: null,
             value: '',
-            observer: function(newVal: string) {
+            observer: function(newVal: any) {
                 if (newVal == null || newVal == undefined) {
                     this.setData({ value: '' });
+                } else if (typeof newVal !== 'string') {
+                    this.setData({ value: String(newVal) });
                 }
             }
         },
@@ -78,10 +81,12 @@ Component({
             this.triggerEvent('blur', e.detail)
         },
         changeValue(e: WechatMiniprogram.Input) {
+            const val = (e && e.detail && e.detail.value != null) ? String(e.detail.value) : '';
             this.setData({
-                value: e.detail.value
+                value: val
             })
-            this.triggerEvent('change', e.detail)
+            // emit normalized value in the event detail for consumers
+            this.triggerEvent('change', { value: val })
         },
         touchToFocus() {
             //focus on the child element input

@@ -107,6 +107,26 @@ Page({
                     that.setData({
                         ticket
                     })
+                    if (typeof ticket.id !== 'undefined' && ticket.id > 0) {
+                        app.loading()
+                        ticketService.addPicture(ticket.id, res.tempFilePaths[0], (serverImage?: string) => {
+                            // serverImage may be the stored path returned by the server
+                            if (serverImage) {
+                                ticket.image = serverImage
+                            }
+                            that.setData({ ticket })
+                            app.loading(false)
+                        }, (err?: any) => {
+                            app.loading(false)
+                            app.showModal({
+                                title: "MODAL_ERROR",
+                                content: "MODAL_UPLOAD_FAILED",
+                                showCancel: false,
+                                confirmText: "MODAL_OK",
+                            })
+                        })
+                    }
+
                 } else {
                     app.showModal({
                         title: "MODAL_INCORRECT_FORMAT",
