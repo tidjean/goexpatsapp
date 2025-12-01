@@ -34,7 +34,7 @@ Page({
                 })
             } else {
                 getApp<IAppOption>().callApi({
-                    url: 'ticket/addUser/?id=' + options.id,
+                    url: 'ticket/addUser?id=' + options.id,
                     success(res) {
                         if (res.data.success) {
                             getApp<IAppOption>().showModal({

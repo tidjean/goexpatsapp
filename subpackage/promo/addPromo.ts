@@ -293,7 +293,7 @@ Page({
                 if (res.confirm) {
                     app.loading()
                     app.callApi({
-                        url: 'promo/removeUser/?id=' + that.data.promo.id + '&uid=' + id,
+                        url: 'promo/removeUser?id=' + that.data.promo.id + '&uid=' + id,
                         success() {
                             app.loading(false)
                             app.refresh()

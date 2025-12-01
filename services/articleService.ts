@@ -39,7 +39,7 @@ function generateQrcode(id: number, fnExec = (_r: any) => { }) {
     let app = getApp<IAppOption>()
     app.loading()
     app.callApi({
-        url: 'article/generateQrcode/?id=' + id,
+        url: 'article/generateQrcode?id=' + id,
         success(res: resGoexpatsApi) {
             app.loading(false)
             if (res.data.success) {

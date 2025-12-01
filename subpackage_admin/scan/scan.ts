@@ -39,7 +39,7 @@ Page({
                 switch (options.option) {
                     case 'scan':
                         app.callApi({
-                            url: 'ticket/scan/?id=' + options.id + '&wecheck=' + options.wecheck,
+                            url: 'ticket/scan?id=' + options.id + '&wecheck=' + options.wecheck,
                             success(res: resGoexpatsApi) {
                                 that.setData({
                                     message: res.data.message,
@@ -50,7 +50,7 @@ Page({
                         break;
                     case 'promoscan':
                         app.callApi({
-                            url: 'promo/scan/?id=' + options.id + '&wecheck=' + options.wecheck,
+                            url: 'promo/scan?id=' + options.id + '&wecheck=' + options.wecheck,
                             success(res: resGoexpatsApi) {
                                 that.setData({
                                     message: res.data.message,
@@ -61,7 +61,7 @@ Page({
                         break;
                     case 'adduser':
                         app.callApi({
-                            url: 'ticket/addUser/?id=' + options.id,
+                            url: 'ticket/addUser?id=' + options.id,
                             success(res: resGoexpatsApi) {
                                 if (res.data.success) {
                                     app.showModal({
@@ -93,7 +93,7 @@ Page({
                         break;
                     case 'adduserPromo':
                         app.callApi({
-                            url: 'promo/addUser/?id=' + options.id,
+                            url: 'promo/addUser?id=' + options.id,
                             success(res: resGoexpatsApi) {
                                 if (res.data.success) {
                                     app.showModal({

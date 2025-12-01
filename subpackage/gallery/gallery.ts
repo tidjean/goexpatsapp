@@ -21,7 +21,7 @@ Page({
         // app.loading()
 
         // app.callApi({
-        //     url: 'content/getGallery/?id=' + that.data.lid + '&rid=' + that.data.rid,
+        //     url: 'content/getGallery?id=' + that.data.lid + '&rid=' + that.data.rid,
         //     success(res: resGoexpatsApi) {
         //         that.setData({
         //             medias: res.data.obj

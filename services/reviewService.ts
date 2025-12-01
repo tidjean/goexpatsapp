@@ -101,7 +101,7 @@ function getReviewListing(id: number, fnExec = function (_r: any) { }) {
     let app = getApp<IAppOption>()
     app.loading()
     app.callApi({
-        url: 'content/getbyId/?id=' + id,
+        url: 'content/getbyId?id=' + id,
         success(res: resGoexpatsApi) {
             app.loading(false)
             fnExec(res)

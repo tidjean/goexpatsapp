@@ -349,7 +349,7 @@ function confirmMoment(id: number, fnExec = (_r: any) => { }) {
     const app = getApp<IAppOption>()
     app.loading()
     app.callApi({
-        url: 'listing/confirmMoment/?id=' + id,
+        url: 'listing/confirmMoment?id=' + id,
         success(res: resGoexpatsApi) {
             app.loading(false)
             if (res.data.success) {

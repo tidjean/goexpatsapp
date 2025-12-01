@@ -170,7 +170,7 @@ export class MediaService {
 			app.loading()
 
 			app.callApi({
-				url: 'media/getList/?id=' + lid + '&rid=' + rid,
+				url: 'media/getList?id=' + lid + '&rid=' + rid,
 				success(res: resGoexpatsApi) {
 					app.loading(false)
 					const medias = res.data.obj || [];

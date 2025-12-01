@@ -141,7 +141,7 @@ Page({
         let id = e.currentTarget.dataset.id
         getApp<IAppOption>().loading()
         getApp<IAppOption>().callApi({
-            url: 'listing/confirmMoment/?id=' + id,
+            url: 'listing/confirmMoment?id=' + id,
             success(res) {
                 getApp<IAppOption>().loading(false)
                 that.getModeration()

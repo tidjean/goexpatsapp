@@ -72,7 +72,7 @@ function del(id: number, fnExec = (_r: any) => { }) {
 function moderation(id: number, fnExec = (_r: any) => { }) {
     let app = getApp<IAppOption>()
     app.loading()
-    const url = 'promo/moderation/?id=' + id
+    const url = 'promo/moderation?id=' + id
     app.callApi({
         url: url,
         method: "PUT",
@@ -186,7 +186,7 @@ function payOnwer(id: number, fnExec = function () { }) {
     let app = getApp<IAppOption>()
     app.loading()
     app.callApi({
-        url: 'promo/prePayOwner/?id=' + id,
+        url: 'promo/prePayOwner?id=' + id,
         success(res: resGoexpatsApi) {
             app.loading(false)
             if (res.data.success) {
@@ -199,7 +199,7 @@ function payOnwer(id: number, fnExec = function () { }) {
                     success: (r) => {
                         if (r.confirm) {
                             app.callApi({
-                                url: 'promo/PayOwner/?id=' + id,
+                                url: 'promo/PayOwner?id=' + id,
                                 success(res: resGoexpatsApi) {
                                     app.loading(false)
                                     if (res.data.success) {

@@ -248,7 +248,7 @@ Page({
         const that = this
         getApp<IAppOption>().loading()
         getApp<IAppOption>().callApi({
-            url: 'listing/changeState/?id=' + that.data.classified.id + '&state=' + e.currentTarget.dataset.state,
+            url: 'listing/changeState?id=' + that.data.classified.id + '&state=' + e.currentTarget.dataset.state,
             success(res) {
                 that.getClassified(that.data.classified.id)
                 getApp<IAppOption>().loading(false)

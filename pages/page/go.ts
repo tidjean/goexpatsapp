@@ -31,7 +31,7 @@ Page({
                     options.id = options.scene
                 }
                 getApp<IAppOption>().callApi({
-                    url: 'content/getRedirect/?id=' + options.id,
+                    url: 'content/getRedirect?id=' + options.id,
                     success(res) {
                         let returnData = res.data.obj;
                         let urlR = '';

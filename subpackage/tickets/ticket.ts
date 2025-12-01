@@ -47,7 +47,7 @@ Page({
     addUser() {
         const that = this
         app.loading()
-        const url = 'ticket/getAddUserQRCode/?id=' + that.data.ticket.id
+        const url = 'ticket/getAddUserQRCode?id=' + that.data.ticket.id
 
         app.callApi({
             url,
@@ -138,7 +138,7 @@ Page({
                 if (res.confirm) {
                     app.loading()
                     app.callApi({
-                        url: 'ticket/removeUser/?id=' + that.data.ticket.id + '&uid=' + id,
+                        url: 'ticket/removeUser?id=' + that.data.ticket.id + '&uid=' + id,
                         success() {
                             app.loading(false)
                             app.refresh()
