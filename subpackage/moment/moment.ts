@@ -69,7 +69,7 @@ Page({
         }
 
         getApp<IAppOption>().callApi({
-            url: 'poster/poster1/?style=' + that.data.style + '&id=' + that.data.id,
+            url: 'poster/poster1?style=' + that.data.style + '&id=' + that.data.id,
             success(res) {
                 that.setData({
                     inputs: res.data.obj.inputs,
@@ -125,7 +125,7 @@ Page({
         data.selectedColor = that.data.color
 
         getApp<IAppOption>().callApi({
-            url: 'poster/poster2/?style=' + that.data.style + '&id=' + that.data.id,
+            url: 'poster/poster2?style=' + that.data.style + '&id=' + that.data.id,
             method: 'POST',
             data: data,
             success(res) {
@@ -247,7 +247,7 @@ Page({
         })
 
         getApp<IAppOption>().callApi({
-            url: 'poster/get_poster/?id=' + options.id,
+            url: 'poster/get_poster?id=' + options.id,
             success(res) {
                 that.setData({
                     defaultPoster: res.data.obj.url
@@ -263,7 +263,7 @@ Page({
 
         //get the qrcode
         getApp<IAppOption>().callApi({
-            url: 'poster/qrcode/?id=' + options.id,
+            url: 'poster/qrcode?id=' + options.id,
             success: res => {
                 that.setData({
                     qrcode: res.data.url

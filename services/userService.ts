@@ -713,7 +713,7 @@ export class UserService {
 						app.globalData.isChoosingImage = false
 						let tempFilePaths = res.tempFiles
 						wx.uploadFile({
-							url: app.globalData.urlApi + 'user/uploadImage/?code=' + wechatId + '&api=' + apiParam,
+							url: app.globalData.urlApi + 'user/uploadImage?code=' + wechatId + '&api=' + apiParam,
 							filePath: tempFilePaths[0].tempFilePath,
 							name: 'file',
 							formData: {
@@ -1060,7 +1060,7 @@ export class UserService {
 		const app = getApp<IAppOption>();
 		app.loading();
 		app.callApi({
-			url: 'user/getContent/?id=' + id,
+			url: 'user/getContent?id=' + id,
 			success: (res: resGoexpatsApi) => {
 				app.loading(false);
 				fnExec(res.data.obj);

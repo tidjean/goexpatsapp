@@ -207,7 +207,7 @@ function refund(tid: any, fnExec = function () { }) {
     let app = getApp<IAppOption>()
     app.loading()
     app.callApi({
-        url: 'ticket/refund/?tid=' + tid,
+        url: 'ticket/refund?tid=' + tid,
         success(res: resGoexpatsApi) {
             if (res.data.success) {
                 fnExec()
@@ -243,7 +243,7 @@ function payScannedOwner(id: number, fnExec = function () { }) {
                     success: (r) => {
                         if (r.confirm) {
                             app.callApi({
-                                url: 'ticket/payScannedOwner/?id=' + id,
+                                url: 'ticket/payScannedOwner?id=' + id,
                                 success(res: resGoexpatsApi) {
                                     app.loading(false)
                                     if (res.data.success) {
@@ -295,7 +295,7 @@ function payOnwer(id: number, fnExec = function () { }) {
     let app = getApp<IAppOption>()
     app.loading()
     app.callApi({
-        url: 'ticket/prePayOwner/?id=' + id,
+        url: 'ticket/prePayOwner?id=' + id,
         success(res: resGoexpatsApi) {
             app.loading(false)
             if (res.data.success) {
@@ -308,7 +308,7 @@ function payOnwer(id: number, fnExec = function () { }) {
                     success: (r) => {
                         if (r.confirm) {
                             app.callApi({
-                                url: 'ticket/PayOwner/?id=' + id,
+                                url: 'ticket/PayOwner?id=' + id,
                                 success(res: resGoexpatsApi) {
                                     app.loading(false)
                                     if (res.data.success) {
@@ -360,7 +360,7 @@ function changeOwner(tid: number, uid: number, fnExec = function () { }) {
     let app = getApp<IAppOption>()
     app.loading()
     app.callApi({
-        url: 'ticket/changeOwner/?tid=' + tid + '&uid=' + uid,
+        url: 'ticket/changeOwner?tid=' + tid + '&uid=' + uid,
         success(res: resGoexpatsApi) {
             if (res.data.success) {
                 fnExec()

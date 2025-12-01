@@ -181,7 +181,7 @@ App<IAppOption>({
         }
 
         wx.request({
-            url: this.globalData.urlApi + 'content/getLanguageHash/?ln=en',
+            url: this.globalData.urlApi + 'content/getLanguageHash?ln=en',
             method: 'POST',
             success(res: WechatMiniprogram.RequestSuccessCallbackResult) {
                 // Guard: server may return HTML or an error page (starts with '<') causing JSON.parse to throw.
@@ -639,7 +639,7 @@ App<IAppOption>({
             }
         };
 
-        if (data.url.includes('content/getLanguage/?ln=') !== false || noUser) {
+        if (data.url.includes('content/getLanguage?ln=') !== false || noUser) {
             // Attach optional queryParams first, then session
             let url = base + data.url;
             url = appendQueryToUrl(url, 'session=' + encodeURIComponent(app.globalData.session));

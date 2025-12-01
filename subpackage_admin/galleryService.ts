@@ -36,7 +36,7 @@ function previewFile(media: string, fnExec = (_r: any) => { }) {
     app.loading()
     userService.getUser(function (userData) {
         wx.uploadFile({
-            url: app.globalData.urlApi + '/gallery/previewFile/?code=' + userData.wechatId + '&api=' + api.api,
+            url: app.globalData.urlApi + '/gallery/previewFile?code=' + userData.wechatId + '&api=' + api.api,
             filePath: media, //文件临时路径
             name: 'file',
             header: {
@@ -106,7 +106,7 @@ function buy(pid: number, fnExec = (_r: any) => { }) {
 
 function payPeriod(pid: number, noPay: boolean, fnExec = (_r: any) => { }) {
     let app = getApp<IAppOption>()
-    const url = 'gallery/prepaid/?pid=' + pid
+    const url = 'gallery/prepaid?pid=' + pid
 
     if (noPay) {
         url += '&payed=1'
@@ -220,7 +220,7 @@ function getBanner(id: number, fnExec = (_r: any) => { }) {
 function getDisponibilities(start: string, end: string, fnExec = (_r: any) => { }) {
     let app = getApp<IAppOption>()
     app.callApi({
-        url: 'gallery/getDisponibilities/?start=' + start + '&end=' + end,
+        url: 'gallery/getDisponibilities?start=' + start + '&end=' + end,
         success(res: resGoexpatsApi) {
             if (res.data.success) {
                 app.loading(false)
@@ -239,7 +239,7 @@ function editBanner(a: any, fnExec = (_r: any) => { }) {
     app.loading()
     userService.getUser(function (userData) {
         wx.uploadFile({
-            url: app.globalData.urlApi + '/gallery/editMedia/?code=' + userData.wechatId + '&api=' + api.api,
+            url: app.globalData.urlApi + '/gallery/editMedia?code=' + userData.wechatId + '&api=' + api.api,
             filePath: a.media, //文件临时路径
             name: 'file',
             formData: a,
@@ -258,7 +258,7 @@ function editBanner(a: any, fnExec = (_r: any) => { }) {
 function moderate(id: number, status: string, fnExec = (_r: any) => { }) {
     let app = getApp<IAppOption>()
     app.callApi({
-        url: 'gallery/moderate/?id=' + id + '&status=' + status,
+        url: 'gallery/moderate?id=' + id + '&status=' + status,
         success(res: resGoexpatsApi) {
             if (res.data.success) {
                 app.loading(false)
@@ -275,7 +275,7 @@ function editPeriod(pid: number, start: string, end: string, fnExec = (_r: any) 
     let app = getApp<IAppOption>()
     app.loading()
     app.callApi({
-        url: 'gallery/editPeriod/?id=' + pid,
+        url: 'gallery/editPeriod?id=' + pid,
         method: "POST",
         data: {
             start,
@@ -298,7 +298,7 @@ function renew(pid: number, packageBanner: any, fnExec = (_r: any) => { }) {
     let app = getApp<IAppOption>()
     app.loading()
     app.callApi({
-        url: 'gallery/renew/?id=' + pid,
+        url: 'gallery/renew?id=' + pid,
         method: 'PUT',
         data: {
             package: packageBanner
@@ -320,7 +320,7 @@ function refund(pid: number, fnExec = (_r: any) => { }) {
     let app = getApp<IAppOption>()
     app.loading()
     app.callApi({
-        url: 'gallery/refund/?id=' + pid,
+        url: 'gallery/refund?id=' + pid,
         success(res: resGoexpatsApi) {
             app.loading(false)
             if (res.data.success) {
@@ -337,7 +337,7 @@ function refund(pid: number, fnExec = (_r: any) => { }) {
 function deleteBanner(id: number, fnExec = (_r: any) => { }) {
     let app = getApp<IAppOption>()
     app.callApi({
-        url: 'gallery/delete/?id=' + id,
+        url: 'gallery/delete?id=' + id,
         success(res: resGoexpatsApi) {
             if (res.data.success) {
                 app.loading(false)
@@ -353,7 +353,7 @@ function deleteBanner(id: number, fnExec = (_r: any) => { }) {
 function changeCities(id: number, cities: any, fnExec = (_r: any) => { }) {
     let app = getApp<IAppOption>()
     app.callApi({
-        url: 'gallery/changeCities/?id=' + id,
+        url: 'gallery/changeCities?id=' + id,
         method: 'POST',
         data: {
             cities
