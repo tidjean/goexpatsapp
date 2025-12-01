@@ -207,7 +207,8 @@ function refund(tid: any, fnExec = function () { }) {
     let app = getApp<IAppOption>()
     app.loading()
     app.callApi({
-        url: 'ticket/refund?tid=' + tid,
+        url: 'ticket/' + tid + '/refund',
+        method: 'PUT',
         success(res: resGoexpatsApi) {
             if (res.data.success) {
                 fnExec()
