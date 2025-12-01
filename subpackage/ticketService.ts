@@ -230,7 +230,7 @@ function payScannedOwner(id: number, fnExec = function () { }) {
     let app = getApp<IAppOption>()
     app.loading()
     app.callApi({
-        url: 'ticket/prePayScannedOwner/?id=' + id,
+        url: 'ticket/prePayScannedOwner?id=' + id,
         success(res: resGoexpatsApi) {
             app.loading(false)
             if (res.data.success) {
