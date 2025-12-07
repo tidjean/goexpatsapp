@@ -13,19 +13,8 @@ function save(data: any, fnExec = (_r: any) => { }) {
                 app.loading(false)
                 app.modalError('API_ERROR')
             } else if (typeof data.image != 'undefined' && typeof data.image == 'string' && data.image.indexOf(app.globalData.mediasUrl) == -1) {
-                wx.uploadFile({
-                    url: app.globalData.urlApi + 'promo/addPicture?id=' + res.data.obj + '&api=' + api.api,
-                    filePath: data.image,
-                    name: 'file',
-                    success(resP: any) {
-                        app.loading(false)
-                        let data = JSON.parse(resP.data)
-                        if (data.success == false) {
-                            app.modalError(resP.data.message)
-                        } else {
-                            fnExec(res.data.obj)
-                        }
-                    },
+                addPicture(res.data.obj.id, data.image, (_r: any) => {
+                    fnExec(res.data.obj)
                 })
             } else {
                 app.loading(false)
@@ -40,6 +29,27 @@ function save(data: any, fnExec = (_r: any) => { }) {
             app.loading(false)
             app.modalError(res.data.message)
         }
+    })
+}
+
+function addPicture(id: number, image: string, fnExec = (_r: any) => { }) {
+    let app = getApp<IAppOption>()
+    app.loading()
+    const api = wx.getStorageSync('api')
+
+    wx.uploadFile({
+        url: app.globalData.urlApi + 'promo/' + id + '/addPicture?api=' + api.api,
+        filePath: image,
+        name: 'file',
+        success(resP: any) {
+            app.loading(false)
+            let data = JSON.parse(resP.data)
+            if (data.success == false) {
+                app.modalError(resP.data.message)
+            } else {
+                fnExec(data.obj)
+            }
+        },
     })
 }
 
@@ -281,4 +291,4 @@ function changeOwner(id: number, uid: number, fnExec = function () { }) {
     app.apiCall(data)
 }
 
-export { save, del, moderation, get, getAll, getAllHistory, getRoles, getQrcode, getAddUserQRCode, getMembershipCard, prepaidMembership, scan, payOnwer, refund, changeOwner }
+export { save, del, moderation, get, getAll, getAllHistory, getRoles, getQrcode, getAddUserQRCode, getMembershipCard, prepaidMembership, scan, payOnwer, refund, changeOwner, addPicture }

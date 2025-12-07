@@ -296,7 +296,7 @@ function payOnwer(id: number, fnExec = function () { }) {
     let app = getApp<IAppOption>()
     app.loading()
     app.callApi({
-        url: 'ticket/prePayOwner?id=' + id,
+        url: 'ticket/' + id + '/prePayOwner',
         success(res: resGoexpatsApi) {
             app.loading(false)
             if (res.data.success) {
@@ -309,7 +309,7 @@ function payOnwer(id: number, fnExec = function () { }) {
                     success: (r) => {
                         if (r.confirm) {
                             app.callApi({
-                                url: 'ticket/PayOwner?id=' + id,
+                                url: 'ticket/' + id + '/payOwner',
                                 success(res: resGoexpatsApi) {
                                     app.loading(false)
                                     if (res.data.success) {

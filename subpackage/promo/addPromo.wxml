@@ -77,9 +77,9 @@
         <bulle title1="PROMO_BULLE_PICTURE" mandatory>
             <view class="cu-form-group">
                 <view class="grid col-4 grid-square flex-sub padding-top">
-                    <view class="bg-img" wx:if="{{promo.image}}" bindtap="addPicture">
+                    <view class="bg-img" wx:if="{{promo.image}}" bindtap="DelImg">
                         <image src="{{promo.image}}" mode='aspectFill'></image>
-                        <view class="cu-tag bg-red" catchtap="DelImg">
+                        <view class="cu-tag bg-red">
                             <text class="cuIcon-close"></text>
                         </view>
                     </view>

@@ -241,11 +241,11 @@ App<IAppOption>({
             user
         })
 
-        wx.request({
-            url: this.globalData.urlApi + 'content/logEnter/',
-            method: 'POST',
-            data
-        })
+        // wx.request({
+        //     url: this.globalData.urlApi + 'content/logEnter/',
+        //     method: 'POST',
+        //     data
+        // })
     },
     onShow() {
         //ask to check the user information asynchronisly
@@ -396,11 +396,22 @@ App<IAppOption>({
                 const cachedUser = wx.getStorageSync('user') || {};
                 if (!cachedUser.token) {
                     if (!app.globalData.apiQueue) app.globalData.apiQueue = [];
-                    app.globalData.apiQueue.push({
-                        ...data,
-                        url: base + data.url,
-                        _needsToken: true
-                    });
+                    // Build queued URL and sanitize any '/?'
+                    try {
+                        let queuedUrl = base + data.url;
+                        queuedUrl = queuedUrl.replace(/\/+\?/, '?');
+                        app.globalData.apiQueue.push({
+                            ...data,
+                            url: queuedUrl,
+                            _needsToken: true
+                        });
+                    } catch (e) {
+                        app.globalData.apiQueue.push({
+                            ...data,
+                            url: base + data.url,
+                            _needsToken: true
+                        });
+                    }
 
                     // Try to refresh the user (obtain a token) in background. When refreshed,
                     // force userReady to true so queued calls are processed.
@@ -426,11 +437,21 @@ App<IAppOption>({
             if (!app.globalData.apiQueue) {
                 app.globalData.apiQueue = [];
             }
-            app.globalData.apiQueue.push({
-                ...data,
-                url: base + data.url, // Préparer l'URL de base
-                _needsUserCode: true // Marquer que cet appel aura besoin du code utilisateur
-            });
+            try {
+                let queuedUrl = base + data.url;
+                queuedUrl = queuedUrl.replace(/\/+\?/, '?');
+                app.globalData.apiQueue.push({
+                    ...data,
+                    url: queuedUrl, // Préparer l'URL de base
+                    _needsUserCode: true // Marquer que cet appel aura besoin du code utilisateur
+                });
+            } catch (e) {
+                app.globalData.apiQueue.push({
+                    ...data,
+                    url: base + data.url, // Préparer l'URL de base
+                    _needsUserCode: true // Marquer que cet appel aura besoin du code utilisateur
+                });
+            }
             return; // Ne pas exécuter maintenant
         }
 
@@ -643,6 +664,12 @@ App<IAppOption>({
             // Attach optional queryParams first, then session
             let url = base + data.url;
             url = appendQueryToUrl(url, 'session=' + encodeURIComponent(app.globalData.session));
+            // Remove any slash directly before the query string to avoid '/action/?...'
+            try {
+                url = url.replace(/\/+\?/, '?');
+            } catch (e) {
+                // noop
+            }
             data.url = url;
             doRequest(data)
         } else if (isUserGetCall) {
@@ -653,6 +680,12 @@ App<IAppOption>({
             // Expand any queryParams before adding session/api
             let url = base + data.url;
             url = url + sym + 'session=' + encodeURIComponent(app.globalData.session) + '&api=' + encodeURIComponent(apiParam);
+            // Sanitize slash before query
+            try {
+                url = url.replace(/\/+\?/, '?');
+            } catch (e) {
+                // noop
+            }
             const finalUrl = url;
 
             // Deduplicate user/get calls: if one is already in-flight, queue this request
@@ -688,6 +721,12 @@ App<IAppOption>({
                 let url = base + data.url;
                 if (qp) url = appendQueryToUrl(url, qp);
                 url = url + (url.indexOf('?') >= 0 ? '&' : '?') + 'code=' + encodeURIComponent(userData.wechatId) + '&session=' + encodeURIComponent(app.globalData.session) + '&api=' + encodeURIComponent(apiParam);
+                // Remove any slash directly before the query string
+                try {
+                    url = url.replace(/\/+\?/, '?');
+                } catch (e) {
+                    // noop
+                }
                 data.url = url
 
                 // Check cached user for token using service helper first
@@ -1040,10 +1079,32 @@ App<IAppOption>({
         if (data.id != null) {
             url = data.object + '/' + data.id + '/' + data.action;
         } else {
-            url = data.object + '/' + data.action + '/';
+            // Do not append a trailing slash when there's no extra path segment.
+            url = data.object + '/' + data.action;
         }
-        if (typeof data.extra === 'string') {
-            url += data.extra;
+        if (typeof data.extra === 'string' && data.extra.length > 0) {
+            // If extra starts with a query separator, append it directly without
+            // inserting a slash (prevents creating '/action/?...'). Otherwise,
+            // ensure exactly one slash between action and extra.
+            if (data.extra.charAt(0) === '?' || data.extra.charAt(0) === '&') {
+                url += data.extra;
+            } else {
+                if (url.endsWith('/')) {
+                    url += data.extra;
+                } else {
+                    url += '/' + data.extra;
+                }
+            }
+        }
+
+        // Remove any trailing slashes to avoid generating URLs like `.../action/?...`
+        try {
+            // Remove all trailing slashes
+            url = url.replace(/\/+$/, '');
+        } catch (e) {
+            if (url.length > 0 && url.charAt(url.length - 1) === '/') {
+                url = url.slice(0, -1);
+            }
         }
 
         let method = typeof data.method != 'undefined' ? data.method : (typeof data.data != 'undefined' ? "POST" : "GET")

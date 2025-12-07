@@ -110,6 +110,50 @@ Page({
     //         promo
     //     })
     // },
+    DelImg() {
+        const that = this
+        app.globalData.isChoosingImage = true
+
+        wx.chooseMedia({
+            count: 1,
+            sizeType: ['original', 'compressed'],
+            sourceType: ['album', 'camera'],
+            mediaType: ['image'],
+            success(res: WechatMiniprogram.ChooseMediaSuccessCallbackResult) {
+                app.globalData.isChoosingImage = false
+
+                const tempPath = res.tempFiles[0].tempFilePath
+                const check = app.checkImageExtension(tempPath)
+                if (check) {
+                    // Upload the image to the server via promoService and set returned image
+                    promoService.addPicture(that.data.promo.id, tempPath, (resp: any) => {
+                        let newImage: any = ''
+                        if (typeof resp === 'string') {
+                            newImage = resp
+                        } else if (resp && (resp.url || resp.path || resp.image)) {
+                            newImage = resp.url || resp.path || resp.image
+                        } else {
+                            newImage = resp
+                        }
+
+                        let promo = that.data.promo
+                        promo.image = newImage
+                        that.setData({ promo })
+                    })
+                } else {
+                    app.showModal({
+                        title: "MODAL_INCORRECT_FORMAT",
+                        content: "MODAL_SELECT_IMAGE",
+                        showCancel: false,
+                        confirmText: "MODAL_OK",
+                    })
+                }
+            },
+            fail() {
+                app.globalData.isChoosingImage = false
+            }
+        })
+    },
 
     // create a fonction that can change the value of the promo object field
     inputChange(e: WechatMiniprogram.Input) {
