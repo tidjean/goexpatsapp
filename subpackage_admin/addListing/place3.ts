@@ -24,10 +24,14 @@ Page({
 
     inputChange(e) {
         let s = wx.getStorageSync('dataPost')
-        s[e.currentTarget.dataset.name] = e.detail.value
+        if (!s || typeof s !== 'object') s = {}
+        s[e.currentTarget.dataset.name] = e.detail && e.detail.value !== undefined ? e.detail.value : ''
         wx.setStorageSync('dataPost', s)
+
+        // Keep UI in sync
+        this.setData({ s })
     },
-    validPlace3() {
+    validPlace3(e) {
         const that = this
         this.setData({
             showButton: false
@@ -43,8 +47,12 @@ Page({
             tmplIds,
             complete() {
 
-                // Use unified listingService.save() instead of deprecated placeService.add/edit
-                const data = wx.getStorageSync('dataPost') || {}
+                // Merge any submitted form values (captures latest inputs)
+                let data = wx.getStorageSync('dataPost')
+                if (!data || typeof data !== 'object') data = {}
+                if (e && e.detail && e.detail.value) {
+                    data = Object.assign({}, data, e.detail.value)
+                }
                 data.type = 'place'
 
                 // Save listing and navigate using the id returned by the API

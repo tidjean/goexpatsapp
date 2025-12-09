@@ -196,7 +196,7 @@
             <modal showModal="{{displayModalCity}}" title="BANNER_CITY">
                 <view slot="content">
                     <checkbox-group bindchange="checkboxCity" catchtap>
-                        <view class="cu-form-group" wx:for="{{cities}}" wx:key="api">
+                        <view class="cu-form-group" wx:for="{{cities}}" wx:key="index">
                             <view class="title">{{item.name}}</view>
                             <checkbox class="blue" value="{{item.api}}" checked="{{item.checked}}" />
                         </view>

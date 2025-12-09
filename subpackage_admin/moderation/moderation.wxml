@@ -130,7 +130,7 @@
 		</van-collapse-item>
 
 		<van-collapse-item title="Medias ({{entries.media.length}})">
-			<view class="cu-card article no-card solids-bottom" wx:for="{{entries.media}}" wx:key="*this">
+			<view class="cu-card article no-card solids-bottom" wx:for="{{entries.media}}" wx:key="$index">
 				<view class="cu-item shadow">
 					<view class="content">
 						<view class="desc">

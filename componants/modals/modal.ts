@@ -71,6 +71,39 @@ Component({
             } catch (e) {
                 // noop if API not available
             }
+
+            // Ensure CustomBar is populated from a sane source when component is attached.
+            // Sometimes the component is initialized before the page sets its data, so fall
+            // back to scanning the current pages stack or `getApp().globalData` to find
+            // a non-zero CustomBar value.
+            try {
+                let cb = this.data.CustomBar;
+                // If current value is falsy or zero, try to find a better value
+                if (!cb || cb === 0) {
+                    // Prefer the app-level global value when available and non-zero
+                    const appGlobal = getApp<IAppOption>() && getApp<IAppOption>().globalData ? getApp<IAppOption>().globalData : null;
+                    if (appGlobal && typeof appGlobal.CustomBar !== 'undefined' && appGlobal.CustomBar && appGlobal.CustomBar !== 0) {
+                        cb = appGlobal.CustomBar;
+                    } else {
+                        // Otherwise, walk the pages stack (most-recent first) looking for a page
+                        // that has a CustomBar > 0 in its data.
+                        const pages = getCurrentPages ? getCurrentPages() : [];
+                        for (let i = pages.length - 1; i >= 0; i--) {
+                            const p = pages[i];
+                            if (p && p.data && p.data.CustomBar && p.data.CustomBar !== 0) {
+                                cb = p.data.CustomBar;
+                                break;
+                            }
+                        }
+                    }
+                }
+
+                if (cb && cb !== 0) {
+                    this.setData({ CustomBar: cb });
+                }
+            } catch (e) {
+                // noop - never throw from component attach
+            }
         },
         detached() {
             try {

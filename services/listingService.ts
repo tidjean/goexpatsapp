@@ -206,6 +206,20 @@ function save (data: any, callback = (_r: any) => { }) {
     const app = getApp<IAppOption>()
     app.loading()
 
+    try {
+        // Temporary debug: persist last save payload to storage and log it so developer can inspect
+        if (typeof wx !== 'undefined' && wx && wx.setStorageSync) {
+            try {
+                wx.setStorageSync('lastSavePayload', data)
+            } catch (e) {
+                // ignore storage errors
+            }
+        }
+        if (typeof console !== 'undefined' && console.log) console.log('listingService.save payload:', data)
+    } catch (e) {
+        // suppress
+    }
+
     // Determine target endpoint and HTTP method based on listing type
     const type = (data && data.type) ? data.type : ''
 
@@ -267,14 +281,23 @@ function save (data: any, callback = (_r: any) => { }) {
         success(res: resGoexpatsApi) {
             app.loading(false)
             if (res.data.success) {
+                try {
+                    wx.setStorageSync('lastSaveResponse', res.data)
+                } catch (e) {}
                 wx.showToast({ title: 'Listing saved successfully', icon: 'success' })
                 callback(res.data.obj)
             } else {
+                try {
+                    wx.setStorageSync('lastSaveResponse', res.data)
+                } catch (e) {}
                 app.modalError(res.data.message)
             }
         },
         fail() {
             app.loading(false)
+            try {
+                wx.setStorageSync('lastSaveResponse', { success: false, message: 'request failed' })
+            } catch (e) {}
             app.modalError('Failed to save listing')
         }
     })

@@ -914,6 +914,7 @@ export class UserService {
 
 	/**
 	 * Récupère le nombre de notifications
+	 * Directly appends code/session/api to avoid queueing issues with userReady timing
 	 */
 	userGetNbNotification(callback: (notifications: any) => void): void {
 		const defaultNotifications = {
@@ -930,16 +931,27 @@ export class UserService {
 
 		try {
 			const app = getApp<IAppOption>();
-			app.callApi({
-				url: 'user/getNotificationNB',
-				method: 'GET',
-				success: (res) => {
-					callback(res.data?.obj || defaultNotifications);
-				},
-				fail: (error) => {
-					console.error('Get notifications failed:', error);
-					callback(defaultNotifications);
-				}
+			this.getUser((userData: any) => {
+				const user = userData || { wechatId: '' };
+				const apiStorage = wx.getStorageSync('api') || { api: 'none' };
+				const apiParam = typeof apiStorage === 'string' ? apiStorage : (apiStorage.api || 'none');
+
+				// Build the URL with code, session, and api parameters inline
+				let url = 'user/getNotificationNB';
+				const separator = url.includes('?') ? '&' : '?';
+				url += `${separator}code=${encodeURIComponent(user.wechatId)}&session=${encodeURIComponent(app.globalData.session)}&api=${encodeURIComponent(apiParam)}`;
+
+				app.callApi({
+					url: url,
+					method: 'GET',
+					success: (res) => {
+						callback(res.data?.obj || defaultNotifications);
+					},
+					fail: (error) => {
+						console.error('Get notifications failed:', error);
+						callback(defaultNotifications);
+					}
+				});
 			});
 		} catch (error) {
 			console.error('Error in userGetNbNotification:', error);

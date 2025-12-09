@@ -47,6 +47,11 @@ Component({
      * Component methods
      */
     methods: {
+        // Return the best listing id for this review (legacy fields fallback)
+        getListingId() {
+            const art = this.data.art || {}
+            return art.contentid || art.pid || art.idListing || art.id || 0
+        },
         showPicture(e) {
             const that = this
             if (!that.data.index) {
@@ -65,16 +70,16 @@ Component({
                     showmenu: true
                 })
             } else {
-                //go to the listing if we dont open the pictures
+                // go to the listing if we dont open the pictures
                 getApp<IAppOption>().navigate2({
-                    url: '/pages/page/go?id=' + this.data.art.idListing,
+                    url: '/pages/page/go?id=' + this.getListingId(),
                 })
             }
         },
         click() {
             if (this.data.click) {
                 getApp<IAppOption>().navigate2({
-                    url: '/pages/page/go?id=' + this.data.art.idListing,
+                    url: '/pages/page/go?id=' + this.getListingId(),
                 })
             }
         },
@@ -136,7 +141,7 @@ Component({
                 rid: that.data.art.id,
                 comment: comment,
                 rating: rating,
-                id: that.data.art.idListing
+                id: that.getListingId()
             }, () => {
                 getApp<IAppOption>().loading(false)
                 getApp<IAppOption>().showModal({
@@ -233,7 +238,7 @@ Component({
         },
         share() {
             const that = this
-            const path = '/pages/page/go?id=' + that.data.art.idListing + '&cardId=' + that.data.art.id + '&api=' + getApp<IAppOption>().getApi()
+            const path = '/pages/page/go?id=' + that.getListingId() + '&cardId=' + that.data.art.id + '&api=' + getApp<IAppOption>().getApi()
             that.data.card.path = path
             that.data.card.title = that.data.art.user.shareName + '\'s review: ' + that.data.art.titleListing
             that.data.card.medias = that.data.art.medias

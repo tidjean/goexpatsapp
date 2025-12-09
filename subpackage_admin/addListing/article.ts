@@ -61,6 +61,7 @@ Page({
             showButton: false
         })
         let s = wx.getStorageSync('dataPost')
+        if (!s || typeof s !== 'object') s = {}
 
         let tags = []
         this.data.tags.forEach(tag => {

@@ -1,5 +1,5 @@
 <wxs src="/utils/helpers.wxs" module="helpers" />
-<view class="bg-white margin-bottom" style="position: relative;">
+<view class="bg-white margin-bottom" style="position: relative;" bindtap="openPromo">
     <image mode="aspectFill" class="promoImage" src="{{promo.image}}"></image>
     <view class="cu-tag bg-purple tagPromo" wx:if="{{promo.quantity > 0 && promo.left < 6}}">
         <ln key="PROMO_LEFT_TAG" params="{{[promo.left]}}"></ln>

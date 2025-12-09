@@ -9,20 +9,22 @@ Component({
     properties: {
         title1: {
             type: String,
+            value: '',
             observer: 'changeT'
         },
         title2: {
             type: String,
+            value: '',
             observer: 'changeT'
         },
         params1: {
             type: Array,
-            default: [],
+            value: [],
             observer: 'changeT'
         },
         params2: {
             type: Array,
-            default: [],
+            value: [],
             observer: 'changeT'
         },
         padding: Boolean,

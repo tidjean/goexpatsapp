@@ -242,36 +242,36 @@
                             <text class="cuIcon-location text-green"></text> {{event.location.name}}
                         </view>
                     </view> -->
-                    <view wx:if="{{event.contact_name}}" class="cu-item arrow">
-                        <view class="content">
-                            <text class="cuIcon-profile text-green"></text>
-                            {{event.contact_name}}
+                        <view wx:if="{{event.contact_name || event.jr_name}}" class="cu-item arrow">
+                            <view class="content">
+                                <text class="cuIcon-profile text-green"></text>
+                                {{event.contact_name || event.jr_name}}
+                            </view>
                         </view>
-                    </view>
-                    <view wx:if="{{event.contact_email}}" class="cu-item arrow" bindtap="copyMail">
-                        <view class="content">
-                            <text class="cuIcon-mail text-green"></text>
-                            {{event.contact_email}}
+                        <view wx:if="{{event.contact_email || event.jr_emailci || event.jr_email}}" class="cu-item arrow" bindtap="copyMail">
+                            <view class="content">
+                                <text class="cuIcon-mail text-green"></text>
+                                {{event.contact_email || event.jr_emailci || event.jr_email}}
+                            </view>
                         </view>
-                    </view>
-                    <view wx:if="{{event.contact_tel}}" class="cu-item arrow" bindtap="makecall">
-                        <view class="content">
-                            <text class="cuIcon-mobile text-green"></text>
-                            {{event.contact_tel}}
+                        <view wx:if="{{event.contact_tel || event.jr_telephoneinf || event.jr_telephone}}" class="cu-item arrow" bindtap="makecall">
+                            <view class="content">
+                                <text class="cuIcon-mobile text-green"></text>
+                                {{event.contact_tel || event.jr_telephoneinf || event.jr_telephone}}
+                            </view>
                         </view>
-                    </view>
-                    <view wx:if="{{event.contact_wechat}}" class="cu-item arrow" bindtap="copyWechat">
-                        <view class="content">
-                            <text class="cuIcon-weixin text-green"></text>
-                            {{event.contact_wechat}}
+                        <view wx:if="{{event.contact_wechat || event.jr_wechatci || event.jr_wechat}}" class="cu-item arrow" bindtap="copyWechat">
+                            <view class="content">
+                                <text class="cuIcon-weixin text-green"></text>
+                                {{event.contact_wechat || event.jr_wechatci || event.jr_wechat}}
+                            </view>
                         </view>
-                    </view>
-                    <view wx:if="{{event.contact_web}}" class="cu-item arrow" bindtap="openUrl">
-                        <view class="content">
-                            <text class="cuIcon-link text-green"></text>
-                            {{event.contact_web}}
+                        <view wx:if="{{event.contact_web || event.jr_web || event.jr_websiteurl}}" class="cu-item arrow" bindtap="openUrl">
+                            <view class="content">
+                                <text class="cuIcon-link text-green"></text>
+                                {{event.contact_web || event.jr_web || event.jr_websiteurl}}
+                            </view>
                         </view>
-                    </view>
                 </view>
             </bulle>
             <bulle padding title1="COMMON_DESCRIPTION" wx:if='{{event.introtext}}'>

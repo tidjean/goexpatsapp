@@ -53,9 +53,8 @@ export class MediaService {
 		app.loading && app.loading();
 
 		app.callApi({
-			url: 'media/approved',
-			method: 'POST',
-			data: { id },
+			url: 'media/' + id + '/approved',
+			method: 'PUT',
 			success: () => {
 				app.loading && app.loading(false);
 				callback();

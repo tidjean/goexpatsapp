@@ -57,22 +57,47 @@ Component({
             const data = this.data.dateData;
             const s = this.data.s as EventDef;
             const eventType = s.jr_multidayevent || 'single';
-            
+
             // Mettre à jour le type de calendrier
             this.setData({
                 calendarType: eventType
             });
-            
+
             let eventDate = '';
             let startTime = '';
             let endTime = '';
 
             // Formater la date d'événement selon le type
+            // Handle incoming jr_* date values which may come in several formats
             if (data.jr_eventday || (s as any).jr_eventday) {
                 const dateValue = data.jr_eventday || (s as any).jr_eventday;
-                const date = new Date(dateValue.replace ? dateValue.replace(/\-/g, '/') : dateValue);
-                
-                if (!isNaN(date.getTime())) {
+
+                function parseIncomingDate(dv: any): Date | null {
+                    if (!dv) return null;
+                    if (dv instanceof Date) return dv;
+                    let str = String(dv);
+
+                    // Normalize ISO strings like 2018-03-10T00:00:00.000007Z
+                    // Remove fractional seconds and trailing Z, replace 'T' with space
+                    // and replace dashes with slashes for older engines that require it.
+                    // e.g. "2018-03-10T00:00:00.000007Z" -> "2018/03/10 00:00:00"
+                    str = str.replace(/\.\d+Z$/i, '');
+                    str = str.replace(/Z$/i, '');
+                    str = str.replace(/T/i, ' ');
+                    str = str.replace(/\-/g, '/');
+
+                    const parsed = new Date(str);
+                    if (!isNaN(parsed.getTime())) return parsed;
+
+                    // Fallback: try original value as a last resort
+                    const parsed2 = new Date(String(dv));
+                    if (!isNaN(parsed2.getTime())) return parsed2;
+                    return null;
+                }
+
+                const date = parseIncomingDate(dateValue);
+
+                if (date !== null && !isNaN(date.getTime())) {
                     if (eventType === 'single') {
                         eventDate = this.formatDate(date);
                     } else if (eventType === 'multiple') {
@@ -123,13 +148,25 @@ Component({
             let defaultDate: Array<number> | number;
             let s = that.data.s as any // Utiliser any pour éviter les erreurs de type
             app.loading()
-            
+
             // Déterminer le type de sélection basé sur jr_multidayevent
             const eventType = s.jr_multidayevent || 'single';
-            
+
             if (s.jr_eventday) {
                 defaultDate = []
-                let d1 = new Date(s.jr_eventday.replace(/\-/g, '/'))
+                // Use the same parsing strategy as above for incoming jr_eventday
+                function parseIncomingDateForCalendar(dv: any) {
+                    if (!dv) return null;
+                    let str = String(dv);
+                    str = str.replace(/\.\d+Z$/i, '');
+                    str = str.replace(/Z$/i, '');
+                    str = str.replace(/T/i, ' ');
+                    str = str.replace(/\-/g, '/');
+                    const d = new Date(str);
+                    return !isNaN(d.getTime()) ? d : null;
+                }
+
+                let d1 = parseIncomingDateForCalendar(s.jr_eventday) || new Date(s.jr_eventday.replace(/\-/g, '/'));
 
                 if (eventType == 'single') {
                     defaultDate = [d1.getTime()]
@@ -156,7 +193,7 @@ Component({
                     defaultDate = [d.getTime()]
                 }
             }
-            
+
             that.setData({
                 showCalendar: true,
                 defaultDate
@@ -197,7 +234,7 @@ Component({
                         dateData.jr_day3 = '';
                         dateData.jr_repeatingdays = '';
                         break;
-                        
+
                     case 'multiple':
                         if (Array.isArray(selectedDate)) {
                             if (selectedDate.length > 3) {
@@ -208,7 +245,7 @@ Component({
                                 });
                                 return;
                             }
-                            
+
                             const dates = selectedDate.map(d => parseDate(d)).sort();
                             dateData.jr_eventday = dates[0] || '';
                             dateData.jr_day2 = dates[1] || '';
@@ -216,7 +253,7 @@ Component({
                             dateData.jr_repeatingdays = '';
                         }
                         break;
-                        
+
                     case 'range':
                         if (Array.isArray(selectedDate)) {
                             if (selectedDate.length < 2) {
@@ -227,7 +264,7 @@ Component({
                                 });
                                 return;
                             }
-                            
+
                             const dates = selectedDate.map(d => parseDate(d)).sort();
                             dateData.jr_eventday = dates[0];
                             dateData.jr_repeatingdays = dates[dates.length - 1];
@@ -268,7 +305,7 @@ Component({
         // Déclencher l'événement de changement vers le parent
         triggerChange() {
             const dateData = this.data.dateData;
-            
+
             // Envoyer toutes les données de date en une seule fois
             const eventData = {
                 field: 'dateFields',
@@ -281,7 +318,7 @@ Component({
                     jr_repeatingdays: dateData.jr_repeatingdays || ''
                 }
             };
-            
+
             this.triggerEvent('change', eventData);
         }
     },

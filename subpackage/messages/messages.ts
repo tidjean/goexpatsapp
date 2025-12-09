@@ -29,7 +29,8 @@ Page({
      */
     onLoad() {
         const that = this
-        messageService.getConversations(conversations => {
+        // Service exports `getMessages` which returns the conversations list
+        messageService.getMessages(conversations => {
             that.setData({
                 conversations
             })

@@ -161,6 +161,17 @@ Component({
                 })
             })
         }
+        ,
+        openPromo() {
+            const promoId = this.data.promo && this.data.promo.id ? this.data.promo.id : null
+            if (!promoId) return
+            // Prefer app.navigate2 helper where available
+            try {
+                app.navigate2({ url: '/subpackage/promo/promos?id=' + promoId })
+            } catch (e) {
+                wx.navigateTo({ url: '/subpackage/promo/promos?id=' + promoId })
+            }
+        }
     },
     ready() {
         userService.getUser(user => {

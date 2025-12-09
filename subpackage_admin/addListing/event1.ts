@@ -20,20 +20,33 @@ Page({
 
     inputChange(e) {
         let s = wx.getStorageSync('dataPost')
-        s[e.currentTarget.dataset.name] = e.detail.value
+        // Ensure s is an object so setting properties won't fail
+        if (!s || typeof s !== 'object') {
+            s = {}
+        }
+
+        s[e.currentTarget.dataset.name] = e.detail && e.detail.value !== undefined ? e.detail.value : ''
         wx.setStorageSync('dataPost', s)
-        
+
         // Mettre à jour également les données locales
         this.setData({
             s
         })
-        
     },
-    validEvent3() {
+    validEvent3(e) {
+        // Récupérer et initialiser s
+        let s = wx.getStorageSync('dataPost')
+        if (!s || typeof s !== 'object') s = {}
+
+        // Si la soumission comporte des valeurs (capturer champs non-blurés), les fusionner
+        if (e && e.detail && e.detail.value) {
+            s = Object.assign({}, s, e.detail.value)
+        }
+
         // Synchroniser les données locales avec le storage avant de soumettre
-        wx.setStorageSync('dataPost', this.data.s);
-        
+        wx.setStorageSync('dataPost', s);
         this.setData({
+            s,
             showButton: false
         })
         let tmplIds = [getApp<IAppOption>().globalData.subscription['accept'],
@@ -78,6 +91,7 @@ Page({
         getApp<IAppOption>().onLoad()
 
         let s = wx.getStorageSync('dataPost')
+        if (!s || typeof s !== 'object') s = {}
         this.setData({
             s
         })

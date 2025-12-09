@@ -136,9 +136,21 @@ Page({
                             newImage = resp
                         }
 
-                        let promo = that.data.promo
-                        promo.image = newImage
-                        that.setData({ promo })
+                        // If promo exists on the server, reload it to get updated data (including the image)
+                        if (that.data.promo && that.data.promo.id && that.data.promo.id > 0) {
+                            app.loading()
+                            promoService.get(that.data.promo.id, (freshPromo: any) => {
+                                that.setData({
+                                    promo: freshPromo
+                                })
+                                app.loading(false)
+                            })
+                        } else {
+                            // unsaved promo: update locally
+                            let promo = that.data.promo
+                            promo.image = newImage
+                            that.setData({ promo })
+                        }
                     })
                 } else {
                     app.showModal({

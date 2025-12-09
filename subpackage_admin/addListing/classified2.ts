@@ -21,8 +21,13 @@ Page({
     },
     inputChange(e) {
         let s = wx.getStorageSync('dataPost')
-        s[e.currentTarget.dataset.name] = e.detail.value
+        if (!s || typeof s !== 'object') s = {}
+
+        s[e.currentTarget.dataset.name] = e.detail && e.detail.value !== undefined ? e.detail.value : ''
         wx.setStorageSync('dataPost', s)
+
+        // Keep local data in sync for UI
+        this.setData({ s })
     },
     /**
      * Lifecycle function--Called when page load
@@ -64,10 +69,17 @@ Page({
             showButton: false
         })
 
-        // Assurer que le type est défini dans les données avant sauvegarde
+        // Merge any values from the form submission (captures non-blurred inputs)
         let s = wx.getStorageSync('dataPost')
+        if (!s || typeof s !== 'object') s = {}
+        if (e && e.detail && e.detail.value) {
+            s = Object.assign({}, s, e.detail.value)
+        }
+
+        // Assurer que le type est défini dans les données avant sauvegarde
         s.type = that.data.type
         wx.setStorageSync('dataPost', s)
+        that.setData({ s })
 
         // Always use listingService.save(); listingService returns the created/updated object
         listingService.save(s, (r: any) => {

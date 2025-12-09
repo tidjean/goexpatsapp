@@ -1,6 +1,7 @@
 // Converted from JS to TS
 // TODO: Add proper TypeScript types
 const listingService = require('../../services/listingService.js')
+const userService = require('../../services/userService')
 
 Component({
     /**
@@ -26,6 +27,7 @@ Component({
      */
     data: {
         showShareMenu: false,
+        user: {},
         card: {
             isCard: true,
             path: '',
@@ -89,5 +91,10 @@ Component({
                 card: that.data.card
             })
         },
+    },
+    ready() {
+        userService.getUser(user => {
+            this.setData({ user })
+        })
     }
 })

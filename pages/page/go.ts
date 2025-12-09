@@ -33,14 +33,23 @@ Page({
                 getApp<IAppOption>().callApi({
                     url: 'content/getRedirect?id=' + options.id,
                     success(res) {
-                        let returnData = res.data.obj;
+                        const returnData = res && res.data && res.data.obj ? res.data.obj : null;
+                        // Guard against unexpected/missing response
+                        if (!returnData || typeof returnData.type === 'undefined') {
+                            // Fallback: redirect to home or admin page
+                            wx.redirectTo({ url: '/pages/index/index' });
+                            return;
+                        }
+
                         let urlR = '';
                         if (typeof options.wv != 'undefined' && options.wv == 1 && returnData.readmoreWechat != '') {
                             const url = encodeURIComponent(returnData.readmoreWechat)
                             getApp<IAppOption>().navigate2({
                                 url: '../page/iframe?url=' + url + '&title=' + returnData.title
                             })
+                            return;
                         }
+
                         switch (returnData.type) {
                             case 'directory':
                                 urlR = '/pages/places/place?id=' + returnData.id

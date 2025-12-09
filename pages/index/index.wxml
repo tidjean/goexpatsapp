@@ -201,7 +201,7 @@
     <view class="cu-modal {{showAppsB?'show':''}}" bindtap="onClose">
         <view class="cu-dialog" catchtap>
             <view class="cu-list menu text-left">
-                <view class="cu-item arrow" wx:for="{{apps}}" wx:key="api" bindtap="gotoApp" data-api="{{item}}" wx:if="{{item.status == 1 || user.isAdmin}}">
+                <view class="cu-item arrow" wx:for="{{apps}}" wx:key="index" bindtap="gotoApp" data-api="{{item}}" wx:if="{{item.status == 1 || user.isAdmin}}">
                     <view class="content">
                         <text class="cuIcon-location text-blue"></text>
                         <text class="text-gray">{{item.official_account}}</text>

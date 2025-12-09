@@ -67,7 +67,7 @@
                             {{art.city}}
                         </text>
                         <text class="cuIcon-appreciate margin-right-sm"
-                            wx:if="{{art.isAdmin && (art.state == 0 || art.moderationL2)}}" catchtap="validate"></text>
+                            wx:if="{{art.isAdmin && (art.published == 0 || art.moderationL2)}}" catchtap="validate"></text>
                         <button wx:if="{{art.owner || art.isAdmin}}" class="cuIcon-edit margin-left-sm cu-btn text-blue"
                             catchtap="openEditModal">
                             <ln key="COMMON_EDIT" class="text-sm"></ln>

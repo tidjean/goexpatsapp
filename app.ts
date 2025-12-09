@@ -808,32 +808,62 @@ App<IAppOption>({
     },
 
     refresh() {
-        let pages = getCurrentPages()
-        let page = pages[pages.length - 1]
-        let url = "/" + page.route
+        const pages = getCurrentPages() || [];
+        // If there is no current page (can happen in some runtime contexts),
+        // fallback to a safe default (index) instead of throwing.
+        if (pages.length === 0) {
+            const fallback = '/pages/index/index';
+            this.loading(false);
+            try {
+                wx.reLaunch({ url: fallback });
+            } catch (e) {
+                // last resort: noop
+            }
+            return;
+        }
 
-        //test if page.options is not empty
-        if (Object.keys(page.options).length !== 0) {
-            url += "?";
-            Object.keys(page.options).forEach((key) => {
-                const value = page.options[key];
+        const page: any = pages[pages.length - 1] || {};
+        const route = page.route || page.__route__ || '';
+        if (!route) {
+            // no route available; redirect to index
+            const fallback = '/pages/index/index';
+            this.loading(false);
+            try {
+                wx.reLaunch({ url: fallback });
+            } catch (e) {
+                // noop
+            }
+            return;
+        }
+
+        let url = '/' + route;
+
+        // Safely handle missing options
+        const options = page.options || {};
+        if (Object.keys(options).length !== 0) {
+            url += '?';
+            Object.keys(options).forEach((key) => {
+                const value = options[key];
                 if (key !== 'api') {
-                    url = url + key + "=" + value + "&";
+                    url = url + key + '=' + value + '&';
                 }
             });
+            // remove trailing '&' if present
+            if (url.endsWith('&')) url = url.slice(0, -1);
         }
-        wx.redirectTo({
-            url: url
-        });
+
         this.loading(false);
-        wx.redirectTo({
-            url,
-            fail: () => {
-                wx.reLaunch({
-                    url
-                })
-            },
-        })
+        // Try a redirect and fall back to relaunch on failure
+        try {
+            wx.redirectTo({
+                url,
+                fail: () => {
+                    try { wx.reLaunch({ url }); } catch (e) { /* noop */ }
+                },
+            });
+        } catch (e) {
+            try { wx.reLaunch({ url }); } catch (err) { /* noop */ }
+        }
     },
 
     checkImageExtension(file) {

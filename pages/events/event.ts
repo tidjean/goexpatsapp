@@ -206,8 +206,17 @@ Page({
                     //test if the current user is the owner
                     res.data.obj.owner = (res.data.obj.created_by == that.data.user.uid) ? 1 : 0
 
+                    // Ensure backward-compatible contact_* fields exist for the template
+                    const evt: any = Object.assign({}, res.data.obj);
+
+                    evt.contact_name = evt.contact_name || evt.jr_name || evt.name || '';
+                    evt.contact_email = evt.contact_email || evt.jr_emailci || evt.jr_email || evt.email || '';
+                    evt.contact_tel = evt.contact_tel || evt.jr_telephoneinf || evt.jr_telephone || evt.telephone || '';
+                    evt.contact_wechat = evt.contact_wechat || evt.jr_wechatci || evt.jr_wechat || evt.wechat || '';
+                    evt.contact_web = evt.contact_web || evt.jr_web || evt.jr_websiteurl || evt.website || '';
+
                     that.setData({
-                        event: res.data.obj,
+                        event: evt,
                         markers: markers,
                     })
 

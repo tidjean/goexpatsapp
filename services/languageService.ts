@@ -78,6 +78,28 @@ function getLn(key: string | { [key: string]: string } | string[], fnExec = (_r:
 }
 
 function _t(key: string | { [key: string]: string } | string[], fnExec = (_r: any) => { }, params: string[][] = []) {
+	// Defensive normalization: callers sometimes pass a simple array or a
+	// single string as `params`. Normalize to the expected array-of-arrays
+	// shape so replacements (`%d`) operate on full strings rather than
+	// iterating characters of a string.
+	try {
+		if (!Array.isArray(params)) {
+			if (typeof params === 'undefined' || params === null) {
+				params = [] as any;
+			} else {
+				params = [[String(params)]] as any;
+			}
+		} else if (params.length > 0 && !Array.isArray(params[0])) {
+			// e.g. params = ['Tianjin'] -> [['Tianjin']]
+			params = [params.map((p: any) => (typeof p === 'undefined' || p === null) ? '' : String(p))] as any;
+		} else {
+			// ensure every inner value is a string
+			params = params.map((inner: any) => Array.isArray(inner) ? inner.map((v: any) => (typeof v === 'undefined' || v === null) ? '' : String(v)) : [String(inner)]) as any;
+		}
+	} catch (e) {
+		// If normalization fails for any reason, fall back to empty params
+		params = [] as any;
+	}
 	function replaceWithValues(str: string, values: string[]): string {
 		let index = 0; // Pour suivre la position actuelle dans le tableau
 		return str.replace(/%d/g, (match) => {
