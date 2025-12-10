@@ -199,7 +199,7 @@ Component({
                                 return
                             }
 
-                            // If the page provides a getReviews() function (listing pages), call it
+                            // If the page provides a getReview() function (listing pages), call it
                             // to refresh the reviews list. Otherwise hide this review component
                             // to preserve the previous optimistic behavior.
                             try {
@@ -270,16 +270,37 @@ Component({
                             title: 'LOGIN_MODAL_TITLE',
                         })
                     } else {
-                        //send the reply to the api and reload replies from API
+                        // send the reply to the api and then instruct the parent page to refresh
+                        // Do NOT call the `getReplies` API directly here; let the page handle refreshing
                         reviewService.reply(that.data.art.id, reply, undefined, () => {
-                            // after server accepted the reply, reload replies to get the canonical list/status
-                            reviewService.getReplies(that.data.art.id, (replies: any[]) => {
-                                that.data.art.replies = replies
-                                that.setData({
-                                    art: that.data.art,
-                                    replyValue: ''
-                                })
-                            })
+                            console.log('Reply sent successfully, attempting to call page.getReview')
+                            // after server accepted the reply, ask the page to refresh its reviews list
+                            try {
+                                let pages = getCurrentPages()
+                                console.log('Current pages:', pages.length)
+                                if (pages.length > 0) {
+                                    let page = pages[pages.length - 1]
+                                    console.log('Last page:', page.route || page.__route__)
+                                    if (typeof page.getReview === 'function') {
+                                        console.log('Calling page.getReview()')
+                                        page.getReview()
+                                        // clear the input
+                                        that.setData({ replyValue: '' })
+                                        return
+                                    } else {
+                                        console.log('page.getReview is not a function')
+                                    }
+                                } else {
+                                    console.log('No pages found')
+                                }
+                            } catch (e) {
+                                console.log('Error calling page.getReview:', e)
+                                // ignore and fall back to clearing the input
+                            }
+
+                            // Fallback: clear the reply input (avoid calling getReplies API directly)
+                            console.log('Fallback: clearing reply input')
+                            that.setData({ replyValue: '' })
                         })
                     }
                 })
@@ -291,7 +312,7 @@ Component({
             let index = e.currentTarget.dataset.index
 
             //del from api
-            reviewService.deleteReply(id, that.data.art.id)
+            reviewService.deleteReply(that.data.art.id, id)
 
             //del from app
             that.data.art.replies.splice(index, 1)
@@ -304,10 +325,18 @@ Component({
             reviewService.moderationReply(id, () => {
                 let pages = getCurrentPages()
                 let page = pages[pages.length - 1]
+
                 if (page.route.includes('moderation')) {
                     page.getModeration()
                 } else {
-                    getApp<IAppOption>().refresh()
+                    if (pages.length > 0) {
+                        let page = pages[pages.length - 1]
+                        if (typeof page.getReview === 'function') {
+                            page.getReview()
+                        }
+                    } else {
+                        getApp<IAppOption>().refresh()
+                    }
                 }
             })
         },
@@ -334,6 +363,7 @@ Component({
             if (that.data.art && typeof that.data.art === 'object') {
                 that.data.art.isAdmin = userData.isAdmin
                 that.setData({
+                    user: userData,
                     art: that.data.art
                 })
             }

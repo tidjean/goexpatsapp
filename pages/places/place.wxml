@@ -385,7 +385,8 @@
             <view class="separator"></view>
             <!-- REVIEW -->
             <view id="reviews" class="cu-bar bg-white padding-left text-grey margin-bottom-sm">
-                <ln class="cuIcon-messagefill" key="PLACE_REVIEWS"></ln>
+                <text class="cuIcon-messagefill text-green"></text>
+                <ln key="PLACE_REVIEWS"></ln>
             </view>
             <review-inline lid="{{place.id}}" review wx:if="{{!place.reviewed}}" />
             <view class="separator"></view>

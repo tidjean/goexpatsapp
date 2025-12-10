@@ -124,19 +124,54 @@ function reply(id: number, reply: string, listingId?: number, fnExec = function 
         }
     }
     
-    app.callApi({
-        url: 'reviews/' + id + '/reply',
-        method: 'POST',
-        data: requestData,
-        success(res: resGoexpatsApi) {
-            if (!res.data.success) {
-                app.modalError(res.data.message)
-            } else {
-                fnExec(res.data.obj.id)
-            }
+    // Ensure we post the reply as the authenticated user so the server can
+    // correctly mark it as published for admins. Use userService.getUser to
+    // wait for userReady and obtain the current user (including wechatId/token).
+    try {
+        // If the user is not logged in, prompt for login first
+        if (!userService.isLoggedIn()) {
             app.loading(false)
+            app.modalError('MODAL_NEED_REGISTER!')
+            return
         }
-    })
+
+        userService.getUser(function(userData: any) {
+            // attach ref if present (already done above) and call API
+            app.callApi({
+                url: 'reviews/' + id + '/reply',
+                method: 'POST',
+                data: requestData,
+                success(res: resGoexpatsApi) {
+                    console.log('Reply API call success:', res.data)
+                    if (!res.data.success) {
+                        app.modalError(res.data.message)
+                    } else {
+                        console.log('Calling fnExec with reply id:', res.data.obj.id)
+                        fnExec(res.data.obj.id)
+                    }
+                    app.loading(false)
+                }
+            })
+        })
+    } catch (e) {
+        console.log('Error in reply function, using fallback:', e)
+        // Fallback: try to send request even on error to avoid blocking UX
+        app.callApi({
+            url: 'reviews/' + id + '/reply',
+            method: 'POST',
+            data: requestData,
+            success(res: resGoexpatsApi) {
+                console.log('Fallback reply API call success:', res.data)
+                if (!res.data.success) {
+                    app.modalError(res.data.message)
+                } else {
+                    console.log('Calling fnExec in fallback with reply id:', res.data.obj.id)
+                    fnExec(res.data.obj.id)
+                }
+                app.loading(false)
+            }
+        })
+    }
 }
 
 function getReplies(id: number, fnExec = function (_r: any) { }) {

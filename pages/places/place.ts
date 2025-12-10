@@ -148,8 +148,10 @@ Page({
         let medias: { url: string; type: string; }[] = [];
         this.data.place.medias.forEach(function (e: any) {
             medias.push({
-                url: e.src,
-                type: e.type == 'photo' ? 'image' : 'video',
+                // Use the absolute `url` provided by the API when available;
+                // fall back to legacy `src` relative path if needed.
+                url: e.url || e.src,
+                type: (e.type == 'photo' || e.type == 'image') ? 'image' : 'video',
             });
         });
         wx.previewMedia({
@@ -666,21 +668,7 @@ Page({
     onShow() {
         // If we just returned from the native media picker, skip reload to
         // avoid closing open modals (chooseMedia opens the system picker which
-        // triggers onShow when the app returns).
-        try {
-            const g = getApp()
-            const choosing = !!g._choosingMedia
-            const last = g._lastChoosingMedia || 0
-            if (choosing && (Date.now() - last) < 5000) {
-                g._choosingMedia = false
-                g._lastChoosingMedia = 0
-                return
-            }
-        } catch (e) {}
-
-        if (!this.data.load) {
-            this.getPlace(this.data.place.id)
-        }
+      
     },
 
     /**

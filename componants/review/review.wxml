@@ -1,7 +1,7 @@
 <!--
     Component: review
     - Displays a review and its replies.
-    - Admins (art.isAdmin) can validate replies (green check) and delete replies.
+    - Admins (user.isAdmin) can validate replies (green check) and delete replies.
     - Reply deletion is handled by the `deleteReply` method and calls the API via reviewService.
     - Replies are rendered from `art.replies` which is updated after posting a reply via getReplies().
     - Keep UI optimistic: the component removes a reply from the list immediately after requesting deletion.
@@ -9,7 +9,8 @@
 -->
 <wxs src="/utils/helpers.wxs" module="helpers" />
 <view wx:if="{{!deleted}}"
-    class="cu-card dynamic {{border?'margin':'marginT'}} {{art.medias && art.medias.length > 0 ? 'roundcorner':''}}" bindtap="click">
+    class="cu-card dynamic {{border?'margin':'marginT'}} {{art.medias && art.medias.length > 0 ? 'roundcorner':''}}"
+    bindtap="click">
     <view class="image" wx:if="{{art.medias && art.medias.length > 0}}">
         <swiper class="screen-swiper  square-dot" indicator-dots="true" indicator-color="#fff"
             indicator-active-color="#ccc">
@@ -33,7 +34,7 @@
                 </view>
                 <view wx:if="{{art.rating && art.rating != 0.0 && art.rating != 0}}">
                     <van-rate value="{{ art.rating_png }}" wx:if="{{art.rating_png > 0.0}}" disabled-color="#fbbd08"
-                        disabled />
+                        disabled allow-half />
                 </view>
                 <van-divider wx:if="{{(art.rating_png && art.rating!= 0.0) || index}}" />
                 <view class="padding-lr-sm round text-grey" wx:if="{{art.comment|| art.comments}}">
@@ -47,9 +48,9 @@
                         <user catchtap user="{{helpers.safeObject(item.user)}}" class="bg-white"></user>
                         {{item.text}}
                         <view class="text-xl flex text-left solid-top padding-top">
-                            <button class="bg-green cuIcon-roundcheck " wx:if="{{item.status == 0 && art.isAdmin}}"
+                            <button class="bg-green cuIcon-roundcheck " wx:if="{{item.status == 0 && user.isAdmin}}"
                                 catchtap="moderationReply" data-id="{{item.id}}"></button>
-                            <button class="text-red cuIcon-delete " wx:if="{{item.canDel || art.isAdmin}}"
+                            <button class="text-red cuIcon-delete " wx:if="{{item.canDel || user.isAdmin}}"
                                 catchtap="deleteReply" data-id="{{item.id}}" data-index="{{index}}"></button>
                         </view>
                     </view>
@@ -63,13 +64,15 @@
                     <view class="text-gray text-df">{{art.date}}</view>
                     <view class="control text-xl">
                         <text class="text-sm text-grey padding-right"
-                            wx:if="{{art.isAdmin && (art.state == 0 || art.moderationL2)}}">
+                            wx:if="{{user.isAdmin && (art.published == 0 || art.moderationL2)}}">
                             {{art.city}}
                         </text>
                         <text class="cuIcon-appreciate margin-right-sm"
-                            wx:if="{{art.isAdmin && (art.published == 0 || art.moderationL2)}}" catchtap="validate"></text>
-                        <button wx:if="{{art.owner || art.isAdmin}}" class="cuIcon-edit margin-left-sm cu-btn text-blue"
-                            catchtap="openEditModal">
+                            wx:if="{{user.isAdmin && (art.published == 0 || art.moderationL2)}}"
+                            catchtap="validate"></text>
+
+                        <button wx:if="{{(user.uid == art.user.id) || user.isAdmin}}"
+                            class="cuIcon-edit margin-left-sm cu-btn text-blue" catchtap="openEditModal">
                             <ln key="COMMON_EDIT" class="text-sm"></ln>
                         </button>
                         <button wx:if="{{data.user.id > 1}}"
@@ -120,8 +123,7 @@
             <view class="title">
                 <ln key="REVIEW_RATING"></ln>
             </view>
-            <van-rate value="{{art.rating}}" bindchange="onRatingChange" color="#fbbd08"
-                void-color="#d0d0d0" />
+            <van-rate value="{{art.rating}}" bindchange="onRatingChange" color="#fbbd08" void-color="#d0d0d0" allow-half />
         </view>
         <view class="separator"></view>
 
