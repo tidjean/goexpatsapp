@@ -26,8 +26,8 @@
 
 	<bulle title1="ADDLISTING_BULLE_CONTACT_INFOS">
 		<view class="cu-form-group">
-			<input placeholder="{{ln.contact}}" name="name" bindblur="inputChange" data-name="name"
-				value="{{s.name}}"></input>
+			<input placeholder="{{ln.contact}}" name="name" bindblur="inputChange" data-name="jr_name"
+				value="{{s.jr_name}}"></input>
 		</view>
 		<view class="cu-form-group">
 			<input placeholder="{{ln.phone}}" name="tel" bindblur="inputChange" data-name="jr_telephoneinf"

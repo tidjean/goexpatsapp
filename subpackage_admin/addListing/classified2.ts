@@ -1,6 +1,7 @@
 // Converted from JS to TS
 // TODO: Add proper TypeScript types
-const user = require('../../services/userService')
+export {}
+const userService = require('../../services/userService')
 const listingService = require('../../services/listingService.js')
 
 Page({
@@ -46,7 +47,7 @@ Page({
         let s = wx.getStorageSync('dataPost')
         getApp<IAppOption>().loading()
         if (typeof s.contactInfoDl == 'undefined' && typeof s.id == 'undefined') {
-            user.getCOntactClassfied(ret => {
+            userService.getCOntactClassfied(ret => {
                 s = Object.assign(s, ret)
                 s.contactInfoDl = true
                 that.setData({
@@ -73,7 +74,35 @@ Page({
         let s = wx.getStorageSync('dataPost')
         if (!s || typeof s !== 'object') s = {}
         if (e && e.detail && e.detail.value) {
-            s = Object.assign({}, s, e.detail.value)
+            // Merge form values. Note: form `name` attributes may differ from storage keys
+            // (e.g. input name="web" -> storage key should be `jr_web`). Normalize common fields.
+            const formValues = Object.assign({}, e.detail.value);
+            if (typeof formValues.web !== 'undefined') {
+                formValues.jr_web = formValues.web;
+                delete formValues.web;
+            }
+            if (typeof formValues.name !== 'undefined') {
+                formValues.jr_name = formValues.name;
+                delete formValues.name;
+            }
+            if (typeof formValues.tel !== 'undefined') {
+                formValues.jr_telephoneinf = formValues.tel;
+                delete formValues.tel;
+            }
+            if (typeof formValues.email !== 'undefined') {
+                formValues.jr_emailci = formValues.email;
+                delete formValues.email;
+            }
+            if (typeof formValues.wechat !== 'undefined') {
+                formValues.jr_wechatci = formValues.wechat;
+                delete formValues.wechat;
+            }
+
+            s = Object.assign({}, s, formValues)
+            // Ensure backend 'name' field is present (backend expects 'name' -> jr_name)
+            if (!s.name && s.jr_name) {
+                s.name = s.jr_name;
+            }
         }
 
         // Assurer que le type est défini dans les données avant sauvegarde
@@ -87,6 +116,9 @@ Page({
             wx.reLaunch({
                 url: '/subpackage_admin/addListing/marketing?type=' + that.data.type + '&id=' + id
             })
+        })
+        that.setData({
+            showButton: true
         })
     },
     back() {

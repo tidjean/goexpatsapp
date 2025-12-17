@@ -1,8 +1,8 @@
 import * as userService from '../services/userService'
 
+const app = getApp<IAppOption>()
 
 function buy(ticket: object) {
-    let app = getApp<IAppOption>()
     app.loading()
 
     userService.getUser(function (userData) {
@@ -57,8 +57,6 @@ function buy(ticket: object) {
 }
 
 function save(ticket: TicketDef, fnExec = function (_r: any) { }) {
-    let app = getApp<IAppOption>()
-    const api = wx.getStorageSync('api')
     app.loading()
     if (ticket.type == 'addpoint') {
         ticket.quantity = -1
@@ -87,7 +85,7 @@ function save(ticket: TicketDef, fnExec = function (_r: any) { }) {
                 app.modalError(res.data.message)
                 return
             }
-            
+
             if (!res.data.obj) {
                 app.loading(false)
                 app.modalError('Erreur: réponse du serveur invalide')
@@ -122,7 +120,7 @@ function save(ticket: TicketDef, fnExec = function (_r: any) { }) {
 }
 
 function addPicture(ticketId: number, imagePath: string, fnExec = function (_r: any) { }) {
-    let app = getApp<IAppOption>()
+    
     const api = wx.getStorageSync('api')
     app.loading()
     wx.uploadFile({
@@ -142,7 +140,7 @@ function addPicture(ticketId: number, imagePath: string, fnExec = function (_r: 
 }
 
 function get(id: number, fnExec = (_r: any) => { }) {
-    let app = getApp<IAppOption>()
+    
 
     app.loading()
     const url = 'ticket/' + id
@@ -160,7 +158,7 @@ function get(id: number, fnExec = (_r: any) => { }) {
 }
 
 function edit(ticket: { id: number, image: string, type: string, quantity: number }, fnExec = function (_r: any) { }) {
-    let app = getApp<IAppOption>()
+    
     const api = wx.getStorageSync('api')
     app.loading()
     if (ticket.type == 'addpoint') {
@@ -178,7 +176,7 @@ function edit(ticket: { id: number, image: string, type: string, quantity: numbe
                 app.modalError(res.data.message)
                 return
             }
-            
+
             if (!res.data.obj) {
                 app.loading(false)
                 app.modalError('Erreur: réponse du serveur invalide')
@@ -204,7 +202,7 @@ function edit(ticket: { id: number, image: string, type: string, quantity: numbe
 }
 
 function refund(tid: any, fnExec = function () { }) {
-    let app = getApp<IAppOption>()
+    
     app.loading()
     app.callApi({
         url: 'ticket/' + tid + '/refund',
@@ -228,7 +226,7 @@ function refund(tid: any, fnExec = function () { }) {
 }
 
 function payScannedOwner(id: number, fnExec = function () { }) {
-    let app = getApp<IAppOption>()
+    
     app.loading()
     app.callApi({
         url: 'ticket/prePayScannedOwner?id=' + id,
@@ -293,7 +291,7 @@ function payScannedOwner(id: number, fnExec = function () { }) {
 }
 
 function payOnwer(id: number, fnExec = function () { }) {
-    let app = getApp<IAppOption>()
+    
     app.loading()
     app.callApi({
         url: 'ticket/' + id + '/prePayOwner',
@@ -358,7 +356,7 @@ function payOnwer(id: number, fnExec = function () { }) {
 }
 
 function changeOwner(tid: number, uid: number, fnExec = function () { }) {
-    let app = getApp<IAppOption>()
+    
     app.loading()
     app.callApi({
         url: 'ticket/changeOwner?tid=' + tid + '&uid=' + uid,
@@ -386,7 +384,7 @@ function changeOwner(tid: number, uid: number, fnExec = function () { }) {
 }
 
 function scan() {
-    let app = getApp<IAppOption>()
+    
     wx.scanCode({
         onlyFromCamera: true,
         success(res) {
@@ -409,7 +407,7 @@ function scan() {
 }
 
 function delMatrice(mid: number, fnExec = function () { }) {
-    let app = getApp<IAppOption>()
+    
     app.loading()
     app.callApi({
         url: 'ticket/delMatrice/',
@@ -441,7 +439,7 @@ function delMatrice(mid: number, fnExec = function () { }) {
 }
 
 function getUserTickets(id: number, fnExec = (_r: any) => { }) {
-    let app = getApp<IAppOption>()
+    
     app.loading()
     const url = 'ticket/getUserTickets?id=' + id
     app.callApi({
@@ -451,21 +449,26 @@ function getUserTickets(id: number, fnExec = (_r: any) => { }) {
             if (res.data.success && res.data.obj) {
                 fnExec(res.data.obj)
             } else {
-                app.modalError(res.data.message || 'Erreur lors de la récupération des tickets utilisateur')
+                app.modalError(res.data.message || 'ERROR_GET_USER_TICKETS')
             }
         }
     })
 }
 
 function deleteFn(id: number, fnExec = () => { }) {
-    let app = getApp<IAppOption>()
-    let data = {
-        object: 'ticket',
-        action: 'delete',
-        extra: '?id=' + id,
-        fnExec
-    }
-    app.apiCall(data)
+
+    app.callApi({
+        url: 'ticket/' + id + '/delete',
+        method: 'DELETE',
+        success(res: resGoexpatsApi) {
+            app.loading(false)
+            if (res.data.success) {
+                fnExec()
+            } else {
+                app.modalError(res.data.message || 'ERROR_DELETE_TICKET')
+            }
+        }
+    })
 }
 
-export { buy, save, get, edit, refund, payScannedOwner, payOnwer, changeOwner, scan, delMatrice, getUserTickets, deleteFn, addPicture}
+export { buy, save, get, edit, refund, payScannedOwner, payOnwer, changeOwner, scan, delMatrice, getUserTickets, deleteFn, addPicture }

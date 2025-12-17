@@ -41,14 +41,14 @@ Component({
             });
             
             this.triggerEvent('change', {
-                field: 'reference',
+                field: 'jr_reference',
                 value: value
             });
         },
 
         onGetInfo() {
             this.triggerEvent('getinfo', {
-                field: 'reference',
+                field: 'jr_reference',
                 value: this.data.localValue
             });
         }

@@ -30,11 +30,13 @@ Component({
 
     observers: {
         'value': function (newValue: string) {
-            if (newValue !== this.data.selectedType) {
+            const normalize = (v: string) => (v || '').replace(/^\*+|\*+$/g, '');
+            const normalized = normalize(newValue);
+            if (normalized !== this.data.selectedType) {
                 this.setData({
-                    selectedType: newValue || ''
+                    selectedType: normalized || ''
                 });
-                this.updateDisplayValue(newValue);
+                this.updateDisplayValue(normalized);
             }
         }
     },
@@ -69,12 +71,14 @@ Component({
     ready() {
         const that = this;
         classifiedService.getClassifiedType(types => {
-            let s = wx.getStorageSync('dataPost')
+            let s = wx.getStorageSync('dataPost') || {};
+            const normalize = (v: string) => (v || '').replace(/^\*+|\*+$/g, '');
 
             if (typeof s.jr_typeclas != 'undefined' && s.jr_typeclas !== '') {
+                const stored = normalize(s.jr_typeclas);
                 for (let i = 0; i < types.length; i++) {
-                    if (s.jr_typeclas === types[i].value) {
-                        types[i].checked = true
+                    if (stored === types[i].value) {
+                        types[i].checked = true;
                     }
                 }
             }

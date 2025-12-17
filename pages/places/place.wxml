@@ -102,8 +102,8 @@
         <bulle>
             <view class="text-center" wx:if="{{place.user_rating > 0}}" bindtap="goreviews">
                 <van-rate value="{{ place.user_rating }}" wx:if="{{place.user_rating > 0.0}}" disabled-color="#fbbd08"
-                    disabled />
-                <text class="text-sm padding-left-sm">{{place.user_rating}}/5</text>
+                    disabled allow-half/>
+                <text class="text-sm padding-left-sm">{{(place.user_rating)}}/5</text>
             </view>
             <van-divider />
             <view class="tags padding-lr" wx:if="{{place.tags}}">
@@ -351,7 +351,7 @@
                 </view>
                 <view class="separator "></view>
                 <view class="text-center">
-                    <button bindtap='goWechatDesc' wx:if='{{place.readmoreWechat}}' class="cu-btn round lines-blue">
+                    <button bindtap='goWechatDesc' wx:if='{{place.jr_wechatad}}' class="cu-btn round lines-blue">
                         <ln key="COMMON_READMORE"></ln>
                     </button>
                     <button bindtap='uncollapse' wx:elif='{{collapse == "collapse"}}' class="cu-btn round lines-blue">

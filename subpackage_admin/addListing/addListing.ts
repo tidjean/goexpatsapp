@@ -852,7 +852,7 @@ Page({
     handleReferenceChange(e: any) {
         const data = e.detail;
         if (data && typeof data.value !== 'undefined') {
-            (this.data.s as ArticleDef).reference = data.value;
+            (this.data.s as ArticleDef).jr_reference = data.value;
             this.syncToStorage();
         }
     },
@@ -860,7 +860,7 @@ Page({
     handleReadmoreChange(e: any) {
         const data = e.detail;
         if (data && typeof data.value !== 'undefined') {
-            (this.data.s as ArticleDef).readmoreWechat = data.value;
+            (this.data.s as ArticleDef).jr_wechatad = data.value;
             this.syncToStorage();
         }
     },
@@ -1080,7 +1080,7 @@ Page({
     },
     editWechatAd(e: WechatMiniprogram.Input) {
         let s = wx.getStorageSync('dataPost')
-        s.readmoreWechat = e.detail.value
+        s.jr_wechatad = e.detail.value
         this.setData({
             s
         })
@@ -1089,7 +1089,7 @@ Page({
     getWechatAd() {
         const that = this
         let s: ArticleDef = wx.getStorageSync('dataPost') || {} as ArticleDef;
-        listingService.getReference((that.data.s as ArticleDef).readmoreWechat, (data: any) => {
+        listingService.getReference((that.data.s as ArticleDef).jr_wechatad, (data: any) => {
             s.title = data.title
             s.introtext = data.introtext
             that.data.medias = [data.image as never]
@@ -1120,7 +1120,7 @@ Page({
     editReference(e: any) {
 
         let s = wx.getStorageSync('dataPost')
-        s.reference = e.detail.value
+        s.jr_reference = e.detail.value
         this.setData({
             s
         })
@@ -1130,7 +1130,7 @@ Page({
         const that = this
         let s = wx.getStorageSync('dataPost') as ArticleDef
 
-        listingService.getReference((that.data.s as ArticleDef).reference, (data: any) => {
+        listingService.getReference((that.data.s as ArticleDef).jr_reference, (data: any) => {
             s.title = data.title
             s.introtext = data.introtext
             that.data.medias = [data.image as never]
@@ -1841,11 +1841,21 @@ Page({
             that.proceedToNextStep();
         } else {
             // Première étape : créer le listing de base
-            let data = this.data.s
-            data.type = this.data.type
-            this.syncToStorage(); // Synchroniser avant sauvegarde
+            // Merge any values that might have been written to storage by modal components
+            // (e.g. jr_typeclas) so they are not lost when saving the initial listing.
+            let stored = wx.getStorageSync('dataPost') || {};
+            let data = Object.assign({}, stored, this.data.s);
+            data.type = this.data.type;
+            // Ensure backend expects 'name' field (backend maps 'name' -> listing_detail.jr_name)
+            if (!data.name && data.jr_name) {
+                data.name = data.jr_name;
+            }
+            // persist merged data back to storage and local state
+            wx.setStorageSync('dataPost', data);
+            this.setData({ s: data });
+            this.syncToStorage(); // ensure storage contains latest
             that.proceedToNextStep();
-            
+
             listingService.save(data, (obj) => {
                 that.data.s.id = obj.id
                 that.setData({

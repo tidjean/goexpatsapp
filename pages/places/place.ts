@@ -174,7 +174,7 @@ Page({
         })
     },
     goWechatDesc() {
-        const url = encodeURIComponent(this.data.place.readmoreWechat)
+        const url = encodeURIComponent(this.data.place.jr_wechatad)
         app.navigate2({
             url: '../page/iframe?url=' + url + '&title=' + this.data.place.title
         })

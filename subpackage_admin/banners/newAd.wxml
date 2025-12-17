@@ -32,7 +32,7 @@
                                 <text class="text-gray"> {{item.name}}</text>
                             </view>
                         </view>
-                        <view wx:if="{{!results || results.length == 0}}" class="cu-item">
+                        <view wx:if="{{!resultsUser || resultsUser.length == 0}}" class="cu-item">
                             <view class="content">
                                 <text class="text-gray">
                                     <ln key="COMMON_NO_RESUTLS"></ln>

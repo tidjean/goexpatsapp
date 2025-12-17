@@ -62,7 +62,7 @@
             </button>
         </view>
     </bulle>
-    <view wx:if="{{type != 'review' && type != 'classified'}}">
+    <!-- <view wx:if="{{type != 'review' && type != 'classified'}}">
         <view class="round-marketing bg-blue padding margin shadow hSpec">
             <ln key="MARKETING_GET_BANNER" class="text-lg"></ln>
             <view>
@@ -167,7 +167,7 @@
                 </view>
             </view>
         </view>
-    </view>
+    </view> -->
 
     <!-- //MODALE choise content -->
     <modal showModal="{{showModalContent}}" title="MARKETING_YOUR_CONTENT" noFooter noClose>

@@ -19,7 +19,7 @@ interface PlaceDef {
     jr_englishaddress: string,
     jr_websiteurl: string,
     medias: MediaDef[],
-    readmoreWechat: string,
+    jr_wechatad: string,
     state: number,
     votes: VotePlaceDef,
     like: boolean,

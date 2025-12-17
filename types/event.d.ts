@@ -9,7 +9,7 @@ interface EventDef {
     jr_day3: string,
     jr_repeatingdays: string,
     introtext: string,
-    readmoreWechat: string,
+    jr_wechatad: string,
     image: string,
     reference: string,
     jr_localaddress: string,

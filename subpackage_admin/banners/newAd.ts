@@ -37,6 +37,8 @@ Page({
         cities: [],
         citiesSelected: [],
         appUrl: app.globalData.urlApi,
+        dispoValues: [],
+        dispoXAxis: [],
 
     },
     change(e: WechatMiniprogram.Input) {
@@ -71,19 +73,27 @@ Page({
             a
         })
         galleryService.getDisponibilities(a.start, a.end, dispo => {
-            chart.setOption({
-                xAxis: {
-                    type: 'category',
-                    boundaryGap: false,
-                    data: dispo.xAxis
-                },
-                series: [{
-                    name: 'NB views',
-                    type: 'line',
-                    smooth: true,
-                    data: dispo.values
-                }]
-            })
+            if (chart && typeof chart.setOption === 'function') {
+                chart.setOption({
+                    xAxis: {
+                        type: 'category',
+                        boundaryGap: false,
+                        data: dispo.xAxis
+                    },
+                    series: [{
+                        name: 'NB views',
+                        type: 'line',
+                        smooth: true,
+                        data: dispo.values
+                    }]
+                })
+            } else {
+                // Chart was removed or not initialized; store values on the page for fallback rendering
+                that.setData({
+                    dispoValues: dispo.values || [],
+                    dispoXAxis: dispo.xAxis || []
+                })
+            }
         })
     },
     openCalendar() {

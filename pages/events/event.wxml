@@ -281,7 +281,7 @@
                 </view>
                 <view class="separator "></view>
                 <view class="text-center">
-                    <button bindtap='goWechatDesc' wx:if='{{event.readmoreWechat}}' class="cu-btn round lines-blue">
+                    <button bindtap='goWechatDesc' wx:if='{{event.jr_wechatad}}' class="cu-btn round lines-blue">
                         <ln key="COMMON_READMORE"></ln>
                     </button>
                     <button bindtap='uncollapse' wx:elif='{{collapse == "collapse"}}' class="cu-btn round lines-blue">
@@ -300,7 +300,7 @@
                 <view class="separator"></view>
             </view>
             <!-- REVIEW -->
-            <review-inline lid="{{event.id}}" review wx:if="{{!event.reviewed}}"></review-inline>
+            <review-inline lid="{{event.id}}" wx:if="{{!event.reviewed}}"></review-inline>
             <view class="separator"></view>
             <view id="reviews">
                 <review art="{{comment}}" wx:for="{{event.reviews}}" id="reviewid-{{comment.id}}" wx:for-item="comment"

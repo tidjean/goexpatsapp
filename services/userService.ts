@@ -974,7 +974,7 @@ export class UserService {
 	 */
 	search(query: string, callback: (results: any[]) => void): void {
 		this.makeApiCall('user/search', 'POST', { query },
-			(res) => callback(res.data?.results || []),
+			(res) => callback(res.data?.obj || []),
 			() => callback([])
 		);
 	}

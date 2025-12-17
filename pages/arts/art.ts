@@ -112,11 +112,11 @@ Page({
         })
     },
     goWechatDesc() {
-        const url = encodeURIComponent(this.data.article.readmoreWechat)
+        const url = encodeURIComponent(this.data.article.jr_wechatad)
         getApp<IAppOption>().navigate2({
             url: '../page/iframe?url=' + url + '&title=' + this.data.article.title
         })
-        articleService.addReadmoreLog(this.data.article.id, () => { getApp<IAppOption>().loading(false) })
+        // articleService.addReadmoreLog(this.data.article.id, () => { getApp<IAppOption>().loading(false) })
     },
     manage() {
         const that = this
@@ -189,7 +189,7 @@ Page({
         that.setData({
             collapse: ''
         })
-        articleService.addReadmoreLog(this.data.article.id)
+        // articleService.addReadmoreLog(this.data.article.id)
     },
     share() {
         let cu = this.selectComponent('#cu-custom')

@@ -82,12 +82,12 @@
                     <ln class="text-grey" key="MEMU_ADD_ARTICLE"></ln>
                 </navigator>
             </view>
-            <view class="cu-item text-center">
+            <!-- <view class="cu-item text-center">
                 <navigator class="content" url="/subpackage_admin/addListing/marketing?m=1">
                     <text class="cuIcon-picfill text-orange"></text>
                     <ln class="text-grey" key="MEMU_ADD_BANNER"></ln>
                 </navigator>
-            </view>
+            </view> -->
         </view>
     </view>
 </view>

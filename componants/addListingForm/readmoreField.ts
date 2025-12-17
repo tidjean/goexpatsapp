@@ -41,7 +41,7 @@ Component({
             });
             
             this.triggerEvent('change', {
-                field: 'readmoreWechat',
+                field: 'jr_wechatad',
                 value: value
             });
         }

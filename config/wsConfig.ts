@@ -6,7 +6,7 @@
 
 const dev = true
 const sub = (dev) ? 'apidev' : 'www'
-const local = false;
+const local = true ;
 
 let urlApi = "https://" + sub + ".goexpats.com/api/";
 let urlMedias = "https://"+ sub +".goexpats.com/api/medias/";

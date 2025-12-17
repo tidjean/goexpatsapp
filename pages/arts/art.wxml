@@ -106,7 +106,7 @@
          </bulle>
          <view class="separator"></view>
          <view class="readmoreBtn">
-             <button class="cu-btn round lines-blue" bindtap='goWechatDesc' wx:if='{{article.readmoreWechat}}'>
+             <button class="cu-btn round lines-blue" bindtap='goWechatDesc' wx:if='{{article.jr_wechatad}}'>
                  <ln key="COMMON_READMORE"></ln>
              </button>
              <view wx:elif='{{article.reference}}' class="response">

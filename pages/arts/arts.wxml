@@ -9,21 +9,21 @@
 
      <bulle>
         <view class="tags padding">
-            <view data-value="{{tag.value}}" wx:for="{{tags}}" wx:key="{{tag.id}}-{{index}}" wx:for-item="tag"
+            <view data-value="{{tag.value}}" wx:for="{{tags}}" wx:key="id" wx:for-item="tag"
                 class="cu-tag radius margin-bottom-xs {{(tag.checked == '1')?'bg-blue':''}}" bindtap='changeTag'>
                 #{{tag.text}}({{tag.count}})
             </view>
         </view>
      </bulle>
      <view class="art-list">
-         <art wx:for="{{arts3}}" wx:key="{{art.id}}-{{index}}" wx:for-item="art" art="{{art}}" data-id="{{art.id}}"
+         <art wx:for="{{arts3}}" wx:key="id" wx:for-item="art" art="{{art}}" data-id="{{art.id}}"
              index="{{type == 'all'}}"></art>
      </view>
 
      <gallery></gallery>
 
      <view class="art-list">
-         <art wx:for="{{arts}}" wx:key="{{art.id}}-{{index}}" wx:for-item="art" art="{{art}}" data-id="{{art.id}}"
+         <art wx:for="{{arts}}" wx:key="id" wx:for-item="art" art="{{art}}" data-id="{{art.id}}"
              index="{{type == 'all'}}"></art>
      </view>
  </view>

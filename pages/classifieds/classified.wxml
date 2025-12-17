@@ -210,7 +210,7 @@
                 </rich-text>
             </view>
             <view class="separator "></view>
-            <button bindtap='goWechatDesc' wx:if='{{classified.readmoreWechat}}'>
+            <button bindtap='goWechatDesc' wx:if='{{classified.jr_wechatad}}'>
                 <ln key="COMMON_READMORE"></ln>
             </button>
             <button bindtap='uncollapse' wx:elif='{{collapse == "collapse"}}'>

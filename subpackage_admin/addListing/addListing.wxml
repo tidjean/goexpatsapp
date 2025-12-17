@@ -68,11 +68,11 @@
                         bind:change="handleArticleTagsChange">
                     </article-tags-field>
 
-                    <reference-field wx:if="{{fields[stepModal].field == 'reference'}}" value="{{s.reference}}"
+                    <reference-field wx:if="{{fields[stepModal].field == 'reference'}}" value="{{s.jr_reference}}"
                         ln="{{ln}}" bind:change="handleReferenceChange" bind:getinfo="handleGetReference">
                     </reference-field>
 
-                    <readmore-field wx:if="{{fields[stepModal].field == 'readmore'}}" value="{{s.readmoreWechat}}"
+                    <readmore-field wx:if="{{fields[stepModal].field == 'readmore'}}" value="{{s.jr_wechatad}}"
                         ln="{{ln}}" bind:change="handleReadmoreChange">
                     </readmore-field>
 
@@ -230,7 +230,7 @@
         <bulle title1="ADDLISTING_ARTICLE_REFERENCE" wx:if="{{user.isAdmin}}">
             <view>
                 <view class="cu-form-group" wx:if="{{type == 'article'}}">
-                    <input type="text" value="{{s.reference}}" placeholder="Reference"
+                    <input type="text" value="{{s.jr_reference}}" placeholder="Reference"
                         bindinput="editReference"></input>
                 </view>
                 <view class="cu-form-group justify-center" wx:if="{{type == 'article'}}">
@@ -238,7 +238,7 @@
                 </view>
                 <view class="separator" wx:if="{{type == 'article'}}"></view>
                 <view class="cu-form-group">
-                    <input type="text" value="{{s.readmoreWechat}}" placeholder="wechat article link"
+                    <input type="text" value="{{s.jr_wechatad}}" placeholder="wechat article link"
                         bindinput="editWechatAd"></input>
                 </view>
                 <view class="text-center">
@@ -251,7 +251,7 @@
 
         <view class="btn-area text-center padding-lr">
             <button form-type='submit' class="cu-btn round bg-blue response">
-                <ln key="COMMON_NEXT"></ln>
+                <ln key="COMMON_NEXT"></ln>0
                 1/2
             </button>
         </view>

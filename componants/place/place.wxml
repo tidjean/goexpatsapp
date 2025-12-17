@@ -34,7 +34,7 @@
                         </navigator>
                     </view>
                     <view class="text-gray text-sm flex justify-between">
-                        <van-rate value="{{ art.user_rating_png }}" wx:if="{{art.user_rating > 0.0}}"
+                        <van-rate value="{{ art.user_rating }}" wx:if="{{art.user_rating > 0.0}}"
                             disabled-color="#fbbd08" disabled allow-half />
                     </view>
                     <view class="text-gray text-sm controls">

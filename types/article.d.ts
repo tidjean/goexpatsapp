@@ -3,6 +3,6 @@ interface ArticleDef {
     title: string,
     introtext: string,
     medias: MediaDef[],
-    readmoreWechat: string,
+    jr_wechatad: string,
     reference: string
 }

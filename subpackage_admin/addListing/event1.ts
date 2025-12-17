@@ -64,6 +64,7 @@ Page({
                 s.type = 'event'
                 listingService.save(s, (r: any) => {
                     const id = r.id
+                    this.setData({ showButton: true })
                     if (addPlace) {
                         wx.reLaunch({
                             url: '/subpackage_admin/addListing/addListing?type=place&event_id=' + id

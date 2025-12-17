@@ -42,8 +42,8 @@ Page({
                         }
 
                         let urlR = '';
-                        if (typeof options.wv != 'undefined' && options.wv == 1 && returnData.readmoreWechat != '') {
-                            const url = encodeURIComponent(returnData.readmoreWechat)
+                        if (typeof options.wv != 'undefined' && options.wv == 1 && returnData.jr_wechatad != '') {
+                            const url = encodeURIComponent(returnData.jr_wechatad)
                             getApp<IAppOption>().navigate2({
                                 url: '../page/iframe?url=' + url + '&title=' + returnData.title
                             })
