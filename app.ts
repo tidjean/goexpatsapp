@@ -88,6 +88,9 @@ App<IAppOption>({
         // runtime helpers for deduping user/get calls
         userGetInFlight: false,
         userGetQueue: [] as any[],
+        lnHashFetched: false,
+        keyboardHeight: 0,
+        keyboardHeightAt: 0,
     },
 
     onLaunch() {
@@ -135,8 +138,19 @@ App<IAppOption>({
             this.setupSystemInfo();
         }, 100);
 
+        try {
+            // Track keyboard height globally to reuse in fullscreen modals.
+            // @ts-ignore
+            wx.onKeyboardHeightChange((res: any) => {
+                const height = (res && typeof res.height === 'number') ? res.height : 0;
+                this.globalData.keyboardHeight = height;
+                this.globalData.keyboardHeightAt = Date.now();
+            });
+        } catch (e) {
+            // noop
+        }
+
         this.globalData = Object.assign(this.globalData, jConf.conf);
-        this.globalData = Object.assign(this.globalData, jConf.conf)
 
         //set the navigation default title
         wx.setNavigationBarTitle({
@@ -180,39 +194,37 @@ App<IAppOption>({
             })
         }
 
-        wx.request({
-            url: this.globalData.urlApi + 'content/getLanguageHash?ln=en',
-            method: 'POST',
-            success(res: WechatMiniprogram.RequestSuccessCallbackResult) {
-                // Guard: server may return HTML or an error page (starts with '<') causing JSON.parse to throw.
-                // Be defensive: try parsing JSON, but if it fails, log and skip language update.
-                let data: any;
-                try {
-                    data = (typeof res.data === 'string') ? JSON.parse(res.data) : res.data;
-                } catch (err) {
-                    // Failed to parse JSON response for language hash; skip update (no logging)
-                    return; // gracefully exit success handler
-                }
+        // Fetch language hash once per launch to check updates
+        if (!this.globalData.lnHashFetched) {
+            this.globalData.lnHashFetched = true;
+            wx.request({
+                url: this.globalData.urlApi + 'content/getLanguageHash?ln=en',
+                method: 'POST',
+                success(res: WechatMiniprogram.RequestSuccessCallbackResult) {
+                    let data: any;
+                    try {
+                        data = (typeof res.data === 'string') ? JSON.parse(res.data) : res.data;
+                    } catch (err) {
+                        return;
+                    }
 
-                // Calculate hash of current cached translations
-                const currentLn = wx.getStorageSync('ln') || {}
-                const currentHash = hashTranslations(currentLn)
-                const serverHash = data && data.obj ? data.obj.hash : undefined
+                    const currentLn = wx.getStorageSync('ln') || {}
+                    const currentHash = hashTranslations(currentLn)
+                    const serverHash = data && data.obj ? data.obj.hash : undefined
 
-                if (typeof serverHash !== 'undefined' && serverHash !== currentHash) {
-                    wx.setStorageSync('ln', null)
-                    // Fetch the new language strings now that hash has changed
-                    l.getFileLn(() => {
-                        // Store hash of the newly loaded translations
-                        const newLn = wx.getStorageSync('ln')
-                        if (newLn) {
-                            const newHash = hashTranslations(newLn)
-                            wx.setStorageSync('ln_hash', newHash)
-                        }
-                    })
-                }
-            },
-        })
+                    if (typeof serverHash !== 'undefined' && serverHash !== currentHash) {
+                        wx.setStorageSync('ln', null)
+                        l.getFileLn(() => {
+                            const newLn = wx.getStorageSync('ln')
+                            if (newLn) {
+                                const newHash = hashTranslations(newLn)
+                                wx.setStorageSync('ln_hash', newHash)
+                            }
+                        })
+                    }
+                },
+            })
+        }
 
         let u = wx.getStorageSync('user') || null
         const user = (typeof u != 'undefined' && u != null) ? u.uid : 0

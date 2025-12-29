@@ -1,5 +1,6 @@
 <view class="cu-form-group" bindtap="removePlaceHolder">
-    <textarea wx:if="{{textarea}}" rows="3" class="padding" value="{{value}}" bindinput="changeValue" maxlength="500"></textarea>
+    <textarea wx:if="{{textarea}}" rows="3" class="padding" value="{{value}}" bindinput="changeValue" bindfocus="onFocus"
+        bindblur="onBlur" maxlength="500"></textarea>
     <input wx:else name='title' type="{{type}}" value="{{value}}" bindfocus="onFocus" bindblur="onBlur" bindinput="changeValue" disabled="{{disable}}" style="height:{{height}}px;" class="cu-input"></input>
     <label wx:if="{{value == '' && ShowPlaceHolder}}" class="placeholder {{mandatory? 'mandatoryField':''}}">
         {{placeholder}}

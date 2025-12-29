@@ -69,16 +69,34 @@ Component({
      * Component methods
      */
     methods: {
-        onFocus() {
+        updateKeyboardHeight(height: number, source: string) {
+            if (typeof height !== 'number') return;
+            try {
+                const app = getApp<IAppOption>();
+                if (app && app.globalData) {
+                    app.globalData.keyboardHeight = height;
+                    app.globalData.keyboardHeightAt = Date.now();
+                }
+            } catch (e) {
+                // noop
+            }
+            this.triggerEvent('keyboardheight', { height, source }, { bubbles: true, composed: true });
+        },
+        onFocus(e: any) {
             this.setData({
                 ShowPlaceHolder: false
             })
+            const height = e && e.detail && typeof e.detail.height === 'number' ? e.detail.height : 0;
+            if (height > 0) {
+                this.updateKeyboardHeight(height, 'inputFocus');
+            }
         },
         onBlur(e: WechatMiniprogram.InputBlur) {
             this.setData({
                 ShowPlaceHolder: true
             })
             this.triggerEvent('blur', e.detail)
+            this.updateKeyboardHeight(0, 'inputBlur');
         },
         changeValue(e: WechatMiniprogram.Input) {
             const val = (e && e.detail && e.detail.value != null) ? String(e.detail.value) : '';

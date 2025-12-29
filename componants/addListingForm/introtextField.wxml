@@ -28,7 +28,8 @@
     </view>
     <view style="position: relative;">
         <editor id="editor" class="ql-container" showImgSize showImgToolbar showImgResize
-            bindstatuschange="onStatusChange" bindready="onEditorReady" bindinput="changeDescHTML">
+            bindstatuschange="onStatusChange" bindready="onEditorReady" bindinput="changeDescHTML"
+            bindfocus="onEditorFocus" bindblur="onEditorBlur">
         </editor>
         <label wx:if="{{!value && !typing && !currentEditorContent}}" class="placeholder mandatoryField">
             {{ln.ADDLISTING_CONTENT}}

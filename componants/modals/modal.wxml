@@ -1,5 +1,5 @@
 <view class="cu-modal {{showModal==true?'show':''}}" bindtap="hideModal">
-    <view class="cu-dialog {{fullscreen ? 'fullscreen' : ''}}" style="{{ fullscreen ? ('top:'+CustomBar+'px;height:calc(100vh - '+CustomBar+'px - '+keyboardHeight+'px);') : ('top:'+CustomBar+'px;') }}">
+    <view class="cu-dialog {{fullscreen ? 'fullscreen' : ''}}" style="{{ fullscreen ? dialogStyle : ('top:'+CustomBar+'px;') }}">
         <view class="cu-bar bg-white justify-end">
             <view class="content">
                 <ln key="{{title}}"></ln>
@@ -8,7 +8,7 @@
                 <text class="cuIcon-close text-red"></text>
             </view>
         </view>
-        <view class="{{(noPadding)?'solid-top':'padding'}} modal-content">
+        <view class="{{(noPadding)?'solid-top':'padding'}} modal-content {{lockScroll ? 'lock-scroll' : ''}}">
             <slot name="content"></slot>
         </view>
         <view class="cu-bar bg-white justify-end" wx:if="{{!noFooter}}">

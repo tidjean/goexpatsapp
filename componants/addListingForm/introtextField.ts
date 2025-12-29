@@ -35,6 +35,19 @@ Component({
         currentEditorContent: ''
     },
     methods: {
+        updateKeyboardHeight(height: number, source: string) {
+            if (typeof height !== 'number') return;
+            try {
+                const app = getApp<IAppOption>();
+                if (app && app.globalData) {
+                    app.globalData.keyboardHeight = height;
+                    app.globalData.keyboardHeightAt = Date.now();
+                }
+            } catch (e) {
+                // noop
+            }
+            this.triggerEvent('keyboardheight', { height, source }, { bubbles: true, composed: true });
+        },
         handleChange(e: any) {
             //change the typing value
             this.setData({
@@ -54,6 +67,15 @@ Component({
             that.setData({
                 basicEditor: !v
             })
+        },
+        onEditorFocus(e: any) {
+            const height = e && e.detail && typeof e.detail.height === 'number' ? e.detail.height : 0;
+            if (height > 0) {
+                this.updateKeyboardHeight(height, 'editorFocus');
+            }
+        },
+        onEditorBlur() {
+            this.updateKeyboardHeight(0, 'editorBlur');
         },
         
         ////////EDITOR

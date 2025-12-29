@@ -28,7 +28,9 @@
     </bulle>
 
     <form bindsubmit="formSubmit">
-        <modal showModal="{{displayModalForm}}" title="{{fields[stepModal].title}}" noClose fullscreen>
+        <modal showModal="{{displayModalForm}}" title="{{fields[stepModal].title}}" noClose fullscreen
+            keyboardHeight="{{keyboardHeight}}" bind:keyboardheight="onKeyboardHeightChange"
+            lockScroll="{{fields[stepModal].field == 'introtext' && keyboardHeight > 0}}">
             <view slot="content">
                 <view class="text-left">
                     <title-field wx:if="{{fields[stepModal].field == 'title'}}" value="{{s.title}}" ln="{{ln}}"

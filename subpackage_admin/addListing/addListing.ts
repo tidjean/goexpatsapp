@@ -48,7 +48,8 @@ Page({
         type: '',
         user: <User>{},
         delivery: false,
-        physicalStore: false
+        physicalStore: false,
+        keyboardHeight: 0
     },
     // Utilitaire pour synchroniser avec le storage seulement quand nécessaire
     syncToStorage() {
@@ -163,6 +164,18 @@ Page({
                 })
                 break;
         }
+    },
+    onKeyboardHeightChange(e: any) {
+        const heightFromApi = (e && typeof e.height === 'number') ? e.height : 0;
+        const heightFromEvent = (e && e.detail && typeof e.detail.height === 'number') ? e.detail.height : 0;
+        const height = heightFromApi || heightFromEvent || 0;
+        this.setData({ keyboardHeight: height });
+        console.log('[addListing] keyboardHeight', {
+            height,
+            type: this.data.type,
+            stepModal: this.data.stepModal,
+            displayModalForm: this.data.displayModalForm
+        });
     },
     changeDesc(e: any) {
         if (e.detail && e.detail.field) {
@@ -1617,6 +1630,14 @@ Page({
      * 生命周期函数--监听页面显示
      */
     onShow() {
+        // Ensure keyboard height updates are captured while this page is visible.
+        if (!(this as any)._keyboardHandler) {
+            // @ts-ignore
+            (this as any)._keyboardHandler = (res: any) => this.onKeyboardHeightChange(res);
+            // @ts-ignore
+            wx.onKeyboardHeightChange((this as any)._keyboardHandler);
+        }
+
         // Récupérer les données depuis le storage quand on revient sur la page
         const storedData = wx.getStorageSync('dataPost');
         const storedMedias = wx.getStorageSync('medias') || [];
@@ -1680,13 +1701,35 @@ Page({
     /**
      * 生命周期函数--监听页面隐藏
      */
-    onHide() { },
+    onHide() {
+        try {
+            // @ts-ignore
+            if ((this as any)._keyboardHandler) {
+                // @ts-ignore
+                wx.offKeyboardHeightChange((this as any)._keyboardHandler);
+                // @ts-ignore
+                (this as any)._keyboardHandler = null;
+            }
+        } catch (e) {
+            // noop
+        }
+    },
 
     /**
      * 生命周期函数--监听页面卸载
      */
     onUnload() {
-        // user.login()
+        try {
+            // @ts-ignore
+            if ((this as any)._keyboardHandler) {
+                // @ts-ignore
+                wx.offKeyboardHeightChange((this as any)._keyboardHandler);
+                // @ts-ignore
+                (this as any)._keyboardHandler = null;
+            }
+        } catch (e) {
+            // noop
+        }
     },
 
     /**
