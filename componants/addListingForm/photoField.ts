@@ -105,6 +105,16 @@ Component({
                 return;
             }
 
+            // Vérifier que les paramètres essentiels sont présents
+            if (!this.data.currentListingId || this.data.currentListingId <= 0) {
+                console.error('photoField: currentListingId is missing or invalid:', this.data.currentListingId);
+                wx.showToast({
+                    title: 'ID de listing manquant',
+                    icon: 'error'
+                });
+                return;
+            }
+
             this.setData({ uploading: true });
 
             // Ajouter les photos temporaires pour prévisualisation immédiate
@@ -121,6 +131,14 @@ Component({
             // Convertir les files en array de chemins
             const filePaths = files.map(file => file.tempFilePath);
 
+            console.log('photoField: Uploading media', {
+                listingId: this.data.currentListingId,
+                reviewId: this.data.currentReviewId,
+                type: this.properties.type,
+                fileCount: filePaths.length,
+                filePaths: filePaths
+            });
+
             // Uploader les photos
             mediaService.queueAddMedia(
                 this.data.currentListingId, // listing ID
@@ -128,16 +146,15 @@ Component({
                 this.properties.type, // type de listing
                 filePaths, // array des chemins de fichiers
                 0, // index de départ
-                function() {
-                   
+                () => {
+                    console.log('photoField: Upload callback executed');
                     // Les nouvelles photos seront récupérées via l'observer ou un événement parent
                     that.setData({ 
                         uploading: false 
                     });
-                   that.triggerEvent('uploaded', { filePaths: filePaths });
-                // Récupérer la liste mise à jour des médias
-                // Call the existing getMediaList method
-                                    that.getMediaList();
+                    that.triggerEvent('uploaded', { filePaths: filePaths });
+                    // Récupérer la liste mise à jour des médias
+                    that.getMediaList();
                     wx.showToast({
                         title: 'Photos uploadées',
                         icon: 'success'

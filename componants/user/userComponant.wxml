@@ -1,6 +1,9 @@
 <view class='user' bindtap="showModal">
-    <view class="cu-avatar sm round" style="background-image:url({{user.avatar}});"></view>
-    <text class="ownerName text-blue padding-left-xs text-sm">{{user.name || user.username || user.nickname || "Anonymous [NO NAME]"}}</text>
+    <!-- <view class="cu-avatar sm round" style="background-image:url({{user.avatar}});"></view> -->
+    <image mode="aspectFill" class="cu-avatar round img-custom" src="{{user.avatar}}"></image>
+
+    <text class="ownerName text-blue padding-left-xs text-sm">{{user.name || user.username || user.nickname ||
+        "Anonymous [NO NAME]"}}</text>
 </view>
 <login display="{{login}}" content="LOGIN_CHAT" quit />
 <view class="cu-modal {{modalUser?'show':''}}" catchtap="hideModal">

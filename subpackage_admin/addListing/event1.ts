@@ -56,7 +56,7 @@ Page({
 
         wx.requestSubscribeMessage({
             tmplIds,
-            complete() {
+            complete: () => {
                 let s = wx.getStorageSync('dataPost')
                 const addPlace = wx.getStorageSync('addPlace')
 
@@ -106,11 +106,11 @@ Page({
     /**
      * Lifecycle function--Called when page show
      */
-    onShow() { 
+    onShow() {
         const dataPost = wx.getStorageSync('dataPost');
         const medias = wx.getStorageSync('medias');
-        
-        
+
+
         // Mettre à jour les données locales si nécessaire
         if (dataPost) {
             this.setData({

@@ -124,26 +124,5 @@ Page({
         console.log('Photo supprimée depuis le composant:', e.detail);
         // Rafraîchir les médias depuis le serveur
         this.getmedias();
-    },
-
-    back() {
-        try {
-            wx.navigateBack({
-                delta: 1,
-                fail: () => {
-                    try {
-                        wx.reLaunch({ url: '/pages/index/index' });
-                    } catch (e) {
-                        // noop
-                    }
-                }
-            });
-        } catch (e) {
-            try {
-                wx.reLaunch({ url: '/pages/index/index' });
-            } catch (err) {
-                // noop
-            }
-        }
     }
 })

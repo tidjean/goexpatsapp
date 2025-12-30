@@ -30,6 +30,9 @@ interface IndexData {
 	mediasUrl: string;
 	promos: any[];
 	events: any[];
+	initialLoadDone: boolean;
+	loadingData: boolean;
+	citiesLoaded: boolean;
 }
 
 Page({
@@ -58,7 +61,10 @@ Page({
 		loadingMore: false,
 		base: '',
 		mediasUrl: getApp<IAppOption>().globalData.mediasUrl || '',
-		promos: []
+		promos: [],
+		initialLoadDone: false,
+		loadingData: false,
+		citiesLoaded: false
 	},
 
 	// Méthodes pour la modal de déménagement
@@ -157,64 +163,67 @@ Page({
 			}
 		});
 
-		// Vérifier si une ville est sélectionnée
+		// Charger la liste des villes et décider du flux de données
 		const api = wx.getStorageSync('api');
-		if (!api || !api.name) {
-			// Aucune ville sélectionnée, montrer la modal de choix
-			this.loadCities().then(() => {
+		this.loadCities().then(() => {
+			if (!api || !api.name) {
+				// Aucune ville sélectionnée, montrer la modal de choix
 				this.showApps();
-				// S'assurer que le loading est arrêté même si pas de ville
 				this.setData({
 					loading: false,
 					showLoading: false
 				});
-			});
-		} else {
+				return;
+			}
+
 			this.setData({
 				appTitle: api.display_name || api.name || 'GoExpats',
 				selectedCity: api.name
 			});
-			// Charger les données seulement si une ville est sélectionnée
 			this.loadData();
-		}
-
-		this.loadCities();
+		});
 	},
 
 	async loadCities() {
+		if (this.data.citiesLoaded && this.data.cities.length > 0 && this.data.apps.length > 0) {
+			return;
+		}
 		const that = this;
 		const app = getApp<IAppOption>();
-		
-		// Use app.callApi to properly handle auth, tokens, and URL transformation
-		app.callApi({
-			url: 'city/all',
-			success(res: any) {
-				try {
-					// Response structure from backend: { success: true, obj: [...], pagination?: {...} }
-					let citiesData = res.data.obj || res.data || [];
-					
-					// Ensure citiesData is an array
-					if (!Array.isArray(citiesData)) {
-						throw new Error('Cities data is not an array');
+		return new Promise<void>((resolve) => {
+			app.callApi({
+				url: 'city/all',
+				success(res: any) {
+					try {
+						let citiesData = res.data.obj || res.data || [];
+						if (!Array.isArray(citiesData)) {
+							throw new Error('Cities data is not an array');
+						}
+						const apps = citiesData.map((city: any) => ({
+							api: city.code || city.api,
+							name: city.name,
+							displayName: city.name,
+							official_account: city.name,
+							status: city.active !== false ? 1 : 0,
+							active: city.active !== false
+						}));
+						that.setData({ cities: citiesData, apps, citiesLoaded: true });
+					} catch (error) {
+						const defaultCities = that.getDefaultCities();
+						const apps = defaultCities.map((city: any) => ({
+							api: city.api,
+							name: city.name,
+							displayName: city.displayName,
+							official_account: city.displayName || city.name,
+							status: city.active ? 1 : 0,
+							active: city.active
+						}));
+						that.setData({ cities: defaultCities, apps, citiesLoaded: true });
+					} finally {
+						resolve();
 					}
-					
-					// Transform cities to match the expected format
-					const apps = citiesData.map((city: any) => ({
-						api: city.code || city.api,
-						name: city.name,
-						displayName: city.name,
-						official_account: city.name,
-						status: city.active !== false ? 1 : 0,
-						active: city.active !== false
-					}));
-					
-					that.setData({
-						cities: citiesData,
-						apps
-					});
-				} catch (error) {
-					console.error('[index] Error parsing cities:', error);
-					// Use default cities on parsing error
+				},
+				fail() {
 					const defaultCities = that.getDefaultCities();
 					const apps = defaultCities.map((city: any) => ({
 						api: city.api,
@@ -224,39 +233,22 @@ Page({
 						status: city.active ? 1 : 0,
 						active: city.active
 					}));
-					that.setData({
-						cities: defaultCities,
-						apps
-					});
+					that.setData({ cities: defaultCities, apps, citiesLoaded: true });
+					resolve();
 				}
-			},
-			fail(err: any) {
-				console.error('[index] Error loading cities:', err);
-				// Use default cities on API error
-				const defaultCities = that.getDefaultCities();
-				const apps = defaultCities.map((city: any) => ({
-					api: city.api,
-					name: city.name,
-					displayName: city.displayName,
-					official_account: city.displayName || city.name,
-					status: city.active ? 1 : 0,
-					active: city.active
-				}));
-				that.setData({
-					cities: defaultCities,
-					apps
-				});
-			}
+			});
 		});
 	},
 
 	async loadData() {
+		if (this.data.loadingData) return;
 		const that = this;
 		const app = getApp<IAppOption>();
 		
 		this.setData({
 			loading: true,
 			showLoading: true,
+			loadingData: true,
 			currentPage: 0,
 			hasMoreData: true
 		});
@@ -301,7 +293,9 @@ Page({
 			complete() {
 				that.setData({ 
 					loading: false,
-					showLoading: false 
+					showLoading: false,
+					loadingData: false,
+					initialLoadDone: true
 				});
 			}
 		});
@@ -331,7 +325,7 @@ Page({
 	},
 
 	async loadMoreData() {
-		if (this.data.loadingMore || !this.data.hasMoreData) {
+		if (this.data.loadingMore || !this.data.hasMoreData || this.data.loadingData) {
 			return;
 		}
 
@@ -434,9 +428,9 @@ Page({
 	},
 
 	onShow() {
-		// Ne recharger les données que si on a une ville sélectionnée
+		// Ne recharger les données que si on a une ville sélectionnée et que le chargement initial est fait
 		const api = wx.getStorageSync('api');
-		if (api && api.name) {
+		if (api && api.name && this.data.initialLoadDone && !this.data.loadingData) {
 			this.loadData();
 		}
 	},
