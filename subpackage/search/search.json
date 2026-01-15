@@ -2,7 +2,7 @@
     "usingComponents": {
         "art": "/componants/art/art",
         "event": "/componants/event/event",
-        "van-collapse": "/componants/vant/collapse/index",
-        "van-collapse-item": "/componants/vant/collapse-item/index"
+        "van-collapse": "/subpackage/vant/collapse/index",
+        "van-collapse-item": "/subpackage/vant/collapse-item/index"
     }
 }

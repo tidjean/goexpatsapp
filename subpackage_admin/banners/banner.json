@@ -1,5 +1,5 @@
 {
     "usingComponents": {
-        "van-calendar": "/componants/vant/calendar/index"
+        "van-calendar": "/subpackage_admin/vant/calendar/index"
     }
 }

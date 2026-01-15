@@ -93,7 +93,6 @@
         "promo": "/componants/promo/promoCom",
         "input-go": "/componants/input-go/inputGo",
         "shareMenu": "/componants/shareMenu/shareMenu",
-        "van-calendar": "/componants/vant/calendar/index",
         "van-rate": "/componants/vant/rate/index",
         "van-divider": "/componants/vant/divider/index"
     },

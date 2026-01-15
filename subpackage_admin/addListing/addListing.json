@@ -1,22 +1,22 @@
 {
     "usingComponents": {
-        "van-calendar": "/componants/vant/calendar/index",
-        "van-slider": "/componants/vant/slider/index",
+        "van-calendar": "/subpackage_admin/vant/calendar/index",
+        "van-slider": "/subpackage_admin/vant/slider/index",
         "van-rate": "/componants/vant/rate/index",
         "input-go": "/componants/input-go/inputGo",
-        "title-field": "/componants/addListingForm/titleField",
-        "introtext-field": "/componants/addListingForm/introtextField",
-        "price-field": "/componants/addListingForm/priceField",
-        "category-field": "/componants/addListingForm/categoryField",
+        "title-field": "/subpackage_admin/addListingForm/titleField",
+        "introtext-field": "/subpackage_admin/addListingForm/introtextField",
+        "price-field": "/subpackage_admin/addListingForm/priceField",
+        "category-field": "/subpackage_admin/addListingForm/categoryField",
         "photo-field": "/componants/addListingForm/photoField",
-        "date-field": "/componants/addListingForm/dateField",
-        "location-field": "/componants/addListingForm/locationField",
-        "main-tags-field": "/componants/addListingForm/mainTagsField",
-        "article-tags-field": "/componants/addListingForm/articleTagsField",
-        "reference-field": "/componants/addListingForm/referenceField",
-        "readmore-field": "/componants/addListingForm/readmoreField",
-        "event-type-field": "/componants/addListingForm/eventTypeField",
-        "event-place-field": "/componants/addListingForm/eventPlaceField",
-        "classified-type-field": "/componants/addListingForm/classifiedTypeField"
+        "date-field": "/subpackage_admin/addListingForm/dateField",
+        "location-field": "/subpackage_admin/addListingForm/locationField",
+        "main-tags-field": "/subpackage_admin/addListingForm/mainTagsField",
+        "article-tags-field": "/subpackage_admin/addListingForm/articleTagsField",
+        "reference-field": "/subpackage_admin/addListingForm/referenceField",
+        "readmore-field": "/subpackage_admin/addListingForm/readmoreField",
+        "event-type-field": "/subpackage_admin/addListingForm/eventTypeField",
+        "event-place-field": "/subpackage_admin/addListingForm/eventPlaceField",
+        "classified-type-field": "/subpackage_admin/addListingForm/classifiedTypeField"
     }
 }

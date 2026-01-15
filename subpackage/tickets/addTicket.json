@@ -1,7 +1,7 @@
 {
     "usingComponents": {
         "ticket": "/componants/ticketCom/ticketCom",
-        "van-calendar": "/componants/vant/calendar/index",
+        "van-calendar": "/subpackage/vant/calendar/index",
         "oa-follow": "/componants/OAfellow/OAfellow",
         "input-go": "/componants/input-go/inputGo",
         "photo-field": "/componants/addListingForm/photoField"

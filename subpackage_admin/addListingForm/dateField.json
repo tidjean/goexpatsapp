@@ -1,7 +1,7 @@
 {
     "component": true,
     "usingComponents": {
-        "van-calendar": "/componants/vant/calendar/index",
+        "van-calendar": "/subpackage_admin/vant/calendar/index",
         "input-go": "/componants/input-go/inputGo"
     }
 }
