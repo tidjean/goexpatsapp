@@ -49,7 +49,7 @@ Component({
         selectedValue: '',
         selectedMainTag: null as any,
         selectedSubTags: [] as any[],
-        localSubTags: [] as any[] // Version locale des sous-tags pour l'affichage
+        subTags: [] as any[] // Version locale des sous-tags pour l'affichage
     },
 
     methods: {
@@ -73,15 +73,15 @@ Component({
 
                 if (selectedTag && selectedTag !== this.data.selectedMainTag) {
                     // Initialiser les sous-tags locaux avec l'état des propriétés ou conserver l'état existant
-                    const localSubTags = selectedTag.subTags ? [...selectedTag.subTags] : [];
+                    const subTags = selectedTag.subTags ? [...selectedTag.subTags] : [];
                     const initialSelectedSubTags = this.data.selectedSubTags.length === 0 ?
-                        localSubTags.filter((subTag: any) => subTag.checked) :
+                        subTags.filter((subTag: any) => subTag.checked) :
                         this.data.selectedSubTags;
 
                     this.setData({
                         selectedMainTag: selectedTag,
                         selectedSubTags: initialSelectedSubTags,
-                        localSubTags: localSubTags
+                        subTags: subTags
                     });
 
                     this.updateDisplayValue();
@@ -124,7 +124,7 @@ Component({
                 this.triggerEvent('subtagschange', { value: selectedTag.subTags || [] });
                 this.updateDisplayValue();
                 this.triggerChange();
-                
+
                 // Fermer la modale après la sélection
                 this.closeModal();
             }
@@ -133,24 +133,29 @@ Component({
         // Gérer la sélection des sous-tags
         onSubTagSelect(e: WechatMiniprogram.BaseEvent) {
             const index = e.currentTarget.dataset.vindex;
-            const localSubTags = [...this.data.localSubTags];
+            const subTags = this.data.subTags;
+            console.log('onSubTagSelect index:', index, subTags);
+            // Vérifier que l'élément existe et qu'il est un nombre valide
+            if (!subTags[index]) {
+                return;
+            }
 
-            if (typeof localSubTags[index].checked === 'undefined') {
-                localSubTags[index].checked = true;
+            if (typeof subTags[index].checked === 'undefined') {
+                subTags[index].checked = true;
             } else {
-                localSubTags[index].checked = !localSubTags[index].checked;
+                subTags[index].checked = !subTags[index].checked;
             }
 
             // Mettre à jour la liste des sous-tags sélectionnés
-            const selectedSubTags = localSubTags.filter((tag: any) => tag.checked);
+            const selectedSubTags = subTags.filter((tag: any) => tag.checked);
 
             this.setData({
-                localSubTags: localSubTags,
+                subTags: subTags,
                 selectedSubTags: selectedSubTags
             });
 
             // Déclencher l'événement pour mettre à jour les subTags du parent
-            this.triggerEvent('subtagschange', { value: localSubTags });
+            this.triggerEvent('subtagschange', { value: subTags });
 
             // Mettre à jour l'affichage et déclencher le changement principal
             this.updateDisplayValue();

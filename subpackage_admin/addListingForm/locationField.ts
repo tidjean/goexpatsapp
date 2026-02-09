@@ -9,10 +9,7 @@ Component({
         value: {
             type: Object,
             value: {},
-            observer: function (newVal, oldVal) {
-                // Éviter les boucles infinies
-                if (JSON.stringify(newVal) === JSON.stringify(oldVal)) return;
-
+            observer: function (newVal) {
                 this.setData({
                     locationData: newVal || {}
                 });
@@ -26,32 +23,27 @@ Component({
                 long: 116.4074,
                 scale: 18
             },
-            observer: function (newVal, oldVal) {
-                // Only process on very first initialization (when oldVal is undefined/initial)
-                // After that, ignore ALL updates to prevent infinite loops with multiple instances
-                if (this.data.mapInitialized) {
+            observer: function (newVal) {
+                if (!newVal ||
+                    typeof newVal.lat !== 'number' ||
+                    typeof newVal.long !== 'number') {
                     return;
                 }
 
-                // Mark as initialized after first observer call
-                this.setData({ mapInitialized: true });
-
-                // Éviter les boucles infinies
-                if (JSON.stringify(newVal) === JSON.stringify(oldVal)) return;
-
-                // Update map only on initial load
-                if (this.properties.showMap && newVal &&
-                    typeof newVal.lat === 'number' && typeof newVal.long === 'number') {
-                    this.setData({
-                        'map.lat': newVal.lat,
-                        'map.long': newVal.long,
-                        'map.scale': newVal.scale || 18
-                    });
-                    // Mettre à jour le marker pour refléter la nouvelle position
-                    if (typeof this.updateMarkersFromProps === 'function') {
-                        try { this.updateMarkersFromProps(); } catch (e) { /* ignore */ }
-                    }
+                const nextScale = newVal.scale || 18;
+                if (this.data.map &&
+                    this.data.map.lat === newVal.lat &&
+                    this.data.map.long === newVal.long &&
+                    this.data.map.scale === nextScale) {
+                    return;
                 }
+
+                this.setData({
+                    'map.lat': newVal.lat,
+                    'map.long': newVal.long,
+                    'map.scale': nextScale
+                });
+                this.updateMarkersFromProps();
             }
         },
         localAddress: {
@@ -118,11 +110,9 @@ Component({
     data: {
         locationData: {} as any,
         showGetAddress: false,
-        lastSentData: null as any, // Pour éviter de renvoyer les mêmes données
         markers: [] as any[],
         isUserDragging: false, // Track if user is actively dragging the map
-        mapChangeTimeout: null as any, // Debounce timer for regionchange events
-        mapInitialized: false // Flag to disable observer after first init
+        mapChangeTimeout: null as any // Debounce timer for regionchange events
     },
 
     methods: {
@@ -148,9 +138,6 @@ Component({
             } catch (e) {
                 // Non-blocking: if triggerEvent fails, continue
             }
-
-            // Déclencher le changement pour notifier le parent des modifications
-            this.triggerChange();
 
             // Mettre à jour les markers après avoir synchronisé data
             this.updateMarkers();
@@ -426,31 +413,14 @@ Component({
 
         // Déclencher l'événement de changement vers le parent
         triggerChange() {
-            // Éviter de déclencher l'événement si les données n'ont pas changé
-            const currentDataString = JSON.stringify(this.data.locationData);
-            const lastDataString = JSON.stringify(this.data.lastSentData);
-
-            console.log('[locationField] triggerChange called', { changed: currentDataString !== lastDataString });
-            if (currentDataString !== lastDataString) {
-                console.log('[locationField] location changed, sending to parent');
-                this.setData({
-                    lastSentData: JSON.parse(currentDataString) // Deep copy
-                });
-
-                this.triggerEvent('change', {
-                    field: 'location',
-                    value: this.data.locationData
-                });
-            }
+            this.triggerEvent('change', {
+                field: 'location',
+                value: this.data.locationData
+            });
         }
     },
 
     ready() {
-        // Initialiser lastSentData pour éviter les problèmes de comparaison
-        this.setData({
-            lastSentData: {}
-        });
-
         // Initialiser l'état au chargement du composant
         this.updateLocationState();
 

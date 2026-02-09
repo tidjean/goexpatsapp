@@ -30,8 +30,25 @@ Component({
             type: Number,
             value: 0,
             observer: function(newVal) {
+                const id = typeof newVal === 'number' ? newVal : 0;
                 this.setData({
-                    currentListingId: typeof newVal === 'number' ? newVal : 0
+                    currentListingId: id
+                }, () => {
+                    // If an addMedia was queued while waiting for an id, process it now
+                    try {
+                        if (id > 0 && this.data.pendingAdd) {
+                            this.setData({ pendingAdd: false }, () => {
+                                if (typeof this.addMedia === 'function') {
+                                    // call addMedia after a short defer to avoid re-entrancy issues
+                                    setTimeout(() => {
+                                        this.addMedia();
+                                    }, 50);
+                                }
+                            });
+                        }
+                    } catch (e) {
+                        // ignore observer errors
+                    }
                 });
             }
         },
@@ -62,10 +79,18 @@ Component({
         currentListingId: 0,
         currentReviewId: 0,
         currentMedias: [] as any[],
-        uploading: false
+        uploading: false,
+        pendingAdd: false
     },
     methods: {
         addMedia() {
+            // If we don't yet have a listing id, queue the add action
+            if (!this.data.currentListingId || this.data.currentListingId <= 0) {
+                this.setData({ pendingAdd: true });
+                wx.showToast({ title: 'Enregistrement en cours...', icon: 'none', duration: 1000 });
+                return;
+            }
+
             const that = this;
             wx.chooseMedia({
                 count: 9,

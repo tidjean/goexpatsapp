@@ -10,405 +10,173 @@
 </view>
 <view class="container" wx:else>
     <login display="{{login}}" content="LOGIN_LOGINMANAGEYOURCONTENT" quit />
-    <bulle>
-        <view class="cu-steps padding-tb-sm">
-            <view class="cu-item text-blue">
-                <text class="num " data-index="1"></text>
-                <ln key="ADDLISTING_MAIN_INFOS"></ln>
-            </view>
-            <view class="cu-item ">
-                <text class="num " data-index="2"></text>
-                <ln key="ADDLISTING_EXTRA_INFOS"></ln>
-            </view>
-            <view class="cu-item ">
-                <text class="num " data-index="3"></text>
-                <ln key="ADDLISTING_COMPLETED"></ln>
-            </view>
+
+    <bulle title1="ADDLISTING_TITLE" wx:if="{{step == 0}}">
+        <title-field type="{{type}}" value="{{s.title}}" ln="{{ln}}" bind:change="inputChange">
+        </title-field>
+    </bulle>
+    <bulle title1="ADDLISTING_DESCRIPTION" wx:if="{{step == 1}}">
+        <introtext-field id="introtext-main" value="{{s.introtext}}" ln="{{ln}}" bind:change="changeDesc">
+        </introtext-field>
+        <view w>
         </view>
     </bulle>
 
-    <form bindsubmit="formSubmit">
-        <modal showModal="{{displayModalForm}}" title="{{fields[stepModal].title}}" noClose fullscreen
-            keyboardHeight="{{keyboardHeight}}" bind:keyboardheight="onKeyboardHeightChange"
-            lockScroll="{{fields[stepModal].field == 'introtext' && keyboardHeight > 0}}">
-            <view slot="content">
-                <view class="text-left">
-                    <title-field wx:if="{{fields[stepModal].field == 'title'}}" value="{{s.title}}" ln="{{ln}}"
-                        bind:change="inputChange">
-                    </title-field>
-                    <introtext-field id="introtext-modal" data-component-id="modal"
-                        wx:if="{{fields[stepModal].field == 'introtext'}}" value="{{s.introtext}}" ln="{{ln}}"
-                        bind:change="changeDesc">
-                    </introtext-field>
+    <!-- PHOTOS-->
+    <bulle title1="COMMON_9_PICTURES" padding wx:if="{{step == 0}}" catchtap="clickmediarea">
+        <photo-field value="{{medias}}" medias="{{medias}}" listingId="{{(s.id || 0) * 1}}" type="{{type}}"
+            autoUpload="{{true}}" ln="{{ln}}" bind:change="handleMediaChange" bind:viewimage="ViewImage"
+            bind:delimg="DelImg" bind:uploaded="handlePhotoUploaded" bind:deleted="handlePhotoDeleted">
+        </photo-field>
+    </bulle>
 
-                    <photo-field wx:if="{{fields[stepModal].field == 'photo'}}" value="{{medias}}" medias="{{medias}}"
-                        listingId="{{s.id}}" type="{{type}}" autoUpload="{{true}}" ln="{{ln}}"
-                        bind:change="handleMediaChange" bind:viewimage="ViewImage" bind:delimg="DelImg"
-                        bind:add="addMedia" bind:uploaded="handlePhotoUploaded" bind:deleted="handlePhotoDeleted">
-                    </photo-field>
+    <!-- PLACE FIELDS -->
+    <view wx:if="{{type == 'place'}}">
+        <bulle title1="ADDLISTING_BULLE_TAGS" wx:if="{{step == 0}}">
+            <main-tags-field id="main-tags-main" value="{{s.jr_businesstype || ''}}" mainTags="{{mainTags}}"
+                subTags="{{subTags}}" displayValue="{{mainTagsPlace}}" showModal="{{displayMainTags}}" ln="{{ln}}"
+                bind:change="handleMainTagsChange" bind:maintagschange="handleMainTagsChange_new"
+                bind:subtagschange="handleSubTagsChange" bind:displayvaluechange="handleDisplayValueChange"
+                bind:showmodalchange="handleShowModalChange" bind:subtagselect="selectTag">
+            </main-tags-field>
+        </bulle>
+        <bulle title1="ADDLISTING_BULLE_LOCATION" wx:if="{{step == 0}}">
+            <location-field id="location-main" value="{{s}}" delivery="{{delivery}}" physicalStore="{{physicalStore}}"
+                showMap="{{showMap}}" map="{{map}}" localAddress="{{s.jr_localaddress || ''}}"
+                englishAddress="{{s.jr_englishaddress || ''}}" ln="{{ln}}" bind:change="handleLocationChange"
+                bind:mapchange="handleMapChange" bind:showmapchange="handleShowMapChange"
+                bind:deliverychange="handleDeliveryChange" bind:physicalstorechange="handlePhysicalStoreChange"
+                bind:addresschange="inputChange" bind:getaddress="getAddressFromPin">
+            </location-field>
+        </bulle>
+    </view>
+    <!-- EVENT FIELDS -->
+    <view wx:if="{{type == 'event'}}">
 
-                    <main-tags-field wx:if="{{fields[stepModal].field == 'tags'}}" value="{{s.jr_businesstype}}"
-                        mainTags="{{mainTags}}" subTags="{{subTags}}" displayValue="{{mainTagsPlace}}"
-                        showModal="{{displayMainTags}}" ln="{{ln}}" bind:change="handleMainTagsChange"
-                        bind:maintagschange="handleMainTagsChange_new" bind:subtagschange="handleSubTagsChange"
-                        bind:displayvaluechange="handleDisplayValueChange" bind:showmodalchange="handleShowModalChange"
-                        bind:subtagselect="selectTag">
-                    </main-tags-field>
-
-                    <location-field wx:if="{{fields[stepModal].field == 'location'}}" value="{{s}}"
-                        delivery="{{delivery}}" physicalStore="{{physicalStore}}" showMap="{{showMap}}" map="{{map}}"
-                        localAddress="{{s.jr_localaddress}}" englishAddress="{{s.jr_englishaddress}}" ln="{{ln}}"
-                        bind:change="handleLocationChange" bind:mapchange="handleMapChange"
-                        bind:showmapchange="handleShowMapChange" bind:deliverychange="handleDeliveryChange"
-                        bind:physicalstorechange="handlePhysicalStoreChange" bind:addresschange="inputChange"
-                        bind:getaddress="getAddressFromPin">
-                    </location-field>
-
-                    <!-- Article-specific fields -->
-                    <article-tags-field wx:if="{{fields[stepModal].field == 'tagsArticle'}}"
-                        value="{{tagsArticleValue || s.tag}}" tags="{{tagsArticle}}" ln="{{ln}}"
-                        bind:change="handleArticleTagsChange">
-                    </article-tags-field>
-
-                    <reference-field wx:if="{{fields[stepModal].field == 'reference'}}" value="{{s.jr_reference}}"
-                        ln="{{ln}}" bind:change="handleReferenceChange" bind:getinfo="handleGetReference">
-                    </reference-field>
-
-                    <readmore-field wx:if="{{fields[stepModal].field == 'readmore'}}" value="{{s.jr_wechatad}}"
-                        ln="{{ln}}" bind:change="handleReadmoreChange">
-                    </readmore-field>
-
-                    <!-- Event-specific fields -->
-                    <event-place-field wx:if="{{fields[stepModal].field == 'eventplace'}}" value="{{s.ref}}" ln="{{ln}}"
-                        bind:change="handleEventPlaceChange" bind:showcontent="showContent"
-                        bind:createplace="createPlace" bind:pin="pin" bind:search="searchPlace">
-                    </event-place-field>
-
-                    <event-type-field wx:if="{{fields[stepModal].field == 'eventtype'}}" value="{{s.jr_multidayevent}}"
-                        ln="{{ln}}" bind:change="handleEventTypeChange">
-                    </event-type-field>
-
-                    <date-field wx:if="{{fields[stepModal].field == 'dates'}}" value="{{s}}"
-                        showCalendar="{{showCalendar}}" showEventDate="{{true}}" showStartTime="{{true}}"
-                        showEndTime="{{true}}" ln="{{ln}}" bind:change="handleDateChange" s="{{s}}">
-                    </date-field>
-
-                    <!-- Classified-specific fields -->
-                    <classified-type-field wx:if="{{fields[stepModal].field == 'classifiedtype'}}"
-                        value="{{s.jr_typeclas}}" items="{{items}}" ln="{{ln}}" bind:change="classifiedRadioChange">
-                    </classified-type-field>
-
-
-                    <!-- Sells-specific fields -->
-                    <category-field value="{{s.jr_categorysell}}" displayValue="{{catName}}" ln="{{ln}}"
-                        bind:change="inputChange" bind:show="showCategories"
-                        wx:if="{{fields[stepModal].field == 'selltype'}}">
-                    </category-field>
-
-                    <price-field value="{{s.jr_classifiedprice}}" wx:if="{{fields[stepModal].field == 'price'}}"
-                        field="jr_classifiedprice" ln="{{ln}}" bind:change="inputChange">
-                    </price-field>
-
-                    <!-- <swap-field value="{{s.swap}}" categories="{{categories}}" ln="{{ln}}" bind:change="onChangeSwap"
-                        bind:selectcategory="selectSwapCategory" wx:if="{{fields[stepModal].field == 'swap'}}">
-                    </swap-field> -->
-                </view>
-            </view>
-            <view slot="footer">
-                <button class="cu-btn round bg-gray" bindtap="backStep" disabled="{{stepModal == 0}}">
-                    <ln key="COMMON_BACK"></ln>
-                </button>
-                <button class="cu-btn round bg-blue margin-left" bindtap="nextStep"
-                    disabled="{{saving || (fields[stepModal].mandatory && ((fields[stepModal].field == 'tags' && type == 'article' && !s.tag) || (fields[stepModal].field == 'eventplace' && !s.ref) || (fields[stepModal].field == 'classifiedtype' && !s.jr_businesstype) || (fields[stepModal].field != 'tags' && fields[stepModal].field != 'eventplace' && fields[stepModal].field != 'classifiedtype' && !s[fields[stepModal].field]) || (fields[stepModal].field == 'tags' && type != 'article' && !s[fields[stepModal].field])))}}">
-                    <ln key="COMMON_NEXT"></ln>
-                </button>
-            </view>
-        </modal>
-
-        <bulle title1="ADDLISTING_BULLE_TITLE_DESCRIPTION" wx:if="{{type != ''}}">
-            <view class="separator"></view>
-            <title-field type="{{type}}" value="{{s.title}}" ln="{{ln}}"
-                bind:change="inputChange">
-            </title-field>
-
-            <introtext-field id="introtext-main" data-component-id="main" value="{{s.introtext}}" ln="{{ln}}"
-                bind:change="changeDesc">
-            </introtext-field>
-            <view wx:if="{{isNew}}">
-                <bulle title1="COMMON_9_PICTURES" padding>
-                    <photo-field value="{{medias}}" medias="{{medias}}" listingId="{{s.id}}" type="{{type}}"
-                        autoUpload="{{true}}" ln="{{ln}}" bind:change="handleMediaChange" bind:viewimage="ViewImage"
-                        bind:delimg="DelImg" bind:add="addMedia" bind:uploaded="handlePhotoUploaded"
-                        bind:deleted="handlePhotoDeleted">
-                    </photo-field>
-                </bulle>
-            </view>
+        <bulle title1="ADDLISTING_EVENT_LOCATION" wx:if="{{step == 0}}">
+            <event-place-field value="{{s.ref}}" ln="{{ln}}" bind:change="handleEventPlaceChange"
+                bind:showcontent="showContent" bind:createplace="createPlace" bind:pin="pin" bind:search="searchPlace">
+            </event-place-field>
         </bulle>
 
-        <!-- PLACE FIELDS -->
-        <view wx:if="{{type == 'place'}}">
-            <bulle title1="ADDLISTING_BULLE_TAGS">
-                <main-tags-field id="main-tags-main" value="{{s.jr_businesstype}}" mainTags="{{mainTags}}"
-                    subTags="{{subTags}}" displayValue="{{mainTagsPlace}}" showModal="{{displayMainTags}}" ln="{{ln}}"
-                    bind:change="handleMainTagsChange" bind:maintagschange="handleMainTagsChange_new"
-                    bind:subtagschange="handleSubTagsChange" bind:displayvaluechange="handleDisplayValueChange"
-                    bind:showmodalchange="handleShowModalChange" bind:subtagselect="selectTag">
-                </main-tags-field>
-            </bulle>
-            <bulle title1="ADDLISTING_BULLE_LOCATION">
-                <location-field id="location-main" value="{{s}}" delivery="{{delivery}}"
-                    physicalStore="{{physicalStore}}" showMap="{{showMap}}" map="{{map}}"
-                    localAddress="{{s.jr_localaddress}}" englishAddress="{{s.jr_englishaddress}}" ln="{{ln}}"
-                    bind:change="handleLocationChange" bind:mapchange="handleMapChange"
-                    bind:showmapchange="handleShowMapChange" bind:deliverychange="handleDeliveryChange"
-                    bind:physicalstorechange="handlePhysicalStoreChange" bind:addresschange="inputChange"
-                    bind:getaddress="getAddressFromPin">
-                </location-field>
-            </bulle>
-        </view>
-        <!-- EVENT FIELDS -->
-        <view wx:if="{{type == 'event'}}">
+        <bulle title1="ADDLISTING_EVENT_TYPE" wx:if="{{step == 0}}">
+            <event-type-field value="{{s.jr_multidayevent}}" ln="{{ln}}" bind:change="handleEventTypeChange">
+            </event-type-field>
+        </bulle>
+        <bulle title1="ADDLISTING_EVENT_DATE_TIME" wx:if="{{step == 0}}">
+            <date-field value="{{s}}" showCalendar="{{showCalendar}}" showEventDate="{{true}}" showStartTime="{{true}}"
+                showEndTime="{{true}}" ln="{{ln}}" bind:change="handleDateChange" s="{{s}}">
+            </date-field>
+        </bulle>
+    </view>
 
-            <bulle title1="ADDLISTING_EVENT_LOCATION">
-                <event-place-field value="{{s.ref}}" ln="{{ln}}" bind:change="handleEventPlaceChange"
-                    bind:showcontent="showContent" bind:createplace="createPlace" bind:pin="pin"
-                    bind:search="searchPlace">
-                </event-place-field>
-            </bulle>
+    <!-- CLASSIFIED FIELDS -->
+    <view wx:if="{{type == 'classified'}}">
+        <bulle title1="ADDLISTING_CLASSIFIED_TYPE" wx:if="{{step == 0}}">
+            <classified-type-field value="{{s.jr_typeclas}}" items="{{items}}" displayValue="{{typeclass}}" ln="{{ln}}"
+                bind:change="classifiedRadioChange" bind:show="showClassifiedTypes">
+            </classified-type-field>
+        </bulle>
+    </view>
 
-            <bulle title1="ADDLISTING_EVENT_TYPE">
-                <event-type-field value="{{s.jr_multidayevent}}" ln="{{ln}}" bind:change="handleEventTypeChange">
-                </event-type-field>
-            </bulle>
-            <bulle title1="ADDLISTING_EVENT_DATE_TIME">
-                <date-field value="{{s}}" showCalendar="{{showCalendar}}" showEventDate="{{true}}"
-                    showStartTime="{{true}}" showEndTime="{{true}}" ln="{{ln}}" bind:change="handleDateChange"
-                    s="{{s}}">
-                </date-field>
-            </bulle>
-        </view>
-
-        <!-- CLASSIFIED FIELDS -->
-        <view wx:if="{{type == 'classified'}}">
-            <bulle title1="ADDLISTING_CLASSIFIED_TYPE">
-                <classified-type-field value="{{s.jr_typeclas}}" items="{{items}}" displayValue="{{typeclass}}"
-                    ln="{{ln}}" bind:change="classifiedRadioChange" bind:show="showClassifiedTypes">
-                </classified-type-field>
-            </bulle>
-        </view>
-
-        <!-- SELL FIELDS -->
-        <view wx:if="{{type == 'sell'}}">
-            <bulle title1="ADDLISTING_SELL_CATEGORY">
-                <category-field value="{{s.jr_categorysell}}" displayValue="{{catName}}" ln="{{ln}}"
-                    bind:change="inputChange" bind:show="showCategories">
-                </category-field>
-            </bulle>
-            <bulle title1="ADDLISTING_PRICE">
-                <price-field value="{{s.jr_classifiedprice}}" field="jr_classifiedprice" ln="{{ln}}"
-                    bind:change="inputChange">
-                </price-field>
-            </bulle>
-            <bulle title1="ADDLISTING_CHARITY" wx:if="{{forceCharity}}">
-                <charity-field value="{{s.charity}}" charities="{{charities}}" minCharity="{{minChartiry}}" ln="{{ln}}"
-                    bind:change="onChangeCharity" bind:selectcharity="selectCharity"
-                    bind:percentagechange="charityPercentage">
-                </charity-field>
-            </bulle>
-            <!-- <bulle title1="ADDLISTING_SWAP">
+    <!-- SELL FIELDS -->
+    <view wx:if="{{type == 'sell'}}">
+        <bulle title1="ADDLISTING_SELL_CATEGORY" wx:if="{{step == 0}}">
+            <category-field value="{{s.jr_categorysell}}" displayValue="{{catName}}" ln="{{ln}}"
+                bind:change="inputChange" bind:show="showCategories">
+            </category-field>
+        </bulle>
+        <bulle title1="ADDLISTING_PRICE" wx:if="{{step == 0}}">
+            <price-field value="{{s.jr_classifiedprice}}" field="jr_classifiedprice" ln="{{ln}}"
+                bind:change="inputChange">
+            </price-field>
+        </bulle>
+        <bulle title1="ADDLISTING_CHARITY" wx:if="{{forceCharity}}" wx:if="{{step == 0}}">
+            <charity-field value="{{s.charity}}" charities="{{charities}}" minCharity="{{minChartiry}}" ln="{{ln}}"
+                bind:change="onChangeCharity" bind:selectcharity="selectCharity"
+                bind:percentagechange="charityPercentage">
+            </charity-field>
+        </bulle>
+        <!-- <bulle title1="ADDLISTING_SWAP">
                 <swap-field value="{{s.swap}}" categories="{{categories}}" ln="{{ln}}" bind:change="onChangeSwap"
                     bind:selectcategory="selectSwapCategory">
                 </swap-field>
             </bulle> -->
-        </view>
-        <!-- ARTICLE TAGS - ONLY FOR ADMIN AND IF TYPE IS ARTICLE -->
-        <bulle title1="" wx:if="{{type == 'article'}}">
-            <article-tags-field value="{{tagsArticleValue || s.tag}}" tags="{{tagsArticle}}" ln="{{ln}}"
-                bind:change="handleArticleTagsChange">
-            </article-tags-field>
-        </bulle>
-
-        <!-- EXTERNAL SOURCE -->
-        <bulle title1="ADDLISTING_ARTICLE_REFERENCE" wx:if="{{user.isAdmin}}">
-            <view>
-                <view class="cu-form-group" wx:if="{{type == 'article'}}">
-                    <input type="text" value="{{s.jr_reference}}" placeholder="Reference"
-                        bindinput="editReference"></input>
-                </view>
-                <view class="cu-form-group justify-center" wx:if="{{type == 'article'}}">
-                    <button class="cu-btn round lines-blue " bindtap="getReference">Get infos</button>
-                </view>
-                <view class="separator" wx:if="{{type == 'article'}}"></view>
-                <view class="cu-form-group">
-                    <input type="text" value="{{s.jr_wechatad}}" placeholder="wechat article link"
-                        bindinput="editWechatAd"></input>
-                </view>
-                <view class="text-center">
-                    <button class="cu-btn round lines-blue " bindtap="getWechatAd">
-                        Get infos
-                    </button>
-                </view>
-            </view>
-        </bulle>
-
-        <view class="btn-area text-center padding-lr">
-            <button form-type='submit' class="cu-btn round bg-blue response">
-                <ln key="COMMON_NEXT"></ln>0
-                1/2
-            </button>
-        </view>
-        <view class="termsConditions text-left text-sm padding-sm" wx:if="{{type == 'sell'}}">
-            <ln key="ADDLISTING_BY_CLICKING"></ln>
-            <text bindtap="goTAndC" class="text-blue">
-                <ln key="ADDLISTING_TERMS_CONDITIONS"></ln>
-            </text>
-        </view>
-    </form>
-</view>
-<!-- Category Selection Modal -->
-<view class="cu-modal {{showCategoryModal ? 'show' : ''}}" bindtap="hideCategoryModal">
-    <view class="cu-dialog" catchtap>
-        <view class="cu-bar bg-blue">
-            <view class="content">
-                <ln key="ADDLISTING_SELECT_CATEGORY"></ln>
-            </view>
-            <view class="action">
-                <button class="cu-btn" bindtap="hideCategoryModal">
-                    <text class="cuIcon-close"></text>
-                </button>
-            </view>
-        </view>
-        <view class="padding">
-            <view class="cu-list menu">
-                <view class="cu-item arrow" bindtap="selectListingType" data-type="place">
-                    <view class="content">
-                        <text class="cuIcon-location text-blue"></text>
-                        <ln key="ADDLISTING_CATEGORY_PLACE"></ln>
-                    </view>
-                </view>
-                <view class="cu-item arrow" bindtap="selectListingType" data-type="event">
-                    <view class="content">
-                        <text class="cuIcon-calendar text-green"></text>
-                        <ln key="ADDLISTING_CATEGORY_EVENT"></ln>
-                    </view>
-                </view>
-                <view class="cu-item arrow" bindtap="selectListingType" data-type="classified">
-                    <view class="content">
-                        <text class="cuIcon-list text-orange"></text>
-                        <ln key="ADDLISTING_CATEGORY_CLASSIFIED"></ln>
-                    </view>
-                </view>
-                <view class="cu-item arrow" bindtap="selectListingType" data-type="sell">
-                    <view class="content">
-                        <text class="cuIcon-tag text-red"></text>
-                        <ln key="ADDLISTING_CATEGORY_SELL"></ln>
-                    </view>
-                </view>
-            </view>
-        </view>
     </view>
-</view>
+    <!-- ARTICLE TAGS - ONLY FOR ADMIN AND IF TYPE IS ARTICLE -->
+    <bulle title1="" wx:if="{{type == 'article'}}" wx:if="{{step == 0}}">
+        <article-tags-field value="{{tagsArticleValue || s.tag || ''}}" tags="{{tagsArticle}}" ln="{{ln}}"
+            bind:change="handleArticleTagsChange">
+        </article-tags-field>
+    </bulle>
 
-<!-- Place Categories Modal -->
-<view class="cu-modal {{showPlaceModal ? 'show' : ''}}" bindtap="hidePlaceModal">
-    <view class="cu-dialog" catchtap>
-        <view class="cu-bar bg-blue">
-            <view class="content">
-                <ln key="ADDLISTING_PLACE_CATEGORIES"></ln>
+    <!-- EXTERNAL SOURCE -->
+    <bulle title1="ADDLISTING_ARTICLE_REFERENCE" wx:if="{{user.isAdmin && step == 0}}">
+        <view>
+            <view class="cu-form-group" wx:if="{{type == 'article'}}">
+                <input type="text" value="{{s.jr_reference}}" placeholder="Reference" bindinput="editReference"></input>
             </view>
-            <view class="action">
-                <button class="cu-btn" bindtap="hidePlaceModal">
-                    <text class="cuIcon-close"></text>
+            <view class="cu-form-group justify-center" wx:if="{{type == 'article'}}">
+                <button class="cu-btn round lines-blue " bindtap="getReference">Get infos</button>
+            </view>
+            <view class="separator" wx:if="{{type == 'article'}}"></view>
+            <view class="cu-form-group">
+                <input type="text" value="{{s.jr_wechatad}}" placeholder="wechat article link"
+                    bindinput="editWechatAd"></input>
+            </view>
+            <view class="text-center">
+                <button class="cu-btn round lines-blue " bindtap="getWechatAd">
+                    Get infos
                 </button>
             </view>
         </view>
-        <view class="padding">
-            <view class="cu-list menu">
-                <view wx:for="{{placeCategories}}" wx:key="key" class="cu-item arrow" bindtap="selectPlaceCategory"
-                    data-category="{{item.key}}">
-                    <view class="content">
-                        <ln key="{{item.name}}"></ln>
-                    </view>
-                </view>
-            </view>
+    </bulle>
+
+
+    <bulle title1="ADDLISTING_BULLE_DETAILS" wx:if="{{step == 2}}">
+        <view class="cu-form-group">
+            <input placeholder="ADDLISTING_PY_NAME" name="jr_pinyinname" bindblur="inputChange"
+                data-name="jr_pinyinname" value="{{s.jr_pinyinname}}"></input>
         </view>
+        <view class="cu-form-group">
+            <input placeholder="ADDLISTING_CN_NAME" name="jr_localname" bindblur="inputChange" data-name="jr_localname"
+                value="{{s.jr_localname}}"></input>
+        </view>
+        <view class="cu-form-group">
+            <input placeholder="ADDLISTING_PHONE" name="jr_telephone" bindblur="inputChange" data-name="jr_telephone"
+                value="{{s.jr_telephone}}"></input>
+        </view>
+        <view class="cu-form-group">
+            <input placeholder="ADDLISTING_EMAIL" name="jr_email" bindblur="inputChange" data-name="jr_email"
+                value="{{s.jr_email}}"></input>
+        </view>
+        <view class="cu-form-group">
+            <input placeholder="ADDLISTING_WECHAT" name="jr_wechat" bindblur="inputChange" data-name="jr_wechat"
+                value="{{s.jr_wechat}}"></input>
+        </view>
+        <view class="cu-form-group">
+            <input placeholder="ADDLISTING_WEB" name="jr_websiteurl" bindblur="inputChange" data-name="jr_websiteurl"
+                value="{{s.jr_websiteurl}}"></input>
+        </view>
+        <view class="cu-form-group ">
+            <input placeholder="ADDLISTING_WORKING_HOURS" name="jr_workinghours" bindblur="inputChange"
+                data-name="jr_workinghours" value="{{s.jr_workinghours}}"></input>
+        </view>
+    </bulle>
+
+    <view class="bg-bar bg-white padding text-center">
+        <button class="cu-btn round bg-gray" bindtap="backStep" disabled="{{stepModal == 0}}">
+            <ln key="COMMON_BACK"></ln>
+        </button>
+        <button class="cu-btn round bg-blue margin-left" bindtap="nextStep"
+            disabled="{{saving || (fields[stepModal].mandatory && ((fields[stepModal].field == 'tags' && type == 'article' && !s.tag) || (fields[stepModal].field == 'eventplace' && !s.ref) || (fields[stepModal].field == 'classifiedtype' && !s.jr_businesstype) || (fields[stepModal].field != 'tags' && fields[stepModal].field != 'eventplace' && fields[stepModal].field != 'classifiedtype' && !s[fields[stepModal].field]) || (fields[stepModal].field == 'tags' && type != 'article' && !s[fields[stepModal].field])))}}">
+            <ln key="COMMON_NEXT"></ln>
+        </button>
     </view>
-</view>
-
-<!-- Event Categories Modal -->
-<view class="cu-modal {{showEventModal ? 'show' : ''}}" bindtap="hideEventModal">
-    <view class="cu-dialog" catchtap>
-        <view class="cu-bar bg-blue">
-            <view class="content">
-                <ln key="ADDLISTING_EVENT_CATEGORIES"></ln>
-            </view>
-            <view class="action">
-                <button class="cu-btn" bindtap="hideEventModal">
-                    <text class="cuIcon-close"></text>
-                </button>
-            </view>
-        </view>
-        <view class="padding">
-            <view class="cu-list menu">
-                <view wx:for="{{eventCategories}}" wx:key="key" class="cu-item arrow" bindtap="selectEventCategory"
-                    data-category="{{item.key}}">
-                    <view class="content">
-                        <ln key="{{item.name}}"></ln>
-                    </view>
-                </view>
-            </view>
-        </view>
-    </view>
-</view>
-
-<!-- Classified Categories Modal -->
-<view class="cu-modal {{showClassifiedModal ? 'show' : ''}}" bindtap="hideClassifiedModal">
-    <view class="cu-dialog" catchtap>
-        <view class="cu-bar bg-blue">
-            <view class="content">
-                <ln key="ADDLISTING_CLASSIFIED_CATEGORIES"></ln>
-            </view>
-            <view class="action">
-                <button class="cu-btn" bindtap="hideClassifiedModal">
-                    <text class="cuIcon-close"></text>
-                </button>
-            </view>
-        </view>
-        <view class="padding">
-            <view class="cu-list menu">
-                <view wx:for="{{classifiedCategories}}" wx:key="key" class="cu-item arrow"
-                    bindtap="selectClassifiedCategory" data-category="{{item.key}}">
-                    <view class="content">
-                        <ln key="{{item.name}}"></ln>
-                    </view>
-                </view>
-            </view>
-        </view>
-    </view>
-</view>
-
-<!-- Sell Categories Modal -->
-<view class="cu-modal {{showSellModal ? 'show' : ''}}" bindtap="hideSellModal">
-    <view class="cu-dialog" catchtap>
-        <view class="cu-bar bg-blue">
-            <view class="content">
-                <ln key="ADDLISTING_SELL_CATEGORIES"></ln>
-            </view>
-            <view class="action">
-                <button class="cu-btn" bindtap="hideSellModal">
-                    <text class="cuIcon-close"></text>
-                </button>
-            </view>
-        </view>
-        <view class="padding">
-            <view class="cu-list menu">
-                <view wx:for="{{sellCategories}}" wx:key="key" class="cu-item arrow" bindtap="selectSellCategory"
-                    data-category="{{item.key}}">
-                    <view class="content">
-                        <ln key="{{item.name}}"></ln>
-                    </view>
-                </view>
-            </view>
-        </view>
+    <view class="termsConditions text-left text-sm padding-sm" wx:if="{{type == 'sell'}}">
+        <ln key="ADDLISTING_BY_CLICKING"></ln>
+        <text bindtap="goTAndC" class="text-blue">
+            <ln key="ADDLISTING_TERMS_CONDITIONS"></ln>
+        </text>
     </view>
 </view>

@@ -32,9 +32,9 @@
     </view>
 
     <!-- Tags secondaires -->
-    <view class="cu-form-group tags" wx:if="{{subTags.length > 0}}">
+    <view class="cu-form-group tags padding-top" wx:if="{{subTags.length > 0}}">
         <view data-vindex="{{index}}" wx:for="{{subTags}}" wx:key="*this" wx:for-item="tag"
-            class="cu-tag {{tag.checked ? 'bg-blue' : 'line-blue'}} round margin-bottom-xs" bindtap="onSubTagSelect">
+            class="cu-tag {{tag.checked ? 'bg-blue' : 'line-blue'}} round margin-bottom-xs" catchtap="onSubTagSelect">
             {{tag.text}}
         </view>
     </view>

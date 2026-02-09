@@ -14,24 +14,6 @@ Page({
         rid: 0,
         type: 'listing', // 'listing' ou 'review'
     },
-    
-    getmedias() {
-        const that = this
-
-        // app.loading()
-
-        // app.callApi({
-        //     url: 'content/getGallery?id=' + that.data.lid + '&rid=' + that.data.rid,
-        //     success(res: resGoexpatsApi) {
-        //         that.setData({
-        //             medias: res.data.obj
-        //         })
-        //     },
-        //     complete() {
-        //         app.loading(false)
-        //     },
-        // })
-    },
     /**
      * Lifecycle function--Called when page load
      */

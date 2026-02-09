@@ -9,12 +9,17 @@ Component({
         value: {
             type: String,
             value: '',
-            observer: function(newVal, oldVal) {
-                // Mise à jour simple des données d'affichage seulement
-                this.setData({
-                    inputValue: newVal || ''
-                });
-                // AUCUNE synchronisation automatique de l'éditeur ici
+            observer: function(newVal) {
+                const nextValue = newVal || '';
+                if (this.editorCtx && typeof this.editorCtx.setContents === 'function' &&
+                    nextValue !== this.data.currentEditorContent) {
+                    this.editorCtx.setContents({
+                        html: nextValue
+                    });
+                    this.setData({
+                        currentEditorContent: nextValue
+                    });
+                }
             }
         },
         ln: {
@@ -28,7 +33,6 @@ Component({
     },
     data: {
         typing: false,
-        inputValue: '',
         basicEditor: false,
         isAdmin: false,
         editorCtx: <any>{},
@@ -57,8 +61,7 @@ Component({
             this.triggerEvent('change', {
                 field: 'introtext',
                 value: e.detail.value,
-                originalEvent: e,
-                sourceComponentId: this.dataset.componentId || 'unknown'
+                originalEvent: e
             });
         },
         editor(e: WechatMiniprogram.SwitchChange) {
@@ -86,7 +89,7 @@ Component({
                 that.editorCtx = res.context
                 
                 // Initialiser avec la valeur actuelle
-                const currentValue = that.data.value || that.data.inputValue || '';
+                const currentValue = that.data.value || '';
                 if (currentValue) {
                     that.editorCtx.setContents({
                         html: currentValue
@@ -162,23 +165,6 @@ Component({
         })
     },
         
-        // Méthode pour synchroniser manuellement le contenu depuis l'extérieur
-        syncContent(newContent: string, respectEditingFlag: boolean = true) {
-            // Si respectEditingFlag est false, on force la synchronisation
-            if (respectEditingFlag && this.data.typing) {
-                return; // Ne pas synchroniser si ce composant est en cours d'édition
-            }
-            
-            if (this.editorCtx && newContent !== this.data.currentEditorContent) {
-                this.editorCtx.setContents({
-                    html: newContent || ''
-                });
-                this.setData({
-                    currentEditorContent: newContent
-                });
-            }
-        },
-        
         // Méthode pour gérer les changements de contenu HTML
         changeDescHTML(e: any) {
             const newContent = e.detail.html || e.detail.text || '';
@@ -192,8 +178,7 @@ Component({
             this.triggerEvent('change', {
                 field: 'introtext',
                 value: newContent,
-                originalEvent: e,
-                sourceComponentId: this.dataset.componentId || 'unknown' // Identifier la source
+                originalEvent: e
             });
         }
     },
